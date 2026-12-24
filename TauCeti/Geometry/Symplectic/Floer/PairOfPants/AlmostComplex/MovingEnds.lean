@@ -7,71 +7,88 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capping
 import Mathlib.Geometry.Manifold.Algebra.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures on spheres with moving input ends
 
 The associativity of the pair-of-pants product compares the two ways of composing two products
-through a family of four-punctured spheres whose input punctures move in `ℂ` while the output
-stays at `∞`. Its Hamiltonian perturbations are `TauCeti.Floer.puncturedSpherePerturbation c a H
-Hout`: an input end with center `c i` and nonzero scale `a i` has the end lift
-`z ↦ c i + a i φ₀(z)`, where `φ₀(z) = exp (-2πz) / 2` is the end lift of the input end at `0` of
-`ℂ ∖ {0, 1}`, and the output end is the end at `∞` of `ℂ ∖ {0, 1}`. This file constructs the
-matching domain-dependent almost complex structures.
+through a family of four-punctured spheres whose input punctures move in $`\mathbb{C}` while the
+output stays at $`\infty`. Its Hamiltonian perturbations are
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds")}`TauCeti.Floer.puncturedSpherePerturbation`
+applied to $`c`, $`a`, $`H` and $`\mathrm{Hout}`: an input end with center $`c(i)` and nonzero
+scale $`a(i)` has the end lift $`z \mapsto c i + a i \varphi_0(z)`, where
+$`\varphi_0(z) = \exp(-2\pi z) / 2` is the end lift of the input end at $`0` of
+$`\mathbb{C} \setminus \{0, 1\}`, and the output end is the end at $`\infty` of
+$`\mathbb{C} \setminus \{0, 1\}`. This file constructs the matching domain-dependent almost complex
+structures.
 
-The structures act on a fixed symplectic vector space `(V, ω)` and may depend on a point `x` of a
-manifold `M`. Fix an `ω`-compatible base structure `J₀`, families `J i (t, x)` of `ω`-tame
-structures on the input ends and a family `Jout (t, x)` on the output end. The Cayley coordinate
-`TauCeti.Floer.puncturedSphereCayley J₀ c a J Jout w x` is
+The structures act on a fixed symplectic vector space $`(V, \omega)` and may depend on a point $`x`
+of a manifold $`M`. Fix an $`\omega`-compatible base structure $`J_0`, families $`J(i, t, x)` of
+$`\omega`-tame structures on the input ends and a family $`\mathrm{Jout}(t, x)` on the output end.
+The Cayley coordinate {forward}`TauCeti.Floer.puncturedSphereCayley` applied to J₀, $`c`, $`a`,
+$`J`, Jout, $`w` and $`x` is
 
-`∑ i, β(s_i(w) - 1) • cayley (J i (t_i(w), x)) + β(-s_∞(w) - 1) • cayley (Jout (t_∞(w), x))`,
+$`\sum_i \beta(s_i(w) - 1) \cdot \operatorname{cayley}(J(i, t_i(w), x)) + \beta(-s_{\infty}(w) - 1) \cdot \operatorname{cayley}(\mathrm{Jout}(t_{\infty}(w), x))`,
 
-where `s_i + i t_i` is the end coordinate of the end at `0` at `(w - c i) / a i`, `s_∞ + i t_∞` is
-the end coordinate of the end at `∞` at `w`, and `β` is the smooth transition. The weight of the
-input `i` vanishes off the disc `‖w - c i‖ < ‖a i‖ exp (-2π) / 2`, and the weight of the output
-vanishes on the disc `‖w‖ ≤ 2 exp (2π)`. So when these input discs are pairwise disjoint and lie in
-the disc `‖w‖ ≤ 2 exp (2π)`, at most one weight is nonzero at each point and the Cayley coordinate
-lies in the Cayley ball (`TauCeti.Floer.puncturedSphereCayley_mem`). The structure
-`TauCeti.Floer.puncturedSphereAlmostComplex h₀ c a J Jout w x` is the inverse Cayley transform of
-`puncturedSphereCayley J₀ c a J Jout w x` at the points `(w, x)` where this lies in the Cayley ball,
-and `J₀` at the points where it does not (`TauCeti.Floer.puncturedSphereAlmostComplex_of_notMem`).
-The results are:
+where $`s_i + i t_i` is the end coordinate of the end at $`0` at $`(w - c(i)) / a(i)`,
+$`s_{\infty} + i t_{\infty}` is the end coordinate of the end at $`\infty` at $`w`, and $`\beta` is
+the smooth transition. The weight of the input $`i` vanishes off the disc
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2`, and the weight of the output vanishes on the disc
+$`\|w\| \le 2 \exp (2\pi)`. So when these input discs are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, at most one weight is nonzero at each point and the Cayley coordinate
+lies in the Cayley ball ({forward}`TauCeti.Floer.puncturedSphereCayley_mem`). The structure
+{forward}`TauCeti.Floer.puncturedSphereAlmostComplex` applied to h₀, $`c`, $`a`, $`J`, Jout, $`w`
+and $`x` is the inverse Cayley transform of {forward}`TauCeti.Floer.puncturedSphereCayley` applied
+to J₀, $`c`, $`a`, $`J`, Jout, $`w` and $`x` at the points $`(w, x)` where this lies in the Cayley
+ball, and $`J_0` at the points where it does not
+({forward}`TauCeti.Floer.puncturedSphereAlmostComplex_of_notMem`). The results are:
 
-* `TauCeti.Floer.tames_puncturedSphereAlmostComplex` and
-  `TauCeti.Floer.compatible_puncturedSphereAlmostComplex`: the structure is `ω`-tame, and it is
-  `ω`-compatible when the end structures are.
-* `TauCeti.Floer.cayley_puncturedSphereAlmostComplex`: for separated input discs its Cayley
-  transform is `puncturedSphereCayley J₀ c a J Jout`.
-* `TauCeti.Floer.puncturedSphereAlmostComplex_cylindricalEndLift` and
-  `TauCeti.Floer.puncturedSphereAlmostComplex_cylindricalEndLift_inf`: if the end structures have
-  period one, it is `J i (t, x)` far out on the input end `i`, in its end lift
-  `z ↦ c i + a i φ₀(z)`, and `Jout (t, x)` far out on the output end. These are the end coordinates
-  in which `puncturedSpherePerturbation c a H Hout` is `H i (t) dt` and `Hout (t) dt`.
-* `TauCeti.Floer.puncturedSphereAlmostComplex_eq_negativePlaneAlmostComplex`: off the input discs
-  it is the negative plane structure of `Jout`, in particular `J₀` between the ends.
-* `TauCeti.Floer.puncturedSphereAlmostComplex_eq_pairOfPantsAlmostComplex`: the pair-of-pants
-  structure is the case of the inputs `0` and `1` with scales `1` and `-1`, and
-  `TauCeti.Floer.pairOfPantsAlmostComplex_update_base_eq_puncturedSphereAlmostComplex`: with one
-  input structure replaced by `J₀`, it is the case of the single other input.
-* `TauCeti.Floer.plumbedAlmostComplex_update_base_eq_puncturedSphereAlmostComplex`: the plumbed
-  structure of a composition of two pairs of pants (`TauCeti.Floer.plumbedAlmostComplex`), with the
-  structures of the two glued ends replaced by `J₀`, is the case of three input ends, just as the
-  plumbed perturbation with the neck Hamiltonian switched off is
-  `puncturedSpherePerturbation` of three input ends
-  (`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`). This places the
-  two compositions of the associativity family in the moving-ends family of Floer data.
-* `TauCeti.Floer.contMDiffAt_puncturedSphereAlmostComplex`: for period-one `C^n` end families, the
-  structure is `C^n` jointly in the centers, the scales, the domain point and the point `x`, on the
-  open set of configurations with nonzero scales whose input discs are strictly separated, away from
-  the centers. So it is a smooth family over any smooth path of such configurations.
+* {forward}`TauCeti.Floer.tames_puncturedSphereAlmostComplex` and
+  {forward}`TauCeti.Floer.compatible_puncturedSphereAlmostComplex`: the structure is $`\omega`-tame,
+  and it is $`\omega`-compatible when the end structures are.
+* {forward}`TauCeti.Floer.cayley_puncturedSphereAlmostComplex`: for separated input discs its Cayley
+  transform is {forward}`TauCeti.Floer.puncturedSphereCayley` applied to $`J_0`, $`c`, $`a`, $`J`
+  and $`\mathrm{Jout}`.
+* {forward}`TauCeti.Floer.puncturedSphereAlmostComplex_cylindricalEndLift` and
+  {forward}`TauCeti.Floer.puncturedSphereAlmostComplex_cylindricalEndLift_inf`: if the end
+  structures have period one, it is $`J(i, t, x)` far out on the input end $`i`, in its end lift
+  $`z \mapsto c i + a i \varphi_0(z)`, and $`\mathrm{Jout}(t, x)` far out on the output end. These
+  are the end coordinates in which
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds")}`TauCeti.Floer.puncturedSpherePerturbation`
+  applied to $`c`, $`a`, $`H` and $`\mathrm{Hout}` is $`H_i(t)\,dt` and $`\mathrm{Hout}(t)\,dt`.
+* {forward}`TauCeti.Floer.puncturedSphereAlmostComplex_eq_negativePlaneAlmostComplex`: off the input
+  discs it is the negative plane structure of $`\mathrm{Jout}`, in particular $`J_0` between the
+  ends.
+* {forward}`TauCeti.Floer.puncturedSphereAlmostComplex_eq_pairOfPantsAlmostComplex`: the
+  pair-of-pants structure is the case of the inputs $`0` and $`1` with scales $`1` and $`-1`, and
+  {forward}`TauCeti.Floer.pairOfPantsAlmostComplex_update_base_eq_puncturedSphereAlmostComplex`:
+  with one input structure replaced by $`J_0`, it is the case of the single other input.
+* {forward}`TauCeti.Floer.plumbedAlmostComplex_update_base_eq_puncturedSphereAlmostComplex`: the
+  plumbed structure of a composition of two pairs of pants
+  ({name}`TauCeti.Floer.plumbedAlmostComplex`), with the structures of the two glued ends replaced
+  by $`J_0`, is the case of three input ends, just as the plumbed perturbation with the neck
+  Hamiltonian switched off is
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds")}`TauCeti.Floer.puncturedSpherePerturbation`
+  of three input ends
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.MovingEnds")}`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`).
+  This places the two compositions of the associativity family in the moving-ends family of Floer
+  data.
+* {forward}`TauCeti.Floer.contMDiffAt_puncturedSphereAlmostComplex`: for period-one $`C^n` end
+  families, the structure is $`C^n` jointly in the centers, the scales, the domain point and the
+  point $`x`, on the open set of configurations with nonzero scales whose input discs are strictly
+  separated, away from the centers. So it is a smooth family over any smooth path of such
+  configurations.
 
 ## References
 
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 9 and 10, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 9 and 10, on
   families of punctured surfaces with ends and consistent Floer data over them.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures agreeing with given ones on the cylindrical ends.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Section 2.5, on the
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Section 2.5, on the
   Cayley transform and the contractibility of the spaces of tame and compatible structures.
 -/
 
@@ -90,15 +107,15 @@ variable [AddCommGroup V] [Module ℝ V] {J₀ : AlmostComplexStructure V} {c a 
   {J : ι → ℝ → M → AlmostComplexStructure V} {Jout : ℝ → M → AlmostComplexStructure V}
 
 variable (J₀ c a J Jout) in
-/-- The Cayley coordinate, relative to `J₀`, of the almost complex structure on the sphere with
-input ends of centers `c i`, scales `a i` and structures `J i`, and output end at `∞` with
-structure `Jout`: the sum over the ends of the end weight times the Cayley transform of the end
-structure at the angular coordinate of that end,
+/-- The Cayley coordinate, relative to {lean}`J₀`, of the almost complex structure on the sphere
+with input ends of centers $`c(i)`, scales $`a(i)` and structures $`J(i)`, and output end at
+$`\infty` with structure {lean}`Jout`: the sum over the ends of the end weight times the Cayley
+transform of the end structure at the angular coordinate of that end,
 
-`∑ i, β(s_i(w) - 1) • cayley (J i (t_i(w), x)) + β(-s_∞(w) - 1) • cayley (Jout (t_∞(w), x))`,
+$`\sum_i \beta(s_i(w) - 1) \cdot \operatorname{cayley}(J(i, t_i(w), x)) + \beta(-s_{\infty}(w) - 1) \cdot \operatorname{cayley}(\mathrm{Jout}(t_{\infty}(w), x))`,
 
-where `s_i + i t_i` is the end coordinate of the end at `0` at `(w - c i) / a i` and `s_∞ + i t_∞`
-the end coordinate of the end at `∞` at `w`. -/
+where $`s_i + i t_i` is the end coordinate of the end at $`0` at $`(w - c(i)) / a(i)` and
+$`s_{\infty} + i t_{\infty}` the end coordinate of the end at $`\infty` at {lean}`w`. -/
 def puncturedSphereCayley (w : ℂ) (x : M) : Module.End ℝ V :=
   ∑ i, smoothTransition ((zero.endCoord ((w - c i) / a i)).re - 1) •
       J₀.cayley (J i (zero.endCoord ((w - c i) / a i)).im x) +
@@ -111,8 +128,8 @@ theorem puncturedSphereCayley_def (w : ℂ) (x : M) :
         smoothTransition (-(inf.endCoord w).re - 1) • J₀.cayley (Jout (inf.endCoord w).im x) :=
   (rfl)
 
-/-- **Off the input discs only the output end contributes.** At a point outside the discs
-`‖w - c i‖ < ‖a i‖ exp (-2π) / 2`, the Cayley coordinate is the output term. -/
+/-- *Off the input discs only the output end contributes.* At a point outside the discs
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2`, the Cayley coordinate is the output term. -/
 theorem puncturedSphereCayley_of_forall_le_norm_sub {w : ℂ}
     (hw : ∀ i, ‖a i‖ * Real.exp (-(2 * π)) / 2 ≤ ‖w - c i‖) (x : M) :
     puncturedSphereCayley J₀ c a J Jout w x =
@@ -120,9 +137,9 @@ theorem puncturedSphereCayley_of_forall_le_norm_sub {w : ℂ}
   rw [puncturedSphereCayley_def, Finset.sum_eq_zero fun i _ => ?_, zero_add]
   rw [smoothTransition_endCoord_zero_eq_zero_of_le_norm_sub (hw i), zero_smul]
 
-/-- **Only the input `i` contributes away from the other input discs.** At a point outside the
-discs `‖w - c j‖ < ‖a j‖ exp (-2π) / 2` of the inputs `j ≠ i` and in the disc `‖w‖ ≤ 2 exp (2π)`,
-the Cayley coordinate is the term of the input `i` alone. -/
+/-- *Only the input {lean}`i` contributes away from the other input discs.* At a point outside the
+discs $`\|w - c j\| < \|a j\| \exp (-2\pi) / 2` of the inputs $`j \ne i` and in the disc
+$`\|w\| \le 2 \exp (2\pi)`, the Cayley coordinate is the term of the input {lean}`i` alone. -/
 theorem puncturedSphereCayley_of_forall_ne {i : ι} {w : ℂ}
     (hne : ∀ j, j ≠ i → ‖a j‖ * Real.exp (-(2 * π)) / 2 ≤ ‖w - c j‖)
     (hw : ‖w‖ ≤ 2 * Real.exp (2 * π)) (x : M) :
@@ -133,10 +150,10 @@ theorem puncturedSphereCayley_of_forall_ne {i : ι} {w : ℂ}
       rw [smoothTransition_endCoord_zero_eq_zero_of_le_norm_sub (hne j hji), zero_smul]) (by simp),
     smoothTransition_neg_endCoord_inf_eq_zero_of_norm_le hw, zero_smul, add_zero]
 
-/-- **At most one end contributes.** If the disc `‖w - c i‖ < r i` is disjoint from discs
-`‖w - c j‖ < r j` containing the discs `‖w - c j‖ < ‖a j‖ exp (-2π) / 2` of the other inputs, and
-lies in the disc `‖w‖ ≤ 2 exp (2π)`, then at a point of the disc of the input `i` the Cayley
-coordinate is the term of that input alone. -/
+/-- *At most one end contributes.* If the disc {lean}`‖w - c i‖ < r i` is disjoint from discs
+$`\|w - c j\| < r j` containing the discs $`\|w - c j\| < \|a j\| \exp (-2\pi) / 2` of the other
+inputs, and lies in the disc $`\|w\| \le 2 \exp (2\pi)`, then at a point of the disc of the input
+{lean}`i` the Cayley coordinate is the term of that input alone. -/
 theorem puncturedSphereCayley_of_norm_sub_lt {r : ι → ℝ} {i : ι}
     (hr : ∀ j, j ≠ i → ‖a j‖ * Real.exp (-(2 * π)) / 2 ≤ r j)
     (hsep : ∀ j, j ≠ i → r i + r j ≤ ‖c i - c j‖) (hout : ‖c i‖ + r i ≤ 2 * Real.exp (2 * π))
@@ -147,11 +164,11 @@ theorem puncturedSphereCayley_of_norm_sub_lt {r : ι → ℝ} {i : ι}
   puncturedSphereCayley_of_forall_ne (le_norm_sub_of_norm_sub_lt hr hsep hw)
     (norm_le_two_mul_exp_of_norm_sub_lt hout hw) x
 
-/-- **The Cayley coordinate lies in every convex set containing the end coordinates.** If the
-discs `‖w - c i‖ < ‖a i‖ exp (-2π) / 2` are pairwise disjoint and lie in the disc
-`‖w‖ ≤ 2 exp (2π)`, at most one end weight is nonzero at each point, so the Cayley coordinate lies
-in every convex set containing `0` and the Cayley transforms of all the end structures, such as the
-Cayley ball and the compatible Cayley ball. -/
+/-- *The Cayley coordinate lies in every convex set containing the end coordinates.* If the discs
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, at most one end weight is nonzero at each point, so the Cayley
+coordinate lies in every convex set containing $`0` and the Cayley transforms of all the end
+structures, such as the Cayley ball and the compatible Cayley ball. -/
 theorem puncturedSphereCayley_mem {s : Set (Module.End ℝ V)} (hs : Convex ℝ s)
     (h0 : (0 : Module.End ℝ V) ∈ s) (hJ : ∀ i t x, J₀.cayley (J i t x) ∈ s)
     (hJout : ∀ t x, J₀.cayley (Jout t x) ∈ s)
@@ -173,13 +190,14 @@ theorem puncturedSphereCayley_mem {s : Set (Module.End ℝ V)} (hs : Convex ℝ 
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V}
 
 open Classical in
-/-- **The almost complex structure on a sphere with moving input ends.** For input ends with
-centers `c i`, scales `a i` and families `J i` of `ω`-tame structures, and the output end at `∞`
-with the family `Jout`, relative to an `ω`-compatible base structure `J₀`: the inverse Cayley
-transform of `puncturedSphereCayley J₀ c a J Jout w x` where it lies in the Cayley ball, as it does
-everywhere when the discs `‖w - c i‖ < ‖a i‖ exp (-2π) / 2` are pairwise disjoint and lie in the
-disc `‖w‖ ≤ 2 exp (2π)` (`TauCeti.Floer.cayley_puncturedSphereAlmostComplex`), and `J₀` where it
-does not. -/
+/-- *The almost complex structure on a sphere with moving input ends.* For input ends with centers
+$`c(i)`, scales $`a(i)` and families $`J(i)` of {lean}`ω`-tame structures, and the output end at
+$`\infty` with the family {lean}`Jout`, relative to an {lean}`ω`-compatible base structure
+{lean}`J₀`: the inverse Cayley transform of {lean}`puncturedSphereCayley J₀ c a J Jout w x` where it
+lies in the Cayley ball, as it does everywhere when the discs
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)` ({forward}`TauCeti.Floer.cayley_puncturedSphereAlmostComplex`), and
+{lean}`J₀` where it does not. -/
 def puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀) (c a : ι → ℂ)
     (J : ι → ℝ → M → AlmostComplexStructure V) (Jout : ℝ → M → AlmostComplexStructure V)
     (w : ℂ) (x : M) : AlmostComplexStructure V :=
@@ -195,15 +213,15 @@ theorem puncturedSphereAlmostComplex_def (h₀ : ω.Compatible J₀) (w : ℂ) (
       else J₀ :=
   (rfl)
 
-/-- **The fallback to the base structure.** Where the Cayley coordinate leaves the Cayley ball,
-the structure is `J₀`. -/
+/-- *The fallback to the base structure.* Where the Cayley coordinate leaves the Cayley ball,
+the structure is {lean}`J₀`. -/
 @[simp]
 theorem puncturedSphereAlmostComplex_of_notMem (h₀ : ω.Compatible J₀) {w : ℂ} {x : M}
     (h : puncturedSphereCayley J₀ c a J Jout w x ∉ ω.cayleyBall J₀) :
     puncturedSphereAlmostComplex h₀ c a J Jout w x = J₀ := by
   simp only [puncturedSphereAlmostComplex_def, h, ↓reduceDIte]
 
-/-- The structure on a sphere with moving input ends is tamed by `ω`. -/
+/-- The structure on a sphere with moving input ends is tamed by {lean}`ω`. -/
 theorem tames_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀) (w : ℂ) (x : M) :
     ω.Tames (puncturedSphereAlmostComplex h₀ c a J Jout w x) := by
   rw [puncturedSphereAlmostComplex_def]
@@ -219,9 +237,9 @@ theorem cayley_puncturedSphereAlmostComplex_of_mem (h₀ : ω.Compatible J₀) {
   simp only [puncturedSphereAlmostComplex, h, ↓reduceDIte]
   rw [← h₀.cayleyEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- **The structure is determined by its Cayley transform.** A tame structure whose Cayley
-transform, relative to `J₀`, is the Cayley coordinate is the structure on the sphere with moving
-input ends. -/
+/-- *The structure is determined by its Cayley transform.* A tame structure whose Cayley transform,
+relative to {lean}`J₀`, is the Cayley coordinate is the structure on the sphere with moving input
+ends. -/
 theorem eq_puncturedSphereAlmostComplex_of_cayley_eq (h₀ : ω.Compatible J₀)
     {K : AlmostComplexStructure V} (hK : ω.Tames K) {w : ℂ} {x : M}
     (h : J₀.cayley K = puncturedSphereCayley J₀ c a J Jout w x) :
@@ -229,8 +247,8 @@ theorem eq_puncturedSphereAlmostComplex_of_cayley_eq (h₀ : ω.Compatible J₀)
   refine h₀.eq_of_cayley_eq hK (tames_puncturedSphereAlmostComplex h₀ w x) ?_
   rw [cayley_puncturedSphereAlmostComplex_of_mem h₀ (h ▸ h₀.cayley_mem_cayleyBall hK), h]
 
-/-- **The structure depends only on the Cayley coordinate.** Two configurations of input ends
-whose Cayley coordinates agree at the points `(w, x)` and `(w', x')` carry the same structure
+/-- *The structure depends only on the Cayley coordinate.* Two configurations of input ends
+whose Cayley coordinates agree at the points $`(w, x)` and $`(w', x')` carry the same structure
 there. -/
 theorem puncturedSphereAlmostComplex_congr (h₀ : ω.Compatible J₀) {κ : Type*} [Fintype κ]
     {c' a' : κ → ℂ} {J' : κ → ℝ → M → AlmostComplexStructure V}
@@ -243,10 +261,11 @@ theorem puncturedSphereAlmostComplex_congr (h₀ : ω.Compatible J₀) {κ : Typ
   subst h
   rfl
 
-/-- **The Cayley transform of the structure.** If the end structures are `ω`-tame and the discs
-`‖w - c i‖ < ‖a i‖ exp (-2π) / 2` are pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`,
-the Cayley transform of the structure, relative to `J₀`, is `puncturedSphereCayley J₀ c a J Jout`.
-This characterizes the structure, since the Cayley transform is injective on tame structures. -/
+/-- *The Cayley transform of the structure.* If the end structures are {lean}`ω`-tame and the discs
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, the Cayley transform of the structure, relative to {lean}`J₀`, is
+{lean}`puncturedSphereCayley J₀ c a J Jout`. This characterizes the structure, since the Cayley
+transform is injective on tame structures. -/
 theorem cayley_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀)
     (hJ : ∀ i t x, ω.Tames (J i t x)) (hJout : ∀ t x, ω.Tames (Jout t x))
     (hsep : Pairwise fun i j =>
@@ -260,8 +279,8 @@ theorem cayley_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀)
     (fun i t x => h₀.cayley_mem_cayleyBall (hJ i t x))
     (fun t x => h₀.cayley_mem_cayleyBall (hJout t x)) hsep hout w x)
 
-/-- The structure on a sphere with moving input ends is `ω`-compatible when the structures on the
-ends are. -/
+/-- The structure on a sphere with moving input ends is {lean}`ω`-compatible when the structures on
+the ends are. -/
 theorem compatible_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀)
     (hJc : ∀ i t x, ω.Compatible (J i t x)) (hJoutc : ∀ t x, ω.Compatible (Jout t x)) (w : ℂ)
     (x : M) : ω.Compatible (puncturedSphereAlmostComplex h₀ c a J Jout w x) := by
@@ -283,10 +302,10 @@ theorem compatible_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀)
   · rw [puncturedSphereAlmostComplex_of_notMem h₀ h]
     exact h₀
 
-/-- **Off the input discs the structure is the negative plane structure.** At a point outside the
-discs `‖w - c i‖ < ‖a i‖ exp (-2π) / 2`, the structure is the negative plane structure of the
-output structure. In particular it is `J₀` there if moreover `‖w‖ ≤ 2 exp (2π)`
-(`TauCeti.Floer.negativePlaneAlmostComplex_eq_of_norm_le`). -/
+/-- *Off the input discs the structure is the negative plane structure.* At a point outside the
+discs $`\|w - c i\| < \|a i\| \exp (-2\pi) / 2`, the structure is the negative plane structure of
+the output structure. In particular it is {lean}`J₀` there if moreover $`\|w\| \le 2 \exp (2\pi)`
+({name}`TauCeti.Floer.negativePlaneAlmostComplex_eq_of_norm_le`). -/
 theorem puncturedSphereAlmostComplex_eq_negativePlaneAlmostComplex (h₀ : ω.Compatible J₀)
     (hJout : ∀ t x, ω.Tames (Jout t x)) {w : ℂ}
     (hw : ∀ i, ‖a i‖ * Real.exp (-(2 * π)) / 2 ≤ ‖w - c i‖) (x : M) :
@@ -296,10 +315,11 @@ theorem puncturedSphereAlmostComplex_eq_negativePlaneAlmostComplex (h₀ : ω.Co
     (tames_negativePlaneAlmostComplex h₀ w x) ?_).symm
   rw [puncturedSphereCayley_of_forall_le_norm_sub hw, cayley_negativePlaneAlmostComplex]
 
-/-- **The structure on an input end, pointwise.** If `J i` has period one in `t`, then at a point
-`c i + a i φ₀(z)` of the input end `i`, with end coordinates `z = s + i t`, which lies outside the
-discs `‖w - c j‖ < ‖a j‖ exp (-2π) / 2` of the other inputs and in the disc `‖w‖ ≤ 2 exp (2π)`, the
-Cayley transform of the structure is `β(s - 1) • cayley (J i t x)`. -/
+/-- *The structure on an input end, pointwise.* If {lean}`J i` has period one in $`t`, then at a
+point $`c i + a i \varphi_0(z)` of the input end {lean}`i`, with end coordinates $`z = s + i t`,
+which lies outside the discs $`\|w - c j\| < \|a j\| \exp (-2\pi) / 2` of the other inputs and in
+the disc $`\|w\| \le 2 \exp (2\pi)`, the Cayley transform of the structure is
+$`\beta(s - 1) \cdot \operatorname{cayley}(J(i, t, x))`. -/
 theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_forall_ne
     (h₀ : ω.Compatible J₀) {i : ι} (hJ : ∀ t x, ω.Tames (J i t x)) (hJp : Periodic (J i) 1)
     (ha : a i ≠ 0) {z : ℂ}
@@ -319,11 +339,12 @@ theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_forall_ne
   rw [cayley_puncturedSphereAlmostComplex_of_mem h₀ (hC ▸ h₀.smul_cayley_mem_cayleyBall (hJ _ x)
     (smoothTransition.abs_le_one (z.re - 1))), hC]
 
-/-- **The structure on an input end, for discs of any radii.** If the disc `‖w - c i‖ < r i` is
-disjoint from discs `‖w - c j‖ < r j` containing the discs `‖w - c j‖ < ‖a j‖ exp (-2π) / 2` of
-the other inputs, and lies in the disc `‖w‖ ≤ 2 exp (2π)`, and `J i` has period one in `t`, then at
-a point `c i + a i φ₀(z)` of the disc of the input `i`, with end coordinates `z = s + i t`, the
-Cayley transform of the structure is `β(s - 1) • cayley (J i t x)`. -/
+/-- *The structure on an input end, for discs of any radii.* If the disc $`\|w - c i\| < r i` is
+disjoint from discs $`\|w - c j\| < r j` containing the discs
+$`\|w - c j\| < \|a j\| \exp (-2\pi) / 2` of the other inputs, and lies in the disc
+$`\|w\| \le 2 \exp (2\pi)`, and {lean}`J i` has period one in $`t`, then at a point
+$`c i + a i \varphi_0(z)` of the disc of the input {lean}`i`, with end coordinates $`z = s + i t`,
+the Cayley transform of the structure is $`\beta(s - 1) \cdot \operatorname{cayley}(J(i, t, x))`. -/
 theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_norm_lt
     (h₀ : ω.Compatible J₀) {r : ι → ℝ} {i : ι}
     (hr : ∀ j, j ≠ i → ‖a j‖ * Real.exp (-(2 * π)) / 2 ≤ r j)
@@ -336,10 +357,11 @@ theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_norm_lt
   exact cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_forall_ne h₀ hJ hJp ha
     (le_norm_sub_of_norm_sub_lt hr hsep hlt) (norm_le_two_mul_exp_of_norm_sub_lt hout hlt) x
 
-/-- **The structure on an input end.** If the discs `‖w - c j‖ < ‖a j‖ / 2` are pairwise disjoint
-and lie in the disc `‖w‖ ≤ 2 exp (2π)`, and `J i` has period one in `t`, then on the part `s > 0`
-of the input end `i`, the Cayley transform of the structure at the point `c i + a i φ₀(z)` with end
-coordinates `z = s + i t` is `β(s - 1) • cayley (J i t x)`. -/
+/-- *The structure on an input end.* If the discs $`\|w - c j\| < \|a j\| / 2` are pairwise disjoint
+and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, and {lean}`J i` has period one in $`t`, then on the
+part $`s > 0` of the input end {lean}`i`, the Cayley transform of the structure at the point
+$`c i + a i \varphi_0(z)` with end coordinates $`z = s + i t` is
+$`\beta(s - 1) \cdot \operatorname{cayley}(J(i, t, x))`. -/
 theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_pos
     (h₀ : ω.Compatible J₀) (hsep : Pairwise fun i j => ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {i : ι}
@@ -352,10 +374,11 @@ theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_of_pos
     (fun _ hji => hsep hji.symm) (hout i) hJ hJp ha
     (by simpa using norm_mul_cylindricalEndLift_zero_lt ha hz) x
 
-/-- **The structure is `J i t` far out on each input end.** If the discs
-`‖w - c j‖ < ‖a j‖ exp (-2π) / 2` are pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, and
-`J i` has period one in `t`, then on the part `s ≥ 2` of the input end `i` the structure at the
-point `c i + a i φ₀(z)` with end coordinates `z = s + i t` is `J i t x`. -/
+/-- *The structure is $`J(i, t)` far out on each input end.* If the discs
+$`\|w - c j\| < \|a j\| \exp (-2\pi) / 2` are pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, and {lean}`J i` has period one in $`t`, then on the part $`s \ge 2` of
+the input end {lean}`i` the structure at the point $`c i + a i \varphi_0(z)` with end coordinates
+$`z = s + i t` is $`J(i, t, x)`. -/
 theorem puncturedSphereAlmostComplex_cylindricalEndLift (h₀ : ω.Compatible J₀)
     (hsep : Pairwise fun i j =>
       ‖a i‖ * Real.exp (-(2 * π)) / 2 + ‖a j‖ * Real.exp (-(2 * π)) / 2 ≤ ‖c i - c j‖)
@@ -372,10 +395,10 @@ theorem puncturedSphereAlmostComplex_cylindricalEndLift (h₀ : ω.Compatible J�
     (fun _ hji => hsep hji.symm) (hout i) hJ hJp ha hlt, smoothTransition.one_of_one_le
     (by linarith), one_smul]
 
-/-- **The structure on the output end.** If the discs `‖w - c i‖ < ‖a i‖ exp (-2π) / 2` lie in the
-disc `‖w‖ ≤ 2 exp (2π)` and `Jout` has period one in `t`, then on the part `s ≤ -1` of the output
-end the Cayley transform of the structure at the point with end coordinates `z = s + i t` is
-`β(-s - 1) • cayley (Jout t x)`. -/
+/-- *The structure on the output end.* If the discs $`\|w - c i\| < \|a i\| \exp (-2\pi) / 2` lie in
+the disc $`\|w\| \le 2 \exp (2\pi)` and {lean}`Jout` has period one in $`t`, then on the part
+$`s \le -1` of the output end the Cayley transform of the structure at the point with end
+coordinates $`z = s + i t` is $`\beta(-s - 1) \cdot \operatorname{cayley}(\mathrm{Jout}(t, x))`. -/
 theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_inf_of_le (h₀ : ω.Compatible J₀)
     (hJout : ∀ t x, ω.Tames (Jout t x))
     (hout : ∀ i, ‖c i‖ + ‖a i‖ * Real.exp (-(2 * π)) / 2 ≤ 2 * Real.exp (2 * π))
@@ -390,10 +413,10 @@ theorem cayley_puncturedSphereAlmostComplex_cylindricalEndLift_inf_of_le (h₀ :
   rw [puncturedSphereAlmostComplex_eq_negativePlaneAlmostComplex h₀ hJout hw,
     cayley_negativePlaneAlmostComplex_cylindricalEndLift_of_neg h₀ hJoutp (by linarith)]
 
-/-- **The structure is `Jout t` far out on the output end.** Under the hypotheses of
-`TauCeti.Floer.cayley_puncturedSphereAlmostComplex_cylindricalEndLift_inf_of_le`, on the part
-`s ≤ -2` of the output end the structure at the point with end coordinates `z = s + i t` is
-`Jout t x`. -/
+/-- *The structure is $`\mathrm{Jout}(t)` far out on the output end.* Under the hypotheses of
+{name}`TauCeti.Floer.cayley_puncturedSphereAlmostComplex_cylindricalEndLift_inf_of_le`, on the part
+$`s \le -2` of the output end the structure at the point with end coordinates $`z = s + i t` is
+$`\mathrm{Jout}(t, x)`. -/
 theorem puncturedSphereAlmostComplex_cylindricalEndLift_inf (h₀ : ω.Compatible J₀)
     (hJout : ∀ t x, ω.Tames (Jout t x))
     (hout : ∀ i, ‖c i‖ + ‖a i‖ * Real.exp (-(2 * π)) / 2 ≤ 2 * Real.exp (2 * π))
@@ -412,9 +435,9 @@ section PairOfPants
 variable [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {ω : SymplecticForm V}
   {J₀ : AlmostComplexStructure V} {J : Puncture → ℝ → M → AlmostComplexStructure V}
 
-/-- **The pair of pants has two input ends.** The pair-of-pants structure is the structure on the
-sphere with the input ends of centers `0` and `1` and scales `1` and `-1`, with the structures of
-the two inputs, and with its output structure. -/
+/-- *The pair of pants has two input ends.* The pair-of-pants structure is the structure on the
+sphere with the input ends of centers $`0` and $`1` and scales $`1` and $`-1`, with the structures
+of the two inputs, and with its output structure. -/
 theorem puncturedSphereAlmostComplex_eq_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t x, ω.Tames (J q t x)) :
     puncturedSphereAlmostComplex h₀ ![0, 1] ![1, -1] ![J zero, J one] (J inf) =
@@ -428,10 +451,10 @@ theorem puncturedSphereAlmostComplex_eq_pairOfPantsAlmostComplex (h₀ : ω.Comp
     Fin.sum_univ_two]
   simp [h₁, add_assoc]
 
-/-- **A pair of pants with one input structure switched off has one input end.** With the
-structure of the input `q` replaced by the base structure `J₀`, the pair-of-pants structure is the
-structure on the sphere with the single input end of the other input `r`, of center `c_r` and scale
-`2 b_r`, and with the output structure. -/
+/-- *A pair of pants with one input structure switched off has one input end.* With the structure of
+the input {lean}`q` replaced by the base structure {lean}`J₀`, the pair-of-pants structure is the
+structure on the sphere with the single input end of the other input {lean}`r`, of center $`c_r` and
+scale $`2 b_r`, and with the output structure. -/
 theorem pairOfPantsAlmostComplex_update_base_eq_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀)
     {q r : Puncture} (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf)
     (hJ' : ∀ p t x, ω.Tames (update J q (fun _ _ => J₀) p t x)) :
@@ -445,15 +468,17 @@ theorem pairOfPantsAlmostComplex_update_base_eq_puncturedSphereAlmostComplex (h�
   simp only [Matrix.cons_val_zero, endCoord_zero_sub_endCenter_div]
   cases q <;> cases r <;> simp_all [AlmostComplexStructure.cayley_self]
 
-/-- **With the neck structure switched off, the plumbed sphere has moving input ends.** Plumb the
-output end of a pair of pants with end structures `Ja` into the input end `q ≠ ∞` of one with end
-structures `Jb`, along a neck of length `L ≥ 0`, over the same base structure `J₀`, with the
-structures of the two glued ends replaced by `J₀`. The plumbed structure
-(`TauCeti.Floer.plumbedAlmostComplex`) is the structure on the sphere with the three input ends of
-centers `c_q`, `ψ(1)` and `c_r`, scales `f`, `-f` and `2 b_r`, and structures `Ja 0`, `Ja 1` and
-`Jb r`, and with output structure `Jb ∞`. Here `r` is the other input, `ψ` the plumbing map, `f` the
-plumbing factor and `b_r` the scale of the end `r`. This is the counterpart for almost complex
-structures of `TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`. -/
+/-- *With the neck structure switched off, the plumbed sphere has moving input ends.* Plumb the
+output end of a pair of pants with end structures {lean}`Ja` into the input end $`q \ne \infty` of
+one with end structures {lean}`Jb`, along a neck of length $`L \ge 0`, over the same base structure
+{lean}`J₀`, with the structures of the two glued ends replaced by {lean}`J₀`. The plumbed structure
+({name}`TauCeti.Floer.plumbedAlmostComplex`) is the structure on the sphere with the three input
+ends of centers $`c_q`, $`\psi(1)` and $`c_r`, scales $`f`, $`-f` and $`2 b_r`, and structures
+{lean}`Ja zero`, {lean}`Ja one` and {lean}`Jb r`, and with output structure {lean}`Jb inf`. Here
+{lean}`r` is the other input, $`\psi` the plumbing map, $`f` the plumbing factor and $`b_r` the
+scale of the end {lean}`r`. This is the counterpart for almost complex structures of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.MovingEnds")}`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`.
+-/
 theorem plumbedAlmostComplex_update_base_eq_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀)
     {Ja Jb : Puncture → ℝ → M → AlmostComplexStructure V} {q r : Puncture} (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) {L : ℝ} (hL : 0 ≤ L)
@@ -521,10 +546,11 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- The term `β(s_i - 1) • cayley (K (t_i, x))` of the input `i` of the Cayley coordinate, for a
-period-one `C^n` family `K`, is `C^n` jointly in the configuration, the domain point and `x`, at
-configurations with `a i ≠ 0` and domain points `w ≠ c i`. Here `s_i + i t_i` is the end
-coordinate of the end at `0` at `(w - c i) / a i`. -/
+/-- The term $`\beta(s_i - 1) \cdot \operatorname{cayley}(K(t_i, x))` of the input {lean}`i` of the
+Cayley coordinate, for a period-one $`C^n` family {lean}`K`, is $`C^n` jointly in the configuration,
+the domain point and {lean}`x`, at configurations with {lean}`a i ≠ 0` and domain points
+{lean}`w ≠ c i`. Here $`s_i + i t_i` is the end coordinate of the end at $`0` at
+{lean}`(w - c i) / a i`. -/
 private theorem contMDiffAt_inputCayley (h₀ : ω.Compatible J₀) {n : ℕ∞}
     {K : ℝ → M → AlmostComplexStructure V} (hK : ∀ t x, ω.Tames (K t x)) (hKp : Periodic K 1)
     (hKs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, V →L[ℝ] V) n
@@ -550,13 +576,14 @@ private theorem contMDiffAt_inputCayley (h₀ : ω.Compatible J₀) {n : ℕ∞}
   exact hterm.comp ((c, a), (w, x)) ((contMDiffAt_sub_div_prodMk ha w x).comp ((c, a), (w, x))
     (contMDiff_apply_prodMk i).contMDiffAt)
 
-/-- **The structure is smooth in the configuration.** For families `J i` and `Jout` of `ω`-tame
-structures which have period one in `t` and are `C^n` on `ℝ × M`, the structure on a sphere with
-moving input ends is `C^n` jointly in the centers, the scales, the domain point and the point `x`,
-at every configuration with nonzero scales whose discs `‖w - c i‖ < ‖a i‖ exp (-2π) / 2` have
-strictly separated closures inside the open disc `‖w‖ < 2 exp (2π)`, and every domain point other
-than the centers. These configurations form an open set, so composing with a smooth path of
-configurations gives a smooth family of structures. -/
+/-- *The structure is smooth in the configuration.* For families $`J(i)` and {lean}`Jout` of
+{lean}`ω`-tame structures which have period one in $`t` and are $`C^n` on $`\mathbb{R} \times M`,
+the structure on a sphere with moving input ends is $`C^n` jointly in the centers, the scales, the
+domain point and the point {lean}`x`, at every configuration with nonzero scales whose discs
+$`\|w - c i\| < \|a i\| \exp (-2\pi) / 2` have strictly separated closures inside the open disc
+$`\|w\| < 2 \exp (2\pi)`, and every domain point other than the centers. These configurations form
+an open set, so composing with a smooth path of configurations gives a smooth family of structures.
+-/
 theorem contMDiffAt_puncturedSphereAlmostComplex (h₀ : ω.Compatible J₀) {n : ℕ∞}
     (hJ : ∀ i t x, ω.Tames (J i t x)) (hJout : ∀ t x, ω.Tames (Jout t x))
     (hJp : ∀ i, Periodic (J i) 1)

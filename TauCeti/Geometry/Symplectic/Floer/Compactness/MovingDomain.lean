@@ -9,48 +9,53 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.EnergyDensity
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of limits of Floer solutions on moving domains
 
 Some families of Floer data live on domains that move with the parameter: the spheres behind the
 associativity of the pair-of-pants product have input punctures depending on the parameter. A
-solution `uₙ` for the parameter `pₙ` is then defined on its own domain `Ωₙ`, and the limit `v` on
-the domain `S` of the limit parameter, which no `Ωₙ` need contain. The `C¹` convergence of such
-solutions off finitely many bubbling points is
-`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset`,
-in `TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`. This file accounts for their energy,
-as the energy accounting over converging parameters of that file does when all the domains agree:
-no energy is created in the limit, and every bubbling point carries a mass at least the quantum of
-energy concentrating there.
+solution $`u_n` for the parameter $`p_n` is then defined on its own domain $`\Omega_n`, and the
+limit $`v` on the domain $`S` of the limit parameter, which no $`\Omega_n` need contain. The $`C^1`
+convergence of such solutions off finitely many bubbling points is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling")}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`. This file accounts for
+their energy, as the energy accounting over converging parameters of that file does when all the
+domains agree: no energy is created in the limit, and every bubbling point carries a mass at least
+the quantum of energy concentrating there.
 
-Extend the energy density of `uₙ` by zero off `Ωₙ`. These extensions are nonnegative, since the
-structures are tamed, and converge locally uniformly to the energy density of `v` off the bubbling
-points, because every point there has a neighbourhood which eventually lies in the `Ωₙ`, on which
-the density convergence theorem
-`TauCeti.SmoothTwoForm.tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric` applies
-to the tail of the sequence. When `Ωₙ \ S` is a null set, as when the domains differ from `S` by
-finitely many punctures, their integrals over a disc meeting `S` are the energies of `uₙ` over the
-part of the disc in `Ωₙ`, and the concentration-compactness accounting
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`
+Extend the energy density of $`u_n` by zero off $`\Omega_n`. These extensions are nonnegative, since
+the structures are tamed, and converge locally uniformly to the energy density of $`v` off the
+bubbling points, because every point there has a neighbourhood which eventually lies in the
+$`\Omega_n`, on which the density convergence theorem
+{name}`TauCeti.SmoothTwoForm.tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric`
+applies to the tail of the sequence. When $`\Omega_n \setminus S` is a null set, as when the domains
+differ from $`S` by finitely many punctures, their integrals over a disc meeting $`S` are the
+energies of $`u_n` over the part of the disc in $`\Omega_n`, and the concentration-compactness
+accounting
+{name}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`
 applies.
 
 ## Main results
 
-* In the namespace `TauCeti.SmoothTwoForm`,
-  `tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_subset`: the energy
-  densities of maps on varying domains, extended by zero, converge with the maps.
-* In the namespace `TauCeti.SmoothTwoForm`,
-  `integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset`: the limit of maps on
-  varying domains with nonnegative energy densities and energies at most `E₀` has energy at most
-  `E₀`, by Fatou's lemma along the domains (`TauCeti.integrableOn_and_setIntegral_le_of_tendsto`).
-* In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset`: the
-  energy of the limit and of the bubbling points, for solutions on varying domains.
+* In the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_subset)}`tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_subset`:
+  the energy densities of maps on varying domains, extended by zero, converge with the maps.
+* In the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset)}`integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset`:
+  the limit of maps on varying domains with nonnegative energy densities and energies at most $`E_0`
+  has energy at most $`E_0`, by Fatou's lemma along the domains
+  ({name}`TauCeti.integrableOn_and_setIntegral_le_of_tendsto`).
+* In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset)}`exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset`:
+  the energy of the limit and of the bubbling points, for solutions on varying domains.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -69,17 +74,19 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {e : M → F} {K : Set M}
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- **The energy densities of maps on varying domains converge.** Let the perturbations `K_{s,p}`,
-`K_{t,p}`, the compact set `K ⊆ M`, the map `e : M → F`, the parameters `pₙ → p₀` and the open
-set `S` be as in `tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric`. Let `uₙ` be
-differentiable maps on sets `Ωₙ` with values in `K`, such that every point of `S` has a
-neighbourhood which eventually lies in the `Ωₙ`, and let `v` be `C¹` on `S` with values in `K`. If
-the `uₙ` converge to `v` on `S` in `C¹`, locally uniformly through `e` and, in every chart at a
-point of `K`, with their derivatives, then the energy densities of the `uₙ` for `K_{pₙ}`, extended
-by zero off the domains `Ωₙ`, converge to that of `v` for `K_{p₀}` locally uniformly on `S`: on a
-disc about each point of `S` contained in the domains of the tail of the sequence, this is
-`tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric` for the tail. No Floer equation
-is assumed. -/
+/-- *The energy densities of maps on varying domains converge.* Let the perturbations $`K_{s,p}`,
+$`K_{t,p}`, the compact set $`K \subseteq M`, the map $`e : M \to F`, the parameters $`p_n \to p_0`
+and the open set {lean}`S` be as in
+{name}`tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric`. Let $`u_n` be
+differentiable maps on sets $`\Omega_n` with values in {lean}`K`, such that every point of {lean}`S`
+has a neighbourhood which eventually lies in the $`\Omega_n`, and let {lean}`v` be $`C^1` on
+{lean}`S` with values in {lean}`K`. If the $`u_n` converge to {lean}`v` on {lean}`S` in $`C^1`,
+locally uniformly through {lean}`e` and, in every chart at a point of {lean}`K`, with their
+derivatives, then the energy densities of the $`u_n` for $`K_{p_n}`, extended by zero off the
+domains $`\Omega_n`, converge to that of {lean}`v` for $`K_{p_0}` locally uniformly on {lean}`S`: on
+a disc about each point of {lean}`S` contained in the domains of the tail of the sequence, this is
+{name}`tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric` for the tail. No Floer
+equation is assumed. -/
 theorem tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_subset
     {P : Type*} [UniformSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ} {W : Set (P × (ℝ × ℝ))}
     (hK : IsCompact K)
@@ -124,15 +131,17 @@ theorem tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_sub
   exact (tendstoLocallyUniformlyOn_biUnion hBo hB).mono fun y hy ↦ mem_biUnion hy (hyB y hy)
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- **The energy of the limit of Floer solutions on exhausting domains.** Let the perturbations
-`K_{s,p}`, `K_{t,p}`, the compact set `K ⊆ M`, the map `e : M → F`, the parameters `pₖ → p₀`, the
-open set `S`, the maps `uₖ` on the domains `Uₖ` and their limit `v` on `S` be as in
-`tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_subset`, and let moreover the
-domains `Uₖ` be measurable and the energy densities `ρ(uₖ)` for `K_{pₖ}` be nonnegative and
-integrable on `Uₖ`, with `∫_{Uₖ} ρ(uₖ) ≤ E₀`; this holds for Floer solutions of energy at most
-`E₀` for structures tamed by `ω` (`TauCeti.SmoothTwoForm.floerEnergyDensity_nonneg`). Then the
-energy density of the limit `v` for `K_{p₀}` is integrable over `S`, and `∫_S ρ(v) ≤ E₀`: no
-energy is created in the limit. -/
+/-- *The energy of the limit of Floer solutions on exhausting domains.* Let the perturbations
+$`K_{s,p}`, $`K_{t,p}`, the compact set $`K \subseteq M`, the map $`e : M \to F`, the parameters
+$`p_k \to p_0`, the open set {lean}`S`, the maps $`u_k` on the domains $`U_k` and their limit
+{lean}`v` on {lean}`S` be as in
+{name}`tendstoLocallyUniformlyOn_indicator_floerEnergyDensity_of_eventually_subset`, and let
+moreover the domains $`U_k` be measurable and the energy densities $`\rho(u_k)` for $`K_{p_k}` be
+nonnegative and integrable on $`U_k`, with $`\int_{U_k} \rho(u_k) \le E_0`; this holds for Floer
+solutions of energy at most {lean}`E₀` for structures tamed by {lean}`ω`
+({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_nonneg`). Then the energy density of the limit
+{lean}`v` for $`K_{p_0}` is integrable over {lean}`S`, and $`\int_S \rho(v) \le E_0`: no energy is
+created in the limit. -/
 theorem integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset {P : Type*}
     [UniformSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ} {W : Set (P × (ℝ × ℝ))} (hK : IsCompact K)
     (hXs : ∀ x ∈ K, ContinuousOn (ω.hamiltonianVectorFieldInChartAt x (uncurry Ks))
@@ -167,22 +176,23 @@ theorem integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset 
 namespace IsNondegenerate
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- **The energy of the limit and of the bubbling points, on varying domains.** This is
-`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le` when
-each solution `uₙ` lives on its own measurable domain `Ωₙ`, as when the punctures of the domain
-move with the parameter. Let `Z` be a finite subset of an open set `S`, such that every point of
-`S \ Z` has a neighbourhood which eventually lies in the domains `Ωₙ` and such that each `Ωₙ \ S`
-is a null set.
-Let `uₙ` be solutions on `Ωₙ`, with values in `K`, of the Floer equation for `K_{pₙ}` and
-structures `J_{pₙ}(z, uₙ)` tamed by `ω`, with integrable energy densities and energies over `Ωₙ`
-at most `A`, where `pₙ → p₀` and `W` is a neighbourhood of `(p₀, z)` for `z ∈ S \ Z`. Suppose
-that energy at least `δ` concentrates at every point of `Z`, and that off `Z` the `uₙ` converge in
-`C¹` to a `C¹` map `v` with values in `K`: through `e`, and in every chart at a point of `K`. Then
-the energy density of `v` for `K_{p₀}` is integrable over `S \ Z`, and along a subsequence `ψ`
-every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `u_{ψ n}` over
-the part of the disc `B_ε(z)` in its domain converges to `m z` plus the energy of `v` over the
-punctured disc.
-The energy of `v` over `S \ Z` and the masses together are at most `A`. -/
+/-- *The energy of the limit and of the bubbling points, on varying domains.* This is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`
+when each solution $`u_n` lives on its own measurable domain $`\Omega_n`, as when the punctures of
+the domain move with the parameter. Let {lean}`Z` be a finite subset of an open set {lean}`S`, such
+that every point of {lean}`S \ Z` has a neighbourhood which eventually lies in the domains
+$`\Omega_n` and such that each $`\Omega_n \setminus S` is a null set. Let $`u_n` be solutions on
+$`\Omega_n`, with values in {lean}`K`, of the Floer equation for $`K_{p_n}` and structures
+$`J_{p_n}(z, u_n)` tamed by {lean}`ω`, with integrable energy densities and energies over
+$`\Omega_n` at most {lean}`A`, where $`p_n \to p_0` and {lean}`W` is a neighbourhood of $`(p_0, z)`
+for $`z \in S \setminus Z`. Suppose that energy at least {lean}`δ` concentrates at every point of
+{lean}`Z`, and that off {lean}`Z` the $`u_n` converge in $`C^1` to a $`C^1` map {lean}`v` with
+values in {lean}`K`: through {lean}`e`, and in every chart at a point of {lean}`K`. Then the energy
+density of {lean}`v` for $`K_{p_0}` is integrable over {lean}`S \ Z`, and along a subsequence
+$`\psi` every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0`
+the energy of $`u_{\psi n}` over the part of the disc $`B_{\varepsilon}(z)` in its domain converges
+to $`m z` plus the energy of {lean}`v` over the punctured disc. The energy of {lean}`v` over
+{lean}`S \ Z` and the masses together are at most {lean}`A`. -/
 theorem exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_eventually_subset
     (hω : ω.IsNondegenerate) {P : Type*} [UniformSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

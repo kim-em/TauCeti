@@ -9,75 +9,85 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Map
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Product
 public import TauCeti.RingTheory.NovikovModule.Comparison
 import TauCeti.Geometry.Symplectic.Floer.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative PSS comparison for class-indexed counts on capped generators
 
-Fix finitely many orbits for each end of the pair of pants, with capped generators `Pₗ` and
-reference caps `rₗ`, and finitely many critical points for each of three Morse functions, with
-capped generators `Tₗ` and reference generators `sₗ`. Both families are torsors under the period
-group `Γ = PeriodGroup ω c`. Every count is recorded by a generating series in a common class
-group `G` mapping to `Γ` by an area-preserving homomorphism `q`, and enters the completed capped
-modules through the coefficient comparison `q^A ↦ e^(-q A)` of
-`TauCeti.Floer.coefficientComparison`, as in `TauCeti.Geometry.Symplectic.Floer.Cap.Product`:
+Fix finitely many orbits for each end of the pair of pants, with capped generators $`P_l` and
+reference caps $`r_l`, and finitely many critical points for each of three Morse functions, with
+capped generators $`T_l` and reference generators $`s_l`. Both families are torsors under the period
+group $`\Gamma` = {name}`TauCeti.Floer.PeriodGroup` of $`\omega` and $`c`. Every count is recorded
+by a generating series in a common class group $`G` mapping to $`\Gamma` by an area-preserving
+homomorphism $`q`, and enters the completed capped modules through the coefficient comparison
+$`q^A \mapsto e^{-q A}` of {name}`TauCeti.Floer.coefficientComparison`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product`:
 
-* `Qᵢⱼₖ` counts rigid pairs of pants, giving the pair-of-pants product `⋆`;
-* `Mₛₜₗ` counts the rigid three-pointed genus-zero configurations with Morse incidence conditions,
-  giving the Morse quantum product `⋆_M`;
-* `Φₗ` count PSS half-cylinders from critical points to orbits, and `Ψ₀` counts them in the
-  opposite direction;
-* `Kₛₜₗ` counts the rigid members of the comparison family obtained by attaching PSS planes to the
-  three ends of a pair of pants and deforming the Hamiltonian perturbation to zero;
-* `Eₗ` and `Dₗ` count the rigid Morse trajectories and Floer cylinders, giving the differentials;
-* `Y₀` counts the rigid members of the family giving the module homotopy `Φ₀ Ψ₀ ≃ 1`.
+* $`Q_{ijk}` counts rigid pairs of pants, giving the pair-of-pants product $`\star`;
+* $`M_{stl}` counts the rigid three-pointed genus-zero configurations with Morse incidence
+  conditions, giving the Morse quantum product $`\star_M`;
+* $`\Phi_l` count PSS half-cylinders from critical points to orbits, and $`\Psi_0` counts them in
+  the opposite direction;
+* $`K_{stl}` counts the rigid members of the comparison family obtained by attaching PSS planes to
+  the three ends of a pair of pants and deforming the Hamiltonian perturbation to zero;
+* $`E_l` and $`D_l` count the rigid Morse trajectories and Floer cylinders, giving the
+  differentials;
+* $`Y_0` counts the rigid members of the family giving the module homotopy
+  $`\Phi_0 \Psi_0 \simeq 1`.
 
 The ends of the one-dimensional moduli spaces of the comparison family give, class by class, the
 comparison identity
 
-`∑ᵢ ∑ⱼ Φ₁ₛᵢ Φ₂ₜⱼ ∑ₖ Qᵢⱼₖ Ψ₀ₖₗ - Mₛₜₗ = ∑ₘ Kₛₜₘ E₀ₘₗ + ∑ₘ E₁ₛₘ Kₘₜₗ + (-1)^e₁ ∑ₘ E₂ₜₘ Kₛₘₗ`
+$`\sum_i \sum_j \Phi_{1,si} \Phi_{2,tj} \sum_k Q_{ijk} \Psi_{0,kl} - M_{stl} = \sum_m K_{stm} E_{0,ml} + \sum_m E_{1,sm} K_{mtl} + (-1)^{e_1} \sum_m E_{2,tm} K_{sml}`
 
-with `e₁ = n - ν₁(s₁ s)` the cochain degree of the reference generator. This file proves that it
-gives the homotopy `Ψ₀ (Φ₁ a ⋆ Φ₂ b) - a ⋆_M b = E₀ K(a, b) + K(E₁ a, b) + (-1)^e K(a, E₂ b)`
-(`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novikovProductOfMatrix`)
-and, together with the module homotopy, the homotopy between `Φ₁ a ⋆ Φ₂ b` and `Φ₀ (a ⋆_M b)`
-(`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_novikovProductOfMatrix`).
-Under the index conditions of rigid counts, the PSS maps preserve the cochain degree `n - μ` and
+with $`e_1 = n - \nu_1(s_1 s)` the cochain degree of the reference generator. This file proves that
+it gives the homotopy
+$`\Psi_0(\Phi_1 a \star \Phi_2 b) - a \star_M b = E_0 K(a, b) + K(E_1 a, b) + (-1)^e K(a, E_2 b)`
+({forward (full := TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novikovProductOfMatrix)}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novikovProductOfMatrix`)
+and, together with the module homotopy, the homotopy between $`\Phi_1 a \star \Phi_2 b` and
+$`\Phi_0(a \star_M b)`
+({forward (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_novikovProductOfMatrix)}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_novikovProductOfMatrix`).
+Under the index conditions of rigid counts, the PSS maps preserve the cochain degree $`n - \mu` and
 the homotopies lower it by one
-(`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_mem_cochain_gradeBy`), so on cocycles of
-the Morse differentials the two differ by a coboundary of the Floer differential
-(`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries`).
-This is the multiplicativity of the PSS map on capped generators, with the Novikov exponents of
-both sides compared through `q^A ↦ e^(-q A)`. Neither product is defined by transporting the
+({name}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_mem_cochain_gradeBy`), so on cocycles
+of the Morse differentials the two differ by a coboundary of the Floer differential
+({forward (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries)}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries`).
+This is the multiplicativity of the PSS map on capped generators, with the Novikov exponents of both
+sides compared through $`q^A \mapsto e^{-q A}`. Neither product is defined by transporting the
 other.
 
 On cohomology, graded by the cochain degrees, the maps induced by the PSS counts therefore
 intertwine the Morse quantum product with the pair-of-pants product,
-`Φ₀ ([a] ⋆_M [b]) = Φ₁ [a] ⋆ Φ₂ [b]`
-(`cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison`). A module inverse of the
-PSS maps makes them isomorphisms of cohomology (`LinearMap.cohomologyEquiv`) once both composite
-homotopies `ΨΦ ≃ id` and `ΦΨ ≃ id` hold, each obtained from
-`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`.
-The inverse maps are multiplicative too: `g₀ (x ⋆ y) = g₁ x ⋆_M g₂ y` for one-sided inverses `g₁`,
-`g₂` of the input maps and `g₀` of the output map
-(`cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison_of_inverse`, an instance of
-`LinearMap.cohomologyMap_cohomologyProduct_of_leftInverse`). So the PSS maps
-are isomorphisms of the products on cohomology, in both directions, once the comparison identity
-and the module homotopies hold.
+$`\Phi_0([a] \star_M [b]) = \Phi_1 [a] \star \Phi_2 [b]`
+({forward (full := TauCeti.Floer.cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison)}`cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison`).
+A module inverse of the PSS maps makes them isomorphisms of cohomology
+({name}`LinearMap.cohomologyEquiv`) once both composite homotopies
+$`\Psi\Phi \simeq \operatorname{id}` and $`\Phi\Psi \simeq \operatorname{id}` hold, each obtained
+from
+{name}`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`.
+The inverse maps are multiplicative too: $`g_0(x \star y) = g_1 x \star_M g_2 y` for one-sided
+inverses $`g_1`, $`g_2` of the input maps and $`g_0` of the output map
+({forward (full := TauCeti.Floer.cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison_of_inverse)}`cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison_of_inverse`,
+an instance of {name}`LinearMap.cohomologyMap_cohomologyProduct_of_leftInverse`). So the PSS maps
+are isomorphisms of the products on cohomology, in both directions, once the comparison identity and
+the module homotopies hold.
 
 The kernel-level forms of these statements are
-`TauCeti.NovikovModule.kernelMap_kernelProduct_kernelMap_sub_kernelProduct`,
-`TauCeti.NovikovModule.kernelProduct_kernelMap_sub_kernelMap_kernelProduct` and
-`TauCeti.NovikovModule.kernelProduct_kernelMap_sub_kernelMap_kernelProduct_mem_coboundaries`; the
-downstream statement on cohomology is
-`TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct_of_homotopy_inverse`. The
+{name}`TauCeti.NovikovModule.kernelMap_kernelProduct_kernelMap_sub_kernelProduct`,
+{name}`TauCeti.NovikovModule.kernelProduct_kernelMap_sub_kernelMap_kernelProduct` and
+{name}`TauCeti.NovikovModule.kernelProduct_kernelMap_sub_kernelMap_kernelProduct_mem_coboundaries`;
+the downstream statement on cohomology is
+{name}`TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct_of_homotopy_inverse`. The
 count identities, index conditions and potential bounds are the hypotheses the compactified moduli
 spaces are to supply; no moduli space, orientation or count is constructed here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology and the Piunikhin–Salamon–Schwarz isomorphism.
 -/
 
@@ -119,21 +129,21 @@ variable [CommRing R] [Fintype ι₁] [Fintype ι₂] [Fintype ι₀] [Fintype �
   (E₀ : κ₀ → κ₀ → NovikovSeries R G ωG) (n : ℤ)
 
 include hν₁ in
-/-- **Comparison of class-indexed counts through the inverse PSS map.** Let `Q` be the generating
-series of rigid pairs of pants, `M` those of the rigid configurations of the Morse quantum product,
-`Φ₁`, `Φ₂` those of PSS half-cylinders from the input critical points to the input orbits, `Ψ₀`
-those from the output orbits to the output critical points, `K` those of the rigid members of the
-comparison family, and `E₁`, `E₂`, `E₀` those of rigid Morse trajectories, all between reference
-generators and indexed by a common class group `G`. Suppose the series obey the identity
+/-- *Comparison of class-indexed counts through the inverse PSS map.* Let {lean}`Q` be the
+generating series of rigid pairs of pants, {lean}`M` those of the rigid configurations of the Morse
+quantum product, {lean}`Φ₁`, {lean}`Φ₂` those of PSS half-cylinders from the input critical points
+to the input orbits, {lean}`Ψ₀` those from the output orbits to the output critical points,
+{lean}`K` those of the rigid members of the comparison family, and {lean}`E₁`, {lean}`E₂`,
+{lean}`E₀` those of rigid Morse trajectories, all between reference generators and indexed by a
+common class group {lean}`G`. Suppose the series obey the identity
 
-`∑ᵢ ∑ⱼ Φ₁ₛᵢ Φ₂ₜⱼ ∑ₖ Qᵢⱼₖ Ψ₀ₖₗ - Mₛₜₗ =
-  ∑ₘ Kₛₜₘ E₀ₘₗ + ∑ₘ E₁ₛₘ Kₘₜₗ + (-1)^(n - ν₁(s₁ s)) ∑ₘ E₂ₜₘ Kₛₘₗ`
+$`\sum_i \sum_j \Phi_{1,si} \Phi_{2,tj} \sum_k Q_{ijk} \Psi_{0,kl} - M_{stl} = \sum_m K_{stm} E_{0,ml} + \sum_m E_{1,sm} K_{mtl} + (-1)^{n - \nu_1(s_1(s))} \sum_m E_{2,tm} K_{sml}`
 
-in `G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
 moduli spaces of the comparison family. Then on the completed capped modules, with the first Morse
-input graded by the cochain degree `n - ν₁`,
-`Ψ₀ (Φ₁ a ⋆ Φ₂ b) - a ⋆_M b = E₀ K(a, b) + K(E₁ a, b) + (-1)^e K(a, E₂ b)` for every `a` of degree
-`e`. -/
+input graded by the cochain degree $`n - \nu_1`,
+$`\Psi_0(\Phi_1 a \star \Phi_2 b) - a \star_M b = E_0 K(a, b) + K(E_1 a, b) + (-1)^e K(a, E_2 b)`
+for every {lean}`a` of degree {lean}`e`. -/
 theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novikovProductOfMatrix
     (hC : ∀ s t l, ∑ i, ∑ j, Φ₁ s i * Φ₂ t j * ∑ k, Q i j k * Ψ₀ k l - M s t l =
       ∑ m, K s t m * E₀ m l + ∑ m, E₁ s m * K m t l +
@@ -167,20 +177,22 @@ theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novi
     congrArg (coefficientComparison q hq) (hC s t l)
 
 include hν₁ in
-/-- **Multiplicativity of the PSS maps of class-indexed counts up to homotopy.** Under the
-comparison identity of
-`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novikovProductOfMatrix`, let
-`Φ₀` be the generating series of PSS half-cylinders from the output critical points to the output
-orbits, `D₀` those of rigid Floer cylinders of the output, and `Y₀` those of the rigid members of
-the family giving the module homotopy. Suppose that the series obey the identities
+/-- *Multiplicativity of the PSS maps of class-indexed counts up to homotopy.* Under the comparison
+identity of
+{name}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_novikovProductOfMatrix`,
+let {lean}`Φ₀` be the generating series of PSS half-cylinders from the output critical points to the
+output orbits, {lean}`D₀` those of rigid Floer cylinders of the output, and {lean}`Y₀` those of the
+rigid members of the family giving the module homotopy. Suppose that the series obey the identities
 
-`∑ₘ E₀ₗₘ Φ₀ₘₖ = ∑ₘ Φ₀ₗₘ D₀ₘₖ`,  `∑ₗ Ψ₀ₖₗ Φ₀ₗₖ' - [k = k'] = ∑ₘ Y₀ₖₘ D₀ₘₖ' + ∑ₘ D₀ₖₘ Y₀ₘₖ'`
+$`\sum_m E_{0,lm} \Phi_{0,mk} = \sum_m \Phi_{0,lm} D_{0,mk}`,
+$`\sum_l \Psi_{0,kl} \Phi_{0,lk'} - [k = k'] = \sum_m Y_{0,km} D_{0,mk'} + \sum_m D_{0,km} Y_{0,mk'}`
 
-in `G`-indexed series, the counts of the ends of the one-dimensional moduli spaces saying that
-`Φ₀` is a chain map and that `Y₀` is a homotopy between `Φ₀ Ψ₀` and the identity. Then for `a` of
-degree `e`, with `T = Φ₁ a ⋆ Φ₂ b`,
+in {lean}`G`-indexed series, the counts of the ends of the one-dimensional moduli spaces saying that
+{lean}`Φ₀` is a chain map and that {lean}`Y₀` is a homotopy between $`\Phi_0 \Psi_0` and the
+identity. Then for {lean}`a` of degree {lean}`e`, with $`T = \Phi_1 a \star \Phi_2 b`,
 
-`T - Φ₀ (a ⋆_M b) = D₀ (Φ₀ K(a, b) - Y₀ T) + (Φ₀ (K(E₁ a, b) + (-1)^e K(a, E₂ b)) - Y₀ (D₀ T))`. -/
+$`T - \Phi_0(a \star_M b) = D_0(\Phi_0 K(a, b) - Y_0 T) + (\Phi_0(K(E_1 a, b) + (-1)^e K(a, E_2 b)) - Y_0(D_0 T))`.
+-/
 theorem
     novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_novikovProductOfMatrix
     [DecidableEq ι₀] (Φ₀ : κ₀ → ι₀ → NovikovSeries R G ωG)
@@ -247,25 +259,28 @@ theorem
       Matrix.map_mul, Matrix.map_mul, Matrix.map_one _ (map_zero _) (map_one _)] at h
 
 include hν₁ in
-/-- **Multiplicativity of the PSS maps of class-indexed counts on cocycles.** Under the identities
-of
-`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_novikovProductOfMatrix`,
-suppose that the rigid pairs of pants obey the Leibniz identity with the Floer cylinders `D₁`, `D₂`,
-`D₀` of `novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add`, that `Φ₁` and
-`Φ₂` are chain maps, `∑ᵢ Φ₁ₛᵢ D₁ᵢᵢ' = ∑ₛ' E₁ₛₛ' Φ₁ₛ'ᵢ'` and likewise for `Φ₂`, and that every
-counted class satisfies the index condition of its moduli space, relative to the reference
-generators:
+/-- *Multiplicativity of the PSS maps of class-indexed counts on cocycles.* Under the identities of
+{name}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_novikovProductOfMatrix`,
+suppose that the rigid pairs of pants obey the Leibniz identity with the Floer cylinders {lean}`D₁`,
+{lean}`D₂`, {lean}`D₀` of
+{name}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add`, that {lean}`Φ₁` and
+{lean}`Φ₂` are chain maps, $`\sum_i \Phi_{1,si} D_{1,ii'} = \sum_{s'} E_{1,ss'} \Phi_{1,s'i'}` and
+likewise for {lean}`Φ₂`, and that every counted class satisfies the index condition of its moduli
+space, relative to the reference generators:
 
-* `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n` for the pairs of pants `Q`;
-* `μ(r) - 2 c₁(A) = ν(s)` for the PSS maps `Φ₁`, `Φ₂`, `Φ₀`, which preserve the cochain degree;
-* `μ₀(r₀ k') - 2 c₁(A) = μ₀(r₀ k) + 1` for the homotopy `Y₀`, which lowers it by one;
-* `ν₀(s₀) - 2 c₁(A) = ν₁(s₁) + ν₂(s₂) - n + 1` for the comparison family `K`, whose rigid members
-  have Fredholm index `-1` at a fixed parameter, so that `K` lowers the cochain degree by one.
+* $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n` for the pairs of pants {lean}`Q`;
+* $`\mu(r) - 2 c_1(A) = \nu(s)` for the PSS maps {lean}`Φ₁`, {lean}`Φ₂`, {lean}`Φ₀`, which preserve
+  the cochain degree;
+* $`\mu_0(r_0 k') - 2 c_1(A) = \mu_0(r_0 k) + 1` for the homotopy {lean}`Y₀`, which lowers it by
+  one;
+* $`\nu_0(s_0) - 2 c_1(A) = \nu_1(s_1) + \nu_2(s_2) - n + 1` for the comparison family {lean}`K`,
+  whose rigid members have Fredholm index $`-1` at a fixed parameter, so that {lean}`K` lowers the
+  cochain degree by one.
 
-Then for cocycles `a` and `b` of the Morse differentials, of cochain degrees `e` and `f`, the
-difference `Φ₁ a ⋆ Φ₂ b - Φ₀ (a ⋆_M b)` is a coboundary of the Floer differential in cochain degree
-`e + f`. The differentials are the ground-ring linear maps of the trajectory and cylinder counts,
-for any potential bounds of their kernels. -/
+Then for cocycles {lean}`a` and {lean}`b` of the Morse differentials, of cochain degrees {lean}`e`
+and {lean}`f`, the difference $`\Phi_1 a \star \Phi_2 b - \Phi_0(a \star_M b)` is a coboundary of
+the Floer differential in cochain degree $`e + f`. The differentials are the ground-ring linear maps
+of the trajectory and cylinder counts, for any potential bounds of their kernels. -/
 theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries
     [DecidableEq ι₀] (Φ₀ : κ₀ → ι₀ → NovikovSeries R G ωG)
     (D₀ Y₀ : ι₀ → ι₀ → NovikovSeries R G ωG) (D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
@@ -477,14 +492,16 @@ variable [CommRing R] [Fintype ι₁] [Fintype ι₂] [Fintype ι₀] [Fintype �
         (kernelMap hη₀ (mapKernelOfMatrix_mem hG₀ s₀ s₀ _) a)}
 
 include hμ₁ hμ₂ hμ₀ hν₁ hν₂ hν₀ in
-/-- **Multiplicativity of the PSS maps of class-indexed counts on cohomology.** Let the
-pair-of-pants counts `Q` and the Morse quantum counts `M`, as ground-ring bilinear maps for any
+/-- *Multiplicativity of the PSS maps of class-indexed counts on cohomology.* Let the pair-of-pants
+counts {lean}`Q` and the Morse quantum counts {lean}`M`, as ground-ring bilinear maps for any
 potential bounds of their kernels, induce products of cochain degree zero on the cohomology of the
-Floer and Morse differentials, graded by the cochain degrees `n - μ` and `n - ν`, and let the PSS
-counts `Φ₁`, `Φ₂`, `Φ₀` induce maps on cohomology. Under the identities and index conditions of
-`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries`, which
-include the comparison family `K` and the module homotopy `Y₀` between `Φ₀ Ψ₀` and the identity,
-the maps induced on cohomology intertwine the products: `Φ₀ ([a] ⋆_M [b]) = Φ₁ [a] ⋆ Φ₂ [b]`. -/
+Floer and Morse differentials, graded by the cochain degrees $`n - \mu` and $`n - \nu`, and let the
+PSS counts {lean}`Φ₁`, {lean}`Φ₂`, {lean}`Φ₀` induce maps on cohomology. Under the identities and
+index conditions of
+{name}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries`, which
+include the comparison family {lean}`K` and the module homotopy {lean}`Y₀` between $`\Phi_0 \Psi_0`
+and the identity, the maps induced on cohomology intertwine the products:
+$`\Phi_0([a] \star_M [b]) = \Phi_1 [a] \star \Phi_2 [b]`. -/
 theorem cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison
     (hQ : ∀ i j k, ∀ A ∈ (Q i j k).support,
       μ₀ ⟨k, r₀ k⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩ + μ₂ ⟨j, r₂ j⟩ - n)
@@ -570,17 +587,18 @@ variable {g₁ : NovikovModule R F₁ →ₗ[R] NovikovModule R G₁}
 
 variable (hφ₁deg hφ₁D hφ₂deg hφ₂D hφ₀deg hφ₀D hfg₁ hfg₂ hgf₀) in
 include hμ₁ hμ₂ hμ₀ hν₁ hν₂ hν₀ hφ₁deg hφ₁D hφ₂deg hφ₂D hφ₀deg hφ₀D hfg₁ hfg₂ hgf₀ in
-/-- **The inverses of the PSS maps of class-indexed counts are multiplicative on cohomology.**
-Under the hypotheses of `cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison`, let
-`g₁` and `g₂` be right inverses of the PSS maps `Φ₁` and `Φ₂` on the cohomology of the Floer inputs,
-and `g₀` a left inverse of `Φ₀` on the cohomology of the Morse output, in the sense that `Φ₁ g₁`,
-`Φ₂ g₂` and `g₀ Φ₀` are the identity up to coboundaries on cocycles. The module inverses of the PSS
-maps are such, through the module homotopies of
-`novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`. Then the maps
-they induce on cohomology intertwine the products: `g₀ (x ⋆ y) = g₁ x ⋆_M g₂ y` for Floer classes
-`x` and `y`. Together with `LinearMap.cohomologyEquiv`, which makes a PSS map with a homotopy
-inverse an isomorphism of cohomology, this says that the PSS isomorphisms are isomorphisms of
-the products in both directions. -/
+/-- *The inverses of the PSS maps of class-indexed counts are multiplicative on cohomology.* Under
+the hypotheses of {name}`cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison`, let
+{lean}`g₁` and {lean}`g₂` be right inverses of the PSS maps {lean}`Φ₁` and {lean}`Φ₂` on the
+cohomology of the Floer inputs, and {lean}`g₀` a left inverse of {lean}`Φ₀` on the cohomology of the
+Morse output, in the sense that $`\Phi_1 g_1`, $`\Phi_2 g_2` and $`g_0 \Phi_0` are the identity up
+to coboundaries on cocycles. The module inverses of the PSS maps are such, through the module
+homotopies of
+{name}`novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`. Then the
+maps they induce on cohomology intertwine the products: $`g_0(x \star y) = g_1 x \star_M g_2 y` for
+Floer classes {lean}`x` and {lean}`y`. Together with {name}`LinearMap.cohomologyEquiv`, which makes
+a PSS map with a homotopy inverse an isomorphism of cohomology, this says that the PSS isomorphisms
+are isomorphisms of the products in both directions. -/
 theorem cohomologyMap_cohomologyProduct_kernelProduct_coefficientComparison_of_inverse
     (hQ : ∀ i j k, ∀ A ∈ (Q i j k).support,
       μ₀ ⟨k, r₀ k⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩ + μ₂ ⟨j, r₂ j⟩ - n)

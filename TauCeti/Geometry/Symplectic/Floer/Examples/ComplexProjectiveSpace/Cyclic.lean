@@ -7,50 +7,56 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Examples.ComplexProjectiveSpace.CappedOrbit
 public import TauCeti.RingTheory.NovikovModule.Specialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic Floer complex of a small Morse Hamiltonian on complex projective space
 
-Let `CPⁿ⁺¹` carry its Fubini–Study form, let `f` be its moment function with pairwise distinct
-weights (`TauCeti.ComplexProjectiveSpace.momentFunction`), let `c` be the first Chern number of the
-Fubini–Study form on `H₂(CPⁿ⁺¹; ℤ)`, and let `ε > 0` be small. The contractible `1`-periodic orbits
-of `ε f` are the constant loops at the `n + 2` critical points of `f`
-(`TauCeti.Floer.exists_pos_forall_encard_contractiblePeriodicSolutions_momentFunction`). The
-critical points have even Morse indices, the constant orbit at a critical point of index `j` has
-grading `j - (n + 1)`, and recapping by a class `B` of the period group raises the grading by
-`2 c₁(B)`, a multiple of `2 (n + 2)`
-(`TauCeti.Floer.CappedOrbit.grading_vadd_modEq_projectiveSpace`). So every capped orbit has a
-grading of the parity of `n + 1`
-(`TauCeti.Floer.exists_pos_forall_even_grading_add_momentFunction`).
+Let $`\mathrm{CP}^{n+1}` carry its Fubini–Study form, let $`f` be its moment function with pairwise
+distinct weights ({name}`TauCeti.ComplexProjectiveSpace.momentFunction`), let $`c` be the first
+Chern number of the Fubini–Study form on $`H_2(\mathrm{CP}^{n+1}; \mathbb{Z})`, and let
+$`\varepsilon > 0` be small. The contractible $`1`-periodic orbits of $`\varepsilon f` are the
+constant loops at the $`n + 2` critical points of $`f`
+({name}`TauCeti.Floer.exists_pos_forall_encard_contractiblePeriodicSolutions_momentFunction`). The
+critical points have even Morse indices, the constant orbit at a critical point of index $`j` has
+grading $`j - (n + 1)`, and recapping by a class $`B` of the period group raises the grading by
+$`2 c_1(B)`, a multiple of $`2(n + 2)`
+({name}`TauCeti.Floer.CappedOrbit.grading_vadd_modEq_projectiveSpace`). So every capped orbit has a
+grading of the parity of $`n + 1`
+({name}`TauCeti.Floer.exists_pos_forall_even_grading_add_momentFunction`).
 
-Consequently every map between the capped generators that raises the cochain degree `n + 1 - μ` by
-an odd integer vanishes (`TauCeti.Floer.exists_pos_forall_eq_zero_of_odd_momentFunction`). This
-applies to every Laurent kernel of odd degree (`TauCeti.NovikovModule.IsLaurentKernel`) of the
-finite Laurent model: the Floer differential, of degree `1`, and the homotopy of degree `-1` on the
-Floer complex in its comparison with the Morse complex are zero, whatever the moduli spaces count.
+Consequently every map between the capped generators that raises the cochain degree $`n + 1 - \mu`
+by an odd integer vanishes
+({forward}`TauCeti.Floer.exists_pos_forall_eq_zero_of_odd_momentFunction`). This applies to every
+Laurent kernel of odd degree ({name}`TauCeti.NovikovModule.IsLaurentKernel`) of the finite Laurent
+model: the Floer differential, of degree $`1`, and the homotopy of degree $`-1` on the Floer complex
+in its comparison with the Morse complex are zero, whatever the moduli spaces count.
 
-The specialization `t ↦ 1` of a Laurent differential is the cyclic complex
-(`TauCeti.NovikovModule.cyclicComplex`), with one generator for each orbit, graded by the cochain
-degree modulo `2 (n + 2)`. It has zero differential, so its homology has total rank the number of
-orbits, `n + 2`, over every nontrivial commutative ring
-(`TauCeti.Floer.exists_pos_forall_sum_finrank_homology_cyclicComplex_momentFunction`). This is the
-total Betti number of `CPⁿ⁺¹`, so here the chain-rank bound
-`TauCeti.NovikovModule.sum_finrank_homology_cyclicComplex_le_card` for the number of orbits is an
-equality.
+The specialization $`t \mapsto 1` of a Laurent differential is the cyclic complex
+({name}`TauCeti.NovikovModule.cyclicComplex`), with one generator for each orbit, graded by the
+cochain degree modulo $`2(n + 2)`. It has zero differential, so its homology has total rank the
+number of orbits, $`n + 2`, over every nontrivial commutative ring
+({forward}`TauCeti.Floer.exists_pos_forall_sum_finrank_homology_cyclicComplex_momentFunction`). This
+is the total Betti number of $`\mathrm{CP}^{n+1}`, so here the chain-rank bound
+{name}`TauCeti.NovikovModule.sum_finrank_homology_cyclicComplex_le_card` for the number of orbits is
+an equality.
 
 ## Main results
 
-* `TauCeti.Floer.exists_pos_forall_eq_zero_of_odd_momentFunction`: for small `ε > 0`, every map of
-  odd degree between the capped orbits of `ε f` vanishes.
-* `TauCeti.Floer.exists_pos_forall_sum_finrank_homology_cyclicComplex_momentFunction`: for small
-  `ε > 0`, the cyclic complex of every Laurent differential on the capped orbits of `ε f` has
-  homology of total rank `n + 2`.
+* {forward}`TauCeti.Floer.exists_pos_forall_eq_zero_of_odd_momentFunction`: for small
+  $`\varepsilon > 0`, every map of odd degree between the capped orbits of $`\varepsilon f`
+  vanishes.
+* {forward}`TauCeti.Floer.exists_pos_forall_sum_finrank_homology_cyclicComplex_momentFunction`: for
+  small $`\varepsilon > 0`, the cyclic complex of every Laurent differential on the capped orbits of
+  $`\varepsilon f` has homology of total rank $`n + 2`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Floer complex of a small Morse Hamiltonian).
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Floer complex of a small Morse Hamiltonian).
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524 (the cyclic grading on monotone manifolds).
 -/
 
@@ -71,7 +77,7 @@ variable {n : ℕ} {w : Fin (n + 2) → ℝ}
   (hc : ∀ y a, c (hurewiczIntHom (ComplexProjectiveSpace (n + 1)) y 1 a) =
     isSymplectic_fubiniStudyForm.isNondegenerate.firstChernHom y a)
 
-/-- The cochain degree `n + 1 - μ` of a grading `μ` with `μ + n + 1` even is even. -/
+/-- The cochain degree $`n + 1 - \mu` of a grading {lean}`μ` with $`\mu + n + 1` even is even. -/
 private theorem intCast_sub_eq_zero {μ : ℤ} (h : Even (μ + (n + 1))) :
     ((((n : ℤ) + 1) - μ : ℤ) : ZMod 2) = 0 := by
   rw [ZMod.intCast_eq_zero_iff_even, Int.even_sub]
@@ -79,13 +85,15 @@ private theorem intCast_sub_eq_zero {μ : ℤ} (h : Even (μ + (n + 1))) :
   exact h.symm
 
 include hc in
-/-- **Maps of odd degree between the capped orbits on `CPⁿ⁺¹` vanish.** For pairwise distinct
-weights `w`, there is `ε₀ > 0` such that for `0 < ε ≤ ε₀` and Hamiltonian vector fields `X t` of
-the autonomous Hamiltonian `Ham t = ε • momentFunction w`, every function `m` on pairs of capped
-orbits of `X` that is nonzero only where it raises the cochain degree `n + 1 - μ` by an odd integer
-`k` vanishes. Every Laurent kernel of degree `k` has this property
-(`TauCeti.NovikovModule.IsLaurentKernel.degree_eq`): so the Floer differential of the finite
-Laurent model, of degree `1`, and the homotopy of degree `-1` on the Floer complex in its
+/-- *Maps of odd degree between the capped orbits on $`\mathrm{CP}^{n+1}` vanish.* For pairwise
+distinct weights {lean}`w`, there is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` and Hamiltonian vector fields $`X(t)` of the autonomous
+Hamiltonian $`\operatorname{Ham}(t) = \varepsilon \cdot \operatorname{momentFunction}(w)` (with
+{name (full := TauCeti.ComplexProjectiveSpace.momentFunction)}`momentFunction`), every function $`m`
+on pairs of capped orbits of $`X` that is nonzero only where it raises the cochain degree
+$`n + 1 - \mu` by an odd integer $`k` vanishes. Every Laurent kernel of degree $`k` has this
+property ({name}`TauCeti.NovikovModule.IsLaurentKernel.degree_eq`): so the Floer differential of the
+finite Laurent model, of degree $`1`, and the homotopy of degree $`-1` on the Floer complex in its
 comparison with the Morse complex are zero. -/
 theorem exists_pos_forall_eq_zero_of_odd_momentFunction (hw : Injective w) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
@@ -116,14 +124,16 @@ theorem exists_pos_forall_eq_zero_of_odd_momentFunction (hw : Injective w) :
   omega
 
 include hc in
-/-- **The cyclic Floer complex of a small Morse Hamiltonian on `CPⁿ⁺¹`.** For pairwise distinct
-weights `w`, there is `ε₀ > 0` such that for `0 < ε ≤ ε₀` and Hamiltonian vector fields `X t` of
-the autonomous Hamiltonian `Ham t = ε • momentFunction w` the following holds. Grade the capped
-orbits of `X` by the cochain degree `d = n + 1 - μ` read modulo `2 (n + 2)`, which recapping
-preserves (`TauCeti.Floer.CappedOrbit.grading_vadd_modEq_projectiveSpace`). Then over every
-nontrivial commutative ring, the homology of the cyclic complex of every Laurent differential on
-the capped orbits has total rank `n + 2`, the number of orbits, because all the cochain degrees
-are even and so the differential vanishes. -/
+/-- *The cyclic Floer complex of a small Morse Hamiltonian on $`\mathrm{CP}^{n+1}`.* For pairwise
+distinct weights {lean}`w`, there is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` and Hamiltonian vector fields $`X(t)` of the autonomous
+Hamiltonian $`\operatorname{Ham}(t) = \varepsilon \cdot \operatorname{momentFunction}(w)` (with
+{name (full := TauCeti.ComplexProjectiveSpace.momentFunction)}`momentFunction`) the following holds.
+Grade the capped orbits of $`X` by the cochain degree $`d = n + 1 - \mu` read modulo $`2(n + 2)`,
+which recapping preserves ({name}`TauCeti.Floer.CappedOrbit.grading_vadd_modEq_projectiveSpace`).
+Then over every nontrivial commutative ring, the homology of the cyclic complex of every Laurent
+differential on the capped orbits has total rank $`n + 2`, the number of orbits, because all the
+cochain degrees are even and so the differential vanishes. -/
 theorem exists_pos_forall_sum_finrank_homology_cyclicComplex_momentFunction (hw : Injective w) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
       ∀ {X : ℝ → (x : ComplexProjectiveSpace (n + 1)) → TangentSpace 𝓘(ℝ, Fin (n + 1) → ℂ) x}

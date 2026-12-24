@@ -8,26 +8,30 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Linearization.Basic
 public import TauCeti.Geometry.Symplectic.Prod.Hamiltonian
 import Mathlib.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator of split Floer data
 
-Let `(V₁, ω₁)` and `(V₂, ω₂)` be finite-dimensional symplectic inner product spaces, and let
-`(J₁, K_{s,1}, K_{t,1})` and `(J₂, K_{s,2}, K_{t,2})` be Floer data on them, with maps
-`u₁ : ℝ × ℝ → V₁` and `u₂ : ℝ × ℝ → V₂`. On the Euclidean direct sum `WithLp 2 (V₁ × V₂)` with
-the direct-sum form `ω₁ ⊕ ω₂` (`TauCeti.SymplecticForm.prodL2`), the *split* Floer data are the
-block-sum structures `J(z, p) = J₁(z, p₁) ⊕ J₂(z, p₂)` and the split Hamiltonians
-`K(z, p) = K₁(z, p₁) + K₂(z, p₂)`, along the map `u = (u₁, u₂)`. This file proves that the
+Let $`(V_1, \omega_1)` and $`(V_2, \omega_2)` be finite-dimensional symplectic inner product spaces,
+and let $`(J_1, K_{s,1}, K_{t,1})` and $`(J_2, K_{s,2}, K_{t,2})` be Floer data on them, with maps
+$`u_1 : \mathbb{R} \times \mathbb{R} \to V_1` and $`u_2 : \mathbb{R} \times \mathbb{R} \to V_2`. On
+the Euclidean direct sum {forward_lean}`WithLp 2 (V₁ × V₂)` with the direct-sum form
+$`\omega_1 \oplus \omega_2` ({name}`TauCeti.SymplecticForm.prodL2`), the _split_ Floer data are the
+block-sum structures $`J(z, p) = J_1(z, p_1) \oplus J_2(z, p_2)` and the split Hamiltonians
+$`K(z, p) = K_1(z, p_1) + K_2(z, p_2)`, along the map $`u = (u_1, u_2)`. This file proves that the
 zeroth-order part of the linearized Floer operator of split data is the block sum of the
 zeroth-order parts of the two factors
-(`TauCeti.SymplecticForm.floerLinearizationCoeff_prodL2`), at a point where the data and the maps
-are regular enough for every derivative in it to be the derivative of the factors. So the
+({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_prodL2`), at a point where the data and
+the maps are regular enough for every derivative in it to be the derivative of the factors. So the
 linearized Floer operator of split data is the direct sum of the linearized operators of the
 factors.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, Section 3.1, on the linearized operator, and Appendix C.1, on the
   direct-sum property of the index of real Cauchy–Riemann operators.
 -/
@@ -41,12 +45,13 @@ namespace TauCeti.SymplecticForm
 variable {V₁ V₂ : Type*} [NormedAddCommGroup V₁] [InnerProductSpace ℝ V₁] [FiniteDimensional ℝ V₁]
   [NormedAddCommGroup V₂] [InnerProductSpace ℝ V₂] [FiniteDimensional ℝ V₂]
 
-/-- **The zeroth-order part of the linearized Floer operator of split data is the block sum.**
-For the direct-sum form `ω₁ ⊕ ω₂` on `WithLp 2 (V₁ × V₂)`, the block-sum structures
-`J₁ ⊕ J₂`, the split Hamiltonians `K₁ + K₂` and the map `u = (u₁, u₂)`, the zeroth-order part of
-the linearized Floer operator at `z` is the block sum of those of the two factors, when at `z` the
-maps `uᵢ` and the structures `Jᵢ(z, ·)` at `uᵢ(z)` are differentiable and the Hamiltonians
-`K_{s,i}(z, ·)`, `K_{t,i}(z, ·)` are `C²` near `uᵢ(z)`. -/
+/-- *The zeroth-order part of the linearized Floer operator of split data is the block sum.* For the
+direct-sum form $`\omega_1 \oplus \omega_2` on {lean}`WithLp 2 (V₁ × V₂)`, the block-sum structures
+$`J_1 \oplus J_2`, the split Hamiltonians $`K_1 + K_2` and the map $`u = (u_1, u_2)`, the
+zeroth-order part of the linearized Floer operator at {lean}`z` is the block sum of those of the two
+factors, when at {lean}`z` the maps $`u_i` and the structures $`J_i(z, \cdot)` at $`u_i(z)` are
+differentiable and the Hamiltonians $`K_{s,i}(z, \cdot)`, $`K_{t,i}(z, \cdot)` are $`C^2` near
+$`u_i(z)`. -/
 theorem floerLinearizationCoeff_prodL2 (ω₁ : SymplecticForm V₁) (ω₂ : SymplecticForm V₂)
     {J₁ : ℝ × ℝ → V₁ → V₁ →L[ℝ] V₁} {J₂ : ℝ × ℝ → V₂ → V₂ →L[ℝ] V₂}
     {Ks₁ Kt₁ : ℝ × ℝ → V₁ → ℝ} {Ks₂ Kt₂ : ℝ × ℝ → V₂ → ℝ} {u₁ : ℝ × ℝ → V₁}

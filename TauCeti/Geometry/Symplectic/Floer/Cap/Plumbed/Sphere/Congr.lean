@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing caps along equal maps of a plumbed sphere
 
-Gluing cap classes along the seamed four-holed sphere of a map `u` of a plumbed four-punctured
-sphere (`TauCeti.Floer.plumbedSphereHomLeft`, `TauCeti.Floer.plumbedSphereHomRight`) takes the
-continuity of `u` and the convergence of its loops along the four ends as arguments, and the
-seams through which the cap classes are moved depend on them. This file records that two equal maps
-give the same glued cap class, whatever the proofs of these hypotheses, so that a map written in
-two ways (for instance `u ∘ Φ` for a flow `Φ` that is the identity) can be compared.
+Gluing cap classes along the seamed four-holed sphere of a map $`u` of a plumbed four-punctured
+sphere ({name}`TauCeti.Floer.plumbedSphereHomLeft`, {name}`TauCeti.Floer.plumbedSphereHomRight`)
+takes the continuity of $`u` and the convergence of its loops along the four ends as arguments, and
+the seams through which the cap classes are moved depend on them. This file records that two equal
+maps give the same glued cap class, whatever the proofs of these hypotheses, so that a map written
+in two ways (for instance $`u \circ \Phi` for a flow $`\Phi` that is the identity) can be compared.
 
 ## Main results
 
-* `TauCeti.Floer.SphericalCapClass.glue₃_plumbedSphereHomLeft_congr`,
-  `TauCeti.Floer.SphericalCapClass.glue₃_plumbedSphereHomRight_congr`: gluing caps along the
-  seamed four-holed spheres of two equal maps of the plumbed sphere gives the same cap class.
+* {forward}`TauCeti.Floer.SphericalCapClass.glue₃_plumbedSphereHomLeft_congr`,
+  {forward}`TauCeti.Floer.SphericalCapClass.glue₃_plumbedSphereHomRight_congr`: gluing caps along
+  the seamed four-holed spheres of two equal maps of the plumbed sphere gives the same cap class.
 -/
 
 public section
@@ -44,8 +47,8 @@ variable {X : Type} [TopologicalSpace X] {L : ℝ} (hL : 4 < L)
     (TopCat.of X) →+ ℤ}
   {y₁ y₂ y₃ y : X} {γ₁ : Path y₁ y₁} {γ₂ : Path y₂ y₂} {γ₃ : Path y₃ y₃} {γ : Path y y}
 
-/-- **Gluing caps along the seamed four-holed spheres of two equal maps of the sphere plumbed at
-the input `0` gives the same cap**, whatever the proofs of the hypotheses on the maps. -/
+/-- *Gluing caps along the seamed four-holed spheres of two equal maps of the sphere plumbed at
+the input $`0` gives the same cap*, whatever the proofs of the hypotheses on the maps. -/
 theorem glue₃_plumbedSphereHomLeft_congr {v w : ℝ × ℝ → X} (h : v = w)
     (hv : ContinuousOn v {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -85,8 +88,8 @@ theorem glue₃_plumbedSphereHomLeft_congr {v w : ℝ × ℝ → X} (h : v = w)
   -- the remaining hypotheses are propositions, equal by proof irrelevance
   rfl
 
-/-- **Gluing caps along the seamed four-holed spheres of two equal maps of the sphere plumbed at
-the input `1` gives the same cap**, whatever the proofs of the hypotheses on the maps. -/
+/-- *Gluing caps along the seamed four-holed spheres of two equal maps of the sphere plumbed at
+the input $`1` gives the same cap*, whatever the proofs of the hypotheses on the maps. -/
 theorem glue₃_plumbedSphereHomRight_congr {v w : ℝ × ℝ → X} (h : v = w)
     (hv : ContinuousOn v {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧

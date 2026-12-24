@@ -15,141 +15,156 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer solutions in a chart of a manifold
 
-Let `ω` be a nondegenerate two-form on a manifold `M` with finite-dimensional model space `E`,
-such as a closed symplectic manifold, and let `u : ℝ × ℝ → M` solve the Floer equation
-`(du - X_K)^{0,1} = 0` for a perturbation `K = K_s ds + K_t dt` and domain-dependent almost
-complex structures `J(z, x)` on the tangent spaces of `M`. Gromov–Floer compactness for such a
-target is local in the target: where the derivatives of a sequence of solutions are bounded, small
-pieces of the solutions stay in a single chart, and there they solve a coordinate Floer equation
-to which the compactness theorem of `TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`
-applies. The Floer equation read in the chart at a point `α` is
-`TauCeti.Geometry.Symplectic.Floer.Chart`: a solution `u` with values in the chart source has a
-coordinate expression `v = extChartAt I α ∘ u` solving `∂ₜv - X_{K_t} = J (∂ₛv - X_{K_s})`, with
-`J` and the Hamiltonian vector fields read in the chart (in the namespace `TauCeti.SmoothTwoForm`,
-`isComplexLinearMap_perturbedMFDeriv_iff_fderiv_extChartAt_comp_stdComplexLineImag_sub`). This file
-proves the compactness theorem for solutions with values in one chart, both for a chart of the
-atlas, which needs no closedness of `ω` and no inner product on `E`, and for a symplectic chart.
+Let $`\omega` be a nondegenerate two-form on a manifold $`M` with finite-dimensional model space
+$`E`, such as a closed symplectic manifold, and let $`u : \mathbb{R} \times \mathbb{R} \to M` solve
+the Floer equation $`(du - X_K)^{0,1} = 0` for a perturbation $`K = K_s ds + K_t dt` and
+domain-dependent almost complex structures $`J(z, x)` on the tangent spaces of $`M`. Gromov–Floer
+compactness for such a target is local in the target: where the derivatives of a sequence of
+solutions are bounded, small pieces of the solutions stay in a single chart, and there they solve a
+coordinate Floer equation to which the compactness theorem of
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic` applies. The Floer equation read in
+the chart at a point $`\alpha` is {module}`TauCeti.Geometry.Symplectic.Floer.Chart`: a solution $`u`
+with values in the chart source has a coordinate expression
+$`v = \operatorname{extChartAt}(I, \alpha) \circ u` solving
+$`\partial_t v - X_{K_t} = J (\partial_s v - X_{K_s})`, with $`J` and the Hamiltonian vector fields
+read in the chart (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_iff_fderiv_extChartAt_comp_stdComplexLineImag_sub)}`isComplexLinearMap_perturbedMFDeriv_iff_fderiv_extChartAt_comp_stdComplexLineImag_sub`).
+This file proves the compactness theorem for solutions with values in one chart, both for a chart of
+the atlas, which needs no closedness of $`\omega` and no inner product on $`E`, and for a symplectic
+chart.
 
 ## Charts of the atlas
 
-* The Floer energy density of a solution `u` is `ω(a, J a)` read in the chart, for the chart
-  coordinate `a = ∂ₛv - X_{K_s}` of `∂ₛu - X_{K_s}`
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_eq_inChartAt`).
-* The energy density of a solution is nonnegative where `J` is tamed by `ω`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_nonneg_of_tames_inChartAt`). A `Cⁿ`
-  solution, `n ≠ 0`, on an open set with values in the chart source has a `Cⁿ` coordinate
-  expression solving the coordinate Floer equation for the Hamiltonian one-form read in the chart
-  (`TauCeti.SmoothTwoForm.contDiffOn_extChartAt_comp_and_fderiv_stdComplexLineImag_sub`, in
-  `TauCeti.Geometry.Symplectic.Floer.Chart`).
-* In the chart, `ω(·, J ·)` is a continuous family of bilinear forms on `E`, positive when `J` is
-  tamed by `ω`, hence uniformly coercive and bounded on a compact window: `c ‖ξ‖² ≤ ω(a, J a) ≤
-  C ‖ξ‖²` for tangent vectors `a` with tangent coordinate `ξ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq`).
-  So the intrinsic Floer energy density `ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})` controls `‖∂ₛv‖²` up to
-  an additive constant
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`).
-  Conversely, `‖∂ₛv‖²` controls the energy density up to constants, without taming
-  (`TauCeti.SmoothTwoForm.exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq`).
-  Both comparisons hold with constants uniform over a compact window of parameters, for families
-  of data continuous jointly in the parameter. With the coordinate Floer equation for `∂ₜv`, a
-  bound on the energy density bounds the whole derivative of `v`, uniformly over a compact window
+* The Floer energy density of a solution $`u` is $`\omega(a, J a)` read in the chart, for the chart
+  coordinate $`a = \partial_s v - X_{K_s}` of $`\partial_s u - X_{K_s}`
+  ({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_eq_inChartAt`).
+* The energy density of a solution is nonnegative where $`J` is tamed by $`\omega`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_nonneg_of_tames_inChartAt`). A
+  $`C^n` solution, $`n \ne 0`, on an open set with values in the chart source has a $`C^n`
+  coordinate expression solving the coordinate Floer equation for the Hamiltonian one-form read in
+  the chart
+  ({name}`TauCeti.SmoothTwoForm.contDiffOn_extChartAt_comp_and_fderiv_stdComplexLineImag_sub`, in
+  {module}`TauCeti.Geometry.Symplectic.Floer.Chart`).
+* In the chart, $`\omega(\cdot, J \cdot)` is a continuous family of bilinear forms on $`E`, positive
+  when $`J` is tamed by $`\omega`, hence uniformly coercive and bounded on a compact window:
+  $`c \|\xi\|^2 \le \omega(a, J a) \le C \|\xi\|^2` for tangent vectors $`a` with tangent coordinate
+  $`\xi`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq`).
+  So the intrinsic Floer energy density $`\omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`
+  controls $`\|\partial_s v\|^2` up to an additive constant
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`).
+  Conversely, $`\|\partial_s v\|^2` controls the energy density up to constants, without taming
+  ({forward}`TauCeti.SmoothTwoForm.exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq`).
+  Both comparisons hold with constants uniform over a compact window of parameters, for families of
+  data continuous jointly in the parameter. With the coordinate Floer equation for $`\partial_t v`,
+  a bound on the energy density bounds the whole derivative of $`v`, uniformly over a compact window
   of parameters
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`),
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`),
   and for a single datum as its one-point case
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le`).
-* **Compactness in a chart** (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset`):
-  a sequence of `C³` solutions with values in the chart source, chart coordinates in a compact set
-  `K` and bounded Floer energy has a subsequence whose coordinate expressions converge locally
-  uniformly off a finite set `Z` of bubbling points, with derivatives bounded on compact subsets
-  of the complement and Floer energy at least a fixed `δ > 0` concentrating at each point of `Z`.
-  The solutions themselves converge pointwise off `Z` in `M`.
-* **The energy over a window** (in the namespace `TauCeti.SmoothTwoForm`,
-  `integrableOn_and_setIntegral_floerEnergyDensity_le`): a bound on the energy over an open set
-  `S` bounds the Bochner integral of a nonnegative energy density over every measurable `Ω ⊆ S`,
-  which is the form of an energy bound the compactness theorems take. Conversely, for solutions
-  of the Floer equation for tamed structures,
-  `IsNondegenerate.floerEnergyDensity_nonneg_and_nonneg_and_lintegral_le` turns such a bound over
-  a measurable set into nonnegativity of the densities and a bound on the energy measure.
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le`).
+* *Compactness in a chart* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset`):
+  a sequence of $`C^3` solutions with values in the chart source, chart coordinates in a compact set
+  $`K` and bounded Floer energy has a subsequence whose coordinate expressions converge locally
+  uniformly off a finite set $`Z` of bubbling points, with derivatives bounded on compact subsets of
+  the complement and Floer energy at least a fixed $`\delta > 0` concentrating at each point of
+  $`Z`. The solutions themselves converge pointwise off $`Z` in $`M`.
+* *The energy over a window* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.integrableOn_and_setIntegral_floerEnergyDensity_le)}`integrableOn_and_setIntegral_floerEnergyDensity_le`):
+  a bound on the energy over an open set $`S` bounds the Bochner integral of a nonnegative energy
+  density over every measurable $`\Omega \subseteq S`, which is the form of an energy bound the
+  compactness theorems take. Conversely, for solutions of the Floer equation for tamed structures,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_nonneg_and_nonneg_and_lintegral_le)}`IsNondegenerate.floerEnergyDensity_nonneg_and_nonneg_and_lintegral_le`
+  turns such a bound over a measurable set into nonnegativity of the densities and a bound on the
+  energy measure.
 
 The coordinate compactness theorem for a finite-dimensional normed target (in the namespace
-`TauCeti.Floer`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional`)
-applies to the chart coordinates; so no inner product on `E` is needed. The conclusions are stated
+TauCeti.Floer,
+{name (full := TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional`)
+applies to the chart coordinates; so no inner product on $`E` is needed. The conclusions are stated
 in the chart coordinates, where locally uniform convergence and bounds on derivatives have a meaning
-without a metric on `M`. Covering a domain by such chart pieces, the bubbles at the points of `Z`
+without a metric on $`M`. Covering a domain by such chart pieces, the bubbles at the points of $`Z`
 and breaking along cylindrical ends are not treated here.
 
 ## Symplectic charts
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, and let `φ : M ⊇ U → V` be a symplectic chart: a smooth partial
-diffeomorphism onto an open subset of a finite-dimensional inner product space `V` carrying a
-constant symplectic form `ω₀`, with `ω_x(v, w) = ω₀(dφ_x v, dφ_x w)` on its source. Darboux's
-theorem (`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`) supplies such a chart around
-every point of a boundaryless symplectic manifold whose model space is an inner product space.
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, and let $`\varphi : M \supseteq U \to V` be a symplectic chart: a smooth
+partial diffeomorphism onto an open subset of a finite-dimensional inner product space $`V` carrying
+a constant symplectic form $`\omega_0`, with
+$`\omega_x(v, w) = \omega_0(d\varphi_x v, d\varphi_x w)` on its source. Darboux's theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`)
+supplies such a chart around every point of a boundaryless symplectic manifold whose model space is
+an inner product space.
 
-In a symplectic chart, the compactness theorem for Floer solutions of bounded energy in a
-symplectic vector space,
-`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`, transfers
-to solutions `u : ℝ × ℝ → M` of the Floer equation `(du - X_K)^{0,1} = 0` in `M` whose image stays
-in a compact subset `C` of the source of a symplectic chart, in the namespace
-`TauCeti.SmoothTwoForm`:
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`.
-The data are read in the chart: the Hamiltonians are `K'(z, y) = K(z, φ⁻¹ y)`, and the almost
-complex structures are any family `J'(z, y)` on `V` with `dφ_x ∘ J(z, x) = J'(z, φ x) ∘ dφ_x`.
-The regularity hypotheses, `C³` for `K'` and `C²` for `J'`, are those of the vector-space theorem
-for this coordinate data. If `K` is `C³` on `Ω' × M` for an open set `Ω'` of the domain, then `K'`
-is `C³` on `Ω' × φ.target`
-(`PartialDiffeomorph.contDiffOn_comp_symm_of_contMDiffOn`). By
-`TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate maps `φ ∘ u` solve the Floer equation
-of `(V, ω₀)` for `K'` and `J'`, with the same energy density, and `J'` is tamed by `ω₀` where `J`
-is tamed by `ω`. So a sequence of such solutions on an open subset
-`Ω` of a compact window `D` of the domain, with Floer energy at most `A`, has a subsequence which
-converges off a finite set `Z` of bubbling points: the coordinate maps converge locally uniformly
-on `Ω \ Z` with locally bounded derivatives, the maps themselves converge pointwise in `M` to a
-continuous limit with values in `C`, `#Z δ ≤ A` for a threshold `δ > 0` depending only on the
-data, and at least the energy `δ` concentrates at every point of `Z`.
-The theorems take the energy bound as an integrable density with bounded integral over `Ω`;
-`TauCeti.SmoothTwoForm.integrableOn_and_setIntegral_floerEnergyDensity_le` derives it from a bound
-on the energy over a larger open domain.
+In a symplectic chart, the compactness theorem for Floer solutions of bounded energy in a symplectic
+vector space,
+{name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`,
+transfers to solutions $`u : \mathbb{R} \times \mathbb{R} \to M` of the Floer equation
+$`(du - X_K)^{0,1} = 0` in $`M` whose image stays in a compact subset $`C` of the source of a
+symplectic chart, in the namespace {name}`TauCeti.SmoothTwoForm`:
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`.
+The data are read in the chart: the Hamiltonians are $`K'(z, y) = K(z, \varphi^{-1} y)`, and the
+almost complex structures are any family $`J'(z, y)` on $`V` with
+$`d\varphi_x \circ J(z, x) = J'(z, \varphi x) \circ d\varphi_x`. The regularity hypotheses, $`C^3`
+for $`K'` and $`C^2` for $`J'`, are those of the vector-space theorem for this coordinate data. If
+$`K` is $`C^3` on $`\Omega' \times M` for an open set $`\Omega'` of the domain, then $`K'` is $`C^3`
+on $`\Omega' \times \operatorname{target}(\varphi)`
+({name}`PartialDiffeomorph.contDiffOn_comp_symm_of_contMDiffOn`). By
+{module}`TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate maps $`\varphi \circ u` solve the
+Floer equation of $`(V, \omega_0)` for $`K'` and $`J'`, with the same energy density, and $`J'` is
+tamed by $`\omega_0` where $`J` is tamed by $`\omega`. So a sequence of such solutions on an open
+subset $`\Omega` of a compact window $`D` of the domain, with Floer energy at most $`A`, has a
+subsequence which converges off a finite set $`Z` of bubbling points: the coordinate maps converge
+locally uniformly on $`\Omega \setminus Z` with locally bounded derivatives, the maps themselves
+converge pointwise in $`M` to a continuous limit with values in $`C`, $`\#Z \, \delta \le A` for a
+threshold $`\delta > 0` depending only on the data, and at least the energy $`\delta` concentrates
+at every point of $`Z`. The theorems take the energy bound as an integrable density with bounded
+integral over $`\Omega`;
+{forward}`TauCeti.SmoothTwoForm.integrableOn_and_setIntegral_floerEnergyDensity_le` derives it from
+a bound on the energy over a larger open domain.
 
-The same holds over a compact window `C` of parameters `p` in a real inner product space, for
-perturbations `K_p` and structures `J_p` whose chart readings `K_p(z, φ⁻¹ y)` and `J'_p(z, y)` are
-`C³` and `C²` jointly in `(p, z, y)`, as for the one-parameter families of Floer data on which the
-continuation, unit and comparison homotopies are built. Along the subsequence the parameters
-converge to some `p₀ ∈ C`
-(`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`, from the
-vector-space theorem
-`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`).
-The theorem for fixed data is the case of a one-point window. For a family of Hamiltonian data
-on `X × (ℂ × M)` that is smooth jointly in the parameter, the domain point and the target point,
-reparametrized by a `Cⁿ` map `P → X`, the chart reading is `Cⁿ` jointly in `(p, z, y)`
-(`TauCeti.Floer.contDiffOn_comp_prodMap_equivRealProdCLM_symm_symm`).
+The same holds over a compact window $`C` of parameters $`p` in a real inner product space, for
+perturbations $`K_p` and structures $`J_p` whose chart readings $`K_p(z, \varphi^{-1} y)` and
+$`J'_p(z, y)` are $`C^3` and $`C^2` jointly in $`(p, z, y)`, as for the one-parameter families of
+Floer data on which the continuation, unit and comparison homotopies are built. Along the
+subsequence the parameters converge to some $`p_0 \in C`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`,
+from the vector-space theorem
+{name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`).
+The theorem for fixed data is the case of a one-point window. For a family of Hamiltonian data on
+$`X \times (\mathbb{C} \times M)` that is smooth jointly in the parameter, the domain point and the
+target point, reparametrized by a $`C^n` map $`P \to X`, the chart reading is $`C^n` jointly in
+$`(p, z, y)` ({forward}`TauCeti.Floer.contDiffOn_comp_prodMap_equivRealProdCLM_symm_symm`).
 
-For smooth solutions and fixed data the convergence holds in `C¹`
-(`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`): the
-derivatives of the coordinate maps converge locally uniformly on `Ω \ Z` as well, the limit is a
-`C¹` solution of the Floer equation `(dv - X_K)^{0,1} = 0` on `Ω \ Z`, and its Floer energy over
-`Ω \ Z` is at most `A`. Moreover every bubbling point carries an energy mass of at least `δ`, and
-the energy of the limit together with the masses is at most `A`
-(`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`).
-This is the coordinate theorem of `TauCeti.Geometry.Symplectic.Floer.Compactness.Limit` read back
-through the chart, and the `C¹` statement is read off from it.
+For smooth solutions and fixed data the convergence holds in $`C^1`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`):
+the derivatives of the coordinate maps converge locally uniformly on $`\Omega \setminus Z` as well,
+the limit is a $`C^1` solution of the Floer equation $`(dv - X_K)^{0,1} = 0` on
+$`\Omega \setminus Z`, and its Floer energy over $`\Omega \setminus Z` is at most $`A`. Moreover
+every bubbling point carries an energy mass of at least $`\delta`, and the energy of the limit
+together with the masses is at most $`A`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`).
+This is the coordinate theorem of {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Limit` read
+back through the chart, and the $`C^1` statement is read off from it.
 
 Here the image of the solutions is assumed to stay in a single chart. The mean-value inequality for
-solutions in a chart is in `TauCeti.Geometry.Symplectic.Floer.Compactness.MeanValue`. Gromov–Floer
-compactness on a closed manifold also needs the images of small discs of small energy to be
-localized into charts; that step, and the compactness theorem without the single-chart assumption,
-are in `TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`.
+solutions in a chart is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.MeanValue`. Gromov–Floer compactness
+on a closed manifold also needs the images of small discs of small energy to be localized into
+charts; that step, and the compactness theorem without the single-chart assumption, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (inhomogeneous equations).
 -/
 
@@ -172,10 +187,11 @@ namespace SmoothTwoForm
 
 variable {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ} {u : ℝ × ℝ → M} {z : ℝ × ℝ} {α : M}
 
-/-- **The symplectic form and the structure read in a chart.** At a coordinate `y` in the target
-of the chart at `α`, the coordinate expression of `ω` on a vector `a` and its image under the
-structure `J(z, ·)` read in the chart is `ω(a', J(z, x) a')`, at the point
-`x = (extChartAt I α).symm y` and for the tangent vector `a'` at `x` with tangent coordinate `a`. -/
+/-- *The symplectic form and the structure read in a chart.* At a coordinate {lean}`y` in the target
+of the chart at {lean}`α`, the coordinate expression of {lean}`ω` on a vector {lean}`a` and its
+image under the structure $`J(z, \cdot)` read in the chart is $`\omega(a', J(z, x) a')`, at the
+point $`x = (\operatorname{extChartAt}(I, \alpha))^{-1}(y)` and for the tangent vector $`a'` at $`x`
+with tangent coordinate {lean}`a`. -/
 theorem inChartAt_apply_almostComplexInChartAt {P : Type*}
     {J : P → (x : M) → AlmostComplexStructure (TangentSpace I x)} (ω : SmoothTwoForm I M) {y : E}
     (hy : y ∈ (extChartAt I α).target) (z : P) (a : E) :
@@ -189,11 +205,12 @@ theorem inChartAt_apply_almostComplexInChartAt {P : Type*}
     (ω.associatedBilinFormInChartAt_apply J z hy a a)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Floer energy density in a chart, for any differentiable map.** Let `u` be differentiable
-at `z`, with `u z` in the source of the chart at `α`. Then its energy density at `z` is the
-coordinate expression of `ω` at `extChartAt I α (u z)` on the chart coordinates
-`∂ₛv(z) - X_{K_s}` and `∂ₜv(z) - X_{K_t}` of `∂ₛu - X_{K_s}` and `∂ₜu - X_{K_t}`, for
-`v = extChartAt I α ∘ u`. No Floer equation is assumed. -/
+/-- *The Floer energy density in a chart, for any differentiable map.* Let {lean}`u` be
+differentiable at {lean}`z`, with {lean}`u z` in the source of the chart at {lean}`α`. Then its
+energy density at {lean}`z` is the coordinate expression of {lean}`ω` at
+{lean}`extChartAt I α (u z)` on the chart coordinates $`\partial_s v(z) - X_{K_s}` and
+$`\partial_t v(z) - X_{K_t}` of $`\partial_s u - X_{K_s}` and $`\partial_t u - X_{K_t}`, for
+$`v = \operatorname{extChartAt}(I, \alpha) \circ u`. No Floer equation is assumed. -/
 theorem floerEnergyDensity_eq_inChartAt_sub (ω : SmoothTwoForm I M)
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z) (hus : u z ∈ (extChartAt I α).source) :
     ω.floerEnergyDensity Ks Kt u z =
@@ -219,10 +236,11 @@ theorem floerEnergyDensity_eq_inChartAt_sub (ω : SmoothTwoForm I M)
   rw [ω.inChartAt_apply_eq_eval₂ ((extChartAt I α).map_source hus), (extChartAt I α).left_inv hus,
     hPs, hPt, floerEnergyDensity_def]
 
-/-- **The Floer energy density in a chart.** Let `u` be differentiable at `z`, with `u z` in the
-source of the chart at `α`, and solve the Floer equation for `J(z, u z)` at `z`. Then its energy
-density at `z` is `ω(a, J a)` read in the chart, where `a = ∂ₛv(z) - X_{K_s}` is the chart
-coordinate of `∂ₛu - X_{K_s}` for `v = extChartAt I α ∘ u`. -/
+/-- *The Floer energy density in a chart.* Let {lean}`u` be differentiable at {lean}`z`, with
+{lean}`u z` in the source of the chart at {lean}`α`, and solve the Floer equation for $`J(z, u(z))`
+at {lean}`z`. Then its energy density at {lean}`z` is $`\omega(a, J a)` read in the chart, where
+$`a = \partial_s v(z) - X_{K_s}` is the chart coordinate of $`\partial_s u - X_{K_s}` for
+$`v = \operatorname{extChartAt}(I, \alpha) \circ u`. -/
 theorem floerEnergyDensity_eq_inChartAt (ω : SmoothTwoForm I M)
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z) (hus : u z ∈ (extChartAt I α).source)
     (h : IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z (u z))
@@ -239,10 +257,11 @@ theorem floerEnergyDensity_eq_inChartAt (ω : SmoothTwoForm I M)
       hus).1 h]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Floer energy density is nonnegative where `J` is tamed in a chart.** Let `J(z, x)` be
-tamed by `ω` at the points `x` with chart coordinates in `K`, for `z ∈ D`. A solution `u` of the
-Floer equation for `J(z, u)` at `z ∈ D`, with `u z` in the source of the chart at `α` and chart
-coordinate in `K`, has nonnegative Floer energy density at `z`. -/
+/-- *The Floer energy density is nonnegative where {lean}`J` is tamed in a chart.* Let $`J(z, x)` be
+tamed by {lean}`ω` at the points $`x` with chart coordinates in {lean}`K`, for $`z \in D`. A
+solution {lean}`u` of the Floer equation for $`J(z, u)` at $`z \in D`, with {lean}`u z` in the
+source of the chart at {lean}`α` and chart coordinate in {lean}`K`, has nonnegative Floer energy
+density at {lean}`z`. -/
 theorem IsNondegenerate.floerEnergyDensity_nonneg_of_tames_inChartAt (hω : ω.IsNondegenerate)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {D : Set (ℝ × ℝ)}
     {K : Set E} (hJt : ∀ z ∈ D, ∀ y ∈ K, (hω.symplecticFormAt ((extChartAt I α).symm y)).Tames
@@ -255,13 +274,14 @@ theorem IsNondegenerate.floerEnergyDensity_nonneg_of_tames_inChartAt (hω : ω.I
   rw [(extChartAt I α).left_inv hus] at hJ
   exact floerEnergyDensity_nonneg hω hJ h
 
-/-- **The energy form is comparable to the chart norm, uniformly on a compact window.** Let the
-structures `J(z, x)` be tamed by `ω` and, read in the chart at `α`, continuous on `D × K`, for a
-compact set `D` of parameters, such as a compact window of the domain `ℝ × ℝ` or a compact family
-of almost complex structures, and a compact set `K` of chart coordinates. There are constants
-`c > 0` and `C` such that at every point `x` with chart coordinate `y ∈ K`, and for every `z ∈ D`,
-the energy form `ω_x(a, J(z, x) a)` of the tangent vector `a` with tangent coordinate `ξ` in the
-chart at `α` satisfies `c ‖ξ‖² ≤ ω_x(a, J(z, x) a) ≤ C ‖ξ‖²`. -/
+/-- *The energy form is comparable to the chart norm, uniformly on a compact window.* Let the
+structures $`J(z, x)` be tamed by {lean}`ω` and, read in the chart at {lean}`α`, continuous on
+$`D \times K`, for a compact set {lean}`D` of parameters, such as a compact window of the domain
+$`\mathbb{R} \times \mathbb{R}` or a compact family of almost complex structures, and a compact set
+{lean}`K` of chart coordinates. There are constants $`c > 0` and $`C` such that at every point $`x`
+with chart coordinate $`y \in K`, and for every $`z \in D`, the energy form
+$`\omega_x(a, J(z, x) a)` of the tangent vector $`a` with tangent coordinate $`\xi` in the chart at
+{lean}`α` satisfies $`c \|\xi\|^2 \le \omega_x(a, J(z, x) a) \le C \|\xi\|^2`. -/
 theorem IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq {P : Type*}
     [TopologicalSpace P] {J : P → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hω : ω.IsNondegenerate) (α : M) {D : Set P} {K : Set E} (hD : IsCompact D)
@@ -301,14 +321,16 @@ theorem IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq 
   exact ⟨c, hc, C, fun z hz y hy ξ ↦ ⟨(hb (z, y) ⟨hz, hy⟩ ξ) ▸ hcb _ ⟨hz, hy⟩ ξ,
     (hb (z, y) ⟨hz, hy⟩ ξ) ▸ hC _ ⟨hz, hy⟩ ξ⟩⟩
 
-/-- **The energy density bounds the derivative in a chart, uniformly on a compact window.** Let
-the structures `J_p(z, x)` be tamed by `ω` and, read in the chart at `α`, continuous on
-`(C × D) × K`, together with the Hamiltonian vector fields of `K_{s,p}`, for a compact set `C` of
-parameters, compact `D ⊆ ℝ × ℝ` and a compact set `K` of chart coordinates. There are constants
-`A, B ≥ 0` such that, for every parameter `p ∈ C`, every solution `u` of the Floer equation for
-`K_p` and `J_p(z, u)` at a point `z ∈ D`, with `u z` in the chart source and coordinate in `K`,
-satisfies `‖∂ₛv(z)‖² ≤ A ω(∂ₛu - X_{K_{s,p}}, ∂ₜu - X_{K_{t,p}}) + B` for its coordinate expression
-`v = extChartAt I α ∘ u`. For a single datum, take a one-point parameter space. -/
+/-- *The energy density bounds the derivative in a chart, uniformly on a compact window.* Let the
+structures $`J_p(z, x)` be tamed by {lean}`ω` and, read in the chart at {lean}`α`, continuous on
+$`(C \times D) \times K`, together with the Hamiltonian vector fields of $`K_{s,p}`, for a compact
+set {lean}`C` of parameters, compact $`D \subseteq \mathbb{R} \times \mathbb{R}` and a compact set
+{lean}`K` of chart coordinates. There are constants $`A, B \ge 0` such that, for every parameter
+$`p \in C`, every solution $`u` of the Floer equation for $`K_p` and $`J_p(z, u)` at a point
+$`z \in D`, with $`u(z)` in the chart source and coordinate in {lean}`K`, satisfies
+$`\|\partial_s v(z)\|^2 \le A \, \omega(\partial_s u - X_{K_{s,p}}, \partial_t u - X_{K_{t,p}}) + B`
+for its coordinate expression $`v = \operatorname{extChartAt}(I, \alpha) \circ u`. For a single
+datum, take a one-point parameter space. -/
 theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le {P : Type*}
     [TopologicalSpace P] {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {Ks Kt : P → ℝ × ℝ → M → ℝ} (hω : ω.IsNondegenerate) (α : M) {C : Set P}
@@ -344,16 +366,18 @@ theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le {P : Typ
   refine (norm_sq_le_of_mul_norm_sub_sq_le hc hca).trans ?_
   gcongr
 
-/-- **The derivative in a chart bounds the energy density, uniformly on a compact window.** Let
-the structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}`, read in the chart at `α`,
-be continuous on `(C × D) × K`, for a compact set `C` of parameters, compact `D ⊆ ℝ × ℝ` and a
-compact set `K` of chart coordinates. There are constants `A, B ≥ 0` such that, for every parameter
-`p ∈ C`, every solution `u` of the Floer equation for `K_p` and `J_p(z, u)` at a point `z ∈ D`, with
-`u z` in the chart source and coordinate in `K`, satisfies
-`ω(∂ₛu - X_{K_{s,p}}, ∂ₜu - X_{K_{t,p}}) ≤ A ‖∂ₛv(z)‖² + B` for its coordinate expression
-`v = extChartAt I α ∘ u`. This is the converse of
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`; it needs
-no taming. For a single datum, take a one-point parameter space. -/
+/-- *The derivative in a chart bounds the energy density, uniformly on a compact window.* Let the
+structures $`J_p(z, x)` and the Hamiltonian vector fields of $`K_{s,p}`, read in the chart at
+{lean}`α`, be continuous on $`(C \times D) \times K`, for a compact set {lean}`C` of parameters,
+compact $`D \subseteq \mathbb{R} \times \mathbb{R}` and a compact set {lean}`K` of chart
+coordinates. There are constants $`A, B \ge 0` such that, for every parameter $`p \in C`, every
+solution $`u` of the Floer equation for $`K_p` and $`J_p(z, u)` at a point $`z \in D`, with $`u(z)`
+in the chart source and coordinate in {lean}`K`, satisfies
+$`\omega(\partial_s u - X_{K_{s,p}}, \partial_t u - X_{K_{t,p}}) \le A \|\partial_s v(z)\|^2 + B`
+for its coordinate expression $`v = \operatorname{extChartAt}(I, \alpha) \circ u`. This is the
+converse of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`; it
+needs no taming. For a single datum, take a one-point parameter space. -/
 theorem exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq {P : Type*}
     [TopologicalSpace P] {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {Ks Kt : P → ℝ × ℝ → M → ℝ} (ω : SmoothTwoForm I M) (α : M) {C : Set P}
@@ -416,14 +440,15 @@ theorem exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq {P : 
     _ = 2 * c * ‖fderiv ℝ (extChartAt I α ∘ u) z stdComplexLineReal‖ ^ 2 + 2 * c * β₃ ^ 2 := by
         ring
 
-/-- **A bound on the energy density bounds the derivative in a chart, uniformly over a compact
-parameter window.** Let the structures `J_p(z, x)` be tamed by `ω` and, read in the chart at `α`,
-continuous on `(C × D) × K`, together with the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}`,
-for a compact set `C` of parameters, compact `D ⊆ ℝ × ℝ` and a compact set `K` of chart
-coordinates. For every `A` there is a constant `L` such that, for every parameter `p ∈ C`, every
-solution `u` of the Floer equation for `K_p` and `J_p(z, u)` at a point `z ∈ D`, with `u z` in the
-chart source and coordinate in `K`, whose Floer energy density at `z` is at most `A`, satisfies
-`‖d(extChartAt I α ∘ u)(z)‖ ≤ L`. -/
+/-- *A bound on the energy density bounds the derivative in a chart, uniformly over a compact
+parameter window.* Let the structures $`J_p(z, x)` be tamed by {lean}`ω` and, read in the chart at
+{lean}`α`, continuous on $`(C \times D) \times K`, together with the Hamiltonian vector fields of
+$`K_{s,p}` and $`K_{t,p}`, for a compact set {lean}`C` of parameters, compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and a compact set {lean}`K` of chart coordinates. For
+every {lean}`A` there is a constant $`L` such that, for every parameter $`p \in C`, every solution
+$`u` of the Floer equation for $`K_p` and $`J_p(z, u)` at a point $`z \in D`, with $`u(z)` in the
+chart source and coordinate in {lean}`K`, whose Floer energy density at $`z` is at most {lean}`A`,
+satisfies $`\|d(\operatorname{extChartAt}(I, \alpha) \circ u)(z)\| \le L`. -/
 theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric {P : Type*}
     [TopologicalSpace P] {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {Ks Kt : P → ℝ × ℝ → M → ℝ} (hω : ω.IsNondegenerate) (α : M) {C : Set P}
@@ -475,14 +500,17 @@ theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric 
   rw [← stdComplexLineReal_eq, ← stdComplexLineImag_eq] at h
   exact h.trans (add_le_add h1 h2)
 
-/-- **A bound on the energy density bounds the derivative in a chart, uniformly on a compact
-window.** Let the structures `J(z, x)` be tamed by `ω` and, read in the chart at `α`, continuous on
-`D × K`, together with the Hamiltonian vector fields of `K_s` and `K_t`, for compact `D ⊆ ℝ × ℝ`
-and a compact set `K` of chart coordinates. For every `A` there is a constant `L` such that every
-solution `u` of the Floer equation for `J(z, u)` at a point `z ∈ D`, with `u z` in the chart source
-and coordinate in `K`, whose Floer energy density at `z` is at most `A`, satisfies
-`‖d(extChartAt I α ∘ u)(z)‖ ≤ L`. This is the case of a one-point parameter space of
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`. -/
+/-- *A bound on the energy density bounds the derivative in a chart, uniformly on a compact window.*
+Let the structures $`J(z, x)` be tamed by {lean}`ω` and, read in the chart at {lean}`α`, continuous
+on $`D \times K`, together with the Hamiltonian vector fields of $`K_s` and $`K_t`, for compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and a compact set {lean}`K` of chart coordinates. For
+every {lean}`A` there is a constant $`L` such that every solution $`u` of the Floer equation for
+$`J(z, u)` at a point $`z \in D`, with $`u(z)` in the chart source and coordinate in {lean}`K`,
+whose Floer energy density at $`z` is at most {lean}`A`, satisfies
+$`\|d(\operatorname{extChartAt}(I, \alpha) \circ u)(z)\| \le L`. This is the case of a one-point
+parameter space of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`.
+-/
 theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le
     (hω : ω.IsNondegenerate) (α : M) {D : Set (ℝ × ℝ)} {K : Set E} (hD : IsCompact D)
     (hK : IsCompact K) (hKα : K ⊆ (extChartAt I α).target)
@@ -506,19 +534,23 @@ theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le
     (continuousOn_hamiltonianVectorFieldInChartAt_uncurry_const hXt hπ) (fun _ _ ↦ hJt) A
   exact ⟨L, fun u z hz ↦ hL (mem_univ ()) hz⟩
 
-/-- **Floer solutions in a chart of a manifold converge off finitely many bubbling points.** Let
-`ω` be a nondegenerate two-form on `M` and `α` a point of `M`. Let the structures `J(z, x)` and the
-Hamiltonian vector fields of `K_s` and `K_t`, read in the chart at `α`, be `C²` on an open set
-`W ⊆ (ℝ × ℝ) × E` containing `D × K`, for compact `D ⊆ ℝ × ℝ` and a compact set `K` of chart
-coordinates, and let `J(z, x)` be tamed by `ω` on `D × K`. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C³` solutions of the Floer equation `(du - X_K)^{0,1} = 0` for
-`J(z, u)` on an open set `Ω ⊆ D`, with values in the chart source and chart coordinates in `K`,
-and with Floer energy `∫_Ω ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ E₀`. Then there are a subsequence
-`φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E₀`, and a continuous `v : Ω \ Z → K` such that along `φ`
-every disc about a point of `Z` eventually carries Floer energy at least `δ`, the derivatives of
-the coordinate expressions `extChartAt I α ∘ u_{φ n}` are uniformly bounded on every compact subset
-of `Ω \ Z`, these coordinate expressions converge to `v` locally uniformly on `Ω \ Z`, and
-`u_{φ n}` converges pointwise on `Ω \ Z` to `(extChartAt I α).symm ∘ v` in `M`. -/
+/-- *Floer solutions in a chart of a manifold converge off finitely many bubbling points.* Let
+{lean}`ω` be a nondegenerate two-form on {lean}`M` and {lean}`α` a point of {lean}`M`. Let the
+structures $`J(z, x)` and the Hamiltonian vector fields of $`K_s` and $`K_t`, read in the chart at
+{lean}`α`, be $`C^2` on an open set $`W \subseteq (\mathbb{R} \times \mathbb{R}) \times E`
+containing $`D \times K`, for compact $`D \subseteq \mathbb{R} \times \mathbb{R}` and a compact set
+{lean}`K` of chart coordinates, and let $`J(z, x)` be tamed by {lean}`ω` on $`D \times K`. There is
+a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of the Floer
+equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set $`\Omega \subseteq D`, with values in
+the chart source and chart coordinates in {lean}`K`, and with Floer energy
+$`\int_\Omega \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le E_0`. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E_0`, and a
+continuous $`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the derivatives of the coordinate
+expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` are uniformly bounded on
+every compact subset of $`\Omega \setminus Z`, these coordinate expressions converge to $`v` locally
+uniformly on $`\Omega \setminus Z`, and $`u_{\varphi n}` converges pointwise on
+$`\Omega \setminus Z` to $`(\operatorname{extChartAt}(I, \alpha))^{-1} \circ v` in {lean}`M`. -/
 theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset
     (hω : ω.IsNondegenerate) (α : M) {W : Set ((ℝ × ℝ) × E)} {D : Set (ℝ × ℝ)} {K : Set E}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J) W)
@@ -584,12 +616,13 @@ theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_s
   exact e.left_inv (hus (φ n) hz.1)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Floer energy over a subdomain as a Bochner integral, for a manifold target.** Let `u` be
-`C¹` on an open set `S ⊆ ℝ × ℝ`, let the Hamiltonian vector fields of `K = K_s ds + K_t dt` be
-continuous on `S × M` as maps into the tangent bundle, and let `Ω ⊆ S` have Floer
-energy density nonnegative on `Ω`. If the energy of `u` over `S` is at most `E ≥ 0`, then the
-density is integrable on `Ω` and its integral over `Ω` is at most `E`. The vector-space case is
-`TauCeti.SymplecticForm.integrableOn_and_setIntegral_floerEnergyDensity_le`. -/
+/-- *The Floer energy over a subdomain as a Bochner integral, for a manifold target.* Let {lean}`u`
+be $`C^1` on an open set $`S \subseteq \mathbb{R} \times \mathbb{R}`, let the Hamiltonian vector
+fields of $`K = K_s ds + K_t dt` be continuous on $`S \times M` as maps into the tangent bundle, and
+let $`\Omega \subseteq S` have Floer energy density nonnegative on {lean}`Ω`. If the energy of
+{lean}`u` over {lean}`S` is at most $`E \ge 0`, then the density is integrable on {lean}`Ω` and its
+integral over {lean}`Ω` is at most {lean}`E`. The vector-space case is
+{name}`TauCeti.SymplecticForm.integrableOn_and_setIntegral_floerEnergyDensity_le`. -/
 theorem integrableOn_and_setIntegral_floerEnergyDensity_le (ω : SmoothTwoForm I M)
     {S Ω : Set (ℝ × ℝ)} (hS : IsOpen S) (hΩS : Ω ⊆ S)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u S)
@@ -607,11 +640,11 @@ theorem integrableOn_and_setIntegral_floerEnergyDensity_le (ω : SmoothTwoForm I
 
 omit [FiniteDimensional ℝ E] in
 open Complex in
-/-- **A bound on the Floer energy bounds the energy measure.** The Floer energy densities of
-solutions `uₖ` for structures `Jₖ` tamed by a nondegenerate `ω` are nonnegative on a measurable
-set `S` of the plane, so a bound `E` on their energies over `S` is nonnegative and bounds their
-energy measures of `S`. The perturbations are the components along `1` and `i` of one-forms
-`Kₖ` on `ℂ`, read in real coordinates. -/
+/-- *A bound on the Floer energy bounds the energy measure.* The Floer energy densities of solutions
+$`u_k` for structures $`J_k` tamed by a nondegenerate {lean}`ω` are nonnegative on a measurable set
+{lean}`S` of the plane, so a bound {lean}`E` on their energies over {lean}`S` is nonnegative and
+bounds their energy measures of {lean}`S`. The perturbations are the components along $`1` and $`i`
+of one-forms $`K_k` on $`\mathbb{C}`, read in real coordinates. -/
 theorem IsNondegenerate.floerEnergyDensity_nonneg_and_nonneg_and_lintegral_le
     (hω : ω.IsNondegenerate) {S : Set (ℝ × ℝ)} (hS : MeasurableSet S) {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ}
     {J : ℕ → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -651,11 +684,13 @@ open scoped Manifold
 
 namespace TauCeti.Floer
 
-/-- **Families of data read in a chart.** Let `F` be a family on `X × (ℂ × M)` which is `Cⁿ` at
-the points `(a, (z, x))` with `z` in a set `S` (in real coordinates), such as the Hamiltonian data
-of a family of Floer problems on `S`, smooth jointly in the family parameter, the domain point and
-the target point. Read in a smooth partial diffeomorphism `φ : M ⊇ U → V` and reparametrized by a
-`Cⁿ` map `g : P → X`, the family `(p, z, y) ↦ F (g p, (z, φ⁻¹ y))` is `Cⁿ` on `P × S × φ(U)`. -/
+/-- *Families of data read in a chart.* Let {lean}`F` be a family on
+$`X \times (\mathbb{C} \times M)` which is $`C^n` at the points $`(a, (z, x))` with $`z` in a set
+{lean}`S` (in real coordinates), such as the Hamiltonian data of a family of Floer problems on
+{lean}`S`, smooth jointly in the family parameter, the domain point and the target point. Read in a
+smooth partial diffeomorphism $`\varphi : M \supseteq U \to V` and reparametrized by a $`C^n` map
+$`g : P \to X`, the family $`(p, z, y) \mapsto F (g p, (z, \varphi^{-1} y))` is $`C^n` on
+$`P \times S \times \varphi(U)`. -/
 theorem contDiffOn_comp_prodMap_equivRealProdCLM_symm_symm {E H M V X P Y : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -691,10 +726,10 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ V]
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {Ks Kt : ℝ × ℝ → M → ℝ}
 
-/-- At a point `z` with `u z` in the source of a smooth partial diffeomorphism `φ` pulling `ω₀`
-back to `ω` at `u z`, the coordinate map `φ ∘ u` has the energy density of `u`, and solves the
-coordinate Floer equation for the structure `J'` read in the chart if `u` solves the Floer equation
-for `J`. -/
+/-- At a point {lean}`z` with {lean}`u z` in the source of a smooth partial diffeomorphism {lean}`φ`
+pulling {lean}`ω₀` back to {lean}`ω` at {lean}`u z`, the coordinate map $`\varphi \circ u` has the
+energy density of {lean}`u`, and solves the coordinate Floer equation for the structure {lean}`J'`
+read in the chart if {lean}`u` solves the Floer equation for {lean}`J`. -/
 private theorem floerEnergyDensity_comp_and_isComplexLinearMap (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) {u : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hφ : ∀ v w : TangentSpace I (u z),
@@ -724,23 +759,27 @@ private theorem floerEnergyDensity_comp_and_isComplexLinearMap (hω : ω.IsNonde
 variable {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
   {J' : ℝ × ℝ → V → AlmostComplexStructure V}
 
-/-- **Floer solutions in a symplectic chart over a compact parameter window converge off finitely
-many bubbling points.** Let `φ` be a smooth partial diffeomorphism from `M` onto an open subset of
-`V`, and let `D ⊆ ℝ × ℝ` and `K ⊆ φ.source` be compact. Let the perturbations `K_p` and the
-structures `J_p(z, x)` depend on a parameter `p` in a real inner product space `P`, and fix a
-compact window `C ⊆ P` of parameters. Let `φ` pull the symplectic form `ω₀` back to the
-nondegenerate form `ω` at the points of `K`, and let `J'_p` be the family `J_p` read in the chart,
-`dφ_x ∘ J_p(z, x) = J'_p(z, φ x) ∘ dφ_x` for `p ∈ C`, `z ∈ D` and `x ∈ K`, with `J_p(z, x)` tamed by
-`ω` there. Let the coordinate Hamiltonians `K_p(z, φ⁻¹ y)` be `C³` and `J'_p(z, y)` be `C²` jointly
-in `(p, z, y)` on an open set `W` containing `C × D × φ(K)`. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C³` solutions of the Floer equation
-`(du - X_{K_{pₖ}})^{0,1} = 0` for `J_{pₖ}(z, u)` on an open set `Ω ⊆ D`, for parameters `pₖ ∈ C`,
-with image in `K` and Floer energy at most `A`. Then there are a subsequence `ψ`, a limit parameter
-`p₀ ∈ C` of `p_{ψ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A`, and a map `v`, continuous on
-`Ω \ Z` with values in `K`, such that along `ψ` every disc about a point of `Z` eventually carries
-Floer energy at least `δ`, the differentials of the coordinate maps `φ ∘ u_{ψ n}` are uniformly
-bounded on every compact subset of `Ω \ Z`, the coordinate maps converge to `φ ∘ v` locally
-uniformly on `Ω \ Z`, and `u_{ψ n} → v` pointwise on `Ω \ Z`. -/
+/-- *Floer solutions in a symplectic chart over a compact parameter window converge off finitely
+many bubbling points.* Let {lean}`φ` be a smooth partial diffeomorphism from {lean}`M` onto an open
+subset of {lean}`V`, and let $`D \subseteq \mathbb{R} \times \mathbb{R}` and {lean}`K ⊆ φ.source` be
+compact. Let the perturbations $`K_p` and the structures $`J_p(z, x)` depend on a parameter $`p` in
+a real inner product space {lean}`P`, and fix a compact window $`C \subseteq P` of parameters. Let
+{lean}`φ` pull the symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`ω` at the points
+of {lean}`K`, and let $`J'_p` be the family $`J_p` read in the chart,
+$`d\varphi_x \circ J_p(z, x) = J'_p(z, \varphi x) \circ d\varphi_x` for $`p \in C`, $`z \in D` and
+$`x \in K`, with $`J_p(z, x)` tamed by {lean}`ω` there. Let the coordinate Hamiltonians
+$`K_p(z, \varphi^{-1} y)` be $`C^3` and $`J'_p(z, y)` be $`C^2` jointly in $`(p, z, y)` on an open
+set {lean}`W` containing $`C \times D \times \varphi(K)`. There is a threshold $`\delta > 0` with
+the following property. Let $`u_k` be $`C^3` solutions of the Floer equation
+$`(du - X_{K_{p_k}})^{0,1} = 0` for $`J_{p_k}(z, u)` on an open set $`\Omega \subseteq D`, for
+parameters $`p_k \in C`, with image in {lean}`K` and Floer energy at most $`A`. Then there are a
+subsequence $`\psi`, a limit parameter $`p_0 \in C` of $`p_{\psi n}`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A`, and a map $`v`, continuous on
+$`\Omega \setminus Z` with values in {lean}`K`, such that along $`\psi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the differentials of the coordinate maps
+$`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P] {Ks Kt : P → ℝ × ℝ → M → ℝ}
@@ -815,21 +854,24 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset
   filter_upwards [hconc z hz ε hε] with n hn
   rwa [hint_eq _ (measurableSet_ball.inter hΩ.measurableSet) inter_subset_right] at hn
 
-/-- **Floer solutions of bounded energy in a symplectic chart converge off finitely many bubbling
-points.** Let `φ` be a smooth partial diffeomorphism from `M` onto an open subset of `V`, and let
-`D ⊆ ℝ × ℝ` and `C ⊆ φ.source` be compact. Let `φ` pull the symplectic form `ω₀` back to the
-nondegenerate form `ω` at the points of `C`, let `J'` be the family `J` read in the chart,
-`dφ_x ∘ J(z, x) = J'(z, φ x) ∘ dφ_x` for `z ∈ D` and `x ∈ C`, with `J(z, x)` tamed by `ω` there.
-Let the coordinate Hamiltonians `K(z, φ⁻¹ y)` be `C³` and `J'` be `C²` on an open set `W`
-containing `D × φ(C)`. There is a threshold
-`δ > 0` with the following property. Let `uₖ` be `C³` solutions of the Floer equation
-`(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `Ω ⊆ D`, with image in `C` and Floer energy
-`∫_Ω ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ A`. Then there are a subsequence `ψ`, a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ A`, and a map `v`, continuous on `Ω \ Z` with values in `C`, such that along
-`ψ` every disc about a point of `Z` eventually carries Floer energy at least `δ`, the differentials
-of the coordinate maps `φ ∘ u_{ψ n}` are uniformly bounded on every compact subset of `Ω \ Z`, the
-coordinate maps converge to `φ ∘ v` locally uniformly on `Ω \ Z`, and `u_{ψ n} → v` pointwise on
-`Ω \ Z`. -/
+/-- *Floer solutions of bounded energy in a symplectic chart converge off finitely many bubbling
+points.* Let {lean}`φ` be a smooth partial diffeomorphism from {lean}`M` onto an open subset of
+{lean}`V`, and let $`D \subseteq \mathbb{R} \times \mathbb{R}` and {lean}`C ⊆ φ.source` be compact.
+Let {lean}`φ` pull the symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`ω` at the
+points of {lean}`C`, let {lean}`J'` be the family {lean}`J` read in the chart,
+$`d\varphi_x \circ J(z, x) = J'(z, \varphi x) \circ d\varphi_x` for $`z \in D` and $`x \in C`, with
+$`J(z, x)` tamed by {lean}`ω` there. Let the coordinate Hamiltonians $`K(z, \varphi^{-1} y)` be
+$`C^3` and {lean}`J'` be $`C^2` on an open set {lean}`W` containing $`D \times \varphi(C)`. There is
+a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of the Floer
+equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set $`\Omega \subseteq D`, with image in
+{lean}`C` and Floer energy
+$`\int_\Omega \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le A`. Then there are a
+subsequence $`\psi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A`, and a map
+$`v`, continuous on $`\Omega \setminus Z` with values in {lean}`C`, such that along $`\psi` every
+disc about a point of $`Z` eventually carries Floer energy at least $`\delta`, the differentials of
+the coordinate maps $`\varphi \circ u_{\psi n}` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, the coordinate maps converge to $`\varphi \circ v` locally uniformly on
+$`\Omega \setminus Z`, and $`u_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)} {C : Set M}
@@ -871,10 +913,10 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset (hω : ω.
     hconv (p := fun _ ↦ 0) hΩ hΩD (fun _ ↦ rfl) hu hfl huC hint hA
   exact ⟨ψ, Z, v, hψ, h⟩
 
-/-- At a point `z` with `u z` in the source of a smooth partial diffeomorphism `φ` pulling `ω₀`
-back to `ω` at `u z`, the coordinate map `φ ∘ u` has the energy density of `u`, and solves the
-coordinate Floer equation for the structure `J'` read in the chart exactly when `u` solves the
-Floer equation for `J`. -/
+/-- At a point {lean}`z` with {lean}`u z` in the source of a smooth partial diffeomorphism {lean}`φ`
+pulling {lean}`ω₀` back to {lean}`ω` at {lean}`u z`, the coordinate map $`\varphi \circ u` has the
+energy density of {lean}`u`, and solves the coordinate Floer equation for the structure {lean}`J'`
+read in the chart exactly when {lean}`u` solves the Floer equation for {lean}`J`. -/
 private theorem floerEnergyDensity_comp_and_isComplexLinearMap_iff (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) {u : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hφ : ∀ v w : TangentSpace I (u z),
@@ -908,13 +950,14 @@ private theorem floerEnergyDensity_comp_and_isComplexLinearMap_iff (hω : ω.IsN
     hω.isComplexLinearMap_perturbedFDeriv_comp_iff hu hφx hsurj hφ (hK₁ Ks) (hK₁ Kt) (hK₂ hKs)
       (hK₂ hKt) hJJ'⟩
 
-/-- **The energy of the bubbling points in a symplectic chart.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`, a further
-subsequence `ψ` attaches to every bubbling point `z ∈ Z` a mass `m z ≥ δ`: for every small `ε > 0`
-the Floer energy of `u_{ψ n}` over the disc `B_ε(z)` converges to `m z` plus the energy of the
-limit `v` over the punctured disc, and the energy of `v` over `Ω \ Z` together with the masses is at
-most `A`. This is the coordinate theorem
-`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`
+/-- *The energy of the bubbling points in a symplectic chart.* Under the hypotheses of
+{forward}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`, a
+further subsequence $`\psi` attaches to every bubbling point $`z \in Z` a mass $`m z \ge \delta`:
+for every small $`\varepsilon > 0` the Floer energy of $`u_{\psi n}` over the disc
+$`B_{\varepsilon}(z)` converges to $`m z` plus the energy of the limit $`v` over the punctured disc,
+and the energy of $`v` over $`\Omega \setminus Z` together with the masses is at most $`A`. This is
+the coordinate theorem
+{name}`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`
 read back through the chart, which preserves the energy densities. -/
 theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
@@ -1008,18 +1051,21 @@ theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off
     exact eventually_tendsto_setIntegral_ball_congr hΩ (hZΩ hz)
       (fun n y hy ↦ ((hptu (ψ n) hy).1).symm) hvE (hmlim z hz)
 
-/-- **Floer solutions of bounded energy in a symplectic chart converge in `C¹` off finitely many
-bubbling points.** Under the hypotheses of the `C⁰` theorem
-`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset` for fixed
-data, there is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions of the
-Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `Ω ⊆ D`, with image in `C` and
-Floer energy `∫_Ω ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ A`. Then there are a subsequence `ψ`, a finite
-set `Z ⊆ Ω` with `#Z * δ ≤ A`, and a map `v` with values in `C` on `Ω \ Z` such that along `ψ` every
-disc about a point of `Z` eventually carries Floer energy at least `δ`, the coordinate maps
-`φ ∘ u_{ψ n}` and their derivatives converge to `φ ∘ v` and its derivative locally uniformly on
-`Ω \ Z`, `v` is a `C¹` solution of the Floer equation for `J(z, v)` on `Ω \ Z`, and the Floer
-energy of `v` over `Ω \ Z` is finite and at most `A`. See also
-`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`
+/-- *Floer solutions of bounded energy in a symplectic chart converge in $`C^1` off finitely many
+bubbling points.* Under the hypotheses of the $`C^0` theorem
+{name}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset` for
+fixed data, there is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth
+solutions of the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set
+$`\Omega \subseteq D`, with image in {lean}`C` and Floer energy
+$`\int_\Omega \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le A`. Then there are a
+subsequence $`\psi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A`, and a map
+$`v` with values in {lean}`C` on $`\Omega \setminus Z` such that along $`\psi` every disc about a
+point of $`Z` eventually carries Floer energy at least $`\delta`, the coordinate maps
+$`\varphi \circ u_{\psi n}` and their derivatives converge to $`\varphi \circ v` and its derivative
+locally uniformly on $`\Omega \setminus Z`, $`v` is a $`C^1` solution of the Floer equation for
+$`J(z, v)` on $`\Omega \setminus Z`, and the Floer energy of $`v` over $`\Omega \setminus Z` is
+finite and at most $`A`. See also
+{name}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`
 for the energy masses at the bubbling points. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))

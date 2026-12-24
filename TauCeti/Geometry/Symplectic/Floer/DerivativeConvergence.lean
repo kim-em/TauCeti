@@ -11,54 +11,62 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.Topology.UniformSpace.Equicontinuity
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the derivatives of Floer solutions
 
-In local coordinates `z = s + i t ∈ ℂ` on the domain and `x` in a finite-dimensional real normed
-space `V` on the target, the inhomogeneous Cauchy–Riemann equation of Hamiltonian Floer theory
-reads
+In local coordinates $`z = s + i t \in \mathbb{C}` on the domain and $`x` in a finite-dimensional
+real normed space $`V` on the target, the inhomogeneous Cauchy–Riemann equation of Hamiltonian Floer
+theory reads
 
-`∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)`,
+$`\partial_t u - X(z, u)\, i = J(z, u) (\partial_s u - X(z, u)\, 1)`,
 
-for a domain-dependent almost complex structure `J` and the Hamiltonian one-form `X`, as in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`. The compactness theorem there extracts
-from a sequence of solutions of bounded energy a subsequence converging locally uniformly off
-finitely many bubbling points, with derivatives bounded on compact subsets of the complement, and
-`TauCeti.Geometry.Symplectic.Floer.WeakLimit` shows that the limit solves the equation almost
-everywhere. This file upgrades such convergence to convergence of the derivatives.
+for a domain-dependent almost complex structure $`J` and the Hamiltonian one-form $`X`, as in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`. The compactness theorem
+there extracts from a sequence of solutions of bounded energy a subsequence converging locally
+uniformly off finitely many bubbling points, with derivatives bounded on compact subsets of the
+complement, and {module -checked}`TauCeti.Geometry.Symplectic.Floer.WeakLimit` shows that the limit
+solves the equation almost everywhere. This file upgrades such convergence to convergence of the
+derivatives.
 
-Let `J` and `X` be `C¹` on an open `W ⊆ ℂ × V`, and let `Ω ⊆ ℂ` be open. Let `uₙ` be smooth
-solutions on `Ω` along which `J² = -1`, with derivatives bounded on each compact subset of `Ω`
-uniformly in `n`, converging pointwise to a `v` whose graph over `Ω` lies in `W`. Then `v` is `C¹`
-on `Ω`, `Duₙ → Dv` locally uniformly on `Ω`, and `v` solves the equation at every point of `Ω`
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`).
+Let $`J` and $`X` be $`C^1` on an open $`W \subseteq \mathbb{C} \times V`, and let
+$`\Omega \subseteq \mathbb{C}` be open. Let $`u_n` be smooth solutions on $`\Omega` along which
+$`J^2 = -1`, with derivatives bounded on each compact subset of $`\Omega` uniformly in $`n`,
+converging pointwise to a $`v` whose graph over $`\Omega` lies in $`W`. Then $`v` is $`C^1` on
+$`\Omega`, $`Du_n \to Dv` locally uniformly on $`\Omega`, and $`v` solves the equation at every
+point of $`\Omega` ({forward}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`).
 
-Since `J² = -1`, the equation is `∂ₛu + J(z, u) ∂ₜu = X(z, u) 1 + J(z, u) X(z, u) i`. The
-interior second-derivative estimates of `TauCeti.Analysis.Complex.Wirtinger.SecondDerivative` apply
+Since $`J^2 = -1`, the equation is
+$`\partial_s u + J(z, u)\, \partial_t u = X(z, u)\, 1 + J(z, u)\, X(z, u)\, i`. The interior
+second-derivative estimates of {module}`TauCeti.Analysis.Complex.Wirtinger.SecondDerivative` apply
 to this equation on a complex inner product space when the structure is uniformly close to
-multiplication by `i`. To reach that form near a point `y ∈ Ω`, where `J(y, v y)² = -1` by
-continuity, choose a real-linear frame `Φ : ℂᵐ → V` in which `J(y, v y)` is multiplication by `i`
-(`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`). By
-continuity, `Φ⁻¹ J(z, x) Φ` stays close to `i` for `(z, x)` near `(y, v y)`, and from some index on
-the solutions stay near `v y` on a small disc about `y`. There the coefficients of the equation for
-`Φ⁻¹ ∘ uₙ` have derivatives bounded by the chain rule, so the derivatives of the tail of the
-sequence are equicontinuous at `y`; the remaining finitely many are continuous, so the whole
-sequence of derivatives is equicontinuous on `Ω`
-(`TauCeti.equicontinuousAt_of_equicontinuousAt_add`).
-The Arzelà–Ascoli theorem in `C¹` (`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_fderiv`)
-gives a subsequence of every subsequence along which `Duₙ → Dv`; as the limit `Dv` is the same each
-time, the whole sequence converges. The equation passes to the limit pointwise.
+multiplication by $`i`. To reach that form near a point $`y \in \Omega`, where $`J(y, v y)^2 = -1`
+by continuity, choose a real-linear frame $`\Phi : \mathbb{C}^m \to V` in which $`J(y, v(y))` is
+multiplication by $`i`
+({name}`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`). By
+continuity, $`\Phi^{-1} J(z, x) \Phi` stays close to $`i` for $`(z, x)` near $`(y, v(y))`, and from
+some index on the solutions stay near $`v(y)` on a small disc about $`y`. There the coefficients of
+the equation for $`\Phi^{-1} \circ u_n` have derivatives bounded by the chain rule, so the
+derivatives of the tail of the sequence are equicontinuous at $`y`; the remaining finitely many are
+continuous, so the whole sequence of derivatives is equicontinuous on $`\Omega`
+({name}`TauCeti.equicontinuousAt_of_equicontinuousAt_add`). The Arzelà–Ascoli theorem in $`C^1`
+({name}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_fderiv`) gives a subsequence of every
+subsequence along which $`Du_n \to Dv`; as the limit $`Dv` is the same each time, the whole sequence
+converges. The equation passes to the limit pointwise.
 
-Combined with the compactness theorem of `TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`,
-this shows that smooth solutions of bounded energy converge in `C¹` off finitely many bubbling
-points, to a `C¹` solution of the same equation there
-(`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`).
+Combined with the compactness theorem of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`, this shows that smooth
+solutions of bounded energy converge in $`C^1` off finitely many bubbling points, to a $`C^1`
+solution of the same equation there
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.WeakLimit")}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Appendix B.4 (elliptic bootstrapping) and Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix B.4 (elliptic bootstrapping) and Section 8.1
   (inhomogeneous equations).
 -/
 
@@ -71,8 +79,9 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The Floer equation `∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` for `J² = -1` is the
-equation `∂ₛu + J(z, u) ∂ₜu = X(z, u) 1 + J(z, u) X(z, u) i`. -/
+/-- The Floer equation $`\partial_t u - X(z, u)\, i = J(z, u)(\partial_s u - X(z, u)\, 1)` for
+$`J^2 = -1` is the equation
+$`\partial_s u + J(z, u)\, \partial_t u = X(z, u)\, 1 + J(z, u)\, X(z, u)\, i`. -/
 private theorem fderiv_one_add_eq_of_fderiv_I_sub_eq {J : V →L[ℝ] V} {L X : ℂ →L[ℝ] V}
     (hJ : ∀ w, J (J w) = -w) (h : L I - X I = J (L 1 - X 1)) :
     L 1 + J (L I) = X 1 + J (X I) := by
@@ -82,9 +91,10 @@ private theorem fderiv_one_add_eq_of_fderiv_I_sub_eq {J : V →L[ℝ] V} {L X : 
   rw [← h']
   abel
 
-/-- The Floer equation at a point `y` passes to limits of derivatives and values: if
-`Lₙ I - X(y, xₙ) I = J(y, xₙ)(Lₙ 1 - X(y, xₙ) 1)` with `Lₙ → L` and `xₙ → x`, and `J`, `X` are
-continuous near `(y, x)`, then `L I - X(y, x) I = J(y, x)(L 1 - X(y, x) 1)`. -/
+/-- The Floer equation at a point {lean}`y` passes to limits of derivatives and values: if
+$`L_n I - X(y, x_n) I = J(y, x_n)(L_n 1 - X(y, x_n) 1)` with $`L_n \to L` and $`x_n \to x`, and
+{lean}`J`, {lean}`X` are continuous near $`(y, x)`, then
+$`L I - X(y, x) I = J(y, x)(L 1 - X(y, x) 1)`. -/
 private theorem fderiv_I_sub_eq_of_tendsto {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V}
     {W : Set (ℂ × V)} {y : ℂ} {L : ℕ → ℂ →L[ℝ] V} {L₀ : ℂ →L[ℝ] V} {x : ℕ → V} {x₀ : V}
     (hW : IsOpen W) (hJ : ContinuousOn J W) (hX : ContinuousOn X W) (hmem : (y, x₀) ∈ W)
@@ -110,13 +120,15 @@ private theorem fderiv_I_sub_eq_of_tendsto {J : ℂ × V → V →L[ℝ] V} {X :
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Equicontinuity of the derivatives near a point.** Let `J` and `X` be `C¹` on an open
-`W ⊆ ℂ × V`, and let `(y₀, x₀) ∈ W` with `J(y₀, x₀)² = -1`. For some `ε > 0`, any family of smooth
-solutions on an open `U ⊆ ball y₀ ε` with values in `closedBall x₀ ε`, along which `J² = -1`, and
-whose derivatives are bounded on each compact subset of `U` uniformly in the family, has
-equicontinuous derivatives on `U`. In a real-linear frame `Φ : ℂᵐ → V` in which `J(y₀, x₀)` is
-multiplication by `i`, the structure `Φ⁻¹ J(z, x) Φ` is close to `i` for `(z, x)` near
-`(y₀, x₀)`, and the interior estimates apply to the solutions `Φ⁻¹ ∘ uᵢ` read in that frame. -/
+/-- *Equicontinuity of the derivatives near a point.* Let {lean}`J` and {lean}`X` be $`C^1` on an
+open $`W \subseteq \mathbb{C} \times V`, and let $`(y_0, x_0) \in W` with $`J(y_0, x_0)^2 = -1`. For
+some $`\varepsilon > 0`, any family of smooth solutions on an open
+$`U \subseteq \operatorname{ball}(y_0, \varepsilon)` with values in
+$`\operatorname{closedBall}(x_0, \varepsilon)`, along which $`J^2 = -1`, and whose derivatives are
+bounded on each compact subset of $`U` uniformly in the family, has equicontinuous derivatives on
+$`U`. In a real-linear frame $`\Phi : \mathbb{C}^m \to V` in which $`J(y_0, x_0)` is multiplication
+by $`i`, the structure $`\Phi^{-1} J(z, x) \Phi` is close to $`i` for $`(z, x)` near $`(y_0, x_0)`,
+and the interior estimates apply to the solutions $`\Phi^{-1} \circ u_i` read in that frame. -/
 private theorem exists_pos_forall_equicontinuousOn_fderiv_of_floer {ι : Type*}
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 J W) (hX : ContDiffOn ℝ 1 X W) {y₀ : ℂ} {x₀ : V} (hmem : (y₀, x₀) ∈ W)
@@ -214,13 +226,13 @@ private theorem exists_pos_forall_equicontinuousOn_fderiv_of_floer {ι : Type*}
   rw [hfun]
   exact P.isUniformEmbedding.isUniformInducing.equicontinuousOn_iff.1 hequi
 
-/-- **Equicontinuity of the derivatives at a point.** Let `uₙ` be smooth solutions on an open
-`Ω`, along which `J² = -1`, with derivatives bounded on each compact subset of `Ω` uniformly in
-`n`, and let `uₙ(y) → x₀` for some `y ∈ Ω` with `(y, x₀) ∈ W`. Then the derivatives `Duₙ` are
-equicontinuous at `y`. In the limit `J(y, x₀)² = -1`, and from some index on the solutions stay
-near `x₀` on a small disc about `y`, where
-`exists_pos_forall_equicontinuousOn_fderiv_of_floer` applies; the remaining finitely many
-derivatives are continuous at `y`. -/
+/-- *Equicontinuity of the derivatives at a point.* Let $`u_n` be smooth solutions on an open
+{lean}`Ω`, along which $`J^2 = -1`, with derivatives bounded on each compact subset of {lean}`Ω`
+uniformly in $`n`, and let $`u_n(y) \to x_0` for some $`y \in \Omega` with $`(y, x_0) \in W`. Then
+the derivatives $`Du_n` are equicontinuous at {lean}`y`. In the limit $`J(y, x_0)^2 = -1`, and from
+some index on the solutions stay near {lean}`x₀` on a small disc about {lean}`y`, where
+{name}`exists_pos_forall_equicontinuousOn_fderiv_of_floer` applies; the remaining finitely many
+derivatives are continuous at {lean}`y`. -/
 private theorem equicontinuousAt_fderiv_of_floer {J : ℂ × V → V →L[ℝ] V}
     {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {Ω : Set ℂ} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 J W) (hX : ContDiffOn ℝ 1 X W) (hΩ : IsOpen Ω) {u : ℕ → ℂ → V}
@@ -264,12 +276,13 @@ private theorem equicontinuousAt_fderiv_of_floer {J : ℂ × V → V →L[ℝ] V
     ((htail y (mem_ball_self hr)).equicontinuousAt (ball_mem_nhds y hr)) fun n _ ↦
       ((hu n).continuousOn_fderiv_of_isOpen hΩ (by simp)).continuousAt (hΩ.mem_nhds hy)
 
-/-- **The derivatives of Floer solutions converge.** Let `J` and `X` be `C¹` on an open set
-`W ⊆ ℂ × V`, and let `Ω ⊆ ℂ` be open. Let `uₙ` be smooth solutions of
-`∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` on `Ω`, along which `J² = -1`, whose derivatives are
-bounded on each compact subset of `Ω` uniformly in `n`, and which converge pointwise on `Ω` to a
-`v` whose graph over `Ω` lies in `W`. Then `v` is `C¹` on `Ω`, `Duₙ → Dv` locally uniformly on
-`Ω`, and `v` solves the equation on `Ω`. -/
+/-- *The derivatives of Floer solutions converge.* Let {lean}`J` and {lean}`X` be $`C^1` on an open
+set $`W \subseteq \mathbb{C} \times V`, and let $`\Omega \subseteq \mathbb{C}` be open. Let $`u_n`
+be smooth solutions of $`\partial_t u - X(z, u)\, i = J(z, u)(\partial_s u - X(z, u)\, 1)` on
+{lean}`Ω`, along which $`J^2 = -1`, whose derivatives are bounded on each compact subset of
+{lean}`Ω` uniformly in $`n`, and which converge pointwise on {lean}`Ω` to a {lean}`v` whose graph
+over {lean}`Ω` lies in {lean}`W`. Then {lean}`v` is $`C^1` on {lean}`Ω`, $`Du_n \to Dv` locally
+uniformly on {lean}`Ω`, and {lean}`v` solves the equation on {lean}`Ω`. -/
 theorem tendstoLocallyUniformlyOn_fderiv_of_floer {J : ℂ × V → V →L[ℝ] V}
     {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {Ω : Set ℂ} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 1 J W) (hX : ContDiffOn ℝ 1 X W) (hΩ : IsOpen Ω) {u : ℕ → ℂ → V}

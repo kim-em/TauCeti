@@ -8,67 +8,73 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy
 public import TauCeti.Geometry.Symplectic.Floer.CylinderAction.Exact
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation cylinders in an exact symplectic manifold
 
-Let `ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold `M`, such as the
-symplectic form of a Liouville domain, of its completion or of a cotangent bundle. The action of an
-arbitrary loop `γ` for a time-dependent Hamiltonian `H` is
+Let $`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold $`M`,
+such as the symplectic form of a Liouville domain, of its completion or of a cotangent bundle. The
+action of an arbitrary loop $`\gamma` for a time-dependent Hamiltonian $`H` is
 
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt`,
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt`,
 
 with no cap and no reference loop, so it is defined on every component of the free loop space.
 
-A homotopy from `H₀` to `H₁` is a `C¹` family `G_z`, `z = (s, t)`, constant in `s` outside a
-compact interval `[a, b]`: `G(s, ·) = H₀` for `s ≤ a` and `G(s, ·) = H₁` for `s ≥ b`. Its curvature
-`∂_s G` vanishes outside `[a, b] × ℝ`, so along any `C¹` map it is integrable over the strip
-`ℝ × [0, 1]`, with the same integral as over `[a, b] × [0, 1]`
-(`TauCeti.Floer.integrableOn_univ_prod_fderiv` and
-`TauCeti.Floer.setIntegral_univ_prod_fderiv_eq_setIntegral_Icc_prod`, in
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy`). A
-continuation cylinder for `G` is a map `u : ℝ × ℝ → M`, `1`-periodic in `t`, solving
-`∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` for almost complex structures tamed by `ω`. If its loops
-converge in `C¹` to a loop `x₀` as `s → -∞` and `x₁` as `s → ∞`, the energy identity of
-continuation cylinders over the whole cylinder reads
+A homotopy from $`H_0` to $`H_1` is a $`C^1` family $`G_z`, $`z = (s, t)`, constant in $`s` outside
+a compact interval $`[a, b]`: $`G(s, \cdot) = H_0` for $`s \le a` and $`G(s, \cdot) = H_1` for
+$`s \ge b`. Its curvature $`\partial_s G` vanishes outside $`[a, b] \times \mathbb{R}`, so along any
+$`C^1` map it is integrable over the strip $`\mathbb{R} \times [0, 1]`, with the same integral as
+over $`[a, b] \times [0, 1]` ({name}`TauCeti.Floer.integrableOn_univ_prod_fderiv` and
+{name}`TauCeti.Floer.setIntegral_univ_prod_fderiv_eq_setIntegral_Icc_prod`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy`). A continuation cylinder for $`G`
+is a map $`u : \mathbb{R} \times \mathbb{R} \to M`, $`1`-periodic in $`t`, solving
+$`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` for almost complex structures tamed by
+$`\omega`. If its loops converge in $`C^1` to a loop $`x_0` as $`s \to -\infty` and $`x_1` as
+$`s \to \infty`, the energy identity of continuation cylinders over the whole cylinder reads
 
-`E(u) = A_{H₀}(x₀) - A_{H₁}(x₁) - ∫∫_{[a, b] × [0, 1]} (∂_s G)(s, t, u(s, t))`,
+$`E(u) = A_{H_0}(x_0) - A_{H_1}(x_1) - \iint_{[a, b] \times [0, 1]} (\partial_s G)(s, t, u(s, t))`,
 
-and since the energy is nonnegative, `A_{H₁}(x₁) ≤ A_{H₀}(x₀) - ∫∫ ∂_s G`. This is the action
-estimate behind the action filtration of continuation maps: the action at the output end exceeds
-the action at the input end by at most `δ`, for any of the following bounds `δ` of `-∫∫ ∂_s G`:
+and since the energy is nonnegative, $`A_{H_1}(x_1) \le A_{H_0}(x_0) - \iint \partial_s G`. This is
+the action estimate behind the action filtration of continuation maps: the action at the output end
+exceeds the action at the input end by at most $`\delta`, for any of the following bounds $`\delta`
+of $`-\iint \partial_s G`:
 
-* `δ = 0` for a homotopy monotone in `s`;
-* `δ = ∫_a^b c` if `-∂_s G(s, t, u(s, t)) ≤ c(s)`, for instance `c(s) = max (-∂_s G)(s, ·, ·)` on a
-  compact manifold;
-* `δ = ∫₀¹ k` for `G(s, t) = K(β(s), t)`, with `β` monotone from `0` to `1` and
-  `-∂_ϑ K(ϑ, t, x) ≤ k(t)`;
-* `δ = ∫₀¹ h + ε` for such a path with `∂_ϑ K ≥ K(1, ·) - K(0, ·) - ε` and `K(0, ·) - K(1, ·) ≤ h`,
-  which holds with `ε = 0` for the linear path.
+* $`\delta = 0` for a homotopy monotone in $`s`;
+* $`\delta = \int_a^b c` if $`-\partial_s G(s, t, u(s, t)) \le c(s)`, for instance
+  $`c(s) = \max (-\partial_s G)(s, \cdot, \cdot)` on a compact manifold;
+* $`\delta = \int_0^1 k` for $`G(s, t) = K(\beta(s), t)`, with $`\beta` monotone from $`0` to $`1`
+  and $`-\partial_\vartheta K(\vartheta, t, x) \le k(t)`;
+* $`\delta = \int_0^1 h + \varepsilon` for such a path with
+  $`\partial_\vartheta K \ge K(1, \cdot) - K(0, \cdot) - \varepsilon` and
+  $`K(0, \cdot) - K(1, \cdot) \le h`, which holds with $`\varepsilon = 0` for the linear path.
 
 These are the exact-form counterparts of the estimates for the capped and contractible actions in
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy`. They hold on every component of the
-free loop space, as the action filtration of symplectic homology of a Liouville domain requires.
-The underlying identities for arbitrary `s`-dependent families, over rectangles and over the whole
-cylinder from the limits of the actions, are in `TauCeti.Geometry.Symplectic.Floer.CylinderAction`
-and `TauCeti.Geometry.Symplectic.Floer.CylinderAction.Exact`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy`. They hold on every component of
+the free loop space, as the action filtration of symplectic homology of a Liouville domain requires.
+The underlying identities for arbitrary $`s`-dependent families, over rectangles and over the whole
+cylinder from the limits of the actions, are in
+{module}`TauCeti.Geometry.Symplectic.Floer.CylinderAction` and
+{module}`TauCeti.Geometry.Symplectic.Floer.CylinderAction.Exact`.
 
 ## Main results
 
-* `IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mextDeriv_eq`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mextDeriv_eq)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mextDeriv_eq`:
   the energy identity of a continuation cylinder between asymptotic loops.
-* `IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq)}`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`:
   the action estimate between the asymptotic loops.
-* `IsNondegenerate.neg_pathIntegral_sub_integral_le_of_monotone_of_mextDeriv_eq`,
-  `IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_of_mextDeriv_eq`,
-  `IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextDeriv_eq`,
-  `IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_add_of_reparam_of_mextDeriv_eq`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_of_monotone_of_mextDeriv_eq)}`IsNondegenerate.neg_pathIntegral_sub_integral_le_of_monotone_of_mextDeriv_eq`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_of_mextDeriv_eq)}`IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_of_mextDeriv_eq`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextDeriv_eq)}`IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextDeriv_eq`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_add_of_reparam_of_mextDeriv_eq)}`IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_add_of_reparam_of_mextDeriv_eq`:
   the action shift of monotone homotopies, of arbitrary homotopies, of reparametrized paths and of
   paths close to the linear one.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps and their energy identity.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 3.22 and Corollaries 3.24
@@ -90,8 +96,8 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   {G : ℝ × ℝ → M → ℝ} {u : ℝ × ℝ → M}
 
 omit [FiniteDimensional ℝ E] in
-/-- Along a map whose loops converge in `C¹` to `x`, the actions of the loops for a homotopy that
-is eventually equal to `H` converge to the action of `x` for `H`. -/
+/-- Along a map whose loops converge in $`C^1` to {lean}`x`, the actions of the loops for a homotopy
+that is eventually equal to {lean}`H` converge to the action of {lean}`x` for {lean}`H`. -/
 private theorem tendsto_neg_pathIntegral_sub_integral_of_eventually_eq {l : Filter ℝ}
     [l.IsCountablyGenerated] (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G))
     {H : ℝ → M → ℝ} {c : ℝ} (hc : ∀ t, G (c, t) = H t) (hGH : ∀ᶠ s in l, ∀ t, G (s, t) = H t)
@@ -108,16 +114,19 @@ private theorem tendsto_neg_pathIntegral_sub_integral_of_eventually_eq {l : Filt
     (continuous_uncurry_of_eq hG.continuous hc)
     (.of_forall hloop) hlim).congr' (hGH.mono fun s hs ↦ by simp only [hs])
 
-/-- **The energy identity of a continuation cylinder for an exact form.** Let `ω = dα` be a
-nondegenerate exact two-form on a finite-dimensional manifold and `G_z`, `z = (s, t)`, a `C¹`
-homotopy from `H₀` to `H₁`, constant outside `[a, b]`: `G(s, ·) = H₀` for `s ≤ a` and
-`G(s, ·) = H₁` for `s ≥ b`. Let `u` be a `C²` map, `1`-periodic in its second coordinate, solving
-the Floer equation `∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` on `ℝ × [0, 1]` for almost complex
-structures `J z` tamed by `ω`, whose loops `u(s, ·)` converge in `C¹` to loops `x₀` as `s → -∞` and
-`x₁` as `s → ∞`, in the sense of `TauCeti.tendsto_neg_pathIntegral_sub_integral`. Then, for the
-action `A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt`,
+/-- *The energy identity of a continuation cylinder for an exact form.* Let $`\omega = d\alpha` be a
+nondegenerate exact two-form on a finite-dimensional manifold and $`G_z`, $`z = (s, t)`, a $`C^1`
+homotopy from {lean}`H₀` to {lean}`H₁`, constant outside $`[a, b]`: $`G(s, \cdot) = H_0` for
+$`s \le a` and $`G(s, \cdot) = H_1` for $`s \ge b`. Let {lean}`u` be a $`C^2` map, $`1`-periodic in
+its second coordinate, solving the Floer equation
+$`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for almost
+complex structures $`J(z)` tamed by {lean}`ω`, whose loops $`u(s, \cdot)` converge in $`C^1` to
+loops {lean}`x₀` as $`s \to -\infty` and {lean}`x₁` as $`s \to \infty`, in the sense of
+{name}`TauCeti.tendsto_neg_pathIntegral_sub_integral`. Then, for the action
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt`,
 
-`E(u) = A_{H₀}(x₀) - A_{H₁}(x₁) - ∫∫_{[a, b] × [0, 1]} (∂_s G)(s, t, u(s, t))`. -/
+$`E(u) = A_{H_0}(x_0) - A_{H_1}(x_1) - \iint_{[a, b] \times [0, 1]} (\partial_s G)(s, t, u(s, t))`.
+-/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -148,11 +157,10 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mext
     (tendsto_neg_pathIntegral_sub_integral_of_eventually_eq hG (hG₁ b le_rfl)
       ((eventually_ge_atTop b).mono hG₁) (hu.of_le one_le_two) hlim₁)
 
-/-- **The action estimate along a continuation cylinder for an exact form.** Under the hypotheses
-of
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mextDeriv_eq`,
-the action `A_{H₁}(x₁)` of the asymptotic loop at `s = ∞` is at most the action `A_{H₀}(x₀)` of the
-asymptotic loop at `s = -∞` minus the integral of `∂_s G` along `u`. -/
+/-- *The action estimate along a continuation cylinder for an exact form.* Under the hypotheses of
+{name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_mextDeriv_eq`, the action
+$`A_{H_1}(x_1)` of the asymptotic loop at $`s = \infty` is at most the action $`A_{H_0}(x_0)` of the
+asymptotic loop at $`s = -\infty` minus the integral of $`\partial_s G` along {lean}`u`. -/
 theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -181,9 +189,9 @@ theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDer
     (tendsto_neg_pathIntegral_sub_integral_of_eventually_eq hG (hG₁ b le_rfl)
       ((eventually_ge_atTop b).mono hG₁) (hu.of_le one_le_two) hlim₁)
 
-/-- **Monotone homotopies do not increase the action.** Under the hypotheses of
-`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`,
-if every `s ↦ G_{(s, t)}(x)` is monotone, then `A_{H₁}(x₁) ≤ A_{H₀}(x₀)`. So continuation maps
+/-- *Monotone homotopies do not increase the action.* Under the hypotheses of
+{name}`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`, if every
+$`s \mapsto G_{(s, t)}(x)` is monotone, then $`A_{H_1}(x_1) \le A_{H_0}(x_0)`. So continuation maps
 along monotone homotopies preserve the action filtration. -/
 theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_of_monotone_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
@@ -212,11 +220,11 @@ theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_of_monotone_of_mextDeri
   simp only [integral_zero] at hc
   linarith
 
-/-- **The action shift of an arbitrary homotopy.** Under the hypotheses of
-`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`,
-if `-∂_s G(s, t, u(s, t)) ≤ c(s)` on `[a, b] × [0, 1]` for a function `c` integrable on `[a, b]`,
-then `A_{H₁}(x₁) ≤ A_{H₀}(x₀) + ∫_a^b c`. On a compact manifold one may take
-`c(s) = max_{t, x} (-∂_s G)(s, t, x)`. -/
+/-- *The action shift of an arbitrary homotopy.* Under the hypotheses of
+{name}`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`, if
+$`-\partial_s G(s, t, u(s, t)) \le c(s)` on $`[a, b] \times [0, 1]` for a function {lean}`c`
+integrable on $`[a, b]`, then $`A_{H_1}(x_1) \le A_{H_0}(x_0) + \int_a^b c`. On a compact manifold
+one may take $`c(s) = \max_{t, x} (-\partial_s G)(s, t, x)`. -/
 theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -242,14 +250,16 @@ theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_of_mextDer
     J hJ hfloer hlim₀ hlim₁
   linarith [Floer.neg_setIntegral_fderiv_le_setIntegral hG (hu.of_le one_le_two) hc hGc]
 
-/-- **The action shift of a reparametrized path.** Let `K_w`, `w = (ϑ, t)`, be a `C¹` family of
-Hamiltonians and `β` a monotone `C¹` reparametrization with `β = 0` on `(-∞, a]` and `β = 1` on
-`[b, ∞)`, so that `G(s, t) = K(β(s), t)` is a homotopy from `K(0, ·)` to `K(1, ·)`. Under the
-hypotheses of
-`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq`
-for `G`, if `-∂_ϑ K(β(s), t, u(s, t)) ≤ k(t)` on `[a, b] × [0, 1]` for a function `k` integrable
-on `[0, 1]`, then `A_{K(1, ·)}(x₁) ≤ A_{K(0, ·)}(x₀) + ∫₀¹ k`, whatever the profile `β`. On a
-compact manifold one may take `k(t) = max_{ϑ, x} (-∂_ϑ K)(ϑ, t, x)`. -/
+/-- *The action shift of a reparametrized path.* Let $`K_w`, $`w = (\vartheta, t)`, be a $`C^1`
+family of Hamiltonians and {lean}`β` a monotone $`C^1` reparametrization with $`\beta = 0` on
+$`(-\infty, a]` and $`\beta = 1` on $`[b, \infty)`, so that $`G(s, t) = K(\beta(s), t)` is a
+homotopy from $`K(0, \cdot)` to $`K(1, \cdot)`. Under the hypotheses of
+{name}`IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_of_mextDeriv_eq` for $`G`, if
+$`-\partial_\vartheta K(\beta(s), t, u(s, t)) \le k(t)` on $`[a, b] \times [0, 1]` for a function
+{lean}`k` integrable on $`[0, 1]`, then
+$`A_{K(1, \cdot)}(x_1) \le A_{K(0, \cdot)}(x_0) + \int_0^1 k`, whatever the profile {lean}`β`. On a
+compact manifold one may take
+$`k(t) = \max_{\vartheta, x} (-\partial_\vartheta K)(\vartheta, t, x)`. -/
 theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {K : ℝ × ℝ → M → ℝ}
     (hK : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry K)) {β : ℝ → ℝ} (hβ : ContDiff ℝ 1 β)
@@ -278,13 +288,14 @@ theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextD
   rw [hβ₀ a le_rfl, hβ₁ b le_rfl, sub_zero, one_mul] at hc
   linarith
 
-/-- **The action shift of a path close to the linear one.** Under the hypotheses of
-`IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextDeriv_eq`,
-suppose that `∂_ϑ K ≥ K(1, ·) - K(0, ·) - ε` at `(β(s), t, u(s, t))` and that
-`K(0, t, u(s, t)) - K(1, t, u(s, t)) ≤ h(t)`, on `[a, b] × [0, 1]`, for a function `h` integrable
-on `[0, 1]`. Then `A_{K(1, ·)}(x₁) ≤ A_{K(0, ·)}(x₀) + ∫₀¹ h + ε`. A path `ε`-close in `C¹` to the
-linear path from `K(0, ·)` to `K(1, ·)` satisfies the first hypothesis, and the linear path itself
-with `ε = 0`. -/
+/-- *The action shift of a path close to the linear one.* Under the hypotheses of
+{name}`IsNondegenerate.neg_pathIntegral_sub_integral_le_add_of_reparam_of_mextDeriv_eq`, suppose
+that $`\partial_\vartheta K \ge K(1, \cdot) - K(0, \cdot) - \varepsilon` at
+$`(\beta(s), t, u(s, t))` and that $`K(0, t, u(s, t)) - K(1, t, u(s, t)) \le h(t)`, on
+$`[a, b] \times [0, 1]`, for a function {lean}`h` integrable on $`[0, 1]`. Then
+$`A_{K(1, \cdot)}(x_1) \le A_{K(0, \cdot)}(x_0) + \int_0^1 h + \varepsilon`. A path {lean}`ε`-close
+in $`C^1` to the linear path from $`K(0, \cdot)` to $`K(1, \cdot)` satisfies the first hypothesis,
+and the linear path itself with $`\varepsilon = 0`. -/
 theorem
     IsNondegenerate.neg_pathIntegral_sub_integral_le_add_integral_add_of_reparam_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val) {K : ℝ × ℝ → M → ℝ}

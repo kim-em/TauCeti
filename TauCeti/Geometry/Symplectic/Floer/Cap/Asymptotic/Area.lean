@@ -39,18 +39,18 @@ $`u` beyond some height, and a smooth loop $`\xi` in its target, with $`\Phi \ci
 the stationary cylinder $`(s, t) \mapsto \xi t` together with its derivative, uniformly in $`t`.
 Then $`\gamma_1 = \Phi^{-1} \circ \xi`. This is the form of the exponential convergence of a Floer
 solution at a nondegenerate orbit in a symplectic chart
-(`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`, in the
-namespace {name}`TauCeti.SmoothTwoForm`). The convergence of the derivatives is what controls the
-area swept out between the loops of $`u` and $`\gamma_1`, which $`C^0` convergence of loops of
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). The convergence of the derivatives is what controls
+the area swept out between the loops of $`u` and $`\gamma_1`, which $`C^0` convergence of loops of
 unbounded length does not.
 
 *The results.* For a closed $`C^1` two-form $`\varphi`, if $`\gamma_0` and $`\gamma_1` have smooth
 based caps, then for every raw cap $`D` of $`\gamma_0` the integrals of $`\varphi` over $`u` on
 $`[0, T] \times [0, 1]` converge as $`T \to \infty`, to the area of $`D` minus the area of the
 lifted cap ({forward}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`).
-If `u^* φ` is integrable over the half-cylinder $`[0, \infty) \times [0, 1]`,
+If $`u^* \varphi` is integrable over the half-cylinder $`[0, \infty) \times [0, 1]`,
 
-`area (transportAlong F D) = area D - ∫_{[0, ∞) × [0, 1]} u^* φ`
+$`\operatorname{area}(\operatorname{transportAlong}(F, D)) = \operatorname{area}(D) - \int_{[0, \infty) \times [0, 1]} u^* \varphi`
 
 ({forward}`TauCeti.Floer.RawCap.area_transportAlong_eq_sub_setIntegral`), and the same holds for cap
 classes ({forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_eq_sub_setIntegral`), since
@@ -150,8 +150,9 @@ private theorem blendCoord_mem_target (hδ : Metric.cthickening δ (range ξ) �
     blendCoord Φ ξ u T q ∈ Φ.target :=
   hδ (blendCoord_mem_cthickening hq hl₀ hl₁)
 
-/-- The height `(1 - μ) min (max s 0) (T + 1) + μ (T + 1) σ(s)`, joining the clamp of $`s` to
-$`[0, T + 1]` (at $`\mu = 0`) with its reparametrization by the sigmoid $`\sigma` (at $`\mu = 1`).
+/-- The height $`(1 - \mu) \min(\max(s, 0), T + 1) + \mu (T + 1) \sigma(s)`, joining the clamp of
+$`s` to $`[0, T + 1]` (at $`\mu = 0`) with its reparametrization by the sigmoid $`\sigma` (at
+$`\mu = 1`).
 -/
 private def sigmoidHeight (T : ℝ) (q : unitInterval × ℝ × ℝ) : ℝ :=
   (1 - (q.1 : ℝ)) * min (max q.2.1 0) (T + 1) + q.1 * ((T + 1) * Real.sigmoid q.2.1)
@@ -275,8 +276,9 @@ private theorem contMDiff_blend (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) (
 
 omit hδ hgood in
 /-- The partial derivatives of the coordinate expression of the fully blended cylinder: along $`s`
-it is `(1 - β) ∂ₛ(Φ ∘ u) + β' (ξ - Φ ∘ u)`, along $`t` it is `(1 - β) ∂ₜ(Φ ∘ u) + β ξ'`, for the
-transition $`\beta = \operatorname{smoothTransition}(s - T)`. -/
+it is $`(1 - \beta) \partial_s(\Phi \circ u) + \beta' (\xi - \Phi \circ u)`, along $`t` it is
+$`(1 - \beta) \partial_t(\Phi \circ u) + \beta \xi'`, for the transition
+$`\beta = \operatorname{smoothTransition}(s - T)`. -/
 private theorem fderiv_blendCoord_apply {z : ℝ × ℝ} (hA : DifferentiableAt ℝ (fun z ↦ Φ (u z)) z)
     (hξ : DifferentiableAt ℝ ξ z.2) (v : ℝ × ℝ) :
     fderiv ℝ (fun z ↦ blendCoord Φ ξ u T (1, z)) z v =
@@ -745,7 +747,7 @@ private theorem exists_collar_bounds [IsManifold I 1 M] [FiniteDimensional ℝ V
 omit [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] in
 /-- The choice of {lean}`ε` in the collar estimate:
 $`B (1 + L) \varepsilon (2 C + \varepsilon) \le K \varepsilon \le K \eta / (2 (K + 1)) < \eta` for
-`K = B (1 + L) (2 C + 1)`. -/
+$`K = B (1 + L) (2 C + 1)`. -/
 private theorem collar_lt {B L C η ε : ℝ} (hB : 0 ≤ B) (hL : 0 ≤ L) (hC : 0 ≤ C) (hη : 0 < η)
     (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) (hε₂ : ε ≤ η / (2 * (B * (1 + L) * (2 * C + 1) + 1))) :
     B * ((1 + L) * ε * (2 * C + ε)) < η := by
@@ -907,9 +909,9 @@ theorem RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong (hφ : IsS
 
 /-- *The area of a cap lifted along a convergent end*, for an integrable pullback. Under the
 hypotheses of {name}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`,
-if `u^* φ` is integrable over the half-cylinder $`[0, \infty) \times [0, 1]`, lifting a raw cap of
-the loop of {lean}`u` at height $`0` along {lean}`u` to its asymptotic loop subtracts the integral
-of {lean}`φ` over the half-cylinder from its area. -/
+if $`u^* \varphi` is integrable over the half-cylinder $`[0, \infty) \times [0, 1]`, lifting a raw
+cap of the loop of {lean}`u` at height $`0` along {lean}`u` to its asymptotic loop subtracts the
+integral of {lean}`φ` over the half-cylinder from its area. -/
 theorem RawCap.area_transportAlong_eq_sub_setIntegral (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (hξ : ContDiff ℝ ∞ ξ) (hξp : Periodic ξ 1)

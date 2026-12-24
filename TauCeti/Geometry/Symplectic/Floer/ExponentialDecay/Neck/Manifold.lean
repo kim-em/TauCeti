@@ -8,78 +8,86 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Chart
 public import TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay along a long Floer neck in a symplectic chart of a manifold
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, and `H : ℝ → M → ℝ` a Hamiltonian. A *neck* is a finite cylinder
-`[a, b] × [0, 1]` on which a solution `u` of the Floer equation
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, and $`H : \mathbb{R} \to M \to \mathbb{R}` a Hamiltonian. A _neck_ is a finite
+cylinder $`[a, b] \times [0, 1]` on which a solution $`u` of the Floer equation
 
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0`,
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`,
 
-for the cylindrical perturbation `K = H_t dt`, stays close to a nondegenerate `1`-periodic orbit.
+for the cylindrical perturbation $`K = H_t dt`, stays close to a nondegenerate $`1`-periodic orbit.
 Necks appear between the levels of a breaking sequence of Floer trajectories, along the ends of a
-pair of pants that is about to break, and in the glued solutions near a broken one. For a
-symplectic vector space target, `TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck` shows
-that the energy on a neck concentrates exponentially at its two ends and that the neck converges
-exponentially, in `C¹` when its energy is small, to the stationary cylinder over the orbit towards
+pair of pants that is about to break, and in the glued solutions near a broken one. For a symplectic
+vector space target, {module}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck` shows that
+the energy on a neck concentrates exponentially at its two ends and that the neck converges
+exponentially, in $`C^1` when its energy is small, to the stationary cylinder over the orbit towards
 its middle, with constants that depend neither on the solution nor on the length of the neck. This
 file transfers these estimates to a manifold target, for a neck near an orbit lying in a symplectic
 chart.
 
-The chart is a smooth partial diffeomorphism `φ` from `M` onto an open subset of a
-finite-dimensional normed space `V` (an inner product space for the small-energy theorems) with a
-constant symplectic form `ω₀`, pulling `ω₀` back to `ω` at the points of a set `B ⊆ φ.source`
-containing the loops of the neck: a Darboux chart
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`) has this property on its whole source.
-The Hamiltonian is read in the chart through a Hamiltonian `H'` on `V` with `H t = H' t ∘ φ` near
-every point of `B`, and the almost complex structures through structures `J'` on `V` with
-`dφ ∘ J = J' ∘ dφ`. By `TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate map `φ ∘ u` is
-then a Floer solution in `(V, ω₀)` for `H'` and `J'` with the energy density of `u`, so the energy
-of `u` over every part of the neck, an intrinsic quantity on `M`, is that of `φ ∘ u`. The orbit `x`
-is an orbit of `H'` in `V`, and the closeness of `u` to the orbit is measured in the chart.
+The chart is a smooth partial diffeomorphism $`\varphi` from $`M` onto an open subset of a
+finite-dimensional normed space $`V` (an inner product space for the small-energy theorems) with a
+constant symplectic form $`\omega_0`, pulling $`\omega_0` back to $`\omega` at the points of a set
+$`B` contained in the source of $`\varphi` containing the loops of the neck: a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`)
+has this property on its whole source. The Hamiltonian is read in the chart through a Hamiltonian
+$`H'` on $`V` with $`H t = H' t \circ \varphi` near every point of $`B`, and the almost complex
+structures through structures $`J'` on $`V` with $`d\varphi \circ J = J' \circ d\varphi`. By
+{module}`TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate map $`\varphi \circ u` is then a
+Floer solution in $`(V, \omega_0)` for $`H'` and $`J'` with the energy density of $`u`, so the
+energy of $`u` over every part of the neck, an intrinsic quantity on $`M`, is that of
+$`\varphi \circ u`. The orbit $`x` is an orbit of $`H'` in $`V`, and the closeness of $`u` to the
+orbit is measured in the chart.
 
 The five theorems of the vector-space file transfer, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`. In each, the constants depend only on the chart data, the
-orbit and the bounds on the almost complex structures, not on the solution or the length of the
-neck, and `E` is the energy of `u` over `[a, b] × [0, 1]`.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`. In each, the constants depend only on the chart data,
+the orbit and the bounds on the almost complex structures, not on the solution or the length of the
+neck, and $`E` is the energy of $`u` over $`[a, b] \times [0, 1]`.
 
-* **The energy concentrates at the ends**
-  (`IsNondegenerate.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`): if the
-  coordinate loops are `δ`-close to `x` on the neck, then for `a ≤ s₁ ≤ s₂ ≤ b` the energy of `u`
-  over `[s₁, s₂] × [0, 1]` is at most `4 E (exp (-κ (b - s₂)) + exp (-κ (s₁ - a)))`. The almost
-  complex structures may depend on the domain point, with uniform taming constants in the chart.
-* **Exponential `C⁰` convergence** (`IsNondegenerate.exists_pos_forall_norm_sub_le_mul_exp_min`):
-  if moreover `‖∂_s (φ ∘ u)‖ ≤ L`, then
-  `‖φ (u (s, t)) - x(t)‖ ≤ (C (1 + √E) + L) exp (-κ min (s - a, b - s))`.
+* *The energy concentrates at the ends*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp)}`IsNondegenerate.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`):
+  if the coordinate loops are $`\delta`-close to $`x` on the neck, then for
+  $`a \le s_1 \le s_2 \le b` the energy of $`u` over $`[s_1, s_2] \times [0, 1]` is at most
+  $`4 E (\exp (-\kappa (b - s_2)) + \exp (-\kappa (s_1 - a)))`. The almost complex structures may
+  depend on the domain point, with uniform taming constants in the chart.
+* *Exponential $`C^0` convergence*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_norm_sub_le_mul_exp_min)}`IsNondegenerate.exists_pos_forall_norm_sub_le_mul_exp_min`):
+  if moreover $`\|\partial_s (\varphi \circ u)\| \le L`, then
+  $`\|\varphi (u (s, t)) - x(t)\| \le (C (1 + \sqrt{E}) + L) \exp (-\kappa \min (s - a, b - s))`.
 
-For a time-dependent family `J_t(y)`, read in the chart through a `C²` family `J'_t` near the image
-of a compact set `B` on which `J_t` is tamed by `ω`, a neck of small energy `E ≤ δ` with loops in
-`B` decays in `C¹` without any bound on its derivative being assumed. Away from collars of a fixed
-width `ρ` at the ends of the neck:
+For a time-dependent family $`J_t(y)`, read in the chart through a $`C^2` family $`J'_t` near the
+image of a compact set $`B` on which $`J_t` is tamed by $`\omega`, a neck of small energy
+$`E \le \delta` with loops in $`B` decays in $`C^1` without any bound on its derivative being
+assumed. Away from collars of a fixed width $`\rho` at the ends of the neck:
 
-* `‖∂_s (φ ∘ u)(s, t)‖ ≤ C √E exp (-κ min (s - a, b - s))`
-  (`IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`);
-* `‖φ (u (s, t)) - x(t)‖ ≤ C exp (-κ min (s - a, b - s))`
-  (`IsNondegenerate.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`);
-* `‖φ (u (s, t)) - x(t)‖ + ‖d(φ ∘ u)(s, t) - dt ⊗ X_{H'_t}(x(t))‖ ≤ C exp (-κ min (s - a, b - s))`
-  (`IsNondegenerate.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`),
-  where `dt ⊗ X_{H'_t}(x(t))` is the derivative of the stationary cylinder over `x`.
+* $`\|\partial_s (\varphi \circ u)(s, t)\| \le C \sqrt{E} \exp (-\kappa \min (s - a, b - s))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min)}`IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`);
+* $`\|\varphi (u (s, t)) - x(t)\| \le C \exp (-\kappa \min (s - a, b - s))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le)}`IsNondegenerate.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`);
+* $`\|\varphi (u (s, t)) - x(t)\| + \|d(\varphi \circ u)(s, t) - dt \otimes X_{H'_t}(x(t))\| \le C \exp (-\kappa \min (s - a, b - s))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min)}`IsNondegenerate.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`),
+  where $`dt \otimes X_{H'_t}(x(t))` is the derivative of the stationary cylinder over $`x`.
 
 These are the neck counterparts in a manifold of the end estimates of
-`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Manifold`. On a vector-space target the `C¹`
-neck estimate is the a priori input of the comparison between solutions near a broken trajectory
-and pre-glued maps (`TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori`); in a closed manifold
-it controls, in a symplectic chart around the breaking orbit, the long necks of a sequence of
-solutions that breaks.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Manifold`. On a vector-space
+target the $`C^1` neck estimate is the a priori input of the comparison between solutions near a
+broken trajectory and pre-glued maps
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori`); in a closed manifold it
+controls, in a symplectic chart around the breaking orbit, the long necks of a sequence of solutions
+that breaks.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on exponential decay at nondegenerate orbits and the
   compactness and gluing of Floer trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 4,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 4,
   on long cylinders of small energy in the bubbling analysis.
 -/
 
@@ -100,8 +108,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω₀ : SymplecticForm V} {H' : ℝ → V → ℝ} {x : ℝ → V}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [IsManifold I (⊤ : ℕ∞) M] in
-/-- The coordinate map of a `Cᵏ` map `u` on an open set `U ⊇ [a, b] × ℝ`, whose loops on `[a, b]`
-lie in `B ⊆ φ.source`, is `Cᵏ` on the open set `U ∩ u⁻¹(φ.source) ⊇ [a, b] × ℝ`. -/
+/-- The coordinate map of a $`C^k` map {lean}`u` on an open set
+$`U \supseteq [a, b] \times \mathbb{R}`, whose loops on $`[a, b]` lie in {lean}`B ⊆ φ.source`, is
+$`C^k` on the open set
+$`U \cap u^{-1}(\operatorname{source}(\varphi)) \supseteq [a, b] \times \mathbb{R}`. -/
 private theorem isOpen_and_contDiffOn_comp_and_subset {k : WithTop ℕ∞}
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) (hk : k ≤ (⊤ : ℕ∞)) {u : ℝ × ℝ → M}
     {U : Set (ℝ × ℝ)} {a b : ℝ} (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I k u U)
@@ -113,8 +123,8 @@ private theorem isOpen_and_contDiffOn_comp_and_subset {k : WithTop ℕ∞}
     fun z hz ↦ ⟨hab hz, hBφ (huB z.1 hz.1 z.2)⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The energy of `u` over `[a, b] × [0, 1]` is the energy of its coordinate map when the two
-energy densities agree there. -/
+/-- The energy of {lean}`u` over $`[a, b] \times [0, 1]` is the energy of its coordinate map when
+the two energy densities agree there. -/
 private theorem setIntegral_floerEnergyDensity_comp {u : ℝ × ℝ → M} {φ : M → V} (a b : ℝ)
     (h : ∀ z ∈ Icc a b ×ˢ Icc (0 : ℝ) 1,
       ω₀.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H' w.2) (φ ∘ u) z =
@@ -123,21 +133,23 @@ private theorem setIntegral_floerEnergyDensity_comp {u : ℝ × ℝ → M} {φ :
       ∫ z in Icc a b ×ˢ Icc 0 1, ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) u z :=
   setIntegral_congr_fun (measurableSet_Icc.prod measurableSet_Icc) h
 
-/-- **The energy on a neck in a symplectic chart concentrates at its ends.** Let `φ` be a smooth
-partial diffeomorphism from `M` onto an open subset of `V`, pulling the symplectic form `ω₀` back
-to the nondegenerate form `ω` at the points of `B ⊆ φ.source`, and let `H'` be a `C²` Hamiltonian
-on `V` with `H t = H' t ∘ φ` near every point of `B`. Let `x` be an orbit of the Hamiltonian vector
-field of `H'` with `x 1 = x 0` which is nondegenerate: the propagator of
-`ζ' = dX_{H'_t}(x(t)) ζ` has no nonzero fixed vector at time `1`. Let `c > 0` and `M'` be
-tameness constants. Then there are `δ > 0` and `κ > 0`, depending only on these data, with the
-following property. Let `u` be `C²` on an open set containing `[a, b] × ℝ`, with loops
-`u(s, ·)` in `B` and `u(s, 1) = u(s, 0)` for `s ∈ [a, b]`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `[a, b] × [0, 1]` for structures `J z` whose readings
-`J' z` in the chart, `dφ ∘ J z = J' z ∘ dφ`, satisfy `c ‖v‖² ≤ ω₀(v, J' z v)` and
-`‖J' z v‖ ≤ M' ‖v‖` there, and `δ`-close to `x` in the chart there:
-`‖φ (u (s, t)) - x(t)‖ ≤ δ`. Then for `a ≤ s₁ ≤ s₂ ≤ b` the energy of `u` over
-`[s₁, s₂] × [0, 1]` is at most `4 E (exp (-κ (b - s₂)) + exp (-κ (s₁ - a)))`, where `E` is the
-energy of `u` over `[a, b] × [0, 1]`. -/
+/-- *The energy on a neck in a symplectic chart concentrates at its ends.* Let {lean}`φ` be a smooth
+partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`, pulling the symplectic form
+{lean}`ω₀` back to the nondegenerate form {lean}`ω` at the points of {lean}`B ⊆ φ.source`, and let
+{lean}`H'` be a $`C^2` Hamiltonian on {lean}`V` with $`H t = H' t \circ \varphi` near every point of
+{lean}`B`. Let {lean}`x` be an orbit of the Hamiltonian vector field of {lean}`H'` with
+{lean}`x 1 = x 0` which is nondegenerate: the propagator of $`\zeta' = dX_{H'_t}(x(t)) \zeta` has no
+nonzero fixed vector at time $`1`. Let $`c > 0` and {lean}`M'` be tameness constants. Then there are
+$`\delta > 0` and $`\kappa > 0`, depending only on these data, with the following property. Let $`u`
+be $`C^2` on an open set containing $`[a, b] \times \mathbb{R}`, with loops $`u(s, \cdot)` in
+{lean}`B` and $`u(s, 1) = u(s, 0)` for $`s \in [a, b]`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`[a, b] \times [0, 1]` for structures
+$`J(z)` whose readings $`J'(z)` in the chart, $`d\varphi \circ J(z) = J'(z) \circ d\varphi`, satisfy
+$`c \|v\|^2 \le \omega_0(v, J'(z) v)` and $`\|J' z v\| \le M' \|v\|` there, and $`\delta`-close to
+{lean}`x` in the chart there: $`\|\varphi (u (s, t)) - x(t)\| \le \delta`. Then for
+$`a \le s_1 \le s_2 \le b` the energy of $`u` over $`[s_1, s_2] \times [0, 1]` is at most
+$`4 E (\exp (-\kappa (b - s_2)) + \exp (-\kappa (s_1 - a)))`, where {lean}`E` is the energy of $`u`
+over $`[a, b] \times [0, 1]`. -/
 theorem exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ B, ∀ v w : TangentSpace I y,
@@ -181,17 +193,18 @@ theorem exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp
     setIntegral_floerEnergyDensity_comp s₁ s₂ fun z hz ↦
       (hchart z ⟨⟨h₁.trans hz.1.1, hz.1.2.trans h₂⟩, hz.2⟩).1] at h
 
-/-- **The loops on a neck in a symplectic chart converge to the orbit exponentially.** Under the
+/-- *The loops on a neck in a symplectic chart converge to the orbit exponentially.* Under the
 hypotheses of
-`IsNondegenerate.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`,
-there are `δ > 0`, `κ > 0` and `C`, depending only on the chart data, `x`, `c` and `M'`, with the
-following property. Let `u` be a `C²` solution of the Floer equation on `[a, b] × [0, 1]` which is
-`δ`-close to `x` in the chart there, under the hypotheses of that theorem, and suppose that
-`‖∂_s (φ ∘ u)‖ ≤ L` there. Then for `s ∈ [a, b]` and `t ∈ [0, 1]`
+{name}`IsNondegenerate.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`, there
+are $`\delta > 0`, $`\kappa > 0` and $`C`, depending only on the chart data, {lean}`x`, {lean}`c`
+and {lean}`M'`, with the following property. Let $`u` be a $`C^2` solution of the Floer equation on
+$`[a, b] \times [0, 1]` which is $`\delta`-close to {lean}`x` in the chart there, under the
+hypotheses of that theorem, and suppose that $`\|\partial_s (\varphi \circ u)\| \le L` there. Then
+for $`s \in [a, b]` and $`t \in [0, 1]`
 
-`‖φ (u (s, t)) - x(t)‖ ≤ (C (1 + √E) + L) exp (-κ min (s - a, b - s))`,
+$`\|\varphi (u (s, t)) - x(t)\| \le (C (1 + \sqrt{E}) + L) \exp (-\kappa \min (s - a, b - s))`,
 
-where `E` is the energy of `u` over `[a, b] × [0, 1]`. -/
+where {lean}`E` is the energy of $`u` over $`[a, b] \times [0, 1]`. -/
 theorem exists_pos_forall_norm_sub_le_mul_exp_min
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ B, ∀ v w : TangentSpace I y,
@@ -240,21 +253,24 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {J : ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}
   {J' : ℝ → V → AlmostComplexStructure V} {W : Set (ℝ × V)} {x : ℝ → V}
 
-/-- **`∂ₛ` of a neck in a symplectic chart decays exponentially towards its middle.** Let `φ` be a
-smooth partial diffeomorphism from `M` onto an open subset of `V`, pulling the symplectic form `ω₀`
-back to the nondegenerate form `ω` at the points of a compact set `B ⊆ φ.source`. Let `H'` be a
-`C³`, `1`-periodic Hamiltonian on `V` with `H t = H' t ∘ φ` near every point of `B`, and let
-`J'_t(y)` be a `1`-periodic family of almost complex structures on `V`, `C²` on an open set
-`W ⊆ ℝ × V` containing `ℝ × φ(B)`, which reads `J` in the chart:
-`dφ_y ∘ J_t(y) = J'_t(φ y) ∘ dφ_y` for `y ∈ B`, with `J_t(y)` tamed by `ω` there. Let `x` be a
-nondegenerate orbit of the Hamiltonian vector field of `H'` with `x 1 = x 0`. Then there are
-`δ > 0`, `ρ > 0`, `κ > 0` and `C`, depending only on these data, with the following property. Let
-`u` be `C³` on an open set containing `[a, b] × ℝ`, with `1`-periodic loops `t ↦ u(s, t)` in `B`
-for `s ∈ [a, b]`, solving the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on
-`[a, b] × [0, 1]`, `δ`-close to `x` in the chart there, and of energy `E ≤ δ` over
-`[a, b] × [0, 1]`. Then for `s ∈ [a + ρ, b - ρ]` and every `t`
+/-- *$`\partial_s` of a neck in a symplectic chart decays exponentially towards its middle.* Let
+{lean}`φ` be a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`,
+pulling the symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`ω` at the points of a
+compact set {lean}`B ⊆ φ.source`. Let {lean}`H'` be a $`C^3`, $`1`-periodic Hamiltonian on {lean}`V`
+with $`H t = H' t \circ \varphi` near every point of {lean}`B`, and let $`J'_t(y)` be a
+$`1`-periodic family of almost complex structures on {lean}`V`, $`C^2` on an open set
+$`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times \varphi(B)`, which reads {lean}`J`
+in the chart: $`d\varphi_y \circ J_t(y) = J'_t(\varphi(y)) \circ d\varphi_y` for $`y \in B`, with
+$`J_t(y)` tamed by {lean}`ω` there. Let {lean}`x` be a nondegenerate orbit of the Hamiltonian vector
+field of {lean}`H'` with {lean}`x 1 = x 0`. Then there are $`\delta > 0`, $`\rho > 0`, $`\kappa > 0`
+and $`C`, depending only on these data, with the following property. Let $`u` be $`C^3` on an open
+set containing $`[a, b] \times \mathbb{R}`, with $`1`-periodic loops $`t \mapsto u(s, t)` in
+{lean}`B` for $`s \in [a, b]`, solving the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on $`[a, b] \times [0, 1]`, $`\delta`-close
+to {lean}`x` in the chart there, and of energy $`E \le \delta` over $`[a, b] \times [0, 1]`. Then
+for $`s \in [a + \rho, b - \rho]` and every $`t`
 
-`‖∂ₛ(φ ∘ u)(s, t)‖ ≤ C √E exp (-κ min (s - a, b - s))`. -/
+$`\|\partial_s(\varphi \circ u)(s, t)\| \le C \sqrt{E} \exp (-\kappa \min (s - a, b - s))`. -/
 theorem exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ B, ∀ v w : TangentSpace I y,
@@ -301,17 +317,18 @@ theorem exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min
     (hEq.trans_le hE) s hs t
   rwa [hEq] at h
 
-/-- **On a neck of small energy in a symplectic chart the loops converge to the orbit
-exponentially.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`,
-there are `δ > 0`, `ρ > 0`, `κ > 0` and `C`, depending only on the chart data, `J` and `x`, with
-the following property. Let `u` be a `C³` solution of the Floer equation on `[a, b] × [0, 1]`, with
-`1`-periodic loops in `B`, which is `δ`-close to `x` in the chart there and has energy at most `δ`
-over `[a, b] × [0, 1]`. Then for `s ∈ [a + ρ, b - ρ]` and `t ∈ [0, 1]`
+/-- *On a neck of small energy in a symplectic chart the loops converge to the orbit exponentially.*
+Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`, there
+are $`\delta > 0`, $`\rho > 0`, $`\kappa > 0` and $`C`, depending only on the chart data, {lean}`J`
+and {lean}`x`, with the following property. Let $`u` be a $`C^3` solution of the Floer equation on
+$`[a, b] \times [0, 1]`, with $`1`-periodic loops in {lean}`B`, which is $`\delta`-close to
+{lean}`x` in the chart there and has energy at most $`\delta` over $`[a, b] \times [0, 1]`. Then for
+$`s \in [a + \rho, b - \rho]` and $`t \in [0, 1]`
 
-`‖φ (u (s, t)) - x(t)‖ ≤ C exp (-κ min (s - a, b - s))`.
+$`\|\varphi (u (s, t)) - x(t)\| \le C \exp (-\kappa \min (s - a, b - s))`.
 
-No bound on the derivative of `u` is assumed: the small energy of the neck supplies one away from
+No bound on the derivative of $`u` is assumed: the small energy of the neck supplies one away from
 its ends. -/
 theorem exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
@@ -355,21 +372,22 @@ theorem exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le
     (fun z hz ↦ (hchart z hz).2 (hJJ' z.2 _ (huB z.1 hz.1 z.2)) (hfloer z hz)) hclose
     ((setIntegral_floerEnergyDensity_comp a b fun z hz ↦ (hchart z hz).1).trans_le hE)
 
-/-- **A neck of small energy in a symplectic chart converges to the orbit exponentially in
-`C¹`.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`,
-there are `δ > 0`, `ρ > 0`, `κ > 0` and `C`, depending only on the chart data, `J` and `x`, with
-the following property. Let `u` be a `C³` solution of the Floer equation on `[a, b] × [0, 1]`, with
-`1`-periodic loops in `B`, which is `δ`-close to `x` in the chart there and has energy at most `δ`
-over `[a, b] × [0, 1]`. Then for `s ∈ [a + ρ, b - ρ]` and `t ∈ [0, 1]`
+/-- *A neck of small energy in a symplectic chart converges to the orbit exponentially in $`C^1`.*
+Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`, there
+are $`\delta > 0`, $`\rho > 0`, $`\kappa > 0` and $`C`, depending only on the chart data, {lean}`J`
+and {lean}`x`, with the following property. Let $`u` be a $`C^3` solution of the Floer equation on
+$`[a, b] \times [0, 1]`, with $`1`-periodic loops in {lean}`B`, which is $`\delta`-close to
+{lean}`x` in the chart there and has energy at most $`\delta` over $`[a, b] \times [0, 1]`. Then for
+$`s \in [a + \rho, b - \rho]` and $`t \in [0, 1]`
 
-`‖φ (u (s, t)) - x(t)‖ + ‖d(φ ∘ u)(s, t) - dt ⊗ X_{H'_t}(x(t))‖ ≤ C exp (-κ min (s - a, b - s))`,
+$`\|\varphi (u (s, t)) - x(t)\| + \|d(\varphi \circ u)(s, t) - dt \otimes X_{H'_t}(x(t))\| \le C \exp (-\kappa \min (s - a, b - s))`,
 
-where `dt ⊗ X_{H'_t}(x(t))`, the map `(σ, τ) ↦ τ X_{H'_t}(x(t))`, is the derivative of the
-stationary cylinder `(s, t) ↦ x(t)`. This is the neck counterpart of
-`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`
-at a cylindrical end, with constants that do not depend on the solution or the length of the
-neck. -/
+where $`dt \otimes X_{H'_t}(x(t))`, the map $`(\sigma, \tau) \mapsto \tau X_{H'_t}(x(t))`, is the
+derivative of the stationary cylinder $`(s, t) \mapsto x(t)`. This is the neck counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`
+at a cylindrical end, with constants that do not depend on the solution or the length of the neck.
+-/
 theorem exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ B, ∀ v w : TangentSpace I y,

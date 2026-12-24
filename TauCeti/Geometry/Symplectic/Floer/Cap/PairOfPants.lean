@@ -9,77 +9,92 @@ public import TauCeti.AlgebraicTopology.FundamentalGroupoid.HSpace
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Loop
 public import TauCeti.Topology.PathSpace.CollaredTrans
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing caps along a pair of pants
 
-Let `γ₁`, `γ₂` and `γ₀` be loops in a space `X` based at `x`. A *pair of pants* with inputs `γ₁`,
-`γ₂` and output `γ₀`, with its two seams at `x`, is a homotopy of loops from `γ₀` to the
-concatenation `γ₁ ⬝ γ₂`: cutting a pair of pants along two seams from the output boundary to the
-input boundaries gives a square, whose bottom edge runs along `γ₀`, whose top edge runs along
-`γ₁` and then `γ₂`, and whose sides are the seams. Its homotopy class relative to the boundary is a
-morphism `P : γ₀ ⟶ γ₁ ⬝ γ₂` in the fundamental groupoid of the loop space `Ω X x`.
+Let $`\gamma_1`, $`\gamma_2` and $`\gamma_0` be loops in a space $`X` based at $`x`. A _pair of
+pants_ with inputs $`\gamma_1`, $`\gamma_2` and output $`\gamma_0`, with its two seams at $`x`, is a
+homotopy of loops from $`\gamma_0` to the concatenation $`\gamma_1 \cdot \gamma_2`: cutting a pair
+of pants along two seams from the output boundary to the input boundaries gives a square, whose
+bottom edge runs along $`\gamma_0`, whose top edge runs along $`\gamma_1` and then $`\gamma_2`, and
+whose sides are the seams. Its homotopy class relative to the boundary is a morphism
+$`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` in the fundamental groupoid of the loop
+space $`\Omega X x`.
 
-Caps of the inputs glue to the pair of pants and give a cap of the output. A raw cap `D` of `γ` is
-a morphism `γ ⟶ c` to the constant loop `c` (`TauCeti.Floer.RawCap`). Placing caps `D₁` and `D₂`
-of the inputs side by side is the product `D₁ ⋀ D₂ : γ₁ ⬝ γ₂ ⟶ c ⬝ c` of path classes in the
-H-space `Ω X x` (`HSpace.pathHmul`), and the glued cap is
+Caps of the inputs glue to the pair of pants and give a cap of the output. A raw cap $`D` of
+$`\gamma` is a morphism $`\gamma \longrightarrow c` to the constant loop $`c`
+({name}`TauCeti.Floer.RawCap`). Placing caps $`D_1` and $`D_2` of the inputs side by side is the
+product $`D_1 \wedge D_2 : \gamma_1 \cdot \gamma_2 \longrightarrow c \cdot c` of path classes in the
+H-space $`\Omega X x` ({name}`HSpace.pathHmul`), and the glued cap is
 
-`RawCap.pantsGlue P D₁ D₂ = P ≫ (D₁ ⋀ D₂) ≫ (c ⬝ c = c)`.
+$`\operatorname{pantsGlue}(P, D_1, D_2) = P \gg (D_1 \wedge D_2) \gg (c \cdot c = c)`
+({forward}`TauCeti.Floer.RawCap.pantsGlue`).
 
-When `P`, `D₁` and `D₂` are the classes of paths of loops, the glued cap is the class of the
-concatenation of the path of `P` with the pointwise concatenation of the paths of `D₁` and `D₂`
-(`TauCeti.Floer.RawCap.pantsGlue_fromPath_mk`). Caps of continuous families of loops, given by
-continuous families of paths of loops, glue along the comparison of the collared concatenation
-`Path.collaredTrans` of the loops with their concatenation into caps given by a continuous family
-of paths of loops (`TauCeti.Floer.RawCap.exists_continuous_pantsGlue_inv_collaredTransHom`).
+When $`P`, $`D_1` and $`D_2` are the classes of paths of loops, the glued cap is the class of the
+concatenation of the path of $`P` with the pointwise concatenation of the paths of $`D_1` and $`D_2`
+({forward}`TauCeti.Floer.RawCap.pantsGlue_fromPath_mk`). Caps of continuous families of loops, given
+by continuous families of paths of loops, glue along the comparison of the collared concatenation
+{name}`Path.collaredTrans` of the loops with their concatenation into caps given by a continuous
+family of paths of loops
+({forward}`TauCeti.Floer.RawCap.exists_continuous_pantsGlue_inv_collaredTransHom`).
 
-Gluing a sphere at the centre of an input cap glues the same sphere at the centre of the output
-cap (`TauCeti.Floer.RawCap.pantsGlue_vadd_left`, `TauCeti.Floer.RawCap.pantsGlue_vadd_right`).
-This is the unit law of the H-space `Ω X x` on loops of loops at the constant loop
-(`HSpace.pathHmul_id_right_comp_eqToHom`, `HSpace.pathHmul_id_left_comp_eqToHom`): placing the
-constant disc beside a sphere does not change the sphere. Gluing is natural in the three boundary
-loops: a homotopy of loops at the output composes with the pair of pants
-(`TauCeti.Floer.RawCap.comp_pantsGlue`), and homotopies of loops at the inputs compose with it
-through their product (`TauCeti.Floer.RawCap.pantsGlue_comp_comp`).
+Gluing a sphere at the centre of an input cap glues the same sphere at the centre of the output cap
+({forward}`TauCeti.Floer.RawCap.pantsGlue_vadd_left`,
+{forward}`TauCeti.Floer.RawCap.pantsGlue_vadd_right`). This is the unit law of the H-space
+$`\Omega X x` on loops of loops at the constant loop ({name}`HSpace.pathHmul_id_right_comp_eqToHom`,
+{name}`HSpace.pathHmul_id_left_comp_eqToHom`): placing the constant disc beside a sphere does not
+change the sphere. Gluing is natural in the three boundary loops: a homotopy of loops at the output
+composes with the pair of pants ({forward}`TauCeti.Floer.RawCap.comp_pantsGlue`), and homotopies of
+loops at the inputs compose with it through their product
+({forward}`TauCeti.Floer.RawCap.pantsGlue_comp_comp`).
 
-Capping one input of a pair of pants leaves a cylinder. Placing a raw cap `D₁` on the first input
-turns `γ₁ ⬝ γ₂` into `c ⬝ γ₂`, and the left unit homotopy of the H-space `Ω X x` removes `c`; the
-result is a homotopy of loops `RawCap.pantsCapLeft P D₁ : γ₀ ⟶ γ₂` from the output to the second
-input, and gluing a cap `D₂` along `P` is gluing it to this cylinder,
-`RawCap.pantsGlue P D₁ D₂ = RawCap.pantsCapLeft P D₁ ≫ D₂`
-(`TauCeti.Floer.RawCap.pantsGlue_eq_pantsCapLeft_comp`). The same holds for the second input with
-the right unit homotopy (`TauCeti.Floer.RawCap.pantsCapRight`,
-`TauCeti.Floer.RawCap.pantsGlue_eq_pantsCapRight_comp`), and both descend to cap classes
-(`TauCeti.Floer.SphericalCapClass.pantsGlue_mk_left`,
-`TauCeti.Floer.SphericalCapClass.pantsGlue_mk_right`). This is the cap bookkeeping of a disc, such
-as a plane of the PSS maps, glued into an input of a pair of pants.
+Capping one input of a pair of pants leaves a cylinder. Placing a raw cap $`D_1` on the first input
+turns $`\gamma_1 \cdot \gamma_2` into $`c \cdot \gamma_2`, and the left unit homotopy of the H-space
+$`\Omega X x` removes $`c`; the result is a homotopy of loops
+$`\operatorname{pantsCapLeft}(P, D_1) : \gamma_0 \longrightarrow \gamma_2`
+({forward}`TauCeti.Floer.RawCap.pantsCapLeft`) from the output to the second input, and gluing a
+cap $`D_2` along $`P` is gluing it to this cylinder,
+$`\operatorname{pantsGlue}(P, D_1, D_2) = \operatorname{pantsCapLeft}(P, D_1) \gg D_2`
+({forward}`TauCeti.Floer.RawCap.pantsGlue_eq_pantsCapLeft_comp`). The same holds for the second
+input with the right unit homotopy ({forward}`TauCeti.Floer.RawCap.pantsCapRight`,
+{forward}`TauCeti.Floer.RawCap.pantsGlue_eq_pantsCapRight_comp`), and both descend to cap classes
+({forward}`TauCeti.Floer.SphericalCapClass.pantsGlue_mk_left`,
+{forward}`TauCeti.Floer.SphericalCapClass.pantsGlue_mk_right`). This is the cap bookkeeping of a
+disc, such as a plane of the PSS maps, glued into an input of a pair of pants.
 
-The equivariance descends to the cap classes of `TauCeti.Floer.SphericalCapClass`, the raw caps
-modulo spheres of zero area and zero first Chern number. On a path-connected space,
-`TauCeti.Floer.SphericalCapClass.pantsGlue P` is equivariant in each input under the spherical
-period group `Γ`. So it is a gluing map of the kind that the cap-class API of
-`TauCeti.Geometry.Symplectic.Floer.Cap.Basic` takes as input. In particular the class
-`A = D₀ + u - D₁ - D₂ ∈ Γ` of the pair of pants `u = P` relative to caps `D₁`, `D₂`, `D₀`, which is
-`TauCeti.Floer.productClass (SphericalCapClass.pantsGlue P) D₁ D₂ D₀`, obeys the change of
-reference caps, and the topological energy `A₁(D₁) + A₂(D₂) - A₀(D₀) + ω(A)` of a pair of pants
-does not depend on the caps. These are `TauCeti.Floer.productClass_eq_add_sub` and
-`TauCeti.Floer.add_sub_add_map_productClass_eq` applied to the equivariance laws
-`TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_left P` and
-`TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_right P`.
+The equivariance descends to the cap classes of {name}`TauCeti.Floer.SphericalCapClass`, the raw
+caps modulo spheres of zero area and zero first Chern number. On a path-connected space,
+{forward}`TauCeti.Floer.SphericalCapClass.pantsGlue` along $`P` is equivariant in each input under
+the spherical period group $`\Gamma`. So it is a gluing map of the kind that the cap-class API of
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Basic` takes as input. In particular the class
+$`A = D_0 + u - D_1 - D_2 \in \Gamma` of the pair of pants $`u = P` relative to caps $`D_1`, $`D_2`,
+$`D_0`, which is $`\operatorname{productClass}(\operatorname{pantsGlue}(P), D_1, D_2, D_0)`
+({name}`TauCeti.Floer.productClass`), obeys the change of reference caps, and the topological
+energy $`A_1(D_1) + A_2(D_2) - A_0(D_0) + \omega(A)` of a pair of pants does not depend on the
+caps. These are
+{name}`TauCeti.Floer.productClass_eq_add_sub` and
+{name}`TauCeti.Floer.add_sub_add_map_productClass_eq` applied to the equivariance laws
+{forward}`TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_left` for $`P` and
+{forward}`TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_right` for $`P`.
 
-The three loops share the base point `x`, which is where the two seams of the pair of pants
-start and end. Orbits with different base points are brought to this form by conjugating the input
-loops along paths to the base point of the output (`Path.conjLoop`); the corresponding transport of
-caps is `TauCeti.Floer.SphericalCapClass.transport`, in
-`TauCeti.Geometry.Symplectic.Floer.Cap.Transport`.
+The three loops share the base point $`x`, which is where the two seams of the pair of pants start
+and end. Orbits with different base points are brought to this form by conjugating the input loops
+along paths to the base point of the output
+({name (scope := "TauCeti.Topology.Homotopy.HomotopyGroup.Conjugation.Basic")}`Path.conjLoop`); the
+corresponding transport of caps is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Transport")}`TauCeti.Floer.SphericalCapClass.transport`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Transport`.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on capped loops.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the classes of pairs of pants relative to caps of their boundary orbits.
 -/
 
@@ -100,10 +115,11 @@ namespace RawCap
 
 variable {γ₀ γ₁ γ₂ : Ω X x}
 
-/-- **Gluing caps along a pair of pants.** For a pair of pants `P : γ₀ ⟶ γ₁ ⬝ γ₂`, a homotopy
-class of homotopies of loops from the output `γ₀` to the concatenation of the inputs, and raw caps
-`D₁` of `γ₁` and `D₂` of `γ₂`, the raw cap of `γ₀` obtained by placing `D₁` and `D₂` side by side
-on top of `P`. -/
+/-- *Gluing caps along a pair of pants.* For a pair of pants
+$`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2`, a homotopy class of homotopies of loops
+from the output {lean}`γ₀` to the concatenation of the inputs, and raw caps {lean}`D₁` of {lean}`γ₁`
+and {lean}`D₂` of {lean}`γ₂`, the raw cap of {lean}`γ₀` obtained by placing {lean}`D₁` and
+{lean}`D₂` side by side on top of {lean}`P`. -/
 def pantsGlue (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₁ : RawCap γ₁)
     (D₂ : RawCap γ₂) : RawCap γ₀ :=
   P ≫ HSpace.pathHmul D₁ D₂ ≫ eqToHom (congrArg FundamentalGroupoid.mk HSpace.hmul_e_e)
@@ -114,11 +130,11 @@ theorem pantsGlue_def (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨�
       P ≫ HSpace.pathHmul D₁ D₂ ≫ eqToHom (congrArg FundamentalGroupoid.mk HSpace.hmul_e_e) :=
   (rfl)
 
-/-- **Gluing caps given by paths of loops.** When the pair of pants is the class of a path of
-loops `p` from `γ₀` to `γ₁ ⬝ γ₂` and the caps are the classes of paths of loops `d₁` and `d₂` to
-the constant loop, the glued cap is the class of `p` followed by the pointwise concatenation of
-`d₁` and `d₂`, which ends at the concatenation of two constant loops, read as ending at the
-constant loop. -/
+/-- *Gluing caps given by paths of loops.* When the pair of pants is the class of a path of loops
+{lean}`p` from {lean}`γ₀` to $`\gamma_1 \cdot \gamma_2` and the caps are the classes of paths of
+loops {lean}`d₁` and {lean}`d₂` to the constant loop, the glued cap is the class of {lean}`p`
+followed by the pointwise concatenation of {lean}`d₁` and {lean}`d₂`, which ends at the
+concatenation of two constant loops, read as ending at the constant loop. -/
 theorem pantsGlue_fromPath_mk (p : Path γ₀ (γ₁.trans γ₂)) (d₁ : Path γ₁ (Path.refl x))
     (d₂ : Path γ₂ (Path.refl x)) :
     pantsGlue (FundamentalGroupoid.fromPath (Path.Homotopic.Quotient.mk p))
@@ -142,12 +158,13 @@ theorem pantsGlue_fromPath_mk (p : Path γ₀ (γ₁.trans γ₂)) (d₁ : Path 
   exact FundamentalGroupoid.fromPath_mk_comp_eqToHom
     (p.trans ((d₁.prod d₂).map (HSpace.hmul (X := Ω X x)).continuous)) HSpace.hmul_e_e
 
-/-- **Gluing caps along the collared concatenation in families.** Let `ℓ₀ μ` and `ℓ₁ μ`, for `μ`
-in a topological space `Λ`, be loops at moving base points `z μ`, and `e₀ μ`, `e₁ μ` paths of
-loops from them to the constant loops, all continuous jointly in `μ` and their own variables.
-Gluing the caps of `e₀ μ` and `e₁ μ` along the comparison of the collared concatenation
-`Path.collaredTrans` of the loops with their concatenation gives the classes of paths of loops
-which, read as loops in `X`, depend continuously on `μ` and on their two variables. -/
+/-- *Gluing caps along the collared concatenation in families.* Let $`\mathcal{l}_0 \mu` and
+$`\mathcal{l}_1 \mu`, for $`\mu` in a topological space {lean}`Λ`, be loops at moving base points
+$`z \mu`, and $`e_0 \mu`, $`e_1 \mu` paths of loops from them to the constant loops, all continuous
+jointly in $`\mu` and their own variables. Gluing the caps of $`e_0 \mu` and $`e_1 \mu` along the
+comparison of the collared concatenation {name}`Path.collaredTrans` of the loops with their
+concatenation gives the classes of paths of loops which, read as loops in {lean}`X`, depend
+continuously on $`\mu` and on their two variables. -/
 theorem exists_continuous_pantsGlue_inv_collaredTransHom {Λ : Type*} [TopologicalSpace Λ]
     {z : Λ → X} {ℓ₀ ℓ₁ : ∀ μ, Path (z μ) (z μ)} (hℓ₀ : Continuous ↿ℓ₀) (hℓ₁ : Continuous ↿ℓ₁)
     (e₀ : ∀ μ, Path (ℓ₀ μ) (Path.refl (z μ)))
@@ -195,7 +212,7 @@ theorem exists_continuous_pantsGlue_inv_collaredTransHom {Λ : Type*} [Topologic
   rw [hK, Groupoid.inv_eq_inv, FundamentalGroupoid.inv_fromPath_mk]
   exact pantsGlue_fromPath_mk (K μ).symm (e₀ μ) (e₁ μ)
 
-/-- **Recapping the first input recaps the glued cap**: gluing a sphere at the centre of the first
+/-- *Recapping the first input recaps the glued cap*: gluing a sphere at the centre of the first
 input cap glues the same sphere at the centre of the glued cap. -/
 @[simp]
 theorem pantsGlue_vadd_left (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
@@ -208,7 +225,7 @@ theorem pantsGlue_vadd_left (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) �
   simp only [Category.assoc]
   exact congrArg (P ≫ HSpace.pathHmul D₁ D₂ ≫ ·) (HSpace.pathHmul_id_right_comp_eqToHom _)
 
-/-- **Recapping the second input recaps the glued cap**: gluing a sphere at the centre of the
+/-- *Recapping the second input recaps the glued cap*: gluing a sphere at the centre of the
 second input cap glues the same sphere at the centre of the glued cap. -/
 @[simp]
 theorem pantsGlue_vadd_right (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
@@ -221,16 +238,17 @@ theorem pantsGlue_vadd_right (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) �
   simp only [Category.assoc]
   exact congrArg (P ≫ HSpace.pathHmul D₁ D₂ ≫ ·) (HSpace.pathHmul_id_left_comp_eqToHom _)
 
-/-- Gluing a homotopy of loops `p` from `γ₀'` to the output `γ₀` to a glued cap is gluing caps
-along the composite pair of pants `p ≫ P`. -/
+/-- Gluing a homotopy of loops {lean}`p` from {lean}`γ₀'` to the output {lean}`γ₀` to a glued cap is
+gluing caps along the composite pair of pants $`p \gg P`. -/
 @[simp]
 theorem comp_pantsGlue {γ₀' : Ω X x} (p : (⟨γ₀'⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₀⟩)
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₁ : RawCap γ₁)
     (D₂ : RawCap γ₂) : p ≫ pantsGlue P D₁ D₂ = pantsGlue (p ≫ P) D₁ D₂ := by
   simp only [pantsGlue_def, Category.assoc]
 
-/-- Gluing caps glued to homotopies of loops `p₁` and `p₂` at the inputs is gluing caps along
-the pair of pants `P` followed by the product `p₁ ⋀ p₂` of the homotopies. -/
+/-- Gluing caps glued to homotopies of loops {lean}`p₁` and {lean}`p₂` at the inputs is gluing caps
+along the pair of pants {lean}`P` followed by the product {lean}`HSpace.pathHmul p₁ p₂` of the
+homotopies. -/
 theorem pantsGlue_comp_comp {γ₁' γ₂' : Ω X x}
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (p₁ : (⟨γ₁⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁'⟩)
@@ -238,8 +256,9 @@ theorem pantsGlue_comp_comp {γ₁' γ₂' : Ω X x}
     pantsGlue P (p₁ ≫ D₁) (p₂ ≫ D₂) = pantsGlue (P ≫ HSpace.pathHmul p₁ p₂) D₁ D₂ := by
   simp only [pantsGlue_def, HSpace.pathHmul_comp, Category.assoc]
 
-/-- Gluing a cap glued along a pair of pants `Q` at the first input of a pair of pants `P` is
-gluing the caps side by side along `P` followed by the product `Q ⋀ 𝟙`. -/
+/-- Gluing a cap glued along a pair of pants {lean}`Q` at the first input of a pair of pants
+{lean}`P` is gluing the caps side by side along {lean}`P` followed by the product
+{lean}`HSpace.pathHmul Q (𝟙 _)`. -/
 theorem pantsGlue_pantsGlue_left {γ₃ γ₁₂ : Ω X x}
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁₂.trans γ₃⟩)
     (Q : (⟨γ₁₂⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₁ : RawCap γ₁)
@@ -248,8 +267,9 @@ theorem pantsGlue_pantsGlue_left {γ₃ γ₁₂ : Ω X x}
       pantsGlue (P ≫ HSpace.pathHmul Q (𝟙 _)) (pantsGlue (𝟙 _) D₁ D₂) D₃ := by
   rw [← pantsGlue_comp_comp, comp_pantsGlue, Category.comp_id, Category.id_comp]
 
-/-- Gluing a cap glued along a pair of pants `Q` at the second input of a pair of pants `P` is
-gluing the caps side by side along `P` followed by the product `𝟙 ⋀ Q`. -/
+/-- Gluing a cap glued along a pair of pants {lean}`Q` at the second input of a pair of pants
+{lean}`P` is gluing the caps side by side along {lean}`P` followed by the product
+{lean}`HSpace.pathHmul (𝟙 _) Q`. -/
 theorem pantsGlue_pantsGlue_right {γ₃ γ₂₃ : Ω X x}
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂₃⟩)
     (Q : (⟨γ₂₃⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₂.trans γ₃⟩) (D₁ : RawCap γ₁)
@@ -276,12 +296,13 @@ theorem pantsGlue_vsub_pantsGlue_right
   have : Nonempty (RawCap γ₀) := ⟨pantsGlue P D₁ D₂⟩
   rw [← vsub_vadd D₂' D₂, pantsGlue_vadd_right, vadd_vsub, vsub_vadd]
 
-/-- **A pair of pants with its first input capped.** For a pair of pants `P : γ₀ ⟶ γ₁ ⬝ γ₂` and a
-raw cap `D₁` of its first input, the homotopy of loops from the output `γ₀` to the second input
-`γ₂` obtained by placing the disc `D₁` on the first input, which turns `γ₁ ⬝ γ₂` into `c ⬝ γ₂` for
-the constant loop `c`, and then removing `c` along the left unit homotopy `HSpace.eHmul` of the
-loop space. It is the cylinder from the second input to the output left by gluing a disc, such as
-a plane, into the first input. -/
+/-- *A pair of pants with its first input capped.* For a pair of pants
+$`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` and a raw cap {lean}`D₁` of its first input,
+the homotopy of loops from the output {lean}`γ₀` to the second input {lean}`γ₂` obtained by placing
+the disc {lean}`D₁` on the first input, which turns $`\gamma_1 \cdot \gamma_2` into
+$`c \cdot \gamma_2` for the constant loop $`c`, and then removing $`c` along the left unit homotopy
+{name}`HSpace.eHmul` of the loop space. It is the cylinder from the second input to the output left
+by gluing a disc, such as a plane, into the first input. -/
 def pantsCapLeft (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₁ : RawCap γ₁) :
     (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₂⟩ :=
   P ≫ HSpace.pathHmul D₁ (𝟙 _) ≫
@@ -294,11 +315,12 @@ theorem pantsCapLeft_def (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ �
         (⟦HSpace.eHmul.evalAt γ₂⟧ : (⟨HSpace.e ⋀ γ₂⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₂⟩) :=
   (rfl)
 
-/-- **A pair of pants with its second input capped.** For a pair of pants `P : γ₀ ⟶ γ₁ ⬝ γ₂` and
-a raw cap `D₂` of its second input, the homotopy of loops from the output `γ₀` to the first input
-`γ₁` obtained by placing the disc `D₂` on the second input, which turns `γ₁ ⬝ γ₂` into `γ₁ ⬝ c`,
-and then removing the constant loop `c` along the right unit homotopy `HSpace.hmulE` of the loop
-space. -/
+/-- *A pair of pants with its second input capped.* For a pair of pants
+$`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` and a raw cap {lean}`D₂` of its second
+input, the homotopy of loops from the output {lean}`γ₀` to the first input {lean}`γ₁` obtained by
+placing the disc {lean}`D₂` on the second input, which turns $`\gamma_1 \cdot \gamma_2` into
+$`\gamma_1 \cdot c`, and then removing the constant loop $`c` along the right unit homotopy
+{name}`HSpace.hmulE` of the loop space. -/
 def pantsCapRight (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₂ : RawCap γ₂) :
     (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁⟩ :=
   P ≫ HSpace.pathHmul (𝟙 _) D₂ ≫
@@ -311,8 +333,9 @@ theorem pantsCapRight_def (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ 
         (⟦HSpace.hmulE.evalAt γ₁⟧ : (⟨γ₁ ⋀ HSpace.e⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁⟩) :=
   (rfl)
 
-/-- **Gluing caps along a pair of pants with a capped first input**: gluing raw caps `D₁` and
-`D₂` along `P` is gluing `D₂` to the cylinder `pantsCapLeft P D₁` that `D₁` leaves. -/
+/-- *Gluing caps along a pair of pants with a capped first input*: gluing raw caps {lean}`D₁` and
+{lean}`D₂` along {lean}`P` is gluing {lean}`D₂` to the cylinder {lean}`pantsCapLeft P D₁` that
+{lean}`D₁` leaves. -/
 theorem pantsGlue_eq_pantsCapLeft_comp (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (D₁ : RawCap γ₁) (D₂ : RawCap γ₂) : pantsGlue P D₁ D₂ = pantsCapLeft P D₁ ≫ D₂ := by
   -- split `D₁ ⋀ D₂` as `(D₁ ⋀ 𝟙) ≫ (𝟙 ⋀ D₂)`; then `𝟙 ⋀ D₂` followed by `c ⬝ c = c` is the trace
@@ -332,8 +355,9 @@ theorem pantsGlue_eq_pantsCapLeft_comp (P : (⟨γ₀⟩ : FundamentalGroupoid (
   exact (congrArg (P ≫ HSpace.pathHmul D₁ (𝟙 _) ≫ ·) hD₂).trans
     (congrArg (P ≫ ·) (Category.assoc _ _ _).symm)
 
-/-- **Gluing caps along a pair of pants with a capped second input**: gluing raw caps `D₁` and
-`D₂` along `P` is gluing `D₁` to the cylinder `pantsCapRight P D₂` that `D₂` leaves. -/
+/-- *Gluing caps along a pair of pants with a capped second input*: gluing raw caps {lean}`D₁` and
+{lean}`D₂` along {lean}`P` is gluing {lean}`D₁` to the cylinder {lean}`pantsCapRight P D₂` that
+{lean}`D₂` leaves. -/
 theorem pantsGlue_eq_pantsCapRight_comp
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₁ : RawCap γ₁) (D₂ : RawCap γ₂) :
     pantsGlue P D₁ D₂ = pantsCapRight P D₂ ≫ D₁ := by
@@ -369,8 +393,9 @@ namespace SphericalCapClass
 
 variable {γ₀ γ₁ γ₂ : Ω X x}
 
-/-- **Gluing cap classes along a pair of pants** `P : γ₀ ⟶ γ₁ ⬝ γ₂`, computed on representatives
-by `TauCeti.Floer.RawCap.pantsGlue`. -/
+/-- *Gluing cap classes along a pair of pants*
+$`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2`, computed on representatives by
+{name}`TauCeti.Floer.RawCap.pantsGlue`. -/
 def pantsGlue (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) :
     SphericalCapClass ω c γ₁ → SphericalCapClass ω c γ₂ → SphericalCapClass ω c γ₀ :=
   Quotient.map₂ (sa := AddAction.orbitRel _ _) (sb := AddAction.orbitRel _ _)
@@ -397,8 +422,9 @@ theorem glue_pantsGlue {γ₀' : Ω X x} (p : (⟨γ₀'⟩ : FundamentalGroupoi
   induction q₂ using induction_on with
   | h D₂ => rw [pantsGlue_mk, pantsGlue_mk, glue_mk, RawCap.comp_pantsGlue]
 
-/-- Gluing cap classes glued to homotopies of loops `p₁` and `p₂` at the inputs is gluing along
-the pair of pants followed by the product `p₁ ⋀ p₂` of the homotopies. -/
+/-- Gluing cap classes glued to homotopies of loops {lean}`p₁` and {lean}`p₂` at the inputs is
+gluing along the pair of pants followed by the product {lean}`HSpace.pathHmul p₁ p₂` of the
+homotopies. -/
 theorem pantsGlue_glue_glue {γ₁' γ₂' : Ω X x}
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (p₁ : (⟨γ₁⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁'⟩)
@@ -409,18 +435,18 @@ theorem pantsGlue_glue_glue {γ₁' γ₂' : Ω X x}
   induction q₂ using induction_on with
   | h D₂ => rw [glue_mk, glue_mk, pantsGlue_mk, pantsGlue_mk, RawCap.pantsGlue_comp_comp]
 
-/-- **Gluing along a pair of pants with a capped first input** is gluing along a cylinder: with
-the first input capped by the class of a raw cap `D₁`, gluing along `P` is gluing the cylinder
-`TauCeti.Floer.RawCap.pantsCapLeft P D₁` from the second input to the output. -/
+/-- *Gluing along a pair of pants with a capped first input* is gluing along a cylinder: with the
+first input capped by the class of a raw cap {lean}`D₁`, gluing along {lean}`P` is gluing the
+cylinder {lean}`TauCeti.Floer.RawCap.pantsCapLeft P D₁` from the second input to the output. -/
 theorem pantsGlue_mk_left (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (D₁ : RawCap γ₁) (q₂ : SphericalCapClass ω c γ₂) :
     pantsGlue P (mk ω c D₁) q₂ = glue (RawCap.pantsCapLeft P D₁) q₂ := by
   induction q₂ using induction_on with
   | h D₂ => rw [pantsGlue_mk, glue_mk, RawCap.pantsGlue_eq_pantsCapLeft_comp]
 
-/-- **Gluing along a pair of pants with a capped second input** is gluing along a cylinder: with
-the second input capped by the class of a raw cap `D₂`, gluing along `P` is gluing the cylinder
-`TauCeti.Floer.RawCap.pantsCapRight P D₂` from the first input to the output. -/
+/-- *Gluing along a pair of pants with a capped second input* is gluing along a cylinder: with the
+second input capped by the class of a raw cap {lean}`D₂`, gluing along {lean}`P` is gluing the
+cylinder {lean}`TauCeti.Floer.RawCap.pantsCapRight P D₂` from the first input to the output. -/
 theorem pantsGlue_mk_right (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (q₁ : SphericalCapClass ω c γ₁) (D₂ : RawCap γ₂) :
     pantsGlue P q₁ (mk ω c D₂) = glue (RawCap.pantsCapRight P D₂) q₁ := by
@@ -429,8 +455,8 @@ theorem pantsGlue_mk_right (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶
 
 variable [PathConnectedSpace X]
 
-/-- **Gluing cap classes is equivariant in the first input** under the spherical period group:
-recapping the first input by `g` recaps the glued cap class by `g`. -/
+/-- *Gluing cap classes is equivariant in the first input* under the spherical period group:
+recapping the first input by {lean}`g` recaps the glued cap class by {lean}`g`. -/
 @[simp]
 theorem pantsGlue_vadd_left (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (g : SphericalPeriodGroup ω c) (q₁ : SphericalCapClass ω c γ₁)
@@ -441,8 +467,8 @@ theorem pantsGlue_vadd_left (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) �
   | h D₂ => rw [ofHomotopyGroup_vadd_mk, pantsGlue_mk, pantsGlue_mk, ofHomotopyGroup_vadd_mk,
       RawCap.pantsGlue_vadd_left]
 
-/-- **Gluing cap classes is equivariant in the second input** under the spherical period group:
-recapping the second input by `g` recaps the glued cap class by `g`. -/
+/-- *Gluing cap classes is equivariant in the second input* under the spherical period group:
+recapping the second input by {lean}`g` recaps the glued cap class by {lean}`g`. -/
 @[simp]
 theorem pantsGlue_vadd_right (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩)
     (g : SphericalPeriodGroup ω c) (q₁ : SphericalCapClass ω c γ₁)

@@ -8,77 +8,85 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CoefficientComparison
 public import TauCeti.Geometry.Symplectic.Floer.NovikovRing
 public import TauCeti.RingTheory.NovikovSeries.ChainRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chain-rank bound for Floer counts on a spherically `c₁`-zero target
+# The chain-rank bound for Floer counts on a spherically $`c_1`-zero target
 
-Let `(X, ω)` be a closed symplectic manifold whose first Chern class vanishes on spherical classes,
-with period group `Γ = PeriodGroup ω c` and Floer Novikov ring `Λ = NovikovRing 𝕜 ω c` over a
-field `𝕜`. Recapping a generator by `γ ∈ Γ` shifts its grading by `2 c₁(γ) = 0`, so every orbit
-has a well-defined integer degree (`TauCeti.Floer.vadd_eq_of_chern_eq_zero`), and the area is
-injective on `Γ` (`TauCeti.Floer.PeriodGroup.area_injective_of_chern_eq_zero`), so that `Λ` is a
-field (`TauCeti.Floer.NovikovRing.isField_iff`).
+Let $`(X, \omega)` be a closed symplectic manifold whose first Chern class vanishes on spherical
+classes, with period group $`\Gamma = \operatorname{PeriodGroup}(\omega, c)` and Floer Novikov ring
+$`\Lambda = \operatorname{NovikovRing}(\mathbb{k}, \omega, c)` over a field $`\mathbb{k}`. Recapping
+a generator by $`\gamma \in \Gamma` shifts its grading by $`2 c_1(\gamma) = 0`, so every orbit has a
+well-defined integer degree
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Grading")}`TauCeti.Floer.vadd_eq_of_chern_eq_zero`),
+and the area is injective on $`\Gamma`
+({name}`TauCeti.Floer.PeriodGroup.area_injective_of_chern_eq_zero`), so that $`\Lambda` is a field
+({name}`TauCeti.Floer.NovikovRing.isField_iff`).
 
-Fix finitely many nondegenerate contractible one-periodic orbits `ι₁` of a Hamiltonian, with
-reference caps of cochain degrees `e₁ i = n - μ(rᵢ)`, and a Morse complex over `𝕜` on finitely
-many critical points `ι`, with matrix `M` and cochain degrees `e`. As in
-`TauCeti.Geometry.Symplectic.Floer.Cap.Map`, every count is recorded class by class as a
-generating series in a class group `G` mapping to `Γ` by an area-preserving homomorphism `q`:
+Fix finitely many nondegenerate contractible one-periodic orbits $`\iota_1` of a Hamiltonian, with
+reference caps of cochain degrees $`e_1 i = n - \mu(r_i)`, and a Morse complex over $`\mathbb{k}` on
+finitely many critical points $`\iota`, with matrix $`M` and cochain degrees $`e`. As in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Map`, every count is recorded class by class
+as a generating series in a class group $`G` mapping to $`\Gamma` by an area-preserving homomorphism
+$`q`:
 
-* `D`, the counts of rigid Floer cylinders between the orbits;
-* `Φ` and `Ψ`, the counts of the Piunikhin–Salamon–Schwarz half-cylinders from critical points to
-  orbits and back;
-* `K` and `K'`, the counts of the rigid members of the families joining `Ψ ∘ Φ` and `Φ ∘ Ψ` to the
-  identities.
+* $`D`, the counts of rigid Floer cylinders between the orbits;
+* $`\Phi` and $`\Psi`, the counts of the Piunikhin–Salamon–Schwarz half-cylinders from critical
+  points to orbits and back;
+* $`K` and $`K'`, the counts of the rigid members of the families joining $`\Psi \circ \Phi` and
+  $`\Phi \circ \Psi` to the identities.
 
 Each count carries the index condition of its rigid moduli spaces relative to the reference caps,
-`e₀(k) + 2 c₁(q A) = e₁(i) + ε` for every class `A` with a nonzero count from `i` to `k` and the
-cochain degree `ε` of the map, and the ends of the one-dimensional moduli spaces give the matrix
-identities `D D = 0`, `M Φ = Φ D`, `D Ψ = Ψ M`, `Φ Ψ - 1 = M K + K M` and `Ψ Φ - 1 = D K' + K' D`,
-with the Morse matrix read as constant series. Matrices act on rows, as in
-`TauCeti.gradedMatrixComplex`, so the product `Φ Ψ` is the composite `Ψ ∘ Φ`. The coefficient
-comparison `q^A ↦ e^(-q A)` (`TauCeti.Floer.coefficientComparison`) is a ring homomorphism, so it
-carries the counts to matrices over `Λ` obeying the same identities, and on a spherically
-`c₁`-zero target the index conditions say that these matrices respect the degrees of the orbits.
-So the counts give a chain homotopy equivalence over `Λ` between the complex of the Floer matrix
-and the base change `M ⊗_𝕜 Λ` of the Morse complex
-(`TauCeti.Floer.pssHomotopyEquivOfChernEqZero`, over any commutative coefficient ring), the
-completed PSS equivalence of this coefficient regime. No specialization `Λ → 𝕜` is used: there
-is none sending every monomial to `1` as soon as some class has nonzero area.
+$`e_0(k) + 2 c_1(q A) = e_1(i) + \varepsilon` for every class $`A` with a nonzero count from $`i` to
+$`k` and the cochain degree $`\varepsilon` of the map, and the ends of the one-dimensional moduli
+spaces give the matrix identities $`D D = 0`, $`M \Phi = \Phi D`, $`D \Psi = \Psi M`,
+$`\Phi \Psi - 1 = M K + K M` and $`\Psi \Phi - 1 = D K' + K' D`, with the Morse matrix read as
+constant series. Matrices act on rows, as in {name}`TauCeti.gradedMatrixComplex`, so the product
+$`\Phi \Psi` is the composite $`\Psi \circ \Phi`. The coefficient comparison $`q^A \mapsto e^{-q A}`
+({name}`TauCeti.Floer.coefficientComparison`) is a ring homomorphism, so it carries the counts to
+matrices over $`\Lambda` obeying the same identities, and on a spherically $`c_1`-zero target the
+index conditions say that these matrices respect the degrees of the orbits. So the counts give a
+chain homotopy equivalence over $`\Lambda` between the complex of the Floer matrix and the base
+change $`M \otimes_{\mathbb{k}} \Lambda` of the Morse complex
+({forward}`TauCeti.Floer.pssHomotopyEquivOfChernEqZero`, over any commutative coefficient ring), the
+completed PSS equivalence of this coefficient regime. No specialization $`\Lambda \to \mathbb{k}` is
+used: there is none sending every monomial to $`1` as soon as some class has nonzero area.
 
-Since `Λ` is a field, the chain-rank inequality over a Novikov field
-(`TauCeti.NovikovSeries.sum_finrank_homology_le_card_of_homotopyEquiv`) then bounds the number of
-orbits below by the total dimension of the Morse homology over `𝕜`
-(`TauCeti.Floer.sum_finrank_homology_le_card_of_chern_eq_zero`):
+Since $`\Lambda` is a field, the chain-rank inequality over a Novikov field
+({name}`TauCeti.NovikovSeries.sum_finrank_homology_le_card_of_homotopyEquiv`) then bounds the number
+of orbits below by the total dimension of the Morse homology over $`\mathbb{k}`
+({forward}`TauCeti.Floer.sum_finrank_homology_le_card_of_chern_eq_zero`):
 
-`#{contractible one-periodic orbits} ≥ ∑ⱼ dim_𝕜 Hʲ(M; 𝕜)`,
+$`\#\{\text{contractible one-periodic orbits}\} \ge \sum_j \dim_{\mathbb{k}} H^j(M; \mathbb{k})`,
 
-the nondegenerate Arnold bound of a spherically `c₁`-zero target once the Morse homology is
-identified with the homology of `X`. The monotone regime, where `Λ` is not a field but the counts
-are finite Laurent kernels, is treated by
-`TauCeti.NovikovModule.sum_finrank_homology_le_card_of_laurentEquiv`.
+the nondegenerate Arnold bound of a spherically $`c_1`-zero target once the Morse homology is
+identified with the homology of $`X`. The monotone regime, where $`\Lambda` is not a field but the
+counts are finite Laurent kernels, is treated by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Laurent.KernelOfMatrix")}`TauCeti.NovikovModule.sum_finrank_homology_le_card_of_laurentEquiv`.
 
 The index conditions and count identities are the hypotheses that the compactified moduli spaces
 are to supply; no moduli space, orientation or count is constructed here.
 
 ## Main definitions
 
-* `TauCeti.Floer.pssHomotopyEquivOfChernEqZero`: the chain homotopy equivalence over the Floer
-  Novikov ring given by homotopy inverse class-indexed PSS counts on a spherically `c₁`-zero
+* {forward}`TauCeti.Floer.pssHomotopyEquivOfChernEqZero`: the chain homotopy equivalence over the
+  Floer Novikov ring given by homotopy inverse class-indexed PSS counts on a spherically $`c_1`-zero
   target.
 
 ## Main results
 
-* `TauCeti.Floer.sum_finrank_homology_le_card_of_chern_eq_zero`: the number of orbits is at least
-  the total dimension of the Morse homology.
+* {forward}`TauCeti.Floer.sum_finrank_homology_le_card_of_chern_eq_zero`: the number of orbits is at
+  least the total dimension of the Morse homology.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_,
   IAS/Park City Math. Ser. 7 (1999), 143–229.
 -/
 
@@ -100,9 +108,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Degrees of counts on a spherically `c₁`-zero target.** If every class `A` with a nonzero
-coefficient in a series of counts satisfies the index condition `y + 2 c₁(q A) = x`, and the Floer
-image of the series under the coefficient comparison is nonzero, then `y = x`: the first Chern
+/-- *Degrees of counts on a spherically $`c_1`-zero target.* If every class $`A` with a nonzero
+coefficient in a series of counts satisfies the index condition $`y + 2 c_1(q A) = x`, and the Floer
+image of the series under the coefficient comparison is nonzero, then $`y = x`: the first Chern
 number of every period class vanishes. -/
 theorem eq_of_coefficientComparison_ne_zero_of_chern_eq_zero (hc : ∀ s, c s = 0)
     {a : NovikovSeries R G ωG} {x y : ℤ} (ha : ∀ A ∈ a.support, y + degree ω c (q A) = x)
@@ -136,8 +144,8 @@ theorem algebraMap_mul_map_coefficientComparison_eq {ι₁ ι : Type*} [Fintype 
       Y.map (coefficientComparison q hq) * X.map (coefficientComparison q hq) := by
   rw [← map_algebraMap_coefficientComparison q hq, ← Matrix.map_mul, ← Matrix.map_mul, h]
 
-/-- The Floer images of matrices of series satisfying a homotopy identity `X Y - 1 = Z W + W Z`
-satisfy the same identity over the Floer Novikov ring. -/
+/-- The Floer images of matrices of series satisfying a homotopy identity
+{lean}`X * Y - 1 = Z * W + W * Z` satisfy the same identity over the Floer Novikov ring. -/
 theorem map_coefficientComparison_mul_sub_one {ι₁ ι : Type*} [Fintype ι₁] [Fintype ι]
     [DecidableEq ι₁] {X : Matrix ι₁ ι (NovikovSeries R G ωG)}
     {Y : Matrix ι ι₁ (NovikovSeries R G ωG)} {Z W : Matrix ι₁ ι₁ (NovikovSeries R G ωG)}
@@ -149,9 +157,9 @@ theorem map_coefficientComparison_mul_sub_one {ι₁ ι : Type*} [Fintype ι₁]
   simpa only [_root_.map_sub, _root_.map_one, _root_.map_add, RingHom.mapMatrix_apply,
     Matrix.map_mul] using h'
 
-/-- The Floer images of matrices of series satisfying a homotopy identity
-`X Y - 1 = M W + W M` with a matrix `M` of constant series satisfy the same identity over the Floer
-Novikov ring, with the same matrix of constant series. -/
+/-- The Floer images of matrices of series satisfying a homotopy identity $`X Y - 1 = M W + W M`
+with a matrix {lean}`M` of constant series satisfy the same identity over the Floer Novikov ring,
+with the same matrix of constant series. -/
 theorem map_coefficientComparison_mul_sub_one_algebraMap {ι₁ ι : Type*} [Fintype ι₁]
     [Fintype ι] [DecidableEq ι₁] {M : Matrix ι₁ ι₁ R} {X : Matrix ι₁ ι (NovikovSeries R G ωG)}
     {Y : Matrix ι ι₁ (NovikovSeries R G ωG)} {W : Matrix ι₁ ι₁ (NovikovSeries R G ωG)}
@@ -178,15 +186,16 @@ variable {ι₁ ι : Type v} [Fintype ι₁] [Fintype ι] [DecidableEq ι₁] [D
   (hΦΨ : Φ * Ψ - 1 = M.map (algebraMap R _) * K + K * M.map (algebraMap R _))
   (hΨΦ : Ψ * Φ - 1 = D * K' + K' * D)
 
-/-- **The completed PSS equivalence on a spherically `c₁`-zero target.** Class-indexed counts of
-Floer cylinders `D`, of PSS maps `Φ` and `Ψ` between the orbits and the critical points of a Morse
-complex `M` over a commutative ring `R`, and of homotopies `K` from `Ψ ∘ Φ` to the identity of the
-critical points and `K'` from `Φ ∘ Ψ` to the identity of the orbits, satisfying the index conditions
-relative to the reference caps and the identities given by the ends of one-dimensional moduli
-spaces, give through the coefficient comparison `q^A ↦ e^(-q A)` a chain homotopy equivalence over
-the Floer Novikov ring from the complex of the Floer matrix to the base change of the Morse
-complex. On a spherically `c₁`-zero target the degrees of the orbits are well defined, so both are
-complexes of graded matrices. -/
+/-- *The completed PSS equivalence on a spherically $`c_1`-zero target.* Class-indexed counts of
+Floer cylinders {lean}`D`, of PSS maps {lean}`Φ` and {lean}`Ψ` between the orbits and the critical
+points of a Morse complex {lean}`M` over a commutative ring {lean}`R`, and of homotopies {lean}`K`
+from $`\Psi \circ \Phi` to the identity of the critical points and {lean}`K'` from
+$`\Phi \circ \Psi` to the identity of the orbits, satisfying the index conditions relative to the
+reference caps and the identities given by the ends of one-dimensional moduli spaces, give through
+the coefficient comparison $`q^A \mapsto e^{-q A}` a chain homotopy equivalence over the Floer
+Novikov ring from the complex of the Floer matrix to the base change of the Morse complex. On a
+spherically $`c_1`-zero target the degrees of the orbits are well defined, so both are complexes of
+graded matrices. -/
 def pssHomotopyEquivOfChernEqZero :
     HomotopyEquiv
       (gradedMatrixComplex e₁ (D.map (coefficientComparison q hq))
@@ -207,8 +216,8 @@ def pssHomotopyEquivOfChernEqZero :
     (fun i k h ↦ eq_of_coefficientComparison_ne_zero_of_chern_eq_zero q hq hc (hK i k) h)
     (map_coefficientComparison_mul_sub_one_algebraMap q hq hΦΨ)
 
-/-- The forward map of `TauCeti.Floer.pssHomotopyEquivOfChernEqZero` is the chain map of the
-Floer image of the counts `Ψ`, from the orbits to the critical points. -/
+/-- The forward map of {name}`TauCeti.Floer.pssHomotopyEquivOfChernEqZero` is the chain map of the
+Floer image of the counts {lean}`Ψ`, from the orbits to the critical points. -/
 @[simp]
 theorem pssHomotopyEquivOfChernEqZero_hom :
     (pssHomotopyEquivOfChernEqZero q hq hM hMM hc hD hΦ hΨ hK hK' hDD hΦD hΨD hΦΨ hΨΦ).hom =
@@ -217,8 +226,8 @@ theorem pssHomotopyEquivOfChernEqZero_hom :
         (map_coefficientComparison_mul_eq_mul_algebraMap q hq hΨD) := by
   rw [pssHomotopyEquivOfChernEqZero, gradedMatrixComplexHomotopyEquiv_hom]
 
-/-- The inverse map of `TauCeti.Floer.pssHomotopyEquivOfChernEqZero` is the chain map of the
-Floer image of the counts `Φ`, from the critical points to the orbits. -/
+/-- The inverse map of {name}`TauCeti.Floer.pssHomotopyEquivOfChernEqZero` is the chain map of the
+Floer image of the counts {lean}`Φ`, from the critical points to the orbits. -/
 @[simp]
 theorem pssHomotopyEquivOfChernEqZero_inv :
     (pssHomotopyEquivOfChernEqZero q hq hM hMM hc hD hΦ hΨ hK hK' hDD hΦD hΨD hΦΨ hΨΦ).inv =
@@ -239,11 +248,11 @@ variable {𝕜 : Type*} [Field 𝕜] {ι₁ ι : Type v} [Fintype ι₁] [Fintyp
   {K' : Matrix ι₁ ι₁ (NovikovSeries 𝕜 G ωG)}
 
 include hq in
-/-- **The chain-rank bound on a spherically `c₁`-zero target.** If the class-indexed counts of
-Floer cylinders on finitely many orbits, of PSS maps to and from a Morse complex `M` over a field
-`𝕜` and of the homotopies between their composites and the identities satisfy the index conditions
-and the identities of their moduli spaces, then there are at least as many orbits as the total
-dimension of the Morse homology over `𝕜`, summed over any finite set of degrees. -/
+/-- *The chain-rank bound on a spherically $`c_1`-zero target.* If the class-indexed counts of Floer
+cylinders on finitely many orbits, of PSS maps to and from a Morse complex {lean}`M` over a field
+{lean}`𝕜` and of the homotopies between their composites and the identities satisfy the index
+conditions and the identities of their moduli spaces, then there are at least as many orbits as the
+total dimension of the Morse homology over {lean}`𝕜`, summed over any finite set of degrees. -/
 theorem sum_finrank_homology_le_card_of_chern_eq_zero (hc : ∀ s, c s = 0)
     (hD : ∀ i k, ∀ A ∈ (D i k).support, e₁ k + degree ω c (q A) = e₁ i + 1)
     (hΦ : ∀ i k, ∀ A ∈ (Φ i k).support, e₁ k + degree ω c (q A) = e i)

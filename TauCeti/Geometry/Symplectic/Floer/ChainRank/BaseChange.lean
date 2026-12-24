@@ -8,48 +8,55 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.GradedMatrix.BaseChange
 public import TauCeti.Geometry.Symplectic.Floer.ChainRank
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Floer homology on a spherically `c₁`-zero target as the Novikov extension of Morse homology
+# Floer homology on a spherically $`c_1`-zero target as the Novikov extension of Morse homology
 
-Let `(X, ω)` be a closed symplectic manifold whose first Chern class vanishes on spherical classes,
-with period group `Γ = PeriodGroup ω c` and Floer Novikov ring `Λ_R = NovikovRing R ω c` over a
-commutative ring `R`. As in `TauCeti.Geometry.Symplectic.Floer.ChainRank`, class-indexed counts of
-Floer cylinders `D`, of PSS maps `Φ` and `Ψ` between the orbits and the critical points of a Morse
-complex `M` over `R`, and of the homotopies `K` and `K'` between their composites and the
-identities, satisfying the index conditions and the identities of their moduli spaces, give a chain
-homotopy equivalence over `Λ_R` between the Floer complex and the base change `M ⊗_R Λ_R` of the
-Morse complex (`TauCeti.Floer.pssHomotopyEquivOfChernEqZero`). So in every degree `a`
+Let $`(X, \omega)` be a closed symplectic manifold whose first Chern class vanishes on spherical
+classes, with period group $`\Gamma = \operatorname{PeriodGroup}(\omega, c)` and Floer Novikov ring
+$`\Lambda_R = \operatorname{NovikovRing}(R, \omega, c)` over a commutative ring $`R`. As in
+{module}`TauCeti.Geometry.Symplectic.Floer.ChainRank`, class-indexed counts of Floer cylinders $`D`,
+of PSS maps $`\Phi` and $`\Psi` between the orbits and the critical points of a Morse complex $`M`
+over $`R`, and of the homotopies $`K` and $`K'` between their composites and the identities,
+satisfying the index conditions and the identities of their moduli spaces, give a chain homotopy
+equivalence over $`\Lambda_R` between the Floer complex and the base change $`M \otimes_R \Lambda_R`
+of the Morse complex ({name}`TauCeti.Floer.pssHomotopyEquivOfChernEqZero`). So in every degree $`a`
 
-`HFᵃ ≅ Hᵃ(M ⊗_R Λ_R)`,
+$`HF^a \cong H^a(M \otimes_R \Lambda_R)`,
 
-the homology of the Morse complex with coefficients in `Λ_R`. Reading this as `Λ_R ⊗_R Hᵃ(M)`,
-the Novikov extension of Morse homology, is a base change of homology, which needs a hypothesis:
-it holds when `Λ_R` is flat over `R` (`TauCeti.gradedMatrixComplexHomologyTensorIso`). Then
+the homology of the Morse complex with coefficients in $`\Lambda_R`. Reading this as
+$`\Lambda_R \otimes_R H^a(M)`, the Novikov extension of Morse homology, is a base change of
+homology, which needs a hypothesis: it holds when $`\Lambda_R` is flat over $`R`
+({name}`TauCeti.gradedMatrixComplexHomologyTensorIso`). Then
 
-`HFᵃ ≅ Λ_R ⊗_R Hᵃ(M)`
+$`HF^a \cong \Lambda_R \otimes_R H^a(M)`
 
-(`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero`), the map being induced by the PSS
-counts `Ψ` from the orbits to the critical points
-(`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero_hom`). Over a coherent ring `R`, for
-instance a field or `ℤ`, the Novikov ring is flat (`TauCeti.NovikovSeries.flat`), so the
-hypothesis is met; over a field `𝕜` the Novikov ring is a `𝕜`-vector space, and over `ℤ` it is
-torsion-free. Over an arbitrary ring the flatness of `Λ_R` is a genuine hypothesis: the Novikov ring
-of a non-coherent ring need not be flat (`TauCeti.NovikovSeries.FlatExamples`).
+({forward}`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero`), the map being induced by the
+PSS counts $`\Psi` from the orbits to the critical points
+({forward}`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero_hom`). Over a coherent ring
+$`R`, for instance a field or $`\mathbb{Z}`, the Novikov ring is flat
+({name (scope := "TauCeti.RingTheory.NovikovSeries.Flat")}`TauCeti.NovikovSeries.flat`), so the
+hypothesis is met; over a field $`\mathbb{k}` the Novikov ring is a $`\mathbb{k}`-vector space, and
+over $`\mathbb{Z}` it is torsion-free. Over an arbitrary ring the flatness of $`\Lambda_R` is a
+genuine hypothesis: the Novikov ring of a non-coherent ring need not be flat
+({module -checked}`TauCeti.RingTheory.NovikovSeries.Examples.Flat`).
 
 The index conditions and count identities are the hypotheses that the compactified moduli spaces
 are to supply; no moduli space, orientation or count is constructed here.
 
 ## Main definitions
 
-* `TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero`: when the Floer Novikov ring is flat
-  over `R`, the homology of the Floer complex on a spherically `c₁`-zero target is the Novikov
-  extension of the homology of the Morse complex.
+* {forward}`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero`: when the Floer Novikov ring
+  is flat over $`R`, the homology of the Floer complex on a spherically $`c_1`-zero target is the
+  Novikov extension of the homology of the Morse complex.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.
 -/
@@ -85,13 +92,14 @@ variable {S : Type u} [AddCommGroup S] {ω : S →+ ℝ} {c : S →+ ℤ}
   (hΦΨ : Φ * Ψ - 1 = M.map (algebraMap R _) * K + K * M.map (algebraMap R _))
   (hΨΦ : Ψ * Φ - 1 = D * K' + K' * D)
 
-/-- **Floer homology on a spherically `c₁`-zero target is the Novikov extension of Morse
-homology.** Let class-indexed counts of Floer cylinders `D`, of PSS maps `Φ` and `Ψ` between the
-orbits and the critical points of a Morse complex `M` over `R`, and of homotopies `K` and `K'`
-between their composites and the identities satisfy the index conditions relative to the reference
-caps and the identities given by the ends of one-dimensional moduli spaces. If the Floer Novikov
-ring `Λ_R` is flat over `R`, for instance when `R` is a field or `ℤ`, then in every degree `a` the
-homology of the Floer complex over `Λ_R` is `Λ_R ⊗_R Hᵃ(M)`. -/
+/-- *Floer homology on a spherically $`c_1`-zero target is the Novikov extension of Morse homology.*
+Let class-indexed counts of Floer cylinders {lean}`D`, of PSS maps {lean}`Φ` and {lean}`Ψ` between
+the orbits and the critical points of a Morse complex {lean}`M` over {lean}`R`, and of homotopies
+{lean}`K` and {lean}`K'` between their composites and the identities satisfy the index conditions
+relative to the reference caps and the identities given by the ends of one-dimensional moduli
+spaces. If the Floer Novikov ring $`\Lambda_R` is flat over {lean}`R`, for instance when {lean}`R`
+is a field or $`\mathbb{Z}`, then in every degree {lean}`a` the homology of the Floer complex over
+$`\Lambda_R` is $`\Lambda_R \otimes_R H^a(M)`. -/
 def homologyFloerComplexIsoTensorOfChernEqZero [Module.Flat R (NovikovRing R ω c)] (a : ℤ) :
     (gradedMatrixComplex e₁ (D.map (coefficientComparison q hq))
         (fun i k h ↦ eq_of_coefficientComparison_ne_zero_of_chern_eq_zero q hq hc (hD i k) h)
@@ -102,9 +110,9 @@ def homologyFloerComplexIsoTensorOfChernEqZero [Module.Flat R (NovikovRing R ω 
       hΨΦ).toHomologyIso a ≪≫
     (gradedMatrixComplexHomologyTensorIso (NovikovRing R ω c) e M hM hMM a).symm
 
-/-- The identification `TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero` is the map
-induced on homology by the PSS counts `Ψ` from the orbits to the critical points, followed by the
-flat base change `Hᵃ(M ⊗_R Λ_R) ≅ Λ_R ⊗_R Hᵃ(M)`. -/
+/-- The identification {name}`TauCeti.Floer.homologyFloerComplexIsoTensorOfChernEqZero` is the map
+induced on homology by the PSS counts {lean}`Ψ` from the orbits to the critical points, followed by
+the flat base change $`H^a(M \otimes_R \Lambda_R) \cong \Lambda_R \otimes_R H^a(M)`. -/
 theorem homologyFloerComplexIsoTensorOfChernEqZero_hom [Module.Flat R (NovikovRing R ω c)]
     (a : ℤ) :
     (homologyFloerComplexIsoTensorOfChernEqZero q hq hM hMM hc hD hΦ hΨ hK hK' hDD hΦD hΨD hΦΨ

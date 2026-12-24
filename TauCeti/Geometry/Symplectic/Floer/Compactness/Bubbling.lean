@@ -14,132 +14,141 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.EnergyDensity
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Order.Compact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer solutions in a manifold converge off finitely many bubbling points
 
-Let `ω` be a nondegenerate two-form on a boundaryless manifold `M` with finite-dimensional model
-space, such as a closed symplectic manifold, and let `u` solve the Floer equation
-`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` for a perturbation `K_s ds + K_t dt` and
-domain-dependent almost complex structures `J(z, x)` tamed by `ω`, with values in a compact set
-`K ⊆ M`. This file proves the interior part of Gromov–Floer compactness for such solutions without
-assuming that their images stay in a single chart.
+Let $`\omega` be a nondegenerate two-form on a boundaryless manifold $`M` with finite-dimensional
+model space, such as a closed symplectic manifold, and let $`u` solve the Floer equation
+$`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` for a perturbation $`K_s ds + K_t dt` and
+domain-dependent almost complex structures $`J(z, x)` tamed by $`\omega`, with values in a compact
+set $`K \subseteq M`. This file proves the interior part of Gromov–Floer compactness for such
+solutions without assuming that their images stay in a single chart.
 
-The derivatives of the solutions are measured through a map `e : M → F` into a normed space,
-injective and differentiable on `K`, such as the Whitney embedding of a closed manifold, with the
-structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)`, as in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity`. The four results, in the namespace
-`TauCeti.SmoothTwoForm`, are the following.
+The derivatives of the solutions are measured through a map $`e : M \to F` into a normed space,
+injective and differentiable on $`K`, such as the Whitney embedding of a closed manifold, with the
+structures uniformly tame with respect to $`e`, $`c \|d e(v)\|^2 \le \omega(v, J v)`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity`. The four results, in the
+namespace {name}`TauCeti.SmoothTwoForm`, are the following.
 
-* **The mean-value inequality in a compact subset of the manifold**
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt`). There are
-  constants `δ > 0`, `C ≥ 0` and `θ > 0`, uniform over `K`, such that
-  `r² ρ(u)(z₀) ≤ C (r² + ∫_{B_r(z₀)} ρ(u))` for every solution on a disc `B_r(z₀)` of energy
-  `r² + ∫_{B_r(z₀)} ρ(u) < δ` that maps the disc into `K` with images through `e` within `θ` of
-  `e (u z₀)`. No chart is prescribed.
-* **Energy concentrates at blow-up points**
-  (`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity`).
-  There is a threshold `δ > 0`, depending only on the data and on a compact window `D` of the
-  domain, with the following property. If the Floer energy densities of solutions `uᵢ` on an
-  open set `Ω ⊆ D` blow up along points converging to `z₀ ∈ Ω`, then for every `r > 0` the disc
-  `B_r(z₀)` eventually carries Floer energy at least `δ`.
-* **Convergence off finitely many bubbling points**
-  (`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_mapsTo`).
-  A sequence of solutions on `Ω ⊆ D` with Floer energy at most `A` has a subsequence and a finite
-  set `Z ⊆ Ω` of bubbling points, `#Z δ ≤ A`, at each of which energy at least `δ` concentrates,
-  such that the energy densities are bounded on compact subsets of `Ω \ Z` and the solutions
-  converge on `Ω \ Z`, locally uniformly through `e` and pointwise in `M`, to a continuous map
-  with values in `K`.
-* **Convergence in `C¹` to a Floer solution**, in
-  `IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo`
-  for smooth solutions: the limit `v` is `C¹` on `Ω \ Z` and solves the Floer equation there, and
-  in the chart at every point `α ∈ K` the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to that of `extChartAt I α ∘ v`, locally uniformly where
-  `v` lies in the chart source.
+* *The mean-value inequality in a compact subset of the manifold*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt`).
+  There are constants $`\delta > 0`, $`C \ge 0` and $`\theta > 0`, uniform over $`K`, such that
+  $`r^2 \rho(u)(z_0) \le C (r^2 + \int_{B_r(z_0)} \rho(u))` for every solution on a disc $`B_r(z_0)`
+  of energy $`r^2 + \int_{B_r(z_0)} \rho(u) < \delta` that maps the disc into $`K` with images
+  through $`e` within $`\theta` of $`e(u(z_0))`. No chart is prescribed.
+* *Energy concentrates at blow-up points*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity)}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity`).
+  There is a threshold $`\delta > 0`, depending only on the data and on a compact window $`D` of the
+  domain, with the following property. If the Floer energy densities of solutions $`u_i` on an open
+  set $`\Omega \subseteq D` blow up along points converging to $`z_0 \in \Omega`, then for every
+  $`r > 0` the disc $`B_r(z_0)` eventually carries Floer energy at least $`\delta`.
+* *Convergence off finitely many bubbling points*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_mapsTo)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_mapsTo`).
+  A sequence of solutions on $`\Omega \subseteq D` with Floer energy at most $`A` has a subsequence
+  and a finite set $`Z \subseteq \Omega` of bubbling points, $`\#Z \, \delta \le A`, at each of
+  which energy at least $`\delta` concentrates, such that the energy densities are bounded on
+  compact subsets of $`\Omega \setminus Z` and the solutions converge on $`\Omega \setminus Z`,
+  locally uniformly through $`e` and pointwise in $`M`, to a continuous map with values in $`K`.
+* *Convergence in $`C^1` to a Floer solution*, in
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo`
+  for smooth solutions: the limit $`v` is $`C^1` on $`\Omega \setminus Z` and solves the Floer
+  equation there, and in the chart at every point $`\alpha \in K` the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to that of
+  $`\operatorname{extChartAt}(I, \alpha) \circ v`, locally uniformly where $`v` lies in the chart
+  source.
 
 The threshold comes from the mean-value inequality in a chart
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy`), made uniform
-over `K` in the first result
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt`).
-The point is to bring the discs where it is applied into a chart. Cover `K` by finitely many
-charts. Near a blow-up point, choose centres `cᵢ` and scales `εᵢ → 0` as in bubbling analysis
-(`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`): the energy density is
-`εᵢ⁻²` at `cᵢ` and at most `4 εᵢ⁻²` on a disc of radius much larger than `εᵢ` about `cᵢ`. By
-`TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le` this bounds the derivative of
-`e ∘ uᵢ` by a multiple of `εᵢ⁻¹`, so the disc of radius `η εᵢ` about `cᵢ` has image of size
-`O(η)` through `e`. Since `e` is injective on the compact set `K`, nearby images come from nearby
-points (`IsCompact.exists_mem_nhds_inter_preimage_subset`), and for small `η`, fixed by the cover,
-the image of that disc lies in one chart of the cover. There the mean-value inequality on the disc
-of radius `r = η εᵢ`, at whose centre `r² ρ(uᵢ) = η²`, forces energy at least a fixed amount into
-the disc. The finitely many charts give a uniform threshold, and counting concentration points
-(`TauCeti.exists_strictMono_finset_forall_le_of_concentration`) and the convergence where the
-energy density is bounded
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp`) give
-the compactness theorem.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy`),
+made uniform over $`K` in the first result
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt`).
+The point is to bring the discs where it is applied into a chart. Cover $`K` by finitely many
+charts. Near a blow-up point, choose centres $`c_i` and scales $`\varepsilon_i \to 0` as in bubbling
+analysis ({name}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`): the
+energy density is $`\varepsilon_i^{-2}` at $`c_i` and at most $`4 \varepsilon_i^{-2}` on a disc of
+radius much larger than $`\varepsilon_i` about $`c_i`. By
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le` this bounds the derivative of
+$`e \circ u_i` by a multiple of $`\varepsilon_i^{-1}`, so the disc of radius $`\eta \varepsilon_i`
+about $`c_i` has image of size $`O(\eta)` through $`e`. Since $`e` is injective on the compact set
+$`K`, nearby images come from nearby points
+({name}`IsCompact.exists_mem_nhds_inter_preimage_subset`), and for small $`\eta`, fixed by the
+cover, the image of that disc lies in one chart of the cover. There the mean-value inequality on the
+disc of radius $`r = \eta \varepsilon_i`, at whose centre $`r^2 \rho(u_i) = \eta^2`, forces energy
+at least a fixed amount into the disc. The finitely many charts give a uniform threshold, and
+counting concentration points ({name}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`)
+and the convergence where the energy density is bounded
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp`)
+give the compactness theorem.
 
-The `C¹` statement is local. Near a point `y ∈ Ω \ Z`, the injectivity of `e` on `K` and the
-convergence through `e` keep the values of `v` and of the tail of the sequence on a small disc
-about `y` in a compact coordinate ball of a chart
-(`IsCompact.exists_closedBall_forall_mem_extChartAt_source`). There the bounds on the energy
+The $`C^1` statement is local. Near a point $`y \in \Omega \setminus Z`, the injectivity of $`e` on
+$`K` and the convergence through $`e` keep the values of $`v` and of the tail of the sequence on a
+small disc about $`y` in a compact coordinate ball of a chart
+({name}`IsCompact.exists_closedBall_forall_mem_extChartAt_source`). There the bounds on the energy
 densities bound the derivatives of the coordinate expressions
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le`), and the
-`C¹` convergence theorem for the coordinate Floer equation
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub`) applies. This step
-needs no compact window and no bubbling analysis: smooth solutions with energy densities bounded on
-compact subsets of an open set `S`, converging on `S` through `e`, converge in `C¹` to a `C¹`
-solution of the Floer equation on `S`
-(`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`), which applies
-on domains such as a pair of pants once the bubbling points are found by other means. The same
-holds when the data `J_p`, `K_{s,p}`, `K_{t,p}` depend on a parameter `p` of a finite-dimensional
-space, jointly `C¹` in `(p, z, y)` for `(p, z)` in an open set `W` containing `(p₀, z)` for `z` in
-the domain, the solutions `uₙ` solve the equation for parameters `pₙ → p₀`, and the limit solves
-it for `p₀`
-(`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric`).
-Near a point `y`, by compactness of a closed disc `B` about `y`, eventually `(pₙ, z) ∈ W` for every
-`z ∈ B` (`IsCompact.eventually_forall_of_forall_eventually`), so the derivative bounds in the chart
-hold uniformly over the compact set of the parameters of the tail and `p₀`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`),
-and the `C¹` convergence theorem over converging parameters
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`) applies.
-This is the form needed for the families of Floer data behind continuation maps and the identities
-of the pair-of-pants product; the fixed-data statement is its case of a one-point parameter
-space. For smooth solutions, energy densities bounded only eventually near every point, as off the
-bubbling points, are bounded along the whole sequence on every compact set, and the same conclusion
-holds (in the namespace `IsNondegenerate`,
-`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`). The solutions
-may even live on their own domains `Ωₙ`, as when the punctures of the domain move with the
-parameter, provided every point of `S` has a neighbourhood which eventually lies in the `Ωₙ`
-(`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset`): on a disc about each
-point of `S`, the previous statement applies to the tail of the sequence, over the compact set of
-its parameters and their limit.
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le`), and
+the $`C^1` convergence theorem for the coordinate Floer equation
+({name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub`) applies. This
+step needs no compact window and no bubbling analysis: smooth solutions with energy densities
+bounded on compact subsets of an open set $`S`, converging on $`S` through $`e`, converge in $`C^1`
+to a $`C^1` solution of the Floer equation on $`S`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn)}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`),
+which applies on domains such as a pair of pants once the bubbling points are found by other means.
+The same holds when the data $`J_p`, $`K_{s,p}`, $`K_{t,p}` depend on a parameter $`p` of a
+finite-dimensional space, jointly $`C^1` in $`(p, z, y)` for $`(p, z)` in an open set $`W`
+containing $`(p_0, z)` for $`z` in the domain, the solutions $`u_n` solve the equation for
+parameters $`p_n \to p_0`, and the limit solves it for $`p_0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric)}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric`).
+Near a point $`y`, by compactness of a closed disc $`B` about $`y`, eventually $`(p_n, z) \in W` for
+every $`z \in B` ({name}`IsCompact.eventually_forall_of_forall_eventually`), so the derivative
+bounds in the chart hold uniformly over the compact set of the parameters of the tail and $`p_0`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`),
+and the $`C^1` convergence theorem over converging parameters
+({name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`)
+applies. This is the form needed for the families of Floer data behind continuation maps and the
+identities of the pair-of-pants product; the fixed-data statement is its case of a one-point
+parameter space. For smooth solutions, energy densities bounded only eventually near every point, as
+off the bubbling points, are bounded along the whole sequence on every compact set, and the same
+conclusion holds (in the namespace
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric)}`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`).
+The solutions may even live on their own domains $`\Omega_n`, as when the punctures of the domain
+move with the parameter, provided every point of $`S` has a neighbourhood which eventually lies in
+the $`\Omega_n`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset)}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset`):
+on a disc about each point of $`S`, the previous statement applies to the tail of the sequence, over
+the compact set of its parameters and their limit.
 
 The energy of the limit is accounted for at the bubbling points, as for a symplectic vector space in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Limit` and for solutions in a single symplectic chart
-in `TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Limit` and for solutions in a single
+symplectic chart in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`.
 
-* **The energy densities converge** by the chartwise convergence theorem in
-  `TauCeti.Geometry.Symplectic.Floer.Compactness.EnergyDensity`.
-* **Energy accounting** (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo`).
-  Along a further subsequence every bubbling point `z` carries a mass `m z ≥ δ`: for small
-  `ε > 0` the energies of the discs `B_ε(z)` converge to `m z` plus the energy of `v` on the
-  punctured disc. The energy of `v` over `Ω \ Z` is finite and `∫_{Ω \ Z} ρ(v) + ∑ m z ≤ A`. This is
-  `TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`
-  applied to the energy densities, which are nonnegative because the structures are tamed. The
-  same accounting holds over converging parameters, for any sequence of solutions converging in
-  `C¹` off a finite set at whose points energy concentrates, as produced by the compactness
-  theorems for the families of Floer data on the whole domain
-  (`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`,
+* *The energy densities converge* by the chartwise convergence theorem in
+  {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.EnergyDensity`.
+* *Energy accounting* (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo`).
+  Along a further subsequence every bubbling point $`z` carries a mass $`m z \ge \delta`: for small
+  $`\varepsilon > 0` the energies of the discs $`B_{\varepsilon}(z)` converge to $`m(z)` plus the
+  energy of $`v` on the punctured disc. The energy of $`v` over $`\Omega \setminus Z` is finite and
+  $`\int_{\Omega \setminus Z} \rho(v) + \sum m(z) \le A`. This is
+  {name}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`
+  applied to the energy densities, which are nonnegative because the structures are tamed. The same
+  accounting holds over converging parameters, for any sequence of solutions converging in $`C^1`
+  off a finite set at whose points energy concentrates, as produced by the compactness theorems for
+  the families of Floer data on the whole domain
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le)}`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`,
   in the same namespace). The accounting for solutions on varying domains is in
-  `TauCeti.Geometry.Symplectic.Floer.Compactness.MovingDomain`.
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.MovingDomain`.
 
-Every point of `Z` carries a bubble, of area at most its mass, by
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration`; breaking along cylindrical ends is not
-treated here.
+Every point of $`Z` carries a bubble, of area at most its mass, by
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration`; breaking along
+cylindrical ends is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (inhomogeneous equations).
 -/
 
@@ -160,12 +169,12 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {U D : Set (ℝ × ℝ)} {K : Set M}
 
 omit [NormedSpace ℝ F] in
-/-- **The mean-value inequality near a point of `K`, measured through `e`.** For `x ∈ K` there
-are `δ > 0`, `C ≥ 0` and `θ > 0` such that the mean-value inequality
-`r² ρ(u)(z₀) ≤ C (r² + ∫_{B_r(z₀)} ρ(u))` holds for every solution on a closed disc
-`closedBall z₀ r ⊆ D` of energy `r² + ∫_{B_r(z₀)} ρ(u) < δ` whose values on the disc lie in `K`
-and have images within `θ` of `e x`: such a disc is mapped into a compact coordinate ball of the
-chart at `x`. -/
+/-- *The mean-value inequality near a point of {lean}`K`, measured through {lean}`e`.* For
+$`x \in K` there are $`\delta > 0`, $`C \ge 0` and $`\theta > 0` such that the mean-value inequality
+$`r^2 \rho(u)(z_0) \le C (r^2 + \int_{B_r(z_0)} \rho(u))` holds for every solution on a closed disc
+$`\operatorname{closedBall}(z_0, r) \subseteq D` of energy $`r^2 + \int_{B_r(z_0)} \rho(u) < \delta`
+whose values on the disc lie in {lean}`K` and have images within $`\theta` of {lean}`e x`: such a
+disc is mapped into a compact coordinate ball of the chart at {lean}`x`. -/
 private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt_chart
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
     {x : M} (hx : x ∈ K)
@@ -218,23 +227,24 @@ private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_o
       ball_subset_closedBall (huN (ball_subset_closedBall hy)).2⟩) hint hE
 
 omit [NormedSpace ℝ F] in
-/-- **The mean-value inequality for Floer solutions in a compact subset of a manifold.** Let `ω`
-be a nondegenerate two-form on a boundaryless manifold `M` with finite-dimensional model space,
-`K ⊆ M` compact and `D ⊆ U` a compact window of an open set `U` of the domain. Let the structures
-`J(z, x)` be tamed by `ω` for `z ∈ D`, and let them and the Hamiltonian vector fields of `K_s` and
-`K_t`, read in the chart at every point of `K`, be `C²` on `U` times the chart target. Let
-`e : M → F` be continuous and injective on `K`.
+/-- *The mean-value inequality for Floer solutions in a compact subset of a manifold.* Let {lean}`ω`
+be a nondegenerate two-form on a boundaryless manifold {lean}`M` with finite-dimensional model
+space, $`K \subseteq M` compact and $`D \subseteq U` a compact window of an open set {lean}`U` of
+the domain. Let the structures $`J(z, x)` be tamed by {lean}`ω` for $`z \in D`, and let them and the
+Hamiltonian vector fields of $`K_s` and $`K_t`, read in the chart at every point of {lean}`K`, be
+$`C^2` on {lean}`U` times the chart target. Let $`e : M \to F` be continuous and injective on
+{lean}`K`.
 
-Then there are `δ > 0`, `C ≥ 0` and `θ > 0` with the following property. Let `u` be a `C³`
-solution of the Floer equation `(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set
-containing a closed disc `closedBall z₀ r ⊆ D`, mapping the disc into `K` with images through `e`
-within `θ` of `e (u z₀)`. If its Floer energy density `ρ(u)` is integrable on `B_r(z₀)` and
-`r² + ∫_{B_r(z₀)} ρ(u) < δ`, then
+Then there are $`\delta > 0`, $`C \ge 0` and $`\theta > 0` with the following property. Let $`u` be
+a $`C^3` solution of the Floer equation $`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set
+containing a closed disc $`\operatorname{closedBall}(z_0, r) \subseteq D`, mapping the disc into
+{lean}`K` with images through {lean}`e` within $`\theta` of $`e(u(z_0))`. If its Floer energy
+density $`\rho(u)` is integrable on $`B_r(z_0)` and $`r^2 + \int_{B_r(z_0)} \rho(u) < \delta`, then
 
-`r² ρ(u)(z₀) ≤ C (r² + ∫_{B_r(z₀)} ρ(u))`.
+$`r^2 \rho(u)(z_0) \le C (r^2 + \int_{B_r(z_0)} \rho(u))`.
 
-Unlike `IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy`, the disc
-is not required to map into a prescribed chart, and the constants do not depend on a chart. -/
+Unlike {name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy`, the
+disc is not required to map into a prescribed chart, and the constants do not depend on a chart. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
     (hJ : ∀ x ∈ K,
@@ -286,9 +296,10 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of
     _ = θ x := add_halves _
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- On a closed disc of radius `η ε` about `c₀` on which the Floer energy density of a solution `u`
-is at most `4 ε⁻²`, the derivative of `e ∘ u` is at most `2 (2 / (ε √c) + B)`, so the images of
-the disc through `e` lie within `η (4 / √c + 2 B ε)` of `e (u c₀)`. -/
+/-- On a closed disc of radius $`\eta \varepsilon` about {lean}`c₀` on which the Floer energy
+density of a solution {lean}`u` is at most $`4 \varepsilon^{-2}`, the derivative of $`e \circ u` is
+at most $`2 (2 / (\varepsilon \sqrt{c}) + B)`, so the images of the disc through {lean}`e` lie
+within $`\eta(4 / \sqrt{c} + 2 B \varepsilon)` of {lean}`e (u c₀)`. -/
 private theorem IsNondegenerate.dist_comp_le_of_floerEnergyDensity_le (hω : ω.IsNondegenerate)
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {u : ℝ × ℝ → M} (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u Ω)
     (hfl : ∀ y ∈ Ω, IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J y (u y))
@@ -327,11 +338,13 @@ private theorem IsNondegenerate.dist_comp_le_of_floerEnergyDensity_le (hω : ω.
     _ = η * (4 / √c + 2 * (B * ε)) := by field_simp; ring
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The mean-value inequality at the scale of a bubble.** Let `u` be a solution whose Floer
-energy density is `ε⁻²` at `c₀` and at most `4 ε⁻²` on the closed disc of radius `r = η ε` about
-`c₀`, where `η (4 / √c + 2) < θ` and `B ε ≤ 1`, so that the disc maps into `K` with images through
-`e` within `θ` of `e (u c₀)`. If the mean-value inequality `hmv` with constants `δ`, `C` holds on
-this disc for such solutions, then the disc carries `r² + ∫_{B_r(c₀)} ρ(u) ≥ min δ (η² / (C + 1))`.
+/-- *The mean-value inequality at the scale of a bubble.* Let {lean}`u` be a solution whose Floer
+energy density is $`\varepsilon^{-2}` at {lean}`c₀` and at most $`4 \varepsilon^{-2}` on the closed
+disc of radius $`r = \eta \varepsilon` about {lean}`c₀`, where $`\eta (4 / \sqrt{c} + 2) < \theta`
+and $`B \varepsilon \le 1`, so that the disc maps into {lean}`K` with images through {lean}`e`
+within {lean}`θ` of {lean}`e (u c₀)`. If the mean-value inequality {lean}`hmv` with constants
+{lean}`δ`, {lean}`C` holds on this disc for such solutions, then the disc carries
+$`r^2 + \int_{B_r(c_0)} \rho(u) \ge \min \delta (\eta^2 / (C + 1))`.
 -/
 private theorem IsNondegenerate.min_le_sq_add_setIntegral_floerEnergyDensity
     (hω : ω.IsNondegenerate) {δ C θ : ℝ} (hC : 0 ≤ C) {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)
@@ -371,9 +384,10 @@ private theorem IsNondegenerate.min_le_sq_add_setIntegral_floerEnergyDensity
     nlinarith [sq_nonneg (η * ε)]
   · exact (min_le_left _ _).trans (not_lt.1 hsmall)
 
-/-- Let `cᵢ → z₀ ∈ Ω`, with `Ω` open, and `εᵢ → 0`. For `r > 0`, `a > 0` and constants `η` and
-`B`, eventually the closed disc of radius `η εᵢ` about `cᵢ` lies in `B_r(z₀) ∩ Ω`,
-`η² εᵢ² < a` and `B εᵢ ≤ 1`. -/
+/-- Let $`c_i \to z_0 \in \Omega`, with {lean}`Ω` open, and $`\varepsilon_i \to 0`. For $`r > 0`,
+$`a > 0` and constants {lean}`η` and {lean}`B`, eventually the closed disc of radius
+$`\eta \varepsilon_i` about $`c_i` lies in $`B_r(z_0) \cap \Omega`, $`\eta^2 \varepsilon_i^2 < a`
+and $`B \varepsilon_i \le 1`. -/
 private theorem eventually_closedBall_subset_ball_inter_of_tendsto {ι : Type*} {l : Filter ι}
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {z₀ : ℝ × ℝ} (hz₀ : z₀ ∈ Ω) {c : ι → ℝ × ℝ} {ε : ι → ℝ}
     (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0)) {r a : ℝ} (hr : 0 < r) (ha : 0 < a)
@@ -391,9 +405,9 @@ private theorem eventually_closedBall_subset_ball_inter_of_tendsto {ι : Type*} 
   linarith [dist_triangle y (c i) z₀, mem_closedBall.1 hy, mem_ball.1 hci]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- If the rescaled map `w ↦ u(c + ε w)` has Floer energy density at most `a` for the rescaled
-perturbation on the disc `‖w‖ ≤ R`, then `u` has Floer energy density at most `a / ε²` on the
-closed disc of radius `ε R` about `c`. -/
+/-- If the rescaled map $`w \mapsto u(c + \varepsilon w)` has Floer energy density at most {lean}`a`
+for the rescaled perturbation on the disc $`\|w\| \le R`, then {lean}`u` has Floer energy density at
+most $`a / \varepsilon^2` on the closed disc of radius $`\varepsilon R` about {lean}`c`. -/
 private theorem floerEnergyDensity_le_div_sq_of_rescale (ω : SmoothTwoForm I M) {u : ℝ × ℝ → M}
     {c : ℝ × ℝ} {ε R a : ℝ} (hε : 0 < ε)
     (h : ∀ w : ℝ × ℝ, ‖w‖ ≤ R → ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x)
@@ -410,17 +424,19 @@ private theorem floerEnergyDensity_le_div_sq_of_rescale (ω : SmoothTwoForm I M)
   rw [le_div_iff₀ (pow_pos hε 2)]
   linarith
 
-/-- **Energy concentrates where the energy density of Floer solutions in a manifold blows up.**
-Let `ω`, `J`, `K_s`, `K_t`, `K` and `D ⊆ U` be as in
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt`. Let
-`e : M → F` be differentiable at the points of `K` and injective on `K`, with the structures
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards
-`d e (X_{K_s})` and `d e (X_{K_t})` at most `B` on `D × K`.
+/-- *Energy concentrates where the energy density of Floer solutions in a manifold blows up.* Let
+{lean}`ω`, {lean}`J`, $`K_s`, $`K_t`, {lean}`K` and $`D \subseteq U` be as in
+{name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_mem_of_dist_lt`. Let
+$`e : M \to F` be differentiable at the points of {lean}`K` and injective on {lean}`K`, with the
+structures uniformly tame with respect to {lean}`e`, $`c \|d e(v)\|^2 \le \omega(v, J v)` with
+$`c > 0`, and the pushforwards $`d e (X_{K_s})` and $`d e (X_{K_t})` at most {lean}`B` on
+$`D \times K`.
 
-Then there is a threshold `δ > 0` with the following property. Let `uᵢ` be `C³` solutions of the
-Floer equation `(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set `Ω ⊆ D` with values in
-`K`, with continuous and integrable Floer energy densities `ρ(uᵢ)`. If `ρ(uᵢ)(zᵢ) → ∞` along points
-`zᵢ → z₀ ∈ Ω`, then for every `r > 0`, eventually `δ ≤ ∫_{B_r(z₀) ∩ Ω} ρ(uᵢ)`. -/
+Then there is a threshold $`\delta > 0` with the following property. Let $`u_i` be $`C^3` solutions
+of the Floer equation $`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set
+$`\Omega \subseteq D` with values in {lean}`K`, with continuous and integrable Floer energy
+densities $`\rho(u_i)`. If $`\rho(u_i)(z_i) \to \infty` along points $`z_i \to z_0 \in \Omega`, then
+for every $`r > 0`, eventually $`\delta \le \int_{B_r(z_0) \cap \Omega} \rho(u_i)`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
     (hJ : ∀ x ∈ K,
@@ -488,20 +504,23 @@ theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyD
       (Eventually.of_forall fun y hy ↦ hball (ball_subset_closedBall hy))
   linarith [show ρr ^ 2 = η ^ 2 * ε i ^ 2 by rw [hρr_def, mul_pow]]
 
-/-- **Floer solutions in a manifold converge off finitely many bubbling points.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity` on
-`ω`, `J`, the perturbation `K_s ds + K_t dt`, the compact set `K ⊆ M`, the compact window `D ⊆ U`
-and the map `e : M → F`, there is a threshold `δ > 0` with the following property. Let `uₖ` be
-`C³` solutions of the Floer equation `(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set
-`Ω ⊆ D` with values in `K`, with continuous and integrable Floer energy densities `ρ(uₖ)` and Floer
-energy `∫_Ω ρ(uₖ) ≤ A`. Then there are a subsequence `u_{φ n}` and a finite set `Z ⊆ Ω` of bubbling
-points with `#Z δ ≤ A` such that
+/-- *Floer solutions in a manifold converge off finitely many bubbling points.* Under the hypotheses
+of {name}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity` on
+{lean}`ω`, {lean}`J`, the perturbation $`K_s ds + K_t dt`, the compact set $`K \subseteq M`, the
+compact window $`D \subseteq U` and the map $`e : M \to F`, there is a threshold $`\delta > 0` with
+the following property. Let $`u_k` be $`C^3` solutions of the Floer equation
+$`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set $`\Omega \subseteq D` with values in
+{lean}`K`, with continuous and integrable Floer energy densities $`\rho(u_k)` and Floer energy
+$`\int_{\Omega} \rho(u_k) \le A`. Then there are a subsequence $`u_{\varphi n}` and a finite set
+$`Z \subseteq \Omega` of bubbling points with $`\#Z \, \delta \le A` such that
 
-* energy at least `δ` concentrates at every point of `Z`: for `z ∈ Z` and `r > 0`, eventually
-  `δ ≤ ∫_{B_r(z) ∩ Ω} ρ(u_{φ n})`;
-* the energy densities `ρ(u_{φ n})` are uniformly bounded on every compact subset of `Ω \ Z`;
-* the solutions converge on `Ω \ Z`, locally uniformly after applying `e` and pointwise in `M`,
-  to a map `v` continuous on `Ω \ Z` with values in `K`. -/
+* energy at least $`\delta` concentrates at every point of $`Z`: for $`z \in Z` and $`r > 0`,
+  eventually $`\delta \le \int_{B_r(z) \cap \Omega} \rho(u_{\varphi n})`;
+* the energy densities $`\rho(u_{\varphi n})` are uniformly bounded on every compact subset of
+  $`\Omega \setminus Z`;
+* the solutions converge on $`\Omega \setminus Z`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`, to a map $`v` continuous on $`\Omega \setminus Z` with values in
+  {lean}`K`. -/
 theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_mapsTo
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
     (hJ : ∀ x ∈ K,
@@ -555,13 +574,15 @@ theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_
     fun C hC hCZ ↦ (hbd C hC hCZ).imp fun _ h n ↦ h (ψ n), v, hv, hvK, hconv, hpt⟩
 
 omit [I.Boundaryless] in
-/-- **Derivative bounds in a chart along converging parameters.** Let the structures `J_p` and
-the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}`, read in the chart at `α`, be continuous on
-`W` times the chart target, and let `pₙ → p₀` with `(pₙ, z)` and `(p₀, z)` in `W` and `J_{pₙ}`,
-`J_{p₀}` tamed by `ω` for `z` in a compact set `B`. For every `A` there is a constant `L` such that,
-for every `n`, every solution `u` of the Floer equation for the data at `pₙ` at a point `z ∈ B`,
-with `u z` in the chart source and coordinate in a compact set `κ` of the chart target, whose Floer
-energy density at `z` is at most `A`, satisfies `‖d(extChartAt I α ∘ u)(z)‖ ≤ L`. -/
+/-- *Derivative bounds in a chart along converging parameters.* Let the structures $`J_p` and the
+Hamiltonian vector fields of $`K_{s,p}` and $`K_{t,p}`, read in the chart at {lean}`α`, be
+continuous on {lean}`W` times the chart target, and let $`p_n \to p_0` with $`(p_n, z)` and
+$`(p_0, z)` in {lean}`W` and $`J_{p_n}`, $`J_{p_0}` tamed by {lean}`ω` for $`z` in a compact set
+{lean}`B`. For every {lean}`A` there is a constant $`L` such that, for every $`n`, every solution
+$`u` of the Floer equation for the data at $`p_n` at a point $`z \in B`, with $`u(z)` in the chart
+source and coordinate in a compact set {lean}`κ` of the chart target, whose Floer energy density at
+$`z` is at most {lean}`A`, satisfies
+$`\|d(\operatorname{extChartAt}(I, \alpha) \circ u)(z)\| \le L`. -/
 private theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_of_tendsto
     {P : Type*} [TopologicalSpace P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -597,15 +618,16 @@ private theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_of_
   exact ⟨L, fun n _ _ ↦ hL (mem_insert_of_mem _ (mem_range_self n))⟩
 
 omit [NormedSpace ℝ F] in
-/-- **The limit near a point, read in a chart, over converging parameters.** Let the data `J_p`,
-`K_{s,p}` and `K_{t,p}` depend on a parameter `p` of a finite-dimensional space, and let `uₙ` be
-smooth solutions of the Floer equation for the data at `pₙ` on an open set `S`, with values in
-`K`, with energy densities bounded on compact subsets of `S` uniformly in `n`, converging to `v`
-on `S` locally uniformly through `e` and pointwise in `M`. Let `pₙ → p₀`, with `(p₀, z)` in the
-open set `W` where the data are read for `z ∈ S`. If `v y` lies in the source of the chart at
-`α`, then on a disc about `y` the coordinate expression `extChartAt I α ∘ v` is a `C¹` solution of
-the coordinate Floer equation for the data at `p₀`, and the derivatives of `extChartAt I α ∘ uₙ`
-converge to its derivative locally uniformly. -/
+/-- *The limit near a point, read in a chart, over converging parameters.* Let the data $`J_p`,
+$`K_{s,p}` and $`K_{t,p}` depend on a parameter {lean}`p` of a finite-dimensional space, and let
+$`u_n` be smooth solutions of the Floer equation for the data at $`p_n` on an open set {lean}`S`,
+with values in {lean}`K`, with energy densities bounded on compact subsets of {lean}`S` uniformly in
+$`n`, converging to {lean}`v` on {lean}`S` locally uniformly through {lean}`e` and pointwise in
+{lean}`M`. Let $`p_n \to p_0`, with $`(p_0, z)` in the open set {lean}`W` where the data are read
+for $`z \in S`. If {lean}`v y` lies in the source of the chart at {lean}`α`, then on a disc about
+{lean}`y` the coordinate expression {lean}`extChartAt I α ∘ v` is a $`C^1` solution of the
+coordinate Floer equation for the data at {lean}`p₀`, and the derivatives of
+$`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge to its derivative locally uniformly. -/
 private theorem IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_extChartAt
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -696,28 +718,32 @@ private theorem IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_ext
     ⟨ht, by rwa [← map_add_atTop_eq_nat N₀, eventually_map]⟩
 
 omit [NormedSpace ℝ F] in
-/-- **Limits of Floer solutions with bounded energy densities over converging parameters are `C¹`
-Floer solutions.** Let `ω` be a nondegenerate two-form on a boundaryless manifold `M` with
-finite-dimensional model space, `K ⊆ M` compact and `S` an open set of the domain. Let the
-structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}` depend on a
-parameter `p` in a finite-dimensional real normed space `P` and, read in the chart at every point
-of `K`, be `C¹` jointly in `(p, z, y)` on `W` times the chart target, for an open set
-`W ⊆ P × (ℝ × ℝ)`. Let `e : M → F` be continuous and injective on `K`. Let `pₙ → p₀` with
-`(p₀, z) ∈ W` for `z ∈ S`, and let the structures `J_{pₙ}` and `J_{p₀}` be tamed by `ω` over `S`.
-Let `uₙ` be smooth solutions of the Floer equation
-`(du - X_{K_{s,pₙ}} ds - X_{K_{t,pₙ}} dt)^{0,1} = 0` for `J_{pₙ}(z, u)` on `S` with values in `K`,
-whose energy densities are uniformly bounded on every compact subset of `S`, and which converge to
-a map `v : S → K`, continuous on `S`, locally uniformly through `e` and pointwise in `M`. Then
+/-- *Limits of Floer solutions with bounded energy densities over converging parameters are $`C^1`
+Floer solutions.* Let {lean}`ω` be a nondegenerate two-form on a boundaryless manifold {lean}`M`
+with finite-dimensional model space, $`K \subseteq M` compact and {lean}`S` an open set of the
+domain. Let the structures $`J_p(z, x)` and the Hamiltonian vector fields of $`K_{s,p}` and
+$`K_{t,p}` depend on a parameter {lean}`p` in a finite-dimensional real normed space {lean}`P` and,
+read in the chart at every point of {lean}`K`, be $`C^1` jointly in $`(p, z, y)` on {lean}`W` times
+the chart target, for an open set $`W \subseteq P \times (\mathbb{R} \times \mathbb{R})`. Let
+$`e : M \to F` be continuous and injective on {lean}`K`. Let $`p_n \to p_0` with $`(p_0, z) \in W`
+for $`z \in S`, and let the structures $`J_{p_n}` and $`J_{p_0}` be tamed by {lean}`ω` over
+{lean}`S`. Let $`u_n` be smooth solutions of the Floer equation
+$`(du - X_{K_{s,p_n}} ds - X_{K_{t,p_n}} dt)^{0,1} = 0` for $`J_{p_n}(z, u)` on {lean}`S` with
+values in {lean}`K`, whose energy densities are uniformly bounded on every compact subset of
+{lean}`S`, and which converge to a map $`v : S \to K`, continuous on {lean}`S`, locally uniformly
+through {lean}`e` and pointwise in {lean}`M`. Then
 
-* `v` is `C¹` on `S`;
-* the convergence holds in `C¹`: for every `α ∈ K`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ uₙ` converge to the derivative of `extChartAt I α ∘ v` locally uniformly on
-  the open set of points of `S` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation on `S` for the limit data `K_{s,p₀}`, `K_{t,p₀}` and `J_{p₀}`.
+* {lean}`v` is $`C^1` on {lean}`S`;
+* the convergence holds in $`C^1`: for every $`\alpha \in K`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge to the derivative of
+  $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`S` at which {lean}`v` lies in the source of the chart at $`\alpha`;
+* {lean}`v` solves the Floer equation on {lean}`S` for the limit data $`K_{s,p_0}`, $`K_{t,p_0}` and
+  $`J_{p_0}`.
 
 This is the regularity statement for the limits of families of Floer solutions, such as the
 families of pairs of pants behind the identities of the pair-of-pants product. The statement is
-local, so `S` need not lie in a compact window. -/
+local, so {lean}`S` need not lie in a compact window. -/
 theorem IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -770,15 +796,17 @@ theorem IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUnif
 namespace IsNondegenerate
 
 omit [NormedSpace ℝ F] in
-/-- **Limits of smooth Floer solutions with eventually bounded energy densities over converging
-parameters are `C¹` Floer solutions.** This is
-`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric` when
-the energy densities of the solutions are only bounded eventually near every point of `S`, as off
-the bubbling points of a compactness theorem, and the Hamiltonian vector fields of `K_{s,p}` and
-`K_{t,p}` read in the chart at every point of `M` are `C²` on `W` times the chart target. Each
-`uₙ` is smooth and `pₙ ∈ C`, so the energy density of `uₙ` is continuous on `S`; with the eventual
-local bounds, the energy densities are then uniformly bounded on every compact subset of `S`
-(`IsCompact.exists_forall_le_of_eventually_nhds`), and this is the last part of the conclusion. -/
+/-- *Limits of smooth Floer solutions with eventually bounded energy densities over converging
+parameters are $`C^1` Floer solutions.* This is
+{name}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric`
+when the energy densities of the solutions are only bounded eventually near every point of
+{lean}`S`, as off the bubbling points of a compactness theorem, and the Hamiltonian vector fields of
+$`K_{s,p}` and $`K_{t,p}` read in the chart at every point of {lean}`M` are $`C^2` on {lean}`W`
+times the chart target. Each $`u_n` is smooth and $`p_n \in C`, so the energy density of $`u_n` is
+continuous on {lean}`S`; with the eventual local bounds, the energy densities are then uniformly
+bounded on every compact subset of {lean}`S`
+({name}`IsCompact.exists_forall_le_of_eventually_nhds`), and this is the last part of the
+conclusion. -/
 theorem
     contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -833,13 +861,14 @@ theorem
   exact ⟨hvC1, hdconv, hvfl, hbd'⟩
 
 omit [NormedSpace ℝ F] in
-/-- **The local step of the regularity of limits on varying domains.** Under the hypotheses of
-`contMDiffOn_and_isComplexLinearMap_of_eventually_subset`, every point `y ∈ S` has an open
-neighbourhood `B` on which the limit `v` is `C¹`, the derivatives of the coordinate expressions
-converge in every chart at a point of `K`, and `v` solves the Floer equation for the limit datum:
-on a disc about `y` contained in the domains `Ωₙ` of the tail of the sequence, this is
-`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric` for the tail,
-over the compact set of its parameters and their limit. -/
+/-- *The local step of the regularity of limits on varying domains.* Under the hypotheses of
+{forward}`contMDiffOn_and_isComplexLinearMap_of_eventually_subset`, every point $`y \in S` has an
+open neighbourhood $`B` on which the limit {lean}`v` is $`C^1`, the derivatives of the coordinate
+expressions converge in every chart at a point of {lean}`K`, and {lean}`v` solves the Floer equation
+for the limit datum: on a disc about {lean}`y` contained in the domains $`\Omega_n` of the tail of
+the sequence, this is
+{name}`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric` for the
+tail, over the compact set of its parameters and their limit. -/
 private theorem exists_isOpen_contMDiffOn_and_isComplexLinearMap_of_eventually_subset
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -903,31 +932,35 @@ private theorem exists_isOpen_contMDiffOn_and_isComplexLinearMap_of_eventually_s
   exact hdconv α hα
 
 omit [NormedSpace ℝ F] in
-/-- **Limits of Floer solutions on varying domains are `C¹` Floer solutions.** Let `ω` be a
-nondegenerate two-form on a boundaryless manifold `M` with finite-dimensional model space, `K ⊆ M`
-compact and `S` an open set of the domain. Let the structures `J_p(z, x)` and the Hamiltonian
-vector fields of `K_{s,p}` and `K_{t,p}` depend on a parameter `p` in a finite-dimensional real
-normed space `P` and, read in the chart at every point, be `C²` jointly in `(p, z, y)` on `W` times
-the chart target, for an open set `W ⊆ P × (ℝ × ℝ)`. Let `e : M → F` be continuous and injective
-on `K`. Let `pₙ → p₀`, and let `uₙ` be smooth solutions of the Floer equation
-`(du - X_{K_{s,pₙ}} ds - X_{K_{t,pₙ}} dt)^{0,1} = 0` for `J_{pₙ}(z, u)` on their own domains `Ωₙ`,
-with values in `K`, where `(pₙ, z) ∈ W` and `J_{pₙ}` is tamed by `ω` for `z ∈ Ωₙ`, and
-`(p₀, z) ∈ W` and `J_{p₀}` is tamed by `ω` for `z ∈ S`. Suppose that every point of `S` has a
-neighbourhood which eventually lies in the domains `Ωₙ`, that the energy densities are eventually
-bounded near every point of `S`, and that the `uₙ` converge to a map `v : S → K`, continuous on `S`,
-locally uniformly through `e` and pointwise in `M`. Then
+/-- *Limits of Floer solutions on varying domains are $`C^1` Floer solutions.* Let {lean}`ω` be a
+nondegenerate two-form on a boundaryless manifold {lean}`M` with finite-dimensional model space,
+$`K \subseteq M` compact and {lean}`S` an open set of the domain. Let the structures $`J_p(z, x)`
+and the Hamiltonian vector fields of $`K_{s,p}` and $`K_{t,p}` depend on a parameter {lean}`p` in a
+finite-dimensional real normed space {lean}`P` and, read in the chart at every point, be $`C^2`
+jointly in $`(p, z, y)` on {lean}`W` times the chart target, for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})`. Let $`e : M \to F` be continuous and
+injective on {lean}`K`. Let $`p_n \to p_0`, and let $`u_n` be smooth solutions of the Floer equation
+$`(du - X_{K_{s,p_n}} ds - X_{K_{t,p_n}} dt)^{0,1} = 0` for $`J_{p_n}(z, u)` on their own domains
+$`\Omega_n`, with values in {lean}`K`, where $`(p_n, z) \in W` and $`J_{p_n}` is tamed by {lean}`ω`
+for $`z \in \Omega_n`, and $`(p_0, z) \in W` and $`J_{p_0}` is tamed by {lean}`ω` for $`z \in S`.
+Suppose that every point of {lean}`S` has a neighbourhood which eventually lies in the domains
+$`\Omega_n`, that the energy densities are eventually bounded near every point of {lean}`S`, and
+that the $`u_n` converge to a map $`v : S \to K`, continuous on {lean}`S`, locally uniformly through
+{lean}`e` and pointwise in {lean}`M`. Then
 
-* `v` is `C¹` on `S`;
-* the convergence holds in `C¹`: for every `α ∈ K`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ uₙ` converge to the derivative of `extChartAt I α ∘ v` locally uniformly on
-  the open set of points of `S` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation on `S` for the limit data `K_{s,p₀}`, `K_{t,p₀}` and `J_{p₀}`.
+* {lean}`v` is $`C^1` on {lean}`S`;
+* the convergence holds in $`C^1`: for every $`\alpha \in K`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge to the derivative of
+  $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`S` at which {lean}`v` lies in the source of the chart at $`\alpha`;
+* {lean}`v` solves the Floer equation on {lean}`S` for the limit data $`K_{s,p_0}`, $`K_{t,p_0}` and
+  $`J_{p_0}`.
 
 This is the form needed when the domain of the solutions moves with the parameter, as for spheres
 whose input punctures move, behind the associativity of the pair-of-pants product: the limit lives
 on the domain of the limit parameter, which no domain of the sequence need contain. When all the
-domains are `S`, this is
-`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`. -/
+domains are {lean}`S`, this is
+{name}`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`. -/
 theorem contMDiffOn_and_isComplexLinearMap_of_eventually_subset
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -975,28 +1008,30 @@ theorem contMDiffOn_and_isComplexLinearMap_of_eventually_subset
 end IsNondegenerate
 
 omit [NormedSpace ℝ F] in
-/-- **Limits of Floer solutions with bounded energy densities are `C¹` Floer solutions.** Let `ω`
-be a nondegenerate two-form on a boundaryless manifold `M` with finite-dimensional model space,
-`K ⊆ M` compact and `S` an open set of the domain. Let the structures `J(z, x)` and the Hamiltonian
-vector fields of `K_s` and `K_t`, read in the chart at every point of `K`, be `C¹` on `S` times the
-chart target. Let `e : M → F` be continuous and injective on `K`. Let `uₙ` be smooth solutions of
-the Floer equation `(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on `S` with values
-in `K`, for structures tamed by `ω` over `S`, whose
-energy densities are uniformly bounded on every compact subset of `S`, and which converge to a map
-`v : S → K`, continuous on `S`, locally uniformly through `e` and pointwise in `M`. Then
+/-- *Limits of Floer solutions with bounded energy densities are $`C^1` Floer solutions.* Let
+{lean}`ω` be a nondegenerate two-form on a boundaryless manifold {lean}`M` with finite-dimensional
+model space, $`K \subseteq M` compact and {lean}`S` an open set of the domain. Let the structures
+$`J(z, x)` and the Hamiltonian vector fields of $`K_s` and $`K_t`, read in the chart at every point
+of {lean}`K`, be $`C^1` on {lean}`S` times the chart target. Let $`e : M \to F` be continuous and
+injective on {lean}`K`. Let $`u_n` be smooth solutions of the Floer equation
+$`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on {lean}`S` with values in {lean}`K`, for structures
+tamed by {lean}`ω` over {lean}`S`, whose energy densities are uniformly bounded on every compact
+subset of {lean}`S`, and which converge to a map $`v : S \to K`, continuous on {lean}`S`, locally
+uniformly through {lean}`e` and pointwise in {lean}`M`. Then
 
-* `v` is `C¹` on `S`;
-* the convergence holds in `C¹`: for every `α ∈ K`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ uₙ` converge to the derivative of `extChartAt I α ∘ v` locally uniformly on
-  the open set of points of `S` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation on `S`.
+* {lean}`v` is $`C^1` on {lean}`S`;
+* the convergence holds in $`C^1`: for every $`\alpha \in K`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge to the derivative of
+  $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`S` at which {lean}`v` lies in the source of the chart at $`\alpha`;
+* {lean}`v` solves the Floer equation on {lean}`S`.
 
 This is the regularity statement behind
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo`,
+{forward}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo`,
 where the bounds on the energy densities hold off the bubbling points, and the case of a one-point
 parameter space of
-`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric`. The
-statement is local, so `S` need not lie in a compact window. -/
+{name}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn_parametric`.
+The statement is local, so {lean}`S` need not lie in a compact window. -/
 theorem IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn
     (hω : ω.IsNondegenerate) {S : Set (ℝ × ℝ)} (hS : IsOpen S) (hK : IsCompact K)
     (hJ : ∀ x ∈ K,
@@ -1033,28 +1068,31 @@ theorem IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUnif
     he he_inj (p := fun _ ↦ ()) tendsto_const_nhds (fun z hz ↦ ⟨mem_univ _, hz⟩)
     (fun _ ↦ hJt) hJt hu huK hfl hbd hv hvK hconv hpt
 
-/-- **Floer solutions in a manifold converge in `C¹` off finitely many bubbling points.** Under the
+/-- *Floer solutions in a manifold converge in $`C^1` off finitely many bubbling points.* Under the
 hypotheses of
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_mapsTo` on
-`ω`, `J`, the perturbation `K_s ds + K_t dt`, the compact set `K ⊆ M`, the compact window `D ⊆ U`
-and the map `e : M → F`, there is a threshold `δ > 0` with the following property. Let `uₖ` be
-smooth solutions of the Floer equation `(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set
-`Ω ⊆ D` with values in `K`, with continuous and integrable Floer energy densities `ρ(uₖ)` and Floer
-energy `∫_Ω ρ(uₖ) ≤ A`. Then there are a subsequence `u_{φ n}` and a finite set `Z ⊆ Ω` of
-bubbling points with `#Z δ ≤ A` such that
+{name}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_of_mapsTo`
+on {lean}`ω`, {lean}`J`, the perturbation $`K_s ds + K_t dt`, the compact set $`K \subseteq M`, the
+compact window $`D \subseteq U` and the map $`e : M \to F`, there is a threshold $`\delta > 0` with
+the following property. Let $`u_k` be smooth solutions of the Floer equation
+$`(du - X_{K_s} ds - X_{K_t} dt)^{0,1} = 0` on an open set $`\Omega \subseteq D` with values in
+{lean}`K`, with continuous and integrable Floer energy densities $`\rho(u_k)` and Floer energy
+$`\int_{\Omega} \rho(u_k) \le A`. Then there are a subsequence $`u_{\varphi n}` and a finite set
+$`Z \subseteq \Omega` of bubbling points with $`\#Z \, \delta \le A` such that
 
-* energy at least `δ` concentrates at every point of `Z`: for `z ∈ Z` and `r > 0`, eventually
-  `δ ≤ ∫_{B_r(z) ∩ Ω} ρ(u_{φ n})`;
-* the energy densities `ρ(u_{φ n})` are uniformly bounded on every compact subset of `Ω \ Z`;
-* the solutions converge on `Ω \ Z`, locally uniformly through `e` and pointwise in `M`, to a map
-  `v` which is `C¹` on `Ω \ Z` with values in `K`;
-* the convergence holds in `C¹`: for every `α ∈ K`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `Ω \ Z` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation on `Ω \ Z`.
+* energy at least $`\delta` concentrates at every point of $`Z`: for $`z \in Z` and $`r > 0`,
+  eventually $`\delta \le \int_{B_r(z) \cap \Omega} \rho(u_{\varphi n})`;
+* the energy densities $`\rho(u_{\varphi n})` are uniformly bounded on every compact subset of
+  $`\Omega \setminus Z`;
+* the solutions converge on $`\Omega \setminus Z`, locally uniformly through {lean}`e` and pointwise
+  in {lean}`M`, to a map $`v` which is $`C^1` on $`\Omega \setminus Z` with values in {lean}`K`;
+* the convergence holds in $`C^1`: for every $`\alpha \in K`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  $`\Omega \setminus Z` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation on $`\Omega \setminus Z`.
 
-Unlike `IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`, the
-solutions are not required to stay in a single chart. -/
+Unlike {name}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`,
+the solutions are not required to stay in a single chart. -/
 theorem
     IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
@@ -1110,14 +1148,15 @@ theorem
 
 namespace IsNondegenerate
 
-/-- **The energy of the limit and of the bubbling points.** In the situation of
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo`,
-for Floer solutions in a manifold that need not stay in a single chart, a further subsequence `φ`
-attaches to every bubbling point `z ∈ Z` a mass `m z ≥ δ`: for every small `ε > 0` the Floer energy
-of `u_{φ n}` over the disc `B_ε(z)` converges to `m z` plus the energy of the limit `v` over the
-punctured disc. The energy densities of the `u_{φ n}` converge to that of `v` locally uniformly on
-`Ω \ Z`, the energy of `v` over `Ω \ Z` is finite, and together with the masses it is at most `A`,
-so no energy is created in the limit. -/
+/-- *The energy of the limit and of the bubbling points.* In the situation of
+{name}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_of_mapsTo`,
+for Floer solutions in a manifold that need not stay in a single chart, a further subsequence
+$`\varphi` attaches to every bubbling point $`z \in Z` a mass $`m z \ge \delta`: for every small
+$`\varepsilon > 0` the Floer energy of $`u_{\varphi n}` over the disc $`B_{\varepsilon}(z)`
+converges to $`m(z)` plus the energy of the limit $`v` over the punctured disc. The energy densities
+of the $`u_{\varphi n}` converge to that of $`v` locally uniformly on $`\Omega \setminus Z`, the
+energy of $`v` over $`\Omega \setminus Z` is finite, and together with the masses it is at most
+$`A`, so no energy is created in the limit. -/
 theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
     (hJ : ∀ x ∈ K,
@@ -1184,20 +1223,23 @@ theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off
     hdens.comp_tendsto hψ.tendsto_atTop, hint_v, hδm, hm, hmE⟩
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- **The energy of the limit and of the bubbling points, over converging parameters.** Let
-`K_{s,p}`, `K_{t,p}` and `J_p(z, x)` be Floer data depending on a parameter `p` in a uniform space,
-whose Hamiltonian vector fields read in the chart at every point of a compact set `K ⊆ M` are
-continuous on `W × (extChartAt I x).target`, and let `e : M → F` be continuous and injective on
-`K`. Let `uₙ` be solutions on an open set `Ω`, with values in `K`, of the Floer equation for
-`K_{pₙ}` and structures `J_{pₙ}(z, uₙ)` tamed by `ω`, with integrable energy densities and energies
-at most `A`, where `pₙ → p₀` and `W` is a neighbourhood of `(p₀, z)` for `z ∈ Ω \ Z`, off a finite
-set `Z ⊆ Ω`. Suppose that energy at least `δ` concentrates at every point of `Z`, and that off `Z`
-the `uₙ` converge in `C¹` to a `C¹` map `v` with values in `K`: through `e`, and in every chart at a
-point of `K`. Then the energy density of `v` for `K_{p₀}` is integrable over `Ω \ Z`, and along a
-subsequence `ψ` every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of
-`u_{ψ n}` over the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc.
-The energy of `v` over `Ω \ Z` and the masses together are at most `A`, so no energy is created in
-the limit. -/
+/-- *The energy of the limit and of the bubbling points, over converging parameters.* Let
+$`K_{s,p}`, $`K_{t,p}` and $`J_p(z, x)` be Floer data depending on a parameter {lean}`p` in a
+uniform space, whose Hamiltonian vector fields read in the chart at every point of a compact set
+$`K \subseteq M` are continuous on {lean}`W` times the target of $`\operatorname{extChartAt}(I, x)`,
+and let $`e : M \to F` be continuous and injective on {lean}`K`. Let $`u_n` be solutions on an open
+set {lean}`Ω`, with values in {lean}`K`, of the Floer equation for $`K_{p_n}` and structures
+$`J_{p_n}(z, u_n)` tamed by {lean}`ω`, with integrable energy densities and energies at most
+{lean}`A`, where $`p_n \to p_0` and {lean}`W` is a neighbourhood of $`(p_0, z)` for
+$`z \in \Omega \setminus Z`, off a finite set $`Z \subseteq \Omega`. Suppose that energy at least
+{lean}`δ` concentrates at every point of {lean}`Z`, and that off {lean}`Z` the $`u_n` converge in
+$`C^1` to a $`C^1` map {lean}`v` with values in {lean}`K`: through {lean}`e`, and in every chart at
+a point of {lean}`K`. Then the energy density of {lean}`v` for $`K_{p_0}` is integrable over
+{lean}`Ω \ Z`, and along a subsequence $`\psi` every point $`z \in Z` carries a mass
+$`m z \ge \delta`: for every small $`\varepsilon > 0` the energy of $`u_{\psi n}` over the disc
+$`B_{\varepsilon}(z)` converges to $`m(z)` plus the energy of {lean}`v` over the punctured disc. The
+energy of {lean}`v` over {lean}`Ω \ Z` and the masses together are at most {lean}`A`, so no energy
+is created in the limit. -/
 theorem exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le
     (hω : ω.IsNondegenerate) {P : Type*} [UniformSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ}
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

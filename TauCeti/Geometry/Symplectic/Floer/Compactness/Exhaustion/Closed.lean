@@ -14,60 +14,64 @@ import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.Compactness.SigmaCompact
 import TauCeti.Topology.DiscreteSubset
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer solutions in a closed manifold on a whole domain
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
 symplectic manifold. The compactness theorem of
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`
-(`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in the
-namespace `TauCeti.SmoothTwoForm`) works on a compact window `D` of the domain, with an energy
-threshold `δ > 0` depending on the window. On a domain `Ω` that is not relatively compact, such
-as a punctured Riemann surface, it applies on each window of an exhaustion of `Ω` by open sets
-with compact closures, and a diagonal subsequence (`TauCeti.extraction_forall_of_antitone`)
-converges on all of `Ω`
-(`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`). This is the
-closed-manifold counterpart of the theorem for a symplectic vector space target in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Exhaustion`, with no condition on the images of the
-solutions.
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm`) works on a compact window $`D` of the domain, with
+an energy threshold $`\delta > 0` depending on the window. On a domain $`\Omega` that is not
+relatively compact, such as a punctured Riemann surface, it applies on each window of an exhaustion
+of $`\Omega` by open sets with compact closures, and a diagonal subsequence
+({name}`TauCeti.extraction_forall_of_antitone`) converges on all of $`\Omega`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`).
+This is the closed-manifold counterpart of the theorem for a symplectic vector space target in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Exhaustion`, with no condition on
+the images of the solutions.
 
-As there, sizes in `M` are measured through an injective differentiable map `e : M → F` into a
-normed space, such as the Whitney embedding of `M`, and the solutions may live on open sets `Uₖ`
-that only eventually contain each compact subset of `Ω`, as on domains whose necks stretch. The
-uniform tameness of the structures with respect to `e` and the bounds on the pushforwards of the
-Hamiltonian vector fields are only required over each compact subset of `Ω`.
+As there, sizes in $`M` are measured through an injective differentiable map $`e : M \to F` into a
+normed space, such as the Whitney embedding of $`M`, and the solutions may live on open sets $`U_k`
+that only eventually contain each compact subset of $`\Omega`, as on domains whose necks stretch.
+The uniform tameness of the structures with respect to $`e` and the bounds on the pushforwards of
+the Hamiltonian vector fields are only required over each compact subset of $`\Omega`.
 
-A point of `Ω` is a bubbling point when it is a bubbling point of every window containing it.
-Off these points the limits on the windows agree, since `M` is Hausdorff, as `e` maps it
-injectively and continuously into `F`, so they glue to one limit in `M`. The bubbling points form
-a set meeting each compact subset of `Ω` in finitely many points, each carrying a positive amount
-of energy (`TauCeti.exists_bubblingSet_of_forall_window`). Without an energy threshold uniform
-over `Ω`, which on cylindrical ends needs the translation invariance of the data there, this set is
-not shown to be finite.
+A point of $`\Omega` is a bubbling point when it is a bubbling point of every window containing it.
+Off these points the limits on the windows agree, since $`M` is Hausdorff, as $`e` maps it
+injectively and continuously into $`F`, so they glue to one limit in $`M`. The bubbling points form
+a set meeting each compact subset of $`\Omega` in finitely many points, each carrying a positive
+amount of energy ({name}`TauCeti.exists_bubblingSet_of_forall_window`). Without an energy threshold
+uniform over $`\Omega`, which on cylindrical ends needs the translation invariance of the data
+there, this set is not shown to be finite.
 
-For smooth solutions the limit is a `C¹` Floer solution off the bubbling points, and the
-convergence holds in `C¹` there
-(`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete`). Each point of
-`Ω` off the bubbling set has a closed disc about it, off the bubbling set, on which the energy
-densities are eventually bounded, so the elliptic `C¹` convergence theorem for fixed data
-(`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`) applies on the
-open disc to a tail of the subsequence. No energy is created in the limit: the energy of `v` on
-`Ω \ Z` is at most the bound on the energies of the solutions over their domains, by Fatou's lemma
-along the domains (in the namespace `TauCeti.SmoothTwoForm`,
-`integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset`).
+For smooth solutions the limit is a $`C^1` Floer solution off the bubbling points, and the
+convergence holds in $`C^1` there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete`).
+Each point of $`\Omega` off the bubbling set has a closed disc about it, off the bubbling set, on
+which the energy densities are eventually bounded, so the elliptic $`C^1` convergence theorem for
+fixed data
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn)}`IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_tendstoLocallyUniformlyOn`)
+applies on the open disc to a tail of the subsequence. No energy is created in the limit: the energy
+of $`v` on $`\Omega \setminus Z` is at most the bound on the energies of the solutions over their
+domains, by Fatou's lemma along the domains (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset)}`integrableOn_floerEnergyDensity_and_setIntegral_le_of_eventually_subset`).
 
 When a sequence of solutions breaks into several pieces, such as the two pairs of pants into which
 plumbed four-punctured spheres break as their neck stretches, the solutions read on the pieces have
 energies which are together at most a common bound. The limits on the pieces then have energies
 which are together at most that bound
-(`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`), by the
-energy accounting for finitely many sequences of densities with a joint bound
-(`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto)}`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`),
+by the energy accounting for finitely many sequences of densities with a joint bound
+({name}`TauCeti.exists_strictMono_forall_tendsto_setIntegral_ball_and_sum_setIntegral_add_sum_le`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain, through an exhaustion by compact
   sets).
 -/
@@ -86,10 +90,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- The diagonal step of the exhaustion argument. For open windows `O j` with compact closures in
-`Ω`, each eventually contained in the domains `Uₖ` of the solutions, there are thresholds
-`δ j > 0` and one subsequence `φ` converging on every window `O j` off a finite set of bubbling
-points, through a diagonal extraction (`TauCeti.extraction_forall_of_antitone`). -/
+/-- The diagonal step of the exhaustion argument. For open windows $`O(j)` with compact closures in
+{lean}`Ω`, each eventually contained in the domains $`U_k` of the solutions, there are thresholds
+$`\delta j > 0` and one subsequence $`\varphi` converging on every window $`O(j)` off a finite set
+of bubbling points, through a diagonal extraction ({name}`TauCeti.extraction_forall_of_antitone`).
+-/
 private theorem IsNondegenerate.exists_subseq_forall_window (hω : ω.IsNondegenerate) {e : M → F}
     (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e) {Ω : Set (ℝ × ℝ)}
     (hΩ : IsOpen Ω)
@@ -165,24 +170,29 @@ private theorem IsNondegenerate.exists_subseq_forall_window (hω : ω.IsNondegen
     fun C hC hCZ ↦ (hbd C hC hCZ).imp fun _ hA ↦ eventually_map.1 hA, hvc,
     tendstoLocallyUniformlyOn_map_iff.1 hlim, fun y hy ↦ tendsto_map'_iff.1 (hpt y hy)⟩
 
-/-- **Floer solutions of bounded energy on a whole domain in a closed manifold converge off a
-discrete set.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as
-a closed symplectic manifold. Let the structures `J(z, x)` and the Hamiltonian vector fields of
-`K_s` and `K_t`, read in the chart at every point, be `C²` on `Ω × (extChartAt I α).target` for an
-open domain `Ω ⊆ ℝ × ℝ`, with `J(z, x)` tamed by `ω` for `z ∈ Ω`. Let `e : M → F` be an injective
+/-- *Floer solutions of bounded energy on a whole domain in a closed manifold converge off a
+discrete set.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, such as a closed symplectic manifold. Let the structures $`J(z, x)` and the Hamiltonian
+vector fields of $`K_s` and $`K_t`, read in the chart at every point $`\alpha`, be $`C^2` on
+$`\Omega` times the target of {name}`extChartAt` at $`\alpha`, for an open domain
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, with $`J(z, x)` tamed by {lean}`ω`
+for $`z \in \Omega`. Let $`e : M \to F` be an injective
 differentiable map into a normed space, such as the Whitney embedding, and over each compact subset
-of `Ω` let the structures be uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with
-`c > 0`, and the pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` bounded. Let `uₖ` be `C³` solutions
-of the Floer equation `(du - X_K)^{0,1} = 0` on open sets `Uₖ ⊆ Ω` which eventually contain every
-compact subset of `Ω`, with integrable Floer energy densities `ρₖ` and Floer energy
-`∫_{Uₖ} ρₖ ≤ E₀`. Then there are a subsequence `φ`, a set `Z ⊆ Ω` of bubbling points meeting every
-compact subset of `Ω` in a finite set, and a map `v`, continuous on `Ω \ Z`, such that along `φ`
+of {lean}`Ω` let the structures be uniformly tame with respect to {lean}`e`,
+$`c \, \|de(v)\|^2 \le \omega(v, J v)` with $`c > 0`, and the pushforwards $`d e (X_{K_s})`,
+$`d e (X_{K_t})` bounded. Let $`u_k` be $`C^3` solutions of the Floer equation
+$`(du - X_K)^{0,1} = 0` on open sets $`U_k \subseteq \Omega` which eventually contain every compact
+subset of {lean}`Ω`, with integrable Floer energy densities $`\rho_k` and Floer energy
+$`\int_{U_k} \rho_k \le E_0`. Then there are a subsequence $`\varphi`, a set $`Z \subseteq \Omega`
+of bubbling points meeting every compact subset of {lean}`Ω` in a finite set, and a map $`v`,
+continuous on $`\Omega \setminus Z`, such that along $`\varphi`
 
-* every disc about a point of `Z` eventually carries energy at least some `δ > 0` depending on the
-  point;
-* the energy densities are eventually uniformly bounded on every compact subset of `Ω \ Z`;
-* the solutions converge to `v` on `Ω \ Z`, locally uniformly after applying `e` and pointwise in
-  `M`.
+* every disc about a point of $`Z` eventually carries energy at least some $`\delta > 0` depending
+  on the point;
+* the energy densities are eventually uniformly bounded on every compact subset of
+  $`\Omega \setminus Z`;
+* the solutions converge to $`v` on $`\Omega \setminus Z`, locally uniformly after applying
+  {lean}`e` and pointwise in {lean}`M`.
 
 No condition is put on the images of the solutions. -/
 theorem IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete
@@ -247,12 +257,12 @@ theorem IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discret
   obtain ⟨j, hj⟩ := mem_iUnion.1 (hΩZ ▸ hy)
   exact hv j hj ▸ hpt j y hj
 
-/-- **`C¹` limits on a disc.** Let smooth maps `wₙ` into `M` eventually solve on a closed disc
-`D ⊆ Ω` the Floer equation for data that are `C²` on `Ω` in the charts of `M`, with structures
-tamed by `ω` on `Ω`, with energy densities eventually bounded on `D`, and let them converge on `D`
-to a map `v`, locally uniformly through an injective differentiable `e : M → F` and pointwise.
-Then on the open disc `v` is `C¹`, solves the same Floer equation, and the convergence holds in
-`C¹`. -/
+/-- *$`C^1` limits on a disc.* Let smooth maps $`w_n` into {lean}`M` eventually solve on a closed
+disc $`D \subseteq \Omega` the Floer equation for data that are $`C^2` on {lean}`Ω` in the charts of
+{lean}`M`, with structures tamed by {lean}`ω` on {lean}`Ω`, with energy densities eventually bounded
+on $`D`, and let them converge on $`D` to a map {lean}`v`, locally uniformly through an injective
+differentiable $`e : M \to F` and pointwise. Then on the open disc {lean}`v` is $`C^1`, solves the
+same Floer equation, and the convergence holds in $`C^1`. -/
 private theorem IsNondegenerate.regularity_ball (hω : ω.IsNondegenerate) {e : M → F}
     (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e) {Ω : Set (ℝ × ℝ)}
     (hJ : ∀ α, ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J)
@@ -301,17 +311,18 @@ private theorem IsNondegenerate.regularity_ball (hω : ω.IsNondegenerate) {e : 
   rwa [map_add_atTop_eq_nat] at h
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energies of `C¹` limits of finitely many sequences of solutions with a joint energy
-bound.** For each `i` of a finite type `ι`, let `uᵢₖ` be solutions of the Floer equation of data
-`(Jᵢ, Kᵢ)` on measurable sets `Uᵢₖ ⊆ Ωᵢ`, whose Hamiltonian vector fields are continuous in the
-charts of `M` and whose structures are tamed by `ω` on `Ωᵢ`, and let every compact subset of an open
-set `Sᵢ` be eventually contained in the `Uᵢₖ`. Suppose that the energies of the solutions are
-together at most `E₀`: `∑ᵢ ∫_{Uᵢₖ} ρᵢ(uᵢₖ) ≤ E₀` for every `k`, as for the pieces of one domain
-into which a sequence of solutions breaks. If, for each `i`, the `uᵢₖ` converge in `C¹` on `Sᵢ` to a
-`C¹` map `vᵢ`, through an injective differentiable `e : M → F` and in the charts at every point of
-the compact manifold `M`, then the energy density of each `vᵢ` is integrable on `Sᵢ`, and the
-energies of the limits are together at most `E₀`: no energy is created in the limit by the pieces
-together. -/
+/-- *The energies of $`C^1` limits of finitely many sequences of solutions with a joint energy
+bound.* For each $`i` of a finite type {lean}`ι`, let $`u_{ik}` be solutions of the Floer equation
+of data $`(J_i, K_i)` on measurable sets $`U_{ik} \subseteq \Omega_i`, whose Hamiltonian vector
+fields are continuous in the charts of {lean}`M` and whose structures are tamed by {lean}`ω` on
+$`\Omega_i`, and let every compact subset of an open set $`S_i` be eventually contained in the
+$`U_{ik}`. Suppose that the energies of the solutions are together at most {lean}`E₀`:
+$`\sum_i \int_{U_{ik}} \rho_i(u_{ik}) \le E_0` for every $`k`, as for the pieces of one domain into
+which a sequence of solutions breaks. If, for each $`i`, the $`u_{ik}` converge in $`C^1` on $`S_i`
+to a $`C^1` map $`v_i`, through an injective differentiable $`e : M \to F` and in the charts at
+every point of the compact manifold {lean}`M`, then the energy density of each $`v_i` is integrable
+on $`S_i`, and the energies of the limits are together at most {lean}`E₀`: no energy is created in
+the limit by the pieces together. -/
 theorem IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {ι : Type*} [Fintype ι] {Ks Kt : ι → ℝ × ℝ → M → ℝ}
@@ -388,14 +399,15 @@ theorem IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegr
   exact ⟨hf, hsum⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energy of a `C¹` limit of solutions on exhausting domains, for fixed data.** Let `uₖ` be
-solutions of the Floer equation on measurable sets `Uₖ ⊆ Ω`, for data whose Hamiltonian vector
-fields are continuous in the charts of `M` and structures tamed by `ω` on `Ω`, with energies at most
-`E₀`, and let every compact subset of an open set `S` be eventually contained in the `Uₖ`.
-If the `uₖ` converge in `C¹` on `S` to a `C¹` map `v`, through an injective differentiable
-`e : M → F` and in the charts at every point of the compact manifold `M`, then the energy density of
-`v` is integrable on `S` with energy at most `E₀`. This is the case of a single sequence in
-`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`. -/
+/-- *The energy of a $`C^1` limit of solutions on exhausting domains, for fixed data.* Let $`u_k` be
+solutions of the Floer equation on measurable sets $`U_k \subseteq \Omega`, for data whose
+Hamiltonian vector fields are continuous in the charts of {lean}`M` and structures tamed by
+{lean}`ω` on {lean}`Ω`, with energies at most {lean}`E₀`, and let every compact subset of an open
+set {lean}`S` be eventually contained in the $`U_k`. If the $`u_k` converge in $`C^1` on {lean}`S`
+to a $`C^1` map {lean}`v`, through an injective differentiable $`e : M \to F` and in the charts at
+every point of the compact manifold {lean}`M`, then the energy density of {lean}`v` is integrable on
+{lean}`S` with energy at most {lean}`E₀`. This is the case of a single sequence in
+{name}`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`. -/
 private theorem IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_le_of_tendsto
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) {n : WithTop ℕ∞}
@@ -426,19 +438,20 @@ private theorem IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_
       (fun k ↦ by simpa using hE k) (fun _ ↦ hv) (fun _ ↦ hconv) fun _ α ↦ hdconv α (mem_univ α)
   exact ⟨hf (), by simpa using hsum⟩
 
-/-- **Smooth Floer solutions of bounded energy on a whole domain in a closed manifold converge in
-`C¹` off a discrete set.** Under the hypotheses of
-`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`, for solutions `uₖ`
-smooth on `Uₖ`, the subsequence `φ`, the set `Z ⊆ Ω` of bubbling points and the limit `v` can be
-chosen with all the conclusions of that theorem and moreover:
+/-- *Smooth Floer solutions of bounded energy on a whole domain in a closed manifold converge in
+$`C^1` off a discrete set.* Under the hypotheses of
+{name}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`, for solutions
+$`u_k` smooth on $`U_k`, the subsequence $`\varphi`, the set $`Z \subseteq \Omega` of bubbling
+points and the limit $`v` can be chosen with all the conclusions of that theorem and moreover:
 
-* `v` is `C¹` on `Ω \ Z`;
-* the convergence holds in `C¹`: in the chart at every `α ∈ M`, the derivatives of the coordinate
-  expressions of the solutions converge to that of `v` locally uniformly where `v` lies in the
-  source of the chart;
-* `v` solves on `Ω \ Z` the Floer equation `(dv - X_K)^{0,1} = 0`;
-* no energy is created in the limit: the energy density of `v` is integrable on `Ω \ Z`, with
-  energy there at most the bound `E₀` on the energies of the solutions over their domains. -/
+* $`v` is $`C^1` on $`\Omega \setminus Z`;
+* the convergence holds in $`C^1`: in the chart at every $`\alpha \in M`, the derivatives of the
+  coordinate expressions of the solutions converge to that of $`v` locally uniformly where $`v` lies
+  in the source of the chart;
+* $`v` solves on $`\Omega \setminus Z` the Floer equation $`(dv - X_K)^{0,1} = 0`;
+* no energy is created in the limit: the energy density of $`v` is integrable on
+  $`\Omega \setminus Z`, with energy there at most the bound {lean}`E₀` on the energies of the
+  solutions over their domains. -/
 theorem IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)

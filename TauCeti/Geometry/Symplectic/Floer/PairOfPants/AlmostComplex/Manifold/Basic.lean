@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Path
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pair-of-pants almost complex data on a manifold
@@ -18,25 +21,24 @@ thrice-punctured sphere. Compatible end data give compatible structures. Off the
 the structure is the base structure. When an end family has period one, on each sufficiently far
 cylindrical tail of that end the structure is exactly the prescribed end structure.
 
-More generally, `TauCeti.SmoothTwoForm.Compatible.endWeightedAlmostComplex` applies the linear
-end-weighted construction `TauCeti.Floer.endWeightedAlmostComplex` in each tangent fiber, for any
-weights in `[0, 1]` that vanish off the parts `±s > 0` of their ends; the pair-of-pants structure
-is the case of the cutoffs `β(±s_q - 1)`. The Cayley coordinate is a weighted sum of the Cayley
-coordinates of the end structures, so smoothness follows from
-`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_of_cayley_eq_sum`, which works in tangent
-trivializations. Thus no global trivialization or constant target two-form is assumed.
-Neither closedness of the two-form nor compactness of the target is needed. The resulting
-family is jointly `C^n` in the domain and target variables as a section of the tangent
-endomorphism bundle along the target projection, provided the end families have period one and
-are jointly `C^n` on `ℝ × M`. This is extension of coefficient data, not
-regularity of a curve operator.
+More generally, {forward}`TauCeti.SmoothTwoForm.Compatible.endWeightedAlmostComplex` applies the
+linear end-weighted construction {name}`TauCeti.Floer.endWeightedAlmostComplex` in each tangent
+fiber, for any weights in $`[0, 1]` that vanish off the parts $`\pm s > 0` of their ends; the
+pair-of-pants structure is the case of the cutoffs $`\beta(\pm s_q - 1)`. The Cayley coordinate is a
+weighted sum of the Cayley coordinates of the end structures, so smoothness follows from
+{name}`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_of_cayley_eq_sum`, which works in tangent
+trivializations. Thus no global trivialization or constant target two-form is assumed. Neither
+closedness of the two-form nor compactness of the target is needed. The resulting family is jointly
+$`C^n` in the domain and target variables as a section of the tangent endomorphism bundle along the
+target projection, provided the end families have period one and are jointly $`C^n` on
+$`\mathbb{R} \times M`. This is extension of coefficient data, not regularity of a curve operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition,
   Section 2.5 (the Cayley chart).
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 9.
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 9.
 -/
 
 public noncomputable section
@@ -52,9 +54,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
   {I' : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- A period-one family `J t` of smooth almost complex structures which is jointly `C^n` on
-`ℝ × M`, read at the angular coordinate of the end `q` along a `C^n` family of domain points
-avoiding the center of the end, is `C^n` along every `C^n` family of target points. -/
+/-- A period-one family $`J(t)` of smooth almost complex structures which is jointly $`C^n` on
+$`\mathbb{R} \times M`, read at the angular coordinate of the end {lean}`q` along a $`C^n` family of
+domain points avoiding the center of the end, is $`C^n` along every $`C^n` family of target points.
+-/
 theorem contMDiffAt_toEndomorphism_comp_im_endCoord (q : Puncture) {n : ℕ∞ω}
     {J : ℝ → SmoothAlmostComplexStructure I M} (hJp : Function.Periodic J 1)
     (hJs : ContMDiff (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
@@ -79,9 +82,9 @@ namespace TauCeti.SmoothAlmostComplexStructure
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- On the tangent fiber at `x`, the end families with the family `q` replaced by `L`, read as
-linear end families over a point, are the fiberwise end families with the family `q` replaced by
-the fiberwise `L`. -/
+/-- On the tangent fiber at {lean}`x`, the end families with the family {lean}`q` replaced by
+{lean}`L`, read as linear end families over a point, are the fiberwise end families with the family
+{lean}`q` replaced by the fiberwise {lean}`L`. -/
 theorem almostComplexStructureAt_update {ι T : Type*} [DecidableEq ι]
     (K : ι → T → SmoothAlmostComplexStructure I M) (q : ι)
     (L : T → SmoothAlmostComplexStructure I M) (x : M) :
@@ -112,7 +115,7 @@ section EndWeighted
 variable (c : Puncture → ℂ → ℝ) (hc : ∀ q w, c q w ∈ Icc 0 1)
   (hc₀ : ∀ q w, c q w ≠ 0 → 0 < q.endSign * (q.endCoord w).re)
 
-/-- The linear end-weighted structure on the tangent space at `x`. -/
+/-- The linear end-weighted structure on the tangent space at {lean}`x`. -/
 private def endWeightedAt (w : ℂ) (x : M) : AlmostComplexStructure (TangentSpace I x) :=
   Floer.endWeightedAlmostComplex (V := TangentSpace I x) (M := Unit) (h₀.compatibleAt x)
     (fun q t _ => (J q t).almostComplexStructureAt x)
@@ -124,7 +127,7 @@ private theorem cayley_endWeightedAt (w : ℂ) (x : M) :
         ((J q (q.endCoord w).im).almostComplexStructureAt x) :=
   Floer.cayley_endWeightedAlmostComplex _ w ()
 
-/-- The end-weighted structure is smooth on `M` for a fixed domain point. -/
+/-- The end-weighted structure is smooth on {lean}`M` for a fixed domain point. -/
 private theorem contMDiffAt_endWeightedAt (w : ℂ) (x : M) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E)) (⊤ : ℕ∞)
       (fun y : M => TotalSpace.mk' (E →L[ℝ] E)
@@ -136,10 +139,11 @@ private theorem contMDiffAt_endWeightedAt (w : ℂ) (x : M) :
     (fun q _ => hJ q _) (cayley_endWeightedAt h₀ J hJ c hc hc₀ w) contMDiffAt_id
     (fun _ => contMDiffAt_const) (fun q => (J q _).toEndomorphism.contMDiff x)
 
-/-- The domain-dependent almost complex structure on the tangent bundle over the pair of pants
-given by smooth tame structures `J q t` on its three ends, relative to a compatible base structure
-`J₀`, and by weights `c q w ∈ [0, 1]` that vanish off the parts `±s > 0` of their ends. On each
-tangent space it is the linear end-weighted structure `TauCeti.Floer.endWeightedAlmostComplex`. -/
+/-- The domain-dependent almost complex structure on the tangent bundle over the pair of pants given
+by smooth tame structures $`J(q, t)` on its three ends, relative to a compatible base structure
+{lean}`J₀`, and by weights $`c q w \in [0, 1]` that vanish off the parts $`\pm s > 0` of their ends.
+On each tangent space it is the linear end-weighted structure
+{name}`TauCeti.Floer.endWeightedAlmostComplex`. -/
 def endWeightedAlmostComplex (w : ℂ) : SmoothAlmostComplexStructure I M where
   toEndomorphism :=
     ⟨fun x => LinearMap.toContinuousLinearMap (endWeightedAt h₀ J hJ c hc hc₀ w x).toLinearMap,
@@ -149,7 +153,7 @@ def endWeightedAlmostComplex (w : ℂ) : SmoothAlmostComplexStructure I M where
     -- The endomorphism is the continuous version of the linear fiberwise complex structure.
     exact AlmostComplexStructure.apply_apply _ v
 
-/-- The endomorphism of the end-weighted structure at `x` is the linear end-weighted structure
+/-- The endomorphism of the end-weighted structure at {lean}`x` is the linear end-weighted structure
 there, read as a continuous endomorphism. -/
 private theorem endWeightedAlmostComplex_toEndomorphism (w : ℂ) (x : M) :
     (h₀.endWeightedAlmostComplex J hJ c hc hc₀ w).toEndomorphism x =
@@ -166,14 +170,14 @@ theorem almostComplexStructureAt_endWeightedAlmostComplex (w : ℂ) (x : M) :
   rw [SmoothAlmostComplexStructure.almostComplexStructureAt_toLinearMap,
     endWeightedAlmostComplex_toEndomorphism, LinearMap.coe_toContinuousLinearMap, endWeightedAt]
 
-/-- The end-weighted structure is tamed by `σ`. -/
+/-- The end-weighted structure is tamed by {lean}`σ`. -/
 theorem tames_endWeightedAlmostComplex (w : ℂ) :
     σ.Tames (h₀.endWeightedAlmostComplex J hJ c hc hc₀ w) := by
   refine h₀.isNondegenerate.tames_iff.mpr fun x => ?_
   rw [almostComplexStructureAt_endWeightedAlmostComplex]
   exact Floer.tames_endWeightedAlmostComplex (h₀.compatibleAt x) w ()
 
-/-- The end-weighted structure is `σ`-compatible when the end structures are. -/
+/-- The end-weighted structure is {lean}`σ`-compatible when the end structures are. -/
 theorem compatible_endWeightedAlmostComplex (hJc : ∀ q t, σ.Compatible (J q t)) (w : ℂ) :
     σ.Compatible (h₀.endWeightedAlmostComplex J hJ c hc hc₀ w) := by
   refine h₀.isNondegenerate.compatible_iff.mpr fun x => ?_
@@ -181,9 +185,9 @@ theorem compatible_endWeightedAlmostComplex (hJc : ∀ q t, σ.Compatible (J q t
   exact Floer.compatible_endWeightedAlmostComplex (h₀.compatibleAt x)
     (fun q t _ => h₀.isNondegenerate.compatible_iff.mp (hJc q t) x) w ()
 
-/-- On every tangent fiber, the Cayley coordinate of the end-weighted structure relative to `J₀`
-is the weighted sum `∑ q, c q w • cayley (J q (t_q(w)))`. This characterizes the structure, since
-the Cayley transform is injective on tame structures. -/
+/-- On every tangent fiber, the Cayley coordinate of the end-weighted structure relative to
+{lean}`J₀` is the weighted sum $`\sum_q c(q, w) \cdot \operatorname{cayley}(J(q, t_q(w)))`. This
+characterizes the structure, since the Cayley transform is injective on tame structures. -/
 @[simp]
 theorem cayley_endWeightedAlmostComplex (w : ℂ) (x : M) :
     (J₀.almostComplexStructureAt x).cayley
@@ -194,10 +198,11 @@ theorem cayley_endWeightedAlmostComplex (w : ℂ) (x : M) :
 
 end EndWeighted
 
-/-- **The end-weighted structures are jointly smooth.** Along families of weights, domain points
-`f` and target points `b`, the end-weighted structures are `C^n` at `y₀` as sections of the
-tangent endomorphism bundle along `b`, provided `b` and the weights read at `f` are `C^n` at `y₀`
-and so are the end structures read at the angular coordinates of `f` along `b`. -/
+/-- *The end-weighted structures are jointly smooth.* Along families of weights, domain points
+{lean}`f` and target points {lean}`b`, the end-weighted structures are $`C^n` at {lean}`y₀` as
+sections of the tangent endomorphism bundle along {lean}`b`, provided {lean}`b` and the weights read
+at {lean}`f` are $`C^n` at {lean}`y₀` and so are the end structures read at the angular coordinates
+of {lean}`f` along {lean}`b`. -/
 theorem contMDiffAt_endWeightedAlmostComplex
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {I' : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
@@ -223,8 +228,8 @@ theorem contMDiffAt_endWeightedAlmostComplex
 
 /-! ### The pair-of-pants structure -/
 
-/-- Extend three smooth tame end families to the tangent bundle over the pair of pants, relative
-to a compatible base structure: the end-weighted structure with the cutoffs `β(±s_q - 1)`. -/
+/-- Extend three smooth tame end families to the tangent bundle over the pair of pants, relative to
+a compatible base structure: the end-weighted structure with the cutoffs $`\beta(\pm s_q - 1)`. -/
 def pairOfPantsAlmostComplex (w : ThricePuncturedSphere) : SmoothAlmostComplexStructure I M :=
   h₀.endWeightedAlmostComplex J hJ
     (fun q w => smoothTransition (q.endSign * (q.endCoord w).re - 1))
@@ -275,8 +280,8 @@ theorem pairOfPantsAlmostComplex_cylindricalEndLift (w : ThricePuncturedSphere)
     exact Floer.pairOfPantsAlmostComplex_cylindricalEndLift (h₀.compatibleAt x)
       (fun t => by simp only [hJp t]) hz ()
 
-/-- On the part `±s ≥ 2` of the end `q`, read in its positive end chart, the extension is the end
-structure `J q (±t)`. -/
+/-- On the part $`\pm s \ge 2` of the end {lean}`q`, read in its positive end chart, the extension
+is the end structure $`J q (\pm t)`. -/
 theorem pairOfPantsAlmostComplex_positiveEndChart {q : Puncture}
     (hJp : Function.Periodic (J q) 1) {ζ : ℝ × ℝ} (hζ : 2 ≤ ζ.1)
     (hζS : Floer.positiveEndChart q ζ ∈ Floer.thricePuncturedSphereReal) :
@@ -303,9 +308,9 @@ theorem pairOfPantsAlmostComplex_eq_base_of_forall_le_one (w : ThricePuncturedSp
   rw [cayley_pairOfPantsAlmostComplex, AlmostComplexStructure.cayley_self]
   simp only [hc, zero_smul, Finset.sum_const_zero]
 
-/-- The domain-dependent structures are jointly `C^n` along any `C^n` family of domain and
-target points, for period-one end families which are jointly `C^n` on `ℝ × M`. The domain family
-must avoid the two deleted points. This formulation also allows independent external manifold
+/-- The domain-dependent structures are jointly $`C^n` along any $`C^n` family of domain and target
+points, for period-one end families which are jointly $`C^n` on $`\mathbb{R} \times M`. The domain
+family must avoid the two deleted points. This formulation also allows independent external manifold
 parameters. -/
 theorem contMDiff_pairOfPantsAlmostComplex
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]

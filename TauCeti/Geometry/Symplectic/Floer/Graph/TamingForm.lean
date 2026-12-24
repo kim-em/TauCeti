@@ -9,39 +9,49 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 public import TauCeti.Geometry.Symplectic.Floer.Graph.Manifold
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gromov's taming form as a closed two-form
 
-Let `ω` be a smooth two-form on a manifold `M` and let `K = K_s ds + K_t dt` be a Hamiltonian
-perturbation whose components `K_s, K_t : (ℝ × ℝ) × M → ℝ` are smooth on the product. Gromov's
-taming form `Ω_c = pr₂^* ω + dK + c ds ∧ dt` of the graph construction is given pointwise, on one
-tangent space at a time, by `TauCeti.SmoothTwoForm.floerGraphForm`. This file assembles it into a
-smooth two-form on the product manifold `(ℝ × ℝ) × M` and shows that it is closed exactly when `ω`
-is. Compactness for unperturbed pseudoholomorphic curves applies to the graphs of Floer solutions
-through a closed two-form taming Gromov's almost complex structure; this is that form.
+Let $`\omega` be a smooth two-form on a manifold $`M` and let $`K = K_s ds + K_t dt` be a
+Hamiltonian perturbation whose components
+$`K_s, K_t : (\mathbb{R} \times \mathbb{R}) \times M \to \mathbb{R}` are smooth on the product.
+Gromov's taming form $`\Omega_c = \operatorname{pr}_2^* \omega + dK + c\, ds \wedge dt` of the graph
+construction is given pointwise, on one tangent space at a time, by
+{name}`TauCeti.SmoothTwoForm.floerGraphForm`. This file assembles it into a smooth two-form on the
+product manifold $`(\mathbb{R} \times \mathbb{R}) \times M` and shows that it is closed exactly when
+$`\omega` is. Compactness for unperturbed pseudoholomorphic curves applies to the graphs of Floer
+solutions through a closed two-form taming Gromov's almost complex structure; this is that form.
 
-* `TauCeti.SmoothTwoForm.floerGraphPrimitive K_s K_t c` is the one-form
-  `λ_c = K_s ds + K_t dt + c s dt` on `(ℝ × ℝ) × M`
-  (`TauCeti.SmoothTwoForm.floerGraphPrimitive_apply`), a primitive of `dK + c ds ∧ dt`
-  (`TauCeti.SmoothTwoForm.mextDerivₗ_floerGraphPrimitive_apply`).
-* `TauCeti.SmoothTwoForm.floerGraphTwoForm ω K_s K_t c` is the smooth two-form
-  `Ω_c = pr₂^* ω + dλ_c` (`TauCeti.SmoothTwoForm.floerGraphTwoForm_def`). At every point it is
-  Gromov's taming form (`TauCeti.SmoothTwoForm.eval₂_floerGraphTwoForm`), so the pointwise results
-  of `TauCeti.Geometry.Symplectic.Floer.Graph.Manifold` apply to it: it tames Gromov's almost
-  complex structure wherever `ω` tames `J` and `c + R_K > 0`, and on a graph it is the Floer energy
-  density plus `c + R_K`.
-* `Ω_c` differs from `pr₂^* ω` by an exact form, so it is closed exactly when `ω` is
-  (`TauCeti.SmoothTwoForm.isClosed_floerGraphTwoForm_iff`).
-* For a fibrewise nondegenerate `ω` and a smooth map `u : ℝ × ℝ → M`, the pullback of `Ω_c` along
-  the graph of `u` takes the value `e(u) + c + R_K` on `(∂_s, ∂_t)`, where `e(u)` is the Floer
-  energy density (`TauCeti.SmoothTwoForm.IsNondegenerate.eval₂_mpullback_graph_floerGraphTwoForm`).
+* {forward}`TauCeti.SmoothTwoForm.floerGraphPrimitive` applied to $`K_s`, $`K_t` and $`c` is the
+  one-form $`\lambda_c = K_s\, ds + K_t\, dt + c\, s\, dt` on
+  $`(\mathbb{R} \times \mathbb{R}) \times M`
+  ({forward}`TauCeti.SmoothTwoForm.floerGraphPrimitive_apply`), a primitive of
+  $`dK + c\, ds \wedge dt` ({forward}`TauCeti.SmoothTwoForm.mextDerivₗ_floerGraphPrimitive_apply`).
+* {forward}`TauCeti.SmoothTwoForm.floerGraphTwoForm` applied to $`\omega`, $`K_s`, $`K_t` and
+  $`c` is the smooth two-form
+  $`\Omega_c = \operatorname{pr}_2^* \omega + d\lambda_c`
+  ({forward}`TauCeti.SmoothTwoForm.floerGraphTwoForm_def`). At every point it is Gromov's taming
+  form ({forward}`TauCeti.SmoothTwoForm.eval₂_floerGraphTwoForm`), so the pointwise results of
+  {module}`TauCeti.Geometry.Symplectic.Floer.Graph.Manifold` apply to it: it tames Gromov's almost
+  complex structure wherever $`\omega` tames $`J` and $`c + R_K > 0`, and on a graph it is the Floer
+  energy density plus $`c + R_K`.
+* $`\Omega_c` differs from $`\operatorname{pr}_2^* \omega` by an exact form, so it is closed exactly
+  when $`\omega` is ({forward}`TauCeti.SmoothTwoForm.isClosed_floerGraphTwoForm_iff`).
+* For a fibrewise nondegenerate $`\omega` and a smooth map
+  $`u : \mathbb{R} \times \mathbb{R} \to M`, the pullback of $`\Omega_c` along the graph of $`u`
+  takes the value $`e(u) + c + R_K` on $`(\partial_s, \partial_t)`, where $`e(u)` is the Floer
+  energy density
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.eval₂_mpullback_graph_floerGraphTwoForm`).
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   graph construction and its taming form.
 -/
 
@@ -57,15 +67,17 @@ open SmoothForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The domain coordinate `s` on `(ℝ × ℝ) × M`, as a smooth function. -/
+/-- The domain coordinate $`s` on $`(\mathbb{R} \times \mathbb{R}) \times M`, as a smooth function.
+-/
 private def coordS : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯ :=
   ⟨fun p ↦ p.1.1, contDiff_fst.contMDiff.comp contMDiff_fst⟩
 
-/-- The domain coordinate `t` on `(ℝ × ℝ) × M`, as a smooth function. -/
+/-- The domain coordinate $`t` on $`(\mathbb{R} \times \mathbb{R}) \times M`, as a smooth function.
+-/
 private def coordT : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯ :=
   ⟨fun p ↦ p.1.2, contDiff_snd.contMDiff.comp contMDiff_fst⟩
 
-/-- The derivative of the domain coordinate `s` reads the `s`-component of a tangent vector. -/
+/-- The derivative of the domain coordinate $`s` reads the $`s`-component of a tangent vector. -/
 private theorem mvfderiv_coordS (p : (ℝ × ℝ) × M)
     (ζ : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
     mvfderiv (𝓘(ℝ, ℝ × ℝ).prod I) (coordS (I := I)) p ζ = ζ.1.1 := by
@@ -75,7 +87,7 @@ private theorem mvfderiv_coordS (p : (ℝ × ℝ) × M)
   -- `ContinuousLinearMap.fst` reads the domain component of a product tangent vector.
   rfl
 
-/-- The derivative of the domain coordinate `t` reads the `t`-component of a tangent vector. -/
+/-- The derivative of the domain coordinate $`t` reads the $`t`-component of a tangent vector. -/
 private theorem mvfderiv_coordT (p : (ℝ × ℝ) × M)
     (ζ : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
     mvfderiv (𝓘(ℝ, ℝ × ℝ).prod I) (coordT (I := I)) p ζ = ζ.1.2 := by
@@ -85,8 +97,8 @@ private theorem mvfderiv_coordT (p : (ℝ × ℝ) × M)
   -- `ContinuousLinearMap.snd` reads the domain component of a product tangent vector.
   rfl
 
-/-- The derivative of a smooth function on `(ℝ × ℝ) × M` is the sum of its partial derivatives in
-the domain and in the target. -/
+/-- The derivative of a smooth function on $`(\mathbb{R} \times \mathbb{R}) \times M` is the sum of
+its partial derivatives in the domain and in the target. -/
 private theorem mvfderiv_eq_fderiv_add_mvfderiv
     (K : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (p : (ℝ × ℝ) × M)
     (ζ : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
@@ -97,17 +109,18 @@ private theorem mvfderiv_eq_fderiv_add_mvfderiv
 
 variable [IsManifold I (⊤ : ℕ∞) M]
 
-/-- The one-form `λ_c = K_s ds + K_t dt + c s dt` on `(ℝ × ℝ) × M`, for smooth functions `K_s` and
-`K_t` on the product: the Hamiltonian perturbation `K = K_s ds + K_t dt` plus `c s dt`. Its
-exterior derivative is `dK + c ds ∧ dt`. -/
+/-- The one-form $`\lambda_c = K_s\, ds + K_t\, dt + c\, s\, dt` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, for smooth functions $`K_s` and $`K_t` on the product:
+the Hamiltonian perturbation $`K = K_s ds + K_t dt` plus $`c\, s\, dt`. Its exterior derivative is
+$`dK + c\, ds \wedge dt`. -/
 def floerGraphPrimitive (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (c : ℝ) :
     SmoothForm (𝓘(ℝ, ℝ × ℝ).prod I) ((ℝ × ℝ) × M) ℝ 1 :=
   funSMulₗ Ks (mextDerivₗ _ 0 (ofFunction coordS)) +
     funSMulₗ Kt (mextDerivₗ _ 0 (ofFunction coordT)) +
       c • funSMulₗ coordS (mextDerivₗ _ 0 (ofFunction coordT))
 
-/-- The one-form `λ_c` sends a tangent vector `((a, b), v)` at `p` to
-`K_s(p) a + (K_t(p) + c s) b`, where `s` is the first domain coordinate of `p`. -/
+/-- The one-form $`\lambda_c` sends a tangent vector $`((a, b), v)` at {lean}`p` to
+$`K_s(p) a + (K_t(p) + c s) b`, where $`s` is the first domain coordinate of {lean}`p`. -/
 @[simp]
 theorem floerGraphPrimitive_apply (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯)
     (c : ℝ) (p : (ℝ × ℝ) × M) (ζ : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
@@ -119,18 +132,20 @@ theorem floerGraphPrimitive_apply (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × �
   simp only [coordS, ContMDiffMap.coeFn_mk]
   ring
 
-/-- **Gromov's taming form** `Ω_c = pr₂^* ω + dK + c ds ∧ dt` on `(ℝ × ℝ) × M`, as a smooth
-two-form, for a two-form `ω` on `M` and a Hamiltonian perturbation `K = K_s ds + K_t dt` with
-components smooth on the product. It is `pr₂^* ω + dλ_c` for the one-form
-`λ_c = K_s ds + K_t dt + c s dt` (`TauCeti.SmoothTwoForm.floerGraphPrimitive`), and at every point
-it is the form `TauCeti.SmoothTwoForm.floerGraphForm`
-(`TauCeti.SmoothTwoForm.eval₂_floerGraphTwoForm`). -/
+/-- *Gromov's taming form* $`\Omega_c = \operatorname{pr}_2^* \omega + dK + c\, ds \wedge dt` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, as a smooth two-form, for a two-form {lean}`ω` on
+{lean}`M` and a Hamiltonian perturbation $`K = K_s ds + K_t dt` with components smooth on the
+product. It is $`\operatorname{pr}_2^* \omega + d\lambda_c` for the one-form
+$`\lambda_c = K_s\, ds + K_t\, dt + c\, s\, dt` ({name}`TauCeti.SmoothTwoForm.floerGraphPrimitive`),
+and at every point it is the form {name}`TauCeti.SmoothTwoForm.floerGraphForm`
+({forward}`TauCeti.SmoothTwoForm.eval₂_floerGraphTwoForm`). -/
 def floerGraphTwoForm (ω : SmoothTwoForm I M)
     (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (c : ℝ) :
     SmoothTwoForm (𝓘(ℝ, ℝ × ℝ).prod I) ((ℝ × ℝ) × M) :=
   SmoothForm.mpullback Prod.snd contMDiff_snd ω + mextDerivₗ _ 1 (floerGraphPrimitive Ks Kt c)
 
-/-- Gromov's taming form is the pullback of `ω` plus the exterior derivative of `λ_c`. -/
+/-- Gromov's taming form is the pullback of {lean}`ω` plus the exterior derivative of $`\lambda_c`.
+-/
 theorem floerGraphTwoForm_def (ω : SmoothTwoForm I M)
     (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (c : ℝ) :
     ω.floerGraphTwoForm Ks Kt c =
@@ -138,9 +153,10 @@ theorem floerGraphTwoForm_def (ω : SmoothTwoForm I M)
         mextDerivₗ _ 1 (floerGraphPrimitive Ks Kt c) :=
   (rfl)
 
-/-- The exterior derivative `dλ_c = dK + c ds ∧ dt` of the one-form `λ_c`, evaluated on a pair of
-tangent vectors `ζ = ((a, b), v)` and `ζ' = ((a', b'), v')`: it is
-`dK_s(ζ) a' + dK_t(ζ) b' - (dK_s(ζ') a + dK_t(ζ') b) + c (a b' - b a')`. -/
+/-- The exterior derivative $`d\lambda_c = dK + c\, ds \wedge dt` of the one-form $`\lambda_c`,
+evaluated on a pair of tangent vectors $`\zeta = ((a, b), v)` and $`\zeta' = ((a', b'), v')`: it is
+$`dK_s(\zeta)\, a' + dK_t(\zeta)\, b' - (dK_s(\zeta')\, a + dK_t(\zeta')\, b) + c\,(a b' - b a')`.
+-/
 theorem mextDerivₗ_floerGraphPrimitive_apply
     (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (c : ℝ) (p : (ℝ × ℝ) × M)
     (ζ ζ' : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
@@ -156,9 +172,10 @@ theorem mextDerivₗ_floerGraphPrimitive_apply
     mvfderiv_coordS, mvfderiv_coordT]
   ring
 
-/-- **The smooth taming form is Gromov's taming form.** At every point `p` of `(ℝ × ℝ) × M`, the
-smooth two-form `Ω_c` evaluates on a pair of tangent vectors as the pointwise form
-`TauCeti.SmoothTwoForm.floerGraphForm` of the curried perturbation components. -/
+/-- *The smooth taming form is Gromov's taming form.* At every point {lean}`p` of
+$`(\mathbb{R} \times \mathbb{R}) \times M`, the smooth two-form $`\Omega_c` evaluates on a pair of
+tangent vectors as the pointwise form {name}`TauCeti.SmoothTwoForm.floerGraphForm` of the curried
+perturbation components. -/
 theorem eval₂_floerGraphTwoForm (ω : SmoothTwoForm I M)
     (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (c : ℝ) (p : (ℝ × ℝ) × M)
     (ζ ζ' : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
@@ -170,9 +187,9 @@ theorem eval₂_floerGraphTwoForm (ω : SmoothTwoForm I M)
   simp only [mvfderiv_eq_fderiv_add_mvfderiv, Manifold.tangentSpaceProdEquiv_apply]
   ring
 
-/-- **Gromov's taming form is closed exactly when `ω` is.** It differs from the pullback of `ω`
-to `(ℝ × ℝ) × M` by the exact form `dλ_c`, and pullback along the projection to `M`, a surjective
-submersion, detects closedness. -/
+/-- *Gromov's taming form is closed exactly when {lean}`ω` is.* It differs from the pullback of
+{lean}`ω` to $`(\mathbb{R} \times \mathbb{R}) \times M` by the exact form $`d\lambda_c`, and
+pullback along the projection to {lean}`M`, a surjective submersion, detects closedness. -/
 theorem isClosed_floerGraphTwoForm_iff {ω : SmoothTwoForm I M}
     {Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯} {c : ℝ} :
     (ω.floerGraphTwoForm Ks Kt c).IsClosed ↔ ω.IsClosed := by
@@ -184,9 +201,10 @@ theorem isClosed_floerGraphTwoForm_iff {ω : SmoothTwoForm I M}
   have h' := h.sub (isClosed_mextDerivₗ (floerGraphPrimitive Ks Kt c))
   rwa [floerGraphTwoForm_def, add_sub_cancel_right] at h'
 
-/-- **The energy of a graph, through the smooth taming form.** For a smooth map `u : ℝ × ℝ → M`,
-the pullback of `Ω_c` along the graph `w ↦ (w, u w)` evaluates on the coordinate vectors `∂_s`,
-`∂_t` to the Floer energy density of `u` plus `c + R_K(z, u z)`. -/
+/-- *The energy of a graph, through the smooth taming form.* For a smooth map
+$`u : \mathbb{R} \times \mathbb{R} \to M`, the pullback of $`\Omega_c` along the graph
+$`w \mapsto (w, u w)` evaluates on the coordinate vectors $`\partial_s`, $`\partial_t` to the Floer
+energy density of {lean}`u` plus $`c + R_K(z, u z)`. -/
 theorem IsNondegenerate.eval₂_mpullback_graph_floerGraphTwoForm [FiniteDimensional ℝ E]
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate)
     (Ks Kt : C^(⊤ : ℕ∞)⟮𝓘(ℝ, ℝ × ℝ).prod I, (ℝ × ℝ) × M; ℝ⟯) (c : ℝ) {u : ℝ × ℝ → M}

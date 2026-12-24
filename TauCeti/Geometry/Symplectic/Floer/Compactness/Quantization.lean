@@ -14,82 +14,89 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue
 import TauCeti.Geometry.Symplectic.Manifold.Energy
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Regularity
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy quantization for pseudoholomorphic planes in a manifold
 
-Let `J` be a smooth almost complex structure on a boundaryless Hausdorff manifold `M`, tamed by a
-two-form `ω`, as on a closed symplectic manifold. A pseudoholomorphic plane is a map
-`u : ℝ × ℝ → M` solving `∂ₜu = J(u) ∂ₛu`, and its area is `∫ ω(∂ₛu, ∂ₜu)`. This file proves that
-on a compact subset `K` of `M` there is an energy `κ > 0` below which every such `C¹` plane with
-values in `K` is constant
-(`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`).
+Let $`J` be a smooth almost complex structure on a boundaryless Hausdorff manifold $`M`, tamed by a
+two-form $`\omega`, as on a closed symplectic manifold. A pseudoholomorphic plane is a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` solving $`\partial_t u = J(u) \partial_s u`, and its area
+is $`\int \omega(\partial_s u, \partial_t u)`. This file proves that on a compact subset $`K` of
+$`M` there is an energy $`\kappa > 0` below which every such $`C^1` plane with values in $`K` is
+constant ({forward}`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`).
 
 The same threshold works for a compact family of structures
-(`TauCeti.SmoothTwoForm.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne_parametric`): for smooth
-almost complex structures `J p`, depending on a parameter `p` in a normed space with coordinate
-expressions in the charts of `M` jointly `C²` in `p` and the point, and tamed by `ω` for `p` in a
-compact set `C`, one `κ > 0` bounds from below the area of every nonconstant `J p`-holomorphic plane
-with values in `K`, for every `p ∈ C`. The single structure is the case of a constant family.
-The parametric statement assumes `C³` planes, since its structures are given only through their
-chart expressions. A smooth structure, such as one frozen from a smooth family, makes every `C¹`
-solution smooth (`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`), so the statements for a
-single structure and for frozen structures need only `C¹` planes, as bubbles are.
+({forward}`TauCeti.SmoothTwoForm.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne_parametric`): for
+smooth almost complex structures $`J(p)`, depending on a parameter $`p` in a normed space with
+coordinate expressions in the charts of $`M` jointly $`C^2` in $`p` and the point, and tamed by
+$`\omega` for $`p` in a compact set $`C`, one $`\kappa > 0` bounds from below the area of every
+nonconstant $`J(p)`-holomorphic plane with values in $`K`, for every $`p \in C`. The single
+structure is the case of a constant family. The parametric statement assumes $`C^3` planes, since
+its structures are given only through their chart expressions. A smooth structure, such as one
+frozen from a smooth family, makes every $`C^1` solution smooth
+({name}`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`), so the statements for a single
+structure and for frozen structures need only $`C^1` planes, as bubbles are.
 
-This is the lower bound for the energy of bubbles in Gromov–Floer compactness. Where the
-derivatives of a sequence of Floer solutions blow up, a limit of the rescaled solutions is
-pseudoholomorphic for the almost complex structure frozen at the bubbling point
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`), and its area is at most the energy
-lost there (`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`); a
-pseudoholomorphic sphere restricts to a plane with the same area. For an inhomogeneous equation
-with a domain-dependent structure `J(z, ·)` the bubbling points vary, and so do the frozen
+This is the lower bound for the energy of bubbles in Gromov–Floer compactness. Where the derivatives
+of a sequence of Floer solutions blow up, a limit of the rescaled solutions is pseudoholomorphic for
+the almost complex structure frozen at the bubbling point
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Manifold")}`TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`),
+and its area is at most the energy lost there
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Manifold")}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`);
+a pseudoholomorphic sphere restricts to a plane with the same area. For an inhomogeneous equation
+with a domain-dependent structure $`J(z, \cdot)` the bubbling points vary, and so do the frozen
 structures; the structures frozen at the points of a compact window of the domain form a compact
 family, so the uniform threshold bounds the energy of all bubbles from below at once
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`,
-for the structures `J.freezeSmooth z` frozen from a smooth family `J`). The
+({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`,
+for the structures $`\operatorname{freezeSmooth}(J, z)` frozen from a smooth family $`J`). The
 vector-space versions, for planes with values in a compact subset of a single chart, are
-`TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne` and its parametric form
-`TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne_parametric`.
+{name}`TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne` and its parametric form
+{name}`TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne_parametric`.
 
-The threshold is analytic, not a period of `ω`: the areas of spheres may be dense in `ℝ`. The
-proof covers `K` by finitely many charts, in each of which the following holds.
+The threshold is analytic, not a period of $`\omega`: the areas of spheres may be dense in
+$`\mathbb{R}`. The proof covers $`K` by finitely many charts, in each of which the following holds.
 
-* **Comparison with the chart norm.** In the tangent coordinates `ξ` of the chart, the energy form
-  `ω(ζ, J p ζ)` of the tangent vectors `ζ` is between `c ‖ξ‖²` and `C ‖ξ‖²`, uniformly for `p ∈ C`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq`,
+* *Comparison with the chart norm.* In the tangent coordinates $`\xi` of the chart, the energy form
+  $`\omega(\zeta, J p \zeta)` of the tangent vectors $`\zeta` is between $`c \|\xi\|^2` and
+  $`C \|\xi\|^2`, uniformly for $`p \in C`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq`,
   over a compact set of parameters and chart coordinates).
-* **Localization.** If the area density of `u` is at most `m²` on a ball of radius `r` with
-  `m r` small, the ball is mapped into the chart, since the chart coordinate of `u` moves at speed
-  at most a constant times `m` along each segment from the centre.
-* **The mean-value inequality** for the coordinate expression, read in the complex coordinate of
-  the domain: on such a ball, either the area is at least a fixed threshold, or `π r² m²` is
+* *Localization.* If the area density of $`u` is at most $`m^2` on a ball of radius $`r` with
+  $`m r` small, the ball is mapped into the chart, since the chart coordinate of $`u` moves at speed
+  at most a constant times $`m` along each segment from the centre.
+* *The mean-value inequality* for the coordinate expression, read in the complex coordinate of the
+  domain: on such a ball, either the area is at least a fixed threshold, or $`\pi r^2 m^2` is
   bounded by a constant times the area. The constants are uniform over the family, by
-  `exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric`
+  {name (full := TauCeti.exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric)}`exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric`
 
 A nonconstant plane has a point of positive density, and Hofer's lemma
-(`TauCeti.hofer_of_continuousOn_closedBall`) moves it to a point `w` of density `m² > 0` with
-density at most `(2m)²` on a ball about `w` whose radius times `m` is as large as required. On
-the ball of radius `L / m` about `w`, for the constant `L` of the chart containing `u w`, the
-mean-value inequality bounds the area of `u` from below by a constant depending only on the chart.
+({name}`TauCeti.hofer_of_continuousOn_closedBall`) moves it to a point $`w` of density $`m^2 > 0`
+with density at most $`(2m)^2` on a ball about $`w` whose radius times $`m` is as large as required.
+On the ball of radius $`L / m` about $`w`, for the constant $`L` of the chart containing $`u(w)`,
+the mean-value inequality bounds the area of $`u` from below by a constant depending only on the
+chart.
 
 The corresponding statement for closed surfaces of higher genus is not treated here.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne_parametric`: for a
-  compact family of tame structures, a nonconstant pseudoholomorphic plane for any member of the
-  family with values in a compact set has area at least `κ`.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`:
-  for a smooth family `J` of almost complex structures over a normed parameter space, the frozen
-  structures `J.freezeSmooth p`, `p ∈ C` for a compact set `C` on which they are tamed, share one
-  threshold `κ`.
-* `TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`: a
-  nonconstant pseudoholomorphic plane with values in a compact set has area at least `κ`.
+* {forward}`TauCeti.SmoothTwoForm.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne_parametric`: for
+  a compact family of tame structures, a nonconstant pseudoholomorphic plane for any member of the
+  family with values in a compact set has area at least $`\kappa`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`:
+  for a smooth family $`J` of almost complex structures over a normed parameter space, the frozen
+  structures $`\operatorname{freezeSmooth}(J, p)`, $`p \in C` for a compact set $`C` on which they
+  are tamed, share one threshold $`\kappa`.
+* {forward}`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`: a
+  nonconstant pseudoholomorphic plane with values in a compact set has area at least $`\kappa`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.1 (the lower bound for the energy of nonconstant
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.1 (the lower bound for the energy of nonconstant
   spheres), Section 4.3 (the mean-value inequality) and Section 4.6 (Hofer's lemma).
 -/
 
@@ -108,9 +115,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {u : ℝ × ℝ → M} {z : ℝ × ℝ} {α : M}
 
 omit [FiniteDimensional ℝ E] in
-/-- At a point `z` with `u z` in the source of the chart at `α`, the area density
-`ω(∂ₛu, ∂ₜu)` of a solution of `∂ₜu = J(u) ∂ₛu` is the energy form `ω(ζ, J ζ)` of `ζ = ∂ₛu`, whose
-tangent coordinate is `∂ₛv` for the coordinate expression `v = extChartAt I α ∘ u`. -/
+/-- At a point {lean}`z` with {lean}`u z` in the source of the chart at {lean}`α`, the area density
+$`\omega(\partial_s u, \partial_t u)` of a solution of $`\partial_t u = J(u) \partial_s u` is the
+energy form $`\omega(\zeta, J \zeta)` of $`\zeta = \partial_s u`, whose tangent coordinate is
+$`\partial_s v` for the coordinate expression $`v = \operatorname{extChartAt}(I, \alpha) \circ u`.
+-/
 private theorem eval₂_mfderiv_eq (hu : ContinuousAt u z) (hz : u z ∈ (extChartAt I α).source)
     (hCR : mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag =
       J (u z) (mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal)) :
@@ -124,11 +133,13 @@ private theorem eval₂_mfderiv_eq (hu : ContinuousAt u z) (hz : u z ∈ (extCha
   rw [hCR, hu.symmL_fderiv_extChartAt_comp_apply hz]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The area density bounds the derivative in a chart.** Let `u` solve `∂ₜu = J(u) ∂ₛu` at `z`,
-with `u z` in the source of the chart at `α`, let `‖J‖ ≤ a` at `u z` in the chart, and let the
-energy form at `u z` satisfy `c ‖ξ‖² ≤ ω(ζ, J ζ)` for the tangent vectors `ζ` with tangent
-coordinate `ξ`. Then the coordinate expression `v = extChartAt I α ∘ u` has
-`‖dv(z)‖ ≤ (1 + a) √(ρ / c)` for the area density `ρ = ω(∂ₛu, ∂ₜu)` at `z`. -/
+/-- *The area density bounds the derivative in a chart.* Let {lean}`u` solve
+$`\partial_t u = J(u) \partial_s u` at {lean}`z`, with {lean}`u z` in the source of the chart at
+{lean}`α`, let $`\|J\| \le a` at {lean}`u z` in the chart, and let the energy form at {lean}`u z`
+satisfy $`c \|\xi\|^2 \le \omega(\zeta, J \zeta)` for the tangent vectors $`\zeta` with tangent
+coordinate $`\xi`. Then the coordinate expression
+$`v = \operatorname{extChartAt}(I, \alpha) \circ u` has $`\|dv(z)\| \le (1 + a) \sqrt{\rho / c}` for
+the area density $`\rho = \omega(\partial_s u, \partial_t u)` at {lean}`z`. -/
 private theorem norm_fderiv_extChartAt_comp_le (hu : ContinuousAt u z)
     (hz : u z ∈ (extChartAt I α).source)
     (hCR : mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag =
@@ -161,12 +172,14 @@ private theorem norm_fderiv_extChartAt_comp_le (hu : ContinuousAt u z)
     _ ≤ _ := mul_le_mul_of_nonneg_left hξ (by linarith)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The chart coordinate moves slowly along a segment.** Let `u` be a `C¹` solution of
-`∂ₜu = J(u) ∂ₛu`, let `‖J‖ ≤ a` and `c ‖ξ‖² ≤ ω(ζ, J ζ)` hold in the chart at `α` over the closed
-ball of radius `3η` about its chart point, and let the area density of `u` be at most `m²` on the
-closed ball of radius `r` about `w₀`, which contains `w`. If the points `w₀ + σ (w - w₀)`,
-`0 ≤ σ ≤ τ`, have chart coordinates within `3η` of the chart point, then the chart coordinate of
-`u` at `w₀ + τ (w - w₀)` is within `(1 + a) (m / √c) r` of that at `w₀`. -/
+/-- *The chart coordinate moves slowly along a segment.* Let {lean}`u` be a $`C^1` solution of
+$`\partial_t u = J(u) \partial_s u`, let $`\|J\| \le a` and
+$`c \|\xi\|^2 \le \omega(\zeta, J \zeta)` hold in the chart at {lean}`α` over the closed ball of
+radius $`3\eta` about its chart point, and let the area density of {lean}`u` be at most $`m^2` on
+the closed ball of radius {lean}`r` about {lean}`w₀`, which contains {lean}`w`. If the points
+$`w_0 + \sigma (w - w_0)`, $`0 \le \sigma \le \tau`, have chart coordinates within $`3\eta` of the
+chart point, then the chart coordinate of {lean}`u` at $`w_0 + \tau (w - w_0)` is within
+$`(1 + a) (m / \sqrt{c}) r` of that at {lean}`w₀`. -/
 private theorem norm_extChartAt_comp_sub_le (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (hCR : ∀ z, mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag =
       J (u z) (mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal))
@@ -225,12 +238,13 @@ private theorem norm_extChartAt_comp_sub_le (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ
   simp only [sub_zero, zero_smul, add_zero] at h
   exact h.trans ((mul_le_mul_of_nonneg_left hτ.2 hC0).trans_eq (mul_one _))
 
-/-- **Localization in a chart.** Let `u` be a `C¹` solution of `∂ₜu = J(u) ∂ₛu` and let the closed
-ball of radius `3η` about the chart point `y₀` of `α` lie in the chart target, with `‖J‖ ≤ a` and
-`c ‖ξ‖² ≤ ω(ζ, J ζ)` over it in the chart. If `u w₀` has chart coordinate within `η` of `y₀` and
-the area density of `u` is at most `m²` on the closed ball of radius `r` about `w₀`, with
-`(1 + a) (m / √c) r ≤ η`, then this ball is mapped into the chart source, with chart coordinates
-within `2η` of `y₀`. -/
+/-- *Localization in a chart.* Let {lean}`u` be a $`C^1` solution of
+$`\partial_t u = J(u) \partial_s u` and let the closed ball of radius $`3\eta` about the chart point
+$`y_0` of {lean}`α` lie in the chart target, with $`\|J\| \le a` and
+$`c \|\xi\|^2 \le \omega(\zeta, J \zeta)` over it in the chart. If {lean}`u w₀` has chart coordinate
+within {lean}`η` of $`y_0` and the area density of {lean}`u` is at most $`m^2` on the closed ball of
+radius {lean}`r` about {lean}`w₀`, with $`(1 + a) (m / \sqrt{c}) r \le \eta`, then this ball is
+mapped into the chart source, with chart coordinates within $`2\eta` of $`y_0`. -/
 private theorem mapsTo_closedBall_of_le [T2Space M] (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (hCR : ∀ z, mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag =
       J (u z) (mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineReal))
@@ -300,12 +314,14 @@ section Family
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
 omit [NormedSpace ℝ P] in
-/-- **The energy form in a chart, uniformly over a family.** Let the structures `J p` be tamed by
-`ω` for `p ∈ C`, with coordinate expressions in the chart at `α` continuous on `C × Kc`, for a
-compact set `C` of parameters and a compact set `Kc` in the chart target. There are `c, C' > 0` such
-that `c ‖ξ‖² ≤ ω(ζ, J p ζ) ≤ C' ‖ξ‖²` for every `p ∈ C` and the tangent vectors `ζ` with tangent
-coordinate `ξ` at the points with chart coordinate in `Kc`. This is
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq`,
+/-- *The energy form in a chart, uniformly over a family.* Let the structures $`J(p)` be tamed by
+{lean}`ω` for $`p \in C`, with coordinate expressions in the chart at {lean}`α` continuous on
+{lean}`C × Kc`, for a compact set {lean}`C` of parameters and a compact set {lean}`Kc` in the chart
+target. There are $`c, C' > 0` such that
+$`c \|\xi\|^2 \le \omega(\zeta, J(p) \zeta) \le C' \|\xi\|^2` for every $`p \in C` and the tangent
+vectors $`\zeta` with tangent coordinate $`\xi` at the points with chart coordinate in {lean}`Kc`.
+This is
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_sq_le_eval₂_le_mul_norm_sq`,
 stated at the points of the chart source and with a positive upper constant. -/
 private theorem exists_pos_forall_mul_norm_sq_le_and_le_of_chart
     {J : P → SmoothAlmostComplexStructure I M} {C : Set P} (hC : IsCompact C)
@@ -334,9 +350,10 @@ private theorem exists_pos_forall_mul_norm_sq_le_and_le_of_chart
   exact ⟨h.1, h.2.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _))⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The comparison of `exists_pos_forall_mul_norm_sq_le_and_le_of_chart` for `ζ = ∂ₛu` at
-`equivRealProdCLM y`: its tangent coordinate is `∂ₛ` of the coordinate expression of `u` in the
-chart, read in the complex coordinate of the domain, and its energy form is the area density. -/
+/-- The comparison of {name}`exists_pos_forall_mul_norm_sq_le_and_le_of_chart` for
+$`\zeta = \partial_s u` at $`\operatorname{equivRealProdCLM}(y)`: its tangent coordinate is
+$`\partial_s` of the coordinate expression of {lean}`u` in the chart, read in the complex coordinate
+of the domain, and its energy form is the area density. -/
 private theorem mul_norm_fderiv_sq_le_and_le {c C : ℝ} {Kc : Set E}
     (hcmp : ∀ x ∈ (extChartAt I α).source, extChartAt I α x ∈ Kc → ∀ ξ : E,
       c * ‖ξ‖ ^ 2 ≤ SmoothBundleForm.eval₂ ω x ((trivializationAt E (TangentSpace I) α).symmL ℝ x ξ)
@@ -360,16 +377,17 @@ private theorem mul_norm_fderiv_sq_le_and_le {c C : ℝ} {Kc : Set E}
   rw [fderiv_comp_equivRealProdCLM_one] at h ⊢
   rwa [← eval₂_mfderiv_eq hu.continuousAt hy.1 (hCR _)] at h
 
-/-- **The mean-value inequality in a chart, uniformly over a family.** Let the coordinate
-expressions of the structures `J p` in the chart at `α` be jointly `C²` on `U × (chart target)` for
-an open set `U` of parameters, let `C ⊆ U` be compact, and let `Kc` be a compact subset of the chart
-target over which `c ‖ξ‖² ≤ ω(ζ, J p ζ) ≤ C' ‖ξ‖²` in the chart for `p ∈ C`. There are constants
-`δ, A > 0` such that for every `p ∈ C`, every `C³` solution `u` of `∂ₜu = J p (u) ∂ₛu` mapping the
-closed ball of radius `r` about `w₀` into the chart, with chart coordinates in `Kc`, satisfies the
-following.
-Either the area of `u` over the disc of radius `r` about `w₀` is at least `δ`, or `π r² ρ(w₀)` is at
-most `A` times this area, where `ρ = ω(∂ₛu, ∂ₜu)` is the area density. The disc is taken in the
-complex coordinate `Complex.equivRealProdCLM` of the domain. -/
+/-- *The mean-value inequality in a chart, uniformly over a family.* Let the coordinate expressions
+of the structures $`J(p)` in the chart at {lean}`α` be jointly $`C^2` on
+$`U \times (\text{chart target})` for an open set {lean}`U` of parameters, let $`C \subseteq U` be
+compact, and let {lean}`Kc` be a compact subset of the chart target over which
+$`c \|\xi\|^2 \le \omega(\zeta, J(p) \zeta) \le C' \|\xi\|^2` in the chart for $`p \in C`. There are
+constants $`\delta, A > 0` such that for every $`p \in C`, every $`C^3` solution $`u` of
+$`\partial_t u = J(p)(u) \partial_s u` mapping the closed ball of radius $`r` about $`w_0` into the
+chart, with chart coordinates in {lean}`Kc`, satisfies the following. Either the area of $`u` over
+the disc of radius $`r` about $`w_0` is at least $`\delta`, or $`\pi r^2 \rho(w_0)` is at most $`A`
+times this area, where $`\rho = \omega(\partial_s u, \partial_t u)` is the area density. The disc is
+taken in the complex coordinate {name}`Complex.equivRealProdCLM` of the domain. -/
 private theorem exists_pos_forall_le_or_le_of_chart [I.Boundaryless]
     {J : P → SmoothAlmostComplexStructure I M} {U C : Set P} (hU : IsOpen U) (hCU : C ⊆ U)
     (hC : IsCompact C) (α : M)
@@ -448,14 +466,16 @@ private theorem exists_pos_forall_le_or_le_of_chart [I.Boundaryless]
   · left
     nlinarith [mul_le_mul_of_nonneg_left (not_lt.1 hsmall) hc.le]
 
-/-- **The energy threshold in one chart, uniformly over a family.** Let the structures `J p` be
-tamed by `ω` for `p` in a compact subset `C` of an open set `U` of parameters, with coordinate
-expressions in the chart at `α` jointly `C²` on `U × (chart target)`, and let the closed ball of
-radius `3η` about the chart point of `α` lie in the chart target. There are a radius constant
-`L > 0` and an energy `κ > 0` with the following property. Let `p ∈ C`, let `u` be a `C³` solution
-of `∂ₜu = J p (u) ∂ₛu` and `m > 0`, with `u w₀` in the chart source and chart coordinate within
-`η` of the chart point, with area density at least `m²` at `w₀` and at most `(2m)²` on the closed
-ball of radius `L / m` about `w₀`. Then the area of `u` is at least `κ`. -/
+/-- *The energy threshold in one chart, uniformly over a family.* Let the structures $`J(p)` be
+tamed by {lean}`ω` for $`p` in a compact subset {lean}`C` of an open set {lean}`U` of parameters,
+with coordinate expressions in the chart at {lean}`α` jointly $`C^2` on
+$`U \times (\text{chart target})`, and let the closed ball of radius $`3\eta` about the chart point
+of {lean}`α` lie in the chart target. There are a radius constant $`L > 0` and an energy
+$`\kappa > 0` with the following property. Let $`p \in C`, let $`u` be a $`C^3` solution of
+$`\partial_t u = J(p)(u) \partial_s u` and $`m > 0`, with $`u w_0` in the chart source and chart
+coordinate within {lean}`η` of the chart point, with area density at least $`m^2` at $`w_0` and at
+most $`(2m)^2` on the closed ball of radius $`L / m` about $`w_0`. Then the area of $`u` is at least
+$`\kappa`. -/
 private theorem exists_pos_forall_ofReal_le_lintegral_of_chart [I.Boundaryless] [T2Space M]
     {J : P → SmoothAlmostComplexStructure I M} {U C : Set P} (hU : IsOpen U) (hCU : C ⊆ U)
     (hC : IsCompact C) (hJt : ∀ p ∈ C, ω.Tames (J p)) (α : M)
@@ -518,16 +538,18 @@ private theorem exists_pos_forall_ofReal_le_lintegral_of_chart [I.Boundaryless] 
     rw [← (Complex.volume_preserving_equiv_real_prod).lintegral_comp_emb
       Complex.measurableEquivRealProd.measurableEmbedding, ← hφ, Function.comp_def]
 
-/-- **Energy quantization for pseudoholomorphic planes in a manifold, uniformly over a compact
-family of almost complex structures.** Let `J p` be smooth almost complex structures on a
-boundaryless Hausdorff manifold `M`, depending on a parameter `p` in a normed space, with
-coordinate expressions `(p, y) ↦ (J p).inChart α y` jointly `C²` on `U × (extChartAt I α).target`
-in every chart, for an open set `U` of parameters. Let `C ⊆ U` be compact, let `J p` be tamed by a
-two-form `ω` for every `p ∈ C`, and let `K ⊆ M` be compact. There is an energy `κ > 0` such that for
-every `p ∈ C`, every nonconstant `C³` solution `u : ℝ × ℝ → M` of `∂ₜu = J p (u) ∂ₛu` with values in
-`K` has area `∫ ω(∂ₛu, ∂ₜu) ≥ κ`.
+/-- *Energy quantization for pseudoholomorphic planes in a manifold, uniformly over a compact family
+of almost complex structures.* Let $`J(p)` be smooth almost complex structures on a boundaryless
+Hausdorff manifold {lean}`M`, depending on a parameter $`p` in a normed space, with coordinate
+expressions $`(p, y) \mapsto \operatorname{inChart}(J(p), \alpha, y)` jointly $`C^2` on
+$`U \times \operatorname{target}(\operatorname{extChartAt}(I, \alpha))` in every chart, for an open
+set {lean}`U` of parameters. Let $`C \subseteq U` be compact, let $`J(p)` be tamed by a two-form
+{lean}`ω` for every $`p \in C`, and let $`K \subseteq M` be compact. There is an energy
+$`\kappa > 0` such that for every $`p \in C`, every nonconstant $`C^3` solution
+$`u : \mathbb{R} \times \mathbb{R} \to M` of $`\partial_t u = J(p)(u) \partial_s u` with values in
+{lean}`K` has area $`\int \omega(\partial_s u, \partial_t u) \ge \kappa`.
 
-The structures `J(z, ·)` frozen at the points `z` of a compact window of the domain of an
+The structures $`J(z, \cdot)` frozen at the points $`z` of a compact window of the domain of an
 inhomogeneous Floer equation form such a family, and the bubbles of a sequence of its solutions are
 planes for these frozen structures, at varying bubbling points. -/
 theorem exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne_parametric [I.Boundaryless] [T2Space M]
@@ -596,12 +618,13 @@ theorem exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne_parametric [I.Bounda
 
 end Family
 
-/-- **Energy quantization for pseudoholomorphic planes in a manifold.** Let `J` be a smooth almost
-complex structure on a boundaryless Hausdorff manifold `M`, tamed by a two-form `ω`, as on a closed
-symplectic manifold, and let `K ⊆ M` be compact. There is an energy `κ > 0` such that every
-nonconstant `C¹` solution `u : ℝ × ℝ → M` of `∂ₜu = J(u) ∂ₛu` with values in `K` has area
-`∫ ω(∂ₛu, ∂ₜu) ≥ κ`. Such a solution is smooth
-(`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`). -/
+/-- *Energy quantization for pseudoholomorphic planes in a manifold.* Let {lean}`J` be a smooth
+almost complex structure on a boundaryless Hausdorff manifold {lean}`M`, tamed by a two-form
+{lean}`ω`, as on a closed symplectic manifold, and let $`K \subseteq M` be compact. There is an
+energy $`\kappa > 0` such that every nonconstant $`C^1` solution
+$`u : \mathbb{R} \times \mathbb{R} \to M` of $`\partial_t u = J(u) \partial_s u` with values in
+{lean}`K` has area $`\int \omega(\partial_s u, \partial_t u) \ge \kappa`. Such a solution is smooth
+({name}`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`). -/
 theorem Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne [I.Boundaryless] [T2Space M]
     (hJ : ω.Tames J) {K : Set M} (hK : IsCompact K) :
     ∃ κ > 0, ∀ ⦃u : ℝ × ℝ → M⦄, ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u → (∀ z, u z ∈ K) →
@@ -625,13 +648,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- **Energy quantization for the structures frozen from a smooth family.** Let `J` be a smooth
-family of almost complex structures on a boundaryless Hausdorff manifold `M`, over a parameter
-space `P` that is a normed space, such as the domain `ℝ × ℝ` of a Floer equation with a
-domain-dependent structure. Let the frozen structures `J p` be tamed by a two-form `ω` for `p` in a
-compact set `C`, and let `K ⊆ M` be compact. There is an energy `κ > 0` such that for every
-`p ∈ C`, every nonconstant `C¹` solution `u : ℝ × ℝ → M` of `∂ₜu = J p (u) ∂ₛu` with values in `K`
-has area `∫ ω(∂ₛu, ∂ₜu) ≥ κ`. -/
+/-- *Energy quantization for the structures frozen from a smooth family.* Let {lean}`J` be a smooth
+family of almost complex structures on a boundaryless Hausdorff manifold {lean}`M`, over a parameter
+space {lean}`P` that is a normed space, such as the domain $`\mathbb{R} \times \mathbb{R}` of a
+Floer equation with a domain-dependent structure. Let the frozen structures $`J(p)` be tamed by a
+two-form {lean}`ω` for $`p` in a compact set {lean}`C`, and let $`K \subseteq M` be compact. There
+is an energy $`\kappa > 0` such that for every $`p \in C`, every nonconstant $`C^1` solution
+$`u : \mathbb{R} \times \mathbb{R} \to M` of $`\partial_t u = J(p)(u) \partial_s u` with values in
+{lean}`K` has area $`\int \omega(\partial_s u, \partial_t u) \ge \kappa`. -/
 theorem exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne [I.Boundaryless] [T2Space M]
     (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, P) P ⊤) {ω : SmoothTwoForm I M}
     {C : Set P} (hC : IsCompact C) (hJt : ∀ p ∈ C, ω.Tames (J.freezeSmooth p)) {K : Set M}

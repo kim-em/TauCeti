@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Basic
 import Mathlib.Algebra.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sewing product cap classes
@@ -18,10 +21,12 @@ at the intermediate orbit. This is the cap bookkeeping needed for the coefficien
 products: the intermediate reference cap must cancel before the classes are used as Novikov
 exponents.
 
-`productClass_comp_fst` and `productClass_comp_snd` give the class-addition laws for the two
-ways to insert a product into another product. `productClass_add_eq_add_iff` identifies equality
-of the two sums with equality of the glued output caps. In particular, class agreement is not
-assumed merely because the two configurations have the same external orbits.
+{forward (full := TauCeti.Floer.productClass_comp_fst)}`productClass_comp_fst` and
+{forward (full := TauCeti.Floer.productClass_comp_snd)}`productClass_comp_snd` give the
+class-addition laws for the two ways to insert a product into another product.
+{forward (full := TauCeti.Floer.productClass_add_eq_add_iff)}`productClass_add_eq_add_iff`
+identifies equality of the two sums with equality of the glued output caps. In particular, class
+agreement is not assumed merely because the two configurations have the same external orbits.
 
 These are torsor statements conditional on the equivariance of the given cap-gluing maps.
 They do not construct gluing of geometric discs or identify the two glued maps. No regularity,
@@ -30,8 +35,8 @@ compactness, or associativity of Floer counts is asserted.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on
   Floer homology and the pair-of-pants product.
 -/
 
@@ -43,7 +48,7 @@ variable {S : Type*} [AddGroup S] {ω : S →+ ℝ} {c : S →+ ℤ}
   {C₁ C₂ C₃ C₁₂ C₂₃ C₀ : Type*}
   [AddTorsor (PeriodGroup ω c) C₀]
 
-/-- Sewing into the first input adds the component cap classes. The intermediate cap `D₁₂`
+/-- Sewing into the first input adds the component cap classes. The intermediate cap {lean}`D₁₂`
 is arbitrary; only equivariance of the outer gluing in its sewn input is needed. The order is
 outer class followed by inner class, so no commutative-group instance is required. -/
 theorem productClass_comp_fst [AddTorsor (PeriodGroup ω c) C₁₂]
@@ -57,8 +62,8 @@ theorem productClass_comp_fst [AddTorsor (PeriodGroup ω c) C₁₂]
   rw [vsub_vadd] at h
   simp only [productClass_def, h, vsub_vadd_eq_vsub_sub, sub_add_cancel]
 
-/-- Sewing into the second input adds the component cap classes, with cancellation of any
-chosen intermediate cap `D₂₃`. Only equivariance in the sewn input of the outer gluing is used. -/
+/-- Sewing into the second input adds the component cap classes, with cancellation of any chosen
+intermediate cap {lean}`D₂₃`. Only equivariance in the sewn input of the outer gluing is used. -/
 theorem productClass_comp_snd [AddTorsor (PeriodGroup ω c) C₂₃]
     (inner : C₂ → C₃ → C₂₃) (outer : C₁ → C₂₃ → C₀)
     (houter : ∀ (γ : PeriodGroup ω c) D₁ D₂₃,

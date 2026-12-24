@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Floer equation with zero perturbation, for a manifold target
 
-With zero perturbation `K = 0` the Hamiltonian vector fields vanish, so the Floer equation
-`(du - X_K)^{0,1} = 0` for a map `u : ℝ × ℝ → M` into a manifold with a two-form is the
-Cauchy–Riemann equation `∂ₜu = J ∂ₛu`.
+With zero perturbation $`K = 0` the Hamiltonian vector fields vanish, so the Floer equation
+$`(du - X_K)^{0,1} = 0` for a map $`u : \mathbb{R} \times \mathbb{R} \to M` into a manifold with a
+two-form is the Cauchy–Riemann equation $`\partial_t u = J \partial_s u`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_iff`: with zero perturbation,
-  the perturbed derivative is complex linear exactly when `u` solves the Cauchy–Riemann equation.
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_iff`: with zero
+  perturbation, the perturbed derivative is complex linear exactly when $`u` solves the
+  Cauchy–Riemann equation.
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace TauCeti.SmoothTwoForm
 variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- With zero perturbation, the perturbed derivative is complex linear exactly when `u` solves the
-Cauchy–Riemann equation `∂ₜu = J ∂ₛu` at `z`. -/
+/-- With zero perturbation, the perturbed derivative is complex linear exactly when {lean}`u` solves
+the Cauchy–Riemann equation $`\partial_t u = J \partial_s u` at {lean}`z`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_zero_iff (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M)
     (z : ℝ × ℝ) (J : AlmostComplexStructure (TangentSpace I (u z))) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J

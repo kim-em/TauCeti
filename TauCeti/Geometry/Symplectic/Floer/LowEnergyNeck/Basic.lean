@@ -8,50 +8,54 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CylindricalEnd
 public import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic
 import TauCeti.Analysis.ODE.PeriodicOrbitLimit.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders of small energy stay near a single orbit
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H` a `C³` Hamiltonian, `1`-periodic
-in time, and `J_t(x)` a `C²`, `1`-periodic family of almost complex structures tamed by `ω` on a
-compact set `K`. When a sequence of Floer cylinders breaks, its energy concentrates at finitely
-many levels, and between two consecutive levels it runs along a *neck*: a long window of the
-cylinder carrying little energy. The levels are joined at the orbits to which the necks converge,
-and this file proves the uniform estimate behind that matching.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H` a $`C^3` Hamiltonian,
+$`1`-periodic in time, and $`J_t(x)` a $`C^2`, $`1`-periodic family of almost complex structures
+tamed by $`\omega` on a compact set $`K`. When a sequence of Floer cylinders breaks, its energy
+concentrates at finitely many levels, and between two consecutive levels it runs along a _neck_: a
+long window of the cylinder carrying little energy. The levels are joined at the orbits to which the
+necks converge, and this file proves the uniform estimate behind that matching.
 
-If every `1`-periodic orbit in `K` is nondegenerate, then for every `ε > 0` there are an energy
-`δ > 0` and a margin `ρ > 0` such that every Floer cylinder `u`, defined on a window
-`(a, b) × ℝ` with `a + ρ ≤ b - ρ` and with loops in `K`, whose energy over `(a, b) × [0, 1]` is
-less than `δ`, stays uniformly within `ε` of one single `1`-periodic orbit `x` on
-`[a + ρ, b - ρ] × ℝ`
-(`TauCeti.SymplecticForm.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`).
-The constants do not depend on `u` or on the length `b - a` of the window.
+If every $`1`-periodic orbit in $`K` is nondegenerate, then for every $`\varepsilon > 0` there are
+an energy $`\delta > 0` and a margin $`\rho > 0` such that every Floer cylinder $`u`, defined on a
+window $`(a, b) \times \mathbb{R}` with $`a + \rho \le b - \rho` and with loops in $`K`, whose
+energy over $`(a, b) \times [0, 1]` is less than $`\delta`, stays uniformly within $`\varepsilon` of
+one single $`1`-periodic orbit $`x` on $`[a + \rho, b - \rho] \times \mathbb{R}`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`).
+The constants do not depend on $`u` or on the length $`b - a` of the window.
 
 Since nondegenerate orbits are isolated, the orbit is determined by a single point: given a
-`1`-periodic orbit `y` in `K`, for every `ε > 0` there are `δ`, `ρ` and `η > 0` such that a Floer
-cylinder as above, of energy less than `δ` over `(a, b) × [0, 1]`, whose loop at some
-`s₀ ∈ [a + ρ, b - ρ]` passes within `η` of `y(0)` at `t = 0`, stays within `ε` of `y` on
-`[a + ρ, b - ρ] × ℝ`
-(`TauCeti.SymplecticForm.exists_pos_forall_dist_lt_of_floer_of_dist_lt`). This is how the necks
-of a sequence converging to a broken trajectory are located at the breaking orbit.
+$`1`-periodic orbit $`y` in $`K`, for every $`\varepsilon > 0` there are $`\delta`, $`\rho` and
+$`\eta > 0` such that a Floer cylinder as above, of energy less than $`\delta` over
+$`(a, b) \times [0, 1]`, whose loop at some $`s_0 \in [a + \rho, b - \rho]` passes within $`\eta` of
+$`y(0)` at $`t = 0`, stays within $`\varepsilon` of $`y` on
+$`[a + \rho, b - \rho] \times \mathbb{R}`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_dist_lt_of_floer_of_dist_lt`). This is how the
+necks of a sequence converging to a broken trajectory are located at the breaking orbit.
 
 The proof has three steps.
 
-* Small energy over a window bounds the derivative of `u` away from its two ends, by the
-  mean-value inequality
-  (`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`).
-* The energy bounds the squared `L²` norm of the defect `∂_t u - X_{H_t}(u)` of the loops from
-  Hamilton's equation (`TauCeti.SymplecticForm.lintegral_norm_sq_sliceDefect_le`).
+* Small energy over a window bounds the derivative of $`u` away from its two ends, by the mean-value
+  inequality
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`).
+* The energy bounds the squared $`L^2` norm of the defect $`\partial_t u - X_{H_t}(u)` of the loops
+  from Hamilton's equation ({name}`TauCeti.SymplecticForm.lintegral_norm_sq_sliceDefect_le`).
 * For loops with bounded derivative and small defect, nondegenerate orbits being isolated, the
-  statement is `TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt`: every loop
-  is close to some orbit, and the orbit cannot change along the connected window.
+  statement is {name}`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt`: every
+  loop is close to some orbit, and the orbit cannot change along the connected window.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on the compactness of Floer trajectories and the behaviour of
   their necks.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology.
 -/
 
@@ -66,18 +70,21 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V}
 
-/-- **A Floer cylinder of small energy stays near a single orbit.** Let `H` be a `C³`,
-`1`-periodic Hamiltonian and `J_t(x)` a `1`-periodic family of almost complex structures, `C²` on
-an open set `W ⊆ ℝ × V` containing `ℝ × K` for a compact `K ⊆ V`, and tamed by `ω` on `ℝ × K`.
-Suppose that the suspension of the Hamiltonian vector field is globally Lipschitz, so that its
-evolution `φ` is defined, and that every `1`-periodic orbit `x` in `K` is nondegenerate: `x(0)` is
-a nondegenerate fixed point of the time-one map `φ(0, 1)`.
+/-- *A Floer cylinder of small energy stays near a single orbit.* Let {lean}`H` be a $`C^3`,
+$`1`-periodic Hamiltonian and $`J_t(x)` a $`1`-periodic family of almost complex structures, $`C^2`
+on an open set $`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times K` for a compact
+$`K \subseteq V`, and tamed by {lean}`ω` on $`\mathbb{R} \times K`. Suppose that the suspension of
+the Hamiltonian vector field is globally Lipschitz, so that its evolution $`\varphi` is defined, and
+that every $`1`-periodic orbit $`x` in {lean}`K` is nondegenerate: $`x(0)` is a nondegenerate fixed
+point of the time-one map $`\varphi(0, 1)`.
 
-Then for every `ε > 0` there are `δ > 0` and `ρ > 0` with the following property. Let `u` be `C³`
-on a window `(a, b) × ℝ` with `a + ρ ≤ b - ρ`, with `1`-periodic loops `t ↦ u(s, t)` in `K`, solving
-the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on `(a, b) × [0, 1]`. If the energy of
-`u` over `(a, b) × [0, 1]` is less than `δ`, then there is a `1`-periodic orbit `x` in `K` such that
-`u(s, t)` is within `ε` of `x(t)` for all `s ∈ [a + ρ, b - ρ]` and all `t`. -/
+Then for every $`\varepsilon > 0` there are $`\delta > 0` and $`\rho > 0` with the following
+property. Let $`u` be $`C^3` on a window $`(a, b) \times \mathbb{R}` with $`a + \rho \le b - \rho`,
+with $`1`-periodic loops $`t \mapsto u(s, t)` in {lean}`K`, solving the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on $`(a, b) \times [0, 1]`. If the energy
+of $`u` over $`(a, b) \times [0, 1]` is less than $`\delta`, then there is a $`1`-periodic orbit
+$`x` in {lean}`K` such that $`u(s, t)` is within {lean}`ε` of $`x(t)` for all
+$`s \in [a + \rho, b - \rho]` and all $`t`. -/
 theorem exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -150,15 +157,16 @@ theorem exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer
     (fun s hs ↦ huK s (hsub hs)) hderiv hdef
   exact ⟨x, hxper, hx, hxK, fun s hs ↦ hxd s (by rwa [add_assoc, sub_sub])⟩
 
-/-- **A Floer cylinder of small energy near a nondegenerate orbit at one point stays near it.**
-Under the hypotheses of `exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`,
-let `y` be a `1`-periodic orbit in `K`. Then for every `ε > 0` there are `δ > 0`, `ρ > 0` and
-`η > 0` with the following property. Let `u` be a Floer cylinder on a window `(a, b) × ℝ` with
-`a + ρ ≤ b - ρ`, as in that theorem, of energy less than `δ` over `(a, b) × [0, 1]`. If
-`u(s₀, 0)` is within `η` of `y(0)` for some `s₀ ∈ [a + ρ, b - ρ]`, then `u(s, t)` is within `ε` of
-`y(t)` for all `s ∈ [a + ρ, b - ρ]` and all `t`. The orbit near which the window runs is `y`
+/-- *A Floer cylinder of small energy near a nondegenerate orbit at one point stays near it.* Under
+the hypotheses of {name}`exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt_of_floer`, let
+{lean}`y` be a $`1`-periodic orbit in {lean}`K`. Then for every $`\varepsilon > 0` there are
+$`\delta > 0`, $`\rho > 0` and $`\eta > 0` with the following property. Let $`u` be a Floer cylinder
+on a window $`(a, b) \times \mathbb{R}` with $`a + \rho \le b - \rho`, as in that theorem, of energy
+less than $`\delta` over $`(a, b) \times [0, 1]`. If $`u(s_0, 0)` is within $`\eta` of $`y(0)` for
+some $`s_0 \in [a + \rho, b - \rho]`, then $`u(s, t)` is within {lean}`ε` of $`y(t)` for all
+$`s \in [a + \rho, b - \rho]` and all $`t`. The orbit near which the window runs is {lean}`y`
 because nondegenerate orbits are isolated
-(`TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt`). -/
+({name}`TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt`). -/
 theorem exists_pos_forall_dist_lt_of_floer_of_dist_lt
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)

@@ -19,96 +19,108 @@ import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic map variation of the Floer equation
 
 For a torsion-free connection on the target, differentiate the inhomogeneous Floer operator
-`F(u) = u_s - X_Ks + J(u)(u_t - X_Kt)` along a family of maps. Its covariant derivative is
+$`F(u) = u_s - X_{Ks} + J(u)(u_t - X_{Kt})` along a family of maps. Its covariant derivative is
 
-`D_u ξ = ∇_s ξ - ∇_ξ X_Ks + (∇_ξ J)(u_t - X_Kt) + J(∇_t ξ - ∇_ξ X_Kt)`.
+$`D_u \xi = \nabla_s \xi - \nabla_\xi X_{Ks} + (\nabla_\xi J)(u_t - X_{Kt}) + J(\nabla_t \xi - \nabla_\xi X_{Kt})`.
 
-All vectors live in the actual tangent fibre of the target. The derivative of `J` is the
+All vectors live in the actual tangent fibre of the target. The derivative of $`J` is the
 induced Hom connection, not the ordinary derivative of a matrix in a chosen chart. The
 variation field is the actual parameter velocity of the family, and the interchange of
-parameter and domain derivatives follows from torsion-freeness and joint `C²` regularity.
+parameter and domain derivatives follows from torsion-freeness and joint $`C^2` regularity.
 Domain-dependent coefficients are allowed; coefficients are held fixed during this map
-variation. No Floer equation, compatibility of the connection with `J`, or metric is required.
+variation. No Floer equation, compatibility of the connection with $`J`, or metric is required.
 This is a pointwise formula, not a Sobolev or Fredholm assertion. The bundle differentiability
 result also allows arbitrary parameter-dependent coefficients, with regularity required only
 of their pullbacks along the map family.
 
-The linearization at `z` depends only on the germ of the field at `z`
-(`floerLinearization_congr_of_eventuallyEq`). It is a first-order operator with the symbol of
-`∂_s + J ∂_t`: for a scalar function `f`, `D_u (f ξ) = f D_u ξ + (∂_s f) ξ + (∂_t f) J ξ`
-(`floerLinearization_fun_smul`).
-Read in a frame `Φ` along `u`, that is, on fields `Φ ζ` with coefficients `ζ` in the model fibre,
-it is a real Cauchy–Riemann operator:
+The linearization at $`z` depends only on the germ of the field at $`z`
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_congr_of_eventuallyEq)}`floerLinearization_congr_of_eventuallyEq`).
+It is a first-order operator with the symbol of $`\partial_s + J \partial_t`: for a scalar function
+$`f`, $`D_u (f \xi) = f D_u \xi + (\partial_s f) \xi + (\partial_t f) J \xi`
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_fun_smul)}`floerLinearization_fun_smul`).
+Read in a frame $`\Phi` along $`u`, that is, on fields $`\Phi \zeta` with coefficients $`\zeta` in
+the model fibre, it is a real Cauchy–Riemann operator:
 
-`D_u (Φ ζ) = D_u (Φ ζ(z)) + Φ (∂_s ζ) + J Φ (∂_t ζ)`
+$`D_u (\Phi \zeta) = D_u (\Phi \zeta(z)) + \Phi (\partial_s \zeta) + J \Phi (\partial_t \zeta)`
 
-at `z`, where the first term, the operator applied to the frame with coefficients frozen at `z`,
-is the zeroth-order term (`floerLinearization_apply_apply`). This is the form in which the
-linearized operator along a map into a manifold becomes an operator `∂_s + J' ∂_t + S` on maps
-into a vector space.
+at $`z`, where the first term, the operator applied to the frame with coefficients frozen at $`z`,
+is the zeroth-order term
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_apply_apply)}`floerLinearization_apply_apply`).
+This is the form in which the linearized operator along a map into a manifold becomes an operator
+$`\partial_s + J' \partial_t + S` on maps into a vector space.
 
 At a solution of the Floer equation the linearization does not depend on the connection. Two
-torsion-free connections with difference tensor `Δ` give linearizations differing by
-`Δ(ξ, F(u))` (`floerLinearization_sub_floerLinearization`), so they agree wherever `F(u)`
-vanishes (`floerLinearization_eq_of_floerOperator_eq_zero`). There, on the velocity of a map
-family, the linearization is the ordinary derivative of the Floer operator of the family read
-in the tangent trivialization at `u z`
-(`floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero`). So the linearized
-operator at a solution, whose surjectivity is the regularity condition for moduli spaces of
-Floer solutions, is determined by the solution and the Floer data alone.
+torsion-free connections with difference tensor $`\Delta` give linearizations differing by
+$`\Delta(\xi, F(u))`
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_sub_floerLinearization)}`floerLinearization_sub_floerLinearization`),
+so they agree wherever $`F(u)` vanishes
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_eq_of_floerOperator_eq_zero)}`floerLinearization_eq_of_floerOperator_eq_zero`).
+There, on the velocity of a map family, the linearization is the ordinary derivative of the Floer
+operator of the family read in the tangent trivialization at $`u(z)`
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero)}`floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero`).
+So the linearized operator at a solution, whose surjectivity is the regularity condition for moduli
+spaces of Floer solutions, is determined by the solution and the Floer data alone.
 
-The nonlinear operator is written with partial curve velocities, so its definition does not
-depend on any choice of connection. For a differentiable map, `floerOperator_eq` identifies it
-with the coordinate expression of the intrinsic perturbed derivative `du - X_K`.
+The nonlinear operator is written with partial curve velocities, so its definition does not depend
+on any choice of connection. For a differentiable map,
+{forward (full := TauCeti.SmoothTwoForm.floerOperator_eq)}`floerOperator_eq` identifies it with the
+coordinate expression of the intrinsic perturbed derivative $`du - X_K`.
 
-At the stationary cylinder `u(s, t) = φ_{s₀, t}(x)` over a trajectory of the time-dependent
-Hamiltonian flow `φ` of `G`, with `Ks = 0` and `Kt = G_t`, the linearization at each point
-`(s, t)` of the strip where the trajectory is defined at time `t` is the operator
-`ξ ↦ ∇_s ξ + J(∇_t ξ - ∇_ξ X_{G_t})` on fields along `u`: the `∇J` term multiplies
-`u_t - X_{G_t}(u)`, which vanishes along a trajectory
-(`floerLinearization_timeDependentFlowOf`). This operator is invariant under translation in `s`
-when `J` is independent of `s`. The covariant variational equation
-`∇_t (dφ_{s₀, t} v) = ∇_{dφ_{s₀, t} v} X_{G_t}` of the flow
-(`CovariantDerivative.alongCurve_mfderiv_timeDependentFlowOf`) therefore says that the
-`s`-independent field `ξ(s, t) = dφ_{s₀, t} v` lies in its kernel at every point of that strip,
-for every `v ∈ T_x M`, every family `J` and every torsion-free connection
-(`floerLinearization_mfderiv_timeDependentFlowOf_eq_zero`). None of this assumes periodicity.
+At the stationary cylinder $`u(s, t) = \varphi_{s_0, t}(x)` over a trajectory of the time-dependent
+Hamiltonian flow $`\varphi` of $`G`, with $`Ks = 0` and $`Kt = G_t`, the linearization at each point
+$`(s, t)` of the strip where the trajectory is defined at time $`t` is the operator
+$`\xi \mapsto \nabla_s \xi + J(\nabla_t \xi - \nabla_\xi X_{G_t})` on fields along $`u`: the
+$`\nabla J` term multiplies $`u_t - X_{G_t}(u)`, which vanishes along a trajectory
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_timeDependentFlowOf)}`floerLinearization_timeDependentFlowOf`).
+This operator is invariant under translation in $`s` when $`J` is independent of $`s`. The covariant
+variational equation $`\nabla_t (d\varphi_{s_0, t} v) = \nabla_{d\varphi_{s_0, t} v} X_{G_t}` of the
+flow ({name}`CovariantDerivative.alongCurve_mfderiv_timeDependentFlowOf`) therefore says that the
+$`s`-independent field $`\xi(s, t) = d\varphi_{s_0, t} v` lies in its kernel at every point of that
+strip, for every $`v \in T_x M`, every family $`J` and every torsion-free connection
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_eq_zero)}`floerLinearization_mfderiv_timeDependentFlowOf_eq_zero`).
+None of this assumes periodicity.
 
-When the Hamiltonian vector field `X_{G_t}` is `1`-periodic in `t` and the trajectory is a
-`1`-periodic orbit, that is, `x` is a fixed point of the time-one map `φ_{s₀, s₀ + 1}` lying in
-its flow domain, the trajectory is defined for all time, so the strip is all of `ℝ²`, and the
-operator descends to the cylinder `ℝ × S¹` when `J` is also `1`-periodic in `t`. Then `ξ` is
-`1`-periodic in `t` when `v` is fixed by the derivative of the time-one map
-(`TauCeti.mfderiv_timeDependentFlowOf_add_period_apply_of_eq`), and it vanishes nowhere when
-`v ≠ 0`. So a degenerate orbit gives a nowhere-vanishing `C¹` kernel field on `ℝ²` which is
-independent of `s` and `1`-periodic in `t`
-(`exists_ne_zero_floerLinearization_eq_zero_of_not_isNondegenerateFixedPt`), the same field for
-every family `J` and every torsion-free connection.
+When the Hamiltonian vector field $`X_{G_t}` is $`1`-periodic in $`t` and the trajectory is a
+$`1`-periodic orbit, that is, $`x` is a fixed point of the time-one map $`\varphi_{s_0, s_0 + 1}`
+lying in its flow domain, the trajectory is defined for all time, so the strip is all of
+$`\mathbb{R}^2`, and the operator descends to the cylinder $`\mathbb{R} \times S^1` when $`J` is
+also $`1`-periodic in $`t`. Then $`\xi` is $`1`-periodic in $`t` when $`v` is fixed by the
+derivative of the time-one map ({name}`TauCeti.mfderiv_timeDependentFlowOf_add_period_apply_of_eq`),
+and it vanishes nowhere when $`v \ne 0`. So a degenerate orbit gives a nowhere-vanishing $`C^1`
+kernel field on $`\mathbb{R}^2` which is independent of $`s` and $`1`-periodic in $`t`
+({forward (full := TauCeti.SmoothTwoForm.exists_ne_zero_floerLinearization_eq_zero_of_not_isNondegenerateFixedPt)}`exists_ne_zero_floerLinearization_eq_zero_of_not_isNondegenerateFixedPt`),
+the same field for every family $`J` and every torsion-free connection.
 
-Conversely, in the frame `Φ(s, t) = dφ_{s₀, t}(x)` of the linearized flow the linearization at
-the stationary cylinder has no zeroth-order term, `D_u (Φ ζ) = Φ (∂_s ζ) + J Φ (∂_t ζ)`
-(`floerLinearization_mfderiv_timeDependentFlowOf_apply`). So when `J` has injective values, the
-coefficients of an `s`-independent kernel field are constant, and its periodicity makes their
-value a fixed vector of the derivative of the time-one map. At a nondegenerate orbit such a field
-therefore vanishes (`eq_zero_of_floerLinearization_eq_zero_of_isNondegenerateFixedPt`), and the
-orbit is nondegenerate exactly when the linearization at its stationary cylinder has no nonzero
-`s`-independent, `1`-periodic `C¹` kernel field
-(`isNondegenerateFixedPt_iff_forall_eq_zero_of_floerLinearization_eq_zero`). This is the
-manifold counterpart of the vector-space criterion
-`TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`,
-where `TauCeti.SymplecticForm.floerLinearization_eq_stationaryCylinderOperator` identifies the
-linearization at a stationary cylinder with the asymptotic operator.
+Conversely, in the frame $`\Phi(s, t) = d\varphi_{s_0, t}(x)` of the linearized flow the
+linearization at the stationary cylinder has no zeroth-order term,
+$`D_u (\Phi \zeta) = \Phi (\partial_s \zeta) + J \Phi (\partial_t \zeta)`
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_apply)}`floerLinearization_mfderiv_timeDependentFlowOf_apply`).
+So when $`J` has injective values, the coefficients of an $`s`-independent kernel field are
+constant, and its periodicity makes their value a fixed vector of the derivative of the time-one
+map. At a nondegenerate orbit such a field therefore vanishes
+({forward (full := TauCeti.SmoothTwoForm.eq_zero_of_floerLinearization_eq_zero_of_isNondegenerateFixedPt)}`eq_zero_of_floerLinearization_eq_zero_of_isNondegenerateFixedPt`),
+and the orbit is nondegenerate exactly when the linearization at its stationary cylinder has no
+nonzero $`s`-independent, $`1`-periodic $`C^1` kernel field
+({forward (full := TauCeti.SmoothTwoForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_floerLinearization_eq_zero)}`isNondegenerateFixedPt_iff_forall_eq_zero_of_floerLinearization_eq_zero`).
+This is the manifold counterpart of the vector-space criterion
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator")}`TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`,
+where
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator")}`TauCeti.SymplecticForm.floerLinearization_eq_stationaryCylinderOperator`
+identifies the linearization at a stationary cylinder with the asymptotic operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 3.1 and 8.1 (linearization and Hamiltonian perturbations).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (the linearized operator at a stationary solution and
   nondegenerate periodic orbits).
 -/
@@ -125,7 +137,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- The intrinsic Floer operator `u_s - X_Ks + J(u)(u_t - X_Kt)`, with partial derivatives
+/-- The intrinsic Floer operator $`u_s - X_{Ks} + J(u)(u_t - X_{Kt})`, with partial derivatives
 expressed as velocities of the two coordinate curves. -/
 def floerOperator (ω : SmoothTwoForm I M)
     (J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x)
@@ -143,8 +155,8 @@ theorem floerOperator_def (ω : SmoothTwoForm I M)
         J z (u z) (curveVelocity I (fun t ↦ u (z.1, t)) z.2 -
           ω.hamiltonianVectorField (Kt z) (u z)) := (rfl)
 
-/-- For a differentiable map the Floer operator is `du - X_K` on the real coordinate
-vector plus `J` applied to `du - X_K` on the imaginary coordinate vector. -/
+/-- For a differentiable map the Floer operator is $`du - X_K` on the real coordinate
+vector plus {lean}`J` applied to $`du - X_K` on the imaginary coordinate vector. -/
 theorem floerOperator_eq (ω : SmoothTwoForm I M)
     (J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x)
     (Ks Kt : ℝ × ℝ → M → ℝ) {u : ℝ × ℝ → M} {z : ℝ × ℝ}
@@ -161,9 +173,9 @@ theorem floerOperator_eq (ω : SmoothTwoForm I M)
     curveVelocity_eq_mfderiv_snd (f := fun s t ↦ u (s, t)) hu']
   simp only [stdComplexLineReal_eq, stdComplexLineImag_eq]
 
-/-- **The `J`-direction derivative of the Floer operator.** Along the line `J + q Y` of
-domain-dependent endomorphism fields, the intrinsic Floer operator is affine in `q`, with
-derivative `Y(u)(∂t u - X_Kt)` in the tangent fibre at `u z`. -/
+/-- *The {lean}`J`-direction derivative of the Floer operator.* Along the line $`J + q Y` of
+domain-dependent endomorphism fields, the intrinsic Floer operator is affine in {lean}`q`, with
+derivative $`Y(u)(\partial_t u - X_{Kt})` in the tangent fibre at {lean}`u z`. -/
 theorem hasDerivAt_floerOperator_add_smul (ω : SmoothTwoForm I M)
     (J Y : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x)
     (Ks Kt : ℝ × ℝ → M → ℝ) (u : ℝ × ℝ → M) (z : ℝ × ℝ) (q : ℝ) :
@@ -182,7 +194,7 @@ theorem hasDerivAt_floerOperator_add_smul (ω : SmoothTwoForm I M)
 
 variable [FiniteDimensional ℝ E]
 
-/-- For almost complex coefficients, the zero equation is complex linearity of `du - X_K`. -/
+/-- For almost complex coefficients, the zero equation is complex linearity of $`du - X_K`. -/
 theorem floerOperator_eq_zero_iff (ω : SmoothTwoForm I M)
     (J : ℝ × ℝ → ∀ x : M, AlmostComplexStructure (TangentSpace I x))
     (Ks Kt : ℝ × ℝ → M → ℝ) {u : ℝ × ℝ → M} {z : ℝ × ℝ}
@@ -195,8 +207,8 @@ theorem floerOperator_eq_zero_iff (ω : SmoothTwoForm I M)
     perturbedMFDeriv_apply_stdComplexLineImag, LinearMap.coe_toContinuousLinearMap']
 
 /-- The map-direction linearization formula for a torsion-free target connection and fixed
-domain-dependent coefficients. The `∇J` term uses the induced endomorphism connection.
-`alongCurve_floerOperator` gives its derivative interpretation under torsion-freeness. -/
+domain-dependent coefficients. The $`\nabla J` term uses the induced endomorphism connection.
+{forward}`alongCurve_floerOperator` gives its derivative interpretation under torsion-freeness. -/
 def floerLinearization (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x)
@@ -237,7 +249,8 @@ theorem floerLinearization_zero : ω.floerLinearization cov J Ks Kt u 0 z = 0 :=
   simp [floerLinearization_def]
 
 variable {ξ η z} in
-/-- The intrinsic linearization at `z` depends only on the germ of the direction at `z`. -/
+/-- The intrinsic linearization at {lean}`z` depends only on the germ of the direction at {lean}`z`.
+-/
 theorem floerLinearization_congr_of_eventuallyEq (h : ∀ᶠ w in 𝓝 z, ξ w = η w) :
     ω.floerLinearization cov J Ks Kt u ξ z = ω.floerLinearization cov J Ks Kt u η z := by
   have hs : Filter.Tendsto (fun s : ℝ ↦ (s, z.2)) (𝓝 z.1) (𝓝 z) :=
@@ -274,13 +287,14 @@ theorem floerLinearization_add
     map_add, add_apply, map_sub]
   abel
 
-/-- **The scalar Leibniz rule for the linearization.** For a function `f` on the domain and a
-field `ξ` along `u`, both differentiable along the two coordinate curves through `z` (`ξ` through
-its coordinate readings),
+/-- *The scalar Leibniz rule for the linearization.* For a function {lean}`f` on the domain and a
+field {lean}`ξ` along {lean}`u`, both differentiable along the two coordinate curves through
+{lean}`z` ({lean}`ξ` through its coordinate readings),
 
-`D_u (f ξ) = f D_u ξ + (∂_s f) ξ + (∂_t f) J ξ`.
+$`D_u (f \xi) = f D_u \xi + (\partial_s f) \xi + (\partial_t f) J \xi`.
 
-So the linearized operator is a first-order operator whose symbol is that of `∂_s + J ∂_t`. -/
+So the linearized operator is a first-order operator whose symbol is that of
+$`\partial_s + J \partial_t`. -/
 theorem floerLinearization_fun_smul {f : ℝ × ℝ → ℝ}
     (hfs : DifferentiableAt ℝ (fun s ↦ f (s, z.2)) z.1)
     (hft : DifferentiableAt ℝ (fun t ↦ f (z.1, t)) z.2)
@@ -297,18 +311,19 @@ theorem floerLinearization_fun_smul {f : ℝ × ℝ → ℝ}
     alongCurve_smul cov _ _ _ hft hξt, map_add, map_sub, map_smul, smul_apply]
   module
 
-/-- **The linearization in a frame along the map.** Let `Φ w` be linear maps from the model fibre
-`E` to the tangent spaces along `u`, such as a frame of `u^* TM`, and let `ζ` be a map into `E`,
-both differentiable along the two coordinate curves through `z`. The linearized operator applied
-to the field `w ↦ Φ w (ζ w)` is
+/-- *The linearization in a frame along the map.* Let $`\Phi w` be linear maps from the model fibre
+{lean}`E` to the tangent spaces along {lean}`u`, such as a frame of $`u^* TM`, and let {lean}`ζ` be
+a map into {lean}`E`, both differentiable along the two coordinate curves through {lean}`z`. The
+linearized operator applied to the field {lean}`fun w ↦ Φ w (ζ w)` is
 
-`D_u (Φ ζ) = D_u (Φ ζ(z)) + Φ (∂_s ζ) + J Φ (∂_t ζ)`
+$`D_u (\Phi \zeta) = D_u (\Phi \zeta(z)) + \Phi (\partial_s \zeta) + J \Phi (\partial_t \zeta)`
 
-at `z`, where `D_u (Φ ζ(z))` is the operator applied to the field `w ↦ Φ w (ζ z)` whose
-coefficient is frozen at its value at `z`; for frames with differentiable coordinate readings it
-is linear in `ζ z` (`floerLinearization_add`, `floerLinearization_smul`). So read in the frame
-`Φ` the linearized operator is a real Cauchy–Riemann operator `∂_s + J' ∂_t + S`, with
-`J' = Φ⁻¹ J Φ` and zeroth-order term `S ζ(z) = Φ⁻¹ D_u (Φ ζ(z))`. -/
+at {lean}`z`, where $`D_u (\Phi \zeta(z))` is the operator applied to the field
+{lean}`fun w ↦ Φ w (ζ z)` whose coefficient is frozen at its value at {lean}`z`; for frames with
+differentiable coordinate readings it is linear in {lean}`ζ z` ({name}`floerLinearization_add`,
+{name}`floerLinearization_smul`). So read in the frame {lean}`Φ` the linearized operator is a real
+Cauchy–Riemann operator $`\partial_s + J' \partial_t + S`, with $`J' = \Phi^{-1} J \Phi` and
+zeroth-order term $`S \zeta(z) = \Phi^{-1} D_u (\Phi \zeta(z))`. -/
 theorem floerLinearization_apply_apply (Φ : ∀ w, E →L[ℝ] TangentSpace I (u w)) {ζ : ℝ × ℝ → E}
     (hΦs : ∀ v, DifferentiableAt ℝ
       (sectionCoord ℝ (F := E) (fun s ↦ u (s, z.2)) (fun s ↦ Φ (s, z.2) v) (u z)) z.1)
@@ -330,7 +345,7 @@ theorem floerLinearization_apply_apply (Φ : ∀ w, E →L[ℝ] TangentSpace I (
 end Algebra
 
 omit [FiniteDimensional ℝ E] in
-/-- For a jointly `C²` map family and arbitrary parameter-dependent coefficients, the Floer
+/-- For a jointly $`C^2` map family and arbitrary parameter-dependent coefficients, the Floer
 operator is differentiable into the tangent bundle whenever the endomorphisms and Hamiltonian
 vector fields pulled back along the parameter curve are differentiable there. No ambient
 regularity of the coefficient fields or connection is required. -/
@@ -362,9 +377,9 @@ theorem mdifferentiableAt_floerOperator_family (ω : SmoothTwoForm I M)
       (differentiableAt_sectionCoord _ _ hJΔt hbase)
 
 omit [FiniteDimensional ℝ E] in
-/-- For a jointly `C²` map family, if `J z` and the Hamiltonian vector fields of `Ks z` and
-`Kt z` are differentiable at `u q z`, the fixed-coefficient Floer operator is differentiable
-as a map into the tangent bundle along the parameter curve. -/
+/-- For a jointly $`C^2` map family, if {lean}`J z` and the Hamiltonian vector fields of
+{lean}`Ks z` and {lean}`Kt z` are differentiable at {lean}`u q z`, the fixed-coefficient Floer
+operator is differentiable as a map into the tangent bundle along the parameter curve. -/
 theorem mdifferentiableAt_floerOperator (ω : SmoothTwoForm I M)
     (J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x)
     (Ks Kt : ℝ × ℝ → M → ℝ) {u : ℝ → ℝ × ℝ → M} {q : ℝ} {z : ℝ × ℝ}
@@ -381,7 +396,7 @@ theorem mdifferentiableAt_floerOperator (ω : SmoothTwoForm I M)
   exact ω.mdifferentiableAt_floerOperator_family (fun _ ↦ J) (fun _ ↦ Ks) (fun _ ↦ Kt)
     hu (hJ.comp q hγ) (hKs.comp q hγ) (hKt.comp q hγ)
 
-/-- **Intrinsic first variation of the Floer operator.** For a jointly `C²` map family and a
+/-- *Intrinsic first variation of the Floer operator.* For a jointly $`C^2` map family and a
 torsion-free target connection, the covariant parameter derivative of the nonlinear operator
 is its map-direction linearization on the actual parameter velocity. Only differentiability
 of the coefficient fields at the image point is needed. -/
@@ -435,15 +450,16 @@ theorem alongCurve_floerOperator (ω : SmoothTwoForm I M)
   rw [← hscomm, ← htcomm, floerLinearization_def]
   abel
 
-/-- **Changing the connection in the linearized Floer operator.** For two torsion-free target
-connections `∇` and `∇'` with difference tensor `Δ = CovariantDerivative.difference ∇ ∇'`, the
-two intrinsic linearizations at a map `u` differ at `z` by `Δ` applied to the direction and to
+/-- *Changing the connection in the linearized Floer operator.* For two torsion-free target
+connections $`\nabla` and $`\nabla'` with difference tensor $`\Delta` =
+{name}`CovariantDerivative.difference` applied to $`\nabla` and $`\nabla'`, the two intrinsic
+linearizations at a map {lean}`u` differ at {lean}`z` by $`\Delta` applied to the direction and to
 the value of the Floer operator there:
 
-`D_u ξ - D'_u ξ = Δ(ξ, F(u))`.
+$`D_u \xi - D'_u \xi = \Delta(\xi, F(u))`.
 
-The direction `ξ` is arbitrary, the map need only be differentiable along the two coordinate
-lines through `z`, and the coefficient fields need only be differentiable at `u z`. -/
+The direction {lean}`ξ` is arbitrary, the map need only be differentiable along the two coordinate
+lines through {lean}`z`, and the coefficient fields need only be differentiable at {lean}`u z`. -/
 theorem floerLinearization_sub_floerLinearization (ω : SmoothTwoForm I M)
     {cov cov' : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (htor : cov.IsTorsionFree) (htor' : cov'.IsTorsionFree)
@@ -478,8 +494,8 @@ theorem floerLinearization_sub_floerLinearization (ω : SmoothTwoForm I M)
   simp only [map_add, map_sub, w]
   abel
 
-/-- **At a solution the linearized Floer operator does not depend on the connection.** If the
-Floer operator vanishes at `z`, any two torsion-free target connections give the same intrinsic
+/-- *At a solution the linearized Floer operator does not depend on the connection.* If the Floer
+operator vanishes at {lean}`z`, any two torsion-free target connections give the same intrinsic
 linearization there, in every direction. -/
 theorem floerLinearization_eq_of_floerOperator_eq_zero (ω : SmoothTwoForm I M)
     {cov cov' : CovariantDerivative I E (TangentSpace I : M → Type _)}
@@ -497,10 +513,11 @@ theorem floerLinearization_eq_of_floerOperator_eq_zero (ω : SmoothTwoForm I M)
   rw [← sub_eq_zero, ω.floerLinearization_sub_floerLinearization htor htor' J Ks Kt ξ hus hut hJ
     hKs hKt, hF, map_zero]
 
-/-- **At a solution the linearized Floer operator is a coordinate derivative.** For a jointly
-`C²` map family whose member at `q` solves the Floer equation at `z`, the intrinsic linearization
-on the parameter velocity is the ordinary derivative of the Floer operator of the family, read in
-the canonical tangent trivialization at `u q z`. No connection appears on the right. -/
+/-- *At a solution the linearized Floer operator is a coordinate derivative.* For a jointly $`C^2`
+map family whose member at {lean}`q` solves the Floer equation at {lean}`z`, the intrinsic
+linearization on the parameter velocity is the ordinary derivative of the Floer operator of the
+family, read in the canonical tangent trivialization at {lean}`u q z`. No connection appears on the
+right. -/
 theorem floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero
     (ω : SmoothTwoForm I M) (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (htor : cov.IsTorsionFree)
@@ -522,12 +539,13 @@ section StationaryCylinder
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-/-- **The linearization at a stationary cylinder.** Let `G` be a time-dependent Hamiltonian whose
-vector field `X_{G_t}` is jointly `C¹`, with time-dependent flow `φ`, and let
-`u(s, t) = φ_{s₀, t}(x)` be the stationary cylinder over the trajectory of `x` from time `s₀`. For
-the cylindrical perturbation `Ks = 0`, `Kt = G_t`, at every point where the trajectory is defined,
-the linearized Floer operator acts on any field `ξ` along `u` as `∇_s ξ + J(∇_t ξ - ∇_ξ X_{G_t})`:
-the `∇J` term multiplies `u_t - X_{G_t}(u)`, which vanishes along a trajectory. -/
+/-- *The linearization at a stationary cylinder.* Let {lean}`G` be a time-dependent Hamiltonian
+whose vector field $`X_{G_t}` is jointly $`C^1`, with time-dependent flow $`\varphi`, and let
+$`u(s, t) = \varphi_{s_0, t}(x)` be the stationary cylinder over the trajectory of {lean}`x` from
+time {lean}`s₀`. For the cylindrical perturbation $`Ks = 0`, $`Kt = G_t`, at every point where the
+trajectory is defined, the linearized Floer operator acts on any field {lean}`ξ` along $`u` as
+$`\nabla_s \xi + J(\nabla_t \xi - \nabla_\xi X_{G_t})`: the $`\nabla J` term multiplies
+$`u_t - X_{G_t}(u)`, which vanishes along a trajectory. -/
 theorem floerLinearization_timeDependentFlowOf (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x) {G : ℝ → M → ℝ}
@@ -554,12 +572,13 @@ theorem floerLinearization_timeDependentFlowOf (ω : SmoothTwoForm I M)
   simp only [CovariantDerivative.zero, sub_self, map_zero, zero_apply, sub_zero, add_zero,
     Pi.zero_apply]
 
-/-- **The linearized flow lies in the kernel of the linearization at a stationary cylinder.** Let
-`G` be a time-dependent Hamiltonian whose vector field `X_{G_t}` is jointly `C²`, with
-time-dependent flow `φ`, and let `u(s, t) = φ_{s₀, t}(x)` be the stationary cylinder over the
-trajectory of `x` from time `s₀`. For the cylindrical perturbation `Ks = 0`, `Kt = G_t`, every
-family `J` and every torsion-free connection, the `s`-independent field `ξ(s, t) = dφ_{s₀, t} v`
-is annihilated by the linearized Floer operator, at every point where the trajectory is defined.
+/-- *The linearized flow lies in the kernel of the linearization at a stationary cylinder.* Let
+{lean}`G` be a time-dependent Hamiltonian whose vector field $`X_{G_t}` is jointly $`C^2`, with
+time-dependent flow $`\varphi`, and let $`u(s, t) = \varphi_{s_0, t}(x)` be the stationary cylinder
+over the trajectory of {lean}`x` from time {lean}`s₀`. For the cylindrical perturbation $`Ks = 0`,
+$`Kt = G_t`, every family {lean}`J` and every torsion-free connection, the $`s`-independent field
+$`\xi(s, t) = d\varphi_{s_0, t} v` is annihilated by the linearized Floer operator, at every point
+where the trajectory is defined.
 -/
 theorem floerLinearization_mfderiv_timeDependentFlowOf_eq_zero (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
@@ -582,8 +601,9 @@ theorem floerLinearization_mfderiv_timeDependentFlowOf_eq_zero (ω : SmoothTwoFo
     (timeDependentFlowOf (fun t ↦ ω.hamiltonianVectorField (G t)) s₀ z.2 x)
     (mfderiv I I (timeDependentFlowOf (fun t ↦ ω.hamiltonianVectorField (G t)) s₀ z.2) x v) z.1
 
-/-- Along a `C²` Hamiltonian flow, each field `t ↦ dφ_{s₀, t}(x) v` of the linearized flow has a
-coordinate reading differentiable at every time where the trajectory is defined. -/
+/-- Along a $`C^2` Hamiltonian flow, each field $`t \mapsto d\varphi_{s_0, t}(x) v` of the
+linearized flow has a coordinate reading differentiable at every time where the trajectory is
+defined. -/
 private theorem differentiableAt_sectionCoord_mfderiv_timeDependentFlowOf (ω : SmoothTwoForm I M)
     {G : ℝ → M → ℝ}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
@@ -599,17 +619,18 @@ private theorem differentiableAt_sectionCoord_mfderiv_timeDependentFlowOf (ω : 
       v h).mdifferentiableAt one_ne_zero)
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) _)
 
-/-- **The linearization at a stationary cylinder in the frame of the linearized flow.** Let `G`
-be a time-dependent Hamiltonian whose vector field `X_{G_t}` is jointly `C²`, with time-dependent
-flow `φ`, and let `u(s, t) = φ_{s₀, t}(x)` be the stationary cylinder over the trajectory of `x`
-from time `s₀`, with the cylindrical perturbation `Ks = 0`, `Kt = G_t`. Read in the frame
-`Φ(s, t) = dφ_{s₀, t}(x)` of the linearized flow, the linearized Floer operator has no
-zeroth-order term: for every family `J`, every torsion-free connection and every map `ζ` into
-`T_x M` differentiable along the two coordinate curves through `z`,
+/-- *The linearization at a stationary cylinder in the frame of the linearized flow.* Let {lean}`G`
+be a time-dependent Hamiltonian whose vector field $`X_{G_t}` is jointly $`C^2`, with time-dependent
+flow $`\varphi`, and let $`u(s, t) = \varphi_{s_0, t}(x)` be the stationary cylinder over the
+trajectory of {lean}`x` from time {lean}`s₀`, with the cylindrical perturbation $`Ks = 0`,
+$`Kt = G_t`. Read in the frame $`\Phi(s, t) = d\varphi_{s_0, t}(x)` of the linearized flow, the
+linearized Floer operator has no zeroth-order term: for every family {lean}`J`, every torsion-free
+connection and every map {lean}`ζ` into $`T_x M` differentiable along the two coordinate curves
+through {lean}`z`,
 
-`D_u (Φ ζ) = Φ (∂_s ζ) + J Φ (∂_t ζ)`
+$`D_u (\Phi \zeta) = \Phi (\partial_s \zeta) + J \Phi (\partial_t \zeta)`
 
-at every point `z` where the trajectory is defined. -/
+at every point {lean}`z` where the trajectory is defined. -/
 theorem floerLinearization_mfderiv_timeDependentFlowOf_apply (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
     (J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x) {G : ℝ → M → ℝ}
@@ -645,14 +666,15 @@ theorem floerLinearization_mfderiv_timeDependentFlowOf_apply (ω : SmoothTwoForm
   rw [add_assoc]
   exact (congrArg (· + _) h₀).trans (zero_add _)
 
-/-- **A degenerate `1`-periodic orbit gives a periodic kernel element of the linearization.** Let
-`G` be a time-dependent Hamiltonian whose vector field is `1`-periodic and jointly `C²`, and let `x`
-be a fixed point of the time-one map `φ_{s₀, s₀ + 1}`, with the flow from `(s₀, x)` defined at time
-`s₀ + 1`, which is not nondegenerate. Along the stationary cylinder over the orbit of `x` there is
-a nowhere-vanishing `C¹` field `ξ`, independent of `s` and `1`-periodic in `t`, which the
-linearized Floer operator annihilates for every family `J` and every torsion-free connection.
-`floerLinearization_mfderiv_timeDependentFlowOf_eq_zero` gives such a field explicitly, as the
-linearized flow of a nonzero vector fixed by the derivative of the time-one map. -/
+/-- *A degenerate $`1`-periodic orbit gives a periodic kernel element of the linearization.* Let
+{lean}`G` be a time-dependent Hamiltonian whose vector field is $`1`-periodic and jointly $`C^2`,
+and let {lean}`x` be a fixed point of the time-one map $`\varphi_{s_0, s_0 + 1}`, with the flow from
+$`(s_0, x)` defined at time $`s_0 + 1`, which is not nondegenerate. Along the stationary cylinder
+over the orbit of {lean}`x` there is a nowhere-vanishing $`C^1` field $`\xi`, independent of $`s`
+and $`1`-periodic in $`t`, which the linearized Floer operator annihilates for every family $`J` and
+every torsion-free connection. {name}`floerLinearization_mfderiv_timeDependentFlowOf_eq_zero` gives
+such a field explicitly, as the linearized flow of a nonzero vector fixed by the derivative of the
+time-one map. -/
 theorem exists_ne_zero_floerLinearization_eq_zero_of_not_isNondegenerateFixedPt
     (ω : SmoothTwoForm I M) {G : ℝ → M → ℝ}
     (hper : Function.Periodic (fun t ↦ ω.hamiltonianVectorField (G t)) 1)
@@ -696,19 +718,21 @@ theorem exists_ne_zero_floerLinearization_eq_zero_of_not_isNondegenerateFixedPt
     fun cov htor J z ↦
       floerLinearization_mfderiv_timeDependentFlowOf_eq_zero ω cov htor J hX v (hall z.2)⟩
 
-/-- **The stationary kernel of the linearization at a stationary cylinder.** Let `G` be a
-time-dependent Hamiltonian whose vector field `X_{G_t}` is jointly `C²`, with time-dependent flow
-`φ`, and let `x` be a point whose trajectory from time `s₀` is defined for all time, so that
-`u(s, t) = φ_{s₀, t}(x)` is a stationary cylinder on all of `ℝ²`. Let `J` be a family with
-injective values along `u`, such as a family of almost complex structures, and `∇` a
-torsion-free connection. Every field `ξ` along `u` which is independent of `s`, differentiable
-along the curves `t ↦ u(s, t)` and annihilated by the linearized Floer operator is a field of the
-linearized flow: `ξ(s, t) = dφ_{s₀, t}(x) v` for a single vector `v ∈ T_x M`. This is the
-converse of `TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_eq_zero`.
+/-- *The stationary kernel of the linearization at a stationary cylinder.* Let {lean}`G` be a
+time-dependent Hamiltonian whose vector field $`X_{G_t}` is jointly $`C^2`, with time-dependent flow
+$`\varphi`, and let {lean}`x` be a point whose trajectory from time {lean}`s₀` is defined for all
+time, so that $`u(s, t) = \varphi_{s_0, t}(x)` is a stationary cylinder on all of $`\mathbb{R}^2`.
+Let {lean}`J` be a family with injective values along $`u`, such as a family of almost complex
+structures, and $`\nabla` a torsion-free connection. Every field {lean}`ξ` along $`u` which is
+independent of $`s`, differentiable along the curves $`t \mapsto u(s, t)` and annihilated by the
+linearized Floer operator is a field of the linearized flow: $`\xi(s, t) = d\varphi_{s_0, t}(x) v`
+for a single vector $`v \in T_x M`. This is the converse of
+{name}`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_eq_zero`.
 
-Indeed, in the frame `Φ(t) = dφ_{s₀, t}(x)` the coefficients `ζ` of `ξ` satisfy
-`J Φ (∂_t ζ) = 0` (`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_apply`),
-so they are constant. -/
+Indeed, in the frame $`\Phi(t) = d\varphi_{s_0, t}(x)` the coefficients $`\zeta` of {lean}`ξ`
+satisfy $`J \Phi (\partial_t \zeta) = 0`
+({name}`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_apply`), so they are
+constant. -/
 theorem exists_eq_mfderiv_timeDependentFlowOf_of_floerLinearization_eq_zero
     (ω : SmoothTwoForm I M) {G : ℝ → M → ℝ}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
@@ -776,16 +800,17 @@ theorem exists_eq_mfderiv_timeDependentFlowOf_of_floerLinearization_eq_zero
   rw [← hζ z, is_const_of_deriv_eq_zero (f := fun t ↦ ζ (z.1, t)) (fun t ↦ hζt (z.1, t))
     (fun t ↦ hderiv (z.1, t)) z.2 s₀, congrFun (hζs (0, s₀)) z.1]
 
-/-- **At a nondegenerate orbit the linearization has no periodic stationary kernel.** Let `G` be a
-time-dependent Hamiltonian whose vector field is `1`-periodic and jointly `C²`, and let `x` be a
-nondegenerate fixed point of the time-one map `φ_{s₀, s₀ + 1}`, with the flow from `(s₀, x)`
-defined at time `s₀ + 1`. Let `J` be a family with injective values along the stationary cylinder
-`u(s, t) = φ_{s₀, t}(x)`, such as a family of almost complex structures, and `∇` a torsion-free
-connection. A field `ξ` along `u`, independent of `s`, `1`-periodic in `t` and differentiable along
-the curves `t ↦ u(s, t)`, which the linearized Floer operator annihilates, vanishes: it is the
-field `dφ_{s₀, t}(x) v` of the linearized flow
-(`TauCeti.SmoothTwoForm.exists_eq_mfderiv_timeDependentFlowOf_of_floerLinearization_eq_zero`), and
-periodicity says that `dφ_{s₀, s₀ + 1}(x)` fixes `v`. -/
+/-- *At a nondegenerate orbit the linearization has no periodic stationary kernel.* Let {lean}`G` be
+a time-dependent Hamiltonian whose vector field is $`1`-periodic and jointly $`C^2`, and let
+{lean}`x` be a nondegenerate fixed point of the time-one map $`\varphi_{s_0, s_0 + 1}`, with the
+flow from $`(s_0, x)` defined at time $`s_0 + 1`. Let {lean}`J` be a family with injective values
+along the stationary cylinder $`u(s, t) = \varphi_{s_0, t}(x)`, such as a family of almost complex
+structures, and $`\nabla` a torsion-free connection. A field {lean}`ξ` along $`u`, independent of
+$`s`, $`1`-periodic in $`t` and differentiable along the curves $`t \mapsto u(s, t)`, which the
+linearized Floer operator annihilates, vanishes: it is the field $`d\varphi_{s_0, t}(x) v` of the
+linearized flow
+({name}`TauCeti.SmoothTwoForm.exists_eq_mfderiv_timeDependentFlowOf_of_floerLinearization_eq_zero`),
+and periodicity says that $`d\varphi_{s_0, s_0 + 1}(x)` fixes $`v`. -/
 theorem eq_zero_of_floerLinearization_eq_zero_of_isNondegenerateFixedPt (ω : SmoothTwoForm I M)
     {G : ℝ → M → ℝ} (hper : Function.Periodic (fun t ↦ ω.hamiltonianVectorField (G t)) 1)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
@@ -821,14 +846,15 @@ theorem eq_zero_of_floerLinearization_eq_zero_of_isNondegenerateFixedPt (ω : Sm
   rw [hv z, (isNondegenerateFixedPt_iff.mp hnd).2.2 v hfixv]
   exact map_zero _
 
-/-- **Nondegeneracy of an orbit through the linearization at its stationary cylinder.** Let `G` be
-a time-dependent Hamiltonian whose vector field is `1`-periodic and jointly `C²`, and let `x` be a
-fixed point of the time-one map `φ_{s₀, s₀ + 1}`, with the flow from `(s₀, x)` defined at time
-`s₀ + 1`. Let `J` be a family with injective values along the stationary cylinder
-`u(s, t) = φ_{s₀, t}(x)` and `∇` a torsion-free connection. Then `x` is nondegenerate exactly when
-every `C¹` field along `u` which is independent of `s`, `1`-periodic in `t` and annihilated by the
-linearized Floer operator vanishes. This is the manifold counterpart of
-`TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`.
+/-- *Nondegeneracy of an orbit through the linearization at its stationary cylinder.* Let {lean}`G`
+be a time-dependent Hamiltonian whose vector field is $`1`-periodic and jointly $`C^2`, and let
+{lean}`x` be a fixed point of the time-one map $`\varphi_{s_0, s_0 + 1}`, with the flow from
+$`(s_0, x)` defined at time $`s_0 + 1`. Let {lean}`J` be a family with injective values along the
+stationary cylinder $`u(s, t) = \varphi_{s_0, t}(x)` and $`\nabla` a torsion-free connection. Then
+{lean}`x` is nondegenerate exactly when every $`C^1` field along $`u` which is independent of $`s`,
+$`1`-periodic in $`t` and annihilated by the linearized Floer operator vanishes. This is the
+manifold counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator")}`TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`.
 -/
 theorem isNondegenerateFixedPt_iff_forall_eq_zero_of_floerLinearization_eq_zero
     (ω : SmoothTwoForm I M) {G : ℝ → M → ℝ}

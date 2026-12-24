@@ -13,64 +13,70 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Analysis.Complex.HolomorphicFunctions.Lp.Removable
 import TauCeti.Analysis.Complex.Liouville
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-integrable solutions of the formal adjoint at the point at infinity
 
-On the Riemann sphere, read in the coordinate `w ∈ ℂ ≅ ℝ × ℝ`, Floer data that are a fixed
-`ω`-invariant complex structure `J₀` and the zero perturbation near `w = ∞` have the formal adjoint
-`D^* η = -ω♭ (∂s ξ - J₀ ∂t ξ)`, `ξ = ω♭⁻¹ ∘ η`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv`), a Cauchy–Riemann
-operator. The cokernel of the linearized operator `D_u : W^{1,2} → L²` of the sphere consists of
-square-integrable covector fields `η` with `D^* η = 0` in the weak sense. Near the point at infinity
-a covector field `η` is read in the chart `ζ = w⁻¹` as the `(0, 1)`-form
-`η' = η (ζ⁻¹) ∘ (a + b J₀)` (`TauCeti.Floer.covectorPullback` along
-`TauCeti.Complex.realChart (·⁻¹)`), where `a + i b = -ζ⁻²` is the derivative of the inversion. The
-point `ζ = 0` is not in the domain of `η'`. This file proves that it is removable: if `η` is
-differentiable with `D^* η = 0` on `|w| > T` and `‖η‖²` is integrable there, then `η'` extends
-smoothly across `ζ = 0`
-(`exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero`, in the
-namespace `TauCeti.SymplecticForm`).
-The hypotheses are pointwise: `η` is differentiable and solves `D^* η = 0` classically. A
-cokernel element is only a weak `L²` solution, so the theorem applies to it once it is known to be
-differentiable near infinity; that interior regularity is not proved here. The semi-Fredholm
-estimate of the formal adjoint on the sphere
-(`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Sphere`) is stated for compactly supported
-fields, and applying it to cokernel elements through cutoffs near infinity needs both that
-regularity and the extension across infinity proved here.
+On the Riemann sphere, read in the coordinate
+$`w \in \mathbb{C} \cong \mathbb{R} \times \mathbb{R}`, Floer data that are a fixed
+$`\omega`-invariant complex structure $`J_0` and the zero perturbation near $`w = \infty` have the
+formal adjoint $`D^* \eta = -\omega^\flat (\partial s \xi - J_0 \partial t \xi)`,
+$`\xi = (\omega^\flat)^{-1} \circ \eta`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv`), a Cauchy–Riemann
+operator. The cokernel of the linearized operator $`D_u : W^{1,2} \to L^2` of the sphere consists of
+square-integrable covector fields $`\eta` with $`D^* \eta = 0` in the weak sense. Near the point at
+infinity a covector field $`\eta` is read in the chart $`\zeta = w^{-1}` as the $`(0, 1)`-form
+$`\eta' = \eta (\zeta^{-1}) \circ (a + b J_0)` ({name}`TauCeti.Floer.covectorPullback` along
+{lean}`TauCeti.Complex.realChart (·⁻¹)`), where $`a + i b = -\zeta^{-2}` is the derivative of the
+inversion. The point $`\zeta = 0` is not in the domain of $`\eta'`. This file proves that it is
+removable: if $`\eta` is differentiable with $`D^* \eta = 0` on $`|w| > T` and $`\|\eta\|^2` is
+integrable there, then $`\eta'` extends smoothly across $`\zeta = 0`
+({forward (full := TauCeti.SymplecticForm.exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero)}`exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`). The hypotheses are pointwise: $`\eta` is
+differentiable and solves $`D^* \eta = 0` classically. A cokernel element is only a weak $`L^2`
+solution, so the theorem applies to it once it is known to be differentiable near infinity; that
+interior regularity is not proved here. The semi-Fredholm estimate of the formal adjoint on the
+sphere ({module -checked}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Sphere`) is stated for
+compactly supported fields, and applying it to cokernel elements through cutoffs near infinity needs
+both that regularity and the extension across infinity proved here.
 
-The proof complexifies `η`. For a vector `x`, the complex function
-`G_x(w) = η(w) x - i η(w) (J₀ x)` is holomorphic where `D^* η = 0`: the equation says
-`∂s η = -(∂t η) ∘ J₀`
-(`fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero`, in the namespace
-`TauCeti.SymplecticForm`), which is the Cauchy–Riemann equation for `G_x`. The map
-`θ ↦ θ x - i θ (J₀ x)` is complex linear for the action `θ ↦ θ ∘ J₀` of `i` on covectors, so the
-complexification of `η'` at `x` is `-ζ⁻² G_x(ζ⁻¹)`. Since `‖G_x‖ ≤ C ‖η‖` is square-integrable
-near infinity, the `L²` removable singularity theorem at infinity
-(`TauCeti.HolomorphicFunctions.exists_differentiableOn_eq_inv_sq_smul_comp_inv`) extends it
-holomorphically across `ζ = 0`. The real parts at the vectors of a basis then reassemble the
-extension of `η'`.
+The proof complexifies $`\eta`. For a vector $`x`, the complex function
+$`G_x(w) = \eta(w) x - i \eta(w) (J_0 x)` is holomorphic where $`D^* \eta = 0`: the equation says
+$`\partial s \eta = -(\partial t \eta) \circ J_0`
+({name (full := TauCeti.SymplecticForm.fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero)}`fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`), which is the Cauchy–Riemann equation for $`G_x`.
+The map $`\theta \mapsto \theta(x) - i \theta(J_0(x))` is complex linear for the action
+$`\theta \mapsto \theta \circ J_0` of $`i` on covectors, so the complexification of $`\eta'` at $`x`
+is $`-\zeta^{-2} G_x(\zeta^{-1})`. Since $`\|G_x\| \le C \|\eta\|` is square-integrable near
+infinity, the $`L^2` removable singularity theorem at infinity
+({name}`TauCeti.HolomorphicFunctions.exists_differentiableOn_eq_inv_sq_smul_comp_inv`) extends it
+holomorphically across $`\zeta = 0`. The real parts at the vectors of a basis then reassemble the
+extension of $`\eta'`.
 
-When the data are `J₀` and `0` on the whole plane, the same argument shows that the cokernel of the
-sphere has no nonzero smooth elements: if `η` is differentiable with `D^* η = 0` everywhere and
-`‖η‖²` is integrable on the plane, each `G_x` is entire and equal to `w⁻² g(w⁻¹)` near infinity for
-a function `g` continuous at `0`, so it tends to `0` at infinity and vanishes by Liouville's
-theorem; hence `η = 0`
-(`eq_zero_of_floerLinearizationAdjoint_const_eq_zero`, in the namespace `TauCeti.SymplecticForm`).
-This is the vanishing of holomorphic one-forms on the Riemann sphere.
+When the data are $`J_0` and $`0` on the whole plane, the same argument shows that the cokernel of
+the sphere has no nonzero smooth elements: if $`\eta` is differentiable with $`D^* \eta = 0`
+everywhere and $`\|\eta\|^2` is integrable on the plane, each $`G_x` is entire and equal to
+$`w^{-2} g(w^{-1})` near infinity for a function $`g` continuous at $`0`, so it tends to $`0` at
+infinity and vanishes by Liouville's theorem; hence $`\eta = 0`
+({forward (full := TauCeti.SymplecticForm.eq_zero_of_floerLinearizationAdjoint_const_eq_zero)}`eq_zero_of_floerLinearizationAdjoint_const_eq_zero`,
+in the namespace {name}`TauCeti.SymplecticForm`). This is the vanishing of holomorphic one-forms on
+the Riemann sphere.
 
 ## Main results
 
-* `exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero`, in the
-  namespace `TauCeti.SymplecticForm`: square-integrable solutions of the formal adjoint near
-  infinity extend smoothly across infinity.
-* `eq_zero_of_floerLinearizationAdjoint_const_eq_zero`, in the namespace `TauCeti.SymplecticForm`:
-  differentiable square-integrable solutions of the formal adjoint of constant data on the whole
-  plane vanish.
+* {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero)}`exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero`,
+  in the namespace {name}`TauCeti.SymplecticForm`: square-integrable solutions of the formal adjoint
+  near infinity extend smoothly across infinity.
+* {forward (full := TauCeti.SymplecticForm.eq_zero_of_floerLinearizationAdjoint_const_eq_zero)}`eq_zero_of_floerLinearizationAdjoint_const_eq_zero`,
+  in the namespace {name}`TauCeti.SymplecticForm`: differentiable square-integrable solutions of the
+  formal adjoint of constant data on the whole plane vanish.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on the Fredholm theory of real Cauchy–Riemann operators on closed surfaces.
 -/
 
@@ -84,8 +90,8 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {J₀ : AlmostComplexStructure V}
 
-/-- The complexification `θ ↦ θ x - i θ (J₀ x)` of covectors at a vector `x`. It is complex
-linear for the action `θ ↦ θ ∘ J₀` of `i`. -/
+/-- The complexification $`\theta \mapsto \theta(x) - i \theta(J_0(x))` of covectors at a vector
+{lean}`x`. It is complex linear for the action $`\theta \mapsto \theta \circ J_0` of $`i`. -/
 private noncomputable def covectorComplexify (J₀ : AlmostComplexStructure V) (x : V) :
     (V →L[ℝ] ℝ) →L[ℝ] ℂ :=
   Complex.ofRealCLM.comp (ContinuousLinearMap.apply ℝ ℝ x) -
@@ -167,7 +173,7 @@ private theorem integrableOn_sq_norm_covectorComplexify {η : ℝ × ℝ → V �
     exact pow_le_pow_left₀ (norm_nonneg _) ((covectorComplexify J₀ x).le_opNorm _) 2
 
 /-- The complexification of the pullback of a covector field along the inversion is
-`-ζ⁻²` times the complexification of the field at `ζ⁻¹`. -/
+$`-\zeta^{-2}` times the complexification of the field at $`\zeta^{-1}`. -/
 private theorem covectorComplexify_covectorPullback_inv (u : ℝ × ℝ → V) (η : ℝ × ℝ → V →L[ℝ] ℝ)
     {ζ : ℝ × ℝ} (hζ : Complex.equivRealProdCLM.symm ζ ≠ 0) (x : V) :
     covectorComplexify J₀ x (covectorPullback (TauCeti.Complex.realChart (·⁻¹))
@@ -185,13 +191,15 @@ private theorem covectorComplexify_covectorPullback_inv (u : ℝ × ℝ → V) (
   -- The coefficient `⟨a, b⟩` rebuilt from the components of `e (-(q²)⁻¹)` is `-(q²)⁻¹`.
   rw [Complex.equivRealProdCLM_apply, Complex.eta]
 
-/-- **Square-integrable solutions of the formal adjoint extend across infinity.** Let `J₀` be an
-`ω`-invariant complex structure, and let `η` be a covector field, differentiable on `|w| > T` and
-annihilated there by the formal adjoint `D^*` of the constant data `J₀` with zero perturbation, with
-`‖η‖²` integrable on `|w| > T`. Then `η` read as a `(0, 1)`-form in the chart `ζ = w⁻¹` of the
-point at infinity, `η' = TauCeti.Floer.covectorPullback (realChart (·⁻¹)) J₀ u η`, agrees off
-`ζ = 0` with a field that is smooth on the whole disc `|ζ| < T⁻¹`. The statement has content only
-for `0 < T`: for `T ≤ 0` Lean's `T⁻¹ ≤ 0` makes that disc empty. -/
+/-- *Square-integrable solutions of the formal adjoint extend across infinity.* Let {lean}`J₀` be an
+{lean}`ω`-invariant complex structure, and let {lean}`η` be a covector field, differentiable on
+$`|w| > T` and annihilated there by the formal adjoint $`D^*` of the constant data {lean}`J₀` with
+zero perturbation, with $`\|\eta\|^2` integrable on $`|w| > T`. Then {lean}`η` read as a
+$`(0, 1)`-form in the chart $`\zeta = w^{-1}` of the point at infinity, $`\eta'` =
+{name}`TauCeti.Floer.covectorPullback` along {lean}`TauCeti.Complex.realChart (·⁻¹)` applied to
+{lean}`J₀`, {lean}`u` and {lean}`η`, agrees off $`\zeta = 0` with a field that is smooth on the
+whole disc $`|\zeta| < T^{-1}`. The statement has content only for $`0 < T`: for $`T \le 0` Lean's
+$`T^{-1} \le 0` makes that disc empty. -/
 theorem exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_eq_zero
     (hJ₀ : ω.Invariant J₀) (u : ℝ × ℝ → V) {η : ℝ × ℝ → V →L[ℝ] ℝ} {T : ℝ}
     (hη : ∀ z : ℝ × ℝ, T < ‖Complex.equivRealProdCLM.symm z‖ → DifferentiableAt ℝ η z)
@@ -233,12 +241,12 @@ theorem exists_contDiffOn_eq_covectorPullback_inv_of_floerLinearizationAdjoint_e
     simp only [hgeq (b k) _ (by simpa using hζ) hζ0, smul_eq_mul, neg_mul, Complex.neg_re, e]
   simp [hk, Module.Basis.coord_apply, Finsupp.single_apply]
 
-/-- **Square-integrable solutions of the formal adjoint of constant data vanish.** Let `J₀` be an
-`ω`-invariant complex structure, and let `η` be a differentiable covector field on the plane,
-annihilated everywhere by the formal adjoint `D^*` of the constant data `J₀` with zero
-perturbation, with `‖η‖²` integrable on the plane. Then `η = 0`. Read on the Riemann sphere,
-the complexification of `η` at each vector is a holomorphic one-form on the whole sphere, and the
-sphere has no nonzero holomorphic one-forms. -/
+/-- *Square-integrable solutions of the formal adjoint of constant data vanish.* Let {lean}`J₀` be
+an {lean}`ω`-invariant complex structure, and let {lean}`η` be a differentiable covector field on
+the plane, annihilated everywhere by the formal adjoint $`D^*` of the constant data {lean}`J₀` with
+zero perturbation, with $`\|\eta\|^2` integrable on the plane. Then $`\eta = 0`. Read on the Riemann
+sphere, the complexification of {lean}`η` at each vector is a holomorphic one-form on the whole
+sphere, and the sphere has no nonzero holomorphic one-forms. -/
 theorem eq_zero_of_floerLinearizationAdjoint_const_eq_zero (hJ₀ : ω.Invariant J₀)
     (u : ℝ × ℝ → V) {η : ℝ × ℝ → V →L[ℝ] ℝ} (hη : Differentiable ℝ η)
     (hD : ∀ z, ω.floerLinearizationAdjoint (fun _ _ ↦ J₀.toLinearMap.toContinuousLinearMap)

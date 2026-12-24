@@ -9,67 +9,78 @@ public import TauCeti.Analysis.Calculus.ContDiff.Prod
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.DetLine
 import TauCeti.Algebra.Ring.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line along the associativity family pre-glued at its output end
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`, charted by the positive end chart `φ'_∞`. At the boundary of the one-dimensional moduli spaces
-of the family, a member `u` at a fixed parameter `τ` breaks off a Floer cylinder `v` at the output
-end. Counting these boundaries with signs, as the associativity of the pair-of-pants product
-requires, needs the orientation of the glued solutions near the broken configuration `(u, v)` to
-be the product of the orientations of the pieces. Orientations of moduli spaces are orientations
-of the determinant lines of their linearized operators, so the product is an isomorphism
+The associativity family
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)` lives on
+spheres with three input ends at the moving punctures
+$`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`, charted by the positive end chart
+$`\varphi'_{\infty}`. At the boundary of the one-dimensional moduli spaces of the family, a member
+$`u` at a fixed parameter $`\tau` breaks off a Floer cylinder $`v` at the output end. Counting these
+boundaries with signs, as the associativity of the pair-of-pants product requires, needs the
+orientation of the glued solutions near the broken configuration $`(u, v)` to be the product of the
+orientations of the pieces. Orientations of moduli spaces are orientations of the determinant lines
+of their linearized operators, so the product is an isomorphism
 
-`det D_u ⊗ det D_v ≃ det D_w`
+$`\det D_u \otimes \det D_v \simeq \det D_w`
 
-for the realizations `D_u : W^{1,2}_0 → L²` on the sphere minus the centers (for the weight
-`TauCeti.Floer.movingEndsWeight`), `D_v : W^{1,2}(ℝ × S¹, V) → L²` of the end datum
-`H'(t, y) = -Hout(-t, y)` along `v`, and `D_w` along a map `w` glued from `u` and `v` at the output
-end, such as the pre-glued map `w_R = preglueEnd ∞ x u v R` (`TauCeti.Floer.preglueEnd`). For
-regular pieces, `D_u` and `D_v` onto, it is the gluing isomorphism of a Floer cylinder into an end,
-`TauCeti.SymplecticForm.preglueEndDetLineEquiv`, for the puncture `∞`, the chart of the output end
-as a band chart of the sphere minus the centers (`TauCeti.Floer.movingEndBandChart` at the end
-`none`) and the far-end transfer `TauCeti.Floer.movingEndFarTransfer` of the configuration at `τ`.
-It takes as a hypothesis that the pregluing of the kernels followed by the projection
-`p ↦ p - Q (D_w p)` along a right inverse `Q` of `D_w` is a bijection
-`ker D_u × ker D_v ≃ ker D_w`, as it is along `w_R` for long necks and right inverses of bounded
-norm (`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd_of_associativity`).
-Right inverses of norm bounded independently of `R` exist
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_associativity`).
+for the realizations $`D_u : W^{1,2}_0 \to L^2` on the sphere minus the centers (for the weight
+{name}`TauCeti.Floer.movingEndsWeight`), $`D_v : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2` of the
+end datum $`H'(t, y) = -\mathrm{Hout}(-t, y)` along $`v`, and $`D_w` along a map $`w` glued from
+$`u` and $`v` at the output end, such as the pre-glued map
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`). For
+regular pieces, $`D_u` and $`D_v` onto, it is the gluing isomorphism of a Floer cylinder into an
+end, {name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`, for the puncture $`\infty`, the chart of
+the output end as a band chart of the sphere minus the centers
+({name}`TauCeti.Floer.movingEndBandChart` at the end {name}`none`) and the far-end transfer
+{name}`TauCeti.Floer.movingEndFarTransfer` of the configuration at $`\tau`. It takes as a hypothesis
+that the pregluing of the kernels followed by the projection $`p \mapsto p - Q(D_w(p))` along a
+right inverse $`Q` of $`D_w` is a bijection $`\ker D_u \times \ker D_v \simeq \ker D_w`, as it is
+along $`w_R` for long necks and right inverses of bounded norm
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Kernel")}`TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd_of_associativity`).
+Right inverses of norm bounded independently of $`R` exist
+({forward}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_associativity`).
 
 This file proves that for long necks this glued orientation is well defined
-(`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_associativity`, in the
-namespace `TauCeti.SymplecticForm`): for every bound `C₁` and every large `R`, the isomorphisms
-built from any two right inverses of `D_{w_R}` of norm at most `C₁` differ by a positive factor.
-It is the independence along a sphere with moving input ends pre-glued at its output end,
-`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_movingEnds` in the same
-namespace, for the configuration at `τ`:
+({forward (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_associativity)}`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_associativity`,
+in the namespace {name}`TauCeti.SymplecticForm`): for every bound $`C_1` and every large $`R`, the
+isomorphisms built from any two right inverses of $`D_{w_R}` of norm at most $`C_1` differ by a
+positive factor. It is the independence along a sphere with moving input ends pre-glued at its
+output end,
+{name (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_movingEnds)}`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_movingEnds`
+in the same namespace, for the configuration at $`\tau`:
 
 * the configuration has nonzero scales, disjoint input discs and centers in the disc
-  `|w| ≤ 2 exp (2π)`
-  (`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`);
-* the family is `C²` off the centers (`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`);
-* beyond the height `2` of the output end it is the pair-of-pants datum whose only nonzero
-  Hamiltonian is `Hout` (`TauCeti.Floer.associativityPerturbation_components_positiveEndChart_inf`),
-  whose end Hamiltonian in the positive end chart is `H'(t, y) = -Hout(-t, y)`
-  (`TauCeti.Floer.positiveEndHamiltonian_single_inf`).
+  $`|w| \le 2 \exp (2\pi)`
+  ({name}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`);
+* the family is $`C^2` off the centers
+  ({name}`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`);
+* beyond the height $`2` of the output end it is the pair-of-pants datum whose only nonzero
+  Hamiltonian is $`\mathrm{Hout}`
+  ({name}`TauCeti.Floer.associativityPerturbation_components_positiveEndChart_inf`), whose end
+  Hamiltonian in the positive end chart is $`H'(t, y) = -\mathrm{Hout}(-t, y)`
+  ({name}`TauCeti.Floer.positiveEndHamiltonian_single_inf`).
 
-The isomorphisms are stated for the end Hamiltonian `H'` itself, as are the kernel and the right
+The isomorphisms are stated for the end Hamiltonian $`H'` itself, as are the kernel and the right
 inverses along the family; the moving-ends statement takes the end Hamiltonian in any form equal to
-`positiveEndHamiltonian (Pi.single ∞ Hout) ∞`. The target is a symplectic vector space, and the
-input ends are not treated here.
+{name}`TauCeti.Floer.positiveEndHamiltonian` of {name}`Pi.single` $`\infty` $`\mathrm{Hout}` at
+$`\infty`. The target is a symplectic vector space, and the input ends are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing and determinant line bundles).
 -/
 
@@ -86,21 +97,23 @@ open Floer ContinuousLinearMap StripSobolev
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
-/-- **For long necks the glued orientation of regular pieces along the associativity family
-pre-glued at its output end does not depend on the right inverse.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_associativity`,
-let `D_u` and `D_v` have bounded right inverses `Q_u` and `Q_v` and finite-dimensional kernels, as
-for regular pieces, and fix a bound `C₁`. For every large gluing parameter `R` and any two right
-inverses `Q` and `Q'` of the linearized operator `D_{w_R}` of `K_τ` along
-`w_R = preglueEnd ∞ x u v R` with `‖Q‖ ≤ C₁` and `‖Q'‖ ≤ C₁`, the gluing isomorphisms
-`det D_u ⊗ det D_v ≃ det D_{w_R}` built from `Q` and from `Q'`
-(`TauCeti.SymplecticForm.preglueEndDetLineEquiv` for the chart of the output end as a band chart of
-the sphere minus the centers and the far-end transfer `TauCeti.Floer.movingEndFarTransfer` of the
-configuration at `τ`) differ by a positive factor, so they carry an orientation of
-`det D_u ⊗ det D_v` to the same orientation of `det D_{w_R}`. Here `h` and `h'` are the
-bijectivity of the kernel gluing maps along `Q` and `Q'`, which the isomorphisms take as
-hypotheses; it holds for every large `R` and every such right inverse
-(`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd_of_associativity`). -/
+/-- *For long necks the glued orientation of regular pieces along the associativity family pre-glued
+at its output end does not depend on the right inverse.* Under the hypotheses of
+{forward}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_associativity`,
+let $`D_u` and $`D_v` have bounded right inverses $`Q_u` and $`Q_v` and finite-dimensional kernels,
+as for regular pieces, and fix a bound {lean}`C₁`. For every large gluing parameter $`R` and any two
+right inverses $`Q` and $`Q'` of the linearized operator $`D_{w_R}` of $`K_{\tau}` along
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` with $`\|Q\| \le C_1` and $`\|Q'\| \le C_1`,
+the gluing isomorphisms $`\det D_u \otimes \det D_v \simeq \det D_{w_R}` built from $`Q` and from
+$`Q'` ({name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv` for the chart of the output end as a
+band chart of the sphere minus the centers and the far-end transfer
+{name}`TauCeti.Floer.movingEndFarTransfer` of the configuration at {lean}`τ`) differ by a positive
+factor, so they carry an orientation of $`\det D_u \otimes \det D_v` to the same orientation of
+$`\det D_{w_R}`. Here $`h` and $`h'` are the bijectivity of the kernel gluing maps along $`Q` and
+$`Q'`, which the isomorphisms take as hypotheses; it holds for every large $`R` and every such right
+inverse
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Kernel")}`TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd_of_associativity`).
+-/
 theorem eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

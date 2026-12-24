@@ -13,51 +13,54 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.CauchyRiemann
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Manifold.Energy
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy planes in a closed weakly exact manifold are constant
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact: its integral over
-every sphere vanishes (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. This file proves that every pseudoholomorphic plane
-`u : ℝ × ℝ → M` of finite area, for a smooth almost complex structure `J₀` tamed by `ω`, is
-constant
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_eq_of_isWeaklyExact`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact: its
+integral over every sphere vanishes ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of a
+closed symplectically aspherical manifold. This file proves that every pseudoholomorphic plane
+$`u : \mathbb{R} \times \mathbb{R} \to M` of finite area, for a smooth almost complex structure
+$`J_0` tamed by $`\omega`, is constant
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_eq_of_isWeaklyExact`).
 
 Such planes are the bubbles of Gromov–Floer compactness: where the derivatives of a sequence of
 Floer solutions blow up, rescaling produces a nonconstant plane of this kind, holomorphic for the
 structure frozen at the bubbling point, whose area is finite and at least a positive quantum. In the
 form in which the compactness theorems produce them, such a plane has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so its area is
-not bounded below by a positive quantum
-(`TauCeti.SmoothTwoForm.IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact`). So
-in a closed weakly exact manifold no bubbling occurs: a finite set of points each carrying such a
-bubble is empty (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`eq_empty_of_forall_exists_ofReal_le_lintegral_eval₂_of_isWeaklyExact`). This is the input of
-compactness up to breaking there, for Floer cylinders, pairs of pants, PSS planes and the families
-of Floer data behind the identities of the pair-of-pants product.
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so its
+area is not bounded below by a positive quantum
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact`).
+So in a closed weakly exact manifold no bubbling occurs: a finite set of points each carrying such a
+bubble is empty (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eq_empty_of_forall_exists_ofReal_le_lintegral_eval₂_of_isWeaklyExact)}`eq_empty_of_forall_exists_ofReal_le_lintegral_eval₂_of_isWeaklyExact`).
+This is the input of compactness up to breaking there, for Floer cylinders, pairs of pants, PSS
+planes and the families of Floer data behind the identities of the pair-of-pants product.
 
 The plane extends across the point at infinity
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`),
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`),
 so it is a pseudoholomorphic sphere, presented by its restrictions to the two hemispheres in the
-charts `z` and `1 / z`. On the unit circle the inversion is the complex conjugation, so these two
+charts $`z` and $`1 / z`. On the unit circle the inversion is the complex conjugation, so these two
 discs have the same boundary loop with opposite orientations, and a pair of such discs is constant
 in a weakly exact manifold
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_eq_of_disc_pair`). The first disc covers the
-closed unit disc of the plane and the second its complement.
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_eq_of_disc_pair`). The first disc covers
+the closed unit disc of the plane and the second its complement.
 
-The Floer equation `(du - X_K)^{0,1} = 0` with zero perturbation `K = 0` is the Cauchy–Riemann
-equation `∂ₜu = J ∂ₛu` (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_iff`),
-which converts between the two forms in which the removal of singularities and the disc pair are
-stated.
+The Floer equation $`(du - X_K)^{0,1} = 0` with zero perturbation $`K = 0` is the Cauchy–Riemann
+equation $`\partial_t u = J \partial_s u`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_iff`), which converts between
+the two forms in which the removal of singularities and the disc pair are stated.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.2 (removal of singularities) and Lemma 2.2.1
-  (energy and area of `J`-holomorphic curves).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.2 (removal of singularities) and Lemma 2.2.1
+  (energy and area of $`J`-holomorphic curves).
 -/
 
 public section
@@ -74,9 +77,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M]
   {ω : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M} {u : ℝ × ℝ → M}
 
-/-- A finite-energy `J₀`-holomorphic plane `u` in a closed manifold is a sphere: read in the chart
-`1 / z` at infinity and filled at `0` with its limit `q` at infinity, it is smooth on the whole
-plane and `J₀`-holomorphic on the disc of radius `2`. -/
+/-- A finite-energy {lean}`J₀`-holomorphic plane {lean}`u` in a closed manifold is a sphere: read in
+the chart $`1 / z` at infinity and filled at $`0` with its limit $`q` at infinity, it is smooth on
+the whole plane and {lean}`J₀`-holomorphic on the disc of radius $`2`. -/
 private theorem IsNondegenerate.exists_contMDiff_update_comp_inv (hω : ω.IsNondegenerate)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x))
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I (⊤ : ℕ∞) u)
@@ -114,11 +117,13 @@ private theorem IsNondegenerate.exists_contMDiff_update_comp_inv (hω : ω.IsNon
   have hy0 : equivRealProdCLM.symm y ≠ 0 := by simpa using hy.2
   exact ((hu _).comp y (contDiffAt_realChart_inv hy0).contMDiffAt).contMDiffWithinAt
 
-/-- **Finite-energy planes in a closed weakly exact manifold are constant.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over every
-sphere vanishing (`TauCeti.IsWeaklyExact`), and let `J₀` be a smooth almost complex structure on
-`M` tamed by `ω`. Then every `C¹` map `u : ℝ × ℝ → M` solving the Cauchy–Riemann equation
-`∂ₜu = J₀(u) ∂ₛu` with integrable area density `ω(∂ₛu, ∂ₜu)` is constant. -/
+/-- *Finite-energy planes in a closed weakly exact manifold are constant.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, its integral over every
+sphere vanishing ({name}`TauCeti.IsWeaklyExact`), and let {lean}`J₀` be a smooth almost complex
+structure on {lean}`M` tamed by {lean}`ω`. Then every $`C^1` map
+$`u : \mathbb{R} \times \mathbb{R} \to M` solving the Cauchy–Riemann equation
+$`\partial_t u = J_0(u) \partial_s u` with integrable area density
+$`\omega(\partial_s u, \partial_t u)` is constant. -/
 theorem IsNondegenerate.exists_forall_eq_of_isWeaklyExact (hω : ω.IsNondegenerate)
     (hW : IsWeaklyExact ω.val)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x))
@@ -174,13 +179,14 @@ theorem IsNondegenerate.exists_forall_eq_of_isWeaklyExact (hω : ω.IsNondegener
     simp only [u₂, update_of_ne hy0, realChart_inv_involutive z] at h₂
     exact h₂
 
-/-- **Finite-area bubbles in a closed weakly exact manifold have zero area.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M` that is weakly exact, and let `J` be structures on
-the tangent spaces of `M`, tamed by `ω`, which are those of a smooth almost complex structure, as
-is the structure frozen at a point of the domain of a Floer problem. Then every `C¹` map
-`u : ℝ × ℝ → M` solving the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` whose area
-`∫⁻ ω(∂ₛu, ∂ₜu)` is finite has area zero. So the lower bound by a positive quantum that the bubbles
-of Gromov–Floer compactness satisfy cannot hold for any bubble in `M`. -/
+/-- *Finite-area bubbles in a closed weakly exact manifold have zero area.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, and let {lean}`J` be
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω`, which are those of a smooth
+almost complex structure, as is the structure frozen at a point of the domain of a Floer problem.
+Then every $`C^1` map $`u : \mathbb{R} \times \mathbb{R} \to M` solving the Cauchy–Riemann equation
+$`\partial_t u = J(u) \partial_s u` whose area $`\int^{-} \omega(\partial_s u, \partial_t u)` is
+finite has area zero. So the lower bound by a positive quantum that the bubbles of Gromov–Floer
+compactness satisfy cannot hold for any bubble in {lean}`M`. -/
 theorem IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact (hω : ω.IsNondegenerate)
     (hW : IsWeaklyExact ω.val) {J : (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJt : ∀ x, (hω.symplecticFormAt x).Tames (J x))
@@ -215,13 +221,14 @@ theorem IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact (hω : ω.IsN
     exact zero_apply v
   simp only [hd, SmoothBundleForm.eval₂_self, ENNReal.ofReal_zero, lintegral_zero]
 
-/-- **No bubble of positive quantum in a closed weakly exact manifold.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M` that is weakly exact, and let `J` be structures on the tangent
-spaces of `M`, tamed by `ω`, which are those of a smooth almost complex structure. If a `C¹` map
-`u : ℝ × ℝ → M` solving the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` has finite area
-`∫⁻ ω(∂ₛu, ∂ₜu)` at least `κ`, then `κ ≤ 0`. This is the form in which Gromov–Floer compactness
-rules out bubbling points: there every bubble has area at least a positive quantum, and at most the
-finite mass lost at the bubbling point. -/
+/-- *No bubble of positive quantum in a closed weakly exact manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M` that is weakly exact, and let {lean}`J` be
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω`, which are those of a smooth
+almost complex structure. If a $`C^1` map $`u : \mathbb{R} \times \mathbb{R} \to M` solving the
+Cauchy–Riemann equation $`\partial_t u = J(u) \partial_s u` has finite area
+$`\int^{-} \omega(\partial_s u, \partial_t u)` at least {lean}`κ`, then $`\kappa \le 0`. This is the
+form in which Gromov–Floer compactness rules out bubbling points: there every bubble has area at
+least a positive quantum, and at most the finite mass lost at the bubbling point. -/
 theorem IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val)
     {J : (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -240,13 +247,14 @@ theorem IsNondegenerate.nonpos_of_ofReal_le_lintegral_eval₂_of_isWeaklyExact
   rwa [hω.lintegral_eval₂_eq_zero_of_isWeaklyExact hW hJt hJ₀ hu hCR hfin, nonpos_iff_eq_zero,
     ENNReal.ofReal_eq_zero] at hκ
 
-/-- **No bubbling points in a closed weakly exact manifold.** Let `ω` be a nondegenerate two-form
-on a closed manifold `M` that is weakly exact, and let `Z` be a finite set of points, each `z ∈ Z`
-with a quantum `κ z > 0`. If every `z ∈ Z` carries a `C¹` plane `w`, solving the Cauchy–Riemann
-equation `∂ₜw = J(w) ∂ₛw` for structures `J` on the tangent spaces of `M`, tamed by `ω`, which are
-those of a smooth almost complex structure, and whose area `∫⁻ ω(∂ₛw, ∂ₜw)` is finite and at least
-`κ z`, then `Z` is empty. This is the form in which the Gromov–Floer compactness theorems with
-bubbles produce their bubbling points, so in `M` they produce none. -/
+/-- *No bubbling points in a closed weakly exact manifold.* Let {lean}`ω` be a nondegenerate
+two-form on a closed manifold {lean}`M` that is weakly exact, and let {lean}`Z` be a finite set of
+points, each $`z \in Z` with a quantum $`\kappa z > 0`. If every $`z \in Z` carries a $`C^1` plane
+$`w`, solving the Cauchy–Riemann equation $`\partial_t w = J(w) \partial_s w` for structures $`J` on
+the tangent spaces of {lean}`M`, tamed by {lean}`ω`, which are those of a smooth almost complex
+structure, and whose area $`\int^{-} \omega(\partial_s w, \partial_t w)` is finite and at least
+$`\kappa z`, then {lean}`Z` is empty. This is the form in which the Gromov–Floer compactness
+theorems with bubbles produce their bubbling points, so in {lean}`M` they produce none. -/
 theorem IsNondegenerate.eq_empty_of_forall_exists_ofReal_le_lintegral_eval₂_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val) {Y : Type*} {Z : Finset Y} {κ : Y → ℝ}
     (hκ : ∀ z ∈ Z, 0 < κ z)

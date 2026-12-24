@@ -8,77 +8,92 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.LowEnergyNeck.Manifold
 import TauCeti.Topology.Separation.Regular
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer half-cylinders of small energy, uniformly
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, `H : ℝ → M → ℝ` a Hamiltonian, `1`-periodic in time, all of whose `1`-periodic
-orbits `x` are isolated at `t = 0`, as nondegenerate orbits are (no other `1`-periodic orbit starts
-close to `x 0`), and `J_t` almost complex structures on the tangent spaces of `M`, with
-`J_t` and the Hamiltonian vector fields `X_{H_t}` `C²` in the charts of `M`. Sizes in `M` are
-measured through a `C¹` map `e : M → F` into a finite-dimensional normed space, injective and with
-injective differential, such as a Whitney embedding of `M`, with respect to which the structures
-are uniformly tame: `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, $`H : \mathbb{R} \to M \to \mathbb{R}` a Hamiltonian, $`1`-periodic in time,
+all of whose $`1`-periodic orbits $`x` are isolated at $`t = 0`, as nondegenerate orbits are (no
+other $`1`-periodic orbit starts close to $`x(0)`), and $`J_t` almost complex structures on the
+tangent spaces of $`M`, with $`J_t` and the Hamiltonian vector fields $`X_{H_t}` $`C^2` in the
+charts of $`M`. Sizes in $`M` are measured through a $`C^1` map $`e : M \to F` into a
+finite-dimensional normed space, injective and with injective differential, such as a Whitney
+embedding of $`M`, with respect to which the structures are uniformly tame:
+$`c \|d e\, v\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-A sequence of Floer cylinders, or of Floer solutions on a cylindrical end of a punctured domain
-such as an end of a pair of pants, converges in Gromov–Floer compactness to a limit `v` away from
-its bubbling points, and `v` converges along the end to a `1`-periodic orbit `x`
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit`,
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Closed`). The solutions themselves need not
-converge to `x` uniformly along the end: energy may escape along it, and then Floer cylinders
-break off between the solutions and their limit. This file treats the case where no energy
-escapes along the end: then far out along the end the solutions stay uniformly close to `x`, and if
-moreover they converge to `v` locally uniformly beyond a height `R₀`, they converge to `v`
-uniformly on `[R, ∞) × [0, 1]` for every `R > R₀`. The results are in the namespace
-`TauCeti.SmoothTwoForm`.
+A sequence of Floer cylinders, or of Floer solutions on a cylindrical end of a punctured domain such
+as an end of a pair of pants, converges in Gromov–Floer compactness to a limit $`v` away from its
+bubbling points, and $`v` converges along the end to a $`1`-periodic orbit $`x`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Closed`). The solutions themselves
+need not converge to $`x` uniformly along the end: energy may escape along it, and then Floer
+cylinders break off between the solutions and their limit. This file treats the case where no energy
+escapes along the end: then far out along the end the solutions stay uniformly close to $`x`, and if
+moreover they converge to $`v` locally uniformly beyond a height $`R_0`, they converge to $`v`
+uniformly on $`[R, \infty) \times [0, 1]` for every $`R > R_0`. The results are in the namespace
+{name}`TauCeti.SmoothTwoForm`.
 
-* **Half-cylinders of small energy stay near one orbit.** For every `ε > 0` there are `δ > 0` and
-  `η > 0` such that every Floer solution on a half-cylinder `(a, ∞) × ℝ / ℤ` of energy less than
-  `δ` stays within `ε` of a single `1`-periodic orbit on `[a + η, ∞) × ℝ`, measured through `e`
-  (`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`),
-  and likewise on `(-∞, a - η] × ℝ` for a half-cylinder `(-∞, a) × ℝ / ℤ`
-  (`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`).
-  The constants depend neither on the solution nor on `a`. The neck theorem for windows
-  `(a, b) × ℝ / ℤ` of small energy
-  (`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`)
-  gives, for every `b`, an orbit near the solution on `[a + η, b - η] × ℝ`; all these orbits are
-  near the loop of the solution at `a + η`, so one of them stays near the solution on the whole
-  half-cylinder, with three times the tolerance.
-* **No energy escapes, the solutions stay near the orbit far out.** Let `u_k` be Floer solutions
-  on a half-cylinder `(a, ∞) × ℝ / ℤ` such that no energy escapes along the end: for every `δ > 0`
-  there is `R` such that the energy of `u_k` over `(R, ∞) × [0, 1]` is less than `δ` for all large
-  `k`. Let the loops `t ↦ e(u_k(s, t))` converge uniformly on `[0, 1]` to those of a map `v` at
-  arbitrarily large heights `s`, and let the loops of `v` converge uniformly on `[0, 1]` to a loop
-  `x` as `s → ∞`. Then for every `ε > 0` there is `R` such that `e(u_k(s, t))` is within `ε` of
-  `e(x(t))` for all `s ≥ R`, all `t ∈ [0, 1]` and all large `k`
-  (`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atTop`), and likewise at the
-  negative end (`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atBot`). Indeed, far out
-  along the end each `u_k` stays near one orbit `y_k`, and at a height where the loops of `u_k`
-  are close to those of `v` and the loop of `v` is close to `x`, the orbit `y_k` is close to `x`.
-* **Uniform convergence beyond the region of local convergence.** If moreover the `e ∘ u_k`
-  converge locally uniformly to `e ∘ v` on `(R₀, ∞) × ℝ`, as the solutions of Gromov–Floer
-  compactness do beyond their bubbling points, then they converge uniformly on `[R, ∞) × [0, 1]`
-  for every `R > R₀` (`IsNondegenerate.tendstoUniformlyOn_Ici_of_floer`; at the negative end
-  `IsNondegenerate.tendstoUniformlyOn_Iic_of_floer`): on the compact part `[R, R'] × [0, 1]` by
-  local uniform convergence, and beyond `R'` because both `e ∘ u_k` and `e ∘ v` are close to
-  `e ∘ x` there.
-* **The solutions keep the asymptotic orbit of the limit.** If moreover `x` is a `1`-periodic orbit
-  and the loops of each `u_k` converge along the end to a `1`-periodic orbit `y_k`, then `y_k = x`
-  for all large `k` (`IsNondegenerate.eventually_eq_of_floer_atTop`; at the negative end
-  `IsNondegenerate.eventually_eq_of_floer_atBot`). Indeed `e(y_k(0))` is within any `ε` of
-  `e(x(0))` for large `k`, `e` is an embedding of the compact manifold `M`, and `x` is isolated
-  among the `1`-periodic orbits. So without escaping energy no Floer cylinder breaks off along the
-  end: the solutions and their limit are asymptotic to the same orbit.
+* *Half-cylinders of small energy stay near one orbit.* For every $`\varepsilon > 0` there are
+  $`\delta > 0` and $`\eta > 0` such that every Floer solution on a half-cylinder
+  $`(a, \infty) \times \mathbb{R} / \mathbb{Z}` of energy less than $`\delta` stays within
+  $`\varepsilon` of a single $`1`-periodic orbit on $`[a + \eta, \infty) \times \mathbb{R}`,
+  measured through $`e`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi)}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`),
+  and likewise on $`(-\infty, a - \eta] \times \mathbb{R}` for a half-cylinder
+  $`(-\infty, a) \times \mathbb{R} / \mathbb{Z}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio)}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`).
+  The constants depend neither on the solution nor on $`a`. The neck theorem for windows
+  $`(a, b) \times \mathbb{R} / \mathbb{Z}` of small energy
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer)}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`)
+  gives, for every $`b`, an orbit near the solution on $`[a + \eta, b - \eta] \times \mathbb{R}`;
+  all these orbits are near the loop of the solution at $`a + \eta`, so one of them stays near the
+  solution on the whole half-cylinder, with three times the tolerance.
+* *No energy escapes, the solutions stay near the orbit far out.* Let $`u_k` be Floer solutions on a
+  half-cylinder $`(a, \infty) \times \mathbb{R} / \mathbb{Z}` such that no energy escapes along the
+  end: for every $`\delta > 0` there is $`R` such that the energy of $`u_k` over
+  $`(R, \infty) \times [0, 1]` is less than $`\delta` for all large $`k`. Let the loops
+  $`t \mapsto e(u_k(s, t))` converge uniformly on $`[0, 1]` to those of a map $`v` at arbitrarily
+  large heights $`s`, and let the loops of $`v` converge uniformly on $`[0, 1]` to a loop $`x` as
+  $`s \to \infty`. Then for every $`\varepsilon > 0` there is $`R` such that $`e(u_k(s, t))` is
+  within $`\varepsilon` of $`e(x(t))` for all $`s \ge R`, all $`t \in [0, 1]` and all large $`k`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atTop)}`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atTop`),
+  and likewise at the negative end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atBot)}`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atBot`).
+  Indeed, far out along the end each $`u_k` stays near one orbit $`y_k`, and at a height where the
+  loops of $`u_k` are close to those of $`v` and the loop of $`v` is close to $`x`, the orbit $`y_k`
+  is close to $`x`.
+* *Uniform convergence beyond the region of local convergence.* If moreover the $`e \circ u_k`
+  converge locally uniformly to $`e \circ v` on $`(R_0, \infty) \times \mathbb{R}`, as the solutions
+  of Gromov–Floer compactness do beyond their bubbling points, then they converge uniformly on
+  $`[R, \infty) \times [0, 1]` for every $`R > R_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_Ici_of_floer)}`IsNondegenerate.tendstoUniformlyOn_Ici_of_floer`;
+  at the negative end
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_Iic_of_floer)}`IsNondegenerate.tendstoUniformlyOn_Iic_of_floer`):
+  on the compact part $`[R, R'] \times [0, 1]` by local uniform convergence, and beyond $`R'`
+  because both $`e \circ u_k` and $`e \circ v` are close to $`e \circ x` there.
+* *The solutions keep the asymptotic orbit of the limit.* If moreover $`x` is a $`1`-periodic orbit
+  and the loops of each $`u_k` converge along the end to a $`1`-periodic orbit $`y_k`, then
+  $`y_k = x` for all large $`k`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_eq_of_floer_atTop)}`IsNondegenerate.eventually_eq_of_floer_atTop`;
+  at the negative end
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_eq_of_floer_atBot)}`IsNondegenerate.eventually_eq_of_floer_atBot`).
+  Indeed $`e(y_k(0))` is within any $`\varepsilon` of $`e(x(0))` for large $`k`, $`e` is an
+  embedding of the compact manifold $`M`, and $`x` is isolated among the $`1`-periodic orbits. So
+  without escaping energy no Floer cylinder breaks off along the end: the solutions and their limit
+  are asymptotic to the same orbit.
 
-The case where energy escapes along the end, in which the translates of the `u_k` along the end
-converge to Floer cylinders broken off between the `u_k` and `v`, is not treated here.
+The case where energy escapes along the end, in which the translates of the $`u_k` along the end
+converge to Floer cylinders broken off between the $`u_k` and $`v`, is not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the compactness of the moduli spaces of Floer trajectories.
 -/
 
@@ -98,20 +113,22 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 
 /-! ### Half-cylinders of small energy -/
 
-/-- **A Floer half-cylinder of small energy stays near a single orbit.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, `H` a `C²` Hamiltonian,
-`1`-periodic in time, all of whose `1`-periodic orbits `x` are isolated at `t = 0`: no other
-`1`-periodic orbit starts close to `x 0`, as for nondegenerate orbits
-(`IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq`). Let `J_t` be
-almost complex structures, with `J_t` and `X_{H_t}` `C²` in the charts of `M`. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, with the structures uniformly tame with respect to `e`: `c ‖d e v‖² ≤ ω(v, J_t v)`.
+/-- *A Floer half-cylinder of small energy stays near a single orbit.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M`, {lean}`H` a $`C^2` Hamiltonian,
+$`1`-periodic in time, all of whose $`1`-periodic orbits $`x` are isolated at $`t = 0`: no other
+$`1`-periodic orbit starts close to $`x(0)`, as for nondegenerate orbits
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq`).
+Let $`J_t` be almost complex structures, with $`J_t` and $`X_{H_t}` $`C^2` in the charts of
+{lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with injective differential into a
+finite-dimensional normed space, with the structures uniformly tame with respect to {lean}`e`:
+$`c \|d e\, v\|^2 \le \omega(v, J_t v)`.
 
-Then for every `ε > 0` there are `δ > 0` and `η > 0` with the following property. Let `u` be `C³`
-on a half-cylinder `(a, ∞) × ℝ`, of period one in `t` there, solving the Floer equation
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there. If the energy of `u` over `(a, ∞) × [0, 1]` is
-less than `δ`, then there is a `1`-periodic orbit `x` such that `e(u(s, t))` is within `ε` of
-`e(x(t))` for all `s ≥ a + η` and all `t`. -/
+Then for every $`\varepsilon > 0` there are $`\delta > 0` and $`\eta > 0` with the following
+property. Let $`u` be $`C^3` on a half-cylinder $`(a, \infty) \times \mathbb{R}`, of period one in
+$`t` there, solving the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`
+there. If the energy of $`u` over $`(a, \infty) \times [0, 1]` is less than $`\delta`, then there is
+a $`1`-periodic orbit $`x` such that $`e(u(s, t))` is within {lean}`ε` of $`e(x(t))` for all
+$`s \ge a + \eta` and all $`t`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -163,12 +180,13 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_I
         gcongr
     _ = ε := by ring
 
-/-- **A Floer half-cylinder of small energy at a negative end stays near a single orbit.** Under
-the hypotheses of
-`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`, for
-every `ε > 0` there are `δ > 0` and `η > 0` such that every Floer solution `u` on a half-cylinder
-`(-∞, a) × ℝ`, of period one in `t`, with energy less than `δ` over `(-∞, a) × [0, 1]`, stays
-within `ε` of a single `1`-periodic orbit `x`, measured through `e`, for all `s ≤ a - η`. -/
+/-- *A Floer half-cylinder of small energy at a negative end stays near a single orbit.* Under the
+hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`,
+for every $`\varepsilon > 0` there are $`\delta > 0` and $`\eta > 0` such that every Floer solution
+$`u` on a half-cylinder $`(-\infty, a) \times \mathbb{R}`, of period one in $`t`, with energy less
+than $`\delta` over $`(-\infty, a) \times [0, 1]`, stays within {lean}`ε` of a single $`1`-periodic
+orbit $`x`, measured through {lean}`e`, for all $`s \le a - \eta`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -222,17 +240,18 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_I
 
 /-! ### No energy escapes along an end -/
 
-/-- **Without energy escaping along the positive end, Floer solutions stay uniformly close to the
-asymptotic orbit far out along it.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`, let
-`u_k` be `C³` Floer solutions on a half-cylinder `(a, ∞) × ℝ`, of period one in `t`, such that no
-energy escapes along the end: for every `δ > 0` there is `R` such that the energy of `u_k` over
-`(R, ∞) × [0, 1]` is less than `δ` for all large `k`. Suppose that at arbitrarily large heights
-`s` the loops `t ↦ e(u_k(s, t))` converge uniformly on `[0, 1]` to `t ↦ e(v(s, t))`, and that the
-loops `t ↦ e(v(s, t))` converge uniformly on `[0, 1]` to `e ∘ x` as `s → ∞`, as for the limit `v`
-of a sequence of Floer cylinders and its asymptotic orbit `x`. Then for every `ε > 0` there is `R`
-such that `e(u_k(s, t))` is within `ε` of `e(x(t))` for all `s ≥ R`, all `t ∈ [0, 1]` and all
-large `k`. -/
+/-- *Without energy escaping along the positive end, Floer solutions stay uniformly close to the
+asymptotic orbit far out along it.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`,
+let $`u_k` be $`C^3` Floer solutions on a half-cylinder $`(a, \infty) \times \mathbb{R}`, of period
+one in $`t`, such that no energy escapes along the end: for every $`\delta > 0` there is $`R` such
+that the energy of $`u_k` over $`(R, \infty) \times [0, 1]` is less than $`\delta` for all large
+$`k`. Suppose that at arbitrarily large heights $`s` the loops $`t \mapsto e(u_k(s, t))` converge
+uniformly on $`[0, 1]` to $`t \mapsto e(v(s, t))`, and that the loops $`t \mapsto e(v(s, t))`
+converge uniformly on $`[0, 1]` to $`e \circ x` as $`s \to \infty`, as for the limit {lean}`v` of a
+sequence of Floer cylinders and its asymptotic orbit {lean}`x`. Then for every $`\varepsilon > 0`
+there is $`R` such that $`e(u_k(s, t))` is within {lean}`ε` of $`e(x(t))` for all $`s \ge R`, all
+$`t \in [0, 1]` and all large $`k`. -/
 theorem exists_eventually_forall_dist_lt_of_floer_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -291,15 +310,17 @@ theorem exists_eventually_forall_dist_lt_of_floer_atTop
     _ < ε / 4 + ε / 4 + (ε / 4 + ε / 4) := by gcongr
     _ = ε := by ring
 
-/-- **Without energy escaping along the negative end, Floer solutions stay uniformly close to the
-asymptotic orbit far out along it.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`, let
-`u_k` be `C³` Floer solutions on a half-cylinder `(-∞, a) × ℝ`, of period one in `t`, such that for
-every `δ > 0` there is `R` with the energy of `u_k` over `(-∞, R) × [0, 1]` less than `δ` for all
-large `k`. If at heights `s` arbitrarily close to `-∞` the loops `t ↦ e(u_k(s, t))` converge
-uniformly on `[0, 1]` to `t ↦ e(v(s, t))`, and the loops `t ↦ e(v(s, t))` converge uniformly on
-`[0, 1]` to `e ∘ x` as `s → -∞`, then for every `ε > 0` there is `R` such that `e(u_k(s, t))` is
-within `ε` of `e(x(t))` for all `s ≤ R`, all `t ∈ [0, 1]` and all large `k`. -/
+/-- *Without energy escaping along the negative end, Floer solutions stay uniformly close to the
+asymptotic orbit far out along it.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`,
+let $`u_k` be $`C^3` Floer solutions on a half-cylinder $`(-\infty, a) \times \mathbb{R}`, of period
+one in $`t`, such that for every $`\delta > 0` there is $`R` with the energy of $`u_k` over
+$`(-\infty, R) \times [0, 1]` less than $`\delta` for all large $`k`. If at heights $`s` arbitrarily
+close to $`-\infty` the loops $`t \mapsto e(u_k(s, t))` converge uniformly on $`[0, 1]` to
+$`t \mapsto e(v(s, t))`, and the loops $`t \mapsto e(v(s, t))` converge uniformly on $`[0, 1]` to
+$`e \circ x` as $`s \to -\infty`, then for every $`\varepsilon > 0` there is $`R` such that
+$`e(u_k(s, t))` is within {lean}`ε` of $`e(x(t))` for all $`s \le R`, all $`t \in [0, 1]` and all
+large $`k`. -/
 theorem exists_eventually_forall_dist_lt_of_floer_atBot
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -360,15 +381,17 @@ theorem exists_eventually_forall_dist_lt_of_floer_atBot
 
 /-! ### Uniform convergence along an end -/
 
-/-- **Without energy escaping along the positive end, Floer solutions converge uniformly on
-`[R, ∞) × [0, 1]` beyond the region of local convergence.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`, let
-`u_k` be `C³` Floer solutions on a half-cylinder `(a, ∞) × ℝ`, of period one in `t`, such that for
-every `δ > 0` there is `R` with the energy of `u_k` over `(R, ∞) × [0, 1]` less than `δ` for all
-large `k`. Suppose that the maps `e ∘ u_k` converge locally uniformly to `e ∘ v` on `(R₀, ∞) × ℝ`,
-as the solutions of Gromov–Floer compactness do beyond their bubbling points, and that the loops
-`t ↦ e(v(s, t))` converge uniformly on `[0, 1]` as `s → ∞`. Then for every `R > R₀` the maps
-`e ∘ u_k` converge to `e ∘ v` uniformly on `[R, ∞) × [0, 1]`. -/
+/-- *Without energy escaping along the positive end, Floer solutions converge uniformly on
+$`[R, \infty) \times [0, 1]` beyond the region of local convergence.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Ioi`,
+let $`u_k` be $`C^3` Floer solutions on a half-cylinder $`(a, \infty) \times \mathbb{R}`, of period
+one in $`t`, such that for every $`\delta > 0` there is {lean}`R` with the energy of $`u_k` over
+$`(R, \infty) \times [0, 1]` less than $`\delta` for all large $`k`. Suppose that the maps
+$`e \circ u_k` converge locally uniformly to $`e \circ v` on $`(R_0, \infty) \times \mathbb{R}`, as
+the solutions of Gromov–Floer compactness do beyond their bubbling points, and that the loops
+$`t \mapsto e(v(s, t))` converge uniformly on $`[0, 1]` as $`s \to \infty`. Then for every
+$`R > R_0` the maps $`e \circ u_k` converge to $`e \circ v` uniformly on
+$`[R, \infty) \times [0, 1]`. -/
 theorem tendstoUniformlyOn_Ici_of_floer
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -429,14 +452,16 @@ theorem tendstoUniformlyOn_Ici_of_floer
           gcongr
       _ = ε := by ring
 
-/-- **Without energy escaping along the negative end, Floer solutions converge uniformly on
-`(-∞, R] × [0, 1]` beyond the region of local convergence.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`, let
-`u_k` be `C³` Floer solutions on a half-cylinder `(-∞, a) × ℝ`, of period one in `t`, such that for
-every `δ > 0` there is `R` with the energy of `u_k` over `(-∞, R) × [0, 1]` less than `δ` for all
-large `k`. If the maps `e ∘ u_k` converge locally uniformly to `e ∘ v` on `(-∞, R₀) × ℝ` and the
-loops `t ↦ e(v(s, t))` converge uniformly on `[0, 1]` as `s → -∞`, then for every `R < R₀` the maps
-`e ∘ u_k` converge to `e ∘ v` uniformly on `(-∞, R] × [0, 1]`. -/
+/-- *Without energy escaping along the negative end, Floer solutions converge uniformly on
+$`(-\infty, R] \times [0, 1]` beyond the region of local convergence.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_Iio`,
+let $`u_k` be $`C^3` Floer solutions on a half-cylinder $`(-\infty, a) \times \mathbb{R}`, of period
+one in $`t`, such that for every $`\delta > 0` there is {lean}`R` with the energy of $`u_k` over
+$`(-\infty, R) \times [0, 1]` less than $`\delta` for all large $`k`. If the maps $`e \circ u_k`
+converge locally uniformly to $`e \circ v` on $`(-\infty, R_0) \times \mathbb{R}` and the loops
+$`t \mapsto e(v(s, t))` converge uniformly on $`[0, 1]` as $`s \to -\infty`, then for every
+$`R < R_0` the maps $`e \circ u_k` converge to $`e \circ v` uniformly on
+$`(-\infty, R] \times [0, 1]`. -/
 theorem tendstoUniformlyOn_Iic_of_floer
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -500,13 +525,13 @@ theorem tendstoUniformlyOn_Iic_of_floer
 
 /-! ### The asymptotic orbits of the solutions -/
 
-/-- **Without energy escaping along the positive end, the solutions eventually converge to the
-asymptotic orbit of their limit.** Under the hypotheses of
-`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atTop`, let `x` be a `1`-periodic orbit,
-the asymptotic orbit of the limit `v`, and suppose that the loops of each `u_k` converge, as
-`s → ∞`, to a `1`-periodic orbit `y_k`. Then `y_k = x` for all large `k`: when no energy escapes
-along the end, no Floer cylinder breaks off there, and the solutions and their limit have the same
-asymptotic orbit. -/
+/-- *Without energy escaping along the positive end, the solutions eventually converge to the
+asymptotic orbit of their limit.* Under the hypotheses of
+{name}`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atTop`, let {lean}`x` be a
+$`1`-periodic orbit, the asymptotic orbit of the limit {lean}`v`, and suppose that the loops of each
+$`u_k` converge, as $`s \to \infty`, to a $`1`-periodic orbit $`y_k`. Then $`y_k = x` for all large
+$`k`: when no energy escapes along the end, no Floer cylinder breaks off there, and the solutions
+and their limit have the same asymptotic orbit. -/
 theorem eventually_eq_of_floer_atTop
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)
@@ -549,11 +574,12 @@ theorem eventually_eq_of_floer_atTop
   -- The orbit `x` is isolated, and `y_k` starts close to `x 0`.
   exact (hy0.eventually (hiso x hx)).mono fun k hk ↦ hk (y k) (hy k) rfl
 
-/-- **Without energy escaping along the negative end, the solutions eventually converge to the
-asymptotic orbit of their limit.** Under the hypotheses of
-`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atBot`, let `x` be a `1`-periodic orbit,
-the asymptotic orbit of the limit `v` as `s → -∞`, and suppose that the loops of each `u_k`
-converge, as `s → -∞`, to a `1`-periodic orbit `y_k`. Then `y_k = x` for all large `k`. -/
+/-- *Without energy escaping along the negative end, the solutions eventually converge to the
+asymptotic orbit of their limit.* Under the hypotheses of
+{name}`IsNondegenerate.exists_eventually_forall_dist_lt_of_floer_atBot`, let {lean}`x` be a
+$`1`-periodic orbit, the asymptotic orbit of the limit {lean}`v` as $`s \to -\infty`, and suppose
+that the loops of each $`u_k` converge, as $`s \to -\infty`, to a $`1`-periodic orbit $`y_k`. Then
+$`y_k = x` for all large $`k`. -/
 theorem eventually_eq_of_floer_atBot
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
     (hHper : Periodic H 1)

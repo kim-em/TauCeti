@@ -10,31 +10,37 @@ public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.Geometry.Symplectic.Complex.ImInner.QuadraticHamiltonian
 import TauCeti.Geometry.Symplectic.JHolomorphic.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator of quadratic Hamiltonians along the origin
 
-Let `F` be a finite-dimensional complex inner product space, with the symplectic form
-`ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) and the complex structure `i`. The quadratic
-model operators of the pair of pants and of the spheres with moving input ends linearize the Floer
-equation along the constant map `0`, for Hamiltonian perturbations whose two components at each
-point are multiples `p ‖y‖²` and `q ‖y‖²` of the squared norm.
+Let $`F` be a finite-dimensional complex inner product space, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`)
+and the complex structure $`i`. The quadratic model operators of the pair of pants and of the
+spheres with moving input ends linearize the Floer equation along the constant map $`0`, for
+Hamiltonian perturbations whose two components at each point are multiples $`p \|y\|^2` and
+$`q \|y\|^2` of the squared norm.
 
-* **The coefficient.** For the complex structure `i`, the Hamiltonian vector fields `-2 p i y` and
-  `-2 q i y` are complex linear, so the zeroth-order part of the linearized operator at such a
-  point is `v ↦ -(2 q v - 2 p i v)`, along every map
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_mul_norm_sq`). The quadratic model operators
-  on the plane, on the pair of pants and on spheres with moving input ends are computed from it.
-* **The conjugated cokernel equation.** If the zeroth-order part is `-(σ(1) v + σ(i) i v)` for a
-  real covector `σ` of `ℂ`, the derivative of an exponent `g`, then a covector field annihilated
-  by the formal adjoint satisfies `∂s η + (∂t η) ∘ i + σ(1) η + σ(i) η ∘ i = 0`: the weighted field
-  `e^g η` satisfies the Cauchy–Riemann equation
-  (`TauCeti.SymplecticForm.cauchyRiemann_of_floerLinearizationAdjoint_eq_zero`).
+* *The coefficient.* For the complex structure $`i`, the Hamiltonian vector fields $`-2 p i y` and
+  $`-2 q i y` are complex linear, so the zeroth-order part of the linearized operator at such a
+  point is $`v \mapsto -(2 q v - 2 p i v)`, along every map
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_mul_norm_sq`). The quadratic model
+  operators on the plane, on the pair of pants and on spheres with moving input ends are computed
+  from it.
+* *The conjugated cokernel equation.* If the zeroth-order part is $`-(\sigma(1) v + \sigma(i) i v)`
+  for a real covector $`\sigma` of $`\mathbb{C}`, the derivative of an exponent $`g`, then a
+  covector field annihilated by the formal adjoint satisfies
+  $`\partial s \eta + (\partial t \eta) \circ i + \sigma(1) \eta + \sigma(i) \eta \circ i = 0`: the
+  weighted field $`e^g \eta` satisfies the Cauchy–Riemann equation
+  ({forward}`TauCeti.SymplecticForm.cauchyRiemann_of_floerLinearizationAdjoint_eq_zero`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, where
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, where
   the linearized operators of quadratic Hamiltonians serve as models for the index.
 -/
 
@@ -48,9 +54,10 @@ namespace TauCeti.SymplecticForm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The zeroth-order coefficient for quadratic Hamiltonians.** Along any map `u`, for the
-complex structure `i` and Hamiltonians whose components at `z` are `p ‖y‖²` and `q ‖y‖²`, the
-zeroth-order part of the linearized operator at `z` is `v ↦ -(2 q v - 2 p i v)`. -/
+/-- *The zeroth-order coefficient for quadratic Hamiltonians.* Along any map {lean}`u`, for the
+complex structure $`i` and Hamiltonians whose components at {lean}`z` are $`p \|y\|^2` and
+$`q \|y\|^2`, the zeroth-order part of the linearized operator at {lean}`z` is
+$`v \mapsto -(2 q v - 2 p i v)`. -/
 theorem floerLinearizationCoeff_mul_norm_sq {Ks Kt : ℝ × ℝ → F → ℝ} {u : ℝ × ℝ → F}
     {z : ℝ × ℝ} {p q : ℝ}
     (hKs : Ks z = fun y ↦ p * ‖y‖ ^ 2) (hKt : Kt z = fun y ↦ q * ‖y‖ ^ 2) (v : F) :
@@ -70,11 +77,13 @@ theorem floerLinearizationCoeff_mul_norm_sq {Ks Kt : ℝ × ℝ → F → ℝ} {
   push_cast
   linear_combination (2 * q : ℂ) * I_sq
 
-/-- **The conjugated cokernel equation.** Let the zeroth-order part of the linearized operator
-along `0` at `z`, for the complex structure `i`, be `v ↦ -(σ(1) v + σ(i) i v)` for a real covector
-`σ` of `ℂ`. If the formal adjoint annihilates a covector field `η` differentiable at `z`, then
-`∂s η + σ(1) η + ((∂t η) ∘ i + σ(i) η ∘ i) = 0` at `z`: when `σ` is the derivative of an exponent
-`g`, the weighted field `e^g η` satisfies the Cauchy–Riemann equation there. -/
+/-- *The conjugated cokernel equation.* Let the zeroth-order part of the linearized operator along
+$`0` at {lean}`z`, for the complex structure $`i`, be $`v \mapsto -(\sigma(1) v + \sigma(i) i v)`
+for a real covector {lean}`σ` of $`\mathbb{C}`. If the formal adjoint annihilates a covector field
+{lean}`η` differentiable at {lean}`z`, then
+$`\partial s \eta + \sigma(1) \eta + ((\partial t \eta) \circ i + \sigma(i) \eta \circ i) = 0` at
+{lean}`z`: when {lean}`σ` is the derivative of an exponent $`g`, the weighted field $`e^g \eta`
+satisfies the Cauchy–Riemann equation there. -/
 theorem cauchyRiemann_of_floerLinearizationAdjoint_eq_zero (ω : SymplecticForm F)
     {Ks Kt : ℝ × ℝ → F → ℝ} {σ : ℂ →L[ℝ] ℝ} {η : ℝ × ℝ → F →L[ℝ] ℝ} {z : ℝ × ℝ}
     (hη : DifferentiableAt ℝ η z)

@@ -10,54 +10,62 @@ public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Bubble
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Geometry.Symplectic.Floer.CylindricalEnd
 import TauCeti.Geometry.Symplectic.JHolomorphic.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No bubbling for Floer solutions in a symplectic vector space
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. Gromov–Floer compactness for
-solutions of the Floer equation `(du - X_{Ks,Kt})^{0,1} = 0` of bounded energy has to deal with
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. Gromov–Floer compactness for
+solutions of the Floer equation $`(du - X_{K_s,K_t})^{0,1} = 0` of bounded energy has to deal with
 bubbling: where the derivatives of a sequence of solutions blow up, rescaling produces a
 nonconstant pseudoholomorphic plane of finite area, the bubble
-(`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`). In a
+({name}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`). In a
 symplectic vector space the form is exact and such planes do not exist, so the derivatives of
 solutions of bounded energy with values in a compact set stay bounded. This file proves this, for
 every energy level and not only below the bubbling threshold of
-`TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy`. The results, in the namespace
-`TauCeti.SymplecticForm`, are the following.
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy`. The results, in the namespace
+{name}`TauCeti.SymplecticForm`, are the following.
 
-* **No blow-up at a point**
-  (`not_tendsto_norm_fderiv_atTop_of_setLIntegral_floerEnergyDensity_le`).
-  For a `C²` perturbation `Ks ds + Kt dt` and a `C²` almost complex structure `J(z, x)` on
-  `U × V`, the derivatives of smooth solutions `uₙ` on `U` with values in a compact set `K` and
-  energy over `U` bounded by `E` cannot tend to infinity along points `zₙ → z₀ ∈ U`, provided that
-  `ω` tames `J(z₀, x)` for `x ∈ K`. The bubble `v` at `z₀` is a `C¹` plane, holomorphic for the
-  frozen structure `J(z₀, ·)`, with `‖dv(0)‖ = 1` and with area at most `E`. Tameness on the
-  compact set `K` bounds `‖dv‖²` by a multiple of the area density, so `‖dv‖²` is integrable, and
-  then `v` is constant
-  (`TauCeti.SymplecticForm.exists_eq_const_of_isComplexLinearMap_of_contDiff_one`), which
-  contradicts `‖dv(0)‖ = 1`.
-* **Bounded derivatives on compact sets**
-  (`exists_forall_norm_fderiv_le_of_isCompact_of_setLIntegral_floerEnergyDensity_le`). For a
-  compact `D ⊆ U` on which `J` is tamed by `ω` over `K`, there is a bound `M` on `‖du‖` over `D`,
-  uniform over all smooth solutions on `U` with values in `K` and energy over `U` at most `E`.
-* **Bounded derivatives of Floer cylinders**
-  (`exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`,
-  and `exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le` in
-  Lipschitz form). For a Hamiltonian `H_t` of period one in `t` and an almost complex structure
-  `J_t(x)` tamed by `ω` on `K`, there is a bound on `‖du‖` over the whole cylinder, uniform over all
-  smooth Floer cylinders `u` of period one with values in `K` and energy at most `E` over
-  `ℝ × [0, 1]`. As in `TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy`, translation in
-  `s` and periodicity in `t` move any point into the window `(-1, 1) × (-1/2, 3/2)`, whose energy
-  is at most `3 E`.
+* *No blow-up at a point*
+  ({forward (full := TauCeti.SymplecticForm.not_tendsto_norm_fderiv_atTop_of_setLIntegral_floerEnergyDensity_le)}`not_tendsto_norm_fderiv_atTop_of_setLIntegral_floerEnergyDensity_le`).
+  For a $`C^2` perturbation $`K_s\,ds + K_t\,dt` and a $`C^2` almost complex structure $`J(z, x)` on
+  $`U \times V`, the derivatives of smooth solutions $`u_n` on $`U` with values in a compact set
+  $`K` and energy over $`U` bounded by $`E` cannot tend to infinity along points
+  $`z_n \to z_0 \in U`, provided that $`\omega` tames $`J(z_0, x)` for $`x \in K`. The bubble $`v`
+  at $`z_0` is a $`C^1` plane, holomorphic for the frozen structure $`J(z_0, \cdot)`, with
+  $`\|dv(0)\| = 1` and with area at most $`E`. Tameness on the compact set $`K` bounds $`\|dv\|^2`
+  by a multiple of the area density, so $`\|dv\|^2` is integrable, and then $`v` is constant
+  ({name}`TauCeti.SymplecticForm.exists_eq_const_of_isComplexLinearMap_of_contDiff_one`), which
+  contradicts $`\|dv(0)\| = 1`.
+* *Bounded derivatives on compact sets*
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_isCompact_of_setLIntegral_floerEnergyDensity_le)}`exists_forall_norm_fderiv_le_of_isCompact_of_setLIntegral_floerEnergyDensity_le`).
+  For a compact $`D \subseteq U` on which $`J` is tamed by $`\omega` over $`K`, there is a bound
+  $`M` on $`\|du\|` over $`D`, uniform over all smooth solutions on $`U` with values in $`K` and
+  energy over $`U` at most $`E`.
+* *Bounded derivatives of Floer cylinders*
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le)}`exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`,
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le)}`exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le`
+  in Lipschitz form). For a Hamiltonian $`H_t` of period one in $`t` and an almost complex structure
+  $`J_t(x)` tamed by $`\omega` on $`K`, there is a bound on $`\|du\|` over the whole cylinder,
+  uniform over all smooth Floer cylinders $`u` of period one with values in $`K` and energy at most
+  $`E` over $`\mathbb{R} \times [0, 1]`. As in
+  {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.SmallEnergy`, translation in $`s` and
+  periodicity in $`t` move any point into the window $`(-1, 1) \times (-1/2, 3/2)`, whose energy is
+  at most $`3E`.
 
 The uniform Lipschitz bound is the hypothesis under which the levels of sequences of Floer
-trajectories are selected and matched in `TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking`
-and `TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit`. It holds for smooth trajectories
-with values in a compact set and bounded energy, for one `C²` structure `J_t(x)` tamed on that set.
+trajectories are selected and matched in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Breaking` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.BrokenLimit`. It holds for smooth
+trajectories with values in a compact set and bounded energy, for one $`C^2` structure $`J_t(x)`
+tamed on that set.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 4.2
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 4.2
   (rescaling where the derivatives blow up), Section 4.6 (bubbling) and Section 8.1 (bubbles of
   inhomogeneous equations are holomorphic for the frozen structure).
 -/
@@ -72,12 +80,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {Ks Kt : ℝ × ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V} {U : Set (ℝ × ℝ)}
   {z₀ : ℝ × ℝ}
 
-/-- **No blow-up of the derivatives in a symplectic vector space.** Let the perturbation
-`Ks ds + Kt dt` be `C²` and `J(z, x)` be `C²` on `U × V` for an open set `U ⊆ ℝ × ℝ`, and let
-`uₙ` be smooth solutions of the Floer equation `(du - X_{Ks,Kt})^{0,1} = 0` for `J(z, u)` on `U`,
-with values in a compact set `K` and Floer energy over `U` at most `E`. If `ω` tames `J(z₀, x)`
-for `x ∈ K`, then the derivatives `‖duₙ(zₙ)‖` do not tend to infinity along any sequence of points
-`zₙ → z₀ ∈ U`. -/
+/-- *No blow-up of the derivatives in a symplectic vector space.* Let the perturbation
+$`K_s\,ds + K_t\,dt` be $`C^2` and $`J(z, x)` be $`C^2` on $`U \times V` for an open set
+$`U \subseteq \mathbb{R} \times \mathbb{R}`, and let $`u_n` be smooth solutions of the Floer
+equation $`(du - X_{K_s,K_t})^{0,1} = 0` for $`J(z, u)` on {lean}`U`, with values in a compact set
+{lean}`K` and Floer energy over {lean}`U` at most {lean}`E`. If {lean}`ω` tames $`J(z_0, x)` for
+$`x \in K`, then the derivatives $`\|du_n(z_n)\|` do not tend to infinity along any sequence of
+points $`z_n \to z_0 \in U`. -/
 theorem not_tendsto_norm_fderiv_atTop_of_setLIntegral_floerEnergyDensity_le
     (ω : SymplecticForm V) {K : Set V} {u : ℕ → ℝ × ℝ → V} {z : ℕ → ℝ × ℝ} {E : ℝ}
     (hU : IsOpen U) (hz₀ : z₀ ∈ U) (hK : IsCompact K)
@@ -133,12 +142,13 @@ theorem not_tendsto_norm_fderiv_atTop_of_setLIntegral_floerEnergyDensity_le
     hJ₀.contDiffOn hv (fun _ ↦ mem_univ _) (fun w ↦ htame _ (hvK w)) hCR hint
   simp at hv0
 
-/-- **Floer solutions of bounded energy in a symplectic vector space have bounded derivatives on
-compact sets.** Let the perturbation `Ks ds + Kt dt` be `C²` and `J(z, x)` be `C²` on `U × V`
-for an open set `U ⊆ ℝ × ℝ`, let `D ⊆ U` be compact and `K ⊆ V` compact, with `J(z, x)` tamed by
-`ω` for `z ∈ D` and `x ∈ K`. For every `E` there is a bound `M` such that every smooth solution
-`u` of the Floer equation `(du - X_{Ks,Kt})^{0,1} = 0` for `J(z, u)` on `U`, with values in `K`
-and Floer energy over `U` at most `E`, satisfies `‖du‖ ≤ M` on `D`. -/
+/-- *Floer solutions of bounded energy in a symplectic vector space have bounded derivatives on
+compact sets.* Let the perturbation $`K_s\,ds + K_t\,dt` be $`C^2` and $`J(z, x)` be $`C^2` on
+$`U \times V` for an open set $`U \subseteq \mathbb{R} \times \mathbb{R}`, let $`D \subseteq U` be
+compact and $`K \subseteq V` compact, with $`J(z, x)` tamed by {lean}`ω` for $`z \in D` and
+$`x \in K`. For every {lean}`E` there is a bound $`M` such that every smooth solution $`u` of the
+Floer equation $`(du - X_{K_s,K_t})^{0,1} = 0` for $`J(z, u)` on {lean}`U`, with values in {lean}`K`
+and Floer energy over {lean}`U` at most {lean}`E`, satisfies $`\|du\| \le M` on {lean}`D`. -/
 theorem exists_forall_norm_fderiv_le_of_isCompact_of_setLIntegral_floerEnergyDensity_le
     (ω : SymplecticForm V)
     {K : Set V} {D : Set (ℝ × ℝ)} (hU : IsOpen U) (hD : IsCompact D) (hDU : D ⊆ U)
@@ -163,12 +173,13 @@ theorem exists_forall_norm_fderiv_le_of_isCompact_of_setLIntegral_floerEnergyDen
   refine tendsto_atTop_mono (fun n ↦ ?_) tendsto_natCast_atTop_atTop
   exact (Nat.cast_le.2 (hψ.id_le n)).trans (hz (ψ n)).le
 
-/-- **Floer cylinders of bounded energy in a symplectic vector space have bounded derivatives.**
-Let `H_t` be a `C²` Hamiltonian of period one in `t` and `J_t(x)` a `C²` almost complex structure,
-and let `K ⊆ V` be compact with `J_t(x)` tamed by `ω` for `x ∈ K`. For every `E` there is a
-bound `M` such that every smooth solution `u` of the Floer equation
-`∂s u + J_t(u) (∂t u - X_{H_t}(u)) = 0` of period one in `t`, with values in `K` and Floer energy at
-most `E` over the strip `ℝ × [0, 1]`, satisfies `‖du‖ ≤ M` everywhere. -/
+/-- *Floer cylinders of bounded energy in a symplectic vector space have bounded derivatives.* Let
+$`H_t` be a $`C^2` Hamiltonian of period one in $`t` and $`J_t(x)` a $`C^2` almost complex
+structure, and let $`K \subseteq V` be compact with $`J_t(x)` tamed by {lean}`ω` for $`x \in K`. For
+every {lean}`E` there is a bound $`M` such that every smooth solution $`u` of the Floer equation
+$`\partial s u + J_t(u) (\partial t u - X_{H_t}(u)) = 0` of period one in $`t`, with values in
+{lean}`K` and Floer energy at most {lean}`E` over the strip $`\mathbb{R} \times [0, 1]`, satisfies
+$`\|du\| \le M` everywhere. -/
 theorem exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V} {K : Set V}
     (hH : ContDiff ℝ 2 (uncurry H)) (hHper : Periodic H 1)
@@ -214,11 +225,11 @@ theorem exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le (ω :
       exact ⟨by norm_num, by constructor <;> linarith [ht.1, ht.2]⟩)
   rwa [hvd] at h
 
-/-- **Floer cylinders of bounded energy in a symplectic vector space are uniformly Lipschitz.**
-Under the hypotheses of
-`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`, there
-is a common Lipschitz constant for all smooth Floer cylinders of period one with values in `K` and
-Floer energy at most `E` over the strip `ℝ × [0, 1]`. -/
+/-- *Floer cylinders of bounded energy in a symplectic vector space are uniformly Lipschitz.* Under
+the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`,
+there is a common Lipschitz constant for all smooth Floer cylinders of period one with values in
+{lean}`K` and Floer energy at most {lean}`E` over the strip $`\mathbb{R} \times [0, 1]`. -/
 theorem exists_lipschitzWith_of_setLIntegral_floerEnergyDensity_le (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V} {K : Set V}
     (hH : ContDiff ℝ 2 (uncurry H)) (hHper : Periodic H 1)

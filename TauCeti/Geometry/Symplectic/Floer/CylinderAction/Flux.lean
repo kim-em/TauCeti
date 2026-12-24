@@ -10,71 +10,80 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Action.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Family
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of Floer cylinders with a flux term
 
-Let `σ` be a two-form on a manifold `M` and `X_t` a time-dependent vector field, with the one-forms
-`θ_t = ι_(X_t) σ` (`TauCeti.RoughForm.interior`). In the Floer theory of a symplectomorphism
-perturbed by a symplectic vector field that need not be Hamiltonian, the Floer equation reads
+Let $`\sigma` be a two-form on a manifold $`M` and $`X_t` a time-dependent vector field, with the
+one-forms $`\theta_t = \iota_{X_t} \sigma` ({name}`TauCeti.RoughForm.interior`). In the Floer theory
+of a symplectomorphism perturbed by a symplectic vector field that need not be Hamiltonian, the
+Floer equation reads
 
-`∂_s u + J (∂_t u - X_t(u)) = 0`
+$`\partial_s u + J (\partial_t u - X_t(u)) = 0`
 
-for a map `u : ℝ × ℝ → M` and almost complex structures `J` for which `g(v, w) = σ(J v, w)` is a
-metric. This is the convention of the formal negative gradient flow `∂_s u = -grad Y_X(u)` of the
-closed action one-form `Y_X(γ)(ξ) = -∫₀¹ σ(∂_t γ, ξ) dt + ∫₀¹ θ_t(ξ) dt`: indeed
-`σ(J (J (∂_t u - X)), ξ) = -σ(∂_t u, ξ) + θ_t(ξ)`. Its energy density is
-`|∂_s u|² = σ(J ∂_s u, ∂_s u)`.
-Since `J ∂_s u = ∂_t u - X`, it is
+for a map $`u : \mathbb{R} \times \mathbb{R} \to M` and almost complex structures $`J` for which
+$`g(v, w) = \sigma(J v, w)` is a metric. This is the convention of the formal negative gradient flow
+$`\partial_s u = -\operatorname{grad} Y_X(u)` of the closed action one-form
+$`Y_X(\gamma)(\xi) = -\int_0^1 \sigma(\partial_t \gamma, \xi) \, dt + \int_0^1 \theta_t(\xi) \, dt`:
+indeed $`\sigma(J (J (\partial_t u - X)), \xi) = -\sigma(\partial_t u, \xi) + \theta_t(\xi)`. Its
+energy density is $`|\partial_s u|^2 = \sigma(J \partial_s u, \partial_s u)`. Since
+$`J \partial_s u = \partial_t u - X`, it is
 
-`σ(J ∂_s u, ∂_s u) = -(σ(∂_s u, ∂_t u) + θ_t(∂_s u))`
+$`\sigma(J \partial_s u, \partial_s u) = -(\sigma(\partial_s u, \partial_t u) + \theta_t(\partial_s u))`
 
-(`TauCeti.AlmostComplexStructure.apply_apply_self_eq_neg_of_add_apply_sub_eq_zero`), minus the sum
-of the area density and the flux density; in particular it is continuous whatever the regularity
-of `J` (`TauCeti.continuousOn_apply_apply_self`). Over a rectangle `[a₁, b₁] × [a₂, b₂]` the energy
-is therefore minus the area `∫ u^* σ` minus the flux `∫ ∫ θ_t(∂_s u) ds dt`
-(`TauCeti.setIntegral_apply_apply_self_eq_neg_rectangleIntegral_add`); on the strip
-`[s₀, s₁] × [0, 1]` it is minus the action with a flux term `TauCeti.cylinderFluxAction` of the
-cylinder `u` rescaled to `[0, 1] × [0, 1]`
-(`TauCeti.setIntegral_apply_apply_self_eq_neg_cylinderFluxAction`).
-No closedness or nondegeneracy of `σ` and no relation between `σ` and `J` are needed for these
+({forward}`TauCeti.AlmostComplexStructure.apply_apply_self_eq_neg_of_add_apply_sub_eq_zero`), minus
+the sum of the area density and the flux density; in particular it is continuous whatever the
+regularity of $`J` ({forward}`TauCeti.continuousOn_apply_apply_self`). Over a rectangle
+$`[a_1, b_1] \times [a_2, b_2]` the energy is therefore minus the area $`\int u^* \sigma` minus the
+flux $`\int \int \theta_t(\partial_s u) \, ds \, dt`
+({forward}`TauCeti.setIntegral_apply_apply_self_eq_neg_rectangleIntegral_add`); on the strip
+$`[s_0, s_1] \times [0, 1]` it is minus the action with a flux term
+{name}`TauCeti.cylinderFluxAction` of the cylinder $`u` rescaled to $`[0, 1] \times [0, 1]`
+({forward}`TauCeti.setIntegral_apply_apply_self_eq_neg_cylinderFluxAction`). No closedness or
+nondegeneracy of $`\sigma` and no relation between $`\sigma` and $`J` are needed for these
 identities.
 
-The positivity of `σ(J ·, ·)` is the tameness `σ(v, J' v) ≥ 0` of `J' = -J`, and the reflected map
-`v(s, t) = u(-s, t)` solves `∂_s v + J' (∂_t v - X_t(v)) = 0`, the Floer equation in the convention
-of `TauCeti.Geometry.Symplectic.Floer.CylinderAction` for tame structures. The two conventions are
-exchanged by this reflection, which also exchanges the input and output ends.
+The positivity of $`\sigma(J \cdot, \cdot)` is the tameness $`\sigma(v, J' v) \ge 0` of $`J' = -J`,
+and the reflected map $`v(s, t) = u(-s, t)` solves $`\partial_s v + J' (\partial_t v - X_t(v)) = 0`,
+the Floer equation in the convention of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.CylinderAction` for tame structures. The two
+conventions are exchanged by this reflection, which also exchanges the input and output ends.
 
-The action with a flux term of a cylinder is the integral of the action one-form `Y_X` along its
-paths `u (s, ·)`, from `s = 0` to `s = 1`. The identity over the strip therefore says that the
-energy of a Floer cylinder is minus the integral of `Y_X` along the flow line from `u (s₀, ·)` to
-`u (s₁, ·)`: it is the drop of a primitive of `Y_X` from the input end to the output end. In
-particular, when `σ(J ·, ·)` is nonnegative this integral is nonpositive
-(`TauCeti.cylinderFluxAction_comp_prodMap_affine_nonpos`). When `σ(J ·, ·)` is positive definite,
-the energy density is continuous and vanishes only where `∂_s u` does, so a Floer cylinder of zero
-energy over a nondegenerate rectangle does not depend on `s` there
-(`TauCeti.apply_eq_of_setIntegral_apply_apply_self_eq_zero`).
+The action with a flux term of a cylinder is the integral of the action one-form $`Y_X` along its
+paths $`u (s, \cdot)`, from $`s = 0` to $`s = 1`. The identity over the strip therefore says that
+the energy of a Floer cylinder is minus the integral of $`Y_X` along the flow line from
+$`u (s_0, \cdot)` to $`u (s_1, \cdot)`: it is the drop of a primitive of $`Y_X` from the input end
+to the output end. In particular, when $`\sigma(J \cdot, \cdot)` is nonnegative this integral is
+nonpositive ({forward}`TauCeti.cylinderFluxAction_comp_prodMap_affine_nonpos`). When
+$`\sigma(J \cdot, \cdot)` is positive definite, the energy density is continuous and vanishes only
+where $`\partial_s u` does, so a Floer cylinder of zero energy over a nondegenerate rectangle does
+not depend on $`s` there ({forward}`TauCeti.apply_eq_of_setIntegral_apply_apply_self_eq_zero`).
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.apply_apply_self_eq_neg_of_add_apply_sub_eq_zero`: the energy
-  density of the Floer equation with a flux term.
-* `TauCeti.continuousOn_apply_apply_self`: the energy density of a Floer cylinder is continuous.
-* `TauCeti.setIntegral_apply_apply_self_eq_neg_rectangleIntegral_add`: the energy over a rectangle
-  is minus the area minus the flux.
-* `TauCeti.setIntegral_apply_apply_self_eq_neg_cylinderFluxAction`: the energy over a strip is
-  minus the action with a flux term of the rescaled cylinder.
-* `TauCeti.cylinderFluxAction_comp_prodMap_affine_nonpos`: the integral of the action one-form
-  along a Floer cylinder is nonpositive.
-* `TauCeti.apply_eq_of_setIntegral_apply_apply_self_eq_zero`: a Floer cylinder of zero energy over
-  a nondegenerate rectangle does not depend on `s` there, when `σ(J ·, ·)` is positive definite.
+* {forward}`TauCeti.AlmostComplexStructure.apply_apply_self_eq_neg_of_add_apply_sub_eq_zero`: the
+  energy density of the Floer equation with a flux term.
+* {forward}`TauCeti.continuousOn_apply_apply_self`: the energy density of a Floer cylinder is
+  continuous.
+* {forward}`TauCeti.setIntegral_apply_apply_self_eq_neg_rectangleIntegral_add`: the energy over a
+  rectangle is minus the area minus the flux.
+* {forward}`TauCeti.setIntegral_apply_apply_self_eq_neg_cylinderFluxAction`: the energy over a strip
+  is minus the action with a flux term of the rescaled cylinder.
+* {forward}`TauCeti.cylinderFluxAction_comp_prodMap_affine_nonpos`: the integral of the action
+  one-form along a Floer cylinder is nonpositive.
+* {forward}`TauCeti.apply_eq_of_setIntegral_apply_apply_self_eq_zero`: a Floer cylinder of zero
+  energy over a nondegenerate rectangle does not depend on $`s` there, when
+  $`\sigma(J \cdot, \cdot)` is positive definite.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), 221–311, §§3.1–3.2, on the action one-form of a
   symplectomorphism perturbed by a symplectic vector field and its gradient flow.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   the energy identity of Floer cylinders.
 -/
 
@@ -93,14 +102,16 @@ namespace AlmostComplexStructure
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
 
-/-- **The energy density of the Floer equation with a flux term.** If `v + J (w - x) = 0`, which is
-the equation `∂_s u + J (∂_t u - X) = 0` at a point for `v = ∂_s u`, `w = ∂_t u` and `x = X`, then
-for every alternating form `f`,
+/-- *The energy density of the Floer equation with a flux term.* If {lean}`v + J (w - x) = 0`, which
+is the equation $`\partial_s u + J (\partial_t u - X) = 0` at a point for $`v = \partial_s u`,
+$`w = \partial_t u` and $`x = X`, then for every alternating form {lean}`f`,
 
-`f(J v, v) = -(f(v, w) + f(x, v))`.
+$`f(J v, v) = -(f(v, w) + f(x, v))`.
 
-When `f(J ·, ·)` is a metric, the left side is the energy density `|∂_s u|²`, and the right side is
-minus the sum of the area density `f(∂_s u, ∂_t u)` and the flux density `(ι_X f)(∂_s u)`. -/
+When $`f(J \cdot, \cdot)` is a metric, the left side is the energy density $`|\partial_s u|^2`, and
+the right side is minus the sum of the area density $`f(\partial_s u, \partial_t u)` and the flux
+density $`(\iota_X f)(\partial_s u)`.
+-/
 theorem apply_apply_self_eq_neg_of_add_apply_sub_eq_zero (J : AlmostComplexStructure V)
     (f : V [⋀^Fin 2]→L[ℝ] ℝ) {v w x : V} (h : v + J (w - x) = 0) :
     f ![J v, v] = -(f ![v, w] + f ![x, v]) := by
@@ -120,9 +131,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {σ : RoughForm I M ℝ 2} {X : ℝ → (x : M) → TangentSpace I x} {u : ℝ × ℝ → M}
 
-/-- The flux density `θ_t(∂_s u)` of a `C¹` map is continuous on a rectangle `[a₁, b₁] × [a₂, b₂]`
-over whose times the one-forms `θ_t = ι_(X_t) σ` are jointly continuous in the time and the
-point. -/
+/-- The flux density $`\theta_t(\partial_s u)` of a $`C^1` map is continuous on a rectangle
+$`[a_1, b_1] \times [a_2, b_2]` over whose times the one-forms $`\theta_t = \iota_{X_t} \sigma` are
+jointly continuous in the time and the point. -/
 private theorem continuousOn_fluxDensity {a b : ℝ × ℝ} (hθ : ∀ x, ∀ t ∈ Icc a.2 b.2,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
         (fun q : ℝ × M ↦ Bundle.TotalSpace.mk' (E [⋀^Fin 1]→L[ℝ] ℝ)
@@ -140,9 +151,9 @@ private theorem continuousOn_fluxDensity {a b : ℝ × ℝ} (hθ : ∀ x, ∀ t 
   exact (h.comp_of_eq continuous_swap.continuousAt rfl).continuousWithinAt
 
 omit [IsManifold I 1 M] in
-/-- Where a `C¹` map solves the Floer equation `∂_s u + J (∂_t u - X_t(u)) = 0`, its energy density
-`σ(J ∂_s u, ∂_s u)` is minus the area density `σ(∂_s u, ∂_t u)` minus the flux density
-`θ_t(∂_s u)`. -/
+/-- Where a $`C^1` map solves the Floer equation $`\partial_s u + J (\partial_t u - X_t(u)) = 0`,
+its energy density $`\sigma(J \partial_s u, \partial_s u)` is minus the area density
+$`\sigma(\partial_s u, \partial_t u)` minus the flux density $`\theta_t(\partial_s u)`. -/
 private theorem apply_apply_self_eq_neg_add_fluxDensity (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (J : (z : ℝ × ℝ) → AlmostComplexStructure (TangentSpace I (u z))) {z : ℝ × ℝ}
     (hJ : mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (1, 0) +
@@ -162,12 +173,13 @@ private theorem apply_apply_self_eq_neg_add_fluxDensity (hu : ContMDiff 𝓘(ℝ
   funext i
   fin_cases i <;> rfl
 
-/-- **The energy density of a Floer cylinder with a flux term is continuous.** Let `σ` be a
-continuous two-form and `X_t` a time-dependent vector field whose one-forms `θ_t = ι_(X_t) σ` are
-jointly continuous in the time and the point. If a `C¹` map `u` solves the Floer equation
-`∂_s u + J (∂_t u - X_t(u)) = 0` on the rectangle `[a₁, b₁] × [a₂, b₂]`, for any almost complex
-structures `J`, not necessarily continuous in `z`, then its energy density `σ(J ∂_s u, ∂_s u)` is
-continuous on the rectangle. -/
+/-- *The energy density of a Floer cylinder with a flux term is continuous.* Let {lean}`σ` be a
+continuous two-form and $`X_t` a time-dependent vector field whose one-forms
+$`\theta_t = \iota_{X_t} \sigma` are jointly continuous in the time and the point. If a $`C^1` map
+{lean}`u` solves the Floer equation $`\partial_s u + J (\partial_t u - X_t(u)) = 0` on the rectangle
+$`[a_1, b_1] \times [a_2, b_2]`, for any almost complex structures {lean}`J`, not necessarily
+continuous in $`z`, then its energy density $`\sigma(J \partial_s u, \partial_s u)` is continuous on
+the rectangle. -/
 theorem continuousOn_apply_apply_self (hσ : IsSmoothForm I 0 σ) {a b : ℝ × ℝ}
     (hθ : ∀ x, ∀ t ∈ Icc a.2 b.2,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
@@ -184,12 +196,13 @@ theorem continuousOn_apply_apply_self (hσ : IsSmoothForm I 0 σ) {a b : ℝ × 
     (continuousOn_fluxDensity hθ hu)).neg.congr fun z hz ↦
       apply_apply_self_eq_neg_add_fluxDensity hu J (hJ z hz)
 
-/-- **The energy of a Floer cylinder with a flux term over a rectangle.** Let `σ` be a continuous
-two-form and `X_t` a time-dependent vector field whose one-forms `θ_t = ι_(X_t) σ` are jointly
-continuous in the time and the point. If a `C¹` map `u` solves the Floer equation
-`∂_s u + J (∂_t u - X_t(u)) = 0` on the rectangle `[a₁, b₁] × [a₂, b₂]`, for any almost complex
-structures `J`, then its energy `∫ σ(J ∂_s u, ∂_s u)` over the rectangle is minus the area
-`∫ u^* σ` minus the flux `∫_{a₂}^{b₂} ∫_{a₁}^{b₁} θ_t(∂_s u(s, t)) ds dt`. -/
+/-- *The energy of a Floer cylinder with a flux term over a rectangle.* Let {lean}`σ` be a
+continuous two-form and $`X_t` a time-dependent vector field whose one-forms
+$`\theta_t = \iota_{X_t} \sigma` are jointly continuous in the time and the point. If a $`C^1` map
+{lean}`u` solves the Floer equation $`\partial_s u + J (\partial_t u - X_t(u)) = 0` on the rectangle
+$`[a_1, b_1] \times [a_2, b_2]`, for any almost complex structures {lean}`J`, then its energy
+$`\int \sigma(J \partial_s u, \partial_s u)` over the rectangle is minus the area $`\int u^* \sigma`
+minus the flux $`\int_{a_2}^{b_2} \int_{a_1}^{b_1} \theta_t(\partial_s u(s, t)) \, ds \, dt`. -/
 theorem setIntegral_apply_apply_self_eq_neg_rectangleIntegral_add (hσ : IsSmoothForm I 0 σ)
     {a b : ℝ × ℝ} (hab : a ≤ b) (hθ : ∀ x, ∀ t ∈ Icc a.2 b.2,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
@@ -229,13 +242,14 @@ theorem setIntegral_apply_apply_self_eq_neg_rectangleIntegral_add (hσ : IsSmoot
   rw [setIntegral_congr_fun measurableSet_Icc hpt, integral_neg, integral_add hA hFi,
     hσ.setIntegral_eq_rectangleIntegral hu hab, hflux]
 
-/-- **A Floer cylinder of zero energy does not depend on `s`.** Let `σ` be a continuous two-form,
-`X_t` a time-dependent vector field whose one-forms `θ_t = ι_(X_t) σ` are jointly continuous in
-the time and the point, and `u` a `C¹` map solving the Floer equation
-`∂_s u + J (∂_t u - X_t(u)) = 0` on a nondegenerate rectangle `[a₁, b₁] × [a₂, b₂]`, for
-structures `J` with `σ(J v, v) > 0` for every nonzero tangent vector `v`, as when `σ(J ·, ·)` is a
-metric. If its energy `∫ σ(J ∂_s u, ∂_s u)` over the rectangle vanishes, then `u (s, t) = u (a₁, t)`
-on the rectangle. -/
+/-- *A Floer cylinder of zero energy does not depend on $`s`.* Let {lean}`σ` be a continuous
+two-form, $`X_t` a time-dependent vector field whose one-forms $`\theta_t = \iota_{X_t} \sigma` are
+jointly continuous in the time and the point, and {lean}`u` a $`C^1` map solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_t(u)) = 0` on a nondegenerate rectangle
+$`[a_1, b_1] \times [a_2, b_2]`, for structures {lean}`J` with $`\sigma(J v, v) > 0` for every
+nonzero tangent vector $`v`, as when $`\sigma(J \cdot, \cdot)` is a metric. If its energy
+$`\int \sigma(J \partial_s u, \partial_s u)` over the rectangle vanishes, then
+$`u (s, t) = u (a_1, t)` on the rectangle. -/
 theorem apply_eq_of_setIntegral_apply_apply_self_eq_zero [T2Space M] (hσ : IsSmoothForm I 0 σ)
     {a b : ℝ × ℝ} (hab₁ : a.1 < b.1) (hab₂ : a.2 < b.2) (hθ : ∀ x, ∀ t ∈ Icc a.2 b.2,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
@@ -284,10 +298,10 @@ theorem apply_eq_of_setIntegral_apply_apply_self_eq_zero [T2Space M] (hσ : IsSm
       Ioo_subset_Icc_self (by rw [closure_Ioo hab₁.ne])
   exact (hconst ⟨hz.1.1, hz.2.1⟩).trans (hconst ⟨le_rfl, hab₁.le⟩).symm
 
-/-- **The energy of a Floer cylinder with a flux term over a strip.** If a `C¹` map `u` solves the
-Floer equation `∂_s u + J (∂_t u - X_t(u)) = 0` on `[s₀, s₁] × [0, 1]`, its energy there is minus
-the action with a flux term, for `θ_t = ι_(X_t) σ`, of `u` restricted to the strip and rescaled to
-`[0, 1] × [0, 1]`. -/
+/-- *The energy of a Floer cylinder with a flux term over a strip.* If a $`C^1` map {lean}`u` solves
+the Floer equation $`\partial_s u + J (\partial_t u - X_t(u)) = 0` on $`[s_0, s_1] \times [0, 1]`,
+its energy there is minus the action with a flux term, for $`\theta_t = \iota_{X_t} \sigma`, of
+{lean}`u` restricted to the strip and rescaled to $`[0, 1] \times [0, 1]`. -/
 theorem setIntegral_apply_apply_self_eq_neg_cylinderFluxAction (hσ : IsSmoothForm I 0 σ)
     (hθ : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0
@@ -308,12 +322,12 @@ theorem setIntegral_apply_apply_self_eq_neg_cylinderFluxAction (hσ : IsSmoothFo
       (fun t ht ↦ isSmoothForm_of_contMDiffAt_family
         (θ := fun t ↦ RoughForm.interior (X t) σ) fun x ↦ hθ x t ht) hu]
 
-/-- **The action one-form integrates to a nonpositive number along a Floer cylinder.** Under the
-hypotheses of `TauCeti.setIntegral_apply_apply_self_eq_neg_cylinderFluxAction`, if moreover
-`σ(J z v, v) ≥ 0` for every tangent vector `v` at `u z` and every `z` in the strip, as for
-structures `J` for which `σ(J ·, ·)` is a metric, then the action with a flux term of the
-rescaled cylinder, the integral of `Y_X` along the paths `u (s, ·)` from `s = s₀` to `s = s₁`, is
-nonpositive. -/
+/-- *The action one-form integrates to a nonpositive number along a Floer cylinder.* Under the
+hypotheses of {name}`TauCeti.setIntegral_apply_apply_self_eq_neg_cylinderFluxAction`, if moreover
+$`\sigma(J z v, v) \ge 0` for every tangent vector $`v` at $`u(z)` and every $`z` in the strip, as
+for structures {lean}`J` for which $`\sigma(J \cdot, \cdot)` is a metric, then the action with a
+flux term of the rescaled cylinder, the integral of $`Y_X` along the paths $`u (s, \cdot)` from
+$`s = s_0` to $`s = s_1`, is nonpositive. -/
 theorem cylinderFluxAction_comp_prodMap_affine_nonpos (hσ : IsSmoothForm I 0 σ)
     (hθ : ∀ x, ∀ t ∈ Icc (0 : ℝ) 1,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) 0

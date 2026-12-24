@@ -7,53 +7,58 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.CylinderAction
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of continuation cylinders in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
 symplectic manifold. Continuation maps between the Floer complexes of two period-one Hamiltonians
-`H₀` and `H₁` count *continuation cylinders*: maps `u : ℝ × ℝ → M` of period one in `t`, that is,
-maps on the cylinder `ℝ × S¹`, solving the Floer equation
-`∂ₛu + J_{(s, t)}(u) (∂ₜu - X_{H_{(s, t)}}(u)) = 0` for the continuation homotopy
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` (`TauCeti.Floer.continuationHomotopy`), which is `H₀`
-for `s ≤ 0` and `H₁` for `s ≥ 1`, and for almost complex structures `J_{(s, t)}` which are likewise
-independent of `s` for `s ≤ 0` and for `s ≥ 1`. Continuation cylinders are also the levels that
-break off along the ends of the families of pairs of pants comparing the pair-of-pants products of
-two choices of Floer data.
+$`H_0` and $`H_1` count _continuation cylinders_: maps $`u : \mathbb{R} \times \mathbb{R} \to M` of
+period one in $`t`, that is, maps on the cylinder $`\mathbb{R} \times S^1`, solving the Floer
+equation $`\partial_s u + J_{(s, t)}(u) (\partial_t u - X_{H_{(s, t)}}(u)) = 0` for the continuation
+homotopy $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))`
+({name}`TauCeti.Floer.continuationHomotopy`), which is $`H_0` for $`s \le 0` and $`H_1` for
+$`s \ge 1`, and for almost complex structures $`J_{(s, t)}` which are likewise independent of $`s`
+for $`s \le 0` and for $`s \ge 1`. Continuation cylinders are also the levels that break off along
+the ends of the families of pairs of pants comparing the pair-of-pants products of two choices of
+Floer data.
 
 This file proves Gromov–Floer compactness off finitely many bubbling points for continuation
-cylinders on the whole cylinder, with one threshold `δ`: a sequence of continuation cylinders of
-bounded energy has a subsequence converging off the translates `Z + (0, n)` of a finite set `Z` in
-the strip `ℝ × [0, 1)` with `#Z * δ` at most the energy bound (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_continuationHomotopy`).
-It is the case `a = 0`, `b = 1` of the theorem for Floer data of period one in `t` and independent
-of `s` for `s ≤ a` and `s ≥ b`, in the same namespace,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_translates_of_ends`, whose
-hypotheses on the Hamiltonian part hold for the continuation homotopy of `C³` Hamiltonians: it is
-`C³` (`TauCeti.Floer.contMDiff_uncurry_continuationHomotopy`), of period one in `t`
-(`TauCeti.Floer.continuationHomotopy_add_one`), and equal to `H₀` for `s ≤ 0` and to `H₁` for
-`s ≥ 1` (`TauCeti.Floer.continuationHomotopy_eq_of_nonpos`,
-`TauCeti.Floer.continuationHomotopy_eq_of_one_le`). As in
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed`, sizes in `M` are measured
-through an injective `C¹` map `e : M → F` into a normed space, such as the Whitney embedding; the
-solutions converge locally uniformly after applying `e`, and pointwise in `M`. For a symplectic
-vector space target, compactness of continuation cylinders on compact windows of height at most
-one is in `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness`.
+cylinders on the whole cylinder, with one threshold $`\delta`: a sequence of continuation cylinders
+of bounded energy has a subsequence converging off the translates $`Z + (0, n)` of a finite set $`Z`
+in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta` at most the energy bound (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_continuationHomotopy)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_continuationHomotopy`).
+It is the case $`a = 0`, $`b = 1` of the theorem for Floer data of period one in $`t` and
+independent of $`s` for $`s \le a` and $`s \ge b`, in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_translates_of_ends)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_translates_of_ends`,
+whose hypotheses on the Hamiltonian part hold for the continuation homotopy of $`C^3` Hamiltonians:
+it is $`C^3` ({name}`TauCeti.Floer.contMDiff_uncurry_continuationHomotopy`), of period one in $`t`
+({name}`TauCeti.Floer.continuationHomotopy_add_one`), and equal to $`H_0` for $`s \le 0` and to
+$`H_1` for $`s \ge 1` ({name}`TauCeti.Floer.continuationHomotopy_eq_of_nonpos`,
+{name}`TauCeti.Floer.continuationHomotopy_eq_of_one_le`). As in
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed`, sizes in $`M` are
+measured through an injective $`C^1` map $`e : M \to F` into a normed space, such as the Whitney
+embedding; the solutions converge locally uniformly after applying $`e`, and pointwise in $`M`. For
+a symplectic vector space target, compactness of continuation cylinders on compact windows of height
+at most one is in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness`.
 
-Energy may escape along the cylinder as `s → ±∞`, which is how broken configurations of a
-continuation cylinder and Floer cylinders arise; that is not treated here. The `C¹` regularity of
+Energy may escape along the cylinder as $`s \to \pm\infty`, which is how broken configurations of a
+continuation cylinder and Floer cylinders arise; that is not treated here. The $`C^1` regularity of
 the limit and the energy at the bubbling points are in
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`, and the bubbles at the
-points of `Z` are in `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Bubble`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`, and the
+bubbles at the points of $`Z` are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Bubble`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on the compactness of Floer cylinders and continuation
   cylinders.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -72,21 +77,23 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {ω : SmoothTwoForm I M} {e : M → F}
 
-/-- **Continuation cylinders in a closed manifold converge off finitely many bubbling points.** Let
-`ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H₀` and `H₁` be `C³`
-Hamiltonians of period one in time, and let `J(z, x)` be almost complex structures on the tangent
-spaces of `M`, tamed by `ω`, `C²` in the charts of `M`, of period one in `t`, and independent of `s`
-for `s ≤ 0` and for `s ≥ 1`. Let `e : M → F` be an injective `C¹` map into a normed space, such as
-the Whitney embedding. There is a threshold `δ > 0` with the following property. Let
-`uₖ : ℝ × ℝ → M` be `C³` continuation cylinders from `H₀` to `H₁`, that is, solutions of the Floer
-equation `∂ₛu + J_z(u) (∂ₜu - X_{H_z}(u)) = 0` for the continuation homotopy `H_z`, of period one
-in `t`, with integrable Floer energy density over the strip `ℝ × [0, 1)` and Floer energy over it
-at most `E₀`. Then there are a subsequence `φ`, a finite set `Z` in the strip with `#Z * δ ≤ E₀`,
-and a map `v` of period one in `t`, continuous off the translates `Z + (0, n)` of `Z`, such that
-along `φ` every disc about a point of `Z` eventually carries Floer energy at least `δ`, the energy
-densities are uniformly bounded on every compact set disjoint from the translates of `Z`, and the
-solutions converge to `v` off the translates of `Z`, locally uniformly after applying `e` and
-pointwise in `M`. -/
+/-- *Continuation cylinders in a closed manifold converge off finitely many bubbling points.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let {lean}`H₀`
+and {lean}`H₁` be $`C^3` Hamiltonians of period one in time, and let $`J(z, x)` be almost complex
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω`, $`C^2` in the charts of
+{lean}`M`, of period one in $`t`, and independent of $`s` for $`s \le 0` and for $`s \ge 1`. Let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding. There
+is a threshold $`\delta > 0` with the following property. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be $`C^3` continuation cylinders from {lean}`H₀` to
+{lean}`H₁`, that is, solutions of the Floer equation
+$`\partial_s u + J_z(u) (\partial_t u - X_{H_z}(u)) = 0` for the continuation homotopy $`H_z`, of
+period one in $`t`, with integrable Floer energy density over the strip $`\mathbb{R} \times [0, 1)`
+and Floer energy over it at most $`E_0`. Then there are a subsequence $`\varphi`, a finite set $`Z`
+in the strip with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`, continuous off
+the translates $`Z + (0, n)` of $`Z`, such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta`, the energy densities are uniformly bounded on
+every compact set disjoint from the translates of $`Z`, and the solutions converge to $`v` off the
+translates of $`Z`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_continuationHomotopy
     (hω : ω.IsNondegenerate) {H₀ H₁ : ℝ → M → ℝ}
     (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₀))

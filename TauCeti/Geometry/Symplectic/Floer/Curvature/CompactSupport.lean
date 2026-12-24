@@ -10,50 +10,57 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Prod
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform curvature bounds for compactly supported perturbation families
 
-A jointly `C¹` family of Hamiltonian one-forms with a common compact domain support has a
+A jointly $`C^1` family of Hamiltonian one-forms with a common compact domain support has a
 uniform integrated curvature bound on compact parameter and target windows. The bound holds
 along arbitrary maps into the target window, without a measurability assumption on those maps.
 It controls localized perturbations of Floer data without multiplying a bound by the length
 of a cylindrical end.
 
-The curvature includes both domain derivatives and the Poisson bracket. Joint `C¹` regularity
+The curvature includes both domain derivatives and the Poisson bracket. Joint $`C^1` regularity
 controls all three terms; a bound on the Hamiltonians alone would not suffice.
 
-The results are stated for a finite-dimensional manifold target `M` with a nondegenerate two-form
-`ω`, such as a closed symplectic manifold, and a parameter manifold `N`. There the Poisson bracket
-of a jointly `C^(n+1)` family is jointly `C^n` in the parameter and the target point
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_poissonBracket_uncurry`). The statements for a
-symplectic vector space target and a normed parameter space are their specializations to the
-constant form `TauCeti.SymplecticForm.constSmooth`.
+The results are stated for a finite-dimensional manifold target $`M` with a nondegenerate two-form
+$`\omega`, such as a closed symplectic manifold, and a parameter manifold $`N`. There the Poisson
+bracket of a jointly $`C^{n+1}` family is jointly $`C^n` in the parameter and the target point
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_poissonBracket_uncurry`). The statements for
+a symplectic vector space target and a normed parameter space are their specializations to the
+constant form {name}`TauCeti.SymplecticForm.constSmooth`.
 
 ## Main results
 
-* `SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianCurvature_family`: the curvature of a
-  jointly `C^(n+1)` family is jointly `C^n` in the parameter, the domain point and the target
-  point.
-* `SmoothTwoForm.IsNondegenerate.continuousOn_hamiltonianCurvature_comp`: for a one-form which is
-  `C¹` over an open set `U` of the domain, the curvature along a map continuous on `U` is
-  continuous on `U`.
-* `SymplecticForm.continuous_hamiltonianCurvature_family`: the curvature of a jointly `C¹`
-  family with a symplectic vector space target is jointly continuous.
-* `SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`,
-  `SymplecticForm.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`: the
-  uniform integrated curvature bound for a family with a common compact domain support.
-* `SmoothTwoForm.IsNondegenerate.integrable_hamiltonianCurvature_of_isCompact`: the curvature of a
-  single compactly supported `C¹` one-form is integrable along every map continuous on its support.
-* `SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_iff_of_isCompact`,
-  `SymplecticForm.integrable_floerEnergyDensity_iff_of_isCompact`: for a compactly supported `C¹`
-  one-form, a `C¹` map has finite energy exactly when it has finite symplectic area.
-* `SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_of_eq_zero_on`: a perturbation supported
-  inside the zero region of a one-form adds its integrated curvature exactly.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianCurvature_family)}`SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianCurvature_family`:
+  the curvature of a jointly $`C^{n+1}` family is jointly $`C^n` in the parameter, the domain point
+  and the target point.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.continuousOn_hamiltonianCurvature_comp)}`SmoothTwoForm.IsNondegenerate.continuousOn_hamiltonianCurvature_comp`:
+  for a one-form which is $`C^1` over an open set $`U` of the domain, the curvature along a map
+  continuous on $`U` is continuous on $`U`.
+* {forward (full := TauCeti.SymplecticForm.continuous_hamiltonianCurvature_family)}`SymplecticForm.continuous_hamiltonianCurvature_family`:
+  the curvature of a jointly $`C^1` family with a symplectic vector space target is jointly
+  continuous.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`,
+  {forward (full := TauCeti.SymplecticForm.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`SymplecticForm.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`:
+  the uniform integrated curvature bound for a family with a common compact domain support.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrable_hamiltonianCurvature_of_isCompact)}`SmoothTwoForm.IsNondegenerate.integrable_hamiltonianCurvature_of_isCompact`:
+  the curvature of a single compactly supported $`C^1` one-form is integrable along every map
+  continuous on its support.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_iff_of_isCompact)}`SmoothTwoForm.IsNondegenerate.integrable_floerEnergyDensity_iff_of_isCompact`,
+  {forward (full := TauCeti.SymplecticForm.integrable_floerEnergyDensity_iff_of_isCompact)}`SymplecticForm.integrable_floerEnergyDensity_iff_of_isCompact`:
+  for a compactly supported $`C^1` one-form, a $`C^1` map has finite energy exactly when it has
+  finite symplectic area.
+* {forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_of_eq_zero_on)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_add_of_eq_zero_on`:
+  a perturbation supported inside the zero region of a one-form adds its integrated curvature
+  exactly.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   for the curvature of Hamiltonian perturbations and its role in energy estimates.
 -/
 
@@ -72,8 +79,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M}
 
 /-- For a nondegenerate two-form on a finite-dimensional manifold, the curvature of a jointly
-`C^(n+1)` family of Hamiltonian one-forms is jointly `C^n` in the parameter, the domain point and
-the target point, for `n ≤ ∞`. -/
+$`C^{n+1}` family of Hamiltonian one-forms is jointly $`C^n` in the parameter, the domain point and
+the target point, for $`n \le \infty`. -/
 theorem IsNondegenerate.contMDiff_hamiltonianCurvature_family (hω : ω.IsNondegenerate)
     {n : WithTop ℕ∞} (hn : n ≤ (⊤ : ℕ∞)) {Ks Kt : N → ℝ × ℝ → M → ℝ}
     (hKs : ContMDiff ((J.prod 𝓘(ℝ, ℝ × ℝ)).prod I) 𝓘(ℝ) (n + 1)
@@ -103,8 +110,8 @@ theorem IsNondegenerate.contMDiff_hamiltonianCurvature_family (hω : ω.IsNondeg
     hamiltonianCurvature_def _ _ _ _ _
 
 /-- For a nondegenerate two-form on a finite-dimensional manifold and a Hamiltonian one-form which
-is jointly `C¹` at every point of `U × M`, for an open set `U` of the domain, the curvature
-evaluated along a map continuous on `U` is continuous on `U`. -/
+is jointly $`C^1` at every point of $`U \times M`, for an open set {lean}`U` of the domain, the
+curvature evaluated along a map continuous on {lean}`U` is continuous on {lean}`U`. -/
 theorem IsNondegenerate.continuousOn_hamiltonianCurvature_comp (hω : ω.IsNondegenerate)
     {Ks Kt : ℝ × ℝ → M → ℝ} {U : Set (ℝ × ℝ)} (hU : IsOpen U)
     (hKs : ∀ z ∈ U, ∀ x, ContMDiffAt (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks) (z, x))
@@ -155,7 +162,7 @@ theorem IsNondegenerate.continuousOn_hamiltonianCurvature_comp (hω : ω.IsNonde
     (f := fun z ↦ (((0 : ℝ), z), u z))) z₀ hz₀).congr_of_eventuallyEq
     (eventually_nhdsWithin_of_eventually_nhds (heq.mono fun _ h ↦ h.symm)) heq.self_of_nhds.symm
 
-/-- For a nondegenerate two-form on a finite-dimensional manifold, a jointly `C¹` family
+/-- For a nondegenerate two-form on a finite-dimensional manifold, a jointly $`C^1` family
 supported in a common compact domain set has a finite integrated curvature bound, uniform over
 compact parameter and target windows and over all maps into the target window. In particular the
 bound is independent of any truncation of the domain. -/
@@ -195,9 +202,9 @@ theorem IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isComp
         rw [setLIntegral_const, ENNReal.ofReal_mul (le_max_right _ _),
           ofReal_measureReal hD.measure_lt_top.ne]
 
-/-- For a nondegenerate two-form on a finite-dimensional manifold, the curvature of a jointly `C¹`
-Hamiltonian one-form supported in a compact domain set `D` is integrable along every map which is
-continuous on `D`. -/
+/-- For a nondegenerate two-form on a finite-dimensional manifold, the curvature of a jointly $`C^1`
+Hamiltonian one-form supported in a compact domain set {lean}`D` is integrable along every map which
+is continuous on {lean}`D`. -/
 theorem IsNondegenerate.integrable_hamiltonianCurvature_of_isCompact (hω : ω.IsNondegenerate)
     {Ks Kt : ℝ × ℝ → M → ℝ} (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks))
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Kt)) {D : Set (ℝ × ℝ)}
@@ -217,11 +224,12 @@ theorem IsNondegenerate.integrable_hamiltonianCurvature_of_isCompact (hω : ω.I
       (s := D) (f := fun z ↦ (((0 : ℝ), z), u z))).integrableOn_compact hD) fun z hz ↦ ?_
   exact ω.hamiltonianCurvature_eq_zero_of_notMem hD.isClosed hs ht hz (u z)
 
-/-- **Finite energy is finite area for a compactly supported perturbation.** For a nondegenerate
-two-form on a finite-dimensional manifold, a jointly `C¹` Hamiltonian one-form `K = K_s ds + K_t dt`
-supported in a compact domain set `D`, and a `C¹` map `u` of the plane, the Floer energy density
-of `u` is integrable exactly when its symplectic area density `ω(∂ₛu, ∂ₜu)` is. The two densities
-agree outside `D`, and both are integrable over it. -/
+/-- *Finite energy is finite area for a compactly supported perturbation.* For a nondegenerate
+two-form on a finite-dimensional manifold, a jointly $`C^1` Hamiltonian one-form
+$`K = K_s ds + K_t dt` supported in a compact domain set {lean}`D`, and a $`C^1` map {lean}`u` of
+the plane, the Floer energy density of {lean}`u` is integrable exactly when its symplectic area
+density $`\omega(\partial_s u, \partial_t u)` is. The two densities agree outside {lean}`D`, and
+both are integrable over it. -/
 theorem IsNondegenerate.integrable_floerEnergyDensity_iff_of_isCompact (hω : ω.IsNondegenerate)
     {Ks Kt : ℝ × ℝ → M → ℝ} (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks))
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Kt)) {D : Set (ℝ × ℝ)}
@@ -247,9 +255,10 @@ theorem IsNondegenerate.integrable_floerEnergyDensity_iff_of_isCompact (hω : ω
   exact ⟨fun h ↦ ⟨hA, h.2⟩, fun h ↦ ⟨hE, h.2⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Adding a perturbation `δ` supported in a closed set `D`, inside an open set `U` on which the
-one-form `K` vanishes, adds the integrated curvatures exactly: along every map `u`, the integral
-of `|R_(K + δ)(u)|` is the integral of `|R_K(u)|` plus the integral of `|R_δ(u)|`. -/
+/-- Adding a perturbation $`\delta` supported in a closed set {lean}`D`, inside an open set
+{lean}`U` on which the one-form $`K` vanishes, adds the integrated curvatures exactly: along every
+map {lean}`u`, the integral of $`|R_{K + \delta}(u)|` is the integral of $`|R_K(u)|` plus the
+integral of $`|R_{\delta}(u)|`. -/
 theorem lintegral_enorm_hamiltonianCurvature_add_of_eq_zero_on (ω : SmoothTwoForm I M)
     {Ks Kt δs δt : ℝ × ℝ → M → ℝ} {D U : Set (ℝ × ℝ)}
     (hD : IsClosed D) (hU : IsOpen U) (hDU : D ⊆ U)
@@ -288,7 +297,7 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- The curvature of a jointly `C¹` Hamiltonian family is continuous jointly in the external
+/-- The curvature of a jointly $`C^1` Hamiltonian family is continuous jointly in the external
 parameter, domain point and target point. -/
 theorem continuous_hamiltonianCurvature_family (ω : SymplecticForm V)
     {Ks Kt : P → ℝ × ℝ → V → ℝ}
@@ -303,7 +312,7 @@ theorem continuous_hamiltonianCurvature_family (ω : SymplecticForm V)
   simpa using ((isNondegenerate_constSmooth ω).contMDiff_hamiltonianCurvature_family (n := 0)
     (by simp) (by simpa using hKs') (by simpa using hKt')).continuous
 
-/-- A jointly `C¹` family supported in a common compact domain set has a finite integrated
+/-- A jointly $`C^1` family supported in a common compact domain set has a finite integrated
 curvature bound, uniform over compact parameter and target windows and over all maps into the
 target window. In particular the bound is independent of any truncation of the domain. -/
 theorem exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact
@@ -322,11 +331,13 @@ theorem exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact
       (contMDiff_prod_prod_modelWithCornersSelf_iff.2
         (contMDiff_prod_modelWithCornersSelf_iff.2 hKt.contMDiff)) hA hD hQ hs ht
 
-/-- **Finite energy is finite area for a compactly supported perturbation, for a vector space
-target.** For a jointly `C¹` Hamiltonian one-form `K = K_s ds + K_t dt` on a symplectic vector
-space, supported in a compact domain set `D`, and a `C¹` map `u` of the plane, the Floer energy
-density of `u` is integrable exactly when its symplectic area density `ω(∂ₛu, ∂ₜu)` is. This is
-the case of the constant form `TauCeti.SymplecticForm.constSmooth`. -/
+/-- *Finite energy is finite area for a compactly supported perturbation, for a vector space
+target.* For a jointly $`C^1` Hamiltonian one-form $`K = K_s ds + K_t dt` on a symplectic vector
+space, supported in a compact domain set {lean}`D`, and a $`C^1` map {lean}`u` of the plane, the
+Floer energy density of {lean}`u` is integrable exactly when its symplectic area density
+$`\omega(\partial_s u, \partial_t u)` is. This is the case of the constant form
+{name}`TauCeti.SymplecticForm.constSmooth`.
+-/
 theorem integrable_floerEnergyDensity_iff_of_isCompact (ω : SymplecticForm V)
     {Ks Kt : ℝ × ℝ → V → ℝ} (hKs : ContDiff ℝ 1 (uncurry Ks)) (hKt : ContDiff ℝ 1 (uncurry Kt))
     {D : Set (ℝ × ℝ)} (hD : IsCompact D) (hs : ∀ z ∉ D, Ks z = 0) (ht : ∀ z ∉ D, Kt z = 0)

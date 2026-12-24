@@ -8,48 +8,54 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking
 import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Closed
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along a Floer half-cylinder with its end orbits
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `H'` be a Hamiltonian of period
-one in time, every one-periodic orbit of which is nondegenerate, and let `J'(t)` be almost complex
-structures of period one in `t`, tamed by `ω`. Let `uₖ` be `C³` maps on the half-cylinder `s > T`,
-of period one in `t`, which solve there the Floer equation of the cylindrical data `H'(t) dt` and
-`J'(t)`. These are the ends of the Floer domains of Hamiltonian Floer theory, read in coordinates
-in which their data are cylindrical beyond a height `T`: the ends of pairs of pants, and the moving
-ends of the family of four-punctured spheres of the associativity of the pair-of-pants product.
-Along a subsequence, Gromov–Floer compactness gives a limit `v` of the `uₖ`, and at heights
-`Rₖ → ∞` a level `g`, the limit of the translates `uₖ(s + Rₖ, t)`. This file proves, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, the matching conditions that join these levels
-at orbits.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, let $`H'` be a Hamiltonian of
+period one in time, every one-periodic orbit of which is nondegenerate, and let $`J'(t)` be almost
+complex structures of period one in $`t`, tamed by $`\omega`. Let $`u_k` be $`C^3` maps on the
+half-cylinder $`s > T`, of period one in $`t`, which solve there the Floer equation of the
+cylindrical data $`H'(t)\,dt` and $`J'(t)`. These are the ends of the Floer domains of Hamiltonian
+Floer theory, read in coordinates in which their data are cylindrical beyond a height $`T`: the ends
+of pairs of pants, and the moving ends of the family of four-punctured spheres of the associativity
+of the pair-of-pants product. Along a subsequence, Gromov–Floer compactness gives a limit $`v` of
+the $`u_k`, and at heights $`R_k \to \infty` a level $`g`, the limit of the translates
+$`u_k(s + R_k, t)`. This file proves, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, the matching conditions that join these levels at
+orbits.
 
-* **The first level starts at the end orbit of the limit.** If no energy is lost along the necks
-  between the heights `ρ` and `Rₖ - ρ` and the loops of `v` converge to an orbit `x` as `s → ∞`,
-  then the loops of `g` converge to `x` as `s → -∞`
-  (`tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`); conversely, if the loops
-  of `g` converge to `x` as `s → -∞`, then so do the loops of `v` as `s → ∞`
-  (`tendstoUniformlyOn_atTop_of_floer_Ioi_of_tendstoUniformlyOn_atBot`).
-* **The last level ends at the end orbit of the maps.** If every `uₖ` converges to the same orbit
-  `x` as `s → ∞`, and no energy is lost beyond the heights `Rₖ`, then the loops of `g` converge to
-  `x` as `s → ∞`
-  (`tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop_of_eventually_le`).
-* **Without breaking the limit keeps the end orbit.** If every `uₖ` converges to the same orbit
-  `x`, and no energy is lost along the whole half-cylinder, then the loops of `v` converge to `x`
-  (`tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop`).
+* *The first level starts at the end orbit of the limit.* If no energy is lost along the necks
+  between the heights $`\rho` and $`R_k - \rho` and the loops of $`v` converge to an orbit $`x` as
+  $`s \to \infty`, then the loops of $`g` converge to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop)}`tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`);
+  conversely, if the loops of $`g` converge to $`x` as $`s \to -\infty`, then so do the loops of
+  $`v` as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_floer_Ioi_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_atTop_of_floer_Ioi_of_tendstoUniformlyOn_atBot`).
+* *The last level ends at the end orbit of the maps.* If every $`u_k` converges to the same orbit
+  $`x` as $`s \to \infty`, and no energy is lost beyond the heights $`R_k`, then the loops of $`g`
+  converge to $`x` as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop_of_eventually_le)}`tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop_of_eventually_le`).
+* *Without breaking the limit keeps the end orbit.* If every $`u_k` converges to the same orbit
+  $`x`, and no energy is lost along the whole half-cylinder, then the loops of $`v` converge to $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop)}`tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the maps to
-`v` and to `g` is only assumed pointwise at heights far enough out, as for the limits of
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the maps to
+$`v` and to $`g` is only assumed pointwise at heights far enough out, as for the limits of
 Gromov–Floer compactness off their finitely many bubbling points. These are the matching conditions
-for Floer cylinders of `TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, with
-the constant shift `max T 0`, under hypotheses on the data rather than on their charts.
+for Floer cylinders of {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`,
+with the constant shift {forward_lean}`max T 0`, under hypotheses on the data rather than on their
+charts.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -68,20 +74,23 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {e : M → F}
   {Jq : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **The first level along a half-cylinder starts at the end orbit of the limit.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `H'` be `C³` and of period one, with every
-one-periodic orbit nondegenerate, and let `J'(t)` be structures on the tangent spaces of `M`, of
-period one, tamed by `ω` and `C²` in the charts of `M`. Let `e : M → F` be an injective `C¹` map
-with injective differential into a finite-dimensional normed space.
+/-- *The first level along a half-cylinder starts at the end orbit of the limit.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`H'` be $`C^3` and of period one,
+with every one-periodic orbit nondegenerate, and let $`J'(t)` be structures on the tangent spaces of
+{lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space.
 
-Let `uₖ` be `C³` maps on the half-cylinder `s > T`, of period one in `t`, which solve there the
-Floer equation of `H'(t) dt` and `J'(t)`, such as the readings of an end of Floer solutions whose
-data are cylindrical beyond the height `T`. Let `Rₖ → ∞`, and suppose that no energy is lost along
-the necks between the heights `ρ` and `Rₖ - ρ`: for every `δ > 0` there is `ρ` such that the
-energy of `uₖ` over `(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let
-`e(uₖ(s, t)) → e(v(s, t))` for all large `s`, and `e(uₖ(s + Rₖ, t)) → e(g(s, t))` for all `s`
-close enough to `-∞`, for `t ∈ [0, 1]`. If the loops of `v` converge uniformly to `e ∘ x` as
-`s → ∞`, then the loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` maps on the half-cylinder $`s > T`, of period one in $`t`, which solve there
+the Floer equation of $`H'(t)\,dt` and $`J'(t)`, such as the readings of an end of Floer solutions
+whose data are cylindrical beyond the height {lean}`T`. Let $`R_k \to \infty`, and suppose that no
+energy is lost along the necks between the heights $`\rho` and $`R_k - \rho`: for every
+$`\delta > 0` there is $`\rho` such that the energy of $`u_k` over
+$`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(s, t)) \to e(v(s, t))` for all large $`s`, and $`e(u_k(s + R_k, t)) \to e(g(s, t))` for all
+$`s` close enough to $`-\infty`, for $`t \in [0, 1]`. If the loops of {lean}`v` converge uniformly
+to $`e \circ x` as $`s \to \infty`, then the loops of the level {lean}`g` converge uniformly to
+$`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop
     (hω : ω.IsNondegenerate) {H' : ℝ → M → ℝ} (hH : Periodic H' 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H'))
@@ -127,10 +136,10 @@ theorem tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop
   exact ⟨ρ, hρ.mono fun k hk ↦ (lintegral_mono_set (prod_mono
     (Ioo_subset_Ioo (by linarith [le_max_right T 0]) le_rfl) subset_rfl)).trans_lt hk⟩
 
-/-- **The limit along a half-cylinder ends at the start of the first level.** Under the hypotheses
-of `tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`, if the loops of the level
-`g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit `v` converge uniformly to
-`e ∘ x` as `s → ∞`. -/
+/-- *The limit along a half-cylinder ends at the start of the first level.* Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`, if the loops of the level
+{lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops of the limit
+{lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_floer_Ioi_of_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) {H' : ℝ → M → ℝ} (hH : Periodic H' 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H'))
@@ -177,14 +186,15 @@ theorem tendstoUniformlyOn_atTop_of_floer_Ioi_of_tendstoUniformlyOn_atBot
   simpa only [comp_def, id_eq, neg_add_cancel_right] using
     hlev.comp_tendsto (tendsto_atTop_add_const_right atTop (-T₁) tendsto_id)
 
-/-- **The last level along a half-cylinder ends at the end orbit of the maps.** Under the hypotheses
-on the data of `tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`, let `uₖ` be
-`C³` maps on the half-cylinder `s > T`, of period one in `t`, which solve there the Floer equation
-of `H'(t) dt` and `J'(t)`, and whose loops `t ↦ uₖ(s, t)` all converge uniformly to `e ∘ x` as
-`s → ∞`. Let `Rₖ ≥ T` eventually, and suppose that no energy is lost beyond the heights `Rₖ`: for
-every `δ > 0` there is `ρ` such that the energy of `uₖ` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually
-less than `δ`. If `e(uₖ(s + Rₖ, t)) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then the
-loops of the level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along a half-cylinder ends at the end orbit of the maps.* Under the hypotheses
+on the data of {name}`tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`, let $`u_k`
+be $`C^3` maps on the half-cylinder $`s > T`, of period one in $`t`, which solve there the Floer
+equation of $`H'(t)\,dt` and $`J'(t)`, and whose loops $`t \mapsto u_k(s, t)` all converge uniformly
+to $`e \circ x` as $`s \to \infty`. Let $`R_k \ge T` eventually, and suppose that no energy is lost
+beyond the heights $`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k`
+over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(s + R_k, t)) \to e(g(s, t))` for all large $`s` and $`t \in [0, 1]`, then the loops of the
+level {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop_of_eventually_le
     (hω : ω.IsNondegenerate) {H' : ℝ → M → ℝ} (hH : Periodic H' 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H'))
@@ -224,14 +234,15 @@ theorem tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop
   obtain ⟨ρ, hρ⟩ := hE δ hδ
   exact ⟨ρ, (hρ.and hRT).mono fun k hk ↦ by simpa only [hk.2] using hk.1⟩
 
-/-- **Without breaking along a half-cylinder, the limit keeps the end orbit.** Under the
-hypotheses on the data of `tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`, let
-`uₖ` be `C³` maps on the half-cylinder `s > T`, of period one in `t`, which solve there the Floer
-equation of `H'(t) dt` and `J'(t)`, and whose loops `t ↦ uₖ(s, t)` all converge uniformly to
-`e ∘ x` as `s → ∞`. Suppose that no energy is lost along the half-cylinder: for every `δ > 0`
-there is `ρ` such that the energy of `uₖ` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(s, t)) → e(v(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of `v` converge
-uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along a half-cylinder, the limit keeps the end orbit.* Under the hypotheses on
+the data of {name}`tendstoUniformlyOn_atBot_of_floer_Ioi_of_tendstoUniformlyOn_atTop`, let $`u_k` be
+$`C^3` maps on the half-cylinder $`s > T`, of period one in $`t`, which solve there the Floer
+equation of $`H'(t)\,dt` and $`J'(t)`, and whose loops $`t \mapsto u_k(s, t)` all converge uniformly
+to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost along the half-cylinder: for
+every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If $`e(u_k(s, t)) \to e(v(s, t))`
+for all large $`s` and $`t \in [0, 1]`, then the loops of {lean}`v` converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_floer_Ioi_of_forall_tendstoUniformlyOn_atTop
     (hω : ω.IsNondegenerate) {H' : ℝ → M → ℝ} (hH : Periodic H' 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H'))

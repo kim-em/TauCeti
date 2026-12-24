@@ -9,68 +9,78 @@ public import TauCeti.Algebra.Homology.SquareZero.Graded
 public import TauCeti.Geometry.Symplectic.Floer.CoefficientComparison
 public import TauCeti.RingTheory.NovikovModule.Grading
 public import TauCeti.RingTheory.NovikovModule.MapOfMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of class-indexed counts on capped generators
 
-Fix finitely many orbits for the source and the target of a map, with capped generators `P₁`,
-`P₀` forming torsors under the period group `Γ = PeriodGroup ω c`, and reference caps `r₁`, `r₀`.
-A map between them, such as a PSS map, a continuation map or a homotopy between maps, is counted
-class by class: for orbits `i` and `k` the counts are recorded by a generating series
-`Φ i k = ∑_A N_A q^A` in a common class group `G` mapping to `Γ` by an area-preserving homomorphism
-`q`. The matrix `fun i k => coefficientComparison q hq (Φ i k)` sends these series to the Floer
-Novikov ring by the coefficient comparison `q^A ↦ e^(-q A)` of
-`TauCeti.Floer.coefficientComparison`, and its map (`TauCeti.NovikovModule.novikovMapOfMatrix`) is
-a linear map of the completed capped modules. This file proves:
+Fix finitely many orbits for the source and the target of a map, with capped generators $`P_1`,
+$`P_0` forming torsors under the period group $`\Gamma = \operatorname{PeriodGroup}(\omega, c)`, and
+reference caps $`r_1`, $`r_0`. A map between them, such as a PSS map, a continuation map or a
+homotopy between maps, is counted class by class: for orbits $`i` and $`k` the counts are recorded
+by a generating series $`\Phi i k = \sum_A N_A q^A` in a common class group $`G` mapping to
+$`\Gamma` by an area-preserving homomorphism $`q`. The matrix
+$`(i, k) \mapsto \operatorname{coefficientComparison}(q, hq, \Phi(i, k))` sends these series to the
+Floer Novikov ring by the coefficient comparison $`q^A \mapsto e^{-q A}` of
+{name}`TauCeti.Floer.coefficientComparison`, and its map
+({name}`TauCeti.NovikovModule.novikovMapOfMatrix`) is a linear map of the completed capped modules.
+This file proves:
 
-* **The kernel.** Its coefficient at `(D₁, D₀)` is the sum of the counts over the classes `A` with
-  `q A = (D₁ - r₁) - (D₀ - r₀)`
-  (`TauCeti.Floer.mapKernelOfMatrix_coefficientComparison_apply`).
-* **Degree from the index.** Under the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) - ε` and the
-  recapping law `μ(γ # D) = 2 c₁(γ) + μ(D)`, the kernel changes the grading by `-ε`
-  (`TauCeti.Floer.grading_eq_of_mapKernelOfMatrix_coefficientComparison_ne_zero`), so the map
-  shifts the cochain degree `n - μ` and its residues by `ε`
-  (`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_mem_map_cochain_gradeBy`).
-* **Chain maps.** If the series obey the identity `∑ₖ Φᵢₖ Dₖₖ' = ∑ᵢ' Eᵢᵢ' Φᵢ'ₖ'` with series
-  `D` and `E` of differentials, the map intertwines the differentials
-  (`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_comm`); when it
-  also preserves the cochain degree, it sends cocycles to cocycles
-  (`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_mem_cocycles`).
-* **Homotopies.** If the series of two maps `Φ`, `Φ'` and of a map `Y` obey
-  `Φᵢₖ - Φ'ᵢₖ = ∑ₘ Yᵢₘ D₀ₘₖ + ∑ₘ D₁ᵢₘ Yₘₖ`, then `Φ - Φ' = D₀ Y + Y D₁` on the completed modules
-  (`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_eq_add`); when `Y` lowers the
-  cochain degree by one, `Φ a - Φ' a` is a coboundary for every cocycle `a`
-  (`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`), so `Φ` and `Φ'`
-  induce the same map on cohomology. In particular, if `Ψ` is a module inverse of `Φ` up to such a
-  homotopy, `Ψ (Φ a) - a` is a coboundary for every cocycle `a`
-  (`novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`). Applied
-  once to `(Φ, Ψ)` and once to `(Ψ, Φ)`, each with its own homotopy, this supplies the two
-  hypotheses `hgf` and `hfg` under which `LinearMap.cohomologyEquiv` makes a PSS map an
-  isomorphism of cohomology.
-* **Ground-ring linear maps.** The map of the counts is packaged as the ground-ring linear map of
-  its kernel (`TauCeti.Floer.countMap`), which preserves the cochain degree, commutes with the
+* *The kernel.* Its coefficient at $`(D_1, D_0)` is the sum of the counts over the classes $`A` with
+  $`q A = (D_1 - r_1) - (D_0 - r_0)`
+  ({forward}`TauCeti.Floer.mapKernelOfMatrix_coefficientComparison_apply`).
+* *Degree from the index.* Under the index condition
+  $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) - \varepsilon` and the recapping law
+  $`\mu(\gamma \# D) = 2 c_1(\gamma) + \mu(D)`, the kernel changes the grading by $`-\varepsilon`
+  ({forward}`TauCeti.Floer.grading_eq_of_mapKernelOfMatrix_coefficientComparison_ne_zero`), so the
+  map shifts the cochain degree $`n - \mu` and its residues by $`\varepsilon`
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_mem_map_cochain_gradeBy`).
+* *Chain maps.* If the series obey the identity
+  $`\sum_k \Phi_{ik} D_{kk'} = \sum_{i'} E_{ii'} \Phi_{i'k'}` with series $`D` and $`E` of
+  differentials, the map intertwines the differentials
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_comm`); when
+  it also preserves the cochain degree, it sends cocycles to cocycles
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_mem_cocycles`).
+* *Homotopies.* If the series of two maps $`\Phi`, $`\Phi'` and of a map $`Y` obey
+  $`\Phi_{ik} - \Phi'_{ik} = \sum_m Y_{im} D_{0,mk} + \sum_m D_{1,im} Y_{mk}`, then
+  $`\Phi - \Phi' = D_0 Y + Y D_1` on the completed modules
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_eq_add`); when $`Y` lowers
+  the cochain degree by one, $`\Phi a - \Phi' a` is a coboundary for every cocycle $`a`
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`), so
+  $`\Phi` and $`\Phi'` induce the same map on cohomology. In particular, if $`\Psi` is a module
+  inverse of $`\Phi` up to such a homotopy, $`\Psi(\Phi(a)) - a` is a coboundary for every cocycle
+  $`a`
+  ({forward (full := TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries)}`novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`).
+  Applied once to $`(\Phi, \Psi)` and once to $`(\Psi, \Phi)`, each with its own homotopy, this
+  supplies the two hypotheses hgf and hfg under which {name}`LinearMap.cohomologyEquiv` makes a PSS
+  map an isomorphism of cohomology.
+* *Ground-ring linear maps.* The map of the counts is packaged as the ground-ring linear map of its
+  kernel ({forward}`TauCeti.Floer.countMap`), which preserves the cochain degree, commutes with the
   differentials under the chain-map identity and, for counts which are homotopy inverse to each
-  other, induces bijections on cohomology (`TauCeti.Floer.bijective_cohomologyMap_countMap`); a
-  homotopy right inverse alone gives surjectivity
-  (`TauCeti.Floer.surjective_cohomologyMap_countMap`).
-* **Change of reference caps.** Moving the reference caps to `q gₗ # rₗ` for lifts `g₁, g₀ ∈ G`
-  changes the class of each counted configuration relative to them by `g₀ - g₁`. With the
-  generating series multiplied by `q^(g₀ - g₁)` accordingly, the kernel, hence the map, is
-  unchanged (`TauCeti.Floer.mapKernelOfMatrix_coefficientComparison_vadd`,
-  `TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_vadd`). This is the Floer form of
-  `TauCeti.NovikovModule.mapKernelOfMatrix_vadd_single_mul`, through `q^A ↦ e^(-q A)`.
+  other, induces bijections on cohomology
+  ({forward}`TauCeti.Floer.bijective_cohomologyMap_countMap`); a homotopy right inverse alone gives
+  surjectivity ({forward}`TauCeti.Floer.surjective_cohomologyMap_countMap`).
+* *Change of reference caps.* Moving the reference caps to $`q(g_l) \# r_l` for lifts
+  $`g_1, g_0 \in G` changes the class of each counted configuration relative to them by
+  $`g_0 - g_1`. With the generating series multiplied by $`q^{g_0 - g_1}` accordingly, the kernel,
+  hence the map, is unchanged
+  ({forward}`TauCeti.Floer.mapKernelOfMatrix_coefficientComparison_vadd`,
+  {forward}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_vadd`). This is the Floer form of
+  {name}`TauCeti.NovikovModule.mapKernelOfMatrix_vadd_single_mul`, through $`q^A \mapsto e^{-q A}`.
 
 The index and boundary-count hypotheses are the ones the geometric moduli spaces are to supply; no
 moduli space, orientation or count is constructed here.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, for the independence from the choice of reference
   caps.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology and the Piunikhin–Salamon–Schwarz isomorphism.
 -/
 
@@ -96,9 +106,9 @@ section MapKernel
 
 variable [Semiring R]
 
-/-- **The kernel of class-indexed counts of a map on capped generators.** Its coefficient at
-capped generators `D₁` and `D₀` of the orbits `i` and `k` is the finite sum of the counts over all
-classes `A` with `q A = (D₁ - r₁) - (D₀ - r₀)`. -/
+/-- *The kernel of class-indexed counts of a map on capped generators.* Its coefficient at capped
+generators {lean}`D₁` and {lean}`D₀` of the orbits {lean}`i` and {lean}`k` is the finite sum of the
+counts over all classes $`A` with $`q A = (D_1 - r_1) - (D_0 - r_0)`. -/
 theorem mapKernelOfMatrix_coefficientComparison_apply
     (Φ : ι₁ → ι₀ → NovikovSeries R G ωG) {i : ι₁} {k : ι₀} (D₁ : P₁ i) (D₀ : P₀ k) :
     mapKernelOfMatrix r₁ r₀ (fun i k => coefficientComparison q hq (Φ i k)) ⟨i, D₁⟩ ⟨k, D₀⟩ =
@@ -120,10 +130,10 @@ variable {μ₁ : (Σ i, P₁ i) → ℤ} {μ₀ : (Σ k, P₀ k) → ℤ}
 
 include hμ₁ hμ₀
 
-/-- **Degree of the kernel of a map from the index.** If the gradings obey the recapping law and
-every class with nonzero count satisfies the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) - ε`
-relative to the reference caps, then the kernel changes the grading by `-ε` at all capped
-generators. -/
+/-- *Degree of the kernel of a map from the index.* If the gradings obey the recapping law and every
+class with nonzero count satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) - \varepsilon` relative to the reference caps, then the kernel
+changes the grading by $`-\varepsilon` at all capped generators. -/
 theorem grading_eq_of_mapKernelOfMatrix_coefficientComparison_ne_zero
     (hΦ : ∀ i k, ∀ A ∈ (Φ i k).support, μ₀ ⟨k, r₀ k⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩ - ε)
     (p₁ : Σ i, P₁ i) (p₀ : Σ k, P₀ k)
@@ -152,12 +162,12 @@ variable [CommSemiring R] {μ₁ : (Σ i, P₁ i) → ℤ} {μ₀ : (Σ k, P₀ 
 
 include hμ₁ hμ₀
 
-/-- **A map of rigid counts shifts the cochain degree by `ε`.** Under the index condition of
-`TauCeti.Floer.grading_eq_of_mapKernelOfMatrix_coefficientComparison_ne_zero`, the map of
-class-indexed counts sends a combination of degree `e` in an additive image `f` of the cochain
-degree `n - μ₁` to one of degree `e + f ε` in the same image of `n - μ₀`; for `f` the quotient
-map modulo the degrees of the period group this is the residue grading. PSS maps have `ε = 0`,
-and the homotopies between them have `ε = -1`. -/
+/-- *A map of rigid counts shifts the cochain degree by {lean}`ε`.* Under the index condition of
+{name}`TauCeti.Floer.grading_eq_of_mapKernelOfMatrix_coefficientComparison_ne_zero`, the map of
+class-indexed counts sends a combination of degree {lean}`e` in an additive image {lean}`f` of the
+cochain degree $`n - \mu_1` to one of degree {lean}`e + f ε` in the same image of $`n - \mu_0`; for
+{lean}`f` the quotient map modulo the degrees of the period group this is the residue grading. PSS
+maps have $`\varepsilon = 0`, and the homotopies between them have $`\varepsilon = -1`. -/
 theorem novikovMapOfMatrix_coefficientComparison_mem_map_cochain_gradeBy [Finite ι₁] [Finite ι₀]
     {F₁ : (Σ i, P₁ i) → ℝ} {F₀ : (Σ k, P₀ k) → ℝ}
     (hF₁ : ∀ i γ (D : P₁ i), F₁ ⟨i, γ +ᵥ D⟩ = F₁ ⟨i, D⟩ - (-area ω c) γ)
@@ -176,7 +186,7 @@ theorem novikovMapOfMatrix_coefficientComparison_mem_map_cochain_gradeBy [Finite
   congr 1
   ring
 
-/-- A map of rigid class-indexed counts shifts the cochain degree `n - μ` by `ε`. -/
+/-- A map of rigid class-indexed counts shifts the cochain degree $`n - \mu` by {lean}`ε`. -/
 theorem novikovMapOfMatrix_coefficientComparison_mem_cochain_gradeBy [Finite ι₁] [Finite ι₀]
     {F₁ : (Σ i, P₁ i) → ℝ} {F₀ : (Σ k, P₀ k) → ℝ}
     (hF₁ : ∀ i γ (D : P₁ i), F₁ ⟨i, γ +ᵥ D⟩ = F₁ ⟨i, D⟩ - (-area ω c) γ)
@@ -189,7 +199,7 @@ theorem novikovMapOfMatrix_coefficientComparison_mem_cochain_gradeBy [Finite ι�
     (AddMonoidHom.id ℤ) ha
 
 /-- A map of rigid class-indexed counts which preserves the index preserves the cochain degree
-`n - μ`. -/
+$`n - \mu`. -/
 theorem novikovMapOfMatrix_coefficientComparison_mem_cochain_gradeBy_of_eq [Finite ι₁] [Finite ι₀]
     {F₁ : (Σ i, P₁ i) → ℝ} {F₀ : (Σ k, P₀ k) → ℝ}
     (hF₁ : ∀ i γ (D : P₁ i), F₁ ⟨i, γ +ᵥ D⟩ = F₁ ⟨i, D⟩ - (-area ω c) γ)
@@ -207,11 +217,11 @@ section ChainMap
 
 variable [CommSemiring R]
 
-/-- **Chain maps of class-indexed counts.** If the generating series of a map `Φ` and of
-endomorphisms `D` of its target and `E` of its source obey the identity
-`∑ᵢ Φₛᵢ Dᵢᵢ' = ∑ₛ' Eₛₛ' Φₛ'ᵢ'` in `G`-indexed series, which is the count, class by class, of the
-ends of one-dimensional moduli spaces saying that `Φ` is a chain map, then on the completed capped
-modules `D (Φ a) = Φ (E a)`. -/
+/-- *Chain maps of class-indexed counts.* If the generating series of a map {lean}`Φ` and of
+endomorphisms {lean}`D` of its target and {lean}`E` of its source obey the identity
+$`\sum_i \Phi_{si} D_{ii'} = \sum_{s'} E_{ss'} \Phi_{s'i'}` in {lean}`G`-indexed series, which is
+the count, class by class, of the ends of one-dimensional moduli spaces saying that {lean}`Φ` is a
+chain map, then on the completed capped modules $`D(\Phi(a)) = \Phi(E(a))`. -/
 theorem novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_comm [Fintype ι₁]
     [Fintype ι₀] {F₁ : (Σ i, P₁ i) → ℝ} {F₀ : (Σ k, P₀ k) → ℝ}
     (hF₁ : ∀ i γ (D : P₁ i), F₁ ⟨i, γ +ᵥ D⟩ = F₁ ⟨i, D⟩ - (-area ω c) γ)
@@ -266,11 +276,12 @@ variable [CommRing R] [Fintype ι₁] [Fintype ι₀] {F₁ : (Σ i, P₁ i) →
   (hF₁ : ∀ i γ (D : P₁ i), F₁ ⟨i, γ +ᵥ D⟩ = F₁ ⟨i, D⟩ - (-area ω c) γ)
   (hF₀ : ∀ k γ (D : P₀ k), F₀ ⟨k, γ +ᵥ D⟩ = F₀ ⟨k, D⟩ - (-area ω c) γ)
 
-/-- **Homotopies of class-indexed counts.** If the generating series of two maps `Φ` and `Φ'`, of
-a map `Y` and of endomorphisms `D₁` of the source and `D₀` of the target obey the identity
-`Φᵢₖ - Φ'ᵢₖ = ∑ₘ Yᵢₘ D₀ₘₖ + ∑ₘ D₁ᵢₘ Yₘₖ` in `G`-indexed series, which is the count, class by
-class, of the ends of the one-dimensional moduli spaces of a family interpolating between `Φ` and
-`Φ'`, then on the completed capped modules `Φ a - Φ' a = D₀ (Y a) + Y (D₁ a)`. -/
+/-- *Homotopies of class-indexed counts.* If the generating series of two maps {lean}`Φ` and
+{lean}`Φ'`, of a map {lean}`Y` and of endomorphisms {lean}`D₁` of the source and {lean}`D₀` of the
+target obey the identity $`\Phi_{ik} - \Phi'_{ik} = \sum_m Y_{im} D_{0,mk} + \sum_m D_{1,im} Y_{mk}`
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
+moduli spaces of a family interpolating between {lean}`Φ` and {lean}`Φ'`, then on the completed
+capped modules $`\Phi(a) - \Phi'(a) = D_0(Y(a)) + Y(D_1(a))`. -/
 theorem novikovMapOfMatrix_coefficientComparison_sub_eq_add
     (Φ Φ' Y : ι₁ → ι₀ → NovikovSeries R G ωG) (D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
     (D₀ : ι₀ → ι₀ → NovikovSeries R G ωG)
@@ -311,13 +322,13 @@ variable {μ₁ : (Σ i, P₁ i) → ℤ} {μ₀ : (Σ k, P₀ k) → ℤ}
   (hμ₀ : ∀ k γ (D : P₀ k), μ₀ ⟨k, γ +ᵥ D⟩ = degree ω c γ + μ₀ ⟨k, D⟩)
 
 include hμ₁ hμ₀ in
-/-- **Chain maps of rigid class-indexed counts send cocycles to cocycles.** If every class counted
-by `Φ` satisfies the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁)`, so that `Φ` preserves the
-cochain degree `n - μ`, and the series obey the chain-map identity of
-`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_comm`, then `Φ` sends
-every cocycle of `D₁` of cochain degree `e` to a cocycle of `D₀` of cochain degree `e`. The
-endomorphisms are the ground-ring linear maps of their counts, for any potential bounds of their
-kernels. -/
+/-- *Chain maps of rigid class-indexed counts send cocycles to cocycles.* If every class counted by
+{lean}`Φ` satisfies the index condition $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1)`, so that {lean}`Φ`
+preserves the cochain degree $`n - \mu`, and the series obey the chain-map identity of
+{name}`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_comm`, then
+{lean}`Φ` sends every cocycle of {lean}`D₁` of cochain degree {lean}`e` to a cocycle of {lean}`D₀`
+of cochain degree {lean}`e`. The endomorphisms are the ground-ring linear maps of their counts, for
+any potential bounds of their kernels. -/
 theorem novikovMapOfMatrix_coefficientComparison_mem_cocycles
     {Φ : ι₁ → ι₀ → NovikovSeries R G ωG} {D₁ : ι₁ → ι₁ → NovikovSeries R G ωG}
     {D₀ : ι₀ → ι₀ → NovikovSeries R G ωG}
@@ -349,11 +360,12 @@ theorem novikovMapOfMatrix_coefficientComparison_mem_cocycles
       D₁ hΦ b
 
 include hμ₁ hμ₀ in
-/-- **Homotopic maps of class-indexed counts agree on cocycles up to coboundaries.** Under the
-identity of `TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_eq_add`, suppose that every
-class counted by `Y` satisfies the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + 1`, so that `Y`
-lowers the cochain degree `n - μ` by one. Then for every cocycle `a` of `D₁` of cochain degree `e`,
-`Φ a - Φ' a` is a coboundary of `D₀` of cochain degree `e`. The endomorphisms are the ground-ring
+/-- *Homotopic maps of class-indexed counts agree on cocycles up to coboundaries.* Under the
+identity of {name}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_eq_add`, suppose that
+every class counted by {lean}`Y` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + 1`, so that {lean}`Y` lowers the cochain degree $`n - \mu` by
+one. Then for every cocycle {lean}`a` of {lean}`D₁` of cochain degree {lean}`e`, $`\Phi a - \Phi' a`
+is a coboundary of {lean}`D₀` of cochain degree {lean}`e`. The endomorphisms are the ground-ring
 linear maps of their counts, for any potential bounds of their kernels. -/
 theorem novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries
     (Φ Φ' Y : ι₁ → ι₀ → NovikovSeries R G ωG) (D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
@@ -398,18 +410,19 @@ theorem novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries
     exact novikovMapOfMatrix_coefficientComparison_sub_eq_add r₁ r₀ q hq hF₁ hF₀ Φ Φ' Y D₁ D₀ hY b
 
 include hμ₁ in
-/-- **Module inverses of class-indexed counts on cocycles.** Let `Φ` be the generating series of a
-map out of the capped generators `P₁` and `Ψ` those of a map back to them, such as the PSS maps
-in the two directions, let `D₁` be those of the differential of `P₁`, and let `Y` be those of the
-rigid members of the family whose two ends are the broken composite of `Φ` and `Ψ` and the
-identity. Suppose that the series obey the identity
+/-- *Module inverses of class-indexed counts on cocycles.* Let {lean}`Φ` be the generating series of
+a map out of the capped generators {lean}`P₁` and {lean}`Ψ` those of a map back to them, such as the
+PSS maps in the two directions, let {lean}`D₁` be those of the differential of {lean}`P₁`, and let
+{lean}`Y` be those of the rigid members of the family whose two ends are the broken composite of
+{lean}`Φ` and {lean}`Ψ` and the identity. Suppose that the series obey the identity
 
-`∑ₖ Φᵢₖ Ψₖᵢ' - [i = i'] = ∑ₘ Yᵢₘ D₁ₘᵢ' + ∑ₘ D₁ᵢₘ Yₘᵢ'`
+$`\sum_k \Phi_{ik} \Psi_{ki'} - [i = i'] = \sum_m Y_{im} D_{1,mi'} + \sum_m D_{1,im} Y_{mi'}`
 
-in `G`-indexed series and that `Y` lowers the cochain degree `n - μ₁` by one, as in
-`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`. Then for every
-cocycle `a` of `D₁` of cochain degree `e`, `Ψ (Φ a) - a` is a coboundary of `D₁` of cochain degree
-`e`: the composite of the two maps is the identity on cohomology. -/
+in {lean}`G`-indexed series and that {lean}`Y` lowers the cochain degree $`n - \mu_1` by one, as in
+{name}`TauCeti.Floer.novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`. Then for every
+cocycle {lean}`a` of {lean}`D₁` of cochain degree {lean}`e`, $`\Psi(\Phi(a)) - a` is a coboundary of
+{lean}`D₁` of cochain degree {lean}`e`: the composite of the two maps is the identity on cohomology.
+-/
 theorem novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries
     [DecidableEq ι₁] (Φ : ι₁ → ι₀ → NovikovSeries R G ωG) (Ψ : ι₀ → ι₁ → NovikovSeries R G ωG)
     (Y D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
@@ -453,8 +466,8 @@ section CountMap
 
 variable (N : ι₁ → ι₀ → NovikovSeries R G ωG)
 
-/-- **The ground-ring linear map of class-indexed counts.** The map of the comparison of the
-counts `N` (`TauCeti.NovikovModule.novikovMapOfMatrix`), as the ground-ring linear map of its
+/-- *The ground-ring linear map of class-indexed counts.* The map of the comparison of the counts
+{lean}`N` ({name}`TauCeti.NovikovModule.novikovMapOfMatrix`), as the ground-ring linear map of its
 kernel for some potential bound, so that it can be fed to the cohomology of ground-ring linear
 endomorphisms. -/
 def countMap : NovikovModule R F₁ →ₗ[R] NovikovModule R F₀ :=
@@ -470,7 +483,7 @@ theorem countMap_apply (a : NovikovModule R F₁) :
 
 include hμ₁ hμ₀ in
 /-- The ground-ring linear map of rigid counts which preserve the index preserves the cochain
-degree `n - μ`. -/
+degree $`n - \mu`. -/
 theorem countMap_mem_gradeBy
     (hN : ∀ i k, ∀ A ∈ (N i k).support, μ₀ ⟨k, r₀ k⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩)
     {n e : ℤ} {a : NovikovModule R F₁} (ha : a ∈ gradeBy R F₁ (fun p => n - μ₁ p) e) :
@@ -499,10 +512,10 @@ theorem kernelMap_countMap (hND : ∀ i k', ∑ k, N i k * D₀ k k' = ∑ i', D
     hND a
 
 include hμ₁ in
-/-- If the counts `N` followed by counts `N'` back are homotopic to the identity through counts
-lowering the cochain degree by one, then the ground-ring linear maps of `N` and `N'` send every
-cocycle `a` back to `a` up to a coboundary. This is
-`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`
+/-- If the counts {lean}`N` followed by counts {lean}`N'` back are homotopic to the identity through
+counts lowering the cochain degree by one, then the ground-ring linear maps of {lean}`N` and
+{lean}`N'` send every cocycle {lean}`a` back to {lean}`a` up to a coboundary. This is
+{name}`TauCeti.Floer.novikovMapOfMatrix_novikovMapOfMatrix_coefficientComparison_sub_mem_coboundaries`
 for the ground-ring linear maps. -/
 theorem countMap_countMap_sub_mem_coboundaries [DecidableEq ι₁]
     (N' : ι₀ → ι₁ → NovikovSeries R G ωG)
@@ -522,11 +535,11 @@ theorem countMap_countMap_sub_mem_coboundaries [DecidableEq ι₁]
     hF₁ hF₀ hμ₁ N N' Y D₁ hY hYid hδ₁ ha
 
 include hμ₁ hμ₀ in
-/-- **Counts with a homotopy right inverse are onto on cohomology.** Let `N` and `N'` be counts of
-rigid maps in the two directions which preserve the index and obey the chain-map identities, and
-suppose that `N'` followed by `N` is homotopic to the identity through counts lowering the cochain
-degree by one. Then the map induced by `N` on the degree-`e` cohomology of the differentials is
-surjective. -/
+/-- *Counts with a homotopy right inverse are onto on cohomology.* Let {lean}`N` and {lean}`N'` be
+counts of rigid maps in the two directions which preserve the index and obey the chain-map
+identities, and suppose that {lean}`N'` followed by {lean}`N` is homotopic to the identity through
+counts lowering the cochain degree by one. Then the map induced by {lean}`N` on the degree-{lean}`e`
+cohomology of the differentials is surjective. -/
 theorem surjective_cohomologyMap_countMap [DecidableEq ι₀] (n : ℤ)
     (N' : ι₀ → ι₁ → NovikovSeries R G ωG)
     (hN : ∀ i k, ∀ A ∈ (N i k).support, μ₀ ⟨k, r₀ k⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩)
@@ -548,11 +561,11 @@ theorem surjective_cohomologyMap_countMap [DecidableEq ι₀] (n : ℤ)
     (countMap_countMap_sub_mem_coboundaries r₀ r₁ q hq hF₀ hF₁ hμ₀ N' D₀ hδ₀ N hNN')).surjective
 
 include hμ₁ hμ₀ in
-/-- **Homotopy-inverse counts induce isomorphisms on cohomology.** Let `N` and `N'` be counts of
-rigid maps in the two directions which preserve the index and obey the chain-map identities, and
-suppose that the composites in both orders are homotopic to the identities through counts
-lowering the cochain degree by one. Then the map induced by `N` on the degree-`e` cohomology of
-the differentials is bijective. -/
+/-- *Homotopy-inverse counts induce isomorphisms on cohomology.* Let {lean}`N` and {lean}`N'` be
+counts of rigid maps in the two directions which preserve the index and obey the chain-map
+identities, and suppose that the composites in both orders are homotopic to the identities through
+counts lowering the cochain degree by one. Then the map induced by {lean}`N` on the degree-{lean}`e`
+cohomology of the differentials is bijective. -/
 theorem bijective_cohomologyMap_countMap [DecidableEq ι₁] [DecidableEq ι₀] (n : ℤ)
     (N' : ι₀ → ι₁ → NovikovSeries R G ωG)
     (hN : ∀ i k, ∀ A ∈ (N i k).support, μ₀ ⟨k, r₀ k⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩)
@@ -589,9 +602,9 @@ section Reference
 variable {G : Type*} [AddGroup G] {ωG : G →+ ℝ} (q : G →+ PeriodGroup ω c)
   (hq : ∀ A, area ω c (q A) = ωG A)
 
-/-- **Change of reference caps.** Moving the reference caps to `q gₗ # rₗ` changes the class of a
-counted configuration relative to the reference caps by `g₀ - g₁`, so the generating series become
-`q^(g₀ - g₁) Φ`. The kernel on capped generators is unchanged. -/
+/-- *Change of reference caps.* Moving the reference caps to $`q(g_l) \# r_l` changes the class of a
+counted configuration relative to the reference caps by $`g_0 - g_1`, so the generating series
+become $`q^{g_0 - g_1} \Phi`. The kernel on capped generators is unchanged. -/
 theorem mapKernelOfMatrix_coefficientComparison_vadd [Semiring R]
     (Φ : ι₁ → ι₀ → NovikovSeries R G ωG) (g₁ : ι₁ → G) (g₀ : ι₀ → G) :
     mapKernelOfMatrix (fun i => q (g₁ i) +ᵥ r₁ i) (fun k => q (g₀ k) +ᵥ r₀ k)
@@ -603,8 +616,8 @@ theorem mapKernelOfMatrix_coefficientComparison_vadd [Semiring R]
   ext i k
   simp [map_sub]
 
-/-- **A map of class-indexed counts does not depend on the reference caps.** Moving the reference
-caps to `q gₗ # rₗ` and the generating series to `q^(g₀ - g₁) Φ` gives the same map on capped
+/-- *A map of class-indexed counts does not depend on the reference caps.* Moving the reference caps
+to $`q(g_l) \# r_l` and the generating series to $`q^{g_0 - g_1} \Phi` gives the same map on capped
 generators. This applies to the differentials, continuation and PSS maps and the homotopies between
 them. -/
 theorem novikovMapOfMatrix_coefficientComparison_vadd [CommSemiring R] [Finite ι₁] [Finite ι₀]

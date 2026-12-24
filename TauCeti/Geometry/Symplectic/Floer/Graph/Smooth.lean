@@ -11,51 +11,58 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.G
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gromov's structure of the Floer equation is a smooth almost complex structure
 
-Let `ω` be a fibrewise nondegenerate two-form on a manifold `M` modelled on a finite-dimensional
-space, such as a closed symplectic manifold, let `K = K_s ds + K_t dt` be a Hamiltonian
-perturbation whose components are jointly `C^(n+1)` on `(ℝ × ℝ) × M`, and let `J` be a jointly
-`Cⁿ` domain-dependent almost complex structure on `M`, a
-`TauCeti.ContMDiffAlmostComplexStructureFamily` over `ℝ × ℝ`. In
-`TauCeti.Geometry.Symplectic.Floer.Graph.Manifold`, Gromov's structure
+Let $`\omega` be a fibrewise nondegenerate two-form on a manifold $`M` modelled on a
+finite-dimensional space, such as a closed symplectic manifold, let $`K = K_s ds + K_t dt` be a
+Hamiltonian perturbation whose components are jointly $`C^{n+1}` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, and let $`J` be a jointly $`C^n` domain-dependent almost
+complex structure on $`M`, a {name}`TauCeti.ContMDiffAlmostComplexStructureFamily` over
+$`\mathbb{R} \times \mathbb{R}`. In {module}`TauCeti.Geometry.Symplectic.Floer.Graph.Manifold`,
+Gromov's structure
 
-`J_K(z, x)(ξ, v) = (j ξ, J(z, x) (v - X_K ξ) + X_K (j ξ))`
+$`J_K(z, x)(\xi, v) = (j(\xi), J(z, x)(v - X_K(\xi)) + X_K(j(\xi)))`
 
-of the Floer equation (`TauCeti.SmoothTwoForm.floerGraphAlmostComplex`) is defined one tangent
-space of `(ℝ × ℝ) × M` at a time. This file shows that it is a `Cⁿ` almost complex structure on the
-product manifold `(ℝ × ℝ) × M`, that is, a `Cⁿ` section of the endomorphism bundle of its whole
-tangent bundle.
+of the Floer equation ({name}`TauCeti.SmoothTwoForm.floerGraphAlmostComplex`) is defined one tangent
+space of $`(\mathbb{R} \times \mathbb{R}) \times M` at a time. This file shows that it is a $`C^n`
+almost complex structure on the product manifold $`(\mathbb{R} \times \mathbb{R}) \times M`, that
+is, a $`C^n` section of the endomorphism bundle of its whole tangent bundle.
 
-* The Hamiltonian one-form `X_K(z, x) = ds ⊗ X_{K_s} + dt ⊗ X_{K_t}` is a native `Cⁿ` Hom section
-  from the tangent bundle of `ℝ × ℝ` to the tangent bundle of `M` over `(ℝ × ℝ) × M`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianOneFormSection`), since the Hamiltonian
-  vector fields of a jointly `C^(n+1)` family are jointly `Cⁿ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry`).
-* Gromov's graph structure along it, with the standard structure of `ℝ × ℝ` horizontally
-  (`TauCeti.DomainDependentHomSection.graphStructure`), is the `Cⁿ` structure
-  `TauCeti.SmoothTwoForm.IsNondegenerate.floerGraphStructure`, and at each point it is
-  `floerGraphAlmostComplex` for the frozen structures `J(z, ·)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.almostComplexStructureAt_floerGraphStructure`).
-* Consequently a map `u : ℝ × ℝ → M` solves the Floer equation `(du - X_K)^{0,1} = 0` at `z`
-  exactly when its graph is pseudoholomorphic at `z` for this `Cⁿ` structure
-  (`exists_hasMFDerivAt_graph_isComplexLinearMap_floerGraphStructure_iff`), and a map into the fibre
-  over a domain point `z` is pseudoholomorphic for it exactly when it is pseudoholomorphic for the
-  structure `J(z, ·)` frozen at `z`
-  (`exists_hasMFDerivAt_prodMk_isComplexLinearMap_floerGraphStructure_iff`).
+* The Hamiltonian one-form $`X_K(z, x) = ds \otimes X_{K_s} + dt \otimes X_{K_t}` is a native $`C^n`
+  Hom section from the tangent bundle of $`\mathbb{R} \times \mathbb{R}` to the tangent bundle of
+  $`M` over $`(\mathbb{R} \times \mathbb{R}) \times M`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianOneFormSection`), since the
+  Hamiltonian vector fields of a jointly $`C^{n+1}` family are jointly $`C^n`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_hamiltonianVectorField_uncurry`).
+* Gromov's graph structure along it, with the standard structure of $`\mathbb{R} \times \mathbb{R}`
+  horizontally ({name}`TauCeti.DomainDependentHomSection.graphStructure`), is the $`C^n` structure
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerGraphStructure`, and at each point it is
+  {name}`TauCeti.SmoothTwoForm.floerGraphAlmostComplex` for the frozen structures $`J(z, \cdot)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.almostComplexStructureAt_floerGraphStructure`).
+* Consequently a map $`u : \mathbb{R} \times \mathbb{R} \to M` solves the Floer equation
+  $`(du - X_K)^{0,1} = 0` at $`z` exactly when its graph is pseudoholomorphic at $`z` for this
+  $`C^n` structure
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasMFDerivAt_graph_isComplexLinearMap_floerGraphStructure_iff)}`exists_hasMFDerivAt_graph_isComplexLinearMap_floerGraphStructure_iff`),
+  and a map into the fibre over a domain point $`z` is pseudoholomorphic for it exactly when it is
+  pseudoholomorphic for the structure $`J(z, \cdot)` frozen at $`z`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_hasMFDerivAt_prodMk_isComplexLinearMap_floerGraphStructure_iff)}`exists_hasMFDerivAt_prodMk_isComplexLinearMap_floerGraphStructure_iff`).
 
-So the graphs of Floer solutions are pseudoholomorphic curves for a `Cⁿ` almost complex structure
-on the manifold `(ℝ × ℝ) × M`, and maps into the fibre over `z` are pseudoholomorphic for it exactly
-when they are for `J(z, ·)`. Applying compactness and bubbling for such curves to the graphs also
-needs a taming form, Gromov's form `Ω_c` closed on `(ℝ × ℝ) × M`, which is not treated here.
+So the graphs of Floer solutions are pseudoholomorphic curves for a $`C^n` almost complex structure
+on the manifold $`(\mathbb{R} \times \mathbb{R}) \times M`, and maps into the fibre over $`z` are
+pseudoholomorphic for it exactly when they are for $`J(z, \cdot)`. Applying compactness and bubbling
+for such curves to the graphs also needs a taming form, Gromov's form $`\Omega_c` closed on
+$`(\mathbb{R} \times \mathbb{R}) \times M`, which is not treated here.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   graph construction.
 -/
 
@@ -70,9 +77,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {n : ℕ∞} {Ks Kt : ℝ × ℝ → M → ℝ}
 
-/-- The Hamiltonian one-form `X_K = ds ⊗ X_{K_s} + dt ⊗ X_{K_t}` of a jointly `C^(n+1)`
-perturbation is jointly `Cⁿ` as a section of the bundle of homomorphisms from the tangent bundle of
-`ℝ × ℝ` to the tangent bundle of `M` over `(ℝ × ℝ) × M`. -/
+/-- The Hamiltonian one-form $`X_K = ds \otimes X_{K_s} + dt \otimes X_{K_t}` of a jointly
+$`C^{n+1}` perturbation is jointly $`C^n` as a section of the bundle of homomorphisms from the
+tangent bundle of $`\mathbb{R} \times \mathbb{R}` to the tangent bundle of {lean}`M` over
+$`(\mathbb{R} \times \mathbb{R}) \times M`. -/
 theorem contMDiff_hamiltonianOneForm (hω : ω.IsNondegenerate)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) (n + 1) (uncurry Ks))
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) (n + 1) (uncurry Kt)) :
@@ -116,9 +124,10 @@ theorem contMDiff_hamiltonianOneForm (hω : ω.IsNondegenerate)
   exact congrArg (TotalSpace.mk' E p.proj.2)
     (hamiltonianOneForm_apply ω Ks Kt p.proj.1 p.proj.2 p.snd)
 
-/-- The **Hamiltonian one-form** `X_K = ds ⊗ X_{K_s} + dt ⊗ X_{K_t}` of a jointly `C^(n+1)`
-perturbation, as a native `Cⁿ` Hom section from the tangent bundle of `ℝ × ℝ` to the tangent bundle
-of `M` over `(ℝ × ℝ) × M`. -/
+/-- The *Hamiltonian one-form* $`X_K = ds \otimes X_{K_s} + dt \otimes X_{K_t}` of a jointly
+$`C^{n+1}` perturbation, as a native $`C^n` Hom section from the tangent bundle of
+$`\mathbb{R} \times \mathbb{R}` to the tangent bundle of {lean}`M` over
+$`(\mathbb{R} \times \mathbb{R}) \times M`. -/
 def hamiltonianOneFormSection (hω : ω.IsNondegenerate)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) (n + 1) (uncurry Ks))
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) (n + 1) (uncurry Kt)) :
@@ -142,15 +151,16 @@ theorem hamiltonianOneFormSection_tangentHom_apply (q : (ℝ × ℝ) × M)
 
 variable (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) n)
 
-/-- **Gromov's structure of the Floer equation**, as a `Cⁿ` almost complex structure on the product
-manifold `(ℝ × ℝ) × M`: at `(z, x)` it sends `(ξ, v)` to `(j ξ, J(z, x) (v - X_K ξ) + X_K (j ξ))`,
-for the standard structure `j` of `ℝ × ℝ`. -/
+/-- *Gromov's structure of the Floer equation*, as a $`C^n` almost complex structure on the product
+manifold $`(\mathbb{R} \times \mathbb{R}) \times M`: at $`(z, x)` it sends $`(\xi, v)` to
+$`(j(\xi), J(z, x)(v - X_K(\xi)) + X_K(j(\xi)))`, for the standard structure $`j` of
+$`\mathbb{R} \times \mathbb{R}`. -/
 def floerGraphStructure : ContMDiffAlmostComplexStructure (𝓘(ℝ, ℝ × ℝ).prod I) n ((ℝ × ℝ) × M) :=
   (hω.hamiltonianOneFormSection hKs hKt).graphStructure (planeDomainStructure n) J
 
-/-- The `Cⁿ` structure `floerGraphStructure` acts on each tangent space of `(ℝ × ℝ) × M` as
-Gromov's structure `floerGraphAlmostComplex` for the structures `J(z, ·)` frozen at the domain
-points. -/
+/-- The $`C^n` structure {name}`floerGraphStructure` acts on each tangent space of
+$`(\mathbb{R} \times \mathbb{R}) \times M` as Gromov's structure {name}`floerGraphAlmostComplex` for
+the structures $`J(z, \cdot)` frozen at the domain points. -/
 @[simp]
 theorem floerGraphStructure_apply (q : (ℝ × ℝ) × M) (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) q) :
     hω.floerGraphStructure hKs hKt J q v = (Manifold.tangentSpaceProdEquiv q).symm
@@ -167,8 +177,8 @@ theorem floerGraphStructure_apply (q : (ℝ × ℝ) × M) (v : TangentSpace (�
   rw [ContMDiffAlmostComplexStructure.almostComplexStructureAt_apply, J.freeze_apply]
   exact congrArg (_ + ·) (congrArg _ (planeDomainStructure_apply n q.1 _))
 
-/-- At each point, the `Cⁿ` structure `floerGraphStructure` is Gromov's structure
-`floerGraphAlmostComplex` for the structures `J(z, ·)` frozen at the domain points. -/
+/-- At each point, the $`C^n` structure {name}`floerGraphStructure` is Gromov's structure
+{name}`floerGraphAlmostComplex` for the structures $`J(z, \cdot)` frozen at the domain points. -/
 @[simp]
 theorem almostComplexStructureAt_floerGraphStructure (q : (ℝ × ℝ) × M) :
     (hω.floerGraphStructure hKs hKt J).almostComplexStructureAt q =
@@ -180,10 +190,11 @@ theorem almostComplexStructureAt_floerGraphStructure (q : (ℝ × ℝ) × M) :
 
 variable {hω hKs hKt J}
 
-/-- **Gromov's graph construction for the smooth structure.** A map `u : ℝ × ℝ → M` solves the
-Floer equation `(du - X_K)^{0,1} = 0` for the structures `J(z, ·)` at `z` exactly when its graph
-`w ↦ (w, u w)` has a manifold derivative at `z` which is complex linear from the standard structure
-of `ℝ × ℝ` to the `Cⁿ` structure `floerGraphStructure`. -/
+/-- *Gromov's graph construction for the smooth structure.* A map
+$`u : \mathbb{R} \times \mathbb{R} \to M` solves the Floer equation $`(du - X_K)^{0,1} = 0` for the
+structures $`J(z, \cdot)` at {lean}`z` exactly when its graph $`w \mapsto (w, u w)` has a manifold
+derivative at {lean}`z` which is complex linear from the standard structure of
+$`\mathbb{R} \times \mathbb{R}` to the $`C^n` structure {name}`floerGraphStructure`. -/
 theorem exists_hasMFDerivAt_graph_isComplexLinearMap_floerGraphStructure_iff {u : ℝ × ℝ → M}
     {z : ℝ × ℝ} :
     (∃ Γ' : ℝ × ℝ →L[ℝ] TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) (z, u z),
@@ -198,9 +209,10 @@ theorem exists_hasMFDerivAt_graph_isComplexLinearMap_floerGraphStructure_iff {u 
   rw [almostComplexStructureAt_floerGraphStructure]
   exact exists_hasMFDerivAt_graph_isComplexLinearMap_iff
 
-/-- **Vertical maps for the smooth structure.** A map `y ↦ (z, g y)` into the fibre over a fixed
-domain point `z` has a manifold derivative complex linear into `floerGraphStructure` exactly when
-`g` has a manifold derivative complex linear into the structure `J(z, ·)` frozen at `z`. -/
+/-- *Vertical maps for the smooth structure.* A map $`y \mapsto (z, g y)` into the fibre over a
+fixed domain point {lean}`z` has a manifold derivative complex linear into
+{name}`floerGraphStructure` exactly when {lean}`g` has a manifold derivative complex linear into the
+structure $`J(z, \cdot)` frozen at {lean}`z`. -/
 theorem exists_hasMFDerivAt_prodMk_isComplexLinearMap_floerGraphStructure_iff
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]

@@ -14,97 +14,105 @@ import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.OnePoint
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Regularity
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy planes in a closed manifold are pseudoholomorphic spheres
 
-The bubbles of Gromov–Floer compactness are planes: maps `w : ℝ × ℝ → M` solving the
-Cauchy–Riemann equation `∂ₜw = J₀(w) ∂ₛw` for an almost complex structure `J₀` frozen at the
-bubbling point, of finite area `∫ ω(∂ₛw, ∂ₜw)`. The limits of Gromov compactness are trees of
-pseudoholomorphic *spheres*, maps of the Riemann sphere `OnePoint ℂ`, and the energy of a sphere is
-the area of its class in `π₂(M)` (`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`). This file
-turns the first into the second.
+The bubbles of Gromov–Floer compactness are planes: maps $`w : \mathbb{R} \times \mathbb{R} \to M`
+solving the Cauchy–Riemann equation $`\partial_t w = J_0(w) \partial_s w` for an almost complex
+structure $`J_0` frozen at the bubbling point, of finite area
+$`\int \omega(\partial_s w, \partial_t w)`. The limits of Gromov compactness are trees of
+pseudoholomorphic _spheres_, maps of the Riemann sphere {lean}`OnePoint ℂ`, and the energy of a
+sphere is the area of its class in $`\pi_2(M)`
+({name}`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`). This file turns the first into the second.
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` taming a smooth almost complex
-structure `J₀`, uniformly tame with respect to an injective differentiable map `e : M → F`, such
-as the Whitney embedding. A `C¹` plane `w` solving `∂ₜw = J₀(w) ∂ₛw`, with integrable area density,
-has a limit `q` at infinity, and the map `v : OnePoint ℂ → M` equal to `w` in the plane chart and
-to `q` at `∞` is smooth and pseudoholomorphic for the complex structure of the Riemann sphere and
-`J₀` (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint`). Both properties are tested in
-the two charts of the Riemann sphere (`TauCeti.contMDiff_onePoint_iff`,
-`TauCeti.isPseudoholomorphic_onePoint_iff`). On the plane this is the smoothness of `C¹`
-pseudoholomorphic planes (`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`); at `∞`, read in
-the inverted chart, it is the removal of the singularity at infinity
-(`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`). The extension needs
-the Cauchy–Riemann equation only near `∞`: a smooth plane that is `J₀`-holomorphic outside a disc,
-with integrable area density there, extends to a smooth map of the Riemann sphere whose expression
-in the inverted chart is pseudoholomorphic at `∞`
-(`IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint`). This applies to solutions of
-Floer equations whose data are standard near `∞`.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` taming a smooth almost complex
+structure $`J_0`, uniformly tame with respect to an injective differentiable map $`e : M \to F`,
+such as the Whitney embedding. A $`C^1` plane $`w` solving $`\partial_t w = J_0(w) \partial_s w`,
+with integrable area density, has a limit $`q` at infinity, and the map
+$`v : \operatorname{OnePoint}(\mathbb{C}) \to M` equal to $`w` in the plane chart and to $`q` at
+$`\infty` is smooth and pseudoholomorphic for the complex structure of the Riemann sphere and $`J_0`
+(in the namespace {name}`TauCeti.SmoothTwoForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint)}`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint`).
+Both properties are tested in the two charts of the Riemann sphere
+({name}`TauCeti.contMDiff_onePoint_iff`, {name}`TauCeti.isPseudoholomorphic_onePoint_iff`). On the
+plane this is the smoothness of $`C^1` pseudoholomorphic planes
+({name}`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`); at $`\infty`, read in the inverted
+chart, it is the removal of the singularity at infinity
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`).
+The extension needs the Cauchy–Riemann equation only near $`\infty`: a smooth plane that is
+$`J_0`-holomorphic outside a disc, with integrable area density there, extends to a smooth map of
+the Riemann sphere whose expression in the inverted chart is pseudoholomorphic at $`\infty`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint`).
+This applies to solutions of Floer equations whose data are standard near $`\infty`.
 
 The bubble theorems state the finiteness of the area as a bound on its lower Lebesgue integral
-`∫⁻ ω(∂ₛw, ∂ₜw)` by the mass lost at the bubbling point. For a `J₀`-holomorphic plane the area
-density is nonnegative, since `ω` tames `J₀`, and continuous, so that bound already gives its
-integrability, and the same conclusion holds
-(`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top`). So a bubble
-of the compactness theorems in a closed manifold, such as those of
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration`, whose frozen structure is a smooth
-almost complex structure tamed by `ω` and uniformly tame with respect to `e`, extends to a smooth
-pseudoholomorphic sphere of `M`.
+$`\int^{-} \omega(\partial_s w, \partial_t w)` by the mass lost at the bubbling point. For a
+$`J_0`-holomorphic plane the area density is nonnegative, since $`\omega` tames $`J_0`, and
+continuous, so that bound already gives its integrability, and the same conclusion holds
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top)}`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top`).
+So a bubble of the compactness theorems in a closed manifold, such as those of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration`, whose frozen structure
+is a smooth almost complex structure tamed by $`\omega` and uniformly tame with respect to $`e`,
+extends to a smooth pseudoholomorphic sphere of $`M`.
 
-The area of a sphere `v` that is a plane `w` in the affine chart is the planar integral of the
-area density of `w`, so when `ω` is closed and `M` Hausdorff the symplectic area `ω(B)` of the
-class `B = v_*[S²] ∈ π₂(M, v ∞)` is the area `∫ ω(∂ₛw, ∂ₜw)` of the plane
-(`sphereIntegral_eq_integral_eval₂_of_forall_eq`, in
-`TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere`). Hence the sphere extending a bubble has a
-class whose area is the area of the bubble
-(`IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`): a bubble of area between a
-quantum `κ` and the mass `m` lost at its bubbling point is a pseudoholomorphic sphere whose class
-has area between `κ` and `m`
-(`IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc`). The same holds for
-a bubble holomorphic for a frozen structure that agrees with a smooth one, and maps converging
-locally uniformly to the bubble through `e` converge to the sphere on the plane
-(`IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq`). This is the
-form in which the bubbles enter the energy and class accounting of a Gromov–Floer limit and the
-Chern numbers of its sphere components. When `e` is `C¹`, the uniform tameness of the frozen
-structure comes from the compactness of `M`
-(`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le`).
+The area of a sphere $`v` that is a plane $`w` in the affine chart is the planar integral of the
+area density of $`w`, so when $`\omega` is closed and $`M` Hausdorff the symplectic area
+$`\omega(B)` of the class $`B = v_*[S^2] \in \pi_2(M, v(\infty))` is the area
+$`\int \omega(\partial_s w, \partial_t w)` of the plane
+({name (full := TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂_of_forall_eq)}`sphereIntegral_eq_integral_eval₂_of_forall_eq`,
+in {module}`TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere`). Hence the sphere extending a
+bubble has a class whose area is the area of the bubble
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂)}`IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`):
+a bubble of area between a quantum $`\kappa` and the mass $`m` lost at its bubbling point is a
+pseudoholomorphic sphere whose class has area between $`\kappa` and $`m`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc)}`IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc`).
+The same holds for a bubble holomorphic for a frozen structure that agrees with a smooth one, and
+maps converging locally uniformly to the bubble through $`e` converge to the sphere on the plane
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq)}`IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq`).
+This is the form in which the bubbles enter the energy and class accounting of a Gromov–Floer limit
+and the Chern numbers of its sphere components. When $`e` is $`C^1`, the uniform tameness of the
+frozen structure comes from the compactness of $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint`: a smooth plane in a closed
-  manifold, holomorphic outside a disc with integrable area density there, extends to a smooth map
-  of the Riemann sphere.
-* `IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint`: a `C¹` pseudoholomorphic plane
-  of integrable area density in a closed manifold extends to a smooth pseudoholomorphic map of the
-  Riemann sphere.
-* `IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top`: the same
-  for a plane whose area has finite lower Lebesgue integral, the form in which the bubbles of
-  Gromov–Floer compactness come.
-* `IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`: a pseudoholomorphic plane of
-  finite area extends to a pseudoholomorphic sphere whose class has the area of the plane.
-* `IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc`: a bubble whose area
-  lies between a quantum `κ > 0` and a mass `m` is a pseudoholomorphic sphere whose class has area
-  in `[κ, m]`.
-* `IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq`: the same
-  for a bubble holomorphic for a frozen structure agreeing with a smooth one, together with the
-  convergence through `e` of the rescaled maps to the sphere, the form used by the Gromov–Floer
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint`:
+  a smooth plane in a closed manifold, holomorphic outside a disc with integrable area density
+  there, extends to a smooth map of the Riemann sphere.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint)}`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint`:
+  a $`C^1` pseudoholomorphic plane of integrable area density in a closed manifold extends to a
+  smooth pseudoholomorphic map of the Riemann sphere.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top)}`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top`:
+  the same for a plane whose area has finite lower Lebesgue integral, the form in which the bubbles
+  of Gromov–Floer compactness come.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂)}`IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂`:
+  a pseudoholomorphic plane of finite area extends to a pseudoholomorphic sphere whose class has the
+  area of the plane.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc)}`IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc`:
+  a bubble whose area lies between a quantum $`\kappa > 0` and a mass $`m` is a pseudoholomorphic
+  sphere whose class has area in $`[\kappa, m]`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq)}`IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq`:
+  the same for a bubble holomorphic for a frozen structure agreeing with a smooth one, together with
+  the convergence through $`e` of the rescaled maps to the sphere, the form used by the Gromov–Floer
   compactness theorems.
-* `IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`: the bubble at
-  a bubbling point, packaged with its subsequence, centres and scales as the bubble theorems state
-  it, is a pseudoholomorphic sphere for the frozen structure with class area in `[κ, m]`, for a
-  frozen structure that is uniformly tame with respect to a differentiable `e`, the form in which
-  the compactness theorems of the families of Floer data on punctured spheres state their
-  hypotheses.
-* `IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le`:
-  the same for a `C¹` map `e`, where the uniform tameness comes from the compactness of `M`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`:
+  the bubble at a bubbling point, packaged with its subsequence, centres and scales as the bubble
+  theorems state it, is a pseudoholomorphic sphere for the frozen structure with class area in
+  $`[\kappa, m]`, for a frozen structure that is uniformly tame with respect to a differentiable
+  $`e`, the form in which the compactness theorems of the families of Floer data on punctured
+  spheres state their hypotheses.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le`:
+  the same for a $`C^1` map $`e`, where the uniform tameness comes from the compactness of $`M`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.5
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.5
   (removal of singularities) and Section 4.6 (bubbling off finitely many points).
 -/
 
@@ -121,17 +129,19 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M}
 
-/-- **A smooth plane, holomorphic near infinity with finite area there, is a smooth sphere.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M` taming a smooth almost complex structure
-`J₀`, uniformly tame with respect to an injective differentiable map `e : M → F`. Let
-`w : ℝ × ℝ → M` be a smooth map which is `J₀`-holomorphic at every point `z` with `‖z‖ > T`, in
-complex coordinates, with integrable area density `ω(∂ₛw, ∂ₜw)` on that exterior. Then there is a
-smooth map `v` of the Riemann sphere `OnePoint ℂ` into `M` which is `w` on the plane, read in the
-real coordinates `Complex.equivRealProdCLM`, whose value at `∞` is the limit of `w` at infinity,
-and whose expression `v ∘ invChart.symm` in the inverted chart is pseudoholomorphic at `0`, the
-coordinate of `∞`. Away from `∞` no equation is imposed on `w`: this applies to solutions of a
-Floer equation whose data are standard near `∞`, as on the three-pole sphere of the comparison
-between the pair-of-pants product and the quantum product. -/
+/-- *A smooth plane, holomorphic near infinity with finite area there, is a smooth sphere.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` taming a smooth almost complex
+structure {lean}`J₀`, uniformly tame with respect to an injective differentiable map $`e : M \to F`.
+Let $`w : \mathbb{R} \times \mathbb{R} \to M` be a smooth map which is {lean}`J₀`-holomorphic at
+every point $`z` with $`\|z\| > T`, in complex coordinates, with integrable area density
+$`\omega(\partial_s w, \partial_t w)` on that exterior. Then there is a smooth map $`v` of the
+Riemann sphere {lean}`OnePoint ℂ` into {lean}`M` which is {lean}`w` on the plane, read in the real
+coordinates {name}`Complex.equivRealProdCLM`, whose value at $`\infty` is the limit of {lean}`w` at
+infinity, and whose expression $`v` composed with the inverse of {name}`invChart` in the inverted
+chart is pseudoholomorphic at $`0`, the coordinate of $`\infty`. Away from $`\infty` no equation is
+imposed on {lean}`w`: this applies to solutions of a Floer equation whose data are standard near
+$`\infty`, as on the three-pole sphere of the comparison between the pair-of-pants product and the
+quantum product. -/
 theorem IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -188,14 +198,16 @@ theorem IsNondegenerate.exists_tendsto_cocompact_and_contMDiff_onePoint
     contMDiff_onePoint_iff.2 ⟨hw.comp hRs, hg ▸ hgD.comp 0 (hRs 0)⟩,
     hg ▸ hgh₀.comp ((isPseudoholomorphic_iff.1 isPseudoholomorphic_equivRealProdCLM) 0)⟩
 
-/-- **A finite-energy pseudoholomorphic plane in a closed manifold is a pseudoholomorphic
-sphere.** Let `ω` be a nondegenerate two-form on a closed manifold `M` taming a smooth almost
-complex structure `J₀`, uniformly tame with respect to an injective differentiable map `e : M → F`.
-Let `w : ℝ × ℝ → M` be a `C¹` map solving the Cauchy–Riemann equation `∂ₜw = J₀(w) ∂ₛw`, with
-integrable area density `ω(∂ₛw, ∂ₜw)`. Then there is a map `v` of the Riemann sphere `OnePoint ℂ`
-into `M` which is `w` on the plane, read in the real coordinates `Complex.equivRealProdCLM`, whose
-value at `∞` is the limit of `w` at infinity, and which is smooth and pseudoholomorphic for the
-complex structure of the Riemann sphere and `J₀`. -/
+/-- *A finite-energy pseudoholomorphic plane in a closed manifold is a pseudoholomorphic sphere.*
+Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` taming a smooth almost
+complex structure {lean}`J₀`, uniformly tame with respect to an injective differentiable map
+$`e : M \to F`. Let $`w : \mathbb{R} \times \mathbb{R} \to M` be a $`C^1` map solving the
+Cauchy–Riemann equation $`\partial_t w = J_0(w) \partial_s w`, with integrable area density
+$`\omega(\partial_s w, \partial_t w)`. Then there is a map $`v` of the Riemann sphere
+{lean}`OnePoint ℂ` into {lean}`M` which is {lean}`w` on the plane, read in the real coordinates
+{name}`Complex.equivRealProdCLM`, whose value at $`\infty` is the limit of {lean}`w` at infinity,
+and which is smooth and pseudoholomorphic for the complex structure of the Riemann sphere and
+{lean}`J₀`. -/
 theorem IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -229,8 +241,8 @@ theorem IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint
     ⟨hvw' ▸ isPseudoholomorphic_iff.2 fun z ↦ (hwh _).comp (hRe z), hvinf⟩⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- The area density `ω(∂ₛw, ∂ₜw)` of a plane solving `∂ₜw = J₀(w) ∂ₛw` is nonnegative when `ω`
-tames `J₀`. -/
+/-- The area density $`\omega(\partial_s w, \partial_t w)` of a plane solving
+$`\partial_t w = J_0(w) \partial_s w` is nonnegative when {lean}`ω` tames {lean}`J₀`. -/
 private theorem IsNondegenerate.eval₂_mfderiv_nonneg (hω : ω.IsNondegenerate)
     {J₀ : SmoothAlmostComplexStructure I M}
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {w : ℝ × ℝ → M}
@@ -244,8 +256,9 @@ private theorem IsNondegenerate.eval₂_mfderiv_nonneg (hω : ω.IsNondegenerate
   exact h
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- A nonnegative area density `ω(∂ₛw, ∂ₜw)` of a `C¹` plane whose lower Lebesgue integral is
-finite is integrable: it is continuous, as the energy density of the zero perturbation. -/
+/-- A nonnegative area density $`\omega(\partial_s w, \partial_t w)` of a $`C^1` plane whose lower
+Lebesgue integral is finite is integrable: it is continuous, as the energy density of the zero
+perturbation. -/
 private theorem integrable_eval₂_mfderiv_of_lintegral_ne_top {w : ℝ × ℝ → M}
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 w)
     (hnonneg : ∀ y, 0 ≤ (SmoothBundleForm.eval₂ ω (w y)
@@ -266,14 +279,15 @@ private theorem integrable_eval₂_mfderiv_of_lintegral_ne_top {w : ℝ × ℝ �
   exact (lintegral_ofReal_ne_top_iff_integrable hcont.aestronglyMeasurable
     (ae_of_all _ hnonneg)).1 hfin
 
-/-- **Bubbles in a closed manifold are pseudoholomorphic spheres.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M` taming a smooth almost complex structure `J₀`, uniformly tame with
-respect to an injective differentiable map `e : M → F`, and let `w : ℝ × ℝ → M` be a `C¹` map
-solving the Cauchy–Riemann equation `∂ₜw = J₀(w) ∂ₛw` whose area `∫⁻ ω(∂ₛw, ∂ₜw)` is finite, as
-for the bubbles of Gromov–Floer compactness, whose area is at most the energy lost at the bubbling
-point. Then the area density of `w` is integrable, and `w` extends to a smooth pseudoholomorphic
-map `v` of the Riemann sphere, as in
-`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint`. -/
+/-- *Bubbles in a closed manifold are pseudoholomorphic spheres.* Let {lean}`ω` be a nondegenerate
+two-form on a closed manifold {lean}`M` taming a smooth almost complex structure {lean}`J₀`,
+uniformly tame with respect to an injective differentiable map $`e : M \to F`, and let
+$`w : \mathbb{R} \times \mathbb{R} \to M` be a $`C^1` map solving the Cauchy–Riemann equation
+$`\partial_t w = J_0(w) \partial_s w` whose area $`\int^{-} \omega(\partial_s w, \partial_t w)` is
+finite, as for the bubbles of Gromov–Floer compactness, whose area is at most the energy lost at the
+bubbling point. Then the area density of {lean}`w` is integrable, and {lean}`w` extends to a smooth
+pseudoholomorphic map $`v` of the Riemann sphere, as in
+{name}`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint`. -/
 theorem IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -292,16 +306,17 @@ theorem IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegr
   exact hω.exists_contMDiff_isPseudoholomorphic_onePoint J₀ hJ₀ he he_inj hc hJc hw hCR
     (integrable_eval₂_mfderiv_of_lintegral_ne_top hw (hω.eval₂_mfderiv_nonneg hJ₀ hCR) hfin)
 
-/-- **The bubbles of Gromov–Floer compactness are pseudoholomorphic spheres, with the area of their
-class.** Let `ω` be a closed nondegenerate two-form on a closed Hausdorff manifold `M`, such as the
-symplectic form of a closed symplectic manifold, taming a smooth almost complex structure `J₀`,
-uniformly tame with respect to an injective differentiable map `e : M → F`. Let `w : ℝ × ℝ → M`
-be a `C¹` map solving the Cauchy–Riemann equation `∂ₜw = J₀(w) ∂ₛw` whose area `∫⁻ ω(∂ₛw, ∂ₜw)` is
-finite. Then `w` extends to a smooth pseudoholomorphic map `v` of the Riemann sphere, as in
-`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top`, and the
-symplectic area of the class `v_*[S²] ∈ π₂(M, v ∞)` is nonnegative and equal to the area of `w`.
-So for a bubble whose area lies between a quantum `κ` and the mass `m` lost at its bubbling point,
-the class of the sphere has area between `κ` and `m`. -/
+/-- *The bubbles of Gromov–Floer compactness are pseudoholomorphic spheres, with the area of their
+class.* Let {lean}`ω` be a closed nondegenerate two-form on a closed Hausdorff manifold {lean}`M`,
+such as the symplectic form of a closed symplectic manifold, taming a smooth almost complex
+structure {lean}`J₀`, uniformly tame with respect to an injective differentiable map $`e : M \to F`.
+Let $`w : \mathbb{R} \times \mathbb{R} \to M` be a $`C^1` map solving the Cauchy–Riemann equation
+$`\partial_t w = J_0(w) \partial_s w` whose area $`\int^{-} \omega(\partial_s w, \partial_t w)` is
+finite. Then {lean}`w` extends to a smooth pseudoholomorphic map $`v` of the Riemann sphere, as in
+{name}`IsNondegenerate.exists_contMDiff_isPseudoholomorphic_onePoint_of_lintegral_ne_top`, and the
+symplectic area of the class $`v_*[S^2] \in \pi_2(M, v(\infty))` is nonnegative and equal to the
+area of {lean}`w`. So for a bubble whose area lies between a quantum $`\kappa` and the mass $`m`
+lost at its bubbling point, the class of the sphere has area between $`\kappa` and $`m`. -/
 theorem IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂ [T2Space M]
     (hω : ω.IsNondegenerate) (hωc : ω.IsClosed) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -333,16 +348,18 @@ theorem IsNondegenerate.exists_ofReal_sphereIntegral_eq_lintegral_eval₂ [T2Spa
   rw [harea, ofReal_integral_eq_lintegral_ofReal
     (integrable_eval₂_mfderiv_of_lintegral_ne_top hw hnonneg hfin) (ae_of_all _ hnonneg)]
 
-/-- **A bubble is a pseudoholomorphic sphere whose class has area between the quantum and the
-mass.** Let `ω` be a closed nondegenerate two-form on a closed Hausdorff manifold `M` taming a
-smooth almost complex structure `J₀`, uniformly tame, `c ‖de(v)‖² ≤ ω(v, J₀ v)` for some `c > 0`,
-with respect to an injective differentiable map `e : M → F` into a normed space, such as the
-Whitney embedding. Let `w : ℝ × ℝ → M` be a `C¹` map solving the Cauchy–Riemann equation
-`∂ₜw = J₀(w) ∂ₛw` whose area `∫⁻ ω(∂ₛw, ∂ₜw)` lies between `κ > 0` and `m`, as for the bubbles of
-Gromov–Floer compactness, whose area lies between a quantum and the mass lost at the bubbling
-point. Then `w` is, on the plane read in the real coordinates `Complex.equivRealProdCLM`, a smooth
-pseudoholomorphic map `v` of the Riemann sphere, and the symplectic area of its class
-`v_*[S²] ∈ π₂(M, v ∞)` lies in `[κ, m]`, so it is positive. -/
+/-- *A bubble is a pseudoholomorphic sphere whose class has area between the quantum and the mass.*
+Let {lean}`ω` be a closed nondegenerate two-form on a closed Hausdorff manifold {lean}`M` taming a
+smooth almost complex structure {lean}`J₀`, uniformly tame, $`c \|de(v)\|^2 \le \omega(v, J_0 v)`
+for some $`c > 0`, with respect to an injective differentiable map $`e : M \to F` into a normed
+space, such as the Whitney embedding. Let $`w : \mathbb{R} \times \mathbb{R} \to M` be a $`C^1` map
+solving the Cauchy–Riemann equation $`\partial_t w = J_0(w) \partial_s w` whose area
+$`\int^{-} \omega(\partial_s w, \partial_t w)` lies between $`\kappa > 0` and {lean}`m`, as for the
+bubbles of Gromov–Floer compactness, whose area lies between a quantum and the mass lost at the
+bubbling point. Then {lean}`w` is, on the plane read in the real coordinates
+{name}`Complex.equivRealProdCLM`, a smooth pseudoholomorphic map $`v` of the Riemann sphere, and the
+symplectic area of its class $`v_*[S^2] \in \pi_2(M, v(\infty))` lies in $`[\kappa, m]`, so it is
+positive. -/
 theorem IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_Icc [T2Space M]
     (hω : ω.IsNondegenerate) (hωc : ω.IsClosed) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -369,17 +386,18 @@ theorem IsNondegenerate.exists_isPseudoholomorphic_onePoint_sphereIntegral_mem_I
   exact ⟨v, hvw, hv, hhol, hκS, ((ENNReal.ofReal_le_ofReal_iff').1 (hS ▸ hwm)).resolve_right
     (hκ.trans_le hκS).not_ge⟩
 
-/-- **A bubble for a frozen structure is a pseudoholomorphic sphere whose class has area between the
-quantum and the mass.** Let `ω` be a closed nondegenerate two-form on a closed Hausdorff manifold
-`M`, and let `J'` be almost complex structures on the tangent spaces of `M`, tamed by `ω`, that
-agree with a smooth almost complex structure `J₀`, such as a frozen structure of a Floer equation.
-Let them be uniformly tame, `c ‖de(v)‖² ≤ ω(v, J' v)` for some `c > 0`, with respect to an
-injective differentiable map `e : M → F` into a normed space, and let `w : ℝ × ℝ → M` be a `C¹`
-map solving `∂ₜw = J'(w) ∂ₛw` whose area lies between `κ > 0` and `m`, the locally uniform limit
-through `e` of maps `f i`. Then there is a smooth map `b` of the Riemann sphere, pseudoholomorphic
-for `J₀`, to which the `f i` converge locally uniformly on the plane read in the real coordinates
-`Complex.equivRealProdCLM`, and the symplectic area of its class `b_*[S²] ∈ π₂(M, b ∞)` lies in
-`[κ, m]`. -/
+/-- *A bubble for a frozen structure is a pseudoholomorphic sphere whose class has area between the
+quantum and the mass.* Let {lean}`ω` be a closed nondegenerate two-form on a closed Hausdorff
+manifold {lean}`M`, and let {lean}`J'` be almost complex structures on the tangent spaces of
+{lean}`M`, tamed by {lean}`ω`, that agree with a smooth almost complex structure {lean}`J₀`, such as
+a frozen structure of a Floer equation. Let them be uniformly tame,
+$`c \|de(v)\|^2 \le \omega(v, J' v)` for some $`c > 0`, with respect to an injective differentiable
+map $`e : M \to F` into a normed space, and let $`w : \mathbb{R} \times \mathbb{R} \to M` be a
+$`C^1` map solving $`\partial_t w = J'(w) \partial_s w` whose area lies between $`\kappa > 0` and
+{lean}`m`, the locally uniform limit through {lean}`e` of maps $`f(i)`. Then there is a smooth map
+$`b` of the Riemann sphere, pseudoholomorphic for {lean}`J₀`, to which the $`f(i)` converge locally
+uniformly on the plane read in the real coordinates {name}`Complex.equivRealProdCLM`, and the
+symplectic area of its class $`b_*[S^2] \in \pi_2(M, b(\infty))` lies in $`[\kappa, m]`. -/
 theorem IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of_forall_eq
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed)
     {J' : (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -413,18 +431,20 @@ theorem IsNondegenerate.exists_tendstoLocallyUniformly_sphereIntegral_mem_Icc_of
     rw [comp_apply, hbw, ContinuousLinearEquiv.apply_symm_apply]
   exact ⟨b, hwb ▸ hf, hb, hbhol, hbS⟩
 
-/-- **A rescaled bubble for a uniformly tame frozen structure is a pseudoholomorphic sphere whose
-class has area between the quantum and the mass.** Let `ω` be a closed nondegenerate two-form on a
-closed Hausdorff manifold `M`, and let `J'` be almost complex structures on the tangent spaces of
-`M`, tamed by `ω`, that agree with a smooth almost complex structure `J₀`, such as the frozen
-structure of a Floer equation at a bubbling point `z`. Let them be uniformly tame,
-`c ‖de(v)‖² ≤ ω(v, J' v)` for some `c > 0`, with respect to an injective differentiable map
-`e : M → F`. Suppose that maps `uₙ : ℝ × ℝ → M` rescaled at points `c'ₙ → z` by factors `εₙ → 0`,
-along a subsequence `ψ`, converge locally uniformly through `e` to a plane `w` of class `Cᵏ` for
-some `k ≠ 0`, solving `∂ₜw = J'(w) ∂ₛw`, whose area lies between `κ > 0` and `m`, as the bubble
-theorems of Gromov–Floer compactness provide. Then the same rescaled maps converge to a smooth map
-`b` of the Riemann sphere, pseudoholomorphic for `J₀`, and the symplectic area of the class
-`b_*[S²] ∈ π₂(M, b ∞)` lies in `[κ, m]`. -/
+/-- *A rescaled bubble for a uniformly tame frozen structure is a pseudoholomorphic sphere whose
+class has area between the quantum and the mass.* Let {lean}`ω` be a closed nondegenerate two-form
+on a closed Hausdorff manifold {lean}`M`, and let {lean}`J'` be almost complex structures on the
+tangent spaces of {lean}`M`, tamed by {lean}`ω`, that agree with a smooth almost complex structure
+{lean}`J₀`, such as the frozen structure of a Floer equation at a bubbling point {lean}`z`. Let them
+be uniformly tame, $`c \|de(v)\|^2 \le \omega(v, J' v)` for some $`c > 0`, with respect to an
+injective differentiable map $`e : M \to F`. Suppose that maps
+$`u_n : \mathbb{R} \times \mathbb{R} \to M` rescaled at points $`c'_n \to z` by factors
+$`\varepsilon_n \to 0`, along a subsequence $`\psi`, converge locally uniformly through {lean}`e` to
+a plane $`w` of class $`C^k` for some $`k \ne 0`, solving $`\partial_t w = J'(w) \partial_s w`,
+whose area lies between $`\kappa > 0` and {lean}`m`, as the bubble theorems of Gromov–Floer
+compactness provide. Then the same rescaled maps converge to a smooth map $`b` of the Riemann
+sphere, pseudoholomorphic for {lean}`J₀`, and the symplectic area of the class
+$`b_*[S^2] \in \pi_2(M, b(\infty))` lies in $`[\kappa, m]`. -/
 theorem IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed)
     {J' : (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -459,19 +479,22 @@ theorem IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfder
       hc hJc (hw.of_le (ENat.one_le_iff_ne_zero_withTop.mpr hk)) hhol hκ hκw hwm hwconv
   exact ⟨ψ, c', ε, b, hψ, hε, hc', hε0, hbconv, hb, hbhol, hbS⟩
 
-/-- **A rescaled bubble for a frozen structure is a pseudoholomorphic sphere whose class has area
-between the quantum and the mass.** Let `ω` be a closed nondegenerate two-form on a closed
-Hausdorff manifold `M`, and let `J'` be almost complex structures on the tangent spaces of `M`,
-tamed by `ω`, that agree with some smooth almost complex structure, such as the frozen structure of
-a Floer equation at a bubbling point `z`. Suppose that maps `uₙ : ℝ × ℝ → M` rescaled at points
-`c'ₙ → z` by factors `εₙ → 0`, along a subsequence `ψ`, converge locally uniformly through an
-injective `C¹` map `e : M → F` to a plane `w` of class `Cᵏ` for some `k ≠ 0`, solving
-`∂ₜw = J'(w) ∂ₛw`, whose area lies between `κ > 0` and `m`, as the bubble theorems of Gromov–Floer
-compactness provide (with `k = ∞`). Then the same rescaled maps converge to a smooth map `b` of
-the Riemann sphere, pseudoholomorphic for a smooth structure `J₀` agreeing with `J'`, and the
-symplectic area of the class `b_*[S²] ∈ π₂(M, b ∞)` lies in `[κ, m]`. This is
-`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`, with the
-uniform tameness of `J'` derived from the continuity of `de` on the compact manifold `M`. -/
+/-- *A rescaled bubble for a frozen structure is a pseudoholomorphic sphere whose class has area
+between the quantum and the mass.* Let {lean}`ω` be a closed nondegenerate two-form on a closed
+Hausdorff manifold {lean}`M`, and let {lean}`J'` be almost complex structures on the tangent spaces
+of {lean}`M`, tamed by {lean}`ω`, that agree with some smooth almost complex structure, such as the
+frozen structure of a Floer equation at a bubbling point {lean}`z`. Suppose that maps
+$`u_n : \mathbb{R} \times \mathbb{R} \to M` rescaled at points $`c'_n \to z` by factors
+$`\varepsilon_n \to 0`, along a subsequence $`\psi`, converge locally uniformly through an injective
+$`C^1` map $`e : M \to F` to a plane $`w` of class $`C^k` for some $`k \ne 0`, solving
+$`\partial_t w = J'(w) \partial_s w`, whose area lies between $`\kappa > 0` and {lean}`m`, as the
+bubble theorems of Gromov–Floer compactness provide (with $`k = \infty`). Then the same rescaled
+maps converge to a smooth map $`b` of the Riemann sphere, pseudoholomorphic for a smooth structure
+$`J_0` agreeing with {lean}`J'`, and the symplectic area of the class
+$`b_*[S^2] \in \pi_2(M, b(\infty))` lies in $`[\kappa, m]`. This is
+{name}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`, with the
+uniform tameness of {lean}`J'` derived from the continuity of $`de` on the compact manifold
+{lean}`M`. -/
 theorem IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed)
     {J' : (x : M) → AlmostComplexStructure (TangentSpace I x)}

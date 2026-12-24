@@ -9,29 +9,34 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.Weak
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Graph.Basic
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graph structure of a function `ℂ → ℂ`
+# The graph structure of a function $`\mathbb{C} \to \mathbb{C}`
 
-For `g : ℂ → ℂ`, the structure
+For $`g : \mathbb{C} \to \mathbb{C}`, the structure
 
-`J_g(z, w)(v, a) = (i v, i a - 2 i \bar∂g(z) conj v)`
+$`J_g(z, w)(v, a) = (i v, i a - 2 i \bar\partial g(z) \operatorname{conj}(v))`
 
-on `ℂ × ℂ` (`TauCeti.conjWirtingerGraphStructure`) is Gromov's graph structure
-`TauCeti.Floer.graphStructure` for the target structure `i` and the one-form `\bar∂g`, because the
-graph `z ↦ (z, g z)` solves the inhomogeneous equation `\bar∂u = \bar∂g`. It squares to `-1`
-(`TauCeti.conjWirtingerGraphStructure_apply_apply`), is as regular as `\bar∂g`
-(`TauCeti.contDiffOn_conjWirtingerGraphStructure`), and the graph of a real-differentiable `g`
-satisfies `dG(i) = J_g dG(1)` (`TauCeti.fderiv_graph_I_eq_conjWirtingerGraphStructure`), so it is
-`J_g`-holomorphic in the sense of `TauCeti.IsJHolomorphicAt`
-(`TauCeti.isJHolomorphicAt_graph_conjWirtingerGraphAlmostComplex`). For `g` of class `C¹` on an
-open set, the graph is a weak solution of the homogeneous equation for `J_g` in the sense of
-`TauCeti.IsWeakCauchyRiemannOn`, for every exponent
-(`TauCeti.isWeakCauchyRiemannOn_graph_conjWirtingerGraphStructure`).
+on $`\mathbb{C} \times \mathbb{C}` ({forward}`TauCeti.conjWirtingerGraphStructure`) is Gromov's
+graph structure {name}`TauCeti.Floer.graphStructure` for the target structure $`i` and the one-form
+$`\bar\partial g`, because the graph $`z \mapsto (z, g z)` solves the inhomogeneous equation
+$`\bar\partial u = \bar\partial g`. It squares to $`-1`
+({forward}`TauCeti.conjWirtingerGraphStructure_apply_apply`), is as regular as $`\bar\partial g`
+({forward}`TauCeti.contDiffOn_conjWirtingerGraphStructure`), and the graph of a real-differentiable
+$`g` satisfies $`dG(i) = J_g \, dG(1)`
+({forward}`TauCeti.fderiv_graph_I_eq_conjWirtingerGraphStructure`), so it is $`J_g`-holomorphic in
+the sense of {name}`TauCeti.IsJHolomorphicAt`
+({forward}`TauCeti.isJHolomorphicAt_graph_conjWirtingerGraphAlmostComplex`). For $`g` of class
+$`C^1` on an open set, the graph is a weak solution of the homogeneous equation for $`J_g` in the
+sense of {name}`TauCeti.IsWeakCauchyRiemannOn`, for every exponent
+({forward}`TauCeti.isWeakCauchyRiemannOn_graph_conjWirtingerGraphStructure`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 8.1
   (Gromov's graph construction).
 -/
 
@@ -41,38 +46,39 @@ open Complex ComplexConjugate Set TopologicalSpace
 
 namespace TauCeti
 
-/-- **The graph structure of `g`**: the structure
-`J_g(z, w)(v, a) = (i v, i a - 2 i \bar∂g(z) conj v)` on `WithLp 2 (ℂ × ℂ)`, Gromov's graph
-structure `TauCeti.Floer.graphStructure` for the target structure `i` and the one-form
-`\bar∂g(z) = \bar∂g(z)(1) conj`. The graph of `g` is `J_g`-holomorphic at every point where `g` is
-real-differentiable. -/
+/-- *The graph structure of {lean}`g`*: the structure
+$`J_g(z, w)(v, a) = (i v, i a - 2 i \bar\partial g(z) \operatorname{conj}(v))` on
+{lean}`WithLp 2 (ℂ × ℂ)`, Gromov's graph structure {name}`TauCeti.Floer.graphStructure` for the
+target structure $`i` and the one-form
+$`\bar\partial g(z) = \bar\partial g(z)(1) \operatorname{conj}`. The graph of {lean}`g` is
+$`J_g`-holomorphic at every point where {lean}`g` is real-differentiable. -/
 noncomputable def conjWirtingerGraphStructure (g : ℂ → ℂ) :
     WithLp 2 (ℂ × ℂ) → WithLp 2 (ℂ × ℂ) →L[ℝ] WithLp 2 (ℂ × ℂ) :=
   Floer.graphStructure (fun _ ↦ ContinuousLinearMap.mul ℝ ℂ I)
     (fun p ↦ conjWirtingerDeriv g p.1 1 • (conjCLE : ℂ →L[ℝ] ℂ))
 
-/-- The graph structure of `g` as Gromov's graph structure for the target structure `i` and the
-one-form `\bar∂g(z)(1) conj`. -/
+/-- The graph structure of {lean}`g` as Gromov's graph structure for the target structure $`i` and
+the one-form $`\bar\partial g(z)(1) \operatorname{conj}`. -/
 theorem conjWirtingerGraphStructure_def (g : ℂ → ℂ) :
     conjWirtingerGraphStructure g =
       Floer.graphStructure (fun _ ↦ ContinuousLinearMap.mul ℝ ℂ I)
         (fun p ↦ conjWirtingerDeriv g p.1 1 • (conjCLE : ℂ →L[ℝ] ℂ)) :=
   (rfl)
 
-/-- The formula `J_g(z, w)(v, a) = (i v, i a - 2 i \bar∂g(z) conj v)`. -/
+/-- The formula $`J_g(z, w)(v, a) = (i v, i a - 2 i \bar\partial g(z) \operatorname{conj}(v))`. -/
 theorem conjWirtingerGraphStructure_apply (g : ℂ → ℂ) (p ζ : WithLp 2 (ℂ × ℂ)) :
     conjWirtingerGraphStructure g p ζ = WithLp.toLp 2 (I * ζ.fst,
       I * ζ.snd - 2 * I * (conjWirtingerDeriv g p.fst 1 * conj ζ.fst)) := by
   simp [conjWirtingerGraphStructure_def]
   ring
 
-/-- The graph structure squares to `-1`. -/
+/-- The graph structure squares to $`-1`. -/
 theorem conjWirtingerGraphStructure_apply_apply (g : ℂ → ℂ) (p ζ : WithLp 2 (ℂ × ℂ)) :
     conjWirtingerGraphStructure g p (conjWirtingerGraphStructure g p ζ) = -ζ := by
   rw [conjWirtingerGraphStructure_def]
   exact Floer.graphStructure_graphStructure (fun v ↦ by simp [← mul_assoc]) ζ
 
-/-- The graph structure is as regular as `\bar∂g`. -/
+/-- The graph structure is as regular as $`\bar\partial g`. -/
 theorem contDiffOn_conjWirtingerGraphStructure {g : ℂ → ℂ} {n : WithTop ℕ∞} {s : Set ℂ}
     (hg : ContDiffOn ℝ n (fun z ↦ conjWirtingerDeriv g z 1) s) :
     ContDiffOn ℝ n (conjWirtingerGraphStructure g) (WithLp.ofLp ⁻¹' (s ×ˢ univ)) := by
@@ -80,9 +86,9 @@ theorem contDiffOn_conjWirtingerGraphStructure {g : ℂ → ℂ} {n : WithTop �
   exact Floer.contDiffOn_graphStructure contDiffOn_const
     ((hg.comp contDiffOn_fst fun _ (hp : _ ∈ s ×ˢ univ) ↦ hp.1).smul contDiffOn_const)
 
-/-- **The graph of `g` solves `dG(i) = J_g dG(1)`.** The graph `G(z) = (z, g z)` of a
-real-differentiable `g` solves the inhomogeneous equation `\bar∂g = \bar∂g`, which Gromov's
-construction turns into this equation for `J_g`. -/
+/-- *The graph of {lean}`g` solves $`dG(i) = J_g \, dG(1)`.* The graph $`G(z) = (z, g(z))` of a
+real-differentiable {lean}`g` solves the inhomogeneous equation $`\bar\partial g = \bar\partial g`,
+which Gromov's construction turns into this equation for $`J_g`. -/
 theorem fderiv_graph_I_eq_conjWirtingerGraphStructure {g : ℂ → ℂ} {z : ℂ}
     (hg : DifferentiableAt ℝ g z) :
     fderiv ℝ (fun w ↦ WithLp.toLp 2 (w, g w)) z I =
@@ -98,7 +104,7 @@ theorem fderiv_graph_I_eq_conjWirtingerGraphStructure {g : ℂ → ℂ} {z : ℂ
   rw [← wirtingerDeriv_add_conjWirtingerDeriv g z 1]
   ring
 
-/-- The graph structure of `g` as a point-dependent `TauCeti.AlmostComplexStructure`. -/
+/-- The graph structure of {lean}`g` as a point-dependent {name}`TauCeti.AlmostComplexStructure`. -/
 noncomputable def conjWirtingerGraphAlmostComplex (g : ℂ → ℂ) (p : WithLp 2 (ℂ × ℂ)) :
     AlmostComplexStructure (WithLp 2 (ℂ × ℂ)) where
   toLinearMap := (conjWirtingerGraphStructure g p).toLinearMap
@@ -110,8 +116,8 @@ theorem conjWirtingerGraphAlmostComplex_apply (g : ℂ → ℂ) (p ζ : WithLp 2
     conjWirtingerGraphAlmostComplex g p ζ = conjWirtingerGraphStructure g p ζ :=
   (rfl)
 
-/-- **The graph of `g` is `J_g`-holomorphic** at every point where `g` is real-differentiable, for
-the standard structure on the domain `ℂ`. -/
+/-- *The graph of {lean}`g` is $`J_g`-holomorphic* at every point where {lean}`g` is
+real-differentiable, for the standard structure on the domain $`\mathbb{C}`. -/
 theorem isJHolomorphicAt_graph_conjWirtingerGraphAlmostComplex {g : ℂ → ℂ} {z : ℂ}
     (hg : DifferentiableAt ℝ g z) :
     IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ)
@@ -128,9 +134,10 @@ theorem isJHolomorphicAt_graph_conjWirtingerGraphAlmostComplex {g : ℂ → ℂ}
       (fderiv_graph_I_eq_conjWirtingerGraphStructure hg)
       (conjWirtingerGraphStructure_apply_apply g _) v
 
-/-- **The graph of a `C¹` function is a weak `J_g`-holomorphic curve.** For `g` of class `C¹` on
-an open set `Ω`, the graph `z ↦ (z, g z)` solves the weak homogeneous Cauchy-Riemann equation on
-`Ω` for the graph structure `J_g`, for every exponent, including `p = ∞`. -/
+/-- *The graph of a $`C^1` function is a weak $`J_g`-holomorphic curve.* For {lean}`g` of class
+$`C^1` on an open set {lean}`Ω`, the graph $`z \mapsto (z, g z)` solves the weak homogeneous
+Cauchy-Riemann equation on {lean}`Ω` for the graph structure $`J_g`, for every exponent, including
+$`p = \infty`. -/
 theorem isWeakCauchyRiemannOn_graph_conjWirtingerGraphStructure {g : ℂ → ℂ} {Ω : Opens ℂ}
     (p : ENNReal) (hg : ContDiffOn ℝ 1 g Ω) :
     IsWeakCauchyRiemannOn p Ω (fun _ ↦ conjWirtingerGraphStructure g) (fun _ _ ↦ 0)

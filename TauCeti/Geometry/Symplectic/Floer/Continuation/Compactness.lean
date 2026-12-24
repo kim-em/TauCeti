@@ -7,53 +7,60 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of continuation cylinders and Floer cylinders
 
-Continuation maps between Floer complexes count *continuation cylinders*: maps
-`u : ℝ × ℝ → V`, of period one in `t`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_{(s, t)}}(u)) = 0` for the continuation homotopy
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` (`TauCeti.Floer.continuationHomotopy`) from `H₀` to
-`H₁`. The Floer differential counts *Floer cylinders*, the solutions for the cylindrical
-perturbation `H_t dt`, which is the continuation homotopy from `H` to itself
-(`TauCeti.Floer.continuationHomotopy_self`). This file proves the interior part of Gromov–Floer
-compactness for both kinds of cylinders, for a symplectic vector space target `(V, ω)`.
+Continuation maps between Floer complexes count _continuation cylinders_: maps
+$`u : \mathbb{R} \times \mathbb{R} \to V`, of period one in $`t`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_{(s, t)}}(u)) = 0` for the continuation homotopy
+$`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))` ({name}`TauCeti.Floer.continuationHomotopy`)
+from $`H_0` to $`H_1`. The Floer differential counts _Floer cylinders_, the solutions for the
+cylindrical perturbation $`H_t dt`, which is the continuation homotopy from $`H` to itself
+({name}`TauCeti.Floer.continuationHomotopy_self`). This file proves the interior part of
+Gromov–Floer compactness for both kinds of cylinders, for a symplectic vector space target
+$`(V, \omega)`.
 
-The input is the energy bound of continuation cylinders: if `H₀ - H₁ ≤ h` on `[0, 1]`, a solution
-whose loop actions converge to `a₀` at the end `s → -∞` and to `a₁` at the end `s → ∞` has energy
-at most `a₁ - a₀ + ∫₀¹ h` over the fundamental strip `ℝ × [0, 1]`
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le`). The energy
-density of a cylinder is of period one in `t`
-(`TauCeti.SymplecticForm.periodic_floerEnergyDensity`), so the same bound holds over
-every strip `ℝ × [c, c + 1]`
-(`TauCeti.SymplecticForm.setLIntegral_univ_prod_Icc_floerEnergyDensity_continuationHomotopy_le`).
-A compact window `D` of height at most one lies in such a strip, and the compactness theorem for
+The input is the energy bound of continuation cylinders: if $`H_0 - H_1 \le h` on $`[0, 1]`, a
+solution whose loop actions converge to $`a_0` at the end $`s \to -\infty` and to $`a_1` at the end
+$`s \to \infty` has energy at most $`a_1 - a_0 + \int_0^1 h` over the fundamental strip
+$`\mathbb{R} \times [0, 1]`
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le`). The energy
+density of a cylinder is of period one in $`t`
+({name}`TauCeti.SymplecticForm.periodic_floerEnergyDensity`), so the same bound holds over every
+strip $`\mathbb{R} \times [c, c + 1]`
+({name}`TauCeti.SymplecticForm.setLIntegral_univ_prod_Icc_floerEnergyDensity_continuationHomotopy_le`).
+A compact window $`D` of height at most one lies in such a strip, and the compactness theorem for
 Floer solutions of bounded energy
-(`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`) applies
-on it. Every point of the cylinder lies in the interior of such a window, so this covers
-the seam `t ∈ ℤ` as well. The two results, in the namespace `TauCeti.SymplecticForm`, are:
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`)
+applies on it. Every point of the cylinder lies in the interior of such a window, so this covers the
+seam $`t \in \mathbb{Z}` as well. The two results, in the namespace {name}`TauCeti.SymplecticForm`,
+are:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_continuationHomotopy`: for
-  almost complex structures `J(z, x)` tamed by `ω` and `C²` near `D × K`, there is a threshold
-  `δ > 0` such that every sequence of `C³` continuation cylinders with `a₁ - a₀ ≤ A` and image of
-  an open `Ω ⊆ D` in `K` has a subsequence converging locally uniformly on `Ω` off a finite set `Z`
-  of bubbling points, with `#Z * δ ≤ A + ∫₀¹ h`, derivatives bounded on compact subsets of
-  `Ω \ Z`, and energy at least `δ` concentrating at each point of `Z`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cylindrical`: the same for
-  Floer cylinders, with `#Z * δ ≤ A`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_continuationHomotopy)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_continuationHomotopy`:
+  for almost complex structures $`J(z, x)` tamed by $`\omega` and $`C^2` near $`D \times K`, there
+  is a threshold $`\delta > 0` such that every sequence of $`C^3` continuation cylinders with
+  $`a_1 - a_0 \le A` and image of an open $`\Omega \subseteq D` in $`K` has a subsequence converging
+  locally uniformly on $`\Omega` off a finite set $`Z` of bubbling points, with
+  $`\#Z \cdot \delta \le A + \int_0^1 h`, derivatives bounded on compact subsets of
+  $`\Omega \setminus Z`, and energy at least $`\delta` concentrating at each point of $`Z`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cylindrical)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cylindrical`:
+  the same for Floer cylinders, with $`\#Z \cdot \delta \le A`.
 
-The action shift `a₀ ≤ a₁ + ∫₀¹ h` of a continuation cylinder
-(`TauCeti.SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy`) makes
-the bound `A + ∫₀¹ h` nonnegative. The regularity of the limit, the bubbles at the points of `Z`,
-and breaking along the two ends are not treated here.
+The action shift $`a_0 \le a_1 + \int_0^1 h` of a continuation cylinder
+({name}`TauCeti.SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy`)
+makes the bound $`A + \int_0^1 h` nonnegative. The regularity of the limit, the bubbles at the
+points of $`Z`, and breaking along the two ends are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on the compactness of Floer cylinders and continuation
   cylinders.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -71,18 +78,20 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H₀ H₁ : ℝ → V → ℝ}
 
-/-- **Continuation cylinders with bounded action change converge off finitely many bubbling
-points.** Let `H₀` and `H₁` be `C³` Hamiltonians of period one in time with `H₀ - H₁ ≤ h` on
-`[0, 1]` for an integrable `h`, and let `J(z, x)` be almost complex structures on `V`, tamed by
-`ω` and `C²` on an open set `W ⊇ D × K`, for compact `K ⊆ V` and a compact window `D` of the
-strip `ℝ × [c, c + 1]`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³`
-maps of period one in `t` solving the Floer equation for `J(z, u)` and the continuation homotopy
-from `H₀` to `H₁`, whose loop actions converge to `a₀ₖ` for `H₀` at `s → -∞` and to `a₁ₖ` for
-`H₁` at `s → ∞`, with `a₁ₖ - a₀ₖ ≤ A`, and with `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there are a
-subsequence `ψ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A + ∫₀¹ h`, and a continuous
-`v : Ω \ Z → K` such that along `ψ` every disc about a point of `Z` eventually carries energy at
-least `δ`, the differentials are uniformly bounded on every compact subset of `Ω \ Z`, and
-`u_{ψ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Continuation cylinders with bounded action change converge off finitely many bubbling points.*
+Let {lean}`H₀` and {lean}`H₁` be $`C^3` Hamiltonians of period one in time with $`H_0 - H_1 \le h`
+on $`[0, 1]` for an integrable {lean}`h`, and let $`J(z, x)` be almost complex structures on
+{lean}`V`, tamed by {lean}`ω` and $`C^2` on an open set $`W \supseteq D \times K`, for compact
+$`K \subseteq V` and a compact window {lean}`D` of the strip $`\mathbb{R} \times [c, c + 1]`. There
+is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` maps of period one in
+$`t` solving the Floer equation for $`J(z, u)` and the continuation homotopy from {lean}`H₀` to
+{lean}`H₁`, whose loop actions converge to $`a_{0k}` for {lean}`H₀` at $`s \to -\infty` and to
+$`a_{1k}` for {lean}`H₁` at $`s \to \infty`, with $`a_{1k} - a_{0k} \le A`, and with
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence $`\psi`,
+a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + \int_0^1 h`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\psi` every disc about a point of $`Z` eventually
+carries energy at least $`\delta`, the differentials are uniformly bounded on every compact subset
+of $`\Omega \setminus Z`, and $`u_{\psi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_continuationHomotopy
     (ω : SymplecticForm V) (hH₀ : Periodic H₀ 1) (hH₁ : Periodic H₁ 1)
     (hH₀s : ContDiff ℝ 3 (uncurry H₀)) (hH₁s : ContDiff ℝ 3 (uncurry H₁)) {h : ℝ → ℝ}
@@ -149,17 +158,19 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_continuati
     rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (hf0 k)) (hint k).aestronglyMeasurable]
     exact ENNReal.toReal_le_of_le_ofReal hE0 (hlin k)
 
-/-- **Floer cylinders with bounded action change converge off finitely many bubbling points.**
-Let `H` be a `C³` Hamiltonian of period one in time, and let `J(z, x)` be almost complex structures
-on `V`, tamed by `ω` and `C²` on an open set `W ⊇ D × K`, for compact `K ⊆ V` and a compact window
-`D` of the strip `ℝ × [c, c + 1]`. There is a threshold `δ > 0` with the following property. Let
-`uₖ` be `C³` maps of period one in `t` solving the Floer equation
-`∂_s u + J(z, u) (∂_t u - X_{H_t}(u)) = 0`, whose loop actions converge to `a₀ₖ` at `s → -∞` and
-to `a₁ₖ` at `s → ∞`, with `a₁ₖ - a₀ₖ ≤ A`, and with `uₖ(Ω) ⊆ K` for an open `Ω ⊆ D`. Then there
-are a subsequence `ψ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ A`, and a continuous `v : Ω \ Z → K`
-such that along `ψ` every disc about a point of `Z` eventually carries energy at least `δ`, the
-differentials are uniformly bounded on every compact subset of `Ω \ Z`, and `u_{ψ n} → v` locally
-uniformly on `Ω \ Z`. -/
+/-- *Floer cylinders with bounded action change converge off finitely many bubbling points.* Let
+{lean}`H` be a $`C^3` Hamiltonian of period one in time, and let $`J(z, x)` be almost complex
+structures on {lean}`V`, tamed by {lean}`ω` and $`C^2` on an open set $`W \supseteq D \times K`, for
+compact $`K \subseteq V` and a compact window {lean}`D` of the strip
+$`\mathbb{R} \times [c, c + 1]`. There is a threshold $`\delta > 0` with the following property. Let
+$`u_k` be $`C^3` maps of period one in $`t` solving the Floer equation
+$`\partial_s u + J(z, u) (\partial_t u - X_{H_t}(u)) = 0`, whose loop actions converge to $`a_{0k}`
+at $`s \to -\infty` and to $`a_{1k}` at $`s \to \infty`, with $`a_{1k} - a_{0k} \le A`, and with
+$`u_k(\Omega) \subseteq K` for an open $`\Omega \subseteq D`. Then there are a subsequence $`\psi`,
+a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\psi` every disc about a point of $`Z` eventually
+carries energy at least $`\delta`, the differentials are uniformly bounded on every compact subset
+of $`\Omega \setminus Z`, and $`u_{\psi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_cylindrical
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)}

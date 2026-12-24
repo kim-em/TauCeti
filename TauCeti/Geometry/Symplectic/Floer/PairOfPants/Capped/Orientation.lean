@@ -7,63 +7,67 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Sphere.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport along the capped comparison family
 
-The comparison between the pair-of-pants product and the quantum product counts the solutions of
-a one-parameter family of Floer problems on the sphere with three poles, `0`, `1` and `∞` in the
-coordinate `w` of `ℂ`: the members `R ≥ 0` carry the Hamiltonian data `K_R`
-(`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures `J_R`
-(`TauCeti.Floer.cappedComparisonAlmostComplex`). The member `R = 0` is the unperturbed problem
-with the domain-independent structure `J₀`, the members `2/3 ≤ R ≤ 3/2` form a collar on which the
-data do not change, and for large `R` three necks of length `R - 1` are inserted. For a map `u`
-of the plane chart into a finite-dimensional symplectic inner product space `(V, ω)`, the
-linearized operator `D_u` of every member, realized from `W^{1,2}` of the sphere to `L²`, is
-Fredholm (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedComparison`).
+The comparison between the pair-of-pants product and the quantum product counts the solutions of a
+one-parameter family of Floer problems on the sphere with three poles, $`0`, $`1` and $`\infty` in
+the coordinate $`w` of $`\mathbb{C}`: the members $`R \ge 0` carry the Hamiltonian data $`K_R`
+({name}`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures $`J_R`
+({name}`TauCeti.Floer.cappedComparisonAlmostComplex`). The member $`R = 0` is the unperturbed
+problem with the domain-independent structure $`J_0`, the members $`2/3 \le R \le 3/2` form a collar
+on which the data do not change, and for large $`R` three necks of length $`R - 1` are inserted. For
+a map $`u` of the plane chart into a finite-dimensional symplectic inner product space
+$`(V, \omega)`, the linearized operator $`D_u` of every member, realized from $`W^{1,2}` of the
+sphere to $`L^2`, is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedComparison`).
 Orienting the moduli spaces of the family, and so counting the boundary of its one-dimensional
 moduli spaces with signs, starts from orientations of the determinant lines of these operators,
 transported along the family parameter.
 
 This file supplies that transport.
 
-* **Continuity.** The operators `D_u` of the members depend continuously on `R`
-  (`TauCeti.SymplecticForm.continuous_floerConformalSobolevOperator_cappedComparison`), for `C¹`
-  structures on the ends, `C²` Hamiltonians and a `C¹` map `u`. The data are jointly smooth in
-  `R`, and over a compact set of members they are `J₀` and the zero perturbation outside one disc
-  (`TauCeti.SymplecticForm.exists_forall_cappedComparison_eq_base`), which is the hypothesis of
-  the continuity of families on the sphere
-  (`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_family`).
+* *Continuity.* The operators $`D_u` of the members depend continuously on $`R`
+  ({forward}`TauCeti.SymplecticForm.continuous_floerConformalSobolevOperator_cappedComparison`), for
+  $`C^1` structures on the ends, $`C^2` Hamiltonians and a $`C^1` map $`u`. The data are jointly
+  smooth in $`R`, and over a compact set of members they are $`J_0` and the zero perturbation
+  outside one disc ({name}`TauCeti.SymplecticForm.exists_forall_cappedComparison_eq_base`), which is
+  the hypothesis of the continuity of families on the sphere
+  ({name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_family`).
   Hence orientations of the determinant lines are transported along the family
-  (`TauCeti.detLineOrientationTransport`).
-* **Independence of the path.** Transport along the family from `a` to `b` agrees with transport
-  along any other path of data on the sphere with the structure `J₀` and the zero perturbation
-  near `∞` that has the data of the members `a` and `b` at its endpoints
-  (`detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_congr`, in the
-  namespace `TauCeti.SymplecticForm`). This is the invariance of transport on the sphere under
-  homotopies of data
-  (`detLineOrientationTransport_floerConformalSobolevOperator_sphereWeight_congr`, in the
-  namespace `TauCeti.SymplecticForm`) applied to the family.
-* **The collar.** Across the collar `2/3 ≤ R ≤ 3/2` transport is the identification of the
-  determinant lines of the equal operators (in the namespace `TauCeti.SymplecticForm`,
-  `detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_eq_map_of_mem_Icc`).
-* **Paths of maps.** The moduli spaces of the family vary the map as well as the member, so
-  orientations are also transported along the family with a family of maps `u + d(R, ·)`, for `d`
-  jointly smooth and every `d(R, ·)` vanishing near `∞`. The operators of the members along these
-  maps depend continuously on `R`
-  (`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_cappedComparison_fun_add`),
-  as the operators along `u + d(R, ·)` are those along `u` of the data moved by `d`
-  (`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_fun_add_family`).
+  ({name}`TauCeti.detLineOrientationTransport`).
+* *Independence of the path.* Transport along the family from $`a` to $`b` agrees with transport
+  along any other path of data on the sphere with the structure $`J_0` and the zero perturbation
+  near $`\infty` that has the data of the members $`a` and $`b` at its endpoints
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_congr`,
+  in the namespace {name}`TauCeti.SymplecticForm`). This is the invariance of transport on the
+  sphere under homotopies of data
+  ({name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_sphereWeight_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_sphereWeight_congr`,
+  in the namespace {name}`TauCeti.SymplecticForm`) applied to the family.
+* *The collar.* Across the collar $`2/3 \le R \le 3/2` transport is the identification of the
+  determinant lines of the equal operators (in the namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_eq_map_of_mem_Icc)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_eq_map_of_mem_Icc`).
+* *Paths of maps.* The moduli spaces of the family vary the map as well as the member, so
+  orientations are also transported along the family with a family of maps $`u + d(R, \cdot)`, for
+  $`d` jointly smooth and every $`d(R, \cdot)` vanishing near $`\infty`. The operators of the
+  members along these maps depend continuously on $`R`
+  ({forward}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_cappedComparison_fun_add`),
+  as the operators along $`u + d(R, \cdot)` are those along $`u` of the data moved by $`d`
+  ({name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_sphereWeight_fun_add_family`).
   Transport along the family with such maps agrees with transport along any other path of data and
   maps on the sphere with the same endpoints
-  (`detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_congr`, in
-  the namespace `TauCeti.SymplecticForm`), by the invariance of transport on the sphere along paths
-  of data and maps
-  (`detLineOrientationTransport_floerConformalSobolevOperator_sphereWeight_fun_add_congr`). Across
-  the collar, along a family of maps with the same map at both ends, transport is the
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_congr`,
+  in the namespace {name}`TauCeti.SymplecticForm`), by the invariance of transport on the sphere
+  along paths of data and maps
+  ({name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_sphereWeight_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_sphereWeight_fun_add_congr`).
+  Across the collar, along a family of maps with the same map at both ends, transport is the
   identification of the determinant lines of the equal operators (in the namespace
-  `TauCeti.SymplecticForm`,
-  `detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_eq_map`).
+  {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_eq_map`).
 
 ## References
 
@@ -71,9 +75,9 @@ This file supplies that transport.
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -89,7 +93,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Puncture → ℝ → V → ℝ} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → V → AlmostComplexStructure V}
 
-/-- The data of the capped comparison family, read at `((R, z), y)` as a path of data on the
+/-- The data of the capped comparison family, read at $`((R, z), y)` as a path of data on the
 plane, are as smooth as the data on the ends, jointly in the family parameter, the domain point
 and the target point. -/
 private theorem contDiff_cappedComparison_data {ω : SymplecticForm V} (h₀ : ω.Compatible J₀)
@@ -105,11 +109,12 @@ private theorem contDiff_cappedComparison_data {ω : SymplecticForm V} (h₀ : �
   exact ⟨(contDiff_cappedComparisonAlmostComplex h₀ hJ hJp hJs).comp he,
     fun v ↦ (contDiff_cappedComparisonPerturbation_apply hH hHs v).comp he⟩
 
-/-- **The linearized operators along the capped comparison family are continuous in the family
-parameter.** Let `J₀` be `ω`-compatible, let `J_q(t, x)` be period-one `C¹` families of `ω`-tame
-structures on the three ends, and let `H_q` be period-one `C²` Hamiltonians. For every `C¹` map
-`u` of the plane chart of the three-pole sphere, the realization of the linearized operator `D_u`
-of the data `K_R` and `J_R` from `W^{1,2}` of the sphere to `L²` depends continuously on `R`. -/
+/-- *The linearized operators along the capped comparison family are continuous in the family
+parameter.* Let {lean}`J₀` be {lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^1` families
+of {lean}`ω`-tame structures on the three ends, and let $`H_q` be period-one $`C^2` Hamiltonians.
+For every $`C^1` map {lean}`u` of the plane chart of the three-pole sphere, the realization of the
+linearized operator $`D_u` of the data $`K_R` and $`J_R` from $`W^{1,2}` of the sphere to $`L^2`
+depends continuously on $`R`. -/
 theorem continuous_floerConformalSobolevOperator_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -134,20 +139,21 @@ theorem continuous_floerConformalSobolevOperator_cappedComparison
     (fun _ _ _ ↦ (hKc I).contDiffAt) hu).continuousAt
     (Metric.closedBall_mem_nhds R₀ one_pos)
 
-/-- **Orientation transport along the capped comparison family depends only on the endpoints.**
-Let `J₀` be `ω`-compatible, let `J_q(t, x)` be period-one `C³` families of `ω`-compatible
-structures on the three ends, let `H_q` be period-one `C⁴` Hamiltonians, and let `u` be a `C³` map
-of the plane chart of the three-pole sphere. Let `μ ↦ (J'_μ, K'_{s,μ}, K'_{t,μ})` be a path of
-Floer data on the plane with `ω`-tame structures which for `μ ∈ [[a, b]]` are the structure `J₀`
-and the zero perturbation on `‖w‖ ≥ T'`, are `C³` (with `C⁴` Hamiltonians) jointly in the
-parameter, the domain point and the target point along the graph of `u`, and are compatible with
-`ω` along `u`, and whose operators `D_u` from `W^{1,2}` of the sphere to `L²` are continuous in `μ`
-and Fredholm on `[[a, b]]`. Suppose that at `μ = a` and at `μ = b` the path has the data `J_R` and
-`K_R` of the members `R = a` and `R = b` of the comparison family. Then transporting an orientation
-of the determinant line of `D_u` for the member `a` to the member `b` along the comparison family,
-and along the path, gives the same orientation of the determinant line of `D_u` for the member `b`,
-once the determinant lines of the equal operators at `a` and at `b` are identified by
-`LinearMap.detLineCongrOfEq`. -/
+/-- *Orientation transport along the capped comparison family depends only on the endpoints.* Let
+{lean}`J₀` be {lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^3` families of
+{lean}`ω`-compatible structures on the three ends, let $`H_q` be period-one $`C^4` Hamiltonians, and
+let {lean}`u` be a $`C^3` map of the plane chart of the three-pole sphere. Let
+$`\mu \mapsto (J'_{\mu}, K'_{s,\mu}, K'_{t,\mu})` be a path of Floer data on the plane with
+{lean}`ω`-tame structures which for $`\mu \in [[a, b]]` are the structure {lean}`J₀` and the zero
+perturbation on $`\|w\| \ge T'`, are $`C^3` (with $`C^4` Hamiltonians) jointly in the parameter, the
+domain point and the target point along the graph of {lean}`u`, and are compatible with {lean}`ω`
+along {lean}`u`, and whose operators $`D_u` from $`W^{1,2}` of the sphere to $`L^2` are continuous
+in $`\mu` and Fredholm on $`[[a, b]]`. Suppose that at $`\mu = a` and at $`\mu = b` the path has the
+data $`J_R` and $`K_R` of the members $`R = a` and $`R = b` of the comparison family. Then
+transporting an orientation of the determinant line of $`D_u` for the member {lean}`a` to the member
+{lean}`b` along the comparison family, and along the path, gives the same orientation of the
+determinant line of $`D_u` for the member {lean}`b`, once the determinant lines of the equal
+operators at {lean}`a` and at {lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_congr
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -204,12 +210,13 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparis
     (fun z ↦ (hJa z).symm) (fun z ↦ (hKsa z).symm) (fun z ↦ (hKta z).symm)
     (fun z ↦ (hJb z).symm) (fun z ↦ (hKsb z).symm) (fun z ↦ (hKtb z).symm) _ _ hT' hFr'
 
-/-- **Orientation transport across the collar of the capped comparison family is trivial.** Under
-the hypotheses of `isFredholm_floerConformalSobolevOperator_cappedComparison`, for every `C³` map
-`u` of the plane chart of the three-pole sphere and any two members `a` and `b` of the collar
-`2/3 ≤ R ≤ 3/2`, where the data of the family do not depend on `R`, transporting an orientation
-of the determinant line of `D_u` from the member `a` to the member `b` along the family is the
-identification of the determinant lines of the equal operators. -/
+/-- *Orientation transport across the collar of the capped comparison family is trivial.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_cappedComparison`, for every $`C^3`
+map {lean}`u` of the plane chart of the three-pole sphere and any two members {lean}`a` and
+{lean}`b` of the collar $`2/3 \le R \le 3/2`, where the data of the family do not depend on $`R`,
+transporting an orientation of the determinant line of $`D_u` from the member {lean}`a` to the
+member {lean}`b` along the family is the identification of the determinant lines of the equal
+operators. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_eq_map_of_mem_Icc
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -242,13 +249,14 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparis
 
 /-! ### Paths of maps -/
 
-/-- **The linearized operators along the capped comparison family and a family of maps are
-continuous in the family parameter.** Let `J₀` be `ω`-compatible, let `J_q(t, x)` be period-one
-`C¹` families of `ω`-tame structures on the three ends, and let `H_q` be period-one `C²`
-Hamiltonians. Let `u` be a `C¹` map of the plane chart of the three-pole sphere and `d` a family of
-maps, `C³` jointly in `(R, z)` at every member `R` of a set `s`, with every `d(R, ·)` vanishing on
-`‖w‖ ≥ R₀`. Then the realization of the linearized operator of the data `K_R` and `J_R` along
-`u + d(R, ·)`, from `W^{1,2}` of the sphere to `L²`, depends continuously on `R ∈ s`. -/
+/-- *The linearized operators along the capped comparison family and a family of maps are continuous
+in the family parameter.* Let {lean}`J₀` be {lean}`ω`-compatible, let $`J_q(t, x)` be period-one
+$`C^1` families of {lean}`ω`-tame structures on the three ends, and let $`H_q` be period-one $`C^2`
+Hamiltonians. Let {lean}`u` be a $`C^1` map of the plane chart of the three-pole sphere and
+{lean}`d` a family of maps, $`C^3` jointly in $`(R, z)` at every member $`R` of a set {lean}`s`,
+with every $`d(R, \cdot)` vanishing on $`\|w\| \ge R_0`. Then the realization of the linearized
+operator of the data $`K_R` and $`J_R` along $`u + d(R, \cdot)`, from $`W^{1,2}` of the sphere to
+$`L^2`, depends continuously on $`R \in s`. -/
 theorem continuousOn_floerConformalSobolevOperator_cappedComparison_fun_add
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -280,24 +288,26 @@ theorem continuousOn_floerConformalSobolevOperator_cappedComparison_fun_add
     ⟨hR₁, Metric.mem_closedBall_self zero_le_one⟩).mono_of_mem_nhdsWithin
     (inter_mem_nhdsWithin s (Metric.closedBall_mem_nhds R₁ one_pos))
 
-/-- **Orientation transport along the capped comparison family and a path of maps depends only on
-the endpoints.** Let `J₀` be `ω`-compatible, let `J_q(t, x)` be period-one `C³` families of
-`ω`-compatible structures on the three ends, let `H_q` be period-one `C⁴` Hamiltonians, and let
-`u` be a `C³` map of the plane chart of the three-pole sphere. Let `d` be a family of maps, jointly
-`C⁵` in `(R, z)` on `[[a, b]] × ℂ`, with every `d(R, ·)` vanishing on `‖w‖ ≥ R₀`, so that the
-members `R ∈ [[a, b]]` of the comparison family along the maps `u + d(R, ·)` form a continuous path
-of Fredholm operators. Let `μ ↦ (J'_μ, K'_{s,μ}, K'_{t,μ})` be a path of Floer data on the plane
-with `ω`-tame structures which for `μ ∈ [[a, b]]` are the structure `J₀` and the zero perturbation
-on `‖w‖ ≥ T'`, and `d'` a family of maps with the same regularity and support as `d`. Suppose that
-along the maps `u + d'(μ, ·)` the data are `C³` (with `C⁴` Hamiltonians) jointly in the parameter,
-the domain point and the target point, and compatible with `ω`, and that their operators from
-`W^{1,2}` of the sphere to `L²` are continuous in `μ` and Fredholm on `[[a, b]]`. Suppose that at
-`μ = a` and at `μ = b` the path has the data `J_R` and `K_R` of the members `R = a` and `R = b`,
-and that `d'` agrees with `d` there. Then transporting an orientation of the determinant line of
-the operator of the member `a` along `u + d(a, ·)` to the member `b` along `u + d(b, ·)`, along the
-comparison family with the maps `u + d(R, ·)`, and along the path of data and maps, gives the same
-orientation, once the determinant lines of the equal operators at `a` and at `b` are identified by
-`LinearMap.detLineCongrOfEq`. -/
+/-- *Orientation transport along the capped comparison family and a path of maps depends only on the
+endpoints.* Let {lean}`J₀` be {lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^3` families
+of {lean}`ω`-compatible structures on the three ends, let $`H_q` be period-one $`C^4` Hamiltonians,
+and let {lean}`u` be a $`C^3` map of the plane chart of the three-pole sphere. Let {lean}`d` be a
+family of maps, jointly $`C^5` in $`(R, z)` on $`[[a, b]] \times \mathbb{C}`, with every
+$`d(R, \cdot)` vanishing on $`\|w\| \ge R_0`, so that the members $`R \in [[a, b]]` of the
+comparison family along the maps $`u + d(R, \cdot)` form a continuous path of Fredholm operators.
+Let $`\mu \mapsto (J'_{\mu}, K'_{s,\mu}, K'_{t,\mu})` be a path of Floer data on the plane with
+{lean}`ω`-tame structures which for $`\mu \in [[a, b]]` are the structure {lean}`J₀` and the zero
+perturbation on $`\|w\| \ge T'`, and {lean}`d'` a family of maps with the same regularity and
+support as {lean}`d`. Suppose that along the maps $`u + d'(\mu, \cdot)` the data are $`C^3` (with
+$`C^4` Hamiltonians) jointly in the parameter, the domain point and the target point, and compatible
+with {lean}`ω`, and that their operators from $`W^{1,2}` of the sphere to $`L^2` are continuous in
+$`\mu` and Fredholm on $`[[a, b]]`. Suppose that at $`\mu = a` and at $`\mu = b` the path has the
+data $`J_R` and $`K_R` of the members $`R = a` and $`R = b`, and that {lean}`d'` agrees with
+{lean}`d` there. Then transporting an orientation of the determinant line of the operator of the
+member {lean}`a` along $`u + d(a, \cdot)` to the member {lean}`b` along $`u + d(b, \cdot)`, along
+the comparison family with the maps $`u + d(R, \cdot)`, and along the path of data and maps, gives
+the same orientation, once the determinant lines of the equal operators at {lean}`a` and at
+{lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_congr
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -364,15 +374,15 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparis
     (fun z ↦ (hJa z).symm) (fun z ↦ (hKsa z).symm) (fun z ↦ (hKta z).symm) hda
     (fun z ↦ (hJb z).symm) (fun z ↦ (hKsb z).symm) (fun z ↦ (hKtb z).symm) hdb _ _ hT' hFr'
 
-/-- **Orientation transport across the collar of the capped comparison family along a loop of
-maps is trivial.** Under the hypotheses of
-`isFredholm_floerConformalSobolevOperator_cappedComparison`, let `u` be a `C³` map of the plane
-chart of the three-pole sphere and `d` a family of maps, jointly `C⁵` in `(R, z)` on
-`[[a, b]] × ℂ`, with every `d(R, ·)` vanishing on `‖w‖ ≥ R₀`. For any two members `a` and `b` of
-the collar `2/3 ≤ R ≤ 3/2`, where the data of the family do not depend on `R`, with
-`d(a, ·) = d(b, ·)`, transporting an orientation of the determinant line of the operator of the
-member `a` along `u + d(a, ·)` to the member `b` along the family with the maps `u + d(R, ·)` is the
-identification of the determinant lines of the equal operators. -/
+/-- *Orientation transport across the collar of the capped comparison family along a loop of maps is
+trivial.* Under the hypotheses of {name}`isFredholm_floerConformalSobolevOperator_cappedComparison`,
+let {lean}`u` be a $`C^3` map of the plane chart of the three-pole sphere and {lean}`d` a family of
+maps, jointly $`C^5` in $`(R, z)` on $`[[a, b]] \times \mathbb{C}`, with every $`d(R, \cdot)`
+vanishing on $`\|w\| \ge R_0`. For any two members {lean}`a` and {lean}`b` of the collar
+$`2/3 \le R \le 3/2`, where the data of the family do not depend on $`R`, with
+$`d(a, \cdot) = d(b, \cdot)`, transporting an orientation of the determinant line of the operator of
+the member {lean}`a` along $`u + d(a, \cdot)` to the member {lean}`b` along the family with the maps
+$`u + d(R, \cdot)` is the identification of the determinant lines of the equal operators. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_cappedComparison_fun_add_eq_map
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)

@@ -10,41 +10,45 @@ public import TauCeti.Geometry.Symplectic.Floer.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.Continuation.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Floer.Continuation.Path
 public import TauCeti.Geometry.Symplectic.Floer.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the linearized Floer operator along a continuation cylinder
 
-A Floer continuation cylinder from `H₋` to `H₊` solves the Floer equation for the
-`s`-dependent Hamiltonian `TauCeti.Floer.continuationHomotopy H₋ H₊`, which is `H₋` for `s ≤ 0`
-and `H₊` for `s ≥ 1`, with the almost complex structures
-`TauCeti.Floer.continuationAlmostComplex h₀ J₋ J₊`, which are `J₋` for `s ≤ 0` and `J₊` for
-`s ≥ 1`. These data are cylindrical outside `[0, 1] × S¹`, with different Hamiltonians and
-almost complex structures at the two ends
-(`TauCeti.Floer.isCylindricalNearEnds_continuationHomotopy`; on a complex vector space with the
-constant complex structure `i`,
-`TauCeti.Floer.isCylindricalNearEnds_continuationHomotopy_ofComplexModule`), so the
+A Floer continuation cylinder from $`H_-` to $`H_+` solves the Floer equation for the $`s`-dependent
+Hamiltonian $`\operatorname{continuationHomotopy}(H_-, H_+)`, which is $`H_-` for $`s \le 0` and
+$`H_+` for $`s \ge 1`, with the almost complex structures
+$`\operatorname{continuationAlmostComplex}(h_0, J_-, J_+)`, which are $`J_-` for $`s \le 0` and
+$`J_+` for $`s \ge 1`. These data are cylindrical outside $`[0, 1] \times S^1`, with different
+Hamiltonians and almost complex structures at the two ends
+({forward}`TauCeti.Floer.isCylindricalNearEnds_continuationHomotopy`; on a complex vector space with
+the constant complex structure $`i`,
+{forward}`TauCeti.Floer.isCylindricalNearEnds_continuationHomotopy_ofComplexModule`), so the
 semi-Fredholm estimate for data that are cylindrical near the ends,
-`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`
-in `TauCeti.Geometry.Symplectic.Floer.SemiFredholm`, applies to them. Likewise the path
-(`TauCeti.Floer.pathAlmostComplex`, `TauCeti.Floer.pathHamiltonian`) between two sets of data that
-are cylindrical near the ends with the same end Hamiltonians stays cylindrical near the ends
-(`TauCeti.Floer.isCylindricalNearEnds_path`). This file records the
-resulting estimate for the linearized operator `D_u` along a map `u` of the cylinder asymptotic to
-a nondegenerate one-periodic orbit `x₋` of `H₋` at `-∞` and to a nondegenerate one-periodic orbit
-`x₊` of `H₊` at `+∞`: there are `C ≥ 0` and `T` such that
+{name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`
+in {module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`, applies to them. Likewise the path
+({name}`TauCeti.Floer.pathAlmostComplex`, {name}`TauCeti.Floer.pathHamiltonian`) between two sets of
+data that are cylindrical near the ends with the same end Hamiltonians stays cylindrical near the
+ends ({forward}`TauCeti.Floer.isCylindricalNearEnds_path`). This file records the resulting estimate
+for the linearized operator $`D_u` along a map $`u` of the cylinder asymptotic to a nondegenerate
+one-periodic orbit $`x_-` of $`H_-` at $`-\infty` and to a nondegenerate one-periodic orbit $`x_+`
+of $`H_+` at $`+\infty`: there are $`C \ge 0` and $`T` such that
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int \left(\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2\right) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-for every `C²` section `ξ` of period one in `t` vanishing outside a strip `(a, b) × ℝ`
-(`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_continuationHomotopy_add`, in
-the namespace `TauCeti.SymplecticForm`).
-This is the a priori estimate behind finite dimensional kernel and closed range of the linearized
-operator of continuation cylinders, whose counts define continuation maps. The Sobolev completion
-and the Fredholm property itself are not treated here.
+for every $`C^2` section $`\xi` of period one in $`t` vanishing outside a strip
+$`(a, b) \times \mathbb{R}`
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_continuationHomotopy_add)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_continuationHomotopy_add`,
+in the namespace {name}`TauCeti.SymplecticForm`). This is the a priori estimate behind finite
+dimensional kernel and closed range of the linearized operator of continuation cylinders, whose
+counts define continuation maps. The Sobolev completion and the Fredholm property itself are not
+treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on the Fredholm property of the linearized operator and
   on continuation maps.
 -/
@@ -58,9 +62,10 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The continuation data from `(J₋, H₋)` to `(J₊, H₊)`, for `C¹` families `J±_t(y)` of `ω`-tame
-almost complex structures and jointly `C²` Hamiltonians `H±`, are cylindrical near the ends with
-radius `1` and end data `(J₋, H₋)` and `(J₊, H₊)`, along any map `u`. -/
+/-- The continuation data from $`(J_-, H_-)` to $`(J_+, H_+)`, for $`C^1` families $`{J_\pm}_t(y)`
+of {lean}`ω`-tame almost complex structures and jointly $`C^2` Hamiltonians $`H\pm`, are cylindrical
+near the ends with radius $`1` and end data $`(J_-, H_-)` and $`(J_+, H_+)`, along any map
+{lean}`u`. -/
 theorem isCylindricalNearEnds_continuationHomotopy {ω : SymplecticForm V}
     {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀)
     {Jm Jp : ℝ → V → AlmostComplexStructure V} {hJmt : ∀ t x, ω.Tames (Jm t x)}
@@ -85,8 +90,8 @@ section ComplexModule
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The data `(i, 0, H_{(s, t)})` of the continuation homotopy from `H` to `H'` are cylindrical
-near the ends with radius `1`, along every map. -/
+/-- The data $`(i, 0, H_{(s, t)})` of the continuation homotopy from {lean}`H` to {lean}`H'` are
+cylindrical near the ends with radius $`1`, along every map. -/
 theorem isCylindricalNearEnds_continuationHomotopy_ofComplexModule {H H' : ℝ → F → ℝ}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) (hH' : ContDiff ℝ 2 (Function.uncurry H'))
     (u : ℝ × ℝ → F) :
@@ -106,13 +111,14 @@ theorem isCylindricalNearEnds_continuationHomotopy_ofComplexModule {H H' : ℝ �
 
 end ComplexModule
 
-/-- Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be two sets of Floer data on a domain `Z` whose
-pullbacks along a `C²` map `f` from the cylinder to `Z` are cylindrical near the ends with the same
-end Hamiltonians, with radii `R` and `R'`. Then the pullbacks along `f` of the path of data between
-them are all cylindrical near the ends with the radius `max R R'` and the same end Hamiltonians. At
-the parameter `μ` the almost complex structures of the ends are those of the path at
-`f (∓ max R R', t)`. With `f` the identity this joins two sets of data on the cylinder; with
-`f = (ν, ·)` it joins the data at the parameter `ν` of two families of data. -/
+/-- Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be two sets of Floer data on a domain {lean}`Z`
+whose pullbacks along a $`C^2` map {lean}`f` from the cylinder to {lean}`Z` are cylindrical near the
+ends with the same end Hamiltonians, with radii {lean}`R` and {lean}`R'`. Then the pullbacks along
+{lean}`f` of the path of data between them are all cylindrical near the ends with the radius
+{lean}`max R R'` and the same end Hamiltonians. At the parameter {lean}`μ` the almost complex
+structures of the ends are those of the path at $`f(\mp \max(R, R'), t)`. With {lean}`f` the
+identity this joins two sets of data on the cylinder; with $`f = (\nu, \cdot)` it joins the data at
+the parameter $`\nu` of two families of data. -/
 theorem isCylindricalNearEnds_path {Z : Type*} [NormedAddCommGroup Z]
     [NormedSpace ℝ Z] {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
     (h₀ : ω.Compatible J₀) {J J' : Z → V → AlmostComplexStructure V} {Ks Kt Ks' Kt' : Z → V → ℝ}
@@ -172,20 +178,21 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 open Floer in
-/-- **The semi-Fredholm estimate along a continuation cylinder.** Let `H₋`, `H₊` be jointly `C²`
-Hamiltonians with globally Lipschitz suspended vector fields, and `J₋_t(y)`, `J₊_t(y)` be `C¹`
-families of `ω`-tame almost complex structures. Let `u : ℝ × ℝ → V` be a `C¹` map along which the
-continuation homotopy of almost complex structures from `J₋` to `J₊` is `ω`-compatible, whose
-loops converge uniformly at `-∞` to an orbit `x₋` of `H₋` and at `+∞` to an orbit `x₊` of `H₊`,
-starting at nondegenerate fixed points of the time-one maps and along which `J₋`, respectively
-`J₊`, is compatible, while the slice defects `∂t u - X_{H±_t}(u)` tend uniformly to zero there.
-Then there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one in `t` vanishing for
-`s ∉ (a, b)` satisfies
+/-- *The semi-Fredholm estimate along a continuation cylinder.* Let $`H_-`, $`H_+` be jointly $`C^2`
+Hamiltonians with globally Lipschitz suspended vector fields, and $`{J_-}_t(y)`, $`{J_+}_t(y)` be
+$`C^1` families of {lean}`ω`-tame almost complex structures. Let
+$`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map along which the continuation homotopy of
+almost complex structures from $`J_-` to $`J_+` is {lean}`ω`-compatible, whose loops converge
+uniformly at $`-\infty` to an orbit $`x_-` of $`H_-` and at $`+\infty` to an orbit $`x_+` of $`H_+`,
+starting at nondegenerate fixed points of the time-one maps and along which $`J_-`, respectively
+$`J_+`, is compatible, while the slice defects $`\partial_t u - X_{{H_\pm}_t}(u)` tend uniformly to
+zero there. Then there are $`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period one in
+$`t` vanishing for $`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int \left(\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2\right) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the continuation datum
-`K = H_{(s, t)} dt`, `H = continuationHomotopy H₋ H₊`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the continuation datum
+$`K = H_{(s, t)} dt`, $`H = \operatorname{continuationHomotopy}(H_-, H_+)`. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_continuationHomotopy_add
     (ω : SymplecticForm V) {J₀ : AlmostComplexStructure V} (h₀ : ω.Compatible J₀)
     {Jm Jp : ℝ → V → AlmostComplexStructure V} {hJmt : ∀ t x, ω.Tames (Jm t x)}

@@ -12,61 +12,69 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.MeasureTheory.Measure.BubblingSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of continuation cylinders converges to an orbit at each end
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, and let `H₀` and `H₁` be Hamiltonians of period one in time all of whose
-`1`-periodic orbits are nondegenerate. Continuation maps between their Floer complexes count
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, and let $`H_0` and $`H_1` be Hamiltonians of period one in time all of whose
+$`1`-periodic orbits are nondegenerate. Continuation maps between their Floer complexes count
 continuation cylinders: solutions of the Floer equation
-`∂ₛu + J_{(s, t)}(u) (∂ₜu - X_{H_{(s, t)}}(u)) = 0` of period one in `t`, for the continuation
-homotopy `H_{(s, t)}` (`TauCeti.Floer.continuationHomotopy`), which is `H₀` for `s ≤ 0` and `H₁`
-for `s ≥ 1`, and for structures `J_{(s, t)}` that are likewise independent of `s` for `s ≤ 0` and
-for `s ≥ 1`. A sequence of continuation cylinders of bounded energy converges, along a
-subsequence, off the translates `Z + (0, n)` of a finite set `Z` of bubbling points
-(`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_continuationHomotopy`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
+$`\partial_s u + J_{(s, t)}(u) (\partial_t u - X_{H_{(s, t)}}(u)) = 0` of period one in $`t`, for
+the continuation homotopy $`H_{(s, t)}` ({name}`TauCeti.Floer.continuationHomotopy`), which is
+$`H_0` for $`s \le 0` and $`H_1` for $`s \ge 1`, and for structures $`J_{(s, t)}` that are likewise
+independent of $`s` for $`s \le 0` and for $`s \ge 1`. A sequence of continuation cylinders of
+bounded energy converges, along a subsequence, off the translates $`Z + (0, n)` of a finite set $`Z`
+of bubbling points
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Closed")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_continuationHomotopy`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
-This file proves that a `C¹` continuation cylinder of finite energy off the translates of a finite
-set, which is the form of such a limit once its regularity is known, converges along each of its
-two whole ends to a single `1`-periodic orbit: there are orbits `x₀` of `H₀` and `x₁` of `H₁` such
-that the loops `t ↦ v(s, t)` converge to `x₀` as `s → -∞` and to `x₁` as `s → ∞`, pointwise in
-`M` and uniformly after an injective immersion `e : M → F` into a finite-dimensional normed space,
-such as a Whitney embedding
-(`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). With `Z = ∅` it applies to every `C¹`
-continuation cylinder of finite energy. So the limit is a continuation trajectory from `x₀` to
-`x₁`, the asymptotic condition under which continuation cylinders are counted and under which a
-continuation cylinder is matched with the Floer cylinders that break off along its ends.
+This file proves that a $`C^1` continuation cylinder of finite energy off the translates of a finite
+set, which is the form of such a limit once its regularity is known, converges along each of its two
+whole ends to a single $`1`-periodic orbit: there are orbits $`x_0` of $`H_0` and $`x_1` of $`H_1`
+such that the loops $`t \mapsto v(s, t)` converge to $`x_0` as $`s \to -\infty` and to $`x_1` as
+$`s \to \infty`, pointwise in $`M` and uniformly after an injective immersion $`e : M \to F` into a
+finite-dimensional normed space, such as a Whitney embedding
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy)}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). With $`Z = \emptyset` it applies to
+every $`C^1` continuation cylinder of finite energy. So the limit is a continuation trajectory from
+$`x_0` to $`x_1`, the asymptotic condition under which continuation cylinders are counted and under
+which a continuation cylinder is matched with the Floer cylinders that break off along its ends.
 
-The proof applies, at each end, the theorem for Floer data independent of `s` near that end
-(`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends` and
-`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_of_ends`, in
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit`), with the end data `H₀`,
-`J_{(0, t)}` at `s ≤ 0` and `H₁`, `J_{(1, t)}` at `s ≥ 1`. Only these two end structures need to
-be `C³`, tame and of period one in `t`; nothing is assumed of `J` between the ends. Each end
-structure is uniformly tame: its tameness constant over the compact interval `t ∈ [0, 1]` serves
-every `t`, by periodicity in `t` (`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_periodic_of_snd`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). The positive end alone, which needs only
-the end data `H₁` and `J_{(1, t)}`, is
-`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_continuationHomotopy`.
+The proof applies, at each end, the theorem for Floer data independent of $`s` near that end
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_of_ends`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_of_ends)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_of_ends`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit`), with the end data
+$`H_0`, $`J_{(0, t)}` at $`s \le 0` and $`H_1`, $`J_{(1, t)}` at $`s \ge 1`. Only these two end
+structures need to be $`C^3`, tame and of period one in $`t`; nothing is assumed of $`J` between the
+ends. Each end structure is uniformly tame: its tameness constant over the compact interval
+$`t \in [0, 1]` serves every $`t`, by periodicity in $`t`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_of_periodic_of_snd)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_of_periodic_of_snd`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The positive end alone, which needs
+only the end data $`H_1` and $`J_{(1, t)}`, is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_continuationHomotopy)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_continuationHomotopy`.
 
-The negative end is also treated with the nondegeneracy of the orbits of `H₀` replaced by that of
-the reflected Hamiltonian `-H₀(-t)`, the form of the hypothesis taken along the negative end by
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Breaking`
-(`…_tendstoUniformly_atBot_of_floer_off_translates_neg_continuationHomotopy`, and with the positive
-end `…_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy`). The
-reflected limit `w ↦ v(-w)` is, on `s ≥ 0`, a Floer half-cylinder of `-H₀(-t)` and `J(0, -t)`
-off the reflected bubbling points (`TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection`), so its
-loops converge to an orbit of `-H₀(-t)` as `s → ∞`.
+The negative end is also treated with the nondegeneracy of the orbits of $`H_0` replaced by that of
+the reflected Hamiltonian $`-H_0(-t)`, the form of the hypothesis taken along the negative end by
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Breaking`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_neg_continuationHomotopy)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_neg_continuationHomotopy`,
+and with the positive end
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy)}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy`).
+The reflected limit
+$`w \mapsto v(-w)` is, on $`s \ge 0`, a Floer half-cylinder of $`-H_0(-t)` and $`J(0, -t)` off the
+reflected bubbling points ({module}`TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection`), so its
+loops converge to an orbit of $`-H_0(-t)` as $`s \to \infty`.
 
 The Floer cylinders that break off between the solutions and their limit along the two ends, and
-the bubbles at the points of `Z`, are not treated here.
+the bubbles at the points of $`Z`, are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   nondegenerate orbits.
 -/
@@ -86,11 +94,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {ω : SmoothTwoForm I M} {e : M → F}
 
-/-- **The limit of continuation cylinders converges to an orbit at its positive end.** The
+/-- *The limit of continuation cylinders converges to an orbit at its positive end.* The
 positive-end half of
-`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`: only
-the end data `H₁` and `J(1, t)` at `s ≥ 1` need to be regular and nondegenerate, and the loops of
-`v` converge to a one-periodic orbit of `H₁` as `s → ∞`. -/
+{forward}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`:
+only the end data {lean}`H₁` and $`J(1, t)` at $`s \ge 1` need to be regular and nondegenerate, and
+the loops of {lean}`v` converge to a one-periodic orbit of {lean}`H₁` as $`s \to \infty`. -/
 theorem
     exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_continuationHomotopy
     (hω : ω.IsNondegenerate) {H₀ H₁ : ℝ → M → ℝ}
@@ -123,21 +131,23 @@ theorem
     (fun _ _ ↦ rfl) (fun z hz ↦ funext (continuationHomotopy_of_one_le hz))
     (fun z hz ↦ hJ₁ z.1 z.2 hz) hv hvper hvfl hint
 
-/-- **The limit of continuation cylinders in a closed manifold converges to an orbit at each end.**
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H₀` and `H₁` be
-`C⁴` Hamiltonians of period one in time, all of whose `1`-periodic orbits are nondegenerate, and
-let `J(z, x)` be almost complex structures on the tangent spaces of `M`, independent of `s` for
-`s ≤ 0` and for `s ≥ 1`, whose end structures `J(0, t)` and `J(1, t)` are `C³` in the charts of
-`M`, tamed by `ω` and of period one in `t`. Nothing is assumed of `J` between the ends. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, such as a Whitney embedding.
+/-- *The limit of continuation cylinders in a closed manifold converges to an orbit at each end.*
+Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let
+{lean}`H₀` and {lean}`H₁` be $`C^4` Hamiltonians of period one in time, all of whose $`1`-periodic
+orbits are nondegenerate, and let $`J(z, x)` be almost complex structures on the tangent spaces of
+{lean}`M`, independent of $`s` for $`s \le 0` and for $`s \ge 1`, whose end structures $`J(0, t)`
+and $`J(1, t)` are $`C^3` in the charts of {lean}`M`, tamed by {lean}`ω` and of period one in $`t`.
+Nothing is assumed of {lean}`J` between the ends. Let $`e : M \to F` be a $`C^1` injective map with
+injective differential into a finite-dimensional normed space, such as a Whitney embedding.
 
-Let `Z` be a finite set and let `v` be `C¹` off the translates `Z + (0, n)` of `Z`, of period one
-in `t`, solving the Floer equation `∂ₛv + J_z(v) (∂ₜv - X_{H_z}(v)) = 0` there for the continuation
-homotopy `H_z` from `H₀` to `H₁`, with integrable energy density over the strip `ℝ × [0, 1)`. Then
-there are a `1`-periodic orbit `x₀` of `H₀` such that the loops `t ↦ v(s, t)` converge to `x₀` as
-`s → -∞`, and a `1`-periodic orbit `x₁` of `H₁` such that they converge to `x₁` as `s → ∞`, in both
-cases pointwise in `M` and uniformly after applying `e`. -/
+Let {lean}`Z` be a finite set and let {lean}`v` be $`C^1` off the translates $`Z + (0, n)` of
+{lean}`Z`, of period one in $`t`, solving the Floer equation
+$`\partial_s v + J_z(v) (\partial_t v - X_{H_z}(v)) = 0` there for the continuation homotopy $`H_z`
+from {lean}`H₀` to {lean}`H₁`, with integrable energy density over the strip
+$`\mathbb{R} \times [0, 1)`. Then there are a $`1`-periodic orbit $`x_0` of {lean}`H₀` such that the
+loops $`t \mapsto v(s, t)` converge to $`x_0` as $`s \to -\infty`, and a $`1`-periodic orbit $`x_1`
+of {lean}`H₁` such that they converge to $`x_1` as $`s \to \infty`, in both cases pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy
     (hω : ω.IsNondegenerate) {H₀ H₁ : ℝ → M → ℝ}
     (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))
@@ -183,13 +193,14 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_co
     exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_off_translates_continuationHomotopy
       hω hH₁ hH₁per hJ₁s hJ₁t hJ₁per hJ₁ he he_inj hde hnd₁ hv hvper hvfl hint⟩
 
-/-- **The limit of continuation cylinders converges to an orbit at its negative end, under the
-reflected nondegeneracy hypothesis.** The negative-end half of
-`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`,
-with the nondegeneracy of the one-periodic orbits of `H₀` replaced by that of the reflected
-Hamiltonian `-H₀(-t)`: the reflected limit `w ↦ v(-w)` is, on `s ≥ 0`, a Floer half-cylinder of
-`-H₀(-t)` and `J(0, -t)` off the reflected bubbling points, so its loops converge to an orbit of
-`-H₀(-t)` as `s → ∞`, and the loops of `v` to the reversed orbit as `s → -∞`. -/
+/-- *The limit of continuation cylinders converges to an orbit at its negative end, under the
+reflected nondegeneracy hypothesis.* The negative-end half of
+{name}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`,
+with the nondegeneracy of the one-periodic orbits of {lean}`H₀` replaced by that of the reflected
+Hamiltonian $`-H_0(-t)`: the reflected limit $`w \mapsto v(-w)` is, on $`s \ge 0`, a Floer
+half-cylinder of $`-H_0(-t)` and $`J(0, -t)` off the reflected bubbling points, so its loops
+converge to an orbit of $`-H_0(-t)` as $`s \to \infty`, and the loops of {lean}`v` to the reversed
+orbit as $`s \to -\infty`. -/
 theorem
 exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_neg_continuationHomotopy
     (hω : ω.IsNondegenerate) {H₀ H₁ : ℝ → M → ℝ}
@@ -256,12 +267,13 @@ exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates_neg_
   · simpa only [comp_apply, Prod.neg_mk, neg_neg] using hs (-t)
   · simpa only [comp_def, Prod.neg_mk, neg_neg] using (hpt (-t)).comp tendsto_neg_atBot_atTop
 
-/-- **The limit of continuation cylinders converges to an orbit at each end, under the reflected
-nondegeneracy hypothesis at its negative end.** The form of
-`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy` taken
-along the ends of breaking continuation cylinders: the one-periodic orbits of the reflected
-Hamiltonian `-H₀(-t)` and of `H₁` are nondegenerate, and the loops of `v` converge to a one-periodic
-orbit of `H₀` as `s → -∞` and to a one-periodic orbit of `H₁` as `s → ∞`. -/
+/-- *The limit of continuation cylinders converges to an orbit at each end, under the reflected
+nondegeneracy hypothesis at its negative end.* The form of
+{name}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_continuationHomotopy`
+taken along the ends of breaking continuation cylinders: the one-periodic orbits of the reflected
+Hamiltonian $`-H_0(-t)` and of {lean}`H₁` are nondegenerate, and the loops of {lean}`v` converge to
+a one-periodic orbit of {lean}`H₀` as $`s \to -\infty` and to a one-periodic orbit of {lean}`H₁` as
+$`s \to \infty`. -/
 theorem
     exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy
     (hω : ω.IsNondegenerate) {H₀ H₁ : ℝ → M → ℝ}

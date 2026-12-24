@@ -10,62 +10,68 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting a cylindrical neck into Hamiltonian perturbation data
 
-Gluing and compactness arguments for inhomogeneous Floer equations deform a domain by stretching
-it along a long cylindrical neck. In coordinates `z = (s, t)`, inserting a neck of length `L` at
-the line `s = c` replaces a perturbation datum `K` by `K ∘ (σ × id)`, where the *neck-collapsing
-map* `σ` is the identity for `s ≤ c`, is constant equal to `c` on `[c, c + L]`, and is the
-translation `s ↦ s - L` for `s ≥ c + L`. If `K` is independent of `s` near the line `s = c`, the
-stretched datum is again smooth, and it agrees near every point with a translate of `K`; this holds
-for data on a vector space and on a manifold target alike.
+Gluing and compactness arguments for inhomogeneous Floer equations deform a domain by stretching it
+along a long cylindrical neck. In coordinates $`z = (s, t)`, inserting a neck of length $`L` at the
+line $`s = c` replaces a perturbation datum $`K` by $`K \circ (\sigma \times id)`, where the
+*neck-collapsing map* $`\sigma` is the identity for $`s \le c`, is constant equal to $`c` on
+$`[c, c + L]`, and is the translation $`s \mapsto s - L` for $`s \ge c + L`. If $`K` is independent
+of $`s` near the line $`s = c`, the stretched datum is again smooth, and it agrees near every point
+with a translate of $`K`; this holds for data on a vector space and on a manifold target alike.
 
-The energy identity `TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity` turns
+The energy identity {name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity` turns
 curvature bounds into energy bounds, but a pointwise curvature bound multiplied by the length of an
-arbitrarily long neck gives no uniform estimate. The point of this file is that, when `K` is
-cylindrical near the neck (`K = H_t dt` there), the curvature of the stretched datum vanishes along
-the whole neck, so its integrated curvature is controlled by that of `K` itself, uniformly in the
+arbitrarily long neck gives no uniform estimate. The point of this file is that, when $`K` is
+cylindrical near the neck ($`K = H_t dt` there), the curvature of the stretched datum vanishes along
+the whole neck, so its integrated curvature is controlled by that of $`K` itself, uniformly in the
 neck length. The curvature statements are proved for a smooth two-form on a manifold, such as a
 closed symplectic manifold. A symplectic vector space is the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`, from which the `TauCeti.SymplecticForm` curvature statements
-are derived; the vector-space energy estimate needs no integrability hypotheses, since the
-vector-space energy identity `TauCeti.SymplecticForm.integral_floerEnergyDensity` provides them.
+{name}`TauCeti.SymplecticForm.constSmooth`, from which the {name}`TauCeti.SymplecticForm` curvature
+statements are derived; the vector-space energy estimate needs no integrability hypotheses, since
+the vector-space energy identity {name}`TauCeti.SymplecticForm.integral_floerEnergyDensity` provides
+them.
 
 ## Main definitions
 
-* `TauCeti.Floer.neckCollapse c L`: the neck-collapsing map `σ : ℝ → ℝ`.
-* `TauCeti.Floer.neckStretch c L K`: the datum `K ∘ (σ × id)` with a neck of length `L` inserted
-  at `s = c`.
+* {forward_lean}`TauCeti.Floer.neckCollapse c L`: the neck-collapsing map
+  $`\sigma : \mathbb{R} \to \mathbb{R}`.
+* {forward_lean}`TauCeti.Floer.neckStretch c L K`: the datum $`K \circ (\sigma \times id)` with a
+  neck of length $`L` inserted at $`s = c`.
 
 ## Main results
 
-* `TauCeti.Floer.contMDiff_neckStretch_family`: inserting a neck whose length depends smoothly on
-  a parameter, at a line where the datum is independent of `s`, gives a datum that is smooth
-  jointly in the parameter, the domain point and the point of the manifold;
-  `TauCeti.Floer.contMDiff_uncurry_neckStretch` is the case of a fixed length, and
-  `TauCeti.Floer.contDiff_neckStretch_family` and `TauCeti.Floer.contDiff_uncurry_neckStretch`
-  are the vector-space cases.
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_neckStretch`: the curvature of the stretched datum
-  is the curvature of the original datum pulled back along `σ × id`.
-* `TauCeti.SmoothTwoForm.integral_abs_hamiltonianCurvature_neckStretch_le`: for a datum that is
-  cylindrical near the neck, the integrated curvature over the stretched rectangle is bounded by
-  the integral of any pointwise curvature bound over the original rectangle, uniformly in `L`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_neckStretch_sub_le`:
-  consequently, for a nondegenerate form, the Floer energy over the stretched rectangle differs
-  from its topological part (symplectic area plus boundary term) by at most that same constant,
-  for every neck length.
-* `TauCeti.SymplecticForm.hamiltonianCurvature_neckStretch`,
-  `TauCeti.SymplecticForm.integral_abs_hamiltonianCurvature_neckStretch_le`,
-  `TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_neckStretch_sub_le`: the same for a
-  symplectic vector space.
+* {forward}`TauCeti.Floer.contMDiff_neckStretch_family`: inserting a neck whose length depends
+  smoothly on a parameter, at a line where the datum is independent of $`s`, gives a datum that is
+  smooth jointly in the parameter, the domain point and the point of the manifold;
+  {forward}`TauCeti.Floer.contMDiff_uncurry_neckStretch` is the case of a fixed length, and
+  {forward}`TauCeti.Floer.contDiff_neckStretch_family` and
+  {forward}`TauCeti.Floer.contDiff_uncurry_neckStretch` are the vector-space cases.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_neckStretch`: the curvature of the stretched
+  datum is the curvature of the original datum pulled back along $`\sigma \times id`.
+* {forward}`TauCeti.SmoothTwoForm.integral_abs_hamiltonianCurvature_neckStretch_le`: for a datum
+  that is cylindrical near the neck, the integrated curvature over the stretched rectangle is
+  bounded by the integral of any pointwise curvature bound over the original rectangle, uniformly in
+  $`L`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_neckStretch_sub_le`:
+  consequently, for a nondegenerate form, the Floer energy over the stretched rectangle differs from
+  its topological part (symplectic area plus boundary term) by at most that same constant, for every
+  neck length.
+* {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_neckStretch`,
+  {forward}`TauCeti.SymplecticForm.integral_abs_hamiltonianCurvature_neckStretch_le`,
+  {forward}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_neckStretch_sub_le`: the same for
+  a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Sections 8 and 9, on perturbation
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Sections 8 and 9, on perturbation
   data on surfaces with strip-like ends and their compatibility with gluing along long necks.
 -/
 
@@ -82,9 +88,9 @@ section NeckCollapse
 
 variable {c L s : ℝ}
 
-/-- The *neck-collapsing map* `σ : ℝ → ℝ` for a neck of length `L` at `c`: it is the identity on
-`(-∞, c]`, collapses `[c, c + L]` to `c`, and is the translation `s ↦ s - L` on `[c + L, ∞)`
-(for `0 ≤ L`). -/
+/-- The _neck-collapsing map_ $`\sigma : \mathbb{R} \to \mathbb{R}` for a neck of length {lean}`L`
+at {lean}`c`: it is the identity on $`(-\infty, c]`, collapses $`[c, c + L]` to {lean}`c`, and is
+the translation $`s \mapsto s - L` on $`[c + L, \infty)` (for $`0 \le L`). -/
 def neckCollapse (c L s : ℝ) : ℝ :=
   min s c + max (s - (c + L)) 0
 
@@ -121,8 +127,8 @@ section NeckStretch
 
 variable {X : Type*} {c L : ℝ}
 
-/-- The datum `K ∘ (σ × id)` obtained from `K` by inserting a neck of length `L` at the line
-`s = c`, where `σ = neckCollapse c L`. -/
+/-- The datum $`K \circ (\sigma \times id)` obtained from {lean}`K` by inserting a neck of length
+{lean}`L` at the line $`s = c`, where {forward_lean}`σ = neckCollapse c L`. -/
 def neckStretch (c L : ℝ) (K : ℝ × ℝ → X) (z : ℝ × ℝ) : X :=
   K (neckCollapse c L z.1, z.2)
 
@@ -137,8 +143,9 @@ theorem neckStretch_zero (c : ℝ) (K : ℝ × ℝ → X) : neckStretch c 0 K = 
   funext z
   simp
 
-/-- If `K` is independent of `s` near the line `s = c`, then near every point `z` the stretched
-datum agrees with the translate of `K` that moves `z` to `(σ z.1, z.2)`. -/
+/-- If {lean}`K` is independent of $`s` near the line $`s = c`, then near every point {lean}`z` the
+stretched datum agrees with the translate of {lean}`K` that moves {lean}`z` to
+$`(\sigma(z_1), z_2)`. -/
 theorem neckStretch_eventuallyEq (hL : 0 ≤ L) {K : ℝ × ℝ → X}
     (hK : ∀ᶠ s in 𝓝 c, ∀ t, K (s, t) = K (c, t)) (z : ℝ × ℝ) :
     neckStretch c L K =ᶠ[𝓝 z] fun w ↦ K (w + (neckCollapse c L z.1 - z.1, 0)) := by
@@ -168,10 +175,10 @@ theorem neckStretch_eventuallyEq (hL : 0 ≤ L) {K : ℝ × ℝ → X}
     have hw : w + (c - s, 0) = (w.1 + (c - s), w.2) := by ext <;> simp
     rw [neckStretch_apply, hw₁, hσ, hw, hw₂]
 
-/-- **Smoothness in the neck length.** Inserting a neck whose length `ℓ p ≥ 0` depends smoothly
-on a parameter `p`, at a line near which a smooth datum on the product of the domain with a
-manifold `M` is independent of `s`, gives a datum that is smooth jointly in the parameter, the
-domain point and the point of `M`. -/
+/-- *Smoothness in the neck length.* Inserting a neck whose length $`\mathcal{l} p \ge 0` depends
+smoothly on a parameter $`p`, at a line near which a smooth datum on the product of the domain with
+a manifold {lean}`M` is independent of $`s`, gives a datum that is smooth jointly in the parameter,
+the domain point and the point of {lean}`M`. -/
 theorem contMDiff_neckStretch_family {P E H M F : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup F]
@@ -221,10 +228,11 @@ theorem contMDiff_neckStretch_family {P E H M F : Type*} [NormedAddCommGroup P]
     filter_upwards [h₁.eventually hK, h₂.eventually hK] with q hq₁ hq₂
     rw [neckStretch_apply, hq₁ q.2.1.2, hq₂ q.2.1.2]
 
-/-- **Smoothness in the neck length, for a vector space.** Inserting a neck whose length
-`ℓ p ≥ 0` depends smoothly on a parameter `p`, at a line near which a smooth datum is independent
-of `s`, gives a datum that is smooth jointly in the parameter, the domain point and the target
-point. This is the vector-space case of `TauCeti.Floer.contMDiff_neckStretch_family`. -/
+/-- *Smoothness in the neck length, for a vector space.* Inserting a neck whose length
+$`\mathcal{l} p \ge 0` depends smoothly on a parameter $`p`, at a line near which a smooth datum is
+independent of $`s`, gives a datum that is smooth jointly in the parameter, the domain point and the
+target point. This is the vector-space case of {name}`TauCeti.Floer.contMDiff_neckStretch_family`.
+-/
 theorem contDiff_neckStretch_family {P E F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {n : WithTop ℕ∞} {ℓ : P → ℝ} (hℓ : ContDiff ℝ n ℓ) (hℓ₀ : ∀ p, 0 ≤ ℓ p)
@@ -238,7 +246,7 @@ theorem contDiff_neckStretch_family {P E F : Type*} [NormedAddCommGroup P] [Norm
     (contMDiff_prod_modelWithCornersSelf_iff.2 hKd.contMDiff)
 
 /-- Inserting a neck at a line near which a smooth datum on the product of the domain with a
-manifold is independent of `s` gives a smooth datum. -/
+manifold is independent of $`s` gives a smooth datum. -/
 theorem contMDiff_uncurry_neckStretch {E H M F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞} (hL : 0 ≤ L)
@@ -248,7 +256,7 @@ theorem contMDiff_uncurry_neckStretch {E H M F : Type*} [NormedAddCommGroup E]
   (contMDiff_neckStretch_family (P := ℝ) contDiff_const (fun _ ↦ hL) hK hKd).comp
     ((contMDiff_const (c := (0 : ℝ))).prodMk contMDiff_id)
 
-/-- Inserting a neck at a line near which a smooth datum is independent of `s` gives a smooth
+/-- Inserting a neck at a line near which a smooth datum is independent of $`s` gives a smooth
 datum. -/
 theorem contDiff_uncurry_neckStretch {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞} (hL : 0 ≤ L)
@@ -271,10 +279,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M] {Ks Kt : ℝ × ℝ → M → ℝ} {c L : ℝ}
 
-/-- **Curvature of a stretched datum.** For a smooth two-form on a manifold, if the perturbation
-data are independent of `s` near the line `s = c`, the curvature of the datum with a neck of
-length `L` inserted at `s = c` is the curvature of the original datum at `(σ s, t)`, where
-`σ = neckCollapse c L`. -/
+/-- *Curvature of a stretched datum.* For a smooth two-form on a manifold, if the perturbation data
+are independent of $`s` near the line $`s = c`, the curvature of the datum with a neck of length
+{lean}`L` inserted at $`s = c` is the curvature of the original datum at $`(\sigma s, t)`, where
+{forward_lean}`σ = neckCollapse c L`. -/
 theorem hamiltonianCurvature_neckStretch (ω : SmoothTwoForm I M) (hL : 0 ≤ L)
     (hKs : ∀ᶠ s in 𝓝 c, ∀ t, Ks (s, t) = Ks (c, t))
     (hKt : ∀ᶠ s in 𝓝 c, ∀ t, Kt (s, t) = Kt (c, t)) (z : ℝ × ℝ) (x : M) :
@@ -285,12 +293,13 @@ theorem hamiltonianCurvature_neckStretch (ω : SmoothTwoForm I M) (hL : 0 ≤ L)
   congr 2
   ext <;> simp
 
-/-- **Uniform curvature bound for neck-stretching.** Let `ω` be a smooth two-form on a manifold,
-let `K` be cylindrical near the line `s = c`, that is `K_s = 0` and `K_t` independent of `s` there,
-and let `M₀` bound the curvature of `K` pointwise over the rectangle `[a₁, b₁] × [a₂, b₂]`
-containing that line. Then for every neck length `L ≥ 0` and every map `u`, the integrated
-curvature of the stretched datum along `u` over the stretched rectangle `[a₁, b₁ + L] × [a₂, b₂]`
-is at most `∫ M₀` over the original rectangle. -/
+/-- *Uniform curvature bound for neck-stretching.* Let {lean}`ω` be a smooth two-form on a manifold,
+let $`K` be cylindrical near the line $`s = c`, that is $`K_s = 0` and $`K_t` independent of $`s`
+there, and let {lean}`M₀` bound the curvature of $`K` pointwise over the rectangle
+$`[a_1, b_1] \times [a_2, b_2]` containing that line. Then for every neck length $`L \ge 0` and
+every map {lean}`u`, the integrated curvature of the stretched datum along {lean}`u` over the
+stretched rectangle $`[a_1, b_1 + L] \times [a_2, b_2]` is at most $`\int M_0` over the original
+rectangle. -/
 theorem integral_abs_hamiltonianCurvature_neckStretch_le (ω : SmoothTwoForm I M) (hL : 0 ≤ L)
     (hKs : ∀ᶠ s in 𝓝 c, ∀ t, Ks (s, t) = 0) (hKt : ∀ᶠ s in 𝓝 c, ∀ t, Kt (s, t) = Kt (c, t))
     (u : ℝ × ℝ → M) {M₀ : ℝ × ℝ → ℝ} {a b : ℝ × ℝ} (hac : a.1 ≤ c) (hcb : c ≤ b.1)
@@ -352,13 +361,13 @@ theorem integral_abs_hamiltonianCurvature_neckStretch_le (ω : SmoothTwoForm I M
     exact hM z (Or.inr hz) _
   linarith
 
-/-- **Uniform energy estimate for neck-stretching.** Let `ω` be a nondegenerate two-form on a
-manifold. Under the hypotheses of `integral_abs_hamiltonianCurvature_neckStretch_le`, for `C¹`
-perturbation data and a map `u` that is `C¹` near the stretched rectangle, and if the energy density
-and the curvature of the stretched datum along `u` are integrable over the stretched rectangle, the
-Floer energy of `u` for the stretched datum differs from its symplectic area plus the boundary
-integral of the pulled-back stretched one-form by at most `∫ M₀` over the original rectangle, for
-every neck length `L ≥ 0`. -/
+/-- *Uniform energy estimate for neck-stretching.* Let {lean}`ω` be a nondegenerate two-form on a
+manifold. Under the hypotheses of {name}`integral_abs_hamiltonianCurvature_neckStretch_le`, for
+$`C^1` perturbation data and a map {lean}`u` that is $`C^1` near the stretched rectangle, and if the
+energy density and the curvature of the stretched datum along {lean}`u` are integrable over the
+stretched rectangle, the Floer energy of {lean}`u` for the stretched datum differs from its
+symplectic area plus the boundary integral of the pulled-back stretched one-form by at most
+$`\int M_0` over the original rectangle, for every neck length $`L \ge 0`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_neckStretch_sub_le [FiniteDimensional ℝ E]
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hL : 0 ≤ L)
     (hKs : ∀ᶠ s in 𝓝 c, ∀ t, Ks (s, t) = 0) (hKt : ∀ᶠ s in 𝓝 c, ∀ t, Kt (s, t) = Kt (c, t))
@@ -400,7 +409,7 @@ end SmoothTwoForm
 /-! ### Symplectic vector spaces
 
 The curvature statements for a symplectic vector space are the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`. -/
+{name}`TauCeti.SymplecticForm.constSmooth`. -/
 
 namespace SymplecticForm
 
@@ -409,9 +418,9 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ks Kt : ℝ × ℝ → V → ℝ} {c L : ℝ}
 
-/-- **Curvature of a stretched datum.** If the perturbation data are independent of `s` near the
-line `s = c`, the curvature of the datum with a neck of length `L` inserted at `s = c` is the
-curvature of the original datum at `(σ s, t)`, where `σ = neckCollapse c L`. -/
+/-- *Curvature of a stretched datum.* If the perturbation data are independent of $`s` near the line
+$`s = c`, the curvature of the datum with a neck of length {lean}`L` inserted at $`s = c` is the
+curvature of the original datum at $`(\sigma s, t)`, where {forward_lean}`σ = neckCollapse c L`. -/
 theorem hamiltonianCurvature_neckStretch (ω : SymplecticForm V) (hL : 0 ≤ L)
     (hKs : ∀ᶠ s in 𝓝 c, ∀ t, Ks (s, t) = Ks (c, t))
     (hKt : ∀ᶠ s in 𝓝 c, ∀ t, Kt (s, t) = Kt (c, t)) (z : ℝ × ℝ) (x : V) :
@@ -420,11 +429,12 @@ theorem hamiltonianCurvature_neckStretch (ω : SymplecticForm V) (hL : 0 ≤ L)
   simpa only [hamiltonianCurvature_constSmooth] using
     ω.constSmooth.hamiltonianCurvature_neckStretch hL hKs hKt z x
 
-/-- **Uniform curvature bound for neck-stretching.** Let `K` be cylindrical near the line `s = c`,
-that is `K_s = 0` and `K_t` independent of `s` there, and let `M` bound the curvature of `K`
-pointwise over the rectangle `[a₁, b₁] × [a₂, b₂]` containing that line. Then for every neck length
-`L ≥ 0` and every map `u`, the integrated curvature of the stretched datum along `u` over the
-stretched rectangle `[a₁, b₁ + L] × [a₂, b₂]` is at most `∫ M` over the original rectangle. -/
+/-- *Uniform curvature bound for neck-stretching.* Let $`K` be cylindrical near the line $`s = c`,
+that is $`K_s = 0` and $`K_t` independent of $`s` there, and let {lean}`M` bound the curvature of
+$`K` pointwise over the rectangle $`[a_1, b_1] \times [a_2, b_2]` containing that line. Then for
+every neck length $`L \ge 0` and every map {lean}`u`, the integrated curvature of the stretched
+datum along {lean}`u` over the stretched rectangle $`[a_1, b_1 + L] \times [a_2, b_2]` is at most
+$`\int M` over the original rectangle. -/
 theorem integral_abs_hamiltonianCurvature_neckStretch_le (ω : SymplecticForm V) (hL : 0 ≤ L)
     (hKs : ∀ᶠ s in 𝓝 c, ∀ t, Ks (s, t) = 0) (hKt : ∀ᶠ s in 𝓝 c, ∀ t, Kt (s, t) = Kt (c, t))
     (u : ℝ × ℝ → V) {M : ℝ × ℝ → ℝ} {a b : ℝ × ℝ} (hac : a.1 ≤ c) (hcb : c ≤ b.1)
@@ -437,11 +447,13 @@ theorem integral_abs_hamiltonianCurvature_neckStretch_le (ω : SymplecticForm V)
     ω.constSmooth.integral_abs_hamiltonianCurvature_neckStretch_le hL hKs hKt u hac hcb
       (fun z hz x ↦ by simpa only [hamiltonianCurvature_constSmooth] using hM z hz x) hMi
 
-/-- **Uniform energy estimate for neck-stretching.** Under the hypotheses of
-`integral_abs_hamiltonianCurvature_neckStretch_le`, for `C¹` perturbation data and a map `u` that
-is `C¹` near the stretched rectangle, the Floer energy of `u` for the stretched datum differs from
-its symplectic area plus the boundary integral of the pulled-back stretched one-form by at most
-`∫ M` over the original rectangle, for every neck length `L ≥ 0`. -/
+/-- *Uniform energy estimate for neck-stretching.* Under the hypotheses of
+{name}`integral_abs_hamiltonianCurvature_neckStretch_le`, for $`C^1` perturbation data and a map
+{lean}`u` that is $`C^1` near the stretched rectangle, the Floer energy of {lean}`u` for the
+stretched datum differs from its symplectic area plus the boundary integral of the pulled-back
+stretched one-form by at most $`\int M` over the original rectangle, for every neck length
+$`L \ge 0`.
+-/
 theorem abs_integral_floerEnergyDensity_neckStretch_sub_le (ω : SymplecticForm V) (hL : 0 ≤ L)
     (hKs : ∀ᶠ s in 𝓝 c, ∀ t, Ks (s, t) = 0) (hKt : ∀ᶠ s in 𝓝 c, ∀ t, Kt (s, t) = Kt (c, t))
     (hKsd : ContDiff ℝ 1 (uncurry Ks)) (hKtd : ContDiff ℝ 1 (uncurry Kt)) {U : Set (ℝ × ℝ)}

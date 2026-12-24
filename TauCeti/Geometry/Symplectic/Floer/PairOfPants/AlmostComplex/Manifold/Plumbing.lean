@@ -7,51 +7,56 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Basic
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Plumbing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbed pair-of-pants almost complex data on a manifold
 
-Composing two pair-of-pants products glues the output of one pair of pants `S'` into an input
-`q ∈ {0, 1}` of another `S`, along the affine plumbing map
-`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L` of neck length `L`. The glued domain
-is the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`. This file glues the domain-dependent almost
-complex structures of the two pieces, on the tangent bundle of a manifold `M` with a nondegenerate
-two-form `σ`, such as a closed symplectic manifold.
+Composing two pair-of-pants products glues the output of one pair of pants $`S'` into an input
+$`q \in \{0, 1\}` of another $`S`, along the affine plumbing map
+{forward_lean}`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L` of neck length $`L`. The
+glued domain is the four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`. This file glues
+the domain-dependent almost complex structures of the two pieces, on the tangent bundle of a
+manifold $`M` with a nondegenerate two-form $`\sigma`, such as a closed symplectic manifold.
 
-Each piece carries the structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex`
-built from a compatible base structure and three families of smooth tame end structures.
-When the output family of `S'` is the input family of `S` at `q`, the two structures
-agree on the cylindrical part of the neck, where both are this common end structure
-(`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex_plumbingMap`). The glued structure
-`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex` uses the inserted structure, read through
-`w ↦ (w - c_q) / ψ'`, on the half `Re z > L/2` of the end `q`, and the receiving structure
-elsewhere.
+Each piece carries the structure {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex`
+built from a compatible base structure and three families of smooth tame end structures. When the
+output family of $`S'` is the input family of $`S` at $`q`, the two structures agree on the
+cylindrical part of the neck, where both are this common end structure
+({forward}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex_plumbingMap`). The glued
+structure {forward}`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex` uses the inserted
+structure, read through $`w \mapsto (w - c_q) / \psi'`, on the half $`\operatorname{Re} z > L/2` of
+the end $`q`, and the receiving structure elsewhere.
 
-* On every tangent fiber it is the linear plumbed structure `TauCeti.Floer.plumbedAlmostComplex`
-  (`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_plumbedAlmostComplex`).
-* It is tamed by `σ`, and compatible with `σ` when the end structures are.
-* Off the width-two collar `Re z > L - 2` of the end `q` it is the receiving structure, and off
-  the width-two collar `Re z < 2 - L` of the end at `∞` its pullback along `ψ` is the inserted
-  structure.
-* For `L ≥ 2` and end structures of period one, it is the end structure far out on each of the
-  three input ends and on the output end: `Ja r t` at the image under `ψ` of the part `s ≥ 2` of
-  the input end `r` of the inserted piece
-  (`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex_plumbingMap_cylindricalEndLift`), and
-  `Jb r t` on the part `±s ≥ 2` of an end `r ≠ q` of the receiving piece
-  (`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex_cylindricalEndLift`).
-* For `L > 4` it is `C^n` jointly in the neck length, the domain point and the target point, as
+* On every tangent fiber it is the linear plumbed structure
+  {name}`TauCeti.Floer.plumbedAlmostComplex`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_plumbedAlmostComplex`).
+* It is tamed by $`\sigma`, and compatible with $`\sigma` when the end structures are.
+* Off the width-two collar $`\operatorname{Re} z > L - 2` of the end $`q` it is the receiving
+  structure, and off the width-two collar $`\operatorname{Re} z < 2 - L` of the end at $`\infty` its
+  pullback along $`\psi` is the inserted structure.
+* For $`L \ge 2` and end structures of period one, it is the end structure far out on each of the
+  three input ends and on the output end: $`\operatorname{Ja}(r, t)` at the image under $`\psi` of
+  the part $`s \ge 2` of the input end $`r` of the inserted piece
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex_plumbingMap_cylindricalEndLift`),
+  and $`\operatorname{Jb}(r, t)` on the part $`\pm s \ge 2` of an end $`r \ne q` of the receiving
+  piece ({forward}`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex_cylindricalEndLift`).
+* For $`L > 4` it is $`C^n` jointly in the neck length, the domain point and the target point, as
   a section of the tangent endomorphism bundle, when the end families of both pieces have period
-  one and are jointly `C^n` on `ℝ × M`
-  (`TauCeti.SmoothTwoForm.Compatible.contMDiff_plumbedAlmostComplex`).
+  one and are jointly $`C^n` on $`\mathbb{R} \times M`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_plumbedAlmostComplex`).
 
-Together with the plumbed Hamiltonian perturbation `TauCeti.Floer.plumbedPerturbation`, this is the
-Floer datum on the broken ends of the families of four-punctured spheres that compare the two
-compositions of pair-of-pants products, for a manifold target.
+Together with the plumbed Hamiltonian perturbation
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Defs")}`TauCeti.Floer.plumbedPerturbation`,
+this is the Floer datum on the broken ends of the families of four-punctured spheres that compare
+the two compositions of pair-of-pants products, for a manifold target.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 10.9.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 9.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 10.9.
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 9.
 -/
 
 public noncomputable section
@@ -84,10 +89,11 @@ theorem pairOfPantsAlmostComplex_plumbingMap (hab : Jb q = Ja inf) {w : ℂ}
     exact Floer.pairOfPantsAlmostComplex_plumbingMap (hₐ.compatibleAt x) (hᵦ.compatibleAt x)
       (by simp only [hab]) h₁ h₂ ()
 
-/-- Almost complex data on the tangent bundle over the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`
-obtained by plumbing the output of the first pair of pants into the input `q` of the second, with
-neck length `L`. On the half `Re z > L/2` of the end `q` it is the structure of the first pair of
-pants at `(w - c_q) / ψ'`, and elsewhere the structure of the second. For `L > 4`, `q ≠ ∞` and
+/-- Almost complex data on the tangent bundle over the four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}` obtained by plumbing the output of the first pair of pants
+into the input {lean}`q` of the second, with neck length {lean}`L`. On the half
+$`\operatorname{Re} z > L/2` of the end {lean}`q` it is the structure of the first pair of pants at
+$`(w - c_q) / \psi'`, and elsewhere the structure of the second. For $`L > 4`, $`q \ne \infty` and
 matching end data the two formulas agree near the seam. -/
 def plumbedAlmostComplex (q : Puncture) (L : ℝ) (w : ℂ)
     (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ q.plumbingMap L 1) : SmoothAlmostComplexStructure I M :=
@@ -186,9 +192,11 @@ theorem plumbedAlmostComplex_eq_inserted (hq : q ≠ inf) (hab : Jb q = Ja inf) 
       almostComplexStructureAt_pairOfPantsAlmostComplex,
       Floer.plumbedAlmostComplex_eq_inserted _ _ hq (by simp only [hab]) h2]
 
-/-- **The plumbed structure far out on the inserted inputs.** For `L ≥ 2`, at the point of the
-plumbed sphere which the plumbing map carries from the part `s ≥ 2` of the input end `r` of the
-inserted pair of pants, with end coordinates `z = s + i t`, the plumbed structure is `Ja r t`. -/
+/-- *The plumbed structure far out on the inserted inputs.* For $`L \ge 2`, at the point of the
+plumbed sphere which the plumbing map carries from the part $`s \ge 2` of the input end {lean}`r` of
+the inserted pair of pants, with end coordinates $`z = s + i t`, the plumbed structure is
+$`\operatorname{Ja}(r, t)`.
+-/
 theorem plumbedAlmostComplex_plumbingMap_cylindricalEndLift (hq : q ≠ inf) (hab : Jb q = Ja inf)
     (hL : 2 ≤ L) {r : Puncture} (hr : r ≠ inf) (hJap : Function.Periodic (Ja r) 1) {z : ℂ}
     (hz : 2 ≤ z.re)
@@ -208,9 +216,9 @@ theorem plumbedAlmostComplex_plumbingMap_cylindricalEndLift (hq : q ≠ inf) (ha
     (r.cylindricalEndLift_ne_zero_and_ne_one (by rw [hr₁]; linarith)) hw (by linarith)]
   exact pairOfPantsAlmostComplex_cylindricalEndLift hₐ Ja hJa _ hJap rfl (by rw [hr₁]; linarith)
 
-/-- **The plumbed structure far out on the receiving ends.** For `L ≥ 2`, on the part
-`±s ≥ 2` of an end `r ≠ q` of the receiving pair of pants, with end coordinates `z = s + i t`,
-the plumbed structure is `Jb r t`. -/
+/-- *The plumbed structure far out on the receiving ends.* For $`L \ge 2`, on the part
+$`\pm s \ge 2` of an end $`r \ne q` of the receiving pair of pants, with end coordinates
+$`z = s + i t`, the plumbed structure is $`\operatorname{Jb}(r, t)`. -/
 theorem plumbedAlmostComplex_cylindricalEndLift (hq : q ≠ inf) (hab : Jb q = Ja inf)
     (hL : 2 ≤ L) {r : Puncture} (hrq : r ≠ q) (hJbp : Function.Periodic (Jb r) 1) {z : ℂ}
     (hz : 2 ≤ r.endSign * z.re)
@@ -227,8 +235,8 @@ theorem plumbedAlmostComplex_cylindricalEndLift (hq : q ≠ inf) (hab : Jb q = J
   rw [plumbedAlmostComplex_of_re_endCoord_le hₐ hᵦ Ja Jb hJa hJb hq hab hw (by linarith)]
   exact pairOfPantsAlmostComplex_cylindricalEndLift hᵦ Jb hJb _ hJbp rfl hz
 
-/-- **Joint smoothness of the plumbed structure.** For neck lengths `L > 4`, the plumbed structure
-is `C^n` jointly in the neck length, the domain point and the target point, along any `C^n`
+/-- *Joint smoothness of the plumbed structure.* For neck lengths $`L > 4`, the plumbed structure
+is $`C^n` jointly in the neck length, the domain point and the target point, along any $`C^n`
 family of these avoiding the punctures, as a section of the tangent endomorphism bundle. The
 family may depend on further manifold parameters. -/
 theorem contMDiff_plumbedAlmostComplex

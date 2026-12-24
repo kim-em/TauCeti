@@ -7,38 +7,45 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature of a varied Hamiltonian perturbation
 
-Let `K = K_s ds + K_t dt` be a Hamiltonian perturbation one-form on a domain with coordinates
-`(s, t)`, and `δK = δK_s ds + δK_t dt` a variation of it. The curvature
-`R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}` is quadratic in `K` through the Poisson bracket, so
+Let $`K = K_s ds + K_t dt` be a Hamiltonian perturbation one-form on a domain with coordinates
+$`(s, t)`, and $`\delta K = \delta K_s ds + \delta K_t dt` a variation of it. The curvature
+$`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}` is quadratic in $`K` through the Poisson
+bracket, so
 
-`R_{K + δK} = R_K + R_{δK} - {K_s, δK_t} - {δK_s, K_t}`
+$`R_{K + \delta K} = R_K + R_{\delta K} - \{K_s, \delta K_t\} - \{\delta K_s, K_t\}`
 
-(`TauCeti.SmoothTwoForm.hamiltonianCurvature_add`). Equivalently, the change
-`R_{K + δK} - R_K = (∂_s δK_t - ∂_t δK_s) - {K_s, δK_t} - {δK_s, K_t} - {δK_s, δK_t}` is the domain
-curl of `δK`, two brackets linear in `δK`, and one bracket quadratic in `δK`.
+({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_add`). Equivalently, the change
+$`R_{K + \delta K} - R_K = (\partial_s \delta K_t - \partial_t \delta K_s) - \{K_s, \delta K_t\} - \{\delta K_s, K_t\} - \{\delta K_s, \delta K_t\}`
+is the domain curl of $`\delta K`, two brackets linear in $`\delta K`, and one bracket quadratic in
+$`\delta K`.
 
-For a symplectic vector space target a Poisson bracket is bounded by `‖ω♭⁻¹‖ ‖dF‖ ‖dG‖`
-(`TauCeti.SymplecticForm.abs_poissonBracket_le`), so the change of curvature is bounded pointwise
-by the curl of `δK` and products of target derivatives
-(`TauCeti.SymplecticForm.abs_hamiltonianCurvature_add_sub_le`). Integrating over the domain, with
-the supremum over the target inside the integral, gives the curvature allowance of a variation
-(`TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le`):
+For a symplectic vector space target a Poisson bracket is bounded by
+$`\|(\omega^\flat)^{-1}\| \, \|dF\| \, \|dG\|`
+({name}`TauCeti.SymplecticForm.abs_poissonBracket_le`), so the change of curvature is bounded
+pointwise by the curl of $`\delta K` and products of target derivatives
+({forward}`TauCeti.SymplecticForm.abs_hamiltonianCurvature_add_sub_le`). Integrating over the
+domain, with the supremum over the target inside the integral, gives the curvature allowance of a
+variation ({forward}`TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le`):
 
-`∫ sup_x |R_{K + δK} - R_K| ≤ ∫ g + ‖ω♭⁻¹‖ (2A + B) ∫ h`,
+$`\int \sup_x |R_{K + \delta K} - R_K| \le \int g + \|(\omega^\flat)^{-1}\| (2A + B) \int h`,
 
-where `g(z)` bounds the curl of `δK` at `z`, `h(z)` its target derivative at `z`, `B` bounds `h`,
-and `A` bounds the target derivative of `K`. The background brackets `{K_s, δK_t}` and
-`{δK_s, K_t}` cost `‖ω♭⁻¹‖ A ∫ h` each, and the quadratic bracket `{δK_s, δK_t}` costs the
-supremum `B` of the target derivative of `δK` times its integral. So for a control `e` of the
-variation dominating `∫ g`, `∫ h` and `B`, the change is at most
-`(1 + 2 ‖ω♭⁻¹‖ A) e + ‖ω♭⁻¹‖ e²`
-(`TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le_of_le`). Only
-integrals over the domain enter linearly, so the bound does not grow with the length of
-cylindrical ends or necks on which the variation is small in `L¹`.
+where $`g(z)` bounds the curl of $`\delta K` at $`z`, $`h(z)` its target derivative at $`z`, $`B`
+bounds $`h`, and $`A` bounds the target derivative of $`K`. The background brackets
+$`\{K_s, \delta K_t\}` and $`\{\delta K_s, K_t\}` cost $`\|(\omega^\flat)^{-1}\| A \int h` each, and
+the quadratic bracket $`\{\delta K_s, \delta K_t\}` costs the supremum $`B` of the target derivative
+of $`\delta K` times its integral. So for a control $`e` of the variation dominating $`\int g`,
+$`\int h` and $`B`, the change is at most
+$`(1 + 2 \|(\omega^\flat)^{-1}\| A) e + \|(\omega^\flat)^{-1}\| e^2`
+({forward}`TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le_of_le`). Only
+integrals over the domain enter linearly, so the bound does not grow with the length of cylindrical
+ends or necks on which the variation is small in $`L^1`.
 
 The bound for the variation is uniform over all maps into the target, since the supremum over
 the target is taken inside the integral. It needs no measurability of the integrand: the lower
@@ -46,19 +53,19 @@ Lebesgue integral of the supremum is estimated directly.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_add`,
-  `TauCeti.SymplecticForm.hamiltonianCurvature_add`: the curvature of `K + δK`, for manifold and
-  vector space targets.
-* `TauCeti.SymplecticForm.abs_hamiltonianCurvature_add_sub_le`: the pointwise bound on the change
-  of curvature.
-* `TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le`: the integrated
-  bound, with the supremum over the target inside the integral.
-* `TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le_of_le`: the
-  allowance `C₁ e + C₂ e²` for a control `e` of the variation.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_add`,
+  {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_add`: the curvature of $`K + \delta K`, for
+  manifold and vector space targets.
+* {forward}`TauCeti.SymplecticForm.abs_hamiltonianCurvature_add_sub_le`: the pointwise bound on the
+  change of curvature.
+* {forward}`TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le`: the
+  integrated bound, with the supremum over the target inside the integral.
+* {forward}`TauCeti.SymplecticForm.lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le_of_le`: the
+  allowance $`C_1 e + C_2 e^2` for a control $`e` of the variation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 8.1,
   on the curvature of Hamiltonian perturbations and the resulting energy bounds.
 -/
 
@@ -75,14 +82,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **The curvature of a varied perturbation.** For a smooth two-form on a manifold, the curvature
-of the sum `K + δK` of two Hamiltonian one-forms `K = K_s ds + K_t dt` and
-`δK = δK_s ds + δK_t dt` is
+/-- *The curvature of a varied perturbation.* For a smooth two-form on a manifold, the curvature
+of the sum $`K + \delta K` of two Hamiltonian one-forms $`K = K_s ds + K_t dt` and
+$`\delta K = \delta K_s ds + \delta K_t dt` is
 
-`R_{K + δK} = R_K + R_{δK} - {K_s, δK_t} - {δK_s, K_t}`.
+$`R_{K + \delta K} = R_K + R_{\delta K} - \{K_s, \delta K_t\} - \{\delta K_s, K_t\}`.
 
-The components are assumed differentiable in the domain variable at `z` and in the target
-variable at `x`. -/
+The components are assumed differentiable in the domain variable at {lean}`z` and in the target
+variable at {lean}`x`. -/
 theorem hamiltonianCurvature_add (ω : SmoothTwoForm I M) {Ks Kt δs δt : ℝ × ℝ → M → ℝ}
     {z : ℝ × ℝ} {x : M}
     (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z) (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z)
@@ -108,13 +115,14 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ks Kt δs δt : ℝ × ℝ → V → ℝ}
 
-/-- **The curvature of a varied perturbation.** For a symplectic vector space, the curvature of
-the sum `K + δK` of two Hamiltonian one-forms `K = K_s ds + K_t dt` and `δK = δK_s ds + δK_t dt` is
+/-- *The curvature of a varied perturbation.* For a symplectic vector space, the curvature of the
+sum $`K + \delta K` of two Hamiltonian one-forms $`K = K_s ds + K_t dt` and
+$`\delta K = \delta K_s ds + \delta K_t dt` is
 
-`R_{K + δK} = R_K + R_{δK} - {K_s, δK_t} - {δK_s, K_t}`.
+$`R_{K + \delta K} = R_K + R_{\delta K} - \{K_s, \delta K_t\} - \{\delta K_s, K_t\}`.
 
-The components are assumed differentiable in the domain variable at `z` and in the target
-variable at `x`. -/
+The components are assumed differentiable in the domain variable at {lean}`z` and in the target
+variable at {lean}`x`. -/
 theorem hamiltonianCurvature_add (ω : SymplecticForm V) {z : ℝ × ℝ} {x : V}
     (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z) (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z)
     (hδs : DifferentiableAt ℝ (fun w ↦ δs w x) z) (hδt : DifferentiableAt ℝ (fun w ↦ δt w x) z)
@@ -127,10 +135,11 @@ theorem hamiltonianCurvature_add (ω : SymplecticForm V) {z : ℝ × ℝ} {x : V
     ω.constSmooth.hamiltonianCurvature_add hKs hKt hδs hδt hKs'.mdifferentiableAt
       hKt'.mdifferentiableAt hδs'.mdifferentiableAt hδt'.mdifferentiableAt
 
-/-- **Pointwise bound on the change of curvature.** For a symplectic vector space, the curvature
-of `K + δK` differs from that of `K` by at most the curl `|∂_s δK_t - ∂_t δK_s|` of the variation
-plus the three brackets `{K_s, δK_t}`, `{δK_s, K_t}` and `{δK_s, δK_t}`, each bounded by
-`‖ω♭⁻¹‖` times the product of the target derivatives. -/
+/-- *Pointwise bound on the change of curvature.* For a symplectic vector space, the curvature of
+$`K + \delta K` differs from that of $`K` by at most the curl
+$`|\partial_s \delta K_t - \partial_t \delta K_s|` of the variation plus the three brackets
+$`\{K_s, \delta K_t\}`, $`\{\delta K_s, K_t\}` and $`\{\delta K_s, \delta K_t\}`, each bounded by
+$`\|(\omega^\flat)^{-1}\|` times the product of the target derivatives. -/
 theorem abs_hamiltonianCurvature_add_sub_le (ω : SymplecticForm V) {z : ℝ × ℝ} {x : V}
     (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z) (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z)
     (hδs : DifferentiableAt ℝ (fun w ↦ δs w x) z) (hδt : DifferentiableAt ℝ (fun w ↦ δt w x) z)
@@ -161,9 +170,9 @@ theorem abs_hamiltonianCurvature_add_sub_le (ω : SymplecticForm V) {z : ℝ × 
           add_le_add_left (abs_sub _ _) _) _
     _ ≤ _ := by gcongr <;> exact ω.abs_poissonBracket_le _ _ _
 
-/-- The pointwise bound of `abs_hamiltonianCurvature_add_sub_le` in terms of a bound `g z` on the
-curl of the variation, a bound `A` on the target derivatives of `K` and a bound `h z ≤ B` on the
-target derivatives of `δK` at the domain point `z`. -/
+/-- The pointwise bound of {name}`abs_hamiltonianCurvature_add_sub_le` in terms of a bound $`g(z)`
+on the curl of the variation, a bound {lean}`A` on the target derivatives of $`K` and a bound
+$`h z \le B` on the target derivatives of $`\delta K` at the domain point {lean}`z`. -/
 private theorem enorm_hamiltonianCurvature_add_sub_le (ω : SymplecticForm V) {z : ℝ × ℝ} {x : V}
     (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z) (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z)
     (hδs : DifferentiableAt ℝ (fun w ↦ δs w x) z) (hδt : DifferentiableAt ℝ (fun w ↦ δt w x) z)
@@ -201,15 +210,16 @@ private theorem enorm_hamiltonianCurvature_add_sub_le (ω : SymplecticForm V) {z
         exact hht.trans hB
     _ = g + c * (2 * A + B) * h := by ring
 
-/-- **The integrated curvature allowance of a variation.** For a symplectic vector space, let
-`δK = δK_s ds + δK_t dt` vary the Hamiltonian one-form `K = K_s ds + K_t dt`, all components
-differentiable in the domain and in the target. Suppose that `g z` bounds the curl
-`|∂_s δK_t - ∂_t δK_s|` at the domain point `z`, `A` bounds the target derivatives of `K`, and
-`h z` bounds the target derivatives of `δK` at `z`, with `h ≤ B`. Then
+/-- *The integrated curvature allowance of a variation.* For a symplectic vector space, let
+$`\delta K = \delta K_s ds + \delta K_t dt` vary the Hamiltonian one-form $`K = K_s ds + K_t dt`,
+all components differentiable in the domain and in the target. Suppose that $`g(z)` bounds the curl
+$`|\partial_s \delta K_t - \partial_t \delta K_s|` at the domain point $`z`, {lean}`A` bounds the
+target derivatives of $`K`, and $`h(z)` bounds the target derivatives of $`\delta K` at $`z`, with
+$`h \le B`. Then
 
-`∫ sup_x |R_{K + δK} - R_K| ≤ ∫ g + ‖ω♭⁻¹‖ (2A + B) ∫ h`,
+$`\int \sup_x |R_{K + \delta K} - R_K| \le \int g + \|(\omega^\flat)^{-1}\| (2A + B) \int h`,
 
-with the supremum over the target inside the integral. Only `h` needs to be measurable. -/
+with the supremum over the target inside the integral. Only {lean}`h` needs to be measurable. -/
 theorem lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le (ω : SymplecticForm V)
     {μ : Measure (ℝ × ℝ)}
     (hKs : ∀ z x, DifferentiableAt ℝ (fun w ↦ Ks w x) z)
@@ -239,14 +249,15 @@ theorem lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le (ω : SymplecticFor
     _ = ∫⁻ z, g z ∂μ + C * ∫⁻ z, h z ∂μ := by
         rw [lintegral_add_right' _ (hh.const_mul C), lintegral_const_mul'' C hh]
 
-/-- **The curvature allowance `C₁ e + C₂ e²`.** In the setting of
-`lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le`, if a control `e` of the variation
-dominates the integral of the curl bound `g`, the integral of the target derivative bound `h` and
-its supremum `B`, then
+/-- *The curvature allowance $`C_1 e + C_2 e^2`.* In the setting of
+{name}`lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le`, if a control {lean}`e` of the
+variation dominates the integral of the curl bound {lean}`g`, the integral of the target derivative
+bound {lean}`h` and its supremum {lean}`B`, then
 
-`∫ sup_x |R_{K + δK} - R_K| ≤ (1 + 2 ‖ω♭⁻¹‖ A) e + ‖ω♭⁻¹‖ e²`.
+$`\int \sup_x |R_{K + \delta K} - R_K| \le (1 + 2 \|(\omega^\flat)^{-1}\| A) e + \|(\omega^\flat)^{-1}\| e^2`.
 
-The quadratic term comes from the bracket `{δK_s, δK_t}` of the variation with itself. -/
+The quadratic term comes from the bracket $`\{\delta K_s, \delta K_t\}` of the variation with
+itself. -/
 theorem lintegral_iSup_enorm_hamiltonianCurvature_add_sub_le_of_le (ω : SymplecticForm V)
     {μ : Measure (ℝ × ℝ)}
     (hKs : ∀ z x, DifferentiableAt ℝ (fun w ↦ Ks w x) z)

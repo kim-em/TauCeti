@@ -8,63 +8,74 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PeriodGroup
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
 public import TauCeti.RingTheory.NovikovSeries.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing quantum and Floer coefficients
 
-Quantum coefficients use the area period `ω`, whereas Floer coefficients use the negative
-area period. The comparison sends a class `A` to the negative of its image in the chosen
-Floer class group: `q^A ↦ e^(-q A)`. This preserves periods, so it extends to a continuous
+Quantum coefficients use the area period $`\omega`, whereas Floer coefficients use the negative
+area period. The comparison sends a class $`A` to the negative of its image in the chosen
+Floer class group: $`q^A \mapsto e^{-q A}`. This preserves periods, so it extends to a continuous
 unital homomorphism of the completed rings. Its coefficients are finite sums even if the
 class-group map has infinite kernel or area has dense image.
 
-We allow any class-group homomorphism preserving area. If it also preserves a Chern map,
-the comparison negates Chern number on homogeneous supports. Thus raw Floer coefficient
-degree `2 c₁` becomes quantum coefficient degree after cochain regrading. On homogeneous pieces
-(`TauCeti.NovikovSeries.gradeBy`): the comparison sends quantum series of degree `k`, where `q^A`
-has degree `2 c(A)`, to Floer series of raw degree `-k`
-(`coefficientComparison_mem_gradeBy_two_smul`, and `periodGroupComparison_mem_gradeBy_degree`
-for the joint-period quotient with its degree `PeriodGroup.degree`), which is cochain coefficient
-degree `k`. For an injective class map it also reflects degrees
-(`coefficientComparison_mem_gradeBy_iff`).
+We allow any class-group homomorphism preserving area. If it also preserves a Chern map, the
+comparison negates Chern number on homogeneous supports. Thus raw Floer coefficient degree $`2 c_1`
+becomes quantum coefficient degree after cochain regrading. On homogeneous pieces
+({name}`TauCeti.NovikovSeries.gradeBy`): the comparison sends quantum series of degree $`k`, where
+$`q^A` has degree $`2 c(A)`, to Floer series of raw degree $`-k`
+({forward (full := TauCeti.Floer.coefficientComparison_mem_gradeBy_two_smul)}`coefficientComparison_mem_gradeBy_two_smul`,
+and
+{forward (full := TauCeti.Floer.periodGroupComparison_mem_gradeBy_degree)}`periodGroupComparison_mem_gradeBy_degree`
+for the joint-period quotient with its degree
+{name (full := TauCeti.Floer.PeriodGroup.degree)}`PeriodGroup.degree`), which is cochain coefficient
+degree $`k`. For an injective class map it also reflects degrees
+({forward (full := TauCeti.Floer.coefficientComparison_mem_gradeBy_iff)}`coefficientComparison_mem_gradeBy_iff`).
 
 For a quotient by any subgroup of the joint area/Chern kernel, use the descended area and Chern
-homomorphisms.
-`periodGroupComparison` specializes to the quotient by the entire joint kernel. In that case
-two monomials with the same nonzero coefficient become equal exactly when their areas and
-Chern numbers agree. No individual quantum invariant is assumed to descend without summation.
-If the target class group is trivial, the comparison sends a series to the sum of all of its
-coefficients (`coeff_zero_coefficientComparison_of_subsingleton`).
+homomorphisms. {forward (full := TauCeti.Floer.periodGroupComparison)}`periodGroupComparison`
+specializes to the quotient by the entire joint kernel. In that case two monomials with the same
+nonzero coefficient become equal exactly when their areas and Chern numbers agree. No individual
+quantum invariant is assumed to descend without summation. If the target class group is trivial, the
+comparison sends a series to the sum of all of its coefficients
+({forward (full := TauCeti.Floer.coeff_zero_coefficientComparison_of_subsingleton)}`coeff_zero_coefficientComparison_of_subsingleton`).
 
-The same pushforward compares Novikov series with coefficients in a graded module `V`, such as
-the state module `V ⊗̂ Λ_ω` of quantum cohomology with `V` the cohomology of the target, with
-their Floer counterparts. In quantum cohomology `q^A v` has degree `deg v + 2 c₁(A)`. In the
-cochain grading `C^k = CF_(n-k)` the monomial `e^γ v` has degree `deg v - 2 c₁(γ)`, since the raw
-degree `2 c₁(γ)` of `e^γ` enters `n - μ` with the opposite sign. So `q^A v ↦ e^(-q A) v`
-preserves the total degree (`TauCeti.Floer.map_neg_mem_gradeByCoeff`), whereas `q^A v ↦ e^(q A) v`
-would change it by `-4 c₁(A)` (`TauCeti.Floer.single_mem_gradeByCoeff_add_iff`).
+The same pushforward compares Novikov series with coefficients in a graded module $`V`, such as the
+state module $`V \hat{\otimes} \Lambda_\omega` of quantum cohomology with $`V` the cohomology of the
+target, with their Floer counterparts. In quantum cohomology $`q^A v` has degree
+$`\deg v + 2 c_1(A)`. In the cochain grading $`C^k = CF_{n-k}` the monomial $`e^{\gamma} v` has
+degree $`\deg v - 2 c_1(\gamma)`, since the raw degree $`2 c_1(\gamma)` of $`e^{\gamma}` enters
+$`n - \mu` with the opposite sign. So $`q^A v \mapsto e^{-q A} v` preserves the total degree
+({forward}`TauCeti.Floer.map_neg_mem_gradeByCoeff`), whereas $`q^A v \mapsto e^{q A} v` would change
+it by $`-4 c_1(A)` ({forward}`TauCeti.Floer.single_mem_gradeByCoeff_add_iff`).
 
 This pushforward also carries the small quantum product, the product of a Novikov series of
-three-point forms through the Poincaré pairing (`TauCeti.NovikovSeries.trilinearProduct`), to the
-product over the Floer Novikov ring of the compared series of forms: this is
-`TauCeti.NovikovSeries.map_trilinearProduct` for `φ = -q`, with the period rescaling
-`⟨1, one_pos, period_rescale_neg hω⟩`. So the quantum ring with its coefficients changed by
-`q^A ↦ e^(-q A)` is again the product of a Novikov series of forms, now over the Floer Novikov
-ring.
+three-point forms through the Poincaré pairing
+({name (scope := "TauCeti.RingTheory.NovikovSeries.TrilinearProduct")}`TauCeti.NovikovSeries.trilinearProduct`),
+to the product over the Floer Novikov ring of the compared series of forms: this is
+{name (scope := "TauCeti.RingTheory.NovikovSeries.TrilinearProduct")}`TauCeti.NovikovSeries.map_trilinearProduct`
+for $`\varphi = -q`, with the period rescaling the triple of $`1`, {name}`one_pos` and
+{name}`TauCeti.NovikovSeries.period_rescale_neg` applied to hω. So the quantum ring with its
+coefficients changed by $`q^A \mapsto e^{-q A}` is again the product of a Novikov series of forms,
+now over the Floer Novikov ring.
 
-For a class `A` of positive area the comparison sends the quantum geometric series
-`∑ₖ r q^(k A)` to the Floer geometric series `∑ₖ r e^(-k q A)`
-(`coefficientComparison_geometric`), whose terms have valuations `k ω(A)` tending to infinity.
-This is why the Floer valuation is `-Ω`: the quantum corrections in the multiples of a class of
-positive area land in the Floer Novikov ring.
+For a class $`A` of positive area the comparison sends the quantum geometric series
+$`\sum_k r q^{k A}` to the Floer geometric series $`\sum_k r e^{-k q A}`
+({forward (full := TauCeti.Floer.coefficientComparison_geometric)}`coefficientComparison_geometric`),
+whose terms have valuations $`k \omega(A)` tending to infinity. This is why the Floer valuation is
+$`-\Omega`: the quantum corrections in the multiples of a class of positive area land in the Floer
+Novikov ring.
 
-The construction reuses `NovikovSeries.mapRingHom`; no augmentation at `q = 1` is involved.
+The construction reuses {name (full := TauCeti.NovikovSeries.mapRingHom)}`NovikovSeries.mapRingHom`;
+no augmentation at $`q = 1` is involved.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the Novikov
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the Novikov
   coefficient conventions in the chapter on quantum cohomology.
 -/
 
@@ -87,8 +98,8 @@ section Semiring
 
 variable [Semiring R] (q : S →+ Γ) (hω : ∀ A, Ω (q A) = ω A)
 
-/-- The completed coefficient comparison `q^A ↦ e^(-q A)`, with source period `ω` and
-target period `-Ω`. Area preservation makes it a unital ring homomorphism. -/
+/-- The completed coefficient comparison $`q^A \mapsto e^{-q A}`, with source period {lean}`ω` and
+target period $`-\Omega`. Area preservation makes it a unital ring homomorphism. -/
 def coefficientComparison : NovikovSeries R S ω →+* NovikovSeries R Γ (-Ω) :=
   mapRingHom (RingHom.id R) (-q) ⟨1, one_pos, period_rescale_neg hω⟩
 
@@ -117,10 +128,10 @@ theorem coeff_coefficientComparison (a : NovikovSeries R S ω) (γ : Γ) :
   · intro A hA
     exact ((Set.Finite.mem_toFinset _).1 hA).2
 
-/-- **Over a trivial target class group the comparison is the total count.** The comparison
-sends `∑_A N_A q^A` to `∑_A N_A`, a finite sum by
-`TauCeti.NovikovSeries.finite_support_iff_bddAbove_image`, since every class has zero area:
-`ω A = Ω (q A) = 0`. -/
+/-- *Over a trivial target class group the comparison is the total count.* The comparison
+sends $`\sum_A N_A q^A` to $`\sum_A N_A`, a finite sum by
+{name}`TauCeti.NovikovSeries.finite_support_iff_bddAbove_image`, since every class has zero area:
+$`\omega(A) = \Omega(q(A)) = 0`. -/
 theorem coeff_zero_coefficientComparison_of_subsingleton [Subsingleton Γ]
     (a : NovikovSeries R S ω) :
     (coefficientComparison q hω a).coeff 0 = ∑ᶠ A, a.coeff A := by
@@ -145,7 +156,7 @@ theorem coefficientComparison_surjective (hq : Function.Surjective q) :
   exact ⟨a, (coefficientComparison_apply q hω a).trans ha⟩
 
 /-- An injective map of class groups gives an injective comparison: the coefficient of the
-comparison at `-q A` is the coefficient at `A`. -/
+comparison at $`-q(A)` is the coefficient at $`A`. -/
 theorem coefficientComparison_injective (hq : Function.Injective q) :
     Function.Injective (coefficientComparison (R := R) q hω) := fun a b hab =>
   map_injective (RingHom.id R : R →+ R) (-q) ⟨1, one_pos, period_rescale_neg hω⟩
@@ -162,9 +173,9 @@ theorem chern_support_coefficientComparison (c : S →+ ℤ) (c' : Γ →+ ℤ)
   obtain ⟨A, hA, rfl⟩ := support_coefficientComparison_subset q hω a hγ
   simp [hc A, ha A hA]
 
-/-- **The comparison preserves homogeneous pieces.** If a degree `f'` on the Floer classes takes
-the value `f A` at the image `-q A` of each class `A`, the comparison sends quantum series of
-degree `i` for `f` to Floer series of degree `i` for `f'`. -/
+/-- *The comparison preserves homogeneous pieces.* If a degree {lean}`f'` on the Floer classes takes
+the value $`f(A)` at the image $`-q(A)` of each class $`A`, the comparison sends quantum series of
+degree {lean}`i` for {lean}`f` to Floer series of degree {lean}`i` for {lean}`f'`. -/
 theorem coefficientComparison_mem_gradeBy {ι : Type*} {f : S → ι} {f' : Γ → ι}
     (hf : ∀ A, f' (-q A) = f A) {i : ι} {a : NovikovSeries R S ω}
     (ha : a ∈ gradeBy R ω f i) : coefficientComparison q hω a ∈ gradeBy R (-Ω) f' i := by
@@ -179,11 +190,11 @@ theorem coefficientComparison_mem_gradeBy_iff (hq : Function.Injective q) {ι : 
   exact map_mem_gradeBy_iff _ (-q) _ Function.injective_id
     (fun _ _ h => hq (neg_injective h)) hf
 
-/-- **Quantum degree becomes raw Floer degree with the opposite sign.** If the Chern maps agree
-under the class map, the comparison sends quantum series of degree `k`, where `q^A` has degree
-`2 c(A)`, to Floer series of raw degree `-k`, where `e^γ` has degree `2 c'(γ)`. In the cochain
-grading `C^k = CF_(n-k)` a coefficient of raw degree `-k` raises the cochain degree by `k`, so the
-comparison preserves degrees for the quantum and the cochain gradings. -/
+/-- *Quantum degree becomes raw Floer degree with the opposite sign.* If the Chern maps agree under
+the class map, the comparison sends quantum series of degree {lean}`k`, where $`q^A` has degree
+$`2 c(A)`, to Floer series of raw degree $`-k`, where $`e^{\gamma}` has degree $`2 c'(\gamma)`. In
+the cochain grading $`C^k = CF_{n-k}` a coefficient of raw degree $`-k` raises the cochain degree by
+{lean}`k`, so the comparison preserves degrees for the quantum and the cochain gradings. -/
 theorem coefficientComparison_mem_gradeBy_two_smul (c : S →+ ℤ) (c' : Γ →+ ℤ)
     (hc : ∀ A, c' (q A) = c A) {k : ℤ} {a : NovikovSeries R S ω}
     (ha : a ∈ gradeBy R ω (2 • c : S →+ ℤ) k) :
@@ -196,13 +207,14 @@ section GradedCoefficients
 
 variable {V : Type*} [AddCommMonoid V] [Module R V] {d : S → ℤ} {d' : Γ →+ ℤ}
 
-/-- **The comparison preserves the total degree.** Let `V` be graded by `𝒱`, for instance the
-cohomology of the target, and let `d'` be a degree on `Γ` with `d' (q A) = d A`, for instance
-twice the first Chern number. A Novikov series with coefficients in `V` of quantum degree `D`,
-whose coefficient at `q^A` has degree `D - d A`, goes under `q^A v ↦ e^(-q A) v` to a series of
-cochain degree `D`, whose coefficient at `e^γ` has degree `D + d' γ`: the raw degree `d' γ` of
-`e^γ` enters the cochain degree `n - μ` with the opposite sign. For `V = R` the map is
-`TauCeti.Floer.coefficientComparison` (`TauCeti.Floer.coefficientComparison_apply`). -/
+/-- *The comparison preserves the total degree.* Let {lean}`V` be graded by {lean}`𝒱`, for instance
+the cohomology of the target, and let {lean}`d'` be a degree on {lean}`Γ` with
+{lean}`∀ A, d' (q A) = d A`, for instance twice the first Chern number. A Novikov series with
+coefficients in {lean}`V` of quantum degree {lean}`D`, whose coefficient at $`q^A` has degree
+$`D - d(A)`, goes under $`q^A v \mapsto e^{-q A} v` to a series of cochain degree {lean}`D`, whose
+coefficient at $`e^{\gamma}` has degree $`D + d' \gamma`: the raw degree $`d' \gamma` of
+$`e^{\gamma}` enters the cochain degree $`n - \mu` with the opposite sign. For $`V = R` the map is
+{name}`TauCeti.Floer.coefficientComparison` ({name}`TauCeti.Floer.coefficientComparison_apply`). -/
 theorem map_neg_mem_gradeByCoeff (hd : ∀ A, d' (q A) = d A) {𝒱 : ℤ → Submodule R V} {D : ℤ}
     {v : NovikovSeries V S ω} (hv : v ∈ NovikovSeries.gradeByCoeff ω 𝒱 d D) :
     map (AddMonoidHom.id V) (-q) ⟨1, one_pos, period_rescale_neg hω⟩ v ∈
@@ -210,11 +222,11 @@ theorem map_neg_mem_gradeByCoeff (hd : ∀ A, d' (q A) = d A) {𝒱 : ℤ → Su
   map_mem_gradeByCoeff (fun _ _ hv => hv) _ (fun A => by simp [hd]) hv
 
 open Function in
-/-- **The opposite comparison reverses the degree.** In the cochain grading, where `e^γ` has
-degree `-δ γ`, a monomial `e^γ v` with `v ≠ 0` of degree `j` has degree `j - δ γ`. For pairwise
-disjoint pieces `𝒱` this is `j + δ γ` only when `δ γ = 0`. So under `q^A v ↦ e^(q A) v`, with
-`δ (q A) = d A`, the image of `q^A v`, of quantum degree `j + d A`, would have that degree only
-when `d A = 0`. -/
+/-- *The opposite comparison reverses the degree.* In the cochain grading, where $`e^{\gamma}` has
+degree $`-\delta \gamma`, a monomial $`e^{\gamma} v` with $`v \ne 0` of degree {lean}`j` has degree
+{lean}`j - δ γ`. For pairwise disjoint pieces {lean}`𝒱` this is {lean}`j + δ γ` only when
+{lean}`δ γ = 0`. So under $`q^A v \mapsto e^{q A} v`, with $`\delta(q(A)) = d(A)`, the image of
+$`q^A v`, of quantum degree $`j + d(A)`, would have that degree only when $`d(A) = 0`. -/
 theorem single_mem_gradeByCoeff_add_iff {δ : Γ → ℤ} {N : Γ →+ ℝ} {𝒱 : ℤ → Submodule R V}
     (h𝒱 : Pairwise (Disjoint on 𝒱)) {j : ℤ} {v : V} (hv : v ∈ 𝒱 j) (hv₀ : v ≠ 0) (γ : Γ) :
     (single γ v : NovikovSeries V Γ N) ∈
@@ -254,10 +266,10 @@ section Geometric
 variable [AddGroup S] [AddCommGroup Γ] {ω : S →+ ℝ} {Ω : Γ →+ ℝ} [Semiring R] (q : S →+ Γ)
   (hω : ∀ A, Ω (q A) = ω A)
 
-/-- **The comparison of a geometric series.** A class `A` of positive area gives the quantum
-geometric series `∑ₖ r q^(k A)`, and the comparison sends it to the Floer geometric series
-`∑ₖ r e^(-k q A)`, whose exponent `-q A` has positive valuation `ω A`. So the quantum corrections
-in the multiples of a class of positive area land in the Floer Novikov ring. -/
+/-- *The comparison of a geometric series.* A class {lean}`A` of positive area gives the quantum
+geometric series $`\sum_k r q^{k A}`, and the comparison sends it to the Floer geometric series
+$`\sum_k r e^{-k q A}`, whose exponent {lean}`-q A` has positive valuation {lean}`ω A`. So the
+quantum corrections in the multiples of a class of positive area land in the Floer Novikov ring. -/
 @[simp]
 theorem coefficientComparison_geometric {A : S} (hA : 0 < ω A) (r : R) :
     coefficientComparison q hω (geometric ω hA r) =
@@ -272,7 +284,7 @@ section PeriodGroup
 variable [AddCommGroup S] (ω : S →+ ℝ) (c : S →+ ℤ)
 
 /-- Descent from a common class group to the Floer joint-period quotient, with the sign
-change `q^A ↦ e^(-[A])` and finite summation of all coefficients having that image. -/
+change $`q^A \mapsto e^{-[A]}` and finite summation of all coefficients having that image. -/
 def periodGroupComparison [Semiring R] :
     NovikovSeries R S ω →+* NovikovSeries R (PeriodGroup ω c) (-PeriodGroup.area ω c) :=
   coefficientComparison (QuotientAddGroup.mk' (ω.prod c).ker) (PeriodGroup.area_mk ω c)
@@ -285,7 +297,7 @@ theorem periodGroupComparison_apply [Semiring R] (a : NovikovSeries R S ω) :
         (PeriodGroup.area_mk ω c) a :=
   (rfl)
 
-/-- The joint-period comparison sends `q^A` to `e^(-[A])`. -/
+/-- The joint-period comparison sends $`q^A` to $`e^{-[A]}`. -/
 @[simp]
 theorem periodGroupComparison_single [Semiring R] (A : S) (r : R) :
     periodGroupComparison ω c (single A r) = single (-(A : PeriodGroup ω c)) r :=
@@ -311,9 +323,11 @@ theorem periodGroupComparison_bijective [Semiring R] (h : Disjoint ω.ker c.ker)
     Function.Bijective (periodGroupComparison (R := R) ω c) :=
   ⟨periodGroupComparison_injective ω c h, periodGroupComparison_surjective ω c⟩
 
-/-- **The joint-period comparison negates degrees.** It sends quantum series of degree `k`, where
-`q^A` has degree `2 c(A)`, to Floer series of raw degree `-k`, where `e^γ` has degree
-`PeriodGroup.degree ω c γ = 2 c(γ)`; that is, of cochain coefficient degree `k`. -/
+/-- *The joint-period comparison negates degrees.* It sends quantum series of degree {lean}`k`,
+where $`q^A` has degree $`2 c(A)`, to Floer series of raw degree $`-k`, where $`e^{\gamma}` has
+degree the value at $`\gamma` of
+{name (full := TauCeti.Floer.PeriodGroup.degree)}`PeriodGroup.degree` {lean}`ω` {lean}`c`, which is
+$`2 c(\gamma)`; that is, of cochain coefficient degree {lean}`k`. -/
 theorem periodGroupComparison_mem_gradeBy_degree [Semiring R] {k : ℤ} {a : NovikovSeries R S ω}
     (ha : a ∈ gradeBy R ω (2 • c : S →+ ℤ) k) :
     periodGroupComparison ω c a ∈

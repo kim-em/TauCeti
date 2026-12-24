@@ -7,49 +7,58 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.ClosedRange
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Cokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the associativity family pre-glued at an end is onto
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. Its input ends are charted by `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))` and its output end by the
-positive end chart `φ'_∞`. Let `u` solve the Floer equation of `K_τ` on the ends and converge
-there to orbits, and let `v` be a Floer cylinder breaking off one end at the orbit `x`. Gluing the
-broken configuration starts from the map `w_R` pre-glued at that end:
-`TauCeti.Floer.preglueEnd ∞ x u v R` at the output end and
-`TauCeti.Floer.preglueAffineEnd c_i a_i 0 x u v R` at the input end `i`. The Newton iteration that
-corrects `w_R` to a solution needs the realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized
-Floer operator of `K_τ` along `w_R` on the sphere minus the centers, for the weight
-`TauCeti.Floer.movingEndsWeight`, to be onto. This file proves that it is, for long necks, when
-`u` and `v` are regular and the end orbits of `w_R` are nondegenerate.
+The associativity family $`K_{\tau}`, the {name}`TauCeti.Floer.associativityPerturbation` of $`H`,
+$`\mathrm{Hout}`, $`G`, $`G'`, $`L` and $`\tau`, lives on spheres with three input ends at the
+moving punctures $`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. Its input ends are charted by
+$`\psi_i = \operatorname{realChart}(z \mapsto c_i + a_i \varphi_0(z))` and its output end by the
+positive end chart $`\varphi'_{\infty}`. Let $`u` solve the Floer equation of $`K_{\tau}` on the
+ends and converge there to orbits, and let $`v` be a Floer cylinder breaking off one end at the
+orbit $`x`. Gluing the broken configuration starts from the map $`w_R` pre-glued at that end:
+{name}`TauCeti.Floer.preglueEnd` $`(\infty, x, u, v, R)` at the output end and
+{name}`TauCeti.Floer.preglueAffineEnd` $`(c_i, a_i, 0, x, u, v, R)` at the input end $`i`. The
+Newton iteration that corrects $`w_R` to a solution needs the realization
+$`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` along $`w_R` on the
+sphere minus the centers, for the weight {name}`TauCeti.Floer.movingEndsWeight`, to be onto. This
+file proves that it is, for long necks, when $`u` and $`v` are regular and the end orbits of $`w_R`
+are nondegenerate.
 
-The cokernel of `D_{w_R}` vanishes for long necks wherever its coefficient field is essentially
-bounded, when the formal adjoints along `u` and `v` satisfy injectivity estimates
-(`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`
-and its `preglueAffineEnd` form). The coefficient field is bounded and the range closed by
-`memLp_floerConformalJetCoeff_preglueEnd_of_associativity` and
-`isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity` (and their
-`preglueAffineEnd` forms), so `D_{w_R}` is onto for every large `R`.
+The cokernel of $`D_{w_R}` vanishes for long necks wherever its coefficient field is essentially
+bounded, when the formal adjoints along $`u` and $`v` satisfy injectivity estimates
+({name (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`
+and its {name}`TauCeti.Floer.preglueAffineEnd` form). The coefficient field is bounded and the range
+closed by
+{name (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_preglueEnd_of_associativity)}`memLp_floerConformalJetCoeff_preglueEnd_of_associativity`
+and
+{name (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity)}`isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity`
+(and their {name}`TauCeti.Floer.preglueAffineEnd` forms), so $`D_{w_R}` is onto for every large
+$`R`.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`, the linearized operator along the associativity family
-pre-glued at its output end, respectively at the input end `i`, is onto for long necks:
+In the namespace {name}`TauCeti.SymplecticForm`, the linearized operator along the associativity
+family pre-glued at its output end, respectively at the input end $`i`, is onto for long necks:
 
-`eventually_surjective_floerConformalSobolevOperator_preglueEnd_of_associativity`,
-`eventually_surjective_floerConformalSobolevOperator_preglueAffineEnd_of_associativity`
+{forward (full := TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_preglueEnd_of_associativity)}`eventually_surjective_floerConformalSobolevOperator_preglueEnd_of_associativity`,
+{forward (full := TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_preglueAffineEnd_of_associativity)}`eventually_surjective_floerConformalSobolevOperator_preglueAffineEnd_of_associativity`
 
-The target is a symplectic vector space. A bound on the norm of a right inverse of `D_{w_R}` that
-is uniform in `R`, which the Newton iteration needs, is not treated here.
+The target is a symplectic vector space. A bound on the norm of a right inverse of $`D_{w_R}` that
+is uniform in $`R`, which the Newton iteration needs, is not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve and its surjectivity.
 -/
 
@@ -69,26 +78,30 @@ section Surjective
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
-/-- **The linearized operator along the associativity family pre-glued at its output end is onto
-for long necks.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C⁴` of period one,
-let `L > 4`, and let `K_τ` be the associativity family at the parameter `τ`, on the sphere minus
-the centers `c_i`, with input-end charts `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))` and output-end
-chart `φ'_∞`. Let `J` be `C³` and compatible with `ω` on the sphere minus the centers, jointly with
-the target point, equal beyond the height `2` of `ψ_i` to the `C¹` family `J_e,i(t)` and beyond the
-height `2` of `φ'_∞` to the `C²` family `J_∞(t)`. Let the Hamiltonians `H_i` and the end Hamiltonian
-`H'(t, y) = -Hout(-t, y)` of the output end have globally Lipschitz suspended vector fields. Let
-`u` be `C³` on the sphere minus the centers and solve the Floer equation of `K_τ` beyond the height
-`2` of every end, with loops converging on the input ends to orbits `x_i` of `H_i` starting at
-nondegenerate fixed points and slice defects tending to zero there, and converging in `C¹` at the
-exponential rate `κ > 0` to an orbit `x` of `H'` along the output end. Let `v` be a `C³` Floer
-cylinder for `J_∞(t)` and `H'(t) dt`, of period one in `t`, converging in `C¹` at the rate `κ` to
-`x` as `s → -∞`, and with loops converging to a nondegenerate orbit `y` of `H'` as `s → ∞` with
-slice defects tending to zero. Suppose that the formal adjoints `D^*_u` and `D^*_v` satisfy the
+/-- *The linearized operator along the associativity family pre-glued at its output end is onto for
+long necks.* Let the Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^4`
+of period one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at the parameter
+{lean}`τ`, on the sphere minus the centers $`c_i`, with input-end charts
+$`\psi_i = \operatorname{realChart}(z \mapsto c_i + a_i \varphi_0(z))` and output-end chart
+$`\varphi'_{\infty}`. Let {lean}`J` be $`C^3` and compatible with {lean}`ω` on the sphere minus the
+centers, jointly with the target point, equal beyond the height $`2` of $`\psi_i` to the $`C^1`
+family $`J_e,i(t)` and beyond the height $`2` of $`\varphi'_{\infty}` to the $`C^2` family
+$`J_{\infty}(t)`. Let the Hamiltonians $`H_i` and the end Hamiltonian
+$`H'(t, y) = -\mathrm{Hout}(-t, y)` of the output end have globally Lipschitz suspended vector
+fields. Let {lean}`u` be $`C^3` on the sphere minus the centers and solve the Floer equation of
+$`K_{\tau}` beyond the height $`2` of every end, with loops converging on the input ends to orbits
+$`x_i` of $`H_i` starting at nondegenerate fixed points and slice defects tending to zero there, and
+converging in $`C^1` at the exponential rate $`\kappa > 0` to an orbit {lean}`x` of $`H'` along the
+output end. Let {lean}`v` be a $`C^3` Floer cylinder for $`J_{\infty}(t)` and $`H'(t)\, dt`, of
+period one in $`t`, converging in $`C^1` at the rate {lean}`κ` to {lean}`x` as $`s \to -\infty`, and
+with loops converging to a nondegenerate orbit {lean}`y` of $`H'` as $`s \to \infty` with slice
+defects tending to zero. Suppose that the formal adjoints $`D^*_u` and $`D^*_v` satisfy the
 injectivity estimates of
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`.
-Then for every large gluing parameter `R` the realization `D_{w_R} : W^{1,2}_0 → L²` of the
-linearized Floer operator of `K_τ` along `w_R = preglueEnd ∞ x u v R`, on the sphere minus the
-centers for the weight `TauCeti.Floer.movingEndsWeight`, is onto. -/
+{name}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`.
+Then for every large gluing parameter $`R` the realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the
+linearized Floer operator of $`K_{\tau}` along
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)`, on the sphere minus the centers for the
+weight {name}`TauCeti.Floer.movingEndsWeight`, is onto. -/
 theorem eventually_surjective_floerConformalSobolevOperator_preglueEnd_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -230,28 +243,30 @@ theorem eventually_surjective_floerConformalSobolevOperator_preglueEnd_of_associ
   have := hcl.completeSpace_coe
   exact LinearMap.range_eq_top.1 (Submodule.orthogonal_eq_bot_iff.1 (hR hM))
 
-/-- **The linearized operator along the associativity family pre-glued at an input end is onto for
-long necks.** Let the Hamiltonians `H j`, `Hout`, `G` and `G'` be jointly `C⁴` of period one, let
-`L > 4`, and let `K_τ` be the associativity family at the parameter `τ`, on the sphere minus the
-centers `c_j`, with input-end charts `ψ_j = realChart (z ↦ c_j + a_j φ₀(z))` and output-end chart
-`φ'_∞`. Let `J` be `C³` and compatible with `ω` on the sphere minus the centers, jointly with the
-target point, equal beyond the height `2` of `ψ_j` to the `C¹` family `J_e,j(t)`, which is `C²` for
-`j = i`, and beyond the height `2` of `φ'_∞` to the `C¹` family `J_∞(t)`. Let the Hamiltonians `H_j`
-and the end Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end have globally Lipschitz
-suspended vector fields. Let `u` be `C³` on the sphere minus the centers and solve the Floer
-equation of `K_τ` beyond the height `2` of every end, with loops converging on the other input ends
-to orbits `x_j` of `H_j` and on the output end to an orbit of `H'`, all starting at nondegenerate
-fixed points, with slice defects tending to zero there, and converging in `C¹` at the exponential
-rate `κ > 0` to an orbit `x_i` of `H_i` along the end `i`. Let `v` be a `C³` Floer cylinder for
-`J_e,i(t)` and `H_i(t) dt`, of period one in `t`, converging in `C¹` at the rate `κ` to `x_i` as
-`s → -∞`, and with loops converging to a nondegenerate orbit `y` of `H_i` as `s → ∞` with slice
-defects tending to zero. Suppose that the formal adjoints `D^*_u` and `D^*_v` satisfy the
-injectivity estimates of
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_associativity`
-(the vanishing of the cokernel at an input end). Then for every large gluing parameter `R` the
-realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized Floer operator of `K_τ` along
-`w_R = preglueAffineEnd c_i a_i 0 x_i u v R`, on the sphere minus the centers for the weight
-`TauCeti.Floer.movingEndsWeight`, is onto. -/
+/-- *The linearized operator along the associativity family pre-glued at an input end is onto for
+long necks.* Let the Hamiltonians $`H(j)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^4`
+of period one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at the parameter
+{lean}`τ`, on the sphere minus the centers $`c_j`, with input-end charts
+$`\psi_j = \operatorname{realChart}(z \mapsto c_j + a_j \varphi_0(z))` and output-end chart
+$`\varphi'_{\infty}`. Let {lean}`J` be $`C^3` and compatible with {lean}`ω` on the sphere minus the
+centers, jointly with the target point, equal beyond the height $`2` of $`\psi_j` to the $`C^1`
+family $`J_e,j(t)`, which is $`C^2` for $`j = i`, and beyond the height $`2` of $`\varphi'_{\infty}`
+to the $`C^1` family $`J_{\infty}(t)`. Let the Hamiltonians $`H_j` and the end Hamiltonian
+$`H'(t, y) = -\mathrm{Hout}(-t, y)` of the output end have globally Lipschitz suspended vector
+fields. Let {lean}`u` be $`C^3` on the sphere minus the centers and solve the Floer equation of
+$`K_{\tau}` beyond the height $`2` of every end, with loops converging on the other input ends to
+orbits $`x_j` of $`H_j` and on the output end to an orbit of $`H'`, all starting at nondegenerate
+fixed points, with slice defects tending to zero there, and converging in $`C^1` at the exponential
+rate $`\kappa > 0` to an orbit $`x_i` of $`H_i` along the end {lean}`i`. Let {lean}`v` be a $`C^3`
+Floer cylinder for $`J_e,i(t)` and $`H_i(t) dt`, of period one in $`t`, converging in $`C^1` at the
+rate {lean}`κ` to $`x_i` as $`s \to -\infty`, and with loops converging to a nondegenerate orbit
+{lean}`y` of $`H_i` as $`s \to \infty` with slice defects tending to zero. Suppose that the formal
+adjoints $`D^*_u` and $`D^*_v` satisfy the injectivity estimates of
+{name}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_associativity`
+(the vanishing of the cokernel at an input end). Then for every large gluing parameter $`R` the
+realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` along
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x_i, u, v, R)`, on the sphere minus the centers
+for the weight {name}`TauCeti.Floer.movingEndsWeight`, is onto. -/
 theorem eventually_surjective_floerConformalSobolevOperator_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i))) (hHout : Periodic Hout 1)

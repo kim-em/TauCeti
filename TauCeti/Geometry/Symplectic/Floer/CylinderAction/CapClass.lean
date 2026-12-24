@@ -12,62 +12,71 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Topology.Homotopy.CylinderLoops.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a Floer cylinder at cap classes of its asymptotic loops
 
-Let `u : ℝ × ℝ → M` be a smooth map of period one in its second coordinate into a closed manifold,
-whose loops `t ↦ u(s, t)` converge to loops `γ₀` as `s → -∞` and `γ₁` as `s → ∞`, in `C¹` through
-charts as the loops of a finite-energy Floer cylinder converge at nondegenerate orbits. Its loops
-sweep out a free homotopy of loops from `γ₁` to `γ₀` (`TauCeti.cylinderLoopHomotopy`), along which
-cap classes `κ₁` of `γ₁` lift to cap classes of `γ₀`
-(`TauCeti.Floer.SphericalCapClass.transportAlong`). The differentials and continuation maps of
-capped Floer theory count Floer cylinders in the class `κ₁ ⊔_u -ᵥ κ₀` of the period group relative
-to cap classes `κ₁`, `κ₀` of the two ends, where `κ₁ ⊔_u` is the lift of `κ₁` along `u`. This file
-writes the energy identity of a Floer cylinder in these terms, using the area of the lifted cap
-class (`TauCeti.Floer.SphericalCapClass.tendsto_rectangleIntegral_area_transportAlong_sub_area`).
+Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a smooth map of period one in its second coordinate
+into a closed manifold, whose loops $`t \mapsto u(s, t)` converge to loops $`\gamma_0` as
+$`s \to -\infty` and $`\gamma_1` as $`s \to \infty`, in $`C^1` through charts as the loops of a
+finite-energy Floer cylinder converge at nondegenerate orbits. Its loops sweep out a free homotopy
+of loops from $`\gamma_1` to $`\gamma_0` ({name}`TauCeti.cylinderLoopHomotopy`), along which cap
+classes $`\kappa_1` of $`\gamma_1` lift to cap classes of $`\gamma_0`
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong`). The differentials and continuation maps of
+capped Floer theory count Floer cylinders in the class $`\kappa_1 \sqcup_u -_v \kappa_0` of the
+period group relative to cap classes $`\kappa_1`, $`\kappa_0` of the two ends, where
+$`\kappa_1 \sqcup_u` is the lift of $`\kappa_1` along $`u`. This file writes the energy identity of
+a Floer cylinder in these terms, using the area of the lifted cap class
+({name}`TauCeti.Floer.SphericalCapClass.tendsto_rectangleIntegral_area_transportAlong_sub_area`).
 
-* **The energy identity at cap classes.** For a perturbation `K = K_s ds + K_t dt` which is `H₀ dt`
-  on `s ≤ -c` and `H₁ dt` on `s ≥ c`, with curvature `R_K` integrable along `u`, the energies of `u`
-  over the rectangles `[-T, T] × [0, 1]` converge to
+* *The energy identity at cap classes.* For a perturbation $`K = K_s ds + K_t dt` which is $`H_0 dt`
+  on $`s \le -c` and $`H_1 dt` on $`s \ge c`, with curvature $`R_K` integrable along $`u`, the
+  energies of $`u` over the rectangles $`[-T, T] \times [0, 1]` converge to
 
-  `A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₀) + ω(κ₁ ⊔_u -ᵥ κ₀) - ∫ R_K(u)`,
+  $`A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_0) + \omega(\kappa_1 \sqcup_u -_v \kappa_0) - \int R_K(u)`,
 
-  where `A_H(γ, κ)` is the capped action `TauCeti.Floer.SphericalCapClass.action`. So when the
-  energy density is integrable this is the energy of `u`
-  (`integral_floerEnergyDensity_eq_action_sub_action` in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`). For a Floer cylinder, `K = H dt` and `R_K = 0`; for a
-  continuation cylinder, `K = H_s dt` and `R_K = ∂_s H`. No integrability of `u^* σ` is needed.
-* **The energy cutoff and the lower area bound.** When `u` solves the Floer equation for almost
-  complex structures tamed by `ω`, its energy density is nonnegative and its energies over the
-  rectangles `[-T, T] × [0, 1]` converge, so it is integrable, and if `∫ R_K(u) ≥ -C`, its energy
-  over every region of the cylinder is at most
-  `A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₀) + ω(κ₁ ⊔_u -ᵥ κ₀) + C`
-  (`integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add`), and this
-  combination is at least `-C` (`neg_le_action_sub_action_of_isComplexLinearMap`). This is the
-  lower bound on the area of the classes of Floer cylinders between given capped orbits behind the
-  support of the matrices of the Floer differential and of continuation maps over the Novikov
-  ring.
+  where $`A_H(\gamma, \kappa)` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action`.
+  So when the energy density is integrable this is the energy of $`u`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_action_sub_action)}`integral_floerEnergyDensity_eq_action_sub_action`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). For a Floer cylinder,
+  $`K = H\, dt` and $`R_K = 0`; for a continuation cylinder, $`K = H_s dt` and
+  $`R_K = \partial_s H`. No integrability of $`u^* \sigma` is needed.
+* *The energy cutoff and the lower area bound.* When $`u` solves the Floer equation for almost
+  complex structures tamed by $`\omega`, its energy density is nonnegative and its energies over the
+  rectangles $`[-T, T] \times [0, 1]` converge, so it is integrable, and if $`\int R_K(u) \ge -C`,
+  its energy over every region of the cylinder is at most
+  $`A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_0) + \omega(\kappa_1 \sqcup_u -_v \kappa_0) + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add)}`integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add`),
+  and this combination is at least $`-C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_action_sub_action_of_isComplexLinearMap)}`neg_le_action_sub_action_of_isComplexLinearMap`).
+  This is the lower bound on the area of the classes of Floer cylinders between given capped orbits
+  behind the support of the matrices of the Floer differential and of continuation maps over the
+  Novikov ring.
 
-**Orientations.** The torsor `TauCeti.Floer.SphericalCapClass` orients caps from the loop to their
-centre, so recapping by a class `B` lowers the capped action by the area of `B`
-(`TauCeti.Floer.SphericalCapClass.action_vadd`), and the class `κ₁ ⊔_u -ᵥ κ₀` enters the identity
-with a plus sign. For the lifted cap class `κ₀ = κ₁ ⊔_u` the area term vanishes, and the identity
-is `E = A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₁ ⊔_u) - ∫ R_K(u)`; for a Floer cylinder, where `R_K = 0`,
-this is the drop of the capped action from the input at `s → ∞` to the output at `s → -∞`.
+*Orientations.* The torsor {name}`TauCeti.Floer.SphericalCapClass` orients caps from the loop to
+their centre, so recapping by a class $`B` lowers the capped action by the area of $`B`
+({name}`TauCeti.Floer.SphericalCapClass.action_vadd`), and the class
+$`\kappa_1 \sqcup_u -_v \kappa_0` enters the identity with a plus sign. For the lifted cap class
+$`\kappa_0 = \kappa_1 \sqcup_u` the area term vanishes, and the identity is
+$`E = A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_1 \sqcup_u) - \int R_K(u)`; for a Floer
+cylinder, where $`R_K = 0`, this is the drop of the capped action from the input at $`s \to \infty`
+to the output at $`s \to -\infty`.
 
-**The proof.** The energy identity follows from the identity on the rectangles
-`[-T, T] × [0, 1]` (`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_Icc_prod`):
-its symplectic area converges to the change of area of the lifted cap class, and its Hamiltonian
-terms converge to those of the asymptotic loops
-(`TauCeti.tendsto_intervalIntegral_of_tendsto_cylinderLoops`).
+*The proof.* The energy identity follows from the identity on the rectangles
+$`[-T, T] \times [0, 1]`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_Icc_prod`): its symplectic
+area converges to the change of area of the lifted cap class, and its Hamiltonian terms converge to
+those of the asymptotic loops ({name}`TauCeti.tendsto_intervalIntegral_of_tendsto_cylinderLoops`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on capped orbits and the energy of Floer
   cylinders.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524, Section 3, on capped orbits and the action filtration.
 -/
 
@@ -96,10 +105,11 @@ variable {E G V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Top
   {Φ₁ : PartialDiffeomorph I 𝓘(ℝ, V₁) M V₁ ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ₁ : ℝ → V₁}
   {x₀ x₁ : M} {γ₀ : Path x₀ x₀} {γ₁ : Path x₁ x₁}
 
-/-- **The energies over growing rectangles.** Under the hypotheses of
-`integral_floerEnergyDensity_eq_action_sub_action`, without integrability of the energy density,
-the energies of `u` over the rectangles `[-T, T] × [0, 1]` converge to
-`A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₀) + a(κ₁ ⊔_u -ᵥ κ₀) - ∫ R_K(u)`. -/
+/-- *The energies over growing rectangles.* Under the hypotheses of
+{forward}`integral_floerEnergyDensity_eq_action_sub_action`, without integrability of the energy
+density, the energies of {lean}`u` over the rectangles $`[-T, T] \times [0, 1]` converge to
+$`A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_0) + a(\kappa_1 \sqcup_u -_v \kappa_0) - \int R_K(u)`.
+-/
 private theorem tendsto_setIntegral_floerEnergyDensity_Icc_prod (hω : ω.IsNondegenerate)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks))
     (hKt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Kt))
@@ -159,22 +169,24 @@ private theorem tendsto_setIntegral_floerEnergyDensity_Icc_prod (hω : ω.IsNond
     rw [← (hσ.of_le (by norm_num)).setIntegral_eq_rectangleIntegral (hu.of_le (by simp))
       (Prod.mk_le_mk.2 ⟨by linarith, zero_le_one⟩), ← Icc_prod_Icc]
 
-/-- **The energy identity of a Floer cylinder at cap classes of its asymptotic loops.** Let `ω` be
-a closed nondegenerate two-form on a compact manifold `M`, and `a` a homomorphism on `H₂(M; ℤ)`
-which is the integral of `ω` on spherical classes based at the base points of the loops `γ₀` and
-`γ₁` below. Let `K = K_s ds + K_t dt` be a `C¹` perturbation with `K_t = H₀` for `s ≤ -c₀` and
-`K_t = H₁` for `s ≥ c₀`, whose `ds` components agree along the two edges of `u`, such as `H dt`
-for a Floer cylinder or `H_s dt` for a continuation cylinder. Let `u` be a smooth map of period one
-in its second coordinate whose energy density and curvature term are integrable over the cylinder
-`ℝ × [0, 1]`, and whose loops converge to `γ₀` as `s → -∞` and `γ₁` as `s → ∞`, in `C¹` through
-charts as for a Floer solution at nondegenerate orbits. Then for cap classes `κ₀`, `κ₁` of these
-loops
+/-- *The energy identity of a Floer cylinder at cap classes of its asymptotic loops.* Let {lean}`ω`
+be a closed nondegenerate two-form on a compact manifold {lean}`M`, and {lean}`a` a homomorphism on
+$`H_2(M; \mathbb{Z})` which is the integral of {lean}`ω` on spherical classes based at the base
+points of the loops {lean}`γ₀` and {lean}`γ₁` below. Let $`K = K_s ds + K_t dt` be a $`C^1`
+perturbation with $`K_t = H_0` for $`s \le -c_0` and $`K_t = H_1` for $`s \ge c_0`, whose $`ds`
+components agree along the two edges of {lean}`u`, such as $`H\, dt` for a Floer cylinder or
+$`H_s dt` for a continuation cylinder. Let {lean}`u` be a smooth map of period one in its second
+coordinate whose energy density and curvature term are integrable over the cylinder
+$`\mathbb{R} \times [0, 1]`, and whose loops converge to {lean}`γ₀` as $`s \to -\infty` and
+{lean}`γ₁` as $`s \to \infty`, in $`C^1` through charts as for a Floer solution at nondegenerate
+orbits. Then for cap classes {lean}`κ₀`, {lean}`κ₁` of these loops
 
-`∫ E = A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₀) + a(κ₁ ⊔_u -ᵥ κ₀) - ∫ R_K(u)`,
+$`\int E = A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_0) + a(\kappa_1 \sqcup_u -_v \kappa_0) - \int R_K(u)`,
 
-where `A_H` is the capped action `TauCeti.Floer.SphericalCapClass.action`, `κ₁ ⊔_u` the cap class
-of `γ₀` lifted from `κ₁` along `u`, and `a(κ₁ ⊔_u -ᵥ κ₀)` the area `TauCeti.Floer.PeriodGroup.area`
-of the class of `u` relative to the two cap classes. The smooth based caps `hc₀`, `hc₁` of the
+where $`A_H` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action`,
+$`\kappa_1 \sqcup_u` the cap class of {lean}`γ₀` lifted from {lean}`κ₁` along {lean}`u`, and
+$`a(\kappa_1 \sqcup_u -_v \kappa_0)` the area {name}`TauCeti.Floer.PeriodGroup.area` of the class of
+{lean}`u` relative to the two cap classes. The smooth based caps {lean}`hc₀`, {lean}`hc₁` of the
 asymptotic loops define their actions. -/
 theorem integral_floerEnergyDensity_eq_action_sub_action (hω : ω.IsNondegenerate)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks))
@@ -211,14 +223,14 @@ theorem integral_floerEnergyDensity_eq_action_sub_action (hω : ω.IsNondegenera
     (tendsto_setIntegral_floerEnergyDensity_Icc_prod hω hKs hKt hK₀ hK₁ hu hup hKsu hR h₀ h₁ hξ₀
       hξp₀ hξΦ₀ hsrc₀ hconv₀ hξ₁ hξp₁ hξΦ₁ hsrc₁ hconv₁ ha₀ ha₁ hc₀ hc₁ κ₀ κ₁)
 
-/-- **The energy cutoff of a Floer cylinder at cap classes of its asymptotic loops.** Under the
-hypotheses of `integral_floerEnergyDensity_eq_action_sub_action`, without integrability of the
-energy density, let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the cylinder for almost
-complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by `ω`, with integrated curvature
-at least `-C`. Then the energy density of `u` is integrable over the cylinder, and its energy over
-every region `Ω` of the cylinder is at most
-`A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₀) + a(κ₁ ⊔_u -ᵥ κ₀) + C`: bounding the actions and the area of the
-class of `u` bounds its energy. -/
+/-- *The energy cutoff of a Floer cylinder at cap classes of its asymptotic loops.* Under the
+hypotheses of {name}`integral_floerEnergyDensity_eq_action_sub_action`, without integrability of the
+energy density, let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the cylinder for
+almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by {lean}`ω`, with
+integrated curvature at least $`-C`. Then the energy density of {lean}`u` is integrable over the
+cylinder, and its energy over every region {lean}`Ω` of the cylinder is at most
+$`A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_0) + a(\kappa_1 \sqcup_u -_v \kappa_0) + C`:
+bounding the actions and the area of the class of {lean}`u` bounds its energy. -/
 theorem integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add
     (hω : ω.IsNondegenerate)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks))
@@ -277,14 +289,14 @@ theorem integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add
     hξ₀ hξp₀ hξΦ₀ hsrc₀ hconv₀ hξ₁ hξp₁ hξΦ₁ hsrc₁ hconv₁ ha₀ ha₁ hc₀ hc₁ κ₀ κ₁] at hmono
   linarith
 
-/-- **The capped actions of a Floer cylinder are bounded below.** Under the hypotheses of
-`integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add`, the capped action of
-the input minus that of the output plus the area of the class of `u` is at least `-C`:
+/-- *The capped actions of a Floer cylinder are bounded below.* Under the hypotheses of
+{name}`integrableOn_floerEnergyDensity_and_setIntegral_le_action_sub_action_add`, the capped action
+of the input minus that of the output plus the area of the class of {lean}`u` is at least $`-C`:
 
-`-C ≤ A_{H₁}(γ₁, κ₁) - A_{H₀}(γ₀, κ₀) + a(κ₁ ⊔_u -ᵥ κ₀)`.
+$`-C \le A_{H_1}(\gamma_1, \kappa_1) - A_{H_0}(\gamma_0, \kappa_0) + a(\kappa_1 \sqcup_u -_v \kappa_0)`.
 
 This is the lower bound on the area of the classes of Floer cylinders between given capped orbits
-behind the support of the matrices of the Floer differential (`C = 0`) and of continuation maps
+behind the support of the matrices of the Floer differential ($`C = 0`) and of continuation maps
 over the Novikov ring. -/
 theorem neg_le_action_sub_action_of_isComplexLinearMap (hω : ω.IsNondegenerate)
     (hKs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks))

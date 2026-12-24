@@ -11,52 +11,57 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.Rotation
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.MeasureTheory.Integral.Bochner.PeriodicStrip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer half-cylinders in a closed weakly exact manifold break off without bubbling
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. Let `H` be a Hamiltonian and `J_t` almost complex structures
-tamed by `ω`, both of period one in time. Let `uₖ : ℝ × ℝ → M` be maps of period one in `t`, smooth
-on an open half-cylinder `s > a`, solving the Floer equation `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0`
-on the half-cylinder `s ≥ b`, with Floer energy at most `E₀` over the half-strip
-`[b, ∞) × [0, 1)`. These are the ends of the Floer domains of Hamiltonian Floer theory read in
-cylindrical coordinates: the ends of continuation cylinders, of pairs of pants and of PSS planes.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold. Let $`H` be a Hamiltonian and $`J_t` almost complex
+structures tamed by $`\omega`, both of period one in time. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be maps of period one in $`t`, smooth on an open
+half-cylinder $`s > a`, solving the Floer equation
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s \ge b`, with Floer
+energy at most $`E_0` over the half-strip $`[b, \infty) \times [0, 1)`. These are the ends of the
+Floer domains of Hamiltonian Floer theory read in cylindrical coordinates: the ends of continuation
+cylinders, of pairs of pants and of PSS planes.
 
-Read at heights `Rₖ → ∞`, the translates `uₖ(· + (Rₖ, 0))` converge in general off finitely many
-bubbling points, at each of which energy concentrates
-(`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_Ici`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`). In a weakly exact manifold energy concentration is
-impossible: rescaling at a concentration point would produce a nonconstant pseudoholomorphic plane
-of finite area, and such a plane has area zero (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`).
-The translates are Floer solutions on every disc once `Rₖ` is large, with energy over a disc of
-radius `1/2` at most the energy over a band of width one, which is at most `E₀` by periodicity in
-`t`. So no bubbling point remains, and the translates converge on the whole cylinder. This file
-draws the consequences, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+Read at heights $`R_k \to \infty`, the translates $`u_k(\cdot + (R_k, 0))` converge in general off
+finitely many bubbling points, at each of which energy concentrates
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_Ici)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_Ici`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). In a weakly exact manifold energy
+concentration is impossible: rescaling at a concentration point would produce a nonconstant
+pseudoholomorphic plane of finite area, and such a plane has area zero (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact)}`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`).
+The translates are Floer solutions on every disc once $`R_k` is large, with energy over a disc of
+radius $`1/2` at most the energy over a band of width one, which is at most $`E_0` by periodicity in
+$`t`. So no bubbling point remains, and the translates converge on the whole cylinder. This file
+draws the consequences, in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling**
-  (`exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact`). Along a subsequence,
-  the translates converge in `C¹` on compact sets, on the whole cylinder, to a `C²` Floer cylinder
-  of `H_t dt` and `J_t` of energy at most `E₀`.
-* **Between two orbits**
-  (`exists_mem_periodicSolutions_comp_add_subseq_Ici_of_isWeaklyExact`).
-  When the one-periodic orbits of `H` are nondegenerate, the limit runs from an orbit `x₋` at
-  `s → -∞` to an orbit `x₊` at `s → ∞`.
+* *Compactness without bubbling*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact`).
+  Along a subsequence, the translates converge in $`C^1` on compact sets, on the whole cylinder, to
+  a $`C^2` Floer cylinder of $`H_t dt` and $`J_t` of energy at most $`E_0`.
+* *Between two orbits*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_comp_add_subseq_Ici_of_isWeaklyExact)}`exists_mem_periodicSolutions_comp_add_subseq_Ici_of_isWeaklyExact`).
+  When the one-periodic orbits of $`H` are nondegenerate, the limit runs from an orbit $`x_-` at
+  $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
 
-This is the bubble-free limit at the given heights `Rₖ`, a candidate level of a broken limit
-along the end. Choosing heights that capture all the energy along the end, and assembling the
-levels into a broken configuration, is not done here.
-The same statement for Floer cylinders defined on the whole cylinder is, in the same namespace,
-`exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`.
+This is the bubble-free limit at the given heights $`R_k`, a candidate level of a broken limit along
+the end. Choosing heights that capture all the energy along the end, and assembling the levels into
+a broken configuration, is not done here. The same statement for Floer cylinders defined on the
+whole cylinder is, in the same namespace,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Level")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_add_subseq_of_isWeaklyExact`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
 -/
 
@@ -76,11 +81,12 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- The energy over the disc of radius `1/2` about `z₀` of the translate `u(· + (c, 0))` of a map
-`u` of period one in `t`, solving the Floer equation of `H_t dt` and `J_t` for `s ≥ b` with energy
-at most `E₀` over `[b, ∞) × [0, 1)`, is at most `E₀` when the disc lies beyond `b - c`: the disc
-lies in a band `[b - c, ∞) × [t₀, t₀ + 1)`, whose energy is that over `[b - c, ∞) × [0, 1)` by
-periodicity in `t`. -/
+/-- The energy over the disc of radius $`1/2` about {lean}`z₀` of the translate $`u(\cdot + (c, 0))`
+of a map {lean}`u` of period one in $`t`, solving the Floer equation of $`H_t dt` and $`J_t` for
+$`s \ge b` with energy at most {lean}`E₀` over $`[b, \infty) \times [0, 1)`, is at most {lean}`E₀`
+when the disc lies beyond $`b - c`: the disc lies in a band
+$`[b - c, \infty) \times [t_0, t_0 + 1)`, whose energy is that over $`[b - c, \infty) \times [0, 1)`
+by periodicity in $`t`. -/
 private theorem setLIntegral_ball_floerEnergyDensity_comp_add_le (hω : ω.IsNondegenerate)
     (hHper : Periodic H 1) (hJt : ∀ t x, (hω.symplecticFormAt x).Tames (J t x)) {b c E₀ : ℝ}
     {u : ℝ × ℝ → M} (hper : ∀ s t, u (s, t + 1) = u (s, t))
@@ -127,12 +133,13 @@ private theorem setLIntegral_ball_floerEnergyDensity_comp_add_le (hω : ω.IsNon
           hfper t₀, ← Measure.volume_eq_prod, ← hpre]
         exact htr.2.2
 
-/-- Along the translates `uₖ(· + (Rₖ, 0))`, `Rₖ → ∞`, of Floer half-cylinders in a closed weakly
-exact manifold, solving the Floer equation of `H_t dt` and `J_t` for `s ≥ b` and smooth for
-`s > a`, with energy at most `E₀` over `[b, ∞) × [0, 1)`, energy `δ > 0` concentrates at no point
-`z₀`. Once `Rₖ` is large, the translates are Floer solutions on the disc of radius `1/2` about
-`z₀`, with energy at most `E₀` there (`setLIntegral_ball_floerEnergyDensity_comp_add_le`), so
-`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact` applies. -/
+/-- Along the translates $`u_k(\cdot + (R_k, 0))`, $`R_k \to \infty`, of Floer half-cylinders in a
+closed weakly exact manifold, solving the Floer equation of $`H_t dt` and $`J_t` for $`s \ge b` and
+smooth for $`s > a`, with energy at most {lean}`E₀` over $`[b, \infty) \times [0, 1)`, energy
+$`\delta > 0` concentrates at no point {lean}`z₀`. Once $`R_k` is large, the translates are Floer
+solutions on the disc of radius $`1/2` about {lean}`z₀`, with energy at most {lean}`E₀` there
+({name}`setLIntegral_ball_floerEnergyDensity_comp_add_le`), so
+{name}`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact` applies. -/
 private theorem not_forall_eventually_le_setIntegral_ball_comp_add_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)
@@ -203,25 +210,29 @@ private theorem not_forall_eventually_le_setIntegral_ball_comp_add_of_isWeaklyEx
     rw [hrball]
     exact (tendsto_add_atTop_nat N).eventually (hconc _ (lt_min hr (by norm_num)))
 
-/-- **The translates of Floer half-cylinders in a closed weakly exact manifold converge without
-bubbling.** Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its
-integral over every sphere vanishing (`TauCeti.IsWeaklyExact`). Let `H` be a `C³` Hamiltonian of
-period one in time, and let `J_t` be almost complex structures on the tangent spaces of `M`, of
-period one in `t`, tamed by `ω` and `C²` in the charts of `M`, with every frozen structure `J_t` a
-smooth almost complex structure. Let `e : M → F` be an injective `C¹` map into a normed space, such
-as the Whitney embedding. Let `uₖ : ℝ × ℝ → M` be maps of period one in `t`, smooth on an open
-half-cylinder `s > a`, which solve the Floer equation `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` on the
-half-cylinder `s ≥ b`, with integrable energy density over the half-strip `[b, ∞) × [0, 1)` and
-energy at most `E₀` there, and let `Rₖ → ∞` be heights. Then there are a
-subsequence `φ` and a map `v` such that, along `φ`, for the translates `vₖ(z) = uₖ(z + (Rₖ, 0))`,
+/-- *The translates of Floer half-cylinders in a closed weakly exact manifold converge without
+bubbling.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly
+exact, its integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`). Let {lean}`H` be a
+$`C^3` Hamiltonian of period one in time, and let $`J_t` be almost complex structures on the tangent
+spaces of {lean}`M`, of period one in $`t`, tamed by {lean}`ω` and $`C^2` in the charts of
+{lean}`M`, with every frozen structure $`J_t` a smooth almost complex structure. Let $`e : M \to F`
+be an injective $`C^1` map into a normed space, such as the Whitney embedding. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be maps of period one in $`t`, smooth on an open
+half-cylinder $`s > a`, which solve the Floer equation
+$`\partial_s u + J_t(u)(\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s \ge b`, with
+integrable energy density over the half-strip $`[b, \infty) \times [0, 1)` and energy at most
+{lean}`E₀` there, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi` and
+a map $`v` such that, along $`\varphi`, for the translates $`v_k(z) = u_k(z + (R_k, 0))`,
 
-* `v` is `C²` and of period one in `t`, and the translates converge to `v` on the whole cylinder,
-  locally uniformly after applying `e`, and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J_t(v) (∂ₜv - X_{H_t}(v)) = 0`, with integrable energy
-  density over the strip `ℝ × [0, 1)` and energy at most `E₀` there. -/
+* $`v` is $`C^2` and of period one in $`t`, and the translates converge to $`v` on the whole
+  cylinder, locally uniformly after applying {lean}`e`, and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi(n)}` converge to the
+  derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of
+  points at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J_t(v)(\partial_t v - X_{H_t}(v)) = 0`, with
+  integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and energy at most {lean}`E₀`
+  there. -/
 theorem exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) (hHper : Periodic H 1)
@@ -279,14 +290,15 @@ theorem exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact
     (contMDiffOn_univ.1 hv) hvfl', hvper, tendstoLocallyUniformlyOn_univ.1 hconv,
     fun z ↦ hpt z (mem_univ z), hdconv, hvfl', hvint, hvE⟩
 
-/-- **The translates of Floer half-cylinders in a closed weakly exact manifold converge to a Floer
-cylinder between two orbits.** Under the hypotheses of
-`exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact`, let moreover `H` be `C⁴`,
-the structures `J_t` be `C³` in the charts of `M`, `e` have injective differential into a
-finite-dimensional normed space, and let every one-periodic orbit of `H` be nondegenerate. Then the
-subsequence `φ` and the limit `v` of that theorem can be chosen so that, besides its conclusions,
-the loops `t ↦ v(s, t)` converge uniformly after applying `e`, and pointwise in `M`, to a
-one-periodic orbit `x₋` of `H` as `s → -∞` and to a one-periodic orbit `x₊` of `H` as `s → ∞`. -/
+/-- *The translates of Floer half-cylinders in a closed weakly exact manifold converge to a Floer
+cylinder between two orbits.* Under the hypotheses of
+{name}`exists_tendstoLocallyUniformly_comp_add_subseq_Ici_of_isWeaklyExact`, let moreover {lean}`H`
+be $`C^4`, the structures $`J_t` be $`C^3` in the charts of {lean}`M`, {lean}`e` have injective
+differential into a finite-dimensional normed space, and let every one-periodic orbit of {lean}`H`
+be nondegenerate. Then the subsequence $`\varphi` and the limit $`v` of that theorem can be chosen
+so that, besides its conclusions, the loops $`t \mapsto v(s, t)` converge uniformly after applying
+{lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of {lean}`H` as
+$`s \to -\infty` and to a one-periodic orbit $`x_+` of {lean}`H` as $`s \to \infty`. -/
 theorem exists_mem_periodicSolutions_comp_add_subseq_Ici_of_isWeaklyExact
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) (hHper : Periodic H 1)

@@ -7,69 +7,75 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capping
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Plumbing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative PSS plane and the capping families in a manifold
 
-The unit of the pair-of-pants product is the count of negative planes: maps from `ℂ` with a
-Morse incidence at the pole `0` and a negative cylindrical end at `∞`.
-`TauCeti.Floer.negativePlaneAlmostComplex` constructs their domain-dependent almost complex
+The unit of the pair-of-pants product is the count of negative planes: maps from $`\mathbb{C}` with
+a Morse incidence at the pole $`0` and a negative cylindrical end at $`\infty`.
+{name}`TauCeti.Floer.negativePlaneAlmostComplex` constructs their domain-dependent almost complex
 structures on a fixed symplectic vector space. This file constructs them on the tangent bundle of a
-manifold `M` with a nondegenerate two-form `σ`, such as a closed symplectic manifold.
+manifold $`M` with a nondegenerate two-form $`\sigma`, such as a closed symplectic manifold.
 
-Fix a `σ`-compatible smooth almost complex structure `J₀` and smooth `σ`-tame structures `J t`.
-For `w ∈ ℂ`, the smooth almost complex structure
-`TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex h₀ J hJ w` is, on the tangent space at
-every point `x`, the linear negative plane structure of `J₀ x` and the end structures `J t x`
-(`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_negativePlaneAlmostComplex`). Its Cayley
-coordinate relative to `J₀` is `β(-s - 1) • cayley (J t)`, where `(s, t)` are the coordinates of
-the end at `∞` and `β` is the smooth transition function.
+Fix a $`\sigma`-compatible smooth almost complex structure $`J_0` and smooth $`\sigma`-tame
+structures $`J(t)`. For $`w \in \mathbb{C}`, the smooth almost complex structure
+{forward}`TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex` built from h₀, $`J` and hJ at
+$`w` is, on the tangent space at every point $`x`, the linear negative plane structure of $`J_0 x`
+and the end structures $`J(t)(x)`
+({forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_negativePlaneAlmostComplex`).
+Its Cayley coordinate relative to $`J_0` is $`\beta(-s - 1) \cdot \operatorname{cayley}(J(t))`,
+where $`(s, t)` are the coordinates of the end at $`\infty` and $`\beta` is the smooth transition
+function.
 
 * It is tame, and compatible when the end structures are.
-* It is `J₀` on the pole disc `‖w‖ ≤ 2 exp (2π)`.
-* For period-one end structures, it is `J t` on the part `s ≤ -2` of the end.
-* For period-one end structures which are jointly `C^n` on `ℝ × M`, it is jointly `C^n` along
-  `C^n` families of points of `ℂ`, including the pole, and points of `M`
-  (`TauCeti.SmoothTwoForm.Compatible.contMDiff_negativePlaneAlmostComplex`).
+* It is $`J_0` on the pole disc $`\|w\| \le 2 \exp (2\pi)`.
+* For period-one end structures, it is $`J(t)` on the part $`s \le -2` of the end.
+* For period-one end structures which are jointly $`C^n` on $`\mathbb{R} \times M`, it is jointly
+  $`C^n` along $`C^n` families of points of $`\mathbb{C}`, including the pole, and points of $`M`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_negativePlaneAlmostComplex`).
 
 The structure is the end-weighted structure
-`TauCeti.SmoothTwoForm.Compatible.endWeightedAlmostComplex` whose only nonzero weight is that of
-the end `∞`, so tameness and compatibility come from it, and smoothness off the pole disc follows
-from `TauCeti.SmoothTwoForm.Compatible.contMDiffAt_endWeightedAlmostComplex`.
-On `ℂ ∖ {0, 1}` it is the pair-of-pants structure whose input families are the constant family
-`J₀` and whose output family is `J`
-(`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex_update_inf`).
+{name}`TauCeti.SmoothTwoForm.Compatible.endWeightedAlmostComplex` whose only nonzero weight is that
+of the end $`\infty`, so tameness and compatibility come from it, and smoothness off the pole disc
+follows from {name}`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_endWeightedAlmostComplex`. On
+$`\mathbb{C} \setminus \{0, 1\}` it is the pair-of-pants structure whose input families are the
+constant family $`J_0` and whose output family is $`J`
+({forward}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex_update_inf`).
 
-The unit property of the pair-of-pants product is proved with the *capping families*, which glue a
-negative plane into an input `q ∈ {0, 1}` of the pair of pants along a neck of length `L`. For
-such an input of a pair of pants with end families `Jb`, the capping structure
-`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex` plumbs the negative plane with end family
-`Jb q` into the end `q`. It is the manifold plumbed structure
-`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex` whose inserted pair of pants has the input
-families `J₀`, on the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, and `J₀` at the three missing
-points (`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex_of_not`).
+The unit property of the pair-of-pants product is proved with the _capping families_, which glue a
+negative plane into an input $`q \in \{0, 1\}` of the pair of pants along a neck of length $`L`. For
+such an input of a pair of pants with end families $`Jb`, the capping structure
+{forward}`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex` plumbs the negative plane with end
+family $`Jb(q)` into the end $`q`. It is the manifold plumbed structure
+{name}`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex` whose inserted pair of pants has the
+input families $`J_0`, on the four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, and
+$`J_0` at the three missing points
+({forward}`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex_of_not`).
 
 * On every tangent fiber of the four-punctured sphere it is the linear plumbed structure
-  (`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_cappingAlmostComplex`).
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_cappingAlmostComplex`).
 * It is tame, and compatible when the end structures are.
-* For `L > 2` it is `J₀` on the disc of radius `exp (-2π(L - 1)) / 2` about the capped puncture
-  `c_q`, the image of the pole disc of the plane, which contains `c_q` and `ψ(1)`.
-* Off the collar `Re z > L - 2` of the end `q` it is the structure of the receiving pair of pants,
-  and deep in the end `q` it is the negative plane structure in the plumbing coordinate
-  `w ↦ (w - c_q) / ψ'`.
-* For `L > 4` and period-one end structures which are jointly `C^n` on `ℝ × M`, it is jointly
-  `C^n` in the neck length, the domain point and the target point on the capped cylinder
-  `ℂ ∖ {c_q'}`, where `q'` is the other input
-  (`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappingAlmostComplex`).
+* For $`L > 2` it is $`J_0` on the disc of radius $`\exp (-2\pi(L - 1)) / 2` about the capped
+  puncture $`c_q`, the image of the pole disc of the plane, which contains $`c_q` and $`\psi(1)`.
+* Off the collar $`\operatorname{Re} z > L - 2` of the end $`q` it is the structure of the receiving
+  pair of pants, and deep in the end $`q` it is the negative plane structure in the plumbing
+  coordinate $`w \mapsto (w - c_q) / \psi'`.
+* For $`L > 4` and period-one end structures which are jointly $`C^n` on $`\mathbb{R} \times M`, it
+  is jointly $`C^n` in the neck length, the domain point and the target point on the capped cylinder
+  $`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappingAlmostComplex`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   perturbed planes of the PSS maps and the unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures agreeing with given ones on the cylindrical ends.
 -/
 
@@ -88,19 +94,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (h₀ : σ.Compatible J₀)
   (J : ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ t, σ.Tames (J t))
 
-/-- The weights of the negative plane: the cutoff `β(-s - 1)` on the end `∞` and `0` on the
-inputs. -/
+/-- The weights of the negative plane: the cutoff $`\beta(-s - 1)` on the end $`\infty` and $`0` on
+the inputs. -/
 private def negativePlaneWeight (q : Puncture) (w : ℂ) : ℝ :=
   if q = inf then smoothTransition (-(inf.endCoord w).re - 1) else 0
 
-/-- The weights lie in `[0, 1]`. -/
+/-- The weights lie in $`[0, 1]`. -/
 private theorem negativePlaneWeight_mem_Icc (q : Puncture) (w : ℂ) :
     negativePlaneWeight q w ∈ Icc 0 1 := by
   unfold negativePlaneWeight
   split_ifs
   exacts [⟨smoothTransition.nonneg _, smoothTransition.le_one _⟩, ⟨le_rfl, zero_le_one⟩]
 
-/-- The weights vanish off the part `s < 0` of the end `∞` and on the inputs. -/
+/-- The weights vanish off the part $`s < 0` of the end $`\infty` and on the inputs. -/
 private theorem endSign_mul_re_endCoord_pos_of_negativePlaneWeight_ne_zero {q : Puncture}
     {w : ℂ} (h : negativePlaneWeight q w ≠ 0) : 0 < q.endSign * (q.endCoord w).re := by
   unfold negativePlaneWeight at h
@@ -111,18 +117,18 @@ private theorem endSign_mul_re_endCoord_pos_of_negativePlaneWeight_ne_zero {q : 
     exact h (smoothTransition.zero_of_nonpos (by linarith))
   · exact absurd rfl h
 
-/-- The almost complex structure on `M` of the negative PSS plane with end structures `J t`, at
-the point `w ∈ ℂ`. It is the end-weighted structure
-`TauCeti.SmoothTwoForm.Compatible.endWeightedAlmostComplex` with the end structures `J t` and the
-weights `β(-s - 1)` on the end `∞` and `0` on the inputs, so on each tangent space it is the linear
-negative plane structure `TauCeti.Floer.negativePlaneAlmostComplex` of `J₀` and the end
-structures. -/
+/-- The almost complex structure on {lean}`M` of the negative PSS plane with end structures $`J(t)`,
+at the point $`w \in \mathbb{C}`. It is the end-weighted structure
+{name}`TauCeti.SmoothTwoForm.Compatible.endWeightedAlmostComplex` with the end structures $`J(t)`
+and the weights $`\beta(-s - 1)` on the end $`\infty` and $`0` on the inputs, so on each tangent
+space it is the linear negative plane structure {name}`TauCeti.Floer.negativePlaneAlmostComplex` of
+{lean}`J₀` and the end structures. -/
 def negativePlaneAlmostComplex (w : ℂ) : SmoothAlmostComplexStructure I M :=
   h₀.endWeightedAlmostComplex (fun _ => J) (fun _ => hJ) negativePlaneWeight
     negativePlaneWeight_mem_Icc
     (fun _ _ => endSign_mul_re_endCoord_pos_of_negativePlaneWeight_ne_zero) w
 
-/-- The negative plane structure is tamed by `σ`. -/
+/-- The negative plane structure is tamed by {lean}`σ`. -/
 theorem tames_negativePlaneAlmostComplex (w : ℂ) :
     σ.Tames (h₀.negativePlaneAlmostComplex J hJ w) :=
   tames_endWeightedAlmostComplex h₀ _ _ _ _ _ w
@@ -142,14 +148,15 @@ theorem almostComplexStructureAt_negativePlaneAlmostComplex (w : ℂ) (x : M) :
     Fintype.sum_eq_single inf fun q hq => by simp [negativePlaneWeight, hq]]
   simp [negativePlaneWeight]
 
-/-- The negative plane structure is `σ`-compatible when the end structures are. -/
+/-- The negative plane structure is {lean}`σ`-compatible when the end structures are. -/
 theorem compatible_negativePlaneAlmostComplex (hJc : ∀ t, σ.Compatible (J t)) (w : ℂ) :
     σ.Compatible (h₀.negativePlaneAlmostComplex J hJ w) :=
   compatible_endWeightedAlmostComplex h₀ _ _ _ _ _ (fun _ => hJc) w
 
-/-- On every tangent fiber, the Cayley coordinate of the negative plane structure relative to `J₀`
-is `β(-s(w) - 1) • cayley (J (t(w)))`, where `(s, t)` are the coordinates of the end at `∞`. This
-characterizes the structure, since the Cayley transform is injective on tame structures. -/
+/-- On every tangent fiber, the Cayley coordinate of the negative plane structure relative to
+{lean}`J₀` is $`\beta(-s(w) - 1) \cdot \operatorname{cayley}(J(t(w)))`, where $`(s, t)` are the
+coordinates of the end at $`\infty`. This characterizes the structure, since the Cayley transform is
+injective on tame structures. -/
 @[simp]
 theorem cayley_negativePlaneAlmostComplex (w : ℂ) (x : M) :
     (J₀.almostComplexStructureAt x).cayley
@@ -160,17 +167,17 @@ theorem cayley_negativePlaneAlmostComplex (w : ℂ) (x : M) :
   rw [almostComplexStructureAt_negativePlaneAlmostComplex,
     Floer.cayley_negativePlaneAlmostComplex]
 
-/-- **The pole disc.** The negative plane structure is the base structure `J₀` on the disc
-`‖w‖ ≤ 2 exp (2π)` about the pole. -/
+/-- *The pole disc.* The negative plane structure is the base structure {lean}`J₀` on the disc
+$`\|w\| \le 2 \exp (2\pi)` about the pole. -/
 theorem negativePlaneAlmostComplex_eq_of_norm_le {w : ℂ} (hw : ‖w‖ ≤ 2 * Real.exp (2 * π)) :
     h₀.negativePlaneAlmostComplex J hJ w = J₀ :=
   SmoothAlmostComplexStructure.ext_almostComplexStructureAt fun x => by
     rw [almostComplexStructureAt_negativePlaneAlmostComplex]
     exact Floer.negativePlaneAlmostComplex_eq_of_norm_le (h₀.compatibleAt x) hw ()
 
-/-- **The structure is `J t` far out on the end.** If `J` has period one in `t`, then on the part
-`s ≤ -2` of the end, the negative plane structure at the point with end coordinates `z = s + i t`
-is `J t`. -/
+/-- *The structure is $`J(t)` far out on the end.* If {lean}`J` has period one in $`t`, then on the
+part $`s \le -2` of the end, the negative plane structure at the point with end coordinates
+$`z = s + i t` is $`J(t)`. -/
 theorem negativePlaneAlmostComplex_cylindricalEndLift (hJp : Function.Periodic J 1) {z : ℂ}
     (hz : z.re ≤ -2) : h₀.negativePlaneAlmostComplex J hJ (inf.cylindricalEndLift z) = J z.im :=
   SmoothAlmostComplexStructure.ext_almostComplexStructureAt fun x => by
@@ -178,9 +185,9 @@ theorem negativePlaneAlmostComplex_cylindricalEndLift (hJp : Function.Periodic J
     exact Floer.negativePlaneAlmostComplex_cylindricalEndLift (h₀.compatibleAt x)
       (fun t => by simp only [hJp t]) hz ()
 
-/-- **The plane structure is smooth.** For end structures which have period one in `t` and are
-`C^n` on `ℝ × M`, the negative plane structures are `C^n` along every `C^n` family of points `f`
-of `ℂ`, including the pole, and points `b` of `M`. -/
+/-- *The plane structure is smooth.* For end structures which have period one in $`t` and are $`C^n`
+on $`\mathbb{R} \times M`, the negative plane structures are $`C^n` along every $`C^n` family of
+points {lean}`f` of $`\mathbb{C}`, including the pole, and points {lean}`b` of {lean}`M`. -/
 theorem contMDiff_negativePlaneAlmostComplex {F G N : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace G] {I' : ModelWithCorners ℝ F G} [TopologicalSpace N]
     [ChartedSpace G N] {n : ℕ∞ω} [ENat.LEInfty n] (hJp : Function.Periodic J 1)
@@ -223,24 +230,24 @@ theorem contMDiff_negativePlaneAlmostComplex {F G N : Type*} [NormedAddCommGroup
 section UpdateInf
 
 omit [FiniteDimensional ℝ E] in
-/-- The end families of the negative plane, `K` at `∞` and a tame base structure `J₀` at the
-inputs, are tame when `K` is. -/
+/-- The end families of the negative plane, {lean}`K` at $`\infty` and a tame base structure
+{lean}`J₀` at the inputs, are tame when {lean}`K` is. -/
 theorem _root_.TauCeti.SmoothTwoForm.tames_update_inf (h₀ : σ.Tames J₀)
     {K : ℝ → SmoothAlmostComplexStructure I M} (hK : ∀ t, σ.Tames (K t)) (q : Puncture) (t : ℝ) :
     σ.Tames (update (fun _ _ => J₀) inf K q t) :=
   (forall_update_iff (fun _ _ => J₀) fun _ f => ∀ t, σ.Tames (f t)).2 ⟨hK, fun _ _ _ => h₀⟩ q t
 
 omit [FiniteDimensional ℝ E] in
-/-- The end families of the negative plane, `K` at `∞` and the constant family `J₀` at the inputs,
-have period one when `K` does. -/
+/-- The end families of the negative plane, {lean}`K` at $`\infty` and the constant family
+{lean}`J₀` at the inputs, have period one when {lean}`K` does. -/
 theorem _root_.TauCeti.SmoothAlmostComplexStructure.periodic_update_inf
     {K : ℝ → SmoothAlmostComplexStructure I M} (hK : Periodic K 1) (q : Puncture) :
     Periodic (update (fun _ _ => J₀) inf K q) 1 :=
   (forall_update_iff (fun _ _ => J₀) fun _ f => Periodic f 1).2 ⟨hK, fun _ _ _ => rfl⟩ q
 
 omit [FiniteDimensional ℝ E] in
-/-- The end families of the negative plane, `K` at `∞` and the constant family `J₀` at the inputs,
-are `C^n` on `ℝ × M` when `K` is. -/
+/-- The end families of the negative plane, {lean}`K` at $`\infty` and the constant family
+{lean}`J₀` at the inputs, are $`C^n` on $`\mathbb{R} \times M` when {lean}`K` is. -/
 theorem _root_.TauCeti.SmoothAlmostComplexStructure.contMDiff_update_inf {n : ℕ∞ω}
     [ENat.LEInfty n] {K : ℝ → SmoothAlmostComplexStructure I M}
     (hK : ContMDiff (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
@@ -258,9 +265,9 @@ theorem _root_.TauCeti.SmoothAlmostComplexStructure.contMDiff_update_inf {n : �
         p.2 ((f p.1).toEndomorphism p.2))).2
     ⟨hK, fun _ _ => (J₀.toEndomorphism.contMDiff.of_le ENat.LEInfty.out).comp contMDiff_snd⟩ q
 
-/-- **The plane is a pair of pants with base inputs.** On `ℂ ∖ {0, 1}`, the pair-of-pants
-structure whose input families are the constant family `J₀` and whose output family is `J` is the
-negative plane structure of `J`. -/
+/-- *The plane is a pair of pants with base inputs.* On $`\mathbb{C} \setminus \{0, 1\}`, the
+pair-of-pants structure whose input families are the constant family {lean}`J₀` and whose output
+family is {lean}`J` is the negative plane structure of {lean}`J`. -/
 theorem pairOfPantsAlmostComplex_update_inf
     (hJ' : ∀ q t, σ.Tames (update (fun _ _ => J₀) inf J q t)) (w : ThricePuncturedSphere) :
     h₀.pairOfPantsAlmostComplex (update (fun _ _ => J₀) inf J) hJ' w =
@@ -284,10 +291,12 @@ variable (Jb : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJb : ∀
   {q : Puncture} {L : ℝ}
 
 /-- The almost complex structure on the tangent bundle over the pair of pants with end families
-`Jb` whose input `q` is capped by the negative plane with end family `Jb q`, plumbed along a neck
-of length `L`, relative to a compatible base structure `J₀` on both pieces. On the four-punctured
-sphere `ℂ ∖ {0, 1, ψ(1)}` it is the plumbed structure whose inserted pair of pants has the input
-families `J₀`, and it is `J₀` at the three missing points. -/
+{lean}`Jb` whose input {lean}`q` is capped by the negative plane with end family {lean}`Jb q`,
+plumbed along a neck of length {lean}`L`, relative to a compatible base structure {lean}`J₀` on both
+pieces. On the four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}` it is the plumbed
+structure whose inserted pair of pants has the input families {lean}`J₀`, and it is {lean}`J₀` at
+the three missing points.
+-/
 def cappingAlmostComplex (q : Puncture) (L : ℝ) (w : ℂ) : SmoothAlmostComplexStructure I M :=
   if hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ q.plumbingMap L 1 then
     h₀.plumbedAlmostComplex h₀ (update (fun _ _ => J₀) inf (Jb q)) Jb
@@ -295,7 +304,7 @@ def cappingAlmostComplex (q : Puncture) (L : ℝ) (w : ℂ) : SmoothAlmostComple
   else J₀
 
 /-- On the four-punctured sphere the capping structure is the plumbed structure whose inserted
-pair of pants has the input families `J₀`. -/
+pair of pants has the input families {lean}`J₀`. -/
 theorem cappingAlmostComplex_eq_plumbedAlmostComplex {w : ℂ}
     (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ q.plumbingMap L 1) :
     h₀.cappingAlmostComplex Jb hJb q L w =
@@ -303,24 +312,24 @@ theorem cappingAlmostComplex_eq_plumbedAlmostComplex {w : ℂ}
         (tames_update_inf h₀.tames (hJb q)) hJb q L w hw :=
   dite_eq_left hw
 
-/-- At the points `0`, `1` and `ψ(1)` missing from the four-punctured sphere, the capping
-structure is `J₀`. -/
+/-- At the points $`0`, $`1` and $`\psi(1)` missing from the four-punctured sphere, the capping
+structure is {lean}`J₀`. -/
 theorem cappingAlmostComplex_of_not {w : ℂ} (hw : ¬((w ≠ 0 ∧ w ≠ 1) ∧ w ≠ q.plumbingMap L 1)) :
     h₀.cappingAlmostComplex Jb hJb q L w = J₀ :=
   dite_eq_right hw
 
-/-- At the puncture `0` the capping structure is `J₀`. -/
+/-- At the puncture $`0` the capping structure is {lean}`J₀`. -/
 @[simp]
 theorem cappingAlmostComplex_zero : h₀.cappingAlmostComplex Jb hJb q L 0 = J₀ :=
   cappingAlmostComplex_of_not h₀ Jb hJb fun h => h.1.1 rfl
 
-/-- At the puncture `1` the capping structure is `J₀`. -/
+/-- At the puncture $`1` the capping structure is {lean}`J₀`. -/
 @[simp]
 theorem cappingAlmostComplex_one : h₀.cappingAlmostComplex Jb hJb q L 1 = J₀ :=
   cappingAlmostComplex_of_not h₀ Jb hJb fun h => h.1.2 rfl
 
-/-- At the image `ψ(1)` of the input `1` of the inserted pair of pants, the capping structure is
-`J₀`. -/
+/-- At the image $`\psi(1)` of the input $`1` of the inserted pair of pants, the capping structure
+is {lean}`J₀`. -/
 @[simp]
 theorem cappingAlmostComplex_plumbingMap_one :
     h₀.cappingAlmostComplex Jb hJb q L (q.plumbingMap L 1) = J₀ :=
@@ -363,9 +372,9 @@ theorem compatible_cappingAlmostComplex (hJbc : ∀ r t, σ.Compatible (Jb r t))
   · rw [cappingAlmostComplex_of_not h₀ Jb hJb hw]
     exact h₀
 
-/-- **The capped disc.** For a neck length `L > 2`, the capping structure is `J₀` on the disc of
-radius `exp (-2π(L - 1)) / 2` about the capped puncture `c_q`, the image under the plumbing map of
-the pole disc of the plane. -/
+/-- *The capped disc.* For a neck length $`L > 2`, the capping structure is {lean}`J₀` on the disc
+of radius $`\exp (-2\pi(L - 1)) / 2` about the capped puncture $`c_q`, the image under the plumbing
+map of the pole disc of the plane. -/
 theorem cappingAlmostComplex_eq_of_norm_sub_endCenter_le (hq : q ≠ inf) (hL : 2 < L) {w : ℂ}
     (hw : ‖w - q.endCenter‖ ≤ Real.exp (-(2 * π * (L - 1))) / 2) :
     h₀.cappingAlmostComplex Jb hJb q L w = J₀ := by
@@ -376,8 +385,8 @@ theorem cappingAlmostComplex_eq_of_norm_sub_endCenter_le (hq : q ≠ inf) (hL : 
       (Jb := fun r t _ => (Jb r t).almostComplexStructureAt x) (h₀.compatibleAt x) hq hL hw ()
   · exact cappingAlmostComplex_of_not h₀ Jb hJb hw'
 
-/-- Off the width-two collar `Re z > L - 2` of the end `q`, the capping structure is the structure
-of the receiving pair of pants. -/
+/-- Off the width-two collar $`\operatorname{Re} z > L - 2` of the end {lean}`q`, the capping
+structure is the structure of the receiving pair of pants. -/
 theorem cappingAlmostComplex_of_re_endCoord_le (hq : q ≠ inf) {w : ℂ}
     (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ q.plumbingMap L 1) (hle : (q.endCoord w).re ≤ L - 2) :
     h₀.cappingAlmostComplex Jb hJb q L w = h₀.pairOfPantsAlmostComplex Jb hJb ⟨w, hw.1⟩ := by
@@ -385,10 +394,10 @@ theorem cappingAlmostComplex_of_re_endCoord_le (hq : q ≠ inf) {w : ℂ}
   exact plumbedAlmostComplex_of_re_endCoord_le _ _ _ _ _ _ hq
     (update_self inf (Jb q) fun _ _ => J₀).symm hw hle
 
-/-- **The capping structure along the neck.** For a finite input `q` whose end structures have
-period one, at the points `φ'_q(s, t)` of the positive end chart of `q` with `2 ≤ s ≤ L - 2`,
-which form the neck between the pair of pants and the inserted plane, the capping structure is the
-end structure `Jb q t`. -/
+/-- *The capping structure along the neck.* For a finite input {lean}`q` whose end structures have
+period one, at the points $`\varphi'_q(s, t)` of the positive end chart of {lean}`q` with
+$`2 \le s \le L - 2`, which form the neck between the pair of pants and the inserted plane, the
+capping structure is the end structure {lean}`Jb q` at $`t`. -/
 theorem cappingAlmostComplex_positiveEndChart (hq : q ≠ inf) (hJbp : Periodic (Jb q) 1)
     {ζ : ℝ × ℝ} (h₂ : 2 ≤ ζ.1) (hL : ζ.1 ≤ L - 2) :
     h₀.cappingAlmostComplex Jb hJb q L
@@ -402,9 +411,10 @@ theorem cappingAlmostComplex_positiveEndChart (hq : q ≠ inf) (hJbp : Periodic 
   rw [cappingAlmostComplex_of_re_endCoord_le h₀ Jb hJb hq hw (by linarith),
     pairOfPantsAlmostComplex_positiveEndChart h₀ Jb hJb hJbp h₂ hS, endSign_eq_one hq, one_mul]
 
-/-- **The plane in the plumbing coordinate.** Deep in the end `q`, the capping structure is the
-negative plane structure with end family `Jb q` at the point `(w - c_q) / ψ'` of the plane. This
-holds on the part `2 < Re z` of the end `q`, off the punctures `0`, `1` and `ψ(1)`. -/
+/-- *The plane in the plumbing coordinate.* Deep in the end {lean}`q`, the capping structure is the
+negative plane structure with end family {lean}`Jb q` at the point $`(w - c_q) / \psi'` of the
+plane. This holds on the part $`2 < \operatorname{Re} z` of the end {lean}`q`, off the punctures
+$`0`, $`1` and $`\psi(1)`. -/
 theorem cappingAlmostComplex_eq_negativePlaneAlmostComplex (hq : q ≠ inf) {w : ℂ}
     (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ q.plumbingMap L 1) (h2 : 2 < (q.endCoord w).re) :
     h₀.cappingAlmostComplex Jb hJb q L w =
@@ -414,12 +424,12 @@ theorem cappingAlmostComplex_eq_negativePlaneAlmostComplex (hq : q ≠ inf) {w :
       (update_self inf (Jb q) fun _ _ => J₀).symm hw h2,
     pairOfPantsAlmostComplex_update_inf h₀ (Jb q) (hJb q)]
 
-/-- **The capping structure is smooth.** For end structures which have period one in `t` and are
-`C^n` on `ℝ × M`, and neck lengths `L > 4`, the capping structure is `C^n` jointly in the neck
-length, the domain point and the target point, along any `C^n` family of these whose domain points
-lie in the capped cylinder `ℂ ∖ {c_q'}`, where `q'` is the other input: each domain point is the
-capped puncture `c_q` or a point of `ℂ ∖ {0, 1}`. The family may depend on further manifold
-parameters. -/
+/-- *The capping structure is smooth.* For end structures which have period one in $`t` and are
+$`C^n` on $`\mathbb{R} \times M`, and neck lengths $`L > 4`, the capping structure is $`C^n` jointly
+in the neck length, the domain point and the target point, along any $`C^n` family of these whose
+domain points lie in the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the
+other input: each domain point is the capped puncture $`c_q` or a point of
+$`\mathbb{C} \setminus \{0, 1\}`. The family may depend on further manifold parameters. -/
 theorem contMDiff_cappingAlmostComplex
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {I' : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]

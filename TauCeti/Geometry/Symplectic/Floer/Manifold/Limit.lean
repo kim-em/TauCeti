@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Floer solutions in a manifold
 
-Let maps `u i` into a manifold `M` solve the Floer equation `(du - X_K)^{0,1} = 0` at points
-`z i → z₀`, for a domain-dependent almost complex structure `J(z, x)` on `T_x M`. If their
-derivatives converge in the tangent bundle to the derivative of a map `v`, the Hamiltonian vector
-fields of `K` are continuous into the tangent bundle, and `J` is continuous in tangent coordinates,
-then the perturbed derivative `dv(z₀) - X_K(v z₀)` is complex linear for `J(z₀, v z₀)`; when `v` is
-differentiable at `z₀`, this says that `v` solves the Floer equation there. On a manifold there is
-no norm on the derivatives without a choice of metric, so convergence is convergence in the tangent
-bundle, and the passage to the limit is read in a trivialization of the tangent bundle at the limit
-point.
+Let maps $`u i` into a manifold $`M` solve the Floer equation $`(du - X_K)^{0,1} = 0` at points
+$`z i \to z_0`, for a domain-dependent almost complex structure $`J(z, x)` on $`T_x M`. If their
+derivatives converge in the tangent bundle to the derivative of a map $`v`, the Hamiltonian vector
+fields of $`K` are continuous into the tangent bundle, and $`J` is continuous in tangent
+coordinates, then the perturbed derivative $`dv(z_0) - X_K(v z_0)` is complex linear for
+$`J(z_0, v z_0)`; when $`v` is differentiable at $`z_0`, this says that $`v` solves the Floer
+equation there. On a manifold there is no norm on the derivatives without a choice of metric, so
+convergence is convergence in the tangent bundle, and the passage to the limit is read in a
+trivialization of the tangent bundle at the limit point.
 
 ## Main results
 
-* `TauCeti.isComplexLinearMap_of_tendsto_tangentBundle`: tangent-bundle limits of complex-linear
-  maps are complex linear, for structures continuous in tangent coordinates.
-* `SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto`: if the derivative of a map is
-  the limit in the tangent bundle of derivatives of Floer solutions, its perturbed derivative is
-  complex linear, for structures continuous in tangent coordinates.
+* {forward}`TauCeti.isComplexLinearMap_of_tendsto_tangentBundle`: tangent-bundle limits of
+  complex-linear maps are complex linear, for structures continuous in tangent coordinates.
+* {forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto)}`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto`:
+  if the derivative of a map is the limit in the tangent bundle of derivatives of Floer solutions,
+  its perturbed derivative is complex linear, for structures continuous in tangent coordinates.
 -/
 
 public section
@@ -40,14 +43,17 @@ namespace TauCeti.SmoothTwoForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **Limits of complex-linear maps in the tangent bundle are complex linear.** Let real-linear
-maps `A i : ℝ × ℝ → T_(x i) M` be complex linear for structures `J(z i, x i)`, where `J(z, x)` is a
-domain-dependent structure on `T_x M` and `z i → z₀`. If the values `A i e` converge in the tangent
-bundle to `L e`, for a linear map `L : ℝ × ℝ → T_(x₀) M`, and `J` is continuous at `(z₀, x₀)` in the
-tangent coordinates at `x₀`, then `L` is complex linear for `J(z₀, x₀)`. It is applied to
-perturbed derivatives in `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto`, and
-to rescaled perturbed derivatives in `TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`
-(`TauCeti/Geometry/Symplectic/Floer/Rescaling/Manifold.lean`). -/
+/-- *Limits of complex-linear maps in the tangent bundle are complex linear.* Let real-linear maps
+$`A i : \mathbb{R} \times \mathbb{R} \to T_{x i} M` be complex linear for structures $`J(z i, x i)`,
+where $`J(z, x)` is a domain-dependent structure on $`T_x M` and $`z i \to z_0`. If the values
+$`A i(e)` converge in the tangent bundle to $`L(e)`, for a linear map
+$`L : \mathbb{R} \times \mathbb{R} \to T_{x_0} M`, and {lean}`J` is continuous at $`(z_0, x_0)` in
+the tangent coordinates at {lean}`x₀`, then {lean}`L` is complex linear for $`J(z_0, x_0)`. It is
+applied to perturbed derivatives in
+{forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_tendsto`, and to rescaled
+perturbed derivatives in
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Manifold")}`TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Manifold`). -/
 theorem _root_.TauCeti.isComplexLinearMap_of_tendsto_tangentBundle [FiniteDimensional ℝ E]
     {ι : Type*} {l : Filter ι} [l.NeBot]
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {z : ι → ℝ × ℝ}
@@ -89,13 +95,14 @@ theorem _root_.TauCeti.isComplexLinearMap_of_tendsto_tangentBundle [FiniteDimens
       ContinuousLinearMap.comp_apply, Bundle.Trivialization.symmL_continuousLinearMapAt _ hb, hi,
       LinearMap.coe_toContinuousLinearMap']
 
-/-- **Limits of Floer solutions satisfy the Floer equation.** Let maps `u i` solve the Floer
-equation `(du - X_K)^{0,1} = 0` at points `z i → z₀`, for a domain-dependent structure `J(z, x)` on
-`T_x M`, and let their derivatives at `z i` converge in the tangent bundle to the derivative of a
-map `v` at `z₀`. If the Hamiltonian vector fields of `K` are continuous at `(z₀, v z₀)` as maps
-into the tangent bundle, and `J` is continuous at `(z₀, v z₀)` in the tangent coordinates at
-`v z₀`, then the perturbed derivative `dv(z₀) - X_K(v z₀)` is complex linear for `J(z₀, v z₀)`; when
-`v` is differentiable at `z₀`, this says that `v` solves the Floer equation there. -/
+/-- *Limits of Floer solutions satisfy the Floer equation.* Let maps $`u i` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` at points $`z i \to z_0`, for a domain-dependent structure $`J(z, x)` on
+$`T_x M`, and let their derivatives at $`z i` converge in the tangent bundle to the derivative of a
+map {lean}`v` at {lean}`z₀`. If the Hamiltonian vector fields of $`K` are continuous at
+{lean}`(z₀, v z₀)` as maps into the tangent bundle, and {lean}`J` is continuous at
+{lean}`(z₀, v z₀)` in the tangent coordinates at {lean}`v z₀`, then the perturbed derivative
+$`dv(z_0) - X_K(v z_0)` is complex linear for $`J(z_0, v z_0)`; when {lean}`v` is differentiable at
+{lean}`z₀`, this says that {lean}`v` solves the Floer equation there. -/
 theorem isComplexLinearMap_perturbedMFDeriv_of_tendsto (ω : SmoothTwoForm I M)
     [FiniteDimensional ℝ E] {Ks Kt : ℝ × ℝ → M → ℝ} {ι : Type*} {l : Filter ι} [l.NeBot]
     {u : ι → ℝ × ℝ → M} {z : ι → ℝ × ℝ} {z₀ : ℝ × ℝ} {v : ℝ × ℝ → M}

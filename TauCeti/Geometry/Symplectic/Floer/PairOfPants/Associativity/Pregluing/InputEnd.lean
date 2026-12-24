@@ -15,104 +15,113 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Affine
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Transfer
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a Floer cylinder into an input end of the associativity family
 
 Associativity of the pair-of-pants product counts the members of the associativity family
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, which live on spheres with three
-input ends at the moving punctures `c_i = associativityCenter f τ i`, of complex scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. The input end `i` is the end `0` of the pair of pants moved by the affine map
-`A_i(w) = c_i + a_i w`, read in the chart `ψ_i = A_i ∘ φ'_0`
-(`TauCeti.Floer.movingEndChart c a (some i)`). Let `u` solve the Floer equation of `K_τ` on the
-plane `U` minus the centers, converging along the input end `i` to an orbit `x` of `H_i`, and let
-`v` be a Floer cylinder breaking off there. Gluing the broken configuration corrects the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end
-(`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height `R - 1` of the end and the
-translate `v(s - 2R, t)` beyond `R + 1`, to an actual solution of the Floer equation of `K_τ`, by
-the Newton iteration along a family of approximate solutions
-(`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`) for the
-cylindrical metric `ρ (ds² + dt²)` of `ρ = TauCeti.Floer.movingEndsWeight c` and `2 < p < ∞`.
-This file supplies its inputs at the input ends, uniformly in `R`, and the resulting gluing
-theorems.
+$`K_{\tau}` $`=` {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`\mathrm{Hout}`,
+$`G`, $`G'`, $`L` and $`\tau`, which live on spheres with three input ends at the moving punctures
+$`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of complex scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. The input end $`i` is the end $`0` of the
+pair of pants moved by the affine map $`A_i(w) = c_i + a_i w`, read in the chart
+$`\psi_i = A_i \circ \varphi'_0` ({forward_lean}`TauCeti.Floer.movingEndChart c a (some i)`). Let
+$`u` solve the Floer equation of $`K_{\tau}` on the plane $`U` minus the centers, converging along
+the input end $`i` to an orbit $`x` of $`H_i`, and let $`v` be a Floer cylinder breaking off there.
+Gluing the broken configuration corrects the map
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to the height $`R - 1` of the end and the
+translate $`v(s - 2R, t)` beyond $`R + 1`, to an actual solution of the Floer equation of
+$`K_{\tau}`, by the Newton iteration along a family of approximate solutions
+({name}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add`) for the
+cylindrical metric $`\rho (ds^2 + dt^2)` of $`\rho = \operatorname{movingEndsWeight}(c)` and
+$`2 < p < \infty`. This file supplies its inputs at the input ends, uniformly in $`R`, and the
+resulting gluing theorems.
 
-* **The input end as a band chart.** The band chart of the input end `i`
-  (`TauCeti.Floer.movingEndsInputBandChart`) has chart `A_i ∘ φ'_0` and conformal scale `|a_i|`
-  times that of `φ'_0`. When the discs `|w - c_j| < |a_j| / 2` are pairwise disjoint, as along the
-  associativity path, on the part `s > 0` of the end the chart lands in `U`
-  (`TauCeti.ThricePuncturedSphere.equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne`),
-  and the conformal factor `r √ρ` is at least `2π`, and on the part `s ≥ 0` at most
-  `2π √(∑ j (|a_i| / |a_j|)² + |a_i|² / 4)`
-  (`TauCeti.Floer.two_mul_pi_le_movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight`,
-  `TauCeti.Floer.movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight_le`). So the estimates
-  at a moved end of a domain with a band chart
-  (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error`) apply, and far out on the
-  input end `i` the associativity datum is `H_i(t) dt`
-  (`TauCeti.Floer.associativityPerturbation_add_mul_comp_mul_eq_smul_endAngularForm`).
-* **A bounded `t`-derivative**: `ρ^(-1/2) ∂t w_R` is bounded on `U` independently of `R`, for any
-  sphere with moving input ends with disjoint input discs (in the namespace `TauCeti.Floer`,
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds`).
-* **A small defect**: `ρ^(-1/2) F(w_R)` is `O(e^{-κ R})` in `Lᵖ(U, ρ ds dt)` for every `p`, for
-  any sphere with moving input ends with disjoint input discs and any perturbation that is
-  `H_i(t) dt` far out on the input end `i` (in the namespace `TauCeti.SymplecticForm`, `
-exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds
-  `), so in particular for the associativity family (`
-exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity
-  `, in the same namespace).
-* **Gluing.** Given right inverses of the linearized operator
-  `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)` (`TauCeti.SymplecticForm.floerConformalW1pOperator`)
-  of norm at most `C₁` for every large `R`, some `ξ ∈ W^{1,p}_0(U)` of norm at most `C' e^{-κ R}`
-  makes `w_R + ξ` a solution of the Floer equation of `K_τ` in jet form almost everywhere on `U`
-  (in the namespace `TauCeti.SymplecticForm`,
-  `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`), and
-  for `C^ℓ` data, `1 ≤ ℓ ≤ ∞`, a classical `C^ℓ` solution of it lies within `C'' e^{-κ R}` of
-  `w_R` at every point
-  (`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity`, in the same
-  namespace). These are the counterparts at an input end of the associativity family of the gluing
-  theorems at a fixed end of the pair of pants,
-  `TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add` and
-  `TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`.
-* **Gluing from regular pieces.** If `D_u : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)` and
-  `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then so does `D_{w_R}` for every large
-  `R`, with a bound independent of `R` (in the namespace `TauCeti.SymplecticForm`,
-  `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_associativity`),
+* *The input end as a band chart.* The band chart of the input end $`i`
+  ({name}`TauCeti.Floer.movingEndsInputBandChart`) has chart $`A_i \circ \varphi'_0` and conformal
+  scale $`|a_i|` times that of $`\varphi'_0`. When the discs $`|w - c_j| < |a_j| / 2` are pairwise
+  disjoint, as along the associativity path, on the part $`s > 0` of the end the chart lands in $`U`
+  ({name}`TauCeti.ThricePuncturedSphere.equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne`),
+  and the conformal factor $`r \sqrt{\rho}` is at least $`2\pi`, and on the part $`s \ge 0` at most
+  $`2\pi \sqrt{\sum_j (|a_i| / |a_j|)^2 + |a_i|^2 / 4}`
+  ({name}`TauCeti.Floer.two_mul_pi_le_movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight`,
+  {name}`TauCeti.Floer.movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight_le`). So the
+  estimates at a moved end of a domain with a band chart
+  ({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Error`) apply, and far out
+  on the input end $`i` the associativity datum is $`H_i(t) dt`
+  ({name}`TauCeti.Floer.associativityPerturbation_add_mul_comp_mul_eq_smul_endAngularForm`).
+* *A bounded $`t`-derivative*: $`\rho^{-1/2} \partial t w_R` is bounded on $`U` independently of
+  $`R`, for any sphere with moving input ends with disjoint input discs (in the namespace
+  TauCeti.Floer,
+  {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds`).
+* *A small defect*: $`\rho^{-1/2} F(w_R)` is $`O(e^{-\kappa R})` in $`L^p(U, \rho ds dt)` for every
+  $`p`, for any sphere with moving input ends with disjoint input discs and any perturbation that is
+  $`H_i(t) dt` far out on the input end $`i` (in the namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds`),
+  so in particular for the associativity family
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity`,
+  in the same namespace).
+* *Gluing.* Given right inverses of the linearized operator
+  $`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)`
+  ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) of norm at most $`C_1` for every large
+  $`R`, some $`\xi \in W^{1,p}_0(U)` of norm at most $`C' e^{-\kappa R}` makes $`w_R + \xi` a
+  solution of the Floer equation of $`K_{\tau}` in jet form almost everywhere on $`U` (in the
+  namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`),
+  and for $`C^{\mathcal{l}}` data, $`1 \le \mathcal{l} \le \infty`, a classical $`C^{\mathcal{l}}`
+  solution of it lies within $`C'' e^{-\kappa R}` of $`w_R` at every point
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity`,
+  in the same namespace). These are the counterparts at an input end of the associativity family of
+  the gluing theorems at a fixed end of the pair of pants,
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`
+  and
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`.
+* *Gluing from regular pieces.* If $`D_u : W^{1,p}_0(U) \to L^p(U, \rho ds dt)` and
+  $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses, then so does
+  $`D_{w_R}` for every large $`R`, with a bound independent of $`R` (in the namespace
+  {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_associativity)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_associativity`),
   so the classical glued solutions exist
-  (`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular`,
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular`,
   in the same namespace).
 
 The target is a symplectic vector space.
 
 ## Main results
 
-* `TauCeti.Floer.`
-  `exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds`:
-  the `t`-derivative of the map pre-glued at an input end of a sphere with moving input ends is
-  bounded in the cylindrical metric, uniformly in `R`.
-* `TauCeti.SymplecticForm.` (`
-exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds
-  `) and `TauCeti.SymplecticForm.` (`
-exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity
-  `): the pre-gluing error at an input end of a sphere with moving input ends, and in particular of
-  the associativity family, is `O(e^{-κ R})` in `Lᵖ`.
-* `TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity`:
-  the inputs of the Newton iteration along the maps pre-glued at an input end, uniformly in `R`.
-* `TauCeti.SymplecticForm.`
-  `exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity` and
-  `TauCeti.SymplecticForm.`
-  `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity`:
+* TauCeti.Floer.
+  {forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds`:
+  the $`t`-derivative of the map pre-glued at an input end of a sphere with moving input ends is
+  bounded in the cylindrical metric, uniformly in $`R`.
+* {name}`TauCeti.SymplecticForm`.
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds`)
+  and {name}`TauCeti.SymplecticForm`.
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity`):
+  the pre-gluing error at an input end of a sphere with moving input ends, and in particular of the
+  associativity family, is $`O(e^{-\kappa R})` in $`L^p`.
+* {forward}`TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity`:
+  the inputs of the Newton iteration along the maps pre-glued at an input end, uniformly in $`R`.
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`
+  and {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity`:
   gluing a Floer cylinder into an input end of the associativity family, given uniformly bounded
   right inverses.
-* `TauCeti.SymplecticForm.`
-  `exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular`:
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular`:
   the same from regular pieces.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -131,25 +140,26 @@ namespace Floer
 
 open Real
 
-/-- A point of the plane minus the centers is not the moved centre `c i + a i e_0` of the input
-end `i`. -/
+/-- A point of the plane minus the centers is not the moved centre $`c i + a i e_0` of the input
+end {lean}`i`. -/
 private theorem ne_add_mul_endCenter_zero_of_mem {ι : Type*} {c a : ι → ℂ} (i : ι) :
     ∀ z ∈ {z : ℝ × ℝ | ∀ j, Complex.equivRealProdCLM.symm z ≠ c j},
       Complex.equivRealProdCLM.symm z ≠ c i + a i * zero.endCenter := fun _ hz ↦ by
   rw [endCenter_zero, mul_zero, add_zero]
   exact hz i
 
-/-- **The `t`-derivative of the map pre-glued at an input end of a sphere with moving input ends is
-bounded uniformly in the gluing parameter.** Let the discs `|w - c j| < |a j| / 2` of the input
-ends be pairwise disjoint, with `a j ≠ 0`, let `u` be differentiable on the plane minus the centers
-with derivative at most `B` in the cylindrical metric `ρ (ds² + dt²)` of
-`ρ = TauCeti.Floer.movingEndsWeight c`, let `v` be differentiable with derivative at most `B`, of
-period one in `t`, and let `x` be a loop of period one with derivative `X`. Suppose that `u` read in
-the chart `ψ_i` of the input end `i` converges to `x` in `C¹` as `s → ∞`, and `v` to `x` in `C⁰` as
-`s → -∞`, at an exponential rate, uniformly for `t ∈ [0, 1]`. Then the `t`-derivative of the map
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` pre-glued at the input end `i`, measured in the
-cylindrical metric, is bounded on the plane minus the centers by a constant independent of every
-large gluing parameter `R`. -/
+/-- *The $`t`-derivative of the map pre-glued at an input end of a sphere with moving input ends is
+bounded uniformly in the gluing parameter.* Let the discs $`|w - c(j)| < |a(j)| / 2` of the input
+ends be pairwise disjoint, with $`a j \ne 0`, let {lean}`u` be differentiable on the plane minus the
+centers with derivative at most {lean}`B` in the cylindrical metric $`\rho (ds^2 + dt^2)` of
+$`\rho = \operatorname{movingEndsWeight}(c)`, let {lean}`v` be differentiable with derivative at
+most {lean}`B`, of period one in $`t`, and let {lean}`x` be a loop of period one with derivative
+{lean}`X`. Suppose that {lean}`u` read in the chart $`\psi_i` of the input end {lean}`i` converges
+to {lean}`x` in $`C^1` as $`s \to \infty`, and {lean}`v` to {lean}`x` in $`C^0` as $`s \to -\infty`,
+at an exponential rate, uniformly for $`t \in [0, 1]`. Then the $`t`-derivative of the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` pre-glued at the input end
+{lean}`i`, measured in the cylindrical metric, is bounded on the plane minus the centers by a
+constant independent of every large gluing parameter $`R`. -/
 theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds
     {ι : Type*} [Fintype ι] {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι) {x X : ℝ → V}
@@ -192,19 +202,21 @@ variable [FiniteDimensional ℝ V] {H : Fin 3 → ℝ → V → ℝ} {Hout G G' 
 
 /-! ### The pre-gluing error -/
 
-/-- **The pre-gluing error at an input end of a sphere with moving input ends in `Lᵖ` of the
-cylindrical metric.** Let the scales `a j` be nonzero and the input discs `|w - c j| < |a j| / 2`
-pairwise disjoint, and let `K` be a perturbation whose datum read through the input end `i`,
-`w ↦ K(c i + a i w) ∘ (a i ·)`, is `H_i(t) dt` beyond the height `T₀`, for a one-periodic `C²`
-Hamiltonian `H_i`; let the structures `J` be a continuous family `J_i(t)` there, read in the chart
-`ψ_i` of the input end. Let `u` be `C¹` on the plane `U` minus the centers and solve there the
-Floer equation of `K`, with `u ∘ ψ_i` converging to a one-periodic orbit `x` of `H_i` in `C¹` at
-the exponential rate `κ > 0`, and let `v` be a `C¹` Floer cylinder of period one in `t` for
-`(J_i, H_i)` converging to `x` at the same rate as `s → -∞`. Then for every exponent `p` and every
-large `R` the Floer operator of the map `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` pre-glued at
-the input end, measured in the cylindrical metric `ρ (ds² + dt²)` of
-`ρ = TauCeti.Floer.movingEndsWeight c`, is exponentially small: `ρ^(-1/2) F(w_R)` lies in
-`Lᵖ(U, ρ ds dt)` with norm at most `C' e^{-κ R}`. -/
+/-- *The pre-gluing error at an input end of a sphere with moving input ends in $`L^p` of the
+cylindrical metric.* Let the scales $`a(j)` be nonzero and the input discs
+$`|w - c(j)| < |a(j)| / 2` pairwise disjoint, and let {lean}`K` be a perturbation whose datum read
+through the input end {lean}`i`, $`w \mapsto K(c i + a i w) \circ (a i \cdot)`, is $`H_i(t) dt`
+beyond the height {lean}`T₀`, for a one-periodic $`C^2` Hamiltonian $`H_i`; let the structures
+{lean}`J` be a continuous family $`J_i(t)` there, read in the chart $`\psi_i` of the input end. Let
+{lean}`u` be $`C^1` on the plane $`U` minus the centers and solve there the Floer equation of
+{lean}`K`, with $`u \circ \psi_i` converging to a one-periodic orbit {lean}`x` of $`H_i` in $`C^1`
+at the exponential rate $`\kappa > 0`, and let {lean}`v` be a $`C^1` Floer cylinder of period one in
+$`t` for $`(J_i, H_i)` converging to {lean}`x` at the same rate as $`s \to -\infty`. Then for every
+exponent {lean}`p` and every large $`R` the Floer operator of the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` pre-glued at the input end,
+measured in the cylindrical metric $`\rho (ds^2 + dt^2)` of
+$`\rho = \operatorname{movingEndsWeight}(c)`, is exponentially small: $`\rho^{-1/2} F(w_R)` lies in
+$`L^p(U, \rho ds dt)` with norm at most $`C' e^{-\kappa R}`. -/
 theorem
 exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_movingEnds
     (ω : SymplecticForm V) {ι : Type*} [Fintype ι] {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
@@ -273,17 +285,19 @@ exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd
     (by simpa only [hHe, realChart_add_mul_comp_positiveEndChart_zero, movingEndChart_some] using
       hdux) hvx (by simpa only [hHe] using hdvx) p
 
-/-- **The pre-gluing error at an input end of the associativity family in `Lᵖ` of the cylindrical
-metric.** For `L > 2`, let `H_i` be a `C²` Hamiltonian of period one, and let `J` be almost
-complex structures equal to a continuous family `J_i(t)` beyond the height `R₁` of the input end
-`i`, read in its chart `ψ_i`. Let `u` be `C¹` on the plane minus the centers `c_j` of the
-configuration at `τ` and solve there the Floer equation of the associativity family `K_τ`, with
-`u ∘ ψ_i` converging to a one-periodic orbit `x` of `H_i` in `C¹` at the exponential rate `κ > 0`,
-and let `v` be a `C¹` Floer cylinder of period one in `t` for `(J_i, H_i)` converging to `x` at the
-same rate as `s → -∞`. Then for every exponent `p` and every large `R` the Floer operator of the
-map `w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i`, measured in the
-cylindrical metric `ρ (ds² + dt²)` of `ρ = TauCeti.Floer.movingEndsWeight c`, is exponentially
-small: `ρ^(-1/2) F(w_R)` lies in `Lᵖ(U, ρ ds dt)` with norm at most `C' e^{-κ R}`. -/
+/-- *The pre-gluing error at an input end of the associativity family in $`L^p` of the cylindrical
+metric.* For $`L > 2`, let $`H_i` be a $`C^2` Hamiltonian of period one, and let {lean}`J` be almost
+complex structures equal to a continuous family $`J_i(t)` beyond the height {lean}`R₁` of the input
+end {lean}`i`, read in its chart $`\psi_i`. Let {lean}`u` be $`C^1` on the plane minus the centers
+$`c_j` of the configuration at {lean}`τ` and solve there the Floer equation of the associativity
+family $`K_{\tau}`, with $`u \circ \psi_i` converging to a one-periodic orbit {lean}`x` of $`H_i` in
+$`C^1` at the exponential rate $`\kappa > 0`, and let {lean}`v` be a $`C^1` Floer cylinder of period
+one in $`t` for $`(J_i, H_i)` converging to {lean}`x` at the same rate as $`s \to -\infty`. Then for
+every exponent {lean}`p` and every large $`R` the Floer operator of the map
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+{lean}`i`, measured in the cylindrical metric $`\rho (ds^2 + dt^2)` of
+$`\rho = \operatorname{movingEndsWeight}(c)`, is exponentially small: $`\rho^{-1/2} F(w_R)` lies in
+$`L^p(U, \rho ds dt)` with norm at most $`C' e^{-\kappa R}`. -/
 theorem
 exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (i : Fin 3) (hH : Periodic (H i) 1)
@@ -360,10 +374,11 @@ exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd
 /-! ### Gluing -/
 
 /-- The uniform inputs of the Newton iteration along the maps
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i` of the associativity
-family: for every large `R` the map `w_R` is continuous on the plane `U` minus the centers, its
-`t`-derivative in the cylindrical metric is bounded by a constant `B'` independent of `R`, and its
-defect for the member `τ` is `O(e^{-κ R})` in `Lᵖ(U, ρ ds dt)`. -/
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+{lean}`i` of the associativity family: for every large $`R` the map $`w_R` is continuous on the
+plane $`U` minus the centers, its $`t`-derivative in the cylindrical metric is bounded by a constant
+$`B'` independent of $`R`, and its defect for the member {lean}`τ` is $`O(e^{-\kappa R})` in
+$`L^p(U, \rho ds dt)`. -/
 theorem eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (i : Fin 3) (hH : Periodic (H i) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H i)))
@@ -456,20 +471,22 @@ exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd
     (hv.of_le (by norm_num)) hvp hR1 (isWeight_movingEndsWeight _).isOpen
     (ne_add_mul_endCenter_zero_of_mem i) (hu.of_le (by norm_num))).continuousOn
 
-/-- **Gluing a Floer cylinder into an input end of the associativity family, given uniformly
-bounded right inverses.** For `L > 2`, let `u` be a `C¹` solution of the Floer equation of the
-associativity family `K_τ` on the plane `U` minus the centers `c_j` of the configuration at `τ`,
-for structures `J` equal to `J_i(t)` beyond the height `R₁` of the input end `i`, with `u ∘ ψ_i`
-converging in `C¹` at the exponential rate `κ > 0` to a one-periodic orbit `x` of `H_i`, and let
-`v` be a `C¹` Floer cylinder of the end data, of period one in `t`, converging to `x` at the same
-rate as `s → -∞`; let the derivatives of `u` in the cylindrical metric `ρ (ds² + dt²)` and of `v`
-be bounded. Let `2 < p < ∞`, and let the data satisfy the bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`. Suppose that for every
-large `R` the linearized operator `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)` along the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i` has a right inverse of
-norm at most `C₁`. Then for every large `R` there is `ξ ∈ W^{1,p}_0(U)` of norm at most
-`C' e^{-κ R}` such that `w_R + ξ` solves the Floer equation of `K_τ` in jet form, read in the
-orthonormal frame of the cylindrical metric, almost everywhere on `U`. -/
+/-- *Gluing a Floer cylinder into an input end of the associativity family, given uniformly bounded
+right inverses.* For $`L > 2`, let {lean}`u` be a $`C^1` solution of the Floer equation of the
+associativity family $`K_{\tau}` on the plane $`U` minus the centers $`c_j` of the configuration at
+{lean}`τ`, for structures {lean}`J` equal to $`J_i(t)` beyond the height {lean}`R₁` of the input end
+{lean}`i`, with $`u \circ \psi_i` converging in $`C^1` at the exponential rate $`\kappa > 0` to a
+one-periodic orbit {lean}`x` of $`H_i`, and let {lean}`v` be a $`C^1` Floer cylinder of the end
+data, of period one in $`t`, converging to {lean}`x` at the same rate as $`s \to -\infty`; let the
+derivatives of {lean}`u` in the cylindrical metric $`\rho (ds^2 + dt^2)` and of {lean}`v` be
+bounded. Let $`2 < p < \infty`, and let the data satisfy the bounds of the Newton iteration
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`. Suppose that for
+every large $`R` the linearized operator $`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)` along the
+map $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+{lean}`i` has a right inverse of norm at most {lean}`C₁`. Then for every large $`R` there is
+$`\xi \in W^{1,p}_0(U)` of norm at most $`C' e^{-\kappa R}` such that $`w_R + \xi` solves the Floer
+equation of $`K_{\tau}` in jet form, read in the orthonormal frame of the cylindrical metric, almost
+everywhere on $`U`. -/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (i : Fin 3) (hH : Periodic (H i) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H i)))
@@ -605,17 +622,19 @@ theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_
     hκ hw hB' hp hpt hCF hJc (fun _ ↦ hGc) hJ'c (fun _ ↦ hG'c) hJC hJ hJ'K hJ'L (fun _ ↦ hG)
     (fun _ ↦ hG'K) (fun _ ↦ hG'L) (fun _ ↦ hKs) (fun _ ↦ hKt) hQ
 
-/-- **Gluing a Floer cylinder into an input end of the associativity family gives classical
-solutions.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`, with
-`1 ≤ ℓ ≤ ∞` and `L > 4`, let moreover `u` and `v` be of class `C^ℓ`, the Hamiltonians `H j`,
-`Hout`, `G` and `G'` of class `C^(ℓ+1)` and of period one, and the structures `J` of class `C^ℓ` on
-`U × V`, for the plane `U` minus the centers. Suppose that for every large `R` the linearized
-operator `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)` along the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i` has a right inverse of
-norm at most `C₁`. Then for every large `R` there is a map `w`, of class `C^ℓ` on `U`, which solves
-the Floer equation of the associativity family `K_τ` at every point of `U` and lies within
-`C' e^{-κ R}` of `w_R` at every point of the plane. -/
+/-- *Gluing a Floer cylinder into an input end of the associativity family gives classical
+solutions.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`,
+with $`1 \le \mathcal{l} \le \infty` and $`L > 4`, let moreover {lean}`u` and {lean}`v` be of class
+$`C^{\mathcal{l}}`, the Hamiltonians $`H(j)`, {lean}`Hout`, {lean}`G` and {lean}`G'` of class
+$`C^{\mathcal{l}+1}` and of period one, and the structures {lean}`J` of class $`C^{\mathcal{l}}` on
+$`U \times V`, for the plane $`U` minus the centers. Suppose that for every large $`R` the
+linearized operator $`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)` along the map
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+{lean}`i` has a right inverse of norm at most {lean}`C₁`. Then for every large $`R` there is a map
+$`w`, of class $`C^{\mathcal{l}}` on $`U`, which solves the Floer equation of the associativity
+family $`K_{\tau}` at every point of $`U` and lies within $`C' e^{-\kappa R}` of $`w_R` at every
+point of the plane. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hL : 4 < L) (τ : ℝ) (i : Fin 3)
     (hH : ∀ j, Periodic (H j) 1) (hHs : ∀ j, ContDiff ℝ (ℓ + 1) (uncurry (H j)))
@@ -745,20 +764,23 @@ theorem exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_assoc
   exact contDiffOn_preglueAffineEnd (ha i) hxℓ hxp hv hvp hR1 (isWeight_movingEndsWeight _).isOpen
     (ne_add_mul_endCenter_zero_of_mem i) hu
 
-/-- **Gluing a Floer cylinder into an input end of the associativity family from regular pieces.**
+/-- *Gluing a Floer cylinder into an input end of the associativity family from regular pieces.*
 Under the hypotheses of
-`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity`, with the end
-structures `J_i(t)` of class `C¹` and essentially bounded coefficients of the linearized operators
-along `u` and `v`, suppose instead of uniformly bounded right inverses along the pre-glued maps
-that `u` and `v` are regular: the linearized operators `D_u : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)` of
-the cylindrical metric on the plane `U` minus the centers and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have
-bounded right inverses. Then for every large `R` there is a map `w`, of class `C^ℓ` on `U`, which
-solves the Floer equation of the associativity family `K_τ` at every point of `U` and lies within
-`C' e^{-κ R}` of the map `w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i`
-at every point of the plane. The right inverses along `w_R` are those of
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_associativity`.
+{name}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity`, with the
+end structures $`J_i(t)` of class $`C^1` and essentially bounded coefficients of the linearized
+operators along {lean}`u` and {lean}`v`, suppose instead of uniformly bounded right inverses along
+the pre-glued maps that {lean}`u` and {lean}`v` are regular: the linearized operators
+$`D_u : W^{1,p}_0(U) \to L^p(U, \rho ds dt)` of the cylindrical metric on the plane $`U` minus the
+centers and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses. Then for
+every large $`R` there is a map $`w`, of class $`C^{\mathcal{l}}` on $`U`, which solves the Floer
+equation of the associativity family $`K_{\tau}` at every point of $`U` and lies within
+$`C' e^{-\kappa R}` of the map $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)`
+pre-glued at the input end {lean}`i` at every point of the plane. The right inverses along $`w_R`
+are those of
+{name}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_associativity`.
 This is the counterpart at an input end of
-`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_associativity_of_regular`. -/
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_associativity_of_regular`.
+-/
 theorem
 exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_associativity_of_regular
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hL : 4 < L) (τ : ℝ) (i : Fin 3)

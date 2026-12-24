@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Basic
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.Plumbing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex data on plumbed pairs of pants
 
-Glue the output of one pair of pants into an input `q` of another, with matching period-one
-almost complex structures on the glued ends. The structures on the two pieces agree on the
-cylindrical overlap, so they define an almost complex structure on the four-punctured sphere
-`ℂ ∖ {0, 1, ψ(1)}`, where `ψ` is the affine plumbing map. This supplies almost complex data
-for the broken-product ends of a four-punctured-sphere family.
+Glue the output of one pair of pants into an input $`q` of another, with matching period-one almost
+complex structures on the glued ends. The structures on the two pieces agree on the cylindrical
+overlap, so they define an almost complex structure on the four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, where $`\psi` is the affine plumbing map. This supplies
+almost complex data for the broken-product ends of a four-punctured-sphere family.
 
-`plumbedAlmostComplex` uses the inserted structure on the half-neck `Re z > L/2` and the
-receiving structure elsewhere. It is tame, and compatible when the end structures are
-compatible. The restriction formulas identify it with the original structures outside fixed
-width-two collars. For neck length `L > 4` it is smooth jointly in the length, domain point
-and external manifold parameter. In particular the moving seam introduces no loss of
-regularity: near it both formulas are the same cylindrical structure.
+{forward (full := TauCeti.Floer.plumbedAlmostComplex)}`plumbedAlmostComplex` uses the inserted
+structure on the half-neck $`\operatorname{Re} z > L/2` and the receiving structure elsewhere. It is
+tame, and compatible when the end structures are compatible. The restriction formulas identify it
+with the original structures outside fixed width-two collars. For neck length $`L > 4` it is smooth
+jointly in the length, domain point and external manifold parameter. In particular the moving seam
+introduces no loss of regularity: near it both formulas are the same cylindrical structure.
 
-The structures act on a fixed symplectic vector space; the external parameter may be a target
-point. The construction on the tangent bundle of a manifold target, which applies this one in
-each tangent fiber, is `TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex`.
+The structures act on a fixed symplectic vector space; the external parameter may be a target point.
+The construction on the tangent bundle of a manifold target, which applies this one in each tangent
+fiber, is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Plumbing")}`TauCeti.SmoothTwoForm.Compatible.plumbedAlmostComplex`.
 The two pieces may use different compatible base structures in their Cayley constructions.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 10.9.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 9.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 10.9.
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 9.
 -/
 
 public noncomputable section
@@ -63,9 +67,9 @@ theorem pairOfPantsAlmostComplex_plumbingMap (hab : Jb q = Ja inf) {w : ℂ}
     endCoord_plumbingMap q L hw, Complex.add_im, Complex.ofReal_im, add_zero, hab]
 
 open Classical in
-/-- Almost complex data on the four-punctured sphere obtained by plumbing the output of the
-first pair of pants into the input `q` of the second. The seam is at longitudinal coordinate
-`L/2`. For `L > 4`, `q ≠ ∞` and matching period-one end data, the formulas agree near the seam. -/
+/-- Almost complex data on the four-punctured sphere obtained by plumbing the output of the first
+pair of pants into the input {lean}`q` of the second. The seam is at longitudinal coordinate $`L/2`.
+For $`L > 4`, $`q \ne \infty` and matching period-one end data, the formulas agree near the seam. -/
 def plumbedAlmostComplex (Ja Jb : Puncture → ℝ → M → AlmostComplexStructure V)
     (hJa : ∀ r t x, ω.Tames (Ja r t x)) (hJb : ∀ r t x, ω.Tames (Jb r t x))
     (q : Puncture) (L : ℝ) (w : ℂ) (x : M) : AlmostComplexStructure V :=

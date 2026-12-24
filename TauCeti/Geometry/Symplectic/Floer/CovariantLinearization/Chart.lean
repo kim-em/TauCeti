@@ -13,86 +13,92 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Variation
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator in a symplectic chart
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, and let `φ : M → V` be
-a map into a vector space with a constant symplectic form `ω₀` whose differential at the points
-`y` near a point of `M` is surjective and pulls `ω₀` back to `ω`,
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, and let
+$`\varphi : M \to V` be a map into a vector space with a constant symplectic form $`\omega_0` whose
+differential at the points $`y` near a point of $`M` is surjective and pulls $`\omega_0` back to
+$`\omega`,
 
-`ω_y(v, w) = ω₀(dφ_y v, dφ_y w)`,
+$`\omega_y(v, w) = \omega_0(d\varphi_y(v), d\varphi_y(w))`,
 
 as a Darboux chart of a symplectic manifold
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_symplecticForm`) does on its source.
-Read the Floer data in the chart: Hamiltonians `K'(z, ·)` on `V` with `K(z, ·) = K'(z, ·) ∘ φ`
-near the point, and endomorphisms `J'(z, ·)` of `V` with `dφ_y ∘ J(z, y) = J'(z, φ y) ∘ dφ_y`.
-This file shows that the intrinsic Floer operator on `M`
-(`TauCeti.SmoothTwoForm.floerOperator`) and, at a solution, its covariant linearization
-(`TauCeti.SmoothTwoForm.floerLinearization`) are carried by `dφ` to the Floer operator
-`TauCeti.SymplecticForm.floerOperator` and the linearization
-`TauCeti.SymplecticForm.floerLinearization` of the coordinate equation on `(V, ω₀)`.
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_symplecticForm`)
+does on its source. Read the Floer data in the chart: Hamiltonians $`K'(z, \cdot)` on $`V` with
+$`K(z, \cdot) = K'(z, \cdot) \circ \varphi` near the point, and endomorphisms $`J'(z, \cdot)` of
+$`V` with $`d\varphi_y \circ J(z, y) = J'(z, \varphi(y)) \circ d\varphi_y`. This file shows that the
+intrinsic Floer operator on $`M` ({name}`TauCeti.SmoothTwoForm.floerOperator`) and, at a solution,
+its covariant linearization ({name}`TauCeti.SmoothTwoForm.floerLinearization`) are carried by
+$`d\varphi` to the Floer operator {name}`TauCeti.SymplecticForm.floerOperator` and the linearization
+{name}`TauCeti.SymplecticForm.floerLinearization` of the coordinate equation on $`(V, \omega_0)`.
 
-* **The Floer operator.** At a point `z` with `u z` where the chart has these properties, the
-  coordinate map `φ ∘ u` has Floer operator `dφ_(u z)` applied to the Floer operator of `u`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerOperator_comp`). This adds the `J`-term to
-  `TauCeti.SmoothTwoForm.IsNondegenerate.perturbedFDeriv_comp`, which compares
-  `d(φ ∘ u) - X_K'` with `dφ (du - X_K)` and involves no `J`: the chart hypothesis
-  `dφ ∘ J = J' ∘ dφ` carries `J (∂_t u - X_Kt)` across.
-* **The linearization at a solution.** Let `u_a` be a jointly `C²` family of maps whose member
-  `u_q` solves the Floer equation at `z`, let `ξ = ∂_a u_a` at `a = q` be its variation field and
-  let `∇` be any torsion-free connection on `M`. Then
+* *The Floer operator.* At a point $`z` with $`u(z)` where the chart has these properties, the
+  coordinate map $`\varphi \circ u` has Floer operator $`d\varphi_{u(z)}` applied to the Floer
+  operator of $`u` ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerOperator_comp`). This adds
+  the $`J`-term to {name}`TauCeti.SmoothTwoForm.IsNondegenerate.perturbedFDeriv_comp`, which
+  compares $`d(\varphi \circ u) - X_K'` with $`d\varphi(du - X_K)` and involves no $`J`: the chart
+  hypothesis $`d\varphi \circ J = J' \circ d\varphi` carries $`J(\partial_t u - X_{K_t})` across.
+* *The linearization at a solution.* Let $`u_a` be a jointly $`C^2` family of maps whose member
+  $`u_q` solves the Floer equation at $`z`, let $`\xi = \partial_a u_a` at $`a = q` be its variation
+  field and let $`\nabla` be any torsion-free connection on $`M`. Then
 
-  `dφ (D_(u_q) ξ) = D'_(φ ∘ u_q) (dφ ξ)`,
+  $`d\varphi(D_{u_q} \xi) = D'_{\varphi \circ u_q}(d\varphi(\xi))`,
 
-  where `D` is the covariant linearization on `M` and `D'` the linearization of the coordinate
-  Floer operator, applied to the variation field `∂_a (φ ∘ u_a)` of the coordinate family
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_comp`). The connection does not
-  appear on the right: at a solution the covariant linearization is the derivative of the Floer
-  operator of the family read in a trivialization
-  (`TauCeti.SmoothTwoForm.floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero`),
-  and since the operator vanishes at `a = q`, applying the differentials `dφ_(u_a z)` to it and
-  differentiating gives `dφ` applied to that derivative
-  (`TauCeti.Manifold.hasDerivAt_clm_apply_of_eq_zero`). Away from a solution the identity fails
-  in general: two torsion-free connections give linearizations differing by a term in the value
-  of the operator (`TauCeti.SmoothTwoForm.floerLinearization_sub_floerLinearization`).
+  where $`D` is the covariant linearization on $`M` and $`D'` the linearization of the coordinate
+  Floer operator, applied to the variation field $`\partial_a (\varphi \circ u_a)` of the coordinate
+  family ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_comp`). The connection
+  does not appear on the right: at a solution the covariant linearization is the derivative of the
+  Floer operator of the family read in a trivialization
+  ({name}`TauCeti.SmoothTwoForm.floerLinearization_eq_deriv_sectionCoord_of_floerOperator_eq_zero`),
+  and since the operator vanishes at $`a = q`, applying the differentials $`d\varphi_{u_a(z)}` to it
+  and differentiating gives $`d\varphi` applied to that derivative
+  ({name}`TauCeti.Manifold.hasDerivAt_clm_apply_of_eq_zero`). Away from a solution the identity
+  fails in general: two torsion-free connections give linearizations differing by a term in the
+  value of the operator ({name}`TauCeti.SmoothTwoForm.floerLinearization_sub_floerLinearization`).
 
-* **Every vector field.** For a smooth partial diffeomorphism `φ` onto an open subset of `V`, as a
-  Darboux chart is, the identity holds for every vector field `ξ` along a solution `u` whose
-  reading `Ξ = dφ ξ` in the chart is `C²`: `dφ (D_u ξ) = D'_(φ ∘ u) Ξ` (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq`).
-  Indeed `ξ` is the variation field of the family `φ⁻¹ (φ ∘ u + a Ξ)`, which is `u` at `a = 0`
-  (`PartialDiffeomorph.exists_family_curveVelocity_eq`),
-  and the covariant linearization at `z` only depends on the germ of the field at `z`
-  (`TauCeti.SmoothTwoForm.floerLinearization_congr_of_eventuallyEq`). No regularity of the
-  Hamiltonian vector fields of `K_s(z, ·)` and `K_t(z, ·)` is assumed: near `u z` these
-  Hamiltonians are the `C²` functions `K'_s(z, ·) ∘ φ` and `K'_t(z, ·) ∘ φ`.
-  For a cylindrical datum `K = H_t dt`, read in the chart as `K' = H'_t dt`, only `H'_t` at the
-  single time `t = z.2` enters
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_floerLinearization_eq_of_cylindrical`), and
-  `φ ∘ u` then solves the coordinate equation at `z`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerOperator_comp_eq_zero_of_cylindrical`).
-* **Frames.** For a frame `Φ w : F → T_(u w) M` along `u` read in the chart as `Ψ = dφ ∘ Φ`, the
-  linearization of the field `Φ e` is read as `(C Ψ + ∂_s Ψ + J' ∂_t Ψ) e`, where `C` is the
-  zeroth-order part `TauCeti.SymplecticForm.floerLinearizationCoeff` of the linearization of the
-  coordinate equation
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_frame_comp_of_partialDiffeomorph`).
-  This is the zeroth-order term of the operator `∂_s + J' ∂_t + C` read in the frame `Ψ`, the
-  coefficient field through which the Fredholm theory of the linearized operator on a
+* *Every vector field.* For a smooth partial diffeomorphism $`\varphi` onto an open subset of $`V`,
+  as a Darboux chart is, the identity holds for every vector field $`\xi` along a solution $`u`
+  whose reading $`\Xi = d\varphi(\xi)` in the chart is $`C^2`:
+  $`d\varphi(D_u \xi) = D'_{\varphi \circ u} \Xi` (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq)}`floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq`).
+  Indeed $`\xi` is the variation field of the family $`\varphi^{-1}(\varphi \circ u + a \Xi)`, which
+  is $`u` at $`a = 0` ({name}`PartialDiffeomorph.exists_family_curveVelocity_eq`), and the covariant
+  linearization at $`z` only depends on the germ of the field at $`z`
+  ({name}`TauCeti.SmoothTwoForm.floerLinearization_congr_of_eventuallyEq`). No regularity of the
+  Hamiltonian vector fields of $`K_s(z, \cdot)` and $`K_t(z, \cdot)` is assumed: near $`u(z)` these
+  Hamiltonians are the $`C^2` functions $`K'_s(z, \cdot) \circ \varphi` and
+  $`K'_t(z, \cdot) \circ \varphi`. For a cylindrical datum $`K = H_t dt`, read in the chart as
+  $`K' = H'_t dt`, only $`H'_t` at the single time $`t = z_2` enters
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mvfderiv_floerLinearization_eq_of_cylindrical`),
+  and $`\varphi \circ u` then solves the coordinate equation at $`z`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerOperator_comp_eq_zero_of_cylindrical`).
+* *Frames.* For a frame $`\Phi w : F \to T_{u w} M` along $`u` read in the chart as
+  $`\Psi = d\varphi \circ \Phi`, the linearization of the field $`\Phi e` is read as
+  $`(C \Psi + \partial_s \Psi + J' \partial_t \Psi) e`, where $`C` is the zeroth-order part
+  {name}`TauCeti.SymplecticForm.floerLinearizationCoeff` of the linearization of the coordinate
+  equation
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_frame_comp_of_partialDiffeomorph`).
+  This is the zeroth-order term of the operator $`\partial_s + J' \partial_t + C` read in the frame
+  $`\Psi`, the coefficient field through which the Fredholm theory of the linearized operator on a
   vector-space target reads it in unitary frames
-  (`TauCeti.Geometry.Symplectic.Floer.Sobolev.FrameFredholm`).
+  ({module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.FrameFredholm`).
 
 So the linearized operator at a solution with values in a symplectic chart is, in the chart, the
-linearized operator `TauCeti.SymplecticForm.floerLinearization` of a Floer equation on a
-symplectic vector space, the operator whose Fredholm and transversality theory is developed for
-a vector-space target, as in `TauCeti.SymplecticForm.fderiv_floerOperator_apply`. This holds on
-every vector field, and in every frame, along the part of a solution lying in the chart, such as
-an end of a Floer cylinder or pair of pants converging to an orbit in a Darboux chart.
+linearized operator {name}`TauCeti.SymplecticForm.floerLinearization` of a Floer equation on a
+symplectic vector space, the operator whose Fredholm and transversality theory is developed for a
+vector-space target, as in {name}`TauCeti.SymplecticForm.fderiv_floerOperator_apply`. This holds on
+every vector field, and in every frame, along the part of a solution lying in the chart, such as an
+end of a Floer cylinder or pair of pants converging to an orbit in a Darboux chart.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 3.1 and Section 8.1 (the linearized operator and
   its independence of the connection at a solution).
 -/
@@ -111,11 +117,12 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J : ℝ × ℝ → ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x} {J' : ℝ × ℝ → V → V →L[ℝ] V}
   {Ks Kt : ℝ × ℝ → M → ℝ} {Ks' Kt' : ℝ × ℝ → V → ℝ}
 
-/-- **The Floer operator in a symplectic chart.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.perturbedFDeriv_comp`, let `J'` be the endomorphisms `J`
-read in the chart at `u z`, `dφ ∘ J(z, u z) = J'(z, φ (u z)) ∘ dφ`. Then the Floer operator of the
-coordinate map `φ ∘ u` for `ω₀` is the differential of `φ` applied to the Floer operator of `u`
-for `ω`. -/
+/-- *The Floer operator in a symplectic chart.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.perturbedFDeriv_comp`, let {lean}`J'` be the
+endomorphisms {lean}`J` read in the chart at {lean}`u z`,
+$`d\varphi \circ J(z, u(z)) = J'(z, \varphi(u(z))) \circ d\varphi`. Then the Floer operator of the
+coordinate map $`\varphi \circ u` for {lean}`ω₀` is the differential of {lean}`φ` applied to the
+Floer operator of {lean}`u` for {lean}`ω`. -/
 theorem floerOperator_comp (hω : ω.IsNondegenerate) {u : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z)
     (hφ : MDifferentiableAt I 𝓘(ℝ, V) φ (u z)) (hsurj : Surjective (mvfderiv I φ (u z)))
@@ -129,8 +136,9 @@ theorem floerOperator_comp (hω : ω.IsNondegenerate) {u : ℝ × ℝ → M} {z 
     hω.perturbedFDeriv_comp hu hφ hsurj hform hKs hKt hKs' hKt', map_add, hJ]
   simp only [ContinuousLinearMap.comp_apply, comp_apply]
 
-/-- Near a parameter `q`, the Floer operator of the coordinate family `φ ∘ u_a` is `dφ` applied
-to the Floer operator of `u_a`, under the hypotheses of `floerLinearization_comp`. -/
+/-- Near a parameter {lean}`q`, the Floer operator of the coordinate family $`\varphi \circ u_a` is
+$`d\varphi` applied to the Floer operator of $`u_a`, under the hypotheses of
+{forward}`floerLinearization_comp`. -/
 private theorem eventually_floerOperator_comp (hω : ω.IsNondegenerate) {u : ℝ → ℝ × ℝ → M}
     {q : ℝ} {z : ℝ × ℝ} (hu : ContMDiffAt 𝓘(ℝ, ℝ × (ℝ × ℝ)) I 2 (uncurry u) (q, z))
     (hφ : ContMDiffAt I 𝓘(ℝ, V) 2 φ (u q z))
@@ -160,14 +168,15 @@ private theorem eventually_floerOperator_comp (hω : ω.IsNondegenerate) {u : �
     (hφa.mdifferentiableAt (by simp)) hsurj hform hKsa' hKta' (hKsa.differentiableAt (by simp))
     (hKta.differentiableAt (by simp)) hJa
 
-/-- **The linearized Floer operator in a symplectic chart.** Let `u_a` be a jointly `C²` family
-of maps whose member `u_q` solves the Floer equation for `ω` at `z`, and let `φ` be `C²` at
-`u_q z` with surjective differential pulling `ω₀` back to `ω` at every point near `u_q z`, where
-it also carries the endomorphisms `J z` to `J' z`. Let the Hamiltonians `Ks z`, `Kt z` agree near
-`u_q z` with `Ks' z ∘ φ`, `Kt' z ∘ φ`. Then for every torsion-free connection the differential of
-`φ` carries the covariant linearization at `u_q` of the variation field of the family to the
-linearization of the coordinate Floer operator at `φ ∘ u_q` of the variation field of the
-coordinate family `φ ∘ u_a`. -/
+/-- *The linearized Floer operator in a symplectic chart.* Let $`u_a` be a jointly $`C^2` family of
+maps whose member $`u_q` solves the Floer equation for {lean}`ω` at {lean}`z`, and let {lean}`φ` be
+$`C^2` at $`u_q z` with surjective differential pulling {lean}`ω₀` back to {lean}`ω` at every point
+near $`u_q z`, where it also carries the endomorphisms {lean}`J z` to {lean}`J' z`. Let the
+Hamiltonians {lean}`Ks z`, {lean}`Kt z` agree near $`u_q z` with {lean}`Ks' z ∘ φ`,
+{lean}`Kt' z ∘ φ`. Then for every torsion-free connection the differential of {lean}`φ` carries the
+covariant linearization at $`u_q` of the variation field of the family to the linearization of the
+coordinate Floer operator at $`\varphi \circ u_q` of the variation field of the coordinate family
+$`\varphi \circ u_a`. -/
 theorem floerLinearization_comp (hω : ω.IsNondegenerate)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
     {u : ℝ → ℝ × ℝ → M} {q : ℝ} {z : ℝ × ℝ}
@@ -231,13 +240,15 @@ theorem floerLinearization_comp (hω : ω.IsNondegenerate)
     Pi.zero_apply, map_zero, sub_zero, zero_apply, add_zero, comp_apply] at hvec
   exact (hint.congr_of_eventuallyEq hnear).unique hvec
 
-/-- **The linearized Floer operator in a Darboux chart.** The case of
-`TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_comp` for a smooth partial
-diffeomorphism `φ` from `M` onto an open subset of `V` pulling `ω₀` back to `ω` on its source, as a
-Darboux chart (`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_symplecticForm`) does:
-at a solution `u_q` with `u_q z` in the source of `φ`, the differential of `φ` carries the covariant
-linearization of the variation field of a jointly `C²` family to the linearization of the
-coordinate Floer operator, for data `J'`, `Ks'`, `Kt'` read in the chart near `u_q z`. -/
+/-- *The linearized Floer operator in a Darboux chart.* The case of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_comp` for a smooth partial
+diffeomorphism {lean}`φ` from {lean}`M` onto an open subset of {lean}`V` pulling {lean}`ω₀` back to
+{lean}`ω` on its source, as a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_symplecticForm`)
+does: at a solution $`u_q` with $`u_q z` in the source of {lean}`φ`, the differential of {lean}`φ`
+carries the covariant linearization of the variation field of a jointly $`C^2` family to the
+linearization of the coordinate Floer operator, for data {lean}`J'`, {lean}`Ks'`, {lean}`Kt'` read
+in the chart near $`u_q z`. -/
 theorem floerLinearization_comp_of_partialDiffeomorph (hω : ω.IsNondegenerate)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
@@ -264,19 +275,22 @@ theorem floerLinearization_comp_of_partialDiffeomorph (hω : ω.IsNondegenerate)
     exact ⟨(φ.bijective_mvfderiv (by simp) hy).surjective, hform y hy, hJy⟩
   exact hω.floerLinearization_comp cov htor hu hφ hchart hKs hKt hJ hJ' hKs' hKt' hF
 
-/-- **The linearized Floer operator in a Darboux chart, for every vector field.** Let `φ` be a
-smooth partial diffeomorphism from `M` onto an open subset of `V` pulling `ω₀` back to `ω` on its
-source, let `u` be `C²` at `z` and solve the Floer equation for `ω` at `z`, with `u z` in the source
-of `φ`, and read the Floer data in the chart near `u z` as `J'`, `Ks'`, `Kt'`. Let `ξ` be a vector
-field along `u` whose reading `Ξ = dφ ξ` in the chart near `z` is `C²` at `z`. Then for every
-torsion-free connection the differential of `φ` carries the covariant linearization of `ξ` at `u`
-to the linearization of the coordinate Floer operator at `φ ∘ u` of `Ξ`,
+/-- *The linearized Floer operator in a Darboux chart, for every vector field.* Let {lean}`φ` be a
+smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V` pulling {lean}`ω₀`
+back to {lean}`ω` on its source, let {lean}`u` be $`C^2` at {lean}`z` and solve the Floer equation
+for {lean}`ω` at {lean}`z`, with {lean}`u z` in the source of {lean}`φ`, and read the Floer data in
+the chart near {lean}`u z` as {lean}`J'`, {lean}`Ks'`, {lean}`Kt'`. Let {lean}`ξ` be a vector field
+along {lean}`u` whose reading $`\Xi = d\varphi(\xi)` in the chart near {lean}`z` is $`C^2` at
+{lean}`z`. Then for every torsion-free connection the differential of {lean}`φ` carries the
+covariant linearization of {lean}`ξ` at {lean}`u` to the linearization of the coordinate Floer
+operator at $`\varphi \circ u` of {lean}`Ξ`,
 
-`dφ (D_u ξ) = D'_(φ ∘ u) Ξ`.
+$`d\varphi(D_u \xi) = D'_{\varphi \circ u} \Xi`.
 
-This extends `floerLinearization_comp_of_partialDiffeomorph` from variation fields of families of
-maps to every vector field: `ξ` is the variation field of the family `φ⁻¹ (φ ∘ u + a Ξ)`
-(`PartialDiffeomorph.exists_family_curveVelocity_eq`). -/
+This extends {name}`floerLinearization_comp_of_partialDiffeomorph` from variation fields of families
+of maps to every vector field: {lean}`ξ` is the variation field of the family
+$`\varphi^{-1}(\varphi \circ u + a \Xi)`
+({name}`PartialDiffeomorph.exists_family_curveVelocity_eq`). -/
 theorem floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq (hω : ω.IsNondegenerate)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
@@ -301,18 +315,19 @@ theorem floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq (hω : ω.
   exact hω.floerLinearization_comp_of_partialDiffeomorph cov htor φ hform hv hsrc hJchart hKs hKt
     hJ hJ' hKs' hKt' hF
 
-/-- **The linearized Floer operator in a frame, read in a Darboux chart.** Under the hypotheses of
-`floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq`, let `Φ w : F → T_(u w) M` be a
-frame along `u` whose reading `Ψ w = dφ ∘ Φ w` in the chart near `z` is `C²` at `z`. Then the
-differential of `φ` carries the covariant linearization of the field `w ↦ Φ w e` to
+/-- *The linearized Floer operator in a frame, read in a Darboux chart.* Under the hypotheses of
+{name}`floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq`, let
+$`\Phi w : F \to T_{u w} M` be a frame along {lean}`u` whose reading
+$`\Psi w = d\varphi \circ \Phi w` in the chart near {lean}`z` is $`C^2` at {lean}`z`. Then the
+differential of {lean}`φ` carries the covariant linearization of the field $`w \mapsto \Phi w e` to
 
-`dφ (D_u (Φ e)) = (C Ψ + ∂_s Ψ + J' ∂_t Ψ) e`,
+$`d\varphi(D_u (\Phi e)) = (C \Psi + \partial_s \Psi + J' \partial_t \Psi) e`,
 
-where `C` is the zeroth-order part `TauCeti.SymplecticForm.floerLinearizationCoeff` of the
-linearization of the coordinate Floer operator at `φ ∘ u`. This is the zeroth-order term of the
-linearized operator read in the frame `Φ`, through the frame `Ψ` of the coordinate equation: the
-coefficient field of the vector-space reading in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.FrameFredholm`. -/
+where $`C` is the zeroth-order part {name}`TauCeti.SymplecticForm.floerLinearizationCoeff` of the
+linearization of the coordinate Floer operator at $`\varphi \circ u`. This is the zeroth-order term
+of the linearized operator read in the frame {lean}`Φ`, through the frame {lean}`Ψ` of the
+coordinate equation: the coefficient field of the vector-space reading in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.FrameFredholm`. -/
 theorem floerLinearization_frame_comp_of_partialDiffeomorph {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hω : ω.IsNondegenerate)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
@@ -348,12 +363,13 @@ section Cylindrical
 variable {Jt : ℝ → ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y} {Ht : ℝ → M → ℝ}
   {Jt' : ℝ → V → V →L[ℝ] V} {Ht' : ℝ → V → ℝ}
 
-/-- **The Floer equation for a cylindrical datum, read in a chart.** Let `φ` be a smooth partial
-diffeomorphism from `M` onto an open subset of `V` pulling `ω₀` back to `ω` on its source, and let
-`u` solve the Floer equation at `z` for the cylindrical datum `K = H_t dt`, with `u z ∈ φ.source`.
-If near `u z` the Hamiltonian `H_t` is read in the chart as `H'_t`, differentiable at `φ (u z)`,
-and at `u z` the endomorphism `J_t` is read as `J'_t`, then the coordinate map `φ ∘ u` solves the
-coordinate Floer equation at `z` for `K' = H'_t dt` and `J'`. -/
+/-- *The Floer equation for a cylindrical datum, read in a chart.* Let {lean}`φ` be a smooth partial
+diffeomorphism from {lean}`M` onto an open subset of {lean}`V` pulling {lean}`ω₀` back to {lean}`ω`
+on its source, and let {lean}`u` solve the Floer equation at {lean}`z` for the cylindrical datum
+$`K = H_t dt`, with {lean}`u z ∈ φ.source`. If near {lean}`u z` the Hamiltonian $`H_t` is read in
+the chart as $`H'_t`, differentiable at {lean}`φ (u z)`, and at {lean}`u z` the endomorphism $`J_t`
+is read as $`J'_t`, then the coordinate map $`\varphi \circ u` solves the coordinate Floer equation
+at {lean}`z` for $`K' = H'_t dt` and $`J'`. -/
 theorem floerOperator_comp_eq_zero_of_cylindrical (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hform : ∀ y ∈ φ.source, ∀ v w : TangentSpace I y,
@@ -372,19 +388,20 @@ theorem floerOperator_comp_eq_zero_of_cylindrical (hω : ω.IsNondegenerate)
     (φ.bijective_mvfderiv (by simp) hsrc).surjective (hform _ hsrc)
     (Eventually.of_forall fun _ ↦ rfl) hH (differentiableAt_const _) hH' hJchart, hF, map_zero]
 
-/-- **The linearized operator for a cylindrical datum, read in a chart.** Let `φ` be a smooth
-partial diffeomorphism from `M` onto an open subset of `V` pulling `ω₀` back to `ω` on its source,
-and let `u` be `C²` at `z`, with `u z ∈ φ.source`, and solve the Floer equation at `z` for the
-cylindrical datum `K = H_t dt`. Suppose that near `u z`, at the time `t = z.2`, the Hamiltonian
-`H_t` is read in the chart as `H'_t`, `C²` at `φ (u z)`, and the endomorphisms `J_t` as `J'_t`,
-differentiable at `φ (u z)`. Then for every torsion-free connection and every vector field `ξ`
-along `u` whose reading `Ξ = dφ ξ` near `z` is `C²` at `z`, the differential of `φ` carries the
-covariant linearization `D_u ξ` to the linearization of the coordinate Floer operator for
-`K' = H'_t dt` and `J'` at `φ ∘ u`:
+/-- *The linearized operator for a cylindrical datum, read in a chart.* Let {lean}`φ` be a smooth
+partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V` pulling {lean}`ω₀` back to
+{lean}`ω` on its source, and let {lean}`u` be $`C^2` at {lean}`z`, with {lean}`u z ∈ φ.source`, and
+solve the Floer equation at {lean}`z` for the cylindrical datum $`K = H_t dt`. Suppose that near
+{lean}`u z`, at the time $`t = z_2`, the Hamiltonian $`H_t` is read in the chart as $`H'_t`, $`C^2`
+at {lean}`φ (u z)`, and the endomorphisms $`J_t` as $`J'_t`, differentiable at {lean}`φ (u z)`. Then
+for every torsion-free connection and every vector field {lean}`ξ` along {lean}`u` whose reading
+$`\Xi = d\varphi(\xi)` near {lean}`z` is $`C^2` at {lean}`z`, the differential of {lean}`φ` carries
+the covariant linearization $`D_u \xi` to the linearization of the coordinate Floer operator for
+$`K' = H'_t dt` and $`J'` at $`\varphi \circ u`:
 
-`dφ (D_u ξ) = D'_(φ ∘ u) Ξ`.
+$`d\varphi(D_u \xi) = D'_{\varphi \circ u} \Xi`.
 
-This is `floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq` for the cylindrical
+This is {name}`floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq` for the cylindrical
 datum. -/
 theorem mvfderiv_floerLinearization_eq_of_cylindrical (hω : ω.IsNondegenerate)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)

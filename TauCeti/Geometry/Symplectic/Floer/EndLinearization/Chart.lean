@@ -13,70 +13,80 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
 import TauCeti.Topology.Instances.Real.TSupport
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The end estimate of the linearized Floer operator in a holomorphic end chart
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let `D_u` be the linearized
-Floer operator (`TauCeti.SymplecticForm.floerLinearization`) of Floer data `(J, K_s, K_t)` along a
-map `u`, written in real coordinates `ℝ × ℝ` of a punctured Riemann surface. A cylindrical end of
-the surface is read in a chart `ψ : ℝ × ℝ → ℝ × ℝ`, holomorphic, of period one in `t` and injective
-on `(R₁, ∞) × (0, 1)`, in which the end is the half-cylinder `s > R₁`. Suppose that beyond `R₁`
-the pulled-back perturbation `ψ^*K` (`TauCeti.Floer.perturbationPullback`) is `H_e(t) dt`, the
-structures are `J_e(t)`, and `u` solves the Floer equation, its loops converging to a nondegenerate
-orbit `x` of `H_e`. Then the `W^{1,2}` energy of a section `ξ` supported far out on the end, read
-in the chart, is controlled by the `L²` norm of `D_u ξ` on the whole surface
-(`exists_forall_setIntegral_comp_le_mul_integral_floerLinearization_of_chart`, in the namespace
-`TauCeti.SymplecticForm`):
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let $`D_u` be the linearized
+Floer operator ({name}`TauCeti.SymplecticForm.floerLinearization`) of Floer data $`(J, K_s, K_t)`
+along a map $`u`, written in real coordinates $`\mathbb{R} \times \mathbb{R}` of a punctured Riemann
+surface. A cylindrical end of the surface is read in a chart
+$`\psi : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}`, holomorphic, of period one
+in $`t` and injective on $`(R_1, \infty) \times (0, 1)`, in which the end is the half-cylinder
+$`s > R_1`. Suppose that beyond $`R_1` the pulled-back perturbation $`\psi^* K`
+({name}`TauCeti.Floer.perturbationPullback`) is $`H_e(t) dt`, the structures are $`J_e(t)`, and $`u`
+solves the Floer equation, its loops converging to a nondegenerate orbit $`x` of $`H_e`. Then the
+$`W^{1,2}` energy of a section $`\xi` supported far out on the end, read in the chart, is controlled
+by the $`L^2` norm of $`D_u \xi` on the whole surface
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_le_mul_integral_floerLinearization_of_chart)}`exists_forall_setIntegral_comp_le_mul_integral_floerLinearization_of_chart`,
+in the namespace {name}`TauCeti.SymplecticForm`):
 
-`∫_{(R₁, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ)‖² + ‖∂t (ξ ∘ ψ)‖² + ‖ξ ∘ ψ‖²) ≤ C ∫ ‖D_u ξ‖²`.
+$`\int_{(R_1, \infty) \times [0, 1]} (\|\partial s (\xi \circ \psi)\|^2 + \|\partial t (\xi \circ \psi)\|^2 + \|\xi \circ \psi\|^2) \le C \int \|D_u \xi\|^2`.
 
-This is the end ingredient of the semi-Fredholm estimate of `D_u` on a surface with cylindrical
+This is the end ingredient of the semi-Fredholm estimate of $`D_u` on a surface with cylindrical
 ends, for any family of end charts: the ends of the pair of pants, recentred ends, and the moving
 ends of the four-punctured spheres along which the associativity of the pair-of-pants product is
 proved.
 
-The proof reads the operator in the chart. Beyond `R₁` the operator of the pulled-back data along
-`u ∘ ψ` is the operator of the cylindrical datum `(J_e, 0, H_e)`, for which the end estimate on a
-half-cylinder holds
-(`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq` in the namespace
-`TauCeti.SymplecticForm`).
-Since `ψ` is holomorphic, the operator of the pulled-back data is `a - b J` times `D_u ξ` at `ψ`
-for the complex derivative `a + i b` of `ψ`, and changing variables along `ψ` bounds its `L²` norm
-by `1 + B²` times that of `D_u ξ`, where `B` bounds `J` along `u`
-(`TauCeti.SymplecticForm.setIntegral_norm_floerLinearization_perturbationPullback_sq_le`). The
-transformation law needs the components of `K` at the points of the end to be differentiable in
-the target point; they are multiples of `H_e(t)`, since `dψ` is invertible.
+The proof reads the operator in the chart. Beyond $`R_1` the operator of the pulled-back data along
+$`u \circ \psi` is the operator of the cylindrical datum $`(J_e, 0, H_e)`, for which the end
+estimate on a half-cylinder holds
+({name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`
+in the namespace {name}`TauCeti.SymplecticForm`). Since $`\psi` is holomorphic, the operator of the
+pulled-back data is $`a - b J` times $`D_u \xi` at $`\psi` for the complex derivative $`a + i b` of
+$`\psi`, and changing variables along $`\psi` bounds its $`L^2` norm by $`1 + B^2` times that of
+$`D_u \xi`, where $`B` bounds $`J` along $`u`
+({name}`TauCeti.SymplecticForm.setIntegral_norm_floerLinearization_perturbationPullback_sq_le`). The
+transformation law needs the components of $`K` at the points of the end to be differentiable in the
+target point; they are multiples of $`H_e(t)`, since $`d\psi` is invertible.
 
-The same holds for the formal adjoint `D_u^*` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`)
-on covector fields `η`, whose kernel is the cokernel of `D_u`
-(`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`,
-in the namespace `TauCeti.SymplecticForm`). A covector field is read in the chart as the
-`(0, 1)`-form `η' = η (ψ ·) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback`), on which the adjoint
-of the pulled-back data is the Jacobian `det dψ = a² + b²` times `D_u^* η` at `ψ`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`). The end estimate of the
-adjoint on a half-cylinder
-(`exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint` in the namespace
-`TauCeti.SymplecticForm`) then bounds the energy of `η'` by `∫ w ‖D_u^* η‖²` for any weight `w`
-with `det dψ ≤ w ∘ ψ` on the end: of the two factors of the Jacobian in the square norm, one is
-bounded by `w` and the other is absorbed by the change of variables. The natural weight is thus the
-Jacobian of the chart, read on the surface, which is comparable to the inverse of the conformal
-factor of a metric that is cylindrical on the end. Since the half-cylinder estimate is stated for
-`C²` fields, `ψ` is assumed `C³` and `J` and `u` `C²` far out on the end, so that `η'` is `C²`.
+The same holds for the formal adjoint $`D_u^*`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) on covector fields $`\eta`, whose kernel
+is the cokernel of $`D_u`
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`,
+in the namespace {name}`TauCeti.SymplecticForm`). A covector field is read in the chart as the
+$`(0, 1)`-form $`\eta' = \eta (\psi \cdot) \circ (a + b J)`
+({name}`TauCeti.Floer.covectorPullback`), on which the adjoint of the pulled-back data is the
+Jacobian $`\det d\psi = a^2 + b^2` times $`D_u^* \eta` at $`\psi`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`). The end estimate of
+the adjoint on a half-cylinder
+({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearizationAdjoint`
+in the namespace {name}`TauCeti.SymplecticForm`) then bounds the energy of $`\eta'` by
+$`\int w \|D_u^* \eta\|^2` for any weight $`w` with $`\det d\psi \le w \circ \psi` on the end: of
+the two factors of the Jacobian in the square norm, one is bounded by $`w` and the other is absorbed
+by the change of variables. The natural weight is thus the Jacobian of the chart, read on the
+surface, which is comparable to the inverse of the conformal factor of a metric that is cylindrical
+on the end. Since the half-cylinder estimate is stated for $`C^2` fields, $`\psi` is assumed $`C^3`
+and $`J` and $`u` $`C^2` far out on the end, so that $`\eta'` is $`C^2`.
 
-Off solutions, the Floer operator of the cylindrical datum along `u ∘ ψ` is `a F(u) - b J F(u)` for
-the Floer operator `F(u)` on the surface (`floerOperator_comp_of_chart`), the zeroth-order part
-of the linearized operator acquires the correction `-b (dJ(·)) F(u)`
-(`floerLinearizationCoeff_comp_of_chart_eq_sub`), and the adjoint of the
-pulled-back data acquires the correction `-b η' ∘ (dJ(·)) F(u)`
-(`floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub`). This is the form in which the
-transformation laws apply to approximate solutions, such as pre-glued maps.
+Off solutions, the Floer operator of the cylindrical datum along $`u \circ \psi` is
+$`a F(u) - b J F(u)` for the Floer operator $`F(u)` on the surface
+({forward (full := TauCeti.SymplecticForm.floerOperator_comp_of_chart)}`floerOperator_comp_of_chart`),
+the zeroth-order part of the linearized operator acquires the correction $`-b (dJ(\cdot)) F(u)`
+({forward (full := TauCeti.SymplecticForm.floerLinearizationCoeff_comp_of_chart_eq_sub)}`floerLinearizationCoeff_comp_of_chart_eq_sub`),
+and the adjoint of the pulled-back data acquires the correction $`-b \eta' \circ (dJ(\cdot)) F(u)`
+({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub)}`floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub`).
+This is the form in which the transformation laws apply to approximate solutions, such as pre-glued
+maps.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of Floer operators on surfaces with cylindrical ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1,
   on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -91,9 +101,9 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Where the pullback of `(K_s, K_t)` along a chart with nonzero complex-linear derivative is
-`H(t) dt` for a `C²` Hamiltonian `H(t)`, the components of `K` and their Hamiltonian vector fields
-are differentiable in the target point. -/
+/-- Where the pullback of $`(K_s, K_t)` along a chart with nonzero complex-linear derivative is
+$`H(t) dt` for a $`C^2` Hamiltonian $`H(t)`, the components of $`K` and their Hamiltonian vector
+fields are differentiable in the target point. -/
 private theorem differentiableAt_of_perturbationPullback (ω : SymplecticForm V) {h : V → ℝ}
     (hh : ContDiff ℝ 2 h) {ψ : ℝ × ℝ → ℝ × ℝ} {ζ : ℝ × ℝ}
     (hψJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -112,11 +122,11 @@ private theorem differentiableAt_of_perturbationPullback (ω : SymplecticForm V)
     fun y ↦ ((hh.differentiable two_ne_zero) y).const_mul c₂, fun y ↦ (hXh y).const_smul c₁,
     fun y ↦ (hXh y).const_smul c₂⟩
 
-/-- **The operator of an end, read in a holomorphic chart.** Beyond the height `R₁` of the chart
-`ψ`, where the structures are `J_e(t)`, bounded by `B` along `u`, the pulled-back perturbation is
-`H_e(t) dt` and `u` solves the Floer equation, the `L²` norm over a band `[a, b] × [0, 1]` of the
-operator of the cylindrical datum `(J_e, 0, H_e)` along `u ∘ ψ` on `ξ ∘ ψ` is at most `1 + B²`
-times the `L²` norm of `D_u ξ`. -/
+/-- *The operator of an end, read in a holomorphic chart.* Beyond the height {lean}`R₁` of the chart
+{lean}`ψ`, where the structures are $`J_e(t)`, bounded by {lean}`B` along {lean}`u`, the pulled-back
+perturbation is $`H_e(t) dt` and {lean}`u` solves the Floer equation, the $`L^2` norm over a band
+$`[a, b] \times [0, 1]` of the operator of the cylindrical datum $`(J_e, 0, H_e)` along
+$`u \circ \psi` on $`\xi \circ \psi` is at most $`1 + B^2` times the $`L^2` norm of $`D_u \xi`. -/
 private theorem setIntegral_norm_floerLinearization_comp_sq_le_of_chart (ω : SymplecticForm V)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ : ℝ × ℝ → ℝ × ℝ} {R₁ : ℝ} (hψ : ∀ ζ : ℝ × ℝ, R₁ < ζ.1 → DifferentiableAt ℝ ψ ζ)
@@ -167,20 +177,21 @@ private theorem setIntegral_norm_floerLinearization_comp_sq_le_of_chart (ω : Sy
   · exact mul_le_mul_of_nonneg_left (setIntegral_le_integral hint
       (ae_of_all _ fun _ ↦ sq_nonneg _)) (by positivity)
 
-/-- **The end estimate in a holomorphic end chart.** Let `x` be an orbit of a jointly `C²`
-Hamiltonian `H_e` whose suspended vector field is globally Lipschitz, with `x(0)` a nondegenerate
-fixed point of the time-one map, and let `J_e(t)` be a `C¹` family of almost complex structures
-compatible along `x`. Let `ψ` be a chart of a cylindrical end, of period one in `t`, injective on
-`(R₁, ∞) × (0, 1)` and `C²` with nonzero complex-linear derivative beyond `R₁`. Let
-`(J, K_s, K_t)` be Floer data whose structures are `J_e(t)` and whose pulled-back perturbation
-`ψ^*K` is `H_e(t) dt` beyond `R₁` in the chart, and let `u` be `C¹` and solve the Floer equation
-there, its loops converging uniformly to `x` while the slice defect `∂t (u ∘ ψ) - X_{H_e}` tends
-uniformly to zero. Then there are `C` and `R > R₁` such that every `C²` section `ξ` with `ξ ∘ ψ`
-vanishing outside a band `(R, b) × ℝ`, and with `‖D_u ξ‖²` integrable, satisfies
+/-- *The end estimate in a holomorphic end chart.* Let {lean}`x` be an orbit of a jointly $`C^2`
+Hamiltonian $`H_e` whose suspended vector field is globally Lipschitz, with $`x(0)` a nondegenerate
+fixed point of the time-one map, and let $`J_e(t)` be a $`C^1` family of almost complex structures
+compatible along {lean}`x`. Let {lean}`ψ` be a chart of a cylindrical end, of period one in $`t`,
+injective on $`(R_1, \infty) \times (0, 1)` and $`C^2` with nonzero complex-linear derivative beyond
+{lean}`R₁`. Let $`(J, K_s, K_t)` be Floer data whose structures are $`J_e(t)` and whose pulled-back
+perturbation $`\psi^* K` is $`H_e(t) dt` beyond {lean}`R₁` in the chart, and let {lean}`u` be $`C^1`
+and solve the Floer equation there, its loops converging uniformly to {lean}`x` while the slice
+defect $`\partial t (u \circ \psi) - X_{H_e}` tends uniformly to zero. Then there are $`C` and
+$`R > R_1` such that every $`C^2` section $`\xi` with $`\xi \circ \psi` vanishing outside a band
+$`(R, b) \times \mathbb{R}`, and with $`\|D_u \xi\|^2` integrable, satisfies
 
-`∫_{(R₁, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ)‖² + ‖∂t (ξ ∘ ψ)‖² + ‖ξ ∘ ψ‖²) ≤ C ∫ ‖D_u ξ‖²`
+$`\int_{(R_1, \infty) \times [0, 1]} (\|\partial s (\xi \circ \psi)\|^2 + \|\partial t (\xi \circ \psi)\|^2 + \|\xi \circ \psi\|^2) \le C \int \|D_u \xi\|^2`
 
-for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`. -/
+for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`. -/
 theorem exists_forall_setIntegral_comp_le_mul_integral_floerLinearization_of_chart
     (ω : SymplecticForm V) {He : ℝ → V → ℝ} {L : ℝ≥0}
     (hX : LipschitzWith L (ω.timeDependentHamiltonianSuspension He))
@@ -263,10 +274,11 @@ theorem exists_forall_setIntegral_comp_le_mul_integral_floerLinearization_of_cha
 
 /-! ### The formal adjoint -/
 
-/-- **The Floer operator of an end, read in a holomorphic chart.** At a point `ζ` where `dψ_ζ` is
-complex linear and nonzero, `J (ψ ζ) = J_e(ζ.2)` and the pulled-back perturbation is
-`H_e(ζ.2) dt`, the Floer operator of the cylindrical datum `(J_e, 0, H_e)` along `u ∘ ψ` at `ζ` is
-`a F(u) - b J F(u)` for the Floer operator `F(u)` at `ψ ζ` and `(a, b) = dψ_ζ (1, 0)`. -/
+/-- *The Floer operator of an end, read in a holomorphic chart.* At a point {lean}`ζ` where
+$`d\psi_\zeta` is complex linear and nonzero, $`J(\psi(\zeta)) = J_e(\zeta_2)` and the pulled-back
+perturbation is $`H_e(\zeta_2) dt`, the Floer operator of the cylindrical datum $`(J_e, 0, H_e)`
+along $`u \circ \psi` at {lean}`ζ` is $`a F(u) - b J F(u)` for the Floer operator $`F(u)` at
+{lean}`ψ ζ` and $`(a, b) = d\psi_\zeta(1, 0)`. -/
 theorem floerOperator_comp_of_chart (ω : SymplecticForm V) {He : ℝ → V → ℝ}
     (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ : ℝ × ℝ → ℝ × ℝ} {ζ : ℝ × ℝ} (hψ : DifferentiableAt ℝ ψ ζ)
@@ -290,13 +302,13 @@ theorem floerOperator_comp_of_chart (ω : SymplecticForm V) {He : ℝ → V → 
   -- The Floer operator at `ζ` sees the structures and the perturbation only at `ζ`.
   simp only [floerOperator_def, hJeq, hKs, hKt, Pi.zero_def]
 
-/-- **The zeroth-order part of the linearized operator of an end, read in a holomorphic chart,
-off solutions.** At a point `ζ` where `dψ_ζ` is complex linear and nonzero, `J (ψ ζ) = J_e(ζ.2)`
-and the pulled-back perturbation is `H_e(ζ.2) dt`, the zeroth-order part of the linearized
-operator of the cylindrical datum `(J_e, 0, H_e)` along `u ∘ ψ` at `ζ` is
-`a C - b J C - b (dJ(·)) F(u)`, for the zeroth-order part `C` and the Floer operator `F(u)` at
-`ψ ζ`, `J = J(ψ ζ, u (ψ ζ))`, the target derivative `dJ` of `J(ψ ζ, ·)` and
-`(a, b) = dψ_ζ (1, 0)`. -/
+/-- *The zeroth-order part of the linearized operator of an end, read in a holomorphic chart, off
+solutions.* At a point {lean}`ζ` where $`d\psi_\zeta` is complex linear and nonzero,
+$`J(\psi(\zeta)) = J_e(\zeta_2)` and the pulled-back perturbation is $`H_e(\zeta_2) dt`, the
+zeroth-order part of the linearized operator of the cylindrical datum $`(J_e, 0, H_e)` along
+$`u \circ \psi` at {lean}`ζ` is $`a C - b J C - b (dJ(\cdot)) F(u)`, for the zeroth-order part $`C`
+and the Floer operator $`F(u)` at {lean}`ψ ζ`, $`J = J(\psi(\zeta), u(\psi(\zeta)))`, the target
+derivative $`dJ` of $`J(\psi \zeta, \cdot)` and $`(a, b) = d\psi_\zeta(1, 0)`. -/
 theorem floerLinearizationCoeff_comp_of_chart_eq_sub (ω : SymplecticForm V) {He : ℝ → V → ℝ}
     (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ : ℝ × ℝ → ℝ × ℝ} {ζ : ℝ × ℝ} (hψ : DifferentiableAt ℝ ψ ζ)
@@ -326,13 +338,14 @@ theorem floerLinearizationCoeff_comp_of_chart_eq_sub (ω : SymplecticForm V) {He
   -- The zeroth-order part at `ζ` sees the structures and the perturbation only at `ζ`.
   exact ω.floerLinearizationCoeff_congr_data _ (by simp only [hJeq]) hKs.symm hKt.symm
 
-/-- **The adjoint of an end, read in a holomorphic chart, off solutions.** Beyond the height `R₁`
-of the chart `ψ`, where the structures are `J_e(t)` and the pulled-back perturbation is
-`H_e(t) dt`, the formal adjoint of the cylindrical datum `(J_e, 0, H_e)` along `u ∘ ψ` on the
-pulled-back form `η' = η (ψ ·) ∘ (a + b J)` at `ζ` is the Jacobian of `ψ` times `D_u^* η` at `ψ ζ`,
-minus `b η'(ζ) ∘ (dJ(·)) F(u)`, for `(a, b) = dψ_ζ (1, 0)`, the target derivative `dJ` of
-`J(ψ ζ, ·)` at `u (ψ ζ)` and the Floer operator `F(u)` at `ψ ζ`. The correction is small where
-`u` is an approximate solution. -/
+/-- *The adjoint of an end, read in a holomorphic chart, off solutions.* Beyond the height
+{lean}`R₁` of the chart {lean}`ψ`, where the structures are $`J_e(t)` and the pulled-back
+perturbation is $`H_e(t) dt`, the formal adjoint of the cylindrical datum $`(J_e, 0, H_e)` along
+$`u \circ \psi` on the pulled-back form $`\eta' = \eta (\psi \cdot) \circ (a + b J)` at {lean}`ζ` is
+the Jacobian of {lean}`ψ` times $`D_u^* \eta` at {lean}`ψ ζ`, minus
+$`b \eta'(\zeta) \circ (dJ(\cdot)) F(u)`, for $`(a, b) = d\psi_\zeta(1, 0)`, the target derivative
+$`dJ` of $`J(\psi \zeta, \cdot)` at {lean}`u (ψ ζ)` and the Floer operator $`F(u)` at {lean}`ψ ζ`.
+The correction is small where {lean}`u` is an approximate solution. -/
 theorem floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub (ω : SymplecticForm V)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ : ℝ × ℝ → ℝ × ℝ} {R₁ : ℝ} (hψ : ∀ ζ : ℝ × ℝ, R₁ < ζ.1 → ContDiffAt ℝ 2 ψ ζ)
@@ -368,10 +381,11 @@ theorem floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub (ω : Symplec
   filter_upwards [hU] with ζ' hζ'
   simp only [hJeq ζ' hζ']
 
-/-- **The adjoint of an end, read in a holomorphic chart.** Beyond the height `R₁` of the chart
-`ψ`, where the structures are `J_e(t)`, the pulled-back perturbation is `H_e(t) dt` and `u` solves
-the Floer equation, the formal adjoint of the cylindrical datum `(J_e, 0, H_e)` along `u ∘ ψ` on
-the pulled-back form `η (ψ ·) ∘ (a + b J)` is the Jacobian of `ψ` times `D_u^* η` at `ψ ζ`. -/
+/-- *The adjoint of an end, read in a holomorphic chart.* Beyond the height {lean}`R₁` of the chart
+{lean}`ψ`, where the structures are $`J_e(t)`, the pulled-back perturbation is $`H_e(t) dt` and
+{lean}`u` solves the Floer equation, the formal adjoint of the cylindrical datum $`(J_e, 0, H_e)`
+along $`u \circ \psi` on the pulled-back form $`\eta (\psi \cdot) \circ (a + b J)` is the Jacobian
+of {lean}`ψ` times $`D_u^* \eta` at {lean}`ψ ζ`. -/
 theorem floerLinearizationAdjoint_covectorPullback_of_chart (ω : SymplecticForm V)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ : ℝ × ℝ → ℝ × ℝ} {R₁ : ℝ} (hψ : ∀ ζ : ℝ × ℝ, R₁ < ζ.1 → ContDiffAt ℝ 2 ψ ζ)
@@ -395,13 +409,14 @@ theorem floerLinearizationAdjoint_covectorPullback_of_chart (ω : SymplecticForm
     hu hη hJu, (floerOperator_eq_zero_iff ω J Ks Kt u (ψ ζ)).2 hF, map_zero,
     ContinuousLinearMap.comp_zero, smul_zero, sub_zero]
 
-/-- **The adjoint of an end, read in a holomorphic chart, in `L²`.** Beyond the height `R₁` of the
-chart `ψ`, where the structures are `J_e(t)`, the pulled-back perturbation is `H_e(t) dt` and `u`
-solves the Floer equation, let `w ≥ 0` be a weight with `det dψ ≤ w ∘ ψ`. Then the `L²` norm over
-a band `[a, b] × [0, 1]` of the adjoint of the cylindrical datum `(J_e, 0, H_e)` along `u ∘ ψ` on
-the pulled-back form `η (ψ ·) ∘ (a + b J)` is at most the integral of `w ‖D_u^* η‖²`: of the two
-factors of the Jacobian in the square norm, one is bounded by `w` and the other is absorbed by the
-change of variables. -/
+/-- *The adjoint of an end, read in a holomorphic chart, in $`L^2`.* Beyond the height {lean}`R₁` of
+the chart {lean}`ψ`, where the structures are $`J_e(t)`, the pulled-back perturbation is
+$`H_e(t) dt` and {lean}`u` solves the Floer equation, let $`w \ge 0` be a weight with
+$`\det d\psi \le w \circ \psi`. Then the $`L^2` norm over a band $`[a, b] \times [0, 1]` of the
+adjoint of the cylindrical datum $`(J_e, 0, H_e)` along $`u \circ \psi` on the pulled-back form
+$`\eta (\psi \cdot) \circ (a + b J)` is at most the integral of $`w \|D_u^* \eta\|^2`: of the two
+factors of the Jacobian in the square norm, one is bounded by {lean}`w` and the other is absorbed by
+the change of variables. -/
 private theorem setIntegral_norm_floerLinearizationAdjoint_covectorPullback_sq_le_of_chart
     (ω : SymplecticForm V) {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He))
     {Je : ℝ → V → AlmostComplexStructure V} {ψ : ℝ × ℝ → ℝ × ℝ} {R₁ : ℝ}
@@ -444,30 +459,32 @@ private theorem setIntegral_norm_floerLinearizationAdjoint_covectorPullback_sq_l
     (hu ζ hζ') (hη _) (hJu ζ hζ') (hF ζ hζ'), norm_smul, Real.norm_eq_abs,
     abs_of_nonneg (hdet ζ hζ')]
 
-/-- **The end estimate of the formal adjoint in a holomorphic end chart.** Let `x` be an orbit of a
-jointly `C²` Hamiltonian `H_e` whose suspended vector field is globally Lipschitz, with `x(0)` a
-nondegenerate fixed point of the time-one map, and let `J_e(t)` be a `C²` family of almost complex
-structures compatible along `x`. Let `ψ` be a chart of a cylindrical end, of period one in `t`,
-injective on `(R₁, ∞) × (0, 1)` and `C³` with nonzero complex-linear derivative beyond `R₁`. Let
-`(J, K_s, K_t)` be Floer data whose structures are `J_e(t)` and whose pulled-back perturbation
-`ψ^*K` is `H_e(t) dt` beyond `R₁` in the chart, with `J` `C¹` and compatible along `u` there, and
-let `u` be `C²` and solve the Floer equation there, its loops converging uniformly to `x` while the
-slice defect `∂t (u ∘ ψ) - X_{H_e}` tends uniformly to zero. Let `w ≥ 0` be a weight dominating the
-Jacobian of the chart: `det dψ ≤ w ∘ ψ` beyond `R₁`. Then there are `C` and `R > R₁` such that every
-`C²` covector field `η` with `η ∘ ψ` vanishing outside a band `(R, b) × ℝ`, and with
-`w ‖D_u^* η‖²` integrable, satisfies
+/-- *The end estimate of the formal adjoint in a holomorphic end chart.* Let {lean}`x` be an orbit
+of a jointly $`C^2` Hamiltonian $`H_e` whose suspended vector field is globally Lipschitz, with
+$`x(0)` a nondegenerate fixed point of the time-one map, and let $`J_e(t)` be a $`C^2` family of
+almost complex structures compatible along {lean}`x`. Let {lean}`ψ` be a chart of a cylindrical end,
+of period one in $`t`, injective on $`(R_1, \infty) \times (0, 1)` and $`C^3` with nonzero
+complex-linear derivative beyond {lean}`R₁`. Let $`(J, K_s, K_t)` be Floer data whose structures are
+$`J_e(t)` and whose pulled-back perturbation $`\psi^* K` is $`H_e(t) dt` beyond {lean}`R₁` in the
+chart, with {lean}`J` $`C^1` and compatible along {lean}`u` there, and let {lean}`u` be $`C^2` and
+solve the Floer equation there, its loops converging uniformly to {lean}`x` while the slice defect
+$`\partial t (u \circ \psi) - X_{H_e}` tends uniformly to zero. Let $`w \ge 0` be a weight
+dominating the Jacobian of the chart: $`\det d\psi \le w \circ \psi` beyond {lean}`R₁`. Then there
+are $`C` and $`R > R_1` such that every $`C^2` covector field $`\eta` with $`\eta \circ \psi`
+vanishing outside a band $`(R, b) \times \mathbb{R}`, and with $`w \|D_u^* \eta\|^2` integrable,
+satisfies
 
-`∫_{(R₁, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C ∫ w ‖D_u^* η‖²`
+$`\int_{(R_1, \infty) \times [0, 1]} (\|\partial s \eta'\|^2 + \|\partial t \eta'\|^2 + \|\eta'\|^2) \le C \int w \|D_u^* \eta\|^2`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the data `(J, K_s, K_t)`, where
-`η' = η (ψ ·) ∘ (a + b J)` is `η` read in the chart as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`).
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the data $`(J, K_s, K_t)`, where
+$`\eta' = \eta (\psi \cdot) \circ (a + b J)` is $`\eta` read in the chart as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`).
 
-The adjoint of the cylindrical datum on `η'` is the Jacobian of `ψ` times `D_u^* η`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`), and one factor of the
-Jacobian is absorbed by the change of variables, so the natural weight is the Jacobian itself, read
-on the surface. The form `η'` is `C²` because `ψ` is `C³` and `J` and `u` are `C²` far out on the
-end. -/
+The adjoint of the cylindrical datum on $`\eta'` is the Jacobian of {lean}`ψ` times $`D_u^* \eta`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`), and one factor of
+the Jacobian is absorbed by the change of variables, so the natural weight is the Jacobian itself,
+read on the surface. The form $`\eta'` is $`C^2` because {lean}`ψ` is $`C^3` and {lean}`J` and
+{lean}`u` are $`C^2` far out on the end. -/
 theorem
 exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart
     (ω : SymplecticForm V) {He : ℝ → V → ℝ} {L : ℝ≥0}

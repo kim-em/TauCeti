@@ -8,47 +8,54 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Section
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing Floer cylinders broken at an orbit
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H_t` a Hamiltonian and `J_t(y)` a
-family of endomorphisms, both of period one in `t`, and let `x` be a one-periodic orbit of
-`X_{H_t}`. Let `u` and `v` be Floer cylinders of the datum `K = H_t dt`, with `u` converging to `x`
-as `s → +∞` and `v` converging to `x` as `s → -∞`, exponentially in `C¹`, and suppose that the
-Sobolev realizations `D_u`, `D_v : W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of their linearized
-operators are onto, with bounded right inverses `Q_u` and `Q_v`, for an exponent `2 < q < ∞`.
-This file proves that for every large gluing parameter `R` the pre-glued map
-`w_R = TauCeti.Floer.preglue x u v R` is corrected to a weak solution `w_R + ξ_R` of the Floer
-equation by a section `ξ_R ∈ W^{1,q}` of norm `O(e^{-κ R})`, which is unique in a ball of radius
-independent of `R` in the range of a right inverse of `D_{w_R}`
-(`TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H_t` a Hamiltonian and
+$`J_t(y)` a family of endomorphisms, both of period one in $`t`, and let $`x` be a one-periodic
+orbit of $`X_{H_t}`. Let $`u` and $`v` be Floer cylinders of the datum $`K = H_t dt`, with $`u`
+converging to $`x` as $`s \to +\infty` and $`v` converging to $`x` as $`s \to -\infty`,
+exponentially in $`C^1`, and suppose that the Sobolev realizations $`D_u`,
+$`D_v : W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of their linearized
+operators are onto, with bounded right inverses $`Q_u` and $`Q_v`, for an exponent
+$`2 < q < \infty`. This file proves that for every large gluing parameter $`R` the pre-glued map
+$`w_R` = {forward_lean (ns := TauCeti)}`TauCeti.Floer.preglue x u v R` is corrected to a weak
+solution $`w_R + \xi_R` of the Floer equation by a section $`\xi_R \in W^{1,q}` of norm
+$`O(e^{-\kappa R})`, which is unique in a ball of radius independent of $`R` in the range of a right
+inverse of $`D_{w_R}`
+({forward}`TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add`).
 
-The proof is the Newton iteration for the Floer section around `w_R`
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero` and
-`TauCeti.SymplecticForm.eq_of_add_floerSection_eq_zero`). Its three inputs are uniform in `R`:
+The proof is the Newton iteration for the Floer section around $`w_R`
+({name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_add_floerSection_eq_zero` and
+{name}`TauCeti.SymplecticForm.eq_of_add_floerSection_eq_zero`). Its three inputs are uniform in
+$`R`:
 
-* **the error**: the Floer operator of `w_R` has `L^q` norm `O(e^{-κ R})` (`TauCeti.SymplecticForm.`
-  `exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`);
-* **the right inverse**: `D_{w_R}` has a right inverse of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`
-  (`TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue`);
-* **the quadratic estimate**: its constant `‖e‖ (2 K + M B + N)` involves the Sobolev embedding
-  `e`, bounds `K` on `∂_y J` and `M` on its Lipschitz constant, the Lipschitz constant `N` of the
-  derivative in `y` of the zeroth-order term `G = -J X_H`, and a bound `B` on `∂t w_R`. The first
-  four do not depend on `R`, and `∂t w_R` is bounded independently of `R` when `∂t u` and `∂t v`
-  are bounded, since in the `t`-direction the cutoff of the pre-gluing is constant
-  (`TauCeti.SymplecticForm.exists_forall_norm_fderiv_preglue_apply_le`).
+* *the error*: the Floer operator of $`w_R` has $`L^q` norm $`O(e^{-\kappa R})` (see
+  {name (full := TauCeti.SymplecticForm.exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero)}`exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`);
+* *the right inverse*: $`D_{w_R}` has a right inverse of norm at most $`8 (\|Q_u\| + \|Q_v\|)`
+  ({name}`TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue`);
+* *the quadratic estimate*: its constant $`\|e\| (2 K + M B + N)` involves the Sobolev embedding
+  $`e`, bounds $`K` on $`\partial_y J` and $`M` on its Lipschitz constant, the Lipschitz constant
+  $`N` of the derivative in $`y` of the zeroth-order term $`G = -J X_H`, and a bound $`B` on
+  $`\partial t w_R`. The first four do not depend on $`R`, and $`\partial t w_R` is bounded
+  independently of $`R` when $`\partial t u` and $`\partial t v` are bounded, since in the
+  $`t`-direction the cutoff of the pre-gluing is constant
+  ({name}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_preglue_apply_le`).
 
-The quadratic estimate needs global bounds on `J`, on the derivatives of `J` and `G` in `y` and on
-their Lipschitz constants; these are hypotheses on the data. Uniqueness holds in a ball whose
-radius depends only on these constants and on `‖Q_u‖ + ‖Q_v‖`, so the correction, of norm
-`O(e^{-κ R})`, eventually lies inside it.
+The quadratic estimate needs global bounds on $`J`, on the derivatives of $`J` and $`G` in $`y` and
+on their Lipschitz constants; these are hypotheses on the data. Uniqueness holds in a ball whose
+radius depends only on these constants and on $`\|Q_u\| + \|Q_v\|`, so the correction, of norm
+$`O(e^{-\kappa R})`, eventually lies inside it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the gluing theorem.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
 -/
 
@@ -67,14 +74,15 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V}
   {u v : ℝ × ℝ → V}
 
-/-- **The Newton correction of an approximate solution for the datum `K = H_t dt`.** Under the
-bounds on `J`, `∂_y J` and `∂_y G` of
-`TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add`, let `w` be a
-continuous map with `∂t w` bounded by `B'`, let `Q` be a right inverse of `D_w` on `W^{1,q}` of norm
-at most `A`, and let `c ∈ L^q` represent `F(w)`, with `‖c‖ ≤ δ`. If `2 A² Λ δ < 1`, `A Λ r < 1` and
-`2 A δ ≤ r`, where `Λ ≥ ‖e‖ (2 K + M B' + N)`, then there is a section `ξ` in the range of `Q`, of
-norm at most `2 A δ`, which is the unique `η` in the range of `Q` with `‖η‖ ≤ r` for which
-`w + η` is a weak solution of the Floer equation. -/
+/-- *The Newton correction of an approximate solution for the datum $`K = H_t dt`.* Under the bounds
+on {lean}`J`, $`\partial_y J` and $`\partial_y G` of
+{forward}`TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add`, let
+{lean}`w` be a continuous map with $`\partial t w` bounded by {lean}`B'`, let {lean}`Q` be a right
+inverse of $`D_w` on $`W^{1,q}` of norm at most {lean}`A`, and let $`c \in L^q` represent $`F(w)`,
+with $`\|c\| \le \delta`. If $`2 A^2 \Lambda \delta < 1`, $`A \Lambda r < 1` and
+$`2 A \delta \le r`, where $`\Lambda \ge \|e\| (2 K + M B' + N)`, then there is a section $`\xi` in
+the range of {lean}`Q`, of norm at most $`2 A \delta`, which is the unique $`\eta` in the range of
+{lean}`Q` with $`\|\eta\| \le r` for which $`w + \eta` is a weak solution of the Floer equation. -/
 private theorem exists_mem_range_ae_floer_add_iff (ω : SymplecticForm V) {q : ℝ≥0∞}
     [Fact (1 ≤ q)] (hq : 2 < q) (hqt : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) {C₀ : ℝ} {K L M N : ℝ≥0} (hJC : ∀ t y, ‖J t y‖ ≤ C₀)
@@ -131,23 +139,25 @@ private theorem exists_mem_range_ae_floer_add_iff (ω : SymplecticForm V) {q : �
   rintro rfl
   exact hξc
 
-/-- **Gluing two Floer cylinders broken at an orbit.** Let `2 < q < ∞`. Let `J` be a `C¹` family of
-endomorphisms and `H` a `C²` Hamiltonian, both of period one in `t`, with `J`, its derivative
-`∂_y J` and the derivative `∂_y G` of the zeroth-order term `G = -J X_H` of the Floer operator of
-the datum `K = H_t dt` bounded, and `∂_y J` and `∂_y G` Lipschitz in `y`, uniformly in the other
-variables. Let `x` be an orbit of `X_{H_t}` of period one, and let `u` and `v` be `C¹` solutions of
-the Floer equation on `ℝ × [0, 1]` with bounded `t`-derivatives, converging to `x` in `C¹`
-uniformly in `t`, as `s → +∞` and as `s → -∞` respectively, and exponentially at the rate `κ > 0`
-on `t ∈ [0, 1]`. Suppose that the realizations of `D_u` and `D_v` on `W^{1,q}` of the cylinder have
-bounded right inverses `Q_u` and `Q_v`.
+/-- *Gluing two Floer cylinders broken at an orbit.* Let $`2 < q < \infty`. Let {lean}`J` be a
+$`C^1` family of endomorphisms and {lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, with
+{lean}`J`, its derivative $`\partial_y J` and the derivative $`\partial_y G` of the zeroth-order
+term $`G = -J X_H` of the Floer operator of the datum $`K = H_t dt` bounded, and $`\partial_y J` and
+$`\partial_y G` Lipschitz in $`y`, uniformly in the other variables. Let {lean}`x` be an orbit of
+$`X_{H_t}` of period one, and let {lean}`u` and {lean}`v` be $`C^1` solutions of the Floer equation
+on $`\mathbb{R} \times [0, 1]` with bounded $`t`-derivatives, converging to {lean}`x` in $`C^1`
+uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty` respectively, and exponentially at
+the rate $`\kappa > 0` on $`t \in [0, 1]`. Suppose that the realizations of $`D_u` and $`D_v` on
+$`W^{1,q}` of the cylinder have bounded right inverses $`Q_u` and $`Q_v`.
 
-Then there are constants `C'` and `r > 0` such that for every large gluing parameter `R` the
-realization of `D_{w_R}` along the pre-glued map `w_R` has a right inverse `Q` of norm at most
-`8 (‖Q_u‖ + ‖Q_v‖)`, and a section `ξ` in the range of `Q` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r`
-is the unique `η` in the range of `Q` with `‖η‖ ≤ r` for which `w_R + η` solves the Floer equation
-`∂s u + J_t(u) (∂t u - X_{H_t}(u)) = 0` almost everywhere on the strip, with `u = w_R + η` read
-through the continuous representative of `η` and its derivatives `∂ w_R + η_s`, `∂ w_R + η_t`
-through the weak derivatives of `η`. -/
+Then there are constants $`C'` and $`r > 0` such that for every large gluing parameter $`R` the
+realization of $`D_{w_R}` along the pre-glued map $`w_R` has a right inverse $`Q` of norm at most
+$`8 (\|Q_u\| + \|Q_v\|)`, and a section $`\xi` in the range of $`Q` with
+$`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` is the unique $`\eta` in the range of $`Q` with
+$`\|\eta\| \le r` for which $`w_R + \eta` solves the Floer equation
+$`\partial s u + J_t(u) (\partial t u - X_{H_t}(u)) = 0` almost everywhere on the strip, with
+$`u = w_R + \eta` read through the continuous representative of $`\eta` and its derivatives
+$`\partial w_R + \eta_s`, $`\partial w_R + \eta_t` through the weak derivatives of $`\eta`. -/
 theorem exists_eventually_exists_mem_range_ae_floer_preglue_add (ω : SymplecticForm V)
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 2 < q) (hqt : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1) (hHp : Periodic H 1) {C₀ : ℝ}

@@ -7,60 +7,66 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Comparison
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PSS maps of class-indexed counts are algebra isomorphisms
 
-Fix two capped complexes as in `TauCeti.Geometry.Symplectic.Floer.Cap.Ring`, both graded by the
-cochain degree `n - grading` and with all counts recorded by generating series in a common class
-group `G` mapping to the period group by an area-preserving homomorphism `q`:
+Fix two capped complexes as in {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Ring`, both graded by
+the cochain degree $`n - \operatorname{grading}` and with all counts recorded by generating series
+in a common class group $`G` mapping to the period group by an area-preserving homomorphism $`q`:
 
-* the **Morse side**: finitely many critical points of a Morse function with capped generators
-  `T` and reference generators `rM`, with the counts `DM` of rigid Morse trajectories as
-  differential, the counts `M` of the rigid three-pointed genus-zero configurations with Morse
-  incidence conditions as product (the Morse quantum product `⋆_M`), and a fundamental cycle `Z`;
-* the **Floer side**: finitely many orbits of a Hamiltonian with capped generators `P` and
-  reference caps `r`, with the counts `D` of rigid Floer cylinders as differential, the counts
-  `Q` of rigid pairs of pants as product (the pair-of-pants product `⋆`), and the counts `E` of
-  rigid PSS planes constrained by the fundamental cycle.
+* the *Morse side*: finitely many critical points of a Morse function with capped generators $`T`
+  and reference generators $`r_M`, with the counts $`D_M` of rigid Morse trajectories as
+  differential, the counts $`M` of the rigid three-pointed genus-zero configurations with Morse
+  incidence conditions as product (the Morse quantum product $`\star_M`), and a fundamental cycle
+  $`Z`;
+* the *Floer side*: finitely many orbits of a Hamiltonian with capped generators $`P` and reference
+  caps $`r`, with the counts $`D` of rigid Floer cylinders as differential, the counts $`Q` of rigid
+  pairs of pants as product (the pair-of-pants product $`\star`), and the counts $`E` of rigid PSS
+  planes constrained by the fundamental cycle.
 
-Under the identities of `TauCeti.Floer.cohomologyGRingOfCounts` on each side, the degree-wise
+Under the identities of {name}`TauCeti.Floer.cohomologyGRingOfCounts` on each side, the degree-wise
 cohomologies are algebras over the ground ring. The Morse identities (unit and associativity up to
 homotopy) are the chain-level forms of the fundamental-class and associativity laws of the quantum
 product, which this file assumes rather than proves.
 
-The Piunikhin–Salamon–Schwarz (PSS) maps are counted by generating series `Φ`, of half-cylinders
-from critical points to orbits, and `Ψ`, from orbits to critical points. The module PSS
-isomorphism supplies the identities saying that `Φ` and `Ψ` are chain maps and that `Ψ ∘ Φ` and
-`Φ ∘ Ψ` are homotopic to the identities. The comparison family, which attaches PSS planes to the
-three ends of a pair of pants and deforms the Hamiltonian perturbation to zero, supplies through
-its counts `K` the comparison identity
+The Piunikhin–Salamon–Schwarz (PSS) maps are counted by generating series $`\Phi`, of half-cylinders
+from critical points to orbits, and $`\Psi`, from orbits to critical points. The module PSS
+isomorphism supplies the identities saying that $`\Phi` and $`\Psi` are chain maps and that
+$`\Psi \circ \Phi` and $`\Phi \circ \Psi` are homotopic to the identities. The comparison family,
+which attaches PSS planes to the three ends of a pair of pants and deforms the Hamiltonian
+perturbation to zero, supplies through its counts $`K` the comparison identity
 
-`∑ᵢ ∑ⱼ Φₛᵢ Φₜⱼ ∑ₖ Qᵢⱼₖ Ψₖₗ - Mₛₜₗ = ∑ₘ Kₛₜₘ DMₘₗ + ∑ₘ DMₛₘ Kₘₜₗ + (-1)^e ∑ₘ DMₜₘ Kₛₘₗ`
+$`\sum_i \sum_j \Phi_{si} \Phi_{tj} \sum_k Q_{ijk} \Psi_{kl} - M_{stl} = \sum_m K_{stm} DM_{ml} + \sum_m DM_{sm} K_{mtl} + (-1)^e \sum_m DM_{tm} K_{sml}`
 
-with `e` the cochain degree of the reference generator of `s`. Together with the module homotopy
-`Φ ∘ Ψ ≃ 1` it makes `Φ a ⋆ Φ b - Φ (a ⋆_M b)` a coboundary for all Morse cocycles `a` and `b`,
-by `novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries` in the
-namespace `TauCeti.Floer`. Hence:
+with $`e` the cochain degree of the reference generator of $`s`. Together with the module homotopy
+$`\Phi \circ \Psi \simeq 1` it makes $`\Phi(a) \star \Phi(b) - \Phi(a \star_M b)` a coboundary for
+all Morse cocycles $`a` and $`b`, by
+{name (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries)}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries`
+in the namespace TauCeti.Floer. Hence:
 
-* `TauCeti.Floer.pssAlgEquivOfCounts`: the maps induced by `Φ` on cohomology form an isomorphism of
-  algebras over the ground ring from the cohomology ring of the Morse counts to that of the Floer
-  counts, sending the class of a cocycle `a` to the class of `Φ a`
-  (`TauCeti.Floer.pssAlgEquivOfCounts_of_mk`), with inverse induced by `Ψ`
-  (`TauCeti.Floer.pssAlgEquivOfCounts_symm_of_mk`). This is multiplicative PSS for class-indexed
-  counts: neither product is defined by transporting the other. The construction follows
-  `TauCeti.Floer.continuationAlgEquivOfCounts` in
-  `TauCeti.Geometry.Symplectic.Floer.Cap.Continuation`: both are instances of the isomorphism
-  `TauCeti.Floer.algEquivOfCounts` of homotopy-inverse multiplicative counts, with the
-  series-level continuation homotopy used there replaced here by the comparison identity of
-  `TauCeti.Geometry.Symplectic.Floer.Cap.Comparison`.
-* `TauCeti.Floer.novikovMapOfMatrix_coordinates_symm_coefficientComparison_sub_mem_coboundaries`:
-  the image `Φ z` of the Morse fundamental cycle `z` differs from the unit cycle `e` of the Floer
-  counts by a coboundary. So the unit of the pair-of-pants product is the image under PSS of the
-  fundamental class, and its class is the same for every Morse cocycle `Z` of cochain degree zero
-  which is a left unit of the Morse product up to homotopy. No identity relating `Z` and `E` is
-  assumed: a multiplicative map onto degree-zero cohomology preserves units
-  (`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`).
+* {forward}`TauCeti.Floer.pssAlgEquivOfCounts`: the maps induced by $`\Phi` on cohomology form an
+  isomorphism of algebras over the ground ring from the cohomology ring of the Morse counts to that
+  of the Floer counts, sending the class of a cocycle $`a` to the class of $`\Phi a`
+  ({forward}`TauCeti.Floer.pssAlgEquivOfCounts_of_mk`), with inverse induced by $`\Psi`
+  ({forward}`TauCeti.Floer.pssAlgEquivOfCounts_symm_of_mk`). This is multiplicative PSS for
+  class-indexed counts: neither product is defined by transporting the other. The construction
+  follows
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Continuation")}`TauCeti.Floer.continuationAlgEquivOfCounts`
+  in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Continuation`: both are instances of
+  the isomorphism {name}`TauCeti.Floer.algEquivOfCounts` of homotopy-inverse multiplicative counts,
+  with the series-level continuation homotopy used there replaced here by the comparison identity of
+  {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Comparison`.
+* {forward}`TauCeti.Floer.novikovMapOfMatrix_coordinates_symm_coefficientComparison_sub_mem_coboundaries`:
+  the image $`\Phi z` of the Morse fundamental cycle $`z` differs from the unit cycle $`e` of the
+  Floer counts by a coboundary. So the unit of the pair-of-pants product is the image under PSS of
+  the fundamental class, and its class is the same for every Morse cocycle $`Z` of cochain degree
+  zero which is a left unit of the Morse product up to homotopy. No identity relating $`Z` and $`E`
+  is assumed: a multiplicative map onto degree-zero cohomology preserves units
+  ({name}`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`).
 
 Identifying the cohomology ring of the Morse counts with the quantum cohomology ring of the target,
 through the Morse–singular comparison and Poincaré duality, is a separate step. The count
@@ -70,11 +76,11 @@ spaces are to supply; no moduli space, orientation or count is constructed here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200,
   Theorem 5.1.
-* G. Lu, *An explicit isomorphism between Floer homology and quantum homology*, Pacific J. Math.
+* G. Lu, _An explicit isomorphism between Floer homology and quantum homology_, Pacific J. Math.
   213 (2004), Theorem 1.1 and Remark 1.2.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on the Piunikhin–Salamon–Schwarz isomorphism.
 -/
 
@@ -130,10 +136,11 @@ variable {R S : Type*} [AddCommGroup S] {ω : S →+ ℝ} {c : S →+ ℤ}
       ∑ m, Y i m * D m l + ∑ m, D i m * Y m l)
 
 include hν hμ hQ hL hΦ hΦD hC hΦΨ in
-/-- **Multiplicativity of the PSS map of class-indexed counts on cocycles.** Under the comparison
-identity of the comparison family and the module homotopy `Φ ∘ Ψ ≃ 1`, the PSS map sends the
-Morse quantum product of two Morse cocycles to the pair-of-pants product of their images, up to a
-coboundary of the Floer differential: `Φ (a ⋆_M b) - Φ a ⋆ Φ b` is a coboundary. -/
+/-- *Multiplicativity of the PSS map of class-indexed counts on cocycles.* Under the comparison
+identity of the comparison family and the module homotopy $`\Phi \circ \Psi \simeq 1`, the PSS map
+sends the Morse quantum product of two Morse cocycles to the pair-of-pants product of their images,
+up to a coboundary of the Floer differential: $`\Phi(a \star_M b) - \Phi(a) \star \Phi(b)` is a
+coboundary. -/
 private theorem countMap_kernelProduct_sub_mem_coboundaries {e f : ℤ} {a b : NovikovModule R FM}
     (ha : a ∈ (kernelMap hδM (mapKernelOfMatrix_mem hFM rM rM _)).cocycles
       (gradeBy R FM fun p => n - ν p) e)
@@ -172,12 +179,12 @@ variable (Z : κ → NovikovSeries R G ωG) (E : ι → NovikovSeries R G ωG)
   (hΨD : ∀ i s, ∑ t, Ψ i t * DM t s = ∑ k, D i k * Ψ k s)
 
 include hν hμ hδM hnM hnQ hQ hL hΦ hΦD hC hΦΨ hZ hZD hone_mulM hE hED hmul_one hΨ hΨD in
-/-- **The PSS image of the fundamental cycle is the unit cycle.** Let `z` be the combination of the
-Morse fundamental cycle `Z`, a left unit of the Morse quantum product up to homotopy, and `e` the
-combination of the counts `E` of PSS planes, a right unit of the pair-of-pants product up to
-homotopy. Under the comparison identity and the module PSS identities saying that `Φ` and `Ψ` are
-chain maps and that `Φ ∘ Ψ` is homotopic to the identity, the PSS image `Φ z` differs from `e` by
-a coboundary of the Floer differential. -/
+/-- *The PSS image of the fundamental cycle is the unit cycle.* Let $`z` be the combination of the
+Morse fundamental cycle {lean}`Z`, a left unit of the Morse quantum product up to homotopy, and $`e`
+the combination of the counts {lean}`E` of PSS planes, a right unit of the pair-of-pants product up
+to homotopy. Under the comparison identity and the module PSS identities saying that {lean}`Φ` and
+{lean}`Ψ` are chain maps and that $`\Phi \circ \Psi` is homotopic to the identity, the PSS image
+$`\Phi z` differs from $`e` by a coboundary of the Floer differential. -/
 theorem novikovMapOfMatrix_coordinates_symm_coefficientComparison_sub_mem_coboundaries :
     novikovMapOfMatrix hFM hF rM r (fun s i => coefficientComparison q hq (Φ s i))
         ((coordinates hFM rM).symm fun s => coefficientComparison q hq (Z s)) -
@@ -234,17 +241,18 @@ variable
     ∀ s l, ∑ i, Φ s i * Ψ i l - (if s = l then 1 else 0) =
       ∑ m, Y s m * DM m l + ∑ m, DM s m * Y m l)
 
-/-- **Multiplicative PSS for class-indexed counts.** Let the Morse counts (trajectories `DM`, the
-Morse quantum product `M`, the fundamental cycle `Z`) and the Floer counts (cylinders `D`, pairs of
-pants `Q`, PSS planes `E`) each satisfy the hypotheses of `TauCeti.Floer.cohomologyGRingOfCounts`,
-so that their degree-wise cohomologies are algebras over the ground ring. Let `Φ` and `Ψ` count
-rigid PSS half-cylinders in the two directions, preserving the index (`hΦ`, `hΨ`), and suppose that
-the module PSS isomorphism gives the identities saying that `Φ` and `Ψ` are chain maps (`hΦD`,
-`hΨD`) and that `Ψ ∘ Φ` and `Φ ∘ Ψ` are homotopic to the identities (`hΨΦ`, `hΦΨ`), and that the
-comparison family gives the comparison identity `hC`, each homotopy counting configurations which
-lower the cochain degree by one. Then the maps induced by `Φ` on cohomology form an isomorphism of
-algebras over the ground ring from the cohomology ring of the Morse counts to that of the Floer
-counts. -/
+/-- *Multiplicative PSS for class-indexed counts.* Let the Morse counts (trajectories {lean}`DM`,
+the Morse quantum product {lean}`M`, the fundamental cycle {lean}`Z`) and the Floer counts
+(cylinders {lean}`D`, pairs of pants {lean}`Q`, PSS planes {lean}`E`) each satisfy the hypotheses of
+{name}`TauCeti.Floer.cohomologyGRingOfCounts`, so that their degree-wise cohomologies are algebras
+over the ground ring. Let {lean}`Φ` and {lean}`Ψ` count rigid PSS half-cylinders in the two
+directions, preserving the index ({lean}`hΦ`, {lean}`hΨ`), and suppose that the module PSS
+isomorphism gives the identities saying that {lean}`Φ` and {lean}`Ψ` are chain maps ({lean}`hΦD`,
+{lean}`hΨD`) and that $`\Psi \circ \Phi` and $`\Phi \circ \Psi` are homotopic to the identities
+({lean}`hΨΦ`, {lean}`hΦΨ`), and that the comparison family gives the comparison identity {lean}`hC`,
+each homotopy counting configurations which lower the cochain degree by one. Then the maps induced
+by {lean}`Φ` on cohomology form an isomorphism of algebras over the ground ring from the cohomology
+ring of the Morse counts to that of the Floer counts. -/
 def pssAlgEquivOfCounts :
     letI := cohomologyGRingOfCounts q hq rM hFM hν n DM hδM M hnM hM hLM Z hZ hZD hone_mulM
       hmul_oneM hassocM
@@ -264,8 +272,8 @@ def pssAlgEquivOfCounts :
       Φ Ψ M Q hnM hnQ hQ hL hΦ hΦD hC hΦΨ ha hb)
     hΨΦ hΦΨ
 
-/-- The PSS isomorphism sends the class of a Morse cocycle `a` to the class of its image `Φ a`
-under the map of the PSS counts. -/
+/-- The PSS isomorphism sends the class of a Morse cocycle {lean}`a` to the class of its image
+$`\Phi a` under the map of the PSS counts. -/
 theorem pssAlgEquivOfCounts_of_mk {k : ℤ}
     (a : (kernelMap hδM (mapKernelOfMatrix_mem hFM rM rM _)).cocycles
       (gradeBy R FM fun p => n - ν p) k)
@@ -280,8 +288,9 @@ theorem pssAlgEquivOfCounts_of_mk {k : ℤ}
   algEquivOfCounts_of_mk q hq rM r hFM hF hν hμ n DM D hδM hδ M Q hnM hnQ hM hQ hLM hL Z E hZ hE hZD
     hED hone_mulM hone_mul hmul_oneM hmul_one hassocM hassoc Φ Ψ hΦ hΨ hΦD hΨD _ hΨΦ hΦΨ a b hab
 
-/-- The inverse of the PSS isomorphism is induced by the PSS counts `Ψ` in the opposite
-direction: it sends the class of a Floer cocycle `b` to the class of the Morse cocycle `Ψ b`. -/
+/-- The inverse of the PSS isomorphism is induced by the PSS counts {lean}`Ψ` in the opposite
+direction: it sends the class of a Floer cocycle {lean}`b` to the class of the Morse cocycle
+$`\Psi b`. -/
 theorem pssAlgEquivOfCounts_symm_of_mk {k : ℤ}
     (b : (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cocycles
       (gradeBy R F fun p => n - μ p) k)

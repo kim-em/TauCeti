@@ -9,67 +9,72 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Cappin
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures along the input-exchange family
 
 Graded commutativity of the pair-of-pants product compares the pair of pants with its inputs
-exchanged by the holomorphic involution `σ(w) = 1 - w` of `S = ℂ ∖ {0, 1}`. The Hamiltonian
-perturbations of the comparison are the input-exchange family
-`TauCeti.Floer.exchangePerturbation H c`, `0 ≤ c ≤ 1`: the input part of the pair-of-pants datum
-plus the negative plane datum of the output Hamiltonian, translated by `c`. It is the pair-of-pants
-datum at `c = 0` and the pullback along `σ` of the pair-of-pants datum with exchanged inputs at
-`c = 1`. This file constructs the matching family of domain-dependent almost complex structures.
+exchanged by the holomorphic involution $`\sigma(w) = 1 - w` of
+$`S = \mathbb{C} \setminus \{0, 1\}`. The Hamiltonian perturbations of the comparison are the
+input-exchange family {forward_lean}`TauCeti.Floer.exchangePerturbation H c`, $`0 \le c \le 1`: the
+input part of the pair-of-pants datum plus the negative plane datum of the output Hamiltonian,
+translated by $`c`. It is the pair-of-pants datum at $`c = 0` and the pullback along $`\sigma` of
+the pair-of-pants datum with exchanged inputs at $`c = 1`. This file constructs the matching family
+of domain-dependent almost complex structures.
 
-Fix an `ω`-compatible base structure `J₀` and families `J_q(t, x)` of `ω`-tame structures on the
-three ends. The *input part* is the pair-of-pants structure whose output structure is replaced by
-`J₀`, and the *plane part* is the negative plane structure of `J_∞`
-(`TauCeti.Floer.negativePlaneAlmostComplex`). The input part is `J₀` at distance at least `1/2`
-from both inputs (`TauCeti.Floer.pairOfPantsAlmostComplex_update_inf_base_eq`), and the plane part
-is `J₀` on the disc `‖w‖ ≤ 2 exp (2π)`. Relative to `J₀`, the Cayley transform of the pair-of-pants
-structure is the sum of the Cayley transforms of its two parts
-(`TauCeti.Floer.cayley_pairOfPantsAlmostComplex_eq_add`), just as the pair-of-pants datum is the sum
-of its input part and its plane datum.
+Fix an $`\omega`-compatible base structure $`J_0` and families $`J_q(t, x)` of $`\omega`-tame
+structures on the three ends. The _input part_ is the pair-of-pants structure whose output structure
+is replaced by $`J_0`, and the _plane part_ is the negative plane structure of $`J_{\infty}`
+({name}`TauCeti.Floer.negativePlaneAlmostComplex`). The input part is $`J_0` at distance at least
+$`1/2` from both inputs ({name}`TauCeti.Floer.pairOfPantsAlmostComplex_update_inf_base_eq`), and the
+plane part is $`J_0` on the disc $`\|w\| \le 2 \exp (2\pi)`. Relative to $`J_0`, the Cayley
+transform of the pair-of-pants structure is the sum of the Cayley transforms of its two parts
+({name}`TauCeti.Floer.cayley_pairOfPantsAlmostComplex_eq_add`), just as the pair-of-pants datum is
+the sum of its input part and its plane datum.
 
-The family `TauCeti.Floer.exchangeAlmostComplex h₀ J hJ c` is the input part on the disc
-`‖w - c‖ ≤ 2 exp (2π)` and the plane part translated by `c` off it. Every member is `ω`-tame, and
-`ω`-compatible when the end structures are. For `-1 ≤ c ≤ 2` the two parts are `J₀` where the other
-one is used, so the Cayley transform of the member `c` is the sum of the Cayley transforms of the
-input part and of the translated plane part (`TauCeti.Floer.cayley_exchangeAlmostComplex`). The
-main results are:
+The family {forward}`TauCeti.Floer.exchangeAlmostComplex` of h₀, J, hJ and c is the input part on
+the disc $`\|w - c\| \le 2 \exp (2\pi)` and the plane part translated by $`c` off it. Every member
+is $`\omega`-tame, and $`\omega`-compatible when the end structures are. For $`-1 \le c \le 2` the
+two parts are $`J_0` where the other one is used, so the Cayley transform of the member $`c` is the
+sum of the Cayley transforms of the input part and of the translated plane part
+({forward}`TauCeti.Floer.cayley_exchangeAlmostComplex`). The main results are:
 
-* `TauCeti.Floer.exchangeAlmostComplex_zero`: at `c = 0` the family is the pair-of-pants structure.
-* `TauCeti.Floer.exchangeAlmostComplex_one`: at `c = 1` it is the pair-of-pants structure with
-  exchanged end structures (`TauCeti.Floer.exchangeEndData`) composed with `σ`, if `J_∞` has
-  period one. The output structure of the exchanged data is rotated by half a period,
-  `t ↦ J_∞(t + 1/2)`, which matches the half turn of the end at `∞`
-  (`TauCeti.Floer.negativePlaneAlmostComplex_neg`).
-* `TauCeti.Floer.exchangeAlmostComplex_cylindricalEndLift` and
-  `TauCeti.Floer.exchangeAlmostComplex_add_cylindricalEndLift_inf`: if `J_q` has period one,
-  every member with `0 ≤ c ≤ 1` is `J_q(t, x)` far out on the input end `q`, in the end lift
-  `φ_q`, and if `J_∞` has period one, every member is `J_∞(t, x)` far out on the output end, in
-  the end lift `c + φ_∞`. These are the end coordinates in which the members of
-  `TauCeti.Floer.exchangePerturbation` are `H_q(t) dt`.
-* `TauCeti.Floer.contMDiffAt_exchangeAlmostComplex`: for period-one `C^n` end families, the family
-  is `C^n` jointly in the parameter `-1 < c < 2`, the domain point of `S` and the point `x`; for a
-  normed space `V`, `TauCeti.Floer.contDiffAt_exchangeAlmostComplex` is the same statement with the
-  domain point read in real coordinates.
-* `TauCeti.Floer.isComplexLinearMap_perturbedFDeriv_exchange_one`: for a symplectic vector space
-  target, if `u` solves the Floer equation at `σ(z)` for the pair-of-pants data with exchanged
-  inputs, then `u ∘ σ` solves it at `z` for the member `c = 1` of the family, perturbation and
-  almost complex structure together.
+* {forward}`TauCeti.Floer.exchangeAlmostComplex_zero`: at $`c = 0` the family is the pair-of-pants
+  structure.
+* {forward}`TauCeti.Floer.exchangeAlmostComplex_one`: at $`c = 1` it is the pair-of-pants structure
+  with exchanged end structures ({name}`TauCeti.Floer.exchangeEndData`) composed with $`\sigma`, if
+  $`J_{\infty}` has period one. The output structure of the exchanged data is rotated by half a
+  period, $`t \mapsto J_{\infty}(t + 1/2)`, which matches the half turn of the end at $`\infty`
+  ({name}`TauCeti.Floer.negativePlaneAlmostComplex_neg`).
+* {forward}`TauCeti.Floer.exchangeAlmostComplex_cylindricalEndLift` and
+  {forward}`TauCeti.Floer.exchangeAlmostComplex_add_cylindricalEndLift_inf`: if $`J_q` has period
+  one, every member with $`0 \le c \le 1` is $`J_q(t, x)` far out on the input end $`q`, in the end
+  lift $`\varphi_q`, and if $`J_{\infty}` has period one, every member is $`J_{\infty}(t, x)` far
+  out on the output end, in the end lift $`c + \varphi_{\infty}`. These are the end coordinates in
+  which the members of {name}`TauCeti.Floer.exchangePerturbation` are $`H_q(t) dt`.
+* {forward}`TauCeti.Floer.contMDiffAt_exchangeAlmostComplex`: for period-one $`C^n` end families,
+  the family is $`C^n` jointly in the parameter $`-1 < c < 2`, the domain point of $`S` and the
+  point $`x`; for a normed space $`V`, {forward}`TauCeti.Floer.contDiffAt_exchangeAlmostComplex` is
+  the same statement with the domain point read in real coordinates.
+* {forward}`TauCeti.Floer.isComplexLinearMap_perturbedFDeriv_exchange_one`: for a symplectic vector
+  space target, if $`u` solves the Floer equation at $`\sigma(z)` for the pair-of-pants data with
+  exchanged inputs, then $`u \circ \sigma` solves it at $`z` for the member $`c = 1` of the family,
+  perturbation and almost complex structure together.
 
-Together with `TauCeti.Floer.exchangePerturbation_zero`, the members `c = 0` and `c = 1` of the
-family of Floer data `(K_c, J_c)` are therefore the pair-of-pants problem and the problem with
+Together with {name}`TauCeti.Floer.exchangePerturbation_zero`, the members $`c = 0` and $`c = 1` of
+the family of Floer data $`(K_c, J_c)` are therefore the pair-of-pants problem and the problem with
 exchanged inputs.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the graded commutativity of the pair-of-pants product.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Section 9, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Section 9, on
   perturbation data on punctured surfaces whose ends are related by automorphisms.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures agreeing with given ones on the cylindrical ends.
 -/
 
@@ -88,14 +93,16 @@ variable [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → M → AlmostComplexStructure V} {hJ : ∀ q t x, ω.Tames (J q t x)}
 
-/-- **The input-exchange family of almost complex structures.** For `c ∈ ℝ`, relative to an
-`ω`-compatible base structure `J₀`, this is the pair-of-pants structure of the input structures
-of `J` (with output structure `J₀`) on the disc `‖w - c‖ ≤ 2 exp (2π)`, and the negative plane
-structure of the output structure `J_∞` translated by `c` off that disc. Its output end is the end
-at `∞` recentred at `c`, as for the perturbations `TauCeti.Floer.exchangePerturbation`. At `c = 0`
-it is the pair-of-pants structure (`TauCeti.Floer.exchangeAlmostComplex_zero`), and at `c = 1`,
-if `J_∞` has period one, it is the pair-of-pants structure with exchanged end structures composed
-with `w ↦ 1 - w` (`TauCeti.Floer.exchangeAlmostComplex_one`). -/
+/-- *The input-exchange family of almost complex structures.* For $`c \in \mathbb{R}`, relative to
+an {lean}`ω`-compatible base structure {lean}`J₀`, this is the pair-of-pants structure of the input
+structures of {lean}`J` (with output structure {lean}`J₀`) on the disc
+$`\|w - c\| \le 2 \exp (2\pi)`, and the negative plane structure of the output structure
+$`J_{\infty}` translated by {lean}`c` off that disc. Its output end is the end at $`\infty`
+recentred at {lean}`c`, as for the perturbations {name}`TauCeti.Floer.exchangePerturbation`. At
+$`c = 0` it is the pair-of-pants structure ({forward}`TauCeti.Floer.exchangeAlmostComplex_zero`),
+and at $`c = 1`, if $`J_{\infty}` has period one, it is the pair-of-pants structure with exchanged
+end structures composed with $`w \mapsto 1 - w`
+({forward}`TauCeti.Floer.exchangeAlmostComplex_one`). -/
 def exchangeAlmostComplex (h₀ : ω.Compatible J₀)
     (J : Puncture → ℝ → M → AlmostComplexStructure V) (hJ : ∀ q t x, ω.Tames (J q t x))
     (c : ℝ) (w : ℂ) (x : M) : AlmostComplexStructure V :=
@@ -104,8 +111,8 @@ def exchangeAlmostComplex (h₀ : ω.Compatible J₀)
       w x
   else negativePlaneAlmostComplex h₀ (J inf) (hJ inf) (w - c) x
 
-/-- On the disc `‖w - c‖ ≤ 2 exp (2π)` the member `c` of the family is the pair-of-pants structure
-of the input structures. -/
+/-- On the disc $`\|w - c\| \le 2 \exp (2\pi)` the member {lean}`c` of the family is the
+pair-of-pants structure of the input structures. -/
 theorem exchangeAlmostComplex_of_norm_le (h₀ : ω.Compatible J₀) {c : ℝ} {w : ℂ}
     (hw : ‖w - c‖ ≤ 2 * Real.exp (2 * π)) (x : M) :
     exchangeAlmostComplex h₀ J hJ c w x =
@@ -113,22 +120,22 @@ theorem exchangeAlmostComplex_of_norm_le (h₀ : ω.Compatible J₀) {c : ℝ} {
         (tames_update_inf_base h₀.tames hJ) w x := by
   simp only [exchangeAlmostComplex, hw, ↓reduceIte]
 
-/-- Off the disc `‖w - c‖ ≤ 2 exp (2π)` the member `c` of the family is the negative plane
-structure of the output structure, translated by `c`. -/
+/-- Off the disc $`\|w - c\| \le 2 \exp (2\pi)` the member {lean}`c` of the family is the negative
+plane structure of the output structure, translated by {lean}`c`. -/
 theorem exchangeAlmostComplex_of_lt_norm (h₀ : ω.Compatible J₀) {c : ℝ} {w : ℂ}
     (hw : 2 * Real.exp (2 * π) < ‖w - c‖) (x : M) :
     exchangeAlmostComplex h₀ J hJ c w x =
       negativePlaneAlmostComplex h₀ (J inf) (hJ inf) (w - c) x := by
   simp only [exchangeAlmostComplex, hw.not_ge, ↓reduceIte]
 
-/-- Every member of the family is tamed by `ω`. -/
+/-- Every member of the family is tamed by {lean}`ω`. -/
 theorem tames_exchangeAlmostComplex (h₀ : ω.Compatible J₀) (c : ℝ) (w : ℂ) (x : M) :
     ω.Tames (exchangeAlmostComplex h₀ J hJ c w x) := by
   unfold exchangeAlmostComplex
   split_ifs
   exacts [tames_pairOfPantsAlmostComplex h₀ w x, tames_negativePlaneAlmostComplex h₀ _ x]
 
-/-- Every member of the family is `ω`-compatible when the end structures are. -/
+/-- Every member of the family is {lean}`ω`-compatible when the end structures are. -/
 theorem compatible_exchangeAlmostComplex (h₀ : ω.Compatible J₀)
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (c : ℝ) (w : ℂ) (x : M) :
     ω.Compatible (exchangeAlmostComplex h₀ J hJ c w x) := by
@@ -139,10 +146,10 @@ theorem compatible_exchangeAlmostComplex (h₀ : ω.Compatible J₀)
         ⟨fun _ _ => h₀, fun q _ => hJc q⟩) w x
   · exact compatible_negativePlaneAlmostComplex h₀ (hJc inf) _ x
 
-/-- **The Cayley transform of the family.** For `-1 ≤ c ≤ 2`, relative to `J₀`, the Cayley
-transform of the member `c` of the family is the sum of the Cayley transforms of the pair-of-pants
-structure of the input structures and of the negative plane structure of the output structure
-translated by `c`: each part is `J₀` where the other one is used. -/
+/-- *The Cayley transform of the family.* For $`-1 \le c \le 2`, relative to {lean}`J₀`, the Cayley
+transform of the member {lean}`c` of the family is the sum of the Cayley transforms of the
+pair-of-pants structure of the input structures and of the negative plane structure of the output
+structure translated by {lean}`c`: each part is {lean}`J₀` where the other one is used. -/
 theorem cayley_exchangeAlmostComplex (h₀ : ω.Compatible J₀) {c : ℝ} (hc : c ∈ Icc (-1) 2)
     (w : ℂ) (x : M) :
     J₀.cayley (exchangeAlmostComplex h₀ J hJ c w x) =
@@ -159,7 +166,7 @@ theorem cayley_exchangeAlmostComplex (h₀ : ω.Compatible J₀) {c : ℝ} (hc :
       pairOfPantsAlmostComplex_update_inf_base_eq (hJb := hJ) h₀ hw₀ hw₁,
       AlmostComplexStructure.cayley_self, zero_add]
 
-/-- **The start of the family is the pair-of-pants structure.** -/
+/-- *The start of the family is the pair-of-pants structure.* -/
 @[simp]
 theorem exchangeAlmostComplex_zero (h₀ : ω.Compatible J₀) :
     exchangeAlmostComplex h₀ J hJ 0 = pairOfPantsAlmostComplex h₀ J hJ := by
@@ -169,9 +176,9 @@ theorem exchangeAlmostComplex_zero (h₀ : ω.Compatible J₀) :
   rw [cayley_exchangeAlmostComplex h₀ ⟨by norm_num, by norm_num⟩, Complex.ofReal_zero, sub_zero]
   exact (cayley_pairOfPantsAlmostComplex_eq_add h₀ w x).symm
 
-/-- **The family near the inputs.** For `-1 ≤ c ≤ 2`, on the disc `‖w‖ ≤ 3` every member of the
-family is the pair-of-pants structure: the input part and the translated plane part are both `J₀`
-there. -/
+/-- *The family near the inputs.* For $`-1 \le c \le 2`, on the disc $`\|w\| \le 3` every member of
+the family is the pair-of-pants structure: the input part and the translated plane part are both
+{lean}`J₀` there. -/
 theorem exchangeAlmostComplex_eq_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀) {c : ℝ}
     (hc : c ∈ Icc (-1) 2) {w : ℂ} (hw : ‖w‖ ≤ 3) (x : M) :
     exchangeAlmostComplex h₀ J hJ c w x = pairOfPantsAlmostComplex h₀ J hJ w x := by
@@ -186,8 +193,8 @@ theorem exchangeAlmostComplex_eq_pairOfPantsAlmostComplex (h₀ : ω.Compatible 
     negativePlaneAlmostComplex_eq_of_norm_le h₀ hwc,
     negativePlaneAlmostComplex_eq_of_norm_le h₀ (by linarith)]
 
-/-- The input part of the pair-of-pants structure is exchanged by `w ↦ 1 - w`: the input part with
-exchanged end structures at `1 - w` is the input part at `w`. -/
+/-- The input part of the pair-of-pants structure is exchanged by $`w \mapsto 1 - w`: the input part
+with exchanged end structures at $`1 - w` is the input part at {lean}`w`. -/
 private theorem pairOfPantsAlmostComplex_update_exchangeEndData_one_sub
     (h₀ : ω.Compatible J₀)
     (hA : ∀ q t x, ω.Tames (update (exchangeEndData J) inf (fun _ _ => J₀) q t x))
@@ -200,10 +207,11 @@ private theorem pairOfPantsAlmostComplex_update_exchangeEndData_one_sub
   simp [cayley_pairOfPantsAlmostComplex, Puncture.sum_univ, endCoord_zero_one_sub,
     endCoord_one_one_sub, AlmostComplexStructure.cayley_self, add_comm]
 
-/-- **The end of the family is the exchanged pair-of-pants structure.** If the output structure
-`J_∞` has period one in `t`, the member `c = 1` of the family at `w` is the pair-of-pants structure
-with exchanged end structures (`TauCeti.Floer.exchangeEndData`: `J one` at `0`, `J zero` at `1` and
-`t ↦ J_∞(t + 1/2)` at `∞`) at `1 - w`. -/
+/-- *The end of the family is the exchanged pair-of-pants structure.* If the output structure
+$`J_{\infty}` has period one in $`t`, the member $`c = 1` of the family at {lean}`w` is the
+pair-of-pants structure with exchanged end structures ({name}`TauCeti.Floer.exchangeEndData`:
+{lean}`J one` at $`0`, {lean}`J zero` at $`1` and $`t \mapsto J_{\infty}(t + 1/2)` at $`\infty`) at
+$`1 - w`. -/
 theorem exchangeAlmostComplex_one (h₀ : ω.Compatible J₀) (hJp : Periodic (J inf) 1)
     (hJ' : ∀ q t x, ω.Tames (exchangeEndData J q t x)) (w : ℂ) (x : M) :
     exchangeAlmostComplex h₀ J hJ 1 w x =
@@ -222,9 +230,9 @@ theorem exchangeAlmostComplex_one (h₀ : ω.Compatible J₀) (hJp : Periodic (J
     pairOfPantsAlmostComplex_update_exchangeEndData_one_sub (hJ := hJ),
     hplane _ (hJ' inf) (exchangeEndData_inf J)]
 
-/-- **The family is `J_q(t)` far out on an input end.** For `0 ≤ c ≤ 1`, if `J q` has period one
-in `t`, then on the part `s ≥ 2` of the input end `q` the member `c` of the family at the point
-with end coordinates `z = s + i t` is `J q t x`. -/
+/-- *The family is $`J_q(t)` far out on an input end.* For $`0 \le c \le 1`, if {lean}`J q` has
+period one in $`t`, then on the part $`s \ge 2` of the input end {lean}`q` the member {lean}`c` of
+the family at the point with end coordinates $`z = s + i t` is $`J(q, t, x)`. -/
 theorem exchangeAlmostComplex_cylindricalEndLift (h₀ : ω.Compatible J₀) {q : Puncture}
     (hq : q ≠ inf) (hJp : Periodic (J q) 1) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ}
     (hz : 2 ≤ z.re) (x : M) :
@@ -236,9 +244,10 @@ theorem exchangeAlmostComplex_cylindricalEndLift (h₀ : ω.Compatible J₀) {q 
     pairOfPantsAlmostComplex_cylindricalEndLift h₀ (by simpa [update_of_ne hq] using hJp)
       (by rwa [endSign_eq_one hq, one_mul]) x, update_of_ne hq]
 
-/-- **The family is `J_∞(t)` far out on the output end.** If `J_∞` has period one in `t`, then on
-the part `s ≤ -2` of the output end recentred at `c`, the member `c` of the family at the point
-`c + φ_∞(z)` with end coordinates `z = s + i t` is `J_∞ t x`. -/
+/-- *The family is $`J_{\infty}(t)` far out on the output end.* If $`J_{\infty}` has period one in
+$`t`, then on the part $`s \le -2` of the output end recentred at {lean}`c`, the member {lean}`c` of
+the family at the point $`c + \varphi_{\infty}(z)` with end coordinates $`z = s + i t` is
+$`J_{\infty} t x`. -/
 theorem exchangeAlmostComplex_add_cylindricalEndLift_inf (h₀ : ω.Compatible J₀)
     (hJp : Periodic (J inf) 1) (c : ℝ) {z : ℂ} (hz : z.re ≤ -2) (x : M) :
     exchangeAlmostComplex h₀ J hJ c (c + inf.cylindricalEndLift z) x = J inf z.im x := by
@@ -262,11 +271,12 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The family is smooth.** For families `J q t x` of `ω`-tame structures which have period one
-in `t` and are `C^n` on `ℝ × M`, the input-exchange family is `C^n` jointly in the parameter `c`,
-the domain point of `S = ℂ ∖ {0, 1}` and the point `x`, at every parameter `-1 < c < 2`. Near the
-disc `‖w - c‖ < 2 exp (2π)` it is the pair-of-pants structure of the input structures, and near
-the complement of the disc `‖w - c‖ ≤ 3` it is the translated negative plane structure. -/
+/-- *The family is smooth.* For families $`J(q, t, x)` of {lean}`ω`-tame structures which have
+period one in $`t` and are $`C^n` on $`\mathbb{R} \times M`, the input-exchange family is $`C^n`
+jointly in the parameter {lean}`c`, the domain point of $`S = \mathbb{C} \setminus \{0, 1\}` and the
+point {lean}`x`, at every parameter $`-1 < c < 2`. Near the disc $`\|w - c\| < 2 \exp (2\pi)` it is
+the pair-of-pants structure of the input structures, and near the complement of the disc
+$`\|w - c\| \le 3` it is the translated negative plane structure. -/
 theorem contMDiffAt_exchangeAlmostComplex (h₀ : ω.Compatible J₀) {n : ℕ∞}
     (hJp : ∀ q, Periodic (J q) 1)
     (hJs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, V →L[ℝ] V) n
@@ -315,10 +325,11 @@ theorem contMDiffAt_exchangeAlmostComplex (h₀ : ω.Compatible J₀) {n : ℕ�
         negativePlaneAlmostComplex_eq_of_norm_le h₀ hle]
     · rw [exchangeAlmostComplex_of_lt_norm h₀ hgt]
 
-/-- **The family is smooth in real coordinates.** For period-one families `J q t x` of `ω`-tame
-structures on a normed space `V` which are `C^n` on `ℝ × V`, the input-exchange family is `C^n`
-jointly in the parameter `c`, the domain point of `S = ℂ ∖ {0, 1}`, in real coordinates, and the
-point `x`, at every parameter `-1 < c < 2`. -/
+/-- *The family is smooth in real coordinates.* For period-one families $`J(q, t, x)` of
+{lean}`ω`-tame structures on a normed space {lean}`V` which are $`C^n` on $`\mathbb{R} \times V`,
+the input-exchange family is $`C^n` jointly in the parameter {lean}`c`, the domain point of
+$`S = \mathbb{C} \setminus \{0, 1\}`, in real coordinates, and the point {lean}`x`, at every
+parameter $`-1 < c < 2`. -/
 theorem contDiffAt_exchangeAlmostComplex (h₀ : ω.Compatible J₀) {n : ℕ∞}
     {J : Puncture → ℝ → V → AlmostComplexStructure V} {hJ : ∀ q t x, ω.Tames (J q t x)}
     (hJp : ∀ q, Periodic (J q) 1)
@@ -343,13 +354,14 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V} {H : Puncture → ℝ → V → ℝ}
   {J : Puncture → ℝ → V → AlmostComplexStructure V} {hJ : ∀ q t x, ω.Tames (J q t x)}
 
-/-- **Solutions at the end of the family.** Let `σ(z) = (1, 0) - z` be the exchange `w ↦ 1 - w` in
-the real coordinates `ℝ × ℝ ≃ ℂ`, let the Hamiltonians `H_q` have period one and be `C¹`, and let
-the output structure `J_∞` have period one. If `u` is differentiable at `σ(z) ∈ S` and solves the
-Floer equation there for the pair-of-pants data with exchanged inputs, then `u ∘ σ` solves the
-Floer equation at `z` for the member `c = 1` of the input-exchange family: the perturbation
-`TauCeti.Floer.exchangePerturbation H 1` with the almost complex structure
-`TauCeti.Floer.exchangeAlmostComplex h₀ J hJ 1` at `u(σ(z))`. -/
+/-- *Solutions at the end of the family.* Let $`\sigma(z) = (1, 0) - z` be the exchange
+$`w \mapsto 1 - w` in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, let
+the Hamiltonians $`H_q` have period one and be $`C^1`, and let the output structure $`J_{\infty}`
+have period one. If {lean}`u` is differentiable at $`\sigma(z) \in S` and solves the Floer equation
+there for the pair-of-pants data with exchanged inputs, then $`u \circ \sigma` solves the Floer
+equation at {lean}`z` for the member $`c = 1` of the input-exchange family: the perturbation
+{lean}`TauCeti.Floer.exchangePerturbation H 1` with the almost complex structure
+{lean}`TauCeti.Floer.exchangeAlmostComplex h₀ J hJ 1` at $`u(\sigma(z))`. -/
 theorem isComplexLinearMap_perturbedFDeriv_exchange_one (h₀ : ω.Compatible J₀)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hJp : Periodic (J inf) 1) (hJ' : ∀ q t x, ω.Tames (exchangeEndData J q t x))

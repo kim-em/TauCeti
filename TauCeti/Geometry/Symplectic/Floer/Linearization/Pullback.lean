@@ -17,96 +17,109 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator under holomorphic changes of domain coordinates
 
 A Riemann surface with cylindrical ends, such as the pair of pants, carries no global coordinate,
 and the Fredholm theory of the linearized Floer operator on it is assembled chart by chart: an
-affine chart on the compact part, and the cylinder coordinates `(s, t)` on each end, where the
+affine chart on the compact part, and the cylinder coordinates $`(s, t)` on each end, where the
 operator converges to a translation-invariant one. This file shows how the coordinate operators of
-`TauCeti.Geometry.Symplectic.Floer.Linearization.Basic` change under a holomorphic change of domain
-coordinates `φ : ℝ × ℝ → ℝ × ℝ`, so that the operator read in one chart can be compared with the
-operator read in another.
+{module}`TauCeti.Geometry.Symplectic.Floer.Linearization.Basic` change under a holomorphic change of
+domain coordinates $`\varphi : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}`, so
+that the operator read in one chart can be compared with the operator read in another.
 
-Let `dφ_w` be complex linear, so that it is multiplication by a complex number `a + i b`, with
-`(a, b) = dφ_w (1, 0)` and `det dφ_w = a² + b²`. The perturbation datum pulls back to
-`φ^*K` (`TauCeti.Floer.perturbationPullback`), the almost complex structures to
-`J(φ w, ·)`, the map to `u ∘ φ` and the direction to `ξ ∘ φ`. Then:
+Let $`d\varphi_w` be complex linear, so that it is multiplication by a complex number $`a + i b`,
+with $`(a, b) = d\varphi_w(1, 0)` and $`\det d\varphi_w = a^2 + b^2`. The perturbation datum pulls
+back to $`\varphi^*K` ({name}`TauCeti.Floer.perturbationPullback`), the almost complex structures to
+$`J(\varphi w, \cdot)`, the map to $`u \circ \varphi` and the direction to $`\xi \circ \varphi`.
+Then:
 
-* **The nonlinear operator.** The Floer operator `F(u) = ∂ₛu - X_{K_s} + J (∂ₜu - X_{K_t})` of the
-  pulled-back data is `(a - b J) F(u)(φ w)`
-  (`TauCeti.SymplecticForm.floerOperator_perturbationPullback`). Multiplication by `a - b J` is
-  multiplication by the complex conjugate of `a + i b` in the complex structure `J`. In
-  particular the Floer equation `F(u) = 0` is preserved, as in
-  `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_perturbationPullback`, and since
-  `a - b J` is invertible when `dφ_w ≠ 0`, the two equations have the same solutions
-  (`TauCeti.SymplecticForm.floerOperator_perturbationPullback_eq_zero_iff`).
-* **The linearized operator.** At a solution of the Floer equation, the linearized operator of the
-  pulled-back data in the direction `ξ ∘ φ` is again `(a - b J)` times the linearized operator
-  in the direction `ξ` at `φ w`
-  (`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`). Here the Floer equation is
-  needed: the term `(dJ ξ)(∂ₜu - X_{K_t})` of the linearization involves only the `∂ₜ` part of the
-  perturbed derivative, and it transforms correctly because `∂ₛu - X_{K_s} = -J (∂ₜu - X_{K_t})`
-  and because the derivative of a family of complex structures anticommutes with them
-  (`TauCeti.AlmostComplexStructure.mem_tangentSpace_of_hasFDerivAt`).
-* **The `L²` norm of the linearized operator is conformally invariant.** For the form
-  `g(v, v) = ω(v, J v)` of `TauCeti.SymplecticForm.associatedBilinForm`,
-  `g((a - b J) v, (a - b J) v) = (a² + b²) g(v, v)`, so the value of `g` on the linearized operator
-  scales by the Jacobian determinant `det dφ_w`
-  (`TauCeti.SymplecticForm.associatedBilinForm_floerLinearization_perturbationPullback`). With the
-  change of variables formula, the integral of `g(D ξ, D ξ)` over a region is the same computed in
-  either chart (`TauCeti.SymplecticForm.integral_associatedBilinForm_floerLinearization_image`).
-* **The `L²` norm in the ambient norm.** Since `|a - b J|` is comparable to `|dφ_w|`, with
-  constants depending only on a bound `M` for `J`, the ambient norm of the linearized operator
-  scales by `det dφ_w` up to the factor `1 + M²`
-  (`TauCeti.SymplecticForm.norm_floerLinearization_perturbationPullback_sq_le`,
-  `TauCeti.SymplecticForm.det_mul_norm_floerLinearization_sq_le`). Over a set `s` on which `φ` is
-  injective, along a solution,
-  `∫_s ‖D'_{u ∘ φ}(ξ ∘ φ)‖² ≤ (1 + M²) ∫_{φ '' s} ‖D_u ξ‖²` and conversely
-  (`TauCeti.SymplecticForm.setIntegral_norm_floerLinearization_perturbationPullback_sq_le`,
-  `TauCeti.SymplecticForm.setIntegral_image_norm_floerLinearization_sq_le`).
+* *The nonlinear operator.* The Floer operator
+  $`F(u) = \partial_s u - X_{K_s} + J (\partial_t u - X_{K_t})` of the pulled-back data is
+  $`(a - b J) F(u)(\varphi w)`
+  ({forward}`TauCeti.SymplecticForm.floerOperator_perturbationPullback`). Multiplication by
+  $`a - b J` is multiplication by the complex conjugate of $`a + i b` in the complex structure $`J`.
+  In particular the Floer equation $`F(u) = 0` is preserved, as in
+  {name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_perturbationPullback`, and since
+  $`a - b J` is invertible when $`d\varphi_w \ne 0`, the two equations have the same solutions
+  ({forward}`TauCeti.SymplecticForm.floerOperator_perturbationPullback_eq_zero_iff`).
+* *The linearized operator.* At a solution of the Floer equation, the linearized operator of the
+  pulled-back data in the direction $`\xi \circ \varphi` is again $`(a - b J)` times the linearized
+  operator in the direction $`\xi` at $`\varphi w`
+  ({forward}`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`). Here the Floer
+  equation is needed: the term $`(dJ\,\xi)(\partial_t u - X_{K_t})` of the linearization involves
+  only the $`\partial_t` part of the perturbed derivative, and it transforms correctly because
+  $`\partial_s u - X_{K_s} = -J (\partial_t u - X_{K_t})` and because the derivative of a family of
+  complex structures anticommutes with them
+  ({name}`TauCeti.AlmostComplexStructure.mem_tangentSpace_of_hasFDerivAt`).
+* *The $`L^2` norm of the linearized operator is conformally invariant.* For the form
+  $`g(v, v) = \omega(v, J v)` of {name}`TauCeti.SymplecticForm.associatedBilinForm`,
+  $`g((a - b J) v, (a - b J) v) = (a^2 + b^2) g(v, v)`, so the value of $`g` on the linearized
+  operator scales by the Jacobian determinant $`\det d\varphi_w`
+  ({forward}`TauCeti.SymplecticForm.associatedBilinForm_floerLinearization_perturbationPullback`).
+  With the change of variables formula, the integral of $`g(D \xi, D \xi)` over a region is the same
+  computed in either chart
+  ({forward}`TauCeti.SymplecticForm.integral_associatedBilinForm_floerLinearization_image`).
+* *The $`L^2` norm in the ambient norm.* Since $`|a - b J|` is comparable to $`|d\varphi_w|`, with
+  constants depending only on a bound $`M` for $`J`, the ambient norm of the linearized operator
+  scales by $`\det d\varphi_w` up to the factor $`1 + M^2`
+  ({forward}`TauCeti.SymplecticForm.norm_floerLinearization_perturbationPullback_sq_le`,
+  {forward}`TauCeti.SymplecticForm.det_mul_norm_floerLinearization_sq_le`). Over a set $`s` on which
+  $`\varphi` is injective, along a solution,
+  $`\int_s \|D'_{u \circ \varphi}(\xi \circ \varphi)\|^2 \le (1 + M^2) \int_{\varphi(s)} \|D_u \xi\|^2`
+  and conversely
+  ({forward}`TauCeti.SymplecticForm.setIntegral_norm_floerLinearization_perturbationPullback_sq_le`,
+  {forward}`TauCeti.SymplecticForm.setIntegral_image_norm_floerLinearization_sq_le`).
 
-* **The formal adjoint.** A covector field `η` is read in the new coordinates as the
-  `(0, 1)`-form `η'(w) = η (φ w) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback`), with `a`, `b`
-  and `J` taken at `w`, `φ w` and `(φ w, u (φ w))`. At a solution of the Floer equation, and for
-  `φ` of class `C²` and holomorphic near `w`, the formal adjoint of the pulled-back data on `η'` is
-  the Jacobian determinant `det dφ_w = a² + b²` times the formal adjoint on `η` at `φ w`
-  (`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`). The proof uses the
-  zeroth-order coefficient `a C - b J C` of the pulled-back operator
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback`) and the Cauchy–Riemann
-  equations for `w ↦ (a, b)`, which follow from the symmetry of the second derivative of `φ`
-  (`TauCeti.isComplexLinearMap_fderiv_fderiv_apply_stdComplexLineReal`). So the transformation
-  law of the adjoint carries the factor `a² + b²` that the `L²` pairing `∫ η (D ξ)` acquires under
-  the change of variables, and no derivative of `J`. On a cylindrical end, where `J ∘ φ` is an end
-  structure and `φ` has period one in `t`, the form `η'` is `C^n` when the end structure, `u` and
-  `η` are, and has period one
-  (`TauCeti.Floer.contDiff_covectorPullback_of_eqOn`,
-  `TauCeti.Floer.covectorPullback_add_snd_of_periodic_snd`). It depends on the map `u` only on
-  the support of `η` (`TauCeti.Floer.covectorPullback_congr_map_of_support`). For a holomorphic
-  chart the norms of
-  `η'(w)` and `η (φ w)` agree up to the Jacobian and the factor `(1 + ‖J‖)²`
-  (`TauCeti.Floer.det_mul_norm_sq_le_and_norm_covectorPullback_realChart_sq_le`), so where
-  `det dφ > 0` and `‖J‖ ≤ B`, `|det dφ| ‖η ∘ φ‖²` is at most `(1 + B)²` times the energy density of
-  `η'` (`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart`).
+* *The formal adjoint.* A covector field $`\eta` is read in the new coordinates as the
+  $`(0, 1)`-form $`\eta'(w) = \eta(\varphi(w)) \circ (a + b J)`
+  ({forward}`TauCeti.Floer.covectorPullback`), with $`a`, $`b` and $`J` taken at $`w`, $`\varphi w`
+  and $`(\varphi(w), u(\varphi(w)))`. At a solution of the Floer equation, and for $`\varphi` of
+  class $`C^2` and holomorphic near $`w`, the formal adjoint of the pulled-back data on $`\eta'` is
+  the Jacobian determinant $`\det d\varphi_w = a^2 + b^2` times the formal adjoint on $`\eta` at
+  $`\varphi w` ({forward}`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`).
+  The proof uses the zeroth-order coefficient $`a C - b J C` of the pulled-back operator
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback`) and the
+  Cauchy–Riemann equations for $`w \mapsto (a, b)`, which follow from the symmetry of the second
+  derivative of $`\varphi`
+  ({name}`TauCeti.isComplexLinearMap_fderiv_fderiv_apply_stdComplexLineReal`). So the transformation
+  law of the adjoint carries the factor $`a^2 + b^2` that the $`L^2` pairing $`\int \eta(D \xi)`
+  acquires under the change of variables, and no derivative of $`J`. On a cylindrical end, where
+  $`J \circ \varphi` is an end structure and $`\varphi` has period one in $`t`, the form $`\eta'` is
+  $`C^n` when the end structure, $`u` and $`\eta` are, and has period one
+  ({forward}`TauCeti.Floer.contDiff_covectorPullback_of_eqOn`,
+  {forward}`TauCeti.Floer.covectorPullback_add_snd_of_periodic_snd`). It depends on the map $`u`
+  only on the support of $`\eta` ({forward}`TauCeti.Floer.covectorPullback_congr_map_of_support`).
+  For a holomorphic chart the norms of $`\eta'(w)` and $`\eta(\varphi(w))` agree up to the Jacobian
+  and the factor $`(1 + \|J\|)^2`
+  ({forward}`TauCeti.Floer.det_mul_norm_sq_le_and_norm_covectorPullback_realChart_sq_le`), so where
+  $`\det d\varphi > 0` and $`\|J\| \le B`, $`|\det d\varphi| \, \|\eta \circ \varphi\|^2` is at most
+  $`(1 + B)^2` times the energy density of $`\eta'`
+  ({forward}`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart`).
 
-Away from solutions, `floerLinearization_perturbationPullback_eq_sub` gives the correction
-`-b (dJ ξ) F(u)` for endomorphism-valued families with `J² = -1` near the target point. For the
-zeroth-order coefficient it is `-b (dJ(·)) F(u)`
-(`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback_eq_sub`), and the formal
-adjoint acquires the correction `-b η' ∘ (dJ(·)) F(u)`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback_eq_sub`); this is how
-the transformation laws apply to approximate solutions such as pre-glued maps.
+Away from solutions,
+{forward (full := TauCeti.SymplecticForm.floerLinearization_perturbationPullback_eq_sub)}`floerLinearization_perturbationPullback_eq_sub`
+gives the correction $`-b (dJ\,\xi) F(u)` for endomorphism-valued families with $`J^2 = -1` near the
+target point. For the zeroth-order coefficient it is $`-b (dJ(\cdot)) F(u)`
+({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_perturbationPullback_eq_sub`), and the
+formal adjoint acquires the correction $`-b \, \eta' \circ (dJ(\cdot)) F(u)`
+({forward}`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback_eq_sub`); this is
+how the transformation laws apply to approximate solutions such as pre-glued maps.
 
 These are the identities through which the end estimates of the linearized operator on a cylinder
-(`TauCeti.Geometry.Symplectic.Floer.EndLinearization`) apply on the ends of a punctured domain.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.EndLinearization`) apply on the ends of a
+punctured domain.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   and Section 8.1, on the linearized operator and on Hamiltonian perturbations as one-forms on
   the domain.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the linearized operator on surfaces with
   cylindrical ends.
 -/
@@ -120,11 +133,12 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The covector field `η` read in the coordinates of a holomorphic map `φ`, as a `(0, 1)`-form:
-at `w` it is `η (φ w)` composed with `a + b J(φ w, u (φ w))`, multiplication by the complex
-derivative `a + i b` of `φ` at `w` in the complex structure `J`, where `(a, b) = dφ_w (1, 0)`.
-This is how the formal adjoint transforms under `φ`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`). -/
+/-- The covector field {lean}`η` read in the coordinates of a holomorphic map {lean}`φ`, as a
+$`(0, 1)`-form: at {lean}`w` it is {lean}`η (φ w)` composed with
+$`a + b J(\varphi(w), u(\varphi(w)))`, multiplication by the complex derivative $`a + i b` of
+{lean}`φ` at {lean}`w` in the complex structure {lean}`J`, where $`(a, b) = d\varphi_w(1, 0)`. This
+is how the formal adjoint transforms under {lean}`φ`
+({forward}`TauCeti.SymplecticForm.floerLinearizationAdjoint_perturbationPullback`). -/
 noncomputable def covectorPullback (φ : ℝ × ℝ → ℝ × ℝ) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (u : ℝ × ℝ → V) (η : ℝ × ℝ → V →L[ℝ] ℝ) (w : ℝ × ℝ) : V →L[ℝ] ℝ :=
   (η (φ w)).comp ((fderiv ℝ φ w stdComplexLineReal).1 • (1 : V →L[ℝ] V) +
@@ -137,8 +151,9 @@ theorem covectorPullback_apply (φ : ℝ × ℝ → ℝ × ℝ) (J : ℝ × ℝ 
         (fderiv ℝ φ w stdComplexLineReal).2 • J (φ w) (u (φ w))) :=
   (rfl)
 
-/-- The pulled-back covector field is `C^n` when `η ∘ φ` is, and the factor
-`a + b J(φ ·, u ∘ φ)` is `C^n` on an open set containing the support of `η ∘ φ`. -/
+/-- The pulled-back covector field is $`C^n` when $`\eta \circ \varphi` is, and the factor
+$`a + b J(\varphi \cdot, u \circ \varphi)` is $`C^n` on an open set containing the support of
+$`\eta \circ \varphi`. -/
 theorem contDiff_covectorPullback_of_contDiffOn {φ : ℝ × ℝ → ℝ × ℝ}
     {J : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ} {n : WithTop ℕ∞}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U)
@@ -150,7 +165,8 @@ theorem contDiff_covectorPullback_of_contDiffOn {φ : ℝ × ℝ → ℝ × ℝ}
     hηφ.contDiffOn hU hsupp
   rwa [funext (covectorPullback_apply φ J u η)]
 
-/-- The pulled-back covector field is `a η + b (η ∘ J)`, with `η` and `J` taken at `φ w`. -/
+/-- The pulled-back covector field is $`a \eta + b (\eta \circ J)`, with {lean}`η` and {lean}`J`
+taken at {lean}`φ w`. -/
 theorem covectorPullback_eq_add (φ : ℝ × ℝ → ℝ × ℝ) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (u : ℝ × ℝ → V) (η : ℝ × ℝ → V →L[ℝ] ℝ) (w : ℝ × ℝ) :
     covectorPullback φ J u η w = (fderiv ℝ φ w stdComplexLineReal).1 • η (φ w) +
@@ -158,15 +174,15 @@ theorem covectorPullback_eq_add (φ : ℝ × ℝ → ℝ × ℝ) (J : ℝ × ℝ
   rw [covectorPullback_apply, ContinuousLinearMap.comp_add, ContinuousLinearMap.comp_smul,
     ContinuousLinearMap.comp_smul, ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id]
 
-/-- Pulling back commutes with multiplying the covector field by a scalar function `f`, which is
-read at `φ w`. -/
+/-- Pulling back commutes with multiplying the covector field by a scalar function {lean}`f`, which
+is read at {lean}`φ w`. -/
 @[simp]
 theorem covectorPullback_fun_smul (φ : ℝ × ℝ → ℝ × ℝ) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (u : ℝ × ℝ → V) (f : ℝ × ℝ → ℝ) (η : ℝ × ℝ → V →L[ℝ] ℝ) (w : ℝ × ℝ) :
     covectorPullback φ J u (fun z ↦ f z • η z) w = f (φ w) • covectorPullback φ J u η w := by
   simp only [covectorPullback_apply, ContinuousLinearMap.smul_comp]
 
-/-- The pulled-back covector field vanishes at `w` when `η` vanishes at `φ w`. -/
+/-- The pulled-back covector field vanishes at {lean}`w` when {lean}`η` vanishes at {lean}`φ w`. -/
 theorem covectorPullback_eq_zero_of_apply_eq_zero (φ : ℝ × ℝ → ℝ × ℝ)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (u : ℝ × ℝ → V) {η : ℝ × ℝ → V →L[ℝ] ℝ} {w : ℝ × ℝ}
     (h : η (φ w) = 0) : covectorPullback φ J u η w = 0 := by
@@ -182,18 +198,19 @@ theorem covectorPullback_congr_map_of_support (φ : ℝ × ℝ → ℝ × ℝ) (
   · rw [covectorPullback_eq_zero_of_apply_eq_zero _ _ _ (notMem_support.1 hw),
       covectorPullback_eq_zero_of_apply_eq_zero _ _ _ (notMem_support.1 hw)]
 
-/-- The pulled-back covector field has period `c` in the second coordinate when `φ` has, as an end
-chart `(s, t) ↦ φ (s, t)` of a cylindrical end does for `c = 1`. -/
+/-- The pulled-back covector field has period {lean}`c` in the second coordinate when {lean}`φ` has,
+as an end chart $`(s, t) \mapsto \varphi (s, t)` of a cylindrical end does for $`c = 1`. -/
 theorem covectorPullback_add_snd_of_periodic_snd {φ : ℝ × ℝ → ℝ × ℝ} {c : ℝ}
     (hφ : ∀ s t, φ (s, t + c) = φ (s, t)) (J : ℝ × ℝ → V → V →L[ℝ] V) (u : ℝ × ℝ → V)
     (η : ℝ × ℝ → V →L[ℝ] ℝ) (s t : ℝ) :
     covectorPullback φ J u η (s, t + c) = covectorPullback φ J u η (s, t) := by
   simp only [covectorPullback_apply, hφ, fderiv_add_snd_of_periodic_snd hφ]
 
-/-- The pulled-back covector field is `C^n` when `η ∘ φ` is `C^n`, and on an open set `U`
-containing the support of `η ∘ φ` the map `φ` is `C^(n+1)`, the structure `J ∘ φ` agrees with a
-jointly `C^n` family `J_e` and `u` is `C^n` at `φ ζ`. This is how a covector field supported far
-out on a cylindrical end, where `J` is an end structure `J_e(t)`, reads in the end chart. -/
+/-- The pulled-back covector field is $`C^n` when $`\eta \circ \varphi` is $`C^n`, and on an open
+set {lean}`U` containing the support of $`\eta \circ \varphi` the map {lean}`φ` is $`C^{n+1}`, the
+structure $`J \circ \varphi` agrees with a jointly $`C^n` family $`J_e` and {lean}`u` is $`C^n` at
+$`\varphi \zeta`. This is how a covector field supported far out on a cylindrical end, where
+{lean}`J` is an end structure $`J_e(t)`, reads in the end chart. -/
 theorem contDiff_covectorPullback_of_eqOn {φ : ℝ × ℝ → ℝ × ℝ} {J : ℝ × ℝ → V → V →L[ℝ] V}
     {Je : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ} {n : WithTop ℕ∞}
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hφ : ∀ ζ ∈ U, ContDiffAt ℝ (n + 1) φ ζ)
@@ -214,9 +231,10 @@ theorem contDiff_covectorPullback_of_eqOn {φ : ℝ × ℝ → ℝ × ℝ} {J : 
   simp only [Pi.smul_apply', ← hJeq hζ', Function.comp_apply]
 
 variable [FiniteDimensional ℝ V] in
-/-- Far out in the chart `ψ`, where `ψ` is `C³`, `J` is a `C²` family `J_e(t)` and `u` is `C²`, a
-`C²` covector field `η` vanishing in the chart outside a band `(R, b) × ℝ` with `R > R₁` reads in
-the chart as a `C²` form `η (ψ ·) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback`). -/
+/-- Far out in the chart {lean}`ψ`, where {lean}`ψ` is $`C^3`, {lean}`J` is a $`C^2` family
+$`J_e(t)` and {lean}`u` is $`C^2`, a $`C^2` covector field {lean}`η` vanishing in the chart outside
+a band $`(R, b) \times \mathbb{R}` with $`R > R_1` reads in the chart as a $`C^2` form
+$`\eta (\psi \cdot) \circ (a + b J)` ({name}`TauCeti.Floer.covectorPullback`). -/
 theorem contDiff_covectorPullback_of_chart {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 2 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
     {ψ : ℝ × ℝ → ℝ × ℝ} {R₁ : ℝ} (hψ : ∀ ζ : ℝ × ℝ, R₁ < ζ.1 → ContDiffAt ℝ 3 ψ ζ)
@@ -241,9 +259,10 @@ theorem contDiff_covectorPullback_of_chart {Je : ℝ → V → AlmostComplexStru
   · exact hη.contDiffAt.comp ζ ((hψ ζ hζ).of_le (by norm_num))
   · exact contDiffAt_const.congr_of_eventuallyEq (hvan₀ ζ hζ)
 
-/-- The pulled-back covector field is `C^n` when `φ` is `C^(n+1)`, `η` is `C^n` with support in a
-set `S`, and on `S` the map `u` is `C^n` and `J` is `C^n` along `u`: near a point whose image lies
-off the support of `η`, the pulled-back field vanishes. -/
+/-- The pulled-back covector field is $`C^n` when {lean}`φ` is $`C^{n+1}`, {lean}`η` is $`C^n` with
+support in a set {lean}`S`, and on {lean}`S` the map {lean}`u` is $`C^n` and {lean}`J` is $`C^n`
+along {lean}`u`: near a point whose image lies off the support of {lean}`η`, the pulled-back field
+vanishes. -/
 theorem contDiff_covectorPullback {φ : ℝ × ℝ → ℝ × ℝ} {J : ℝ × ℝ → V → V →L[ℝ] V}
     {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ} {n : WithTop ℕ∞} {S : Set (ℝ × ℝ)}
     (hφ : ContDiff ℝ (n + 1) φ) (hJ : ∀ z ∈ S, ContDiffAt ℝ n (uncurry J) (z, u z))
@@ -265,11 +284,15 @@ theorem contDiff_covectorPullback {φ : ℝ × ℝ → ℝ × ℝ} {J : ℝ × �
       with ζ' hζ'
     exact covectorPullback_eq_zero_of_apply_eq_zero φ J u (image_eq_zero_of_notMem_tsupport hζ')
 
-/-- **Covectors through a holomorphic chart.** Let `φ = realChart f`, where `f` has complex
-derivative `f' ≠ 0` at `ζ`, so that `det dφ_ζ = a² + b² = |f'|²`. The form
-`η'(ζ) = η (φ ζ) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback`) and the covector `η (φ ζ)` have
-comparable norms: `det dφ_ζ ‖η (φ ζ)‖² ≤ (1 + ‖J‖)² ‖η'(ζ)‖²` and
-`‖η'(ζ)‖² ≤ (1 + ‖J‖)² det dφ_ζ ‖η (φ ζ)‖²`, where `J` is the structure at `(φ ζ, u (φ ζ))`. -/
+/-- *Covectors through a holomorphic chart.* Let $`\varphi = \operatorname{realChart}(f)`, where
+{lean}`f` has complex derivative $`f' \ne 0` at {lean}`ζ`, so that
+$`\det d\varphi_\zeta = a^2 + b^2 = |f'|^2`. The form
+$`\eta'(\zeta) = \eta(\varphi(\zeta)) \circ (a + b J)` ({name}`TauCeti.Floer.covectorPullback`) and
+the covector $`\eta(\varphi(\zeta))` have comparable norms:
+$`\det d\varphi_\zeta \, \|\eta(\varphi(\zeta))\|^2 \le (1 + \|J\|)^2 \|\eta'(\zeta)\|^2` and
+$`\|\eta'(\zeta)\|^2 \le (1 + \|J\|)^2 \det d\varphi_\zeta \, \|\eta(\varphi(\zeta))\|^2`, where
+{lean}`J` is the structure at $`(\varphi(\zeta), u(\varphi(\zeta)))`.
+-/
 theorem det_mul_norm_sq_le_and_norm_covectorPullback_realChart_sq_le [FiniteDimensional ℝ V]
     {f : ℂ → ℂ} {f' : ℂ} {ζ : ℝ × ℝ} (hf : HasDerivAt f f' (Complex.equivRealProdCLM.symm ζ))
     (hf' : f' ≠ 0) (J : ℝ × ℝ → V → AlmostComplexStructure V) (u : ℝ × ℝ → V)
@@ -327,11 +350,14 @@ theorem det_mul_norm_sq_le_and_norm_covectorPullback_realChart_sq_le [FiniteDime
             ((θ.opNorm_comp_le _).trans (mul_le_mul_of_nonneg_left hM (norm_nonneg _))) 2
       _ = _ := by rw [← hr2]; ring
 
-/-- **The `L²` density on the band of a holomorphic chart.** Let `φ = realChart f` be the real chart
-of a map `f` with complex derivative at `ζ` and `det dφ > 0` there, and let `‖J‖ ≤ B` at `φ ζ`
-along `u`. Then `|det dφ| ‖η ∘ φ‖²` is at most `(1 + B)²` times the `W^{1,2}` energy density of the
-pulled-back form `η' = η (φ ·) ∘ (a + b J)` at `ζ`. This is the pointwise comparison by which the
-energy of `η'` on an end bounds the `L²` norm of `η` on the image of the end. -/
+/-- *The $`L^2` density on the band of a holomorphic chart.* Let
+$`\varphi = \operatorname{realChart}(f)` be the real chart of a map {lean}`f` with complex
+derivative at {lean}`ζ` and $`\det d\varphi > 0` there, and let $`\|J\| \le B` at $`\varphi \zeta`
+along {lean}`u`. Then $`|\det d\varphi| \, \|\eta \circ \varphi\|^2` is at most $`(1 + B)^2` times
+the $`W^{1,2}` energy density of the pulled-back form
+$`\eta' = \eta (\varphi \cdot) \circ (a + b J)` at {lean}`ζ`. This is the pointwise comparison by
+which the energy of $`\eta'` on an end bounds the $`L^2` norm of {lean}`η` on the image of the end.
+-/
 theorem abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart [FiniteDimensional ℝ V]
     {f : ℂ → ℂ} {f' : ℂ} {ζ : ℝ × ℝ} (hf : HasDerivAt f f' (Complex.equivRealProdCLM.symm ζ))
     (hdet : 0 < (fderiv ℝ (TauCeti.Complex.realChart f) ζ).det)
@@ -357,10 +383,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {φ : ℝ × ℝ → ℝ × ℝ} {Ks Kt : ℝ × ℝ → V → ℝ} {u ξ : ℝ × ℝ → V} {w : ℝ × ℝ}
   {J : ℝ × ℝ → V → AlmostComplexStructure V}
 
-/-- **Holomorphic changes of coordinates multiply the Floer operator by `a - b J`.** Let `dφ_w` be
-complex linear, with `(a, b) = dφ_w (1, 0)`. The Floer operator of `u ∘ φ` for the pulled-back
-datum `φ^*K` and the structures `J(φ w, ·)` is `a F(u) - b J F(u)`, where `F(u)` is the Floer
-operator of `u` for `K` and `J` at `φ w`. -/
+/-- *Holomorphic changes of coordinates multiply the Floer operator by $`a - b J`.* Let
+$`d\varphi_w` be complex linear, with $`(a, b) = d\varphi_w(1, 0)`. The Floer operator of
+$`u \circ \varphi` for the pulled-back datum $`\varphi^*K` and the structures $`J(\varphi w, \cdot)`
+is $`a F(u) - b J F(u)`, where $`F(u)` is the Floer operator of {lean}`u` for $`K` and {lean}`J` at
+{lean}`φ w`. -/
 theorem floerOperator_perturbationPullback (ω : SymplecticForm V)
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -401,8 +428,9 @@ theorem floerOperator_perturbationPullback (ω : SymplecticForm V)
     AlmostComplexStructure.apply_apply, neg_smul]
   module
 
-/-- Under a change of domain coordinates `φ` with complex linear derivative `dφ_w ≠ 0`, `u ∘ φ`
-solves the Floer equation for the pulled back data at `w` exactly when `u` solves it at `φ w`. -/
+/-- Under a change of domain coordinates {lean}`φ` with complex linear derivative
+$`d\varphi_w \ne 0`, $`u \circ \varphi` solves the Floer equation for the pulled back data at
+{lean}`w` exactly when {lean}`u` solves it at {lean}`φ w`. -/
 theorem floerOperator_perturbationPullback_eq_zero_iff (ω : SymplecticForm V)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) (fderiv ℝ φ w : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ))
@@ -418,11 +446,12 @@ theorem floerOperator_perturbationPullback_eq_zero_iff (ω : SymplecticForm V)
   exact (J (φ w) (u (φ w))).smul_sub_smul_apply_eq_zero_iff
     (hφJ.sq_add_sq_ne_zero (ContinuousLinearMap.coe_injective.ne hφ₀))
 
-/-- **Holomorphic changes of coordinates multiply the linearized Floer operator by `a - b J`.** Let
-`dφ_w` be complex linear, with `(a, b) = dφ_w (1, 0)`, and let `u` solve the Floer equation at
-`φ w`. The linearized Floer operator along `u ∘ φ` for the pulled-back datum `φ^*K` and the
-structures `J(φ w, ·)`, in the direction `ξ ∘ φ`, is `a D ξ - b J D ξ`, where `D ξ` is the
-linearized operator along `u` for `K` and `J`, in the direction `ξ`, at `φ w`. -/
+/-- *Holomorphic changes of coordinates multiply the linearized Floer operator by $`a - b J`.* Let
+$`d\varphi_w` be complex linear, with $`(a, b) = d\varphi_w(1, 0)`, and let {lean}`u` solve the
+Floer equation at {lean}`φ w`. The linearized Floer operator along $`u \circ \varphi` for the
+pulled-back datum $`\varphi^*K` and the structures $`J(\varphi w, \cdot)`, in the direction
+$`\xi \circ \varphi`, is $`a D \xi - b J D \xi`, where $`D \xi` is the linearized operator along
+{lean}`u` for $`K` and {lean}`J`, in the direction {lean}`ξ`, at {lean}`φ w`. -/
 theorem floerLinearization_perturbationPullback (ω : SymplecticForm V)
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -488,10 +517,11 @@ theorem floerLinearization_perturbationPullback (ω : SymplecticForm V)
     AlmostComplexStructure.apply_apply]
   module
 
-/-- **The linearized Floer operator is conformally covariant in `L²`.** Under the hypotheses of
-`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`, the value of the form
-`g(v, v) = ω(v, J v)` on the linearized operator of the pulled-back data at `w` is the Jacobian
-determinant of `φ` times its value on the linearized operator of the original data at `φ w`. -/
+/-- *The linearized Floer operator is conformally covariant in $`L^2`.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`, the value of the form
+$`g(v, v) = \omega(v, J v)` on the linearized operator of the pulled-back data at {lean}`w` is the
+Jacobian determinant of {lean}`φ` times its value on the linearized operator of the original data at
+{lean}`φ w`. -/
 theorem associatedBilinForm_floerLinearization_perturbationPullback (ω : SymplecticForm V)
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -530,10 +560,11 @@ theorem associatedBilinForm_floerLinearization_perturbationPullback (ω : Symple
     associatedBilinForm_apply]
   ring
 
-/-- **The linearized operator is conformally bounded under a change of coordinates.** Under the
-hypotheses of `TauCeti.SymplecticForm.floerLinearization_perturbationPullback`, the norm of the
-linearization in the coordinates `w`, squared, is at most `(1 + M²) det dφ_w` times that in the
-coordinates `φ w`, squared, where `M` bounds the norm of `J(φ w, u(φ w))`. -/
+/-- *The linearized operator is conformally bounded under a change of coordinates.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`, the norm of
+the linearization in the coordinates {lean}`w`, squared, is at most $`(1 + M^2) \det d\varphi_w`
+times that in the coordinates {lean}`φ w`, squared, where {lean}`M` bounds the norm of
+$`J(\varphi w, u(\varphi w))`. -/
 theorem norm_floerLinearization_perturbationPullback_sq_le (ω : SymplecticForm V) {M : ℝ}
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -560,10 +591,11 @@ theorem norm_floerLinearization_perturbationPullback_sq_le (ω : SymplecticForm 
     (ω.floerLinearization (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u ξ (φ w))
   rwa [neg_sq, neg_smul, ← sub_eq_add_neg] at h
 
-/-- **The linearized operator is conformally bounded below under a change of coordinates.** Under
-the hypotheses of `TauCeti.SymplecticForm.floerLinearization_perturbationPullback`, `det dφ_w`
-times the norm of the linearization in the coordinates `φ w`, squared, is at most `1 + M²` times
-that in the coordinates `w`, squared, where `M` bounds the norm of `J(φ w, u(φ w))`. -/
+/-- *The linearized operator is conformally bounded below under a change of coordinates.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`,
+$`\det d\varphi_w` times the norm of the linearization in the coordinates {lean}`φ w`, squared, is
+at most $`1 + M^2` times that in the coordinates {lean}`w`, squared, where {lean}`M` bounds the norm
+of $`J(\varphi w, u(\varphi w))`. -/
 theorem det_mul_norm_floerLinearization_sq_le (ω : SymplecticForm V) {M : ℝ}
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -605,12 +637,13 @@ theorem det_mul_norm_floerLinearization_sq_le (ω : SymplecticForm V) {M : ℝ}
 
 variable {s : Set (ℝ × ℝ)}
 
-/-- **Invariance of the `L²` norm of the linearized operator under holomorphic changes of
-coordinates.** Let `φ` be injective on a measurable set `s`, with complex-linear derivative at the
-points of `s`, and let `u` solve the Floer equation on `φ '' s`. Then the integral of
-`g(D ξ, D ξ) = ω(D ξ, J D ξ)` over `φ '' s`, for the linearized operator `D` along `u`, equals
-the integral over `s` of the same quantity for the linearized operator along `u ∘ φ` of the
-pulled-back data, in the direction `ξ ∘ φ`. -/
+/-- *Invariance of the $`L^2` norm of the linearized operator under holomorphic changes of
+coordinates.* Let {lean}`φ` be injective on a measurable set {lean}`s`, with complex-linear
+derivative at the points of {lean}`s`, and let {lean}`u` solve the Floer equation on
+$`\varphi '' s`. Then the integral of $`g(D \xi, D \xi) = \omega(D \xi, J D \xi)` over
+$`\varphi '' s`, for the linearized operator $`D` along {lean}`u`, equals the integral over
+{lean}`s` of the same quantity for the linearized operator along $`u \circ \varphi` of the
+pulled-back data, in the direction $`\xi \circ \varphi`. -/
 theorem integral_associatedBilinForm_floerLinearization_image (ω : SymplecticForm V)
     (hs : MeasurableSet s) (hinj : InjOn φ s) (hφ : ∀ w ∈ s, DifferentiableAt ℝ φ w)
     (hφJ : ∀ w ∈ s, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -640,11 +673,12 @@ theorem integral_associatedBilinForm_floerLinearization_image (ω : SymplecticFo
       ω.associatedBilinForm_floerLinearization_perturbationPullback (hφ w hw) (hφJ w hw)
         (hu w hw) (hξ w hw) (hKs w hw) (hKt w hw) (hXs w hw) (hXt w hw) (hF w hw)]
 
-/-- **Comparison of the ambient `L²` norm of the linearized operator under holomorphic changes of
-coordinates, upper bound.** Let `φ` be injective on a measurable set `s`, with complex linear
-derivative, and let `u` solve the Floer equation on `φ '' s`, with `J` bounded by `M` there. Then
-the `L²` norm over `s` of the linearization along `u ∘ φ` for the pulled back data, applied to
-`ξ ∘ φ`, squared, is at most `1 + M²` times the `L²` norm of `D_u ξ` over `φ '' s`, squared. -/
+/-- *Comparison of the ambient $`L^2` norm of the linearized operator under holomorphic changes of
+coordinates, upper bound.* Let {lean}`φ` be injective on a measurable set {lean}`s`, with complex
+linear derivative, and let {lean}`u` solve the Floer equation on $`\varphi '' s`, with {lean}`J`
+bounded by {lean}`M` there. Then the $`L^2` norm over {lean}`s` of the linearization along
+$`u \circ \varphi` for the pulled back data, applied to $`\xi \circ \varphi`, squared, is at most
+$`1 + M^2` times the $`L^2` norm of $`D_u \xi` over $`\varphi '' s`, squared. -/
 theorem setIntegral_norm_floerLinearization_perturbationPullback_sq_le (ω : SymplecticForm V)
     {M : ℝ} (hs : MeasurableSet s) (hinj : InjOn φ s) (hφ : ∀ w ∈ s, DifferentiableAt ℝ φ w)
     (hφJ : ∀ w ∈ s, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -677,11 +711,12 @@ theorem setIntegral_norm_floerLinearization_perturbationPullback_sq_le (ω : Sym
   exact ω.norm_floerLinearization_perturbationPullback_sq_le (hφ w hw) (hφJ w hw) (hu w hw)
     (hξ w hw) (hKs w hw) (hKt w hw) (hXs w hw) (hXt w hw) (hF w hw) (hM w hw)
 
-/-- **Comparison of the ambient `L²` norm of the linearized operator under holomorphic changes of
-coordinates, lower bound.** Let `φ` be injective on a measurable set `s`, with complex linear
-derivative, and let `u` solve the Floer equation on `φ '' s`, with `J` bounded by `M` there. Then
-the `L²` norm of `D_u ξ` over `φ '' s`, squared, is at most `1 + M²` times the `L²` norm over `s`
-of the linearization along `u ∘ φ` for the pulled back data, applied to `ξ ∘ φ`, squared. -/
+/-- *Comparison of the ambient $`L^2` norm of the linearized operator under holomorphic changes of
+coordinates, lower bound.* Let {lean}`φ` be injective on a measurable set {lean}`s`, with complex
+linear derivative, and let {lean}`u` solve the Floer equation on $`\varphi '' s`, with {lean}`J`
+bounded by {lean}`M` there. Then the $`L^2` norm of $`D_u \xi` over $`\varphi '' s`, squared, is at
+most $`1 + M^2` times the $`L^2` norm over {lean}`s` of the linearization along $`u \circ \varphi`
+for the pulled back data, applied to $`\xi \circ \varphi`, squared. -/
 theorem setIntegral_image_norm_floerLinearization_sq_le (ω : SymplecticForm V) {M : ℝ}
     (hs : MeasurableSet s) (hinj : InjOn φ s) (hφ : ∀ w ∈ s, DifferentiableAt ℝ φ w)
     (hφJ : ∀ w ∈ s, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -720,14 +755,16 @@ section
 
 variable {J : ℝ × ℝ → V → V →L[ℝ] V}
 
-/-- **Naturality of the linearized Floer operator.** Let `dφ_w` be complex linear, with
-`dφ_w (1, 0) = (a, b)`, let `J² = -1` near `u (φ w)` and let the Hamiltonians be differentiable near
-`u (φ w)` with Hamiltonian vector fields differentiable there. Then the linearization along
-`u ∘ φ` in the direction `ξ ∘ φ`, for the structures `J ∘ φ` and the pulled-back datum `φ^*K`, is
+/-- *Naturality of the linearized Floer operator.* Let $`d\varphi_w` be complex linear, with
+$`d\varphi_w(1, 0) = (a, b)`, let $`J^2 = -1` near {lean}`u (φ w)` and let the Hamiltonians be
+differentiable near {lean}`u (φ w)` with Hamiltonian vector fields differentiable there. Then the
+linearization along $`u \circ \varphi` in the direction $`\xi \circ \varphi`, for the structures
+$`J \circ \varphi` and the pulled-back datum $`\varphi^*K`, is
 
-`D_{u ∘ φ}(ξ ∘ φ)(w) = (a - b J) D_u ξ(φ w) - b (dJ(u) ξ) F_K(u)(φ w)`,
+$`D_{u \circ \varphi}(\xi \circ \varphi)(w) = (a - b J) D_u \xi(\varphi(w)) - b (dJ(u)\,\xi) F_K(u)(\varphi(w))`,
 
-where `J` and its target derivative `dJ` are taken at `(φ w, u (φ w))` and `ξ` at `φ w`. -/
+where {lean}`J` and its target derivative $`dJ` are taken at {lean}`(φ w, u (φ w))` and {lean}`ξ` at
+{lean}`φ w`. -/
 theorem floerLinearization_perturbationPullback_eq_sub (ω : SymplecticForm V)
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -791,12 +828,13 @@ section Adjoint
 
 variable {η : ℝ × ℝ → V →L[ℝ] ℝ}
 
-/-- **The zeroth-order coefficient under a holomorphic change of coordinates, off solutions.**
-Let `dφ_w` be complex linear, with `(a, b) = dφ_w (1, 0)`, and let the Hamiltonians be
-differentiable near `u (φ w)` with Hamiltonian vector fields differentiable there. Then the
-zeroth-order part of the linearized operator of the pulled-back data at `w` is
-`a C - b J C - b (dJ(·)) F(u)`, for the zeroth-order part `C` of the linearized operator at `φ w`,
-the target derivative `dJ` of `J(φ w, ·)` at `u (φ w)` and the Floer operator `F(u)` at `φ w`. -/
+/-- *The zeroth-order coefficient under a holomorphic change of coordinates, off solutions.* Let
+$`d\varphi_w` be complex linear, with $`(a, b) = d\varphi_w(1, 0)`, and let the Hamiltonians be
+differentiable near {lean}`u (φ w)` with Hamiltonian vector fields differentiable there. Then the
+zeroth-order part of the linearized operator of the pulled-back data at {lean}`w` is
+$`a C - b J C - b (dJ(\cdot)) F(u)`, for the zeroth-order part $`C` of the linearized operator at
+{lean}`φ w`, the target derivative $`dJ` of $`J(\varphi w, \cdot)` at {lean}`u (φ w)` and the Floer
+operator $`F(u)` at {lean}`φ w`. -/
 theorem floerLinearizationCoeff_perturbationPullback_eq_sub (ω : SymplecticForm V)
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -828,10 +866,10 @@ theorem floerLinearizationCoeff_perturbationPullback_eq_sub (ω : SymplecticForm
   simp only [hc, floerLinearization_eq_add] at h
   simpa using h
 
-/-- **The zeroth-order coefficient under a holomorphic change of coordinates.** Under the
-hypotheses of `floerLinearization_perturbationPullback`, the zeroth-order part of the linearized
-operator of the pulled-back data at `w` is `a C - b J C`, for the zeroth-order part `C` of the
-linearized operator at `φ w` and `(a, b) = dφ_w (1, 0)`. -/
+/-- *The zeroth-order coefficient under a holomorphic change of coordinates.* Under the hypotheses
+of {name}`floerLinearization_perturbationPullback`, the zeroth-order part of the linearized operator
+of the pulled-back data at {lean}`w` is $`a C - b J C`, for the zeroth-order part $`C` of the
+linearized operator at {lean}`φ w` and $`(a, b) = d\varphi_w(1, 0)`. -/
 theorem floerLinearizationCoeff_perturbationPullback (ω : SymplecticForm V)
     (hφ : DifferentiableAt ℝ φ w)
     (hφJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -854,14 +892,15 @@ theorem floerLinearizationCoeff_perturbationPullback (ω : SymplecticForm V)
   rw [ω.floerLinearizationCoeff_perturbationPullback_eq_sub hφ hφJ hu hKs hKt hXs hXt, hF,
     map_zero, smul_zero, sub_zero]
 
-/-- **The formal adjoint under a holomorphic change of coordinates, off solutions.** Let `φ` be
-`C²` at `w` with complex-linear derivative near `w`, with `(a, b) = dφ_w (1, 0)`. Read the
-covector field `η` in the new coordinates as the `(0, 1)`-form
-`η' (w') = η (φ w') ∘ (a + b J(φ w', u (φ w')))` (`TauCeti.Floer.covectorPullback`). Then the
-formal adjoint of the linearized Floer operator of the pulled-back data along `u ∘ φ`, applied to
-`η'` at `w`, is `det dφ_w = a² + b²` times the formal adjoint along `u` applied to `η` at `φ w`,
-minus `b η'(w) ∘ (dJ(·)) F(u)`, for the target derivative `dJ` of `J(φ w, ·)` at `u (φ w)` and the
-Floer operator `F(u)` at `φ w`. -/
+/-- *The formal adjoint under a holomorphic change of coordinates, off solutions.* Let {lean}`φ` be
+$`C^2` at {lean}`w` with complex-linear derivative near {lean}`w`, with
+$`(a, b) = d\varphi_w(1, 0)`. Read the covector field {lean}`η` in the new coordinates as the
+$`(0, 1)`-form $`\eta'(w') = \eta(\varphi(w')) \circ (a + b J(\varphi(w'), u(\varphi(w'))))`
+({name}`TauCeti.Floer.covectorPullback`). Then the formal adjoint of the linearized Floer operator
+of the pulled-back data along $`u \circ \varphi`, applied to $`\eta'` at {lean}`w`, is
+$`\det d\varphi_w = a^2 + b^2` times the formal adjoint along {lean}`u` applied to {lean}`η` at
+{lean}`φ w`, minus $`b \, \eta'(w) \circ (dJ(\cdot)) F(u)`, for the target derivative $`dJ` of
+$`J(\varphi w, \cdot)` at {lean}`u (φ w)` and the Floer operator $`F(u)` at {lean}`φ w`. -/
 theorem floerLinearizationAdjoint_perturbationPullback_eq_sub (ω : SymplecticForm V)
     (hφ : ContDiffAt ℝ 2 φ w)
     (hφJ : ∀ᶠ w' in 𝓝 w, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -935,13 +974,16 @@ theorem floerLinearizationAdjoint_perturbationPullback_eq_sub (ω : SymplecticFo
   ring
 
 
-/-- **Holomorphic changes of coordinates multiply the formal adjoint by the Jacobian.** Let `φ` be
-`C²` at `w` with complex-linear derivative near `w`, with `(a, b) = dφ_w (1, 0)`, and let `u` solve
-the Floer equation at `φ w`. Read the covector field `η` in the new coordinates as the
-`(0, 1)`-form `η' (w') = η (φ w') ∘ (a + b J(φ w', u (φ w')))` (`TauCeti.Floer.covectorPullback`).
-Then the formal adjoint of the linearized Floer operator of the pulled-back data along `u ∘ φ`,
-applied to `η'` at `w`, is `det dφ_w = a² + b²` times the formal adjoint along `u` applied to `η`
-at `φ w`. -/
+/-- *Holomorphic changes of coordinates multiply the formal adjoint by the Jacobian.* Let {lean}`φ`
+be $`C^2` at {lean}`w` with complex-linear derivative near {lean}`w`, with
+$`(a, b) = d\varphi_w(1, 0)`, and let {lean}`u` solve the Floer equation at {lean}`φ w`. Read the
+covector field {lean}`η` in the new coordinates as the $`(0, 1)`-form
+$`\eta'(w') = \eta(\varphi(w')) \circ (a + b J(\varphi(w'), u(\varphi(w'))))`
+({name}`TauCeti.Floer.covectorPullback`). Then the formal adjoint of the linearized Floer operator
+of the pulled-back data along $`u \circ \varphi`, applied to $`\eta'` at {lean}`w`, is
+$`\det d\varphi_w = a^2 + b^2` times the formal adjoint along {lean}`u` applied to {lean}`η` at
+{lean}`φ w`.
+-/
 theorem floerLinearizationAdjoint_perturbationPullback (ω : SymplecticForm V)
     (hφ : ContDiffAt ℝ 2 φ w)
     (hφJ : ∀ᶠ w' in 𝓝 w, IsComplexLinearMap (AlmostComplexStructure.product ℝ)

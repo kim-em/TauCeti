@@ -8,80 +8,85 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Orientation
 import TauCeti.Analysis.SpecialFunctions.SmoothLowerTruncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orientation transport along the pair of pants capped at `1`
+# Orientation transport along the pair of pants capped at $`1`
 
-The unit of the pair-of-pants product is the count of negative PSS planes, and the unit property
-is proved with the *capping family*: plumbing the negative PSS plane with Hamiltonian `H_1` into
-the input end at `1` of the pair of pants with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of
-length `L > 4`, gives a Floer datum on the standard cylinder with components
-`TauCeti.Floer.cappedCylinderComponent Hb L 1` and `TauCeti.Floer.cappedCylinderComponent Hb L I`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). It is `H_0(t) dt` and `H_∞(t) dt`
-on the two ends, whatever `L`. Along a map `u` of the cylinder asymptotic to nondegenerate
-one-periodic orbits, the realization `D_u : W^{1,2}(ℝ × S¹, F) → L²(ℝ × S¹, F)` of the linearized
-Floer operator of every member is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_cappedCylinderComponent`). Orienting the
-moduli spaces of the family, and so counting the boundary of its one-dimensional moduli spaces
-with signs, starts from orientations of the determinant lines of these operators, transported
-along the neck length.
+The unit of the pair-of-pants product is the count of negative PSS planes, and the unit property is
+proved with the _capping family_: plumbing the negative PSS plane with Hamiltonian $`H_1` into the
+input end at $`1` of the pair of pants with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L > 4`, gives a Floer datum on the standard cylinder with components
+$`\operatorname{cappedCylinderComponent}(Hb, L, 1)` and
+$`\operatorname{cappedCylinderComponent}(Hb, L, I)`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). It is $`H_0(t) dt` and
+$`H_{\infty}(t) dt` on the two ends, whatever $`L`. Along a map $`u` of the cylinder asymptotic to
+nondegenerate one-periodic orbits, the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R} \times S^1, F)` of the linearized Floer
+operator of every member is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_cappedCylinderComponent`). Orienting
+the moduli spaces of the family, and so counting the boundary of its one-dimensional moduli spaces
+with signs, starts from orientations of the determinant lines of these operators, transported along
+the neck length.
 
-This file supplies that transport, for almost complex structures `J_L` that may also depend on
-the neck length, jointly `C¹` in the neck length, the cylinder point and the target point on the
-neck lengths `L > 4`, and equal to `J₋(L, t)` and `J₊(L, t)` on the two ends `|s| ≥ R`.
+This file supplies that transport, for almost complex structures $`J_L` that may also depend on
+the neck length, jointly $`C^1` in the neck length, the cylinder point and the target point on the
+neck lengths $`L > 4`, and equal to $`J_-(L, t)` and $`J_+(L, t)` on the two ends $`|s| \ge R`.
 
-* **Continuity.** The operators `D_u` of the members depend continuously on `L > 4`
-  (`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_cappedCylinderComponent`). The data
-  are smooth in the neck length only for `L > 4`, while the continuity of families of operators
-  on the cylinder (`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family`) asks for
-  data defined and smooth for every value of the parameter. Near a given neck length the family
-  agrees with the family read at the neck lengths `θ(μ)`, for a smooth `θ` which is the identity
-  near that neck length and takes values above `4` (`TauCeti.smoothLowerTruncation`), and the
-  latter family is smooth in `μ ∈ ℝ`.
-* **Independence of the path.** Transport along the family from `a` to `b` agrees with transport
-  along any other path of Floer data, cylindrical near the ends with the end Hamiltonians `H_∞`
-  and `H_0`, that has the data of the members `a` and `b` at its endpoints
-  (`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`, in the
-  namespace `TauCeti.SymplecticForm`). This is the case `d = d' = 0` of the statement along paths
-  of maps below.
-* **Paths of maps.** A moduli space of the family varies the map as well as the neck length.
-  Transport along the family and the maps `u + d(L, ·)`, for `d` of class `C³` on the neck lengths
-  `L > 4` and vanishing for `|s| ≥ R_d`, agrees with transport along any other path of data and
-  maps `u + d'(μ, ·)` with the same endpoints
-  (`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_congr`, in
-  the namespace `TauCeti.SymplecticForm`). Here the continuity in the neck length and the Fredholm
-  property on `[[a, b]]` of the operators `D_{u + d(L, ·)}` are assumed, not derived. This is the
-  invariance of transport on the cylinder under homotopies of data with fixed end Hamiltonians and
-  paths of maps
-  (`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr`) applied
-  to the family read at the neck lengths `θ(μ)`, which agrees with the family on the interval of
-  transport (`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`).
+* *Continuity.* The operators $`D_u` of the members depend continuously on $`L > 4`
+  ({forward}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_cappedCylinderComponent`). The
+  data are smooth in the neck length only for $`L > 4`, while the continuity of families of
+  operators on the cylinder
+  ({name}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family`) asks for data defined
+  and smooth for every value of the parameter. Near a given neck length the family agrees with the
+  family read at the neck lengths $`\theta(\mu)`, for a smooth $`\theta` which is the identity near
+  that neck length and takes values above $`4` ({name}`TauCeti.smoothLowerTruncation`), and the
+  latter family is smooth in $`\mu \in \mathbb{R}`.
+* *Independence of the path.* Transport along the family from $`a` to $`b` agrees with transport
+  along any other path of Floer data, cylindrical near the ends with the end Hamiltonians
+  $`H_{\infty}` and $`H_0`, that has the data of the members $`a` and $`b` at its endpoints
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr)}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`,
+  in the namespace {name}`TauCeti.SymplecticForm`). This is the case $`d = d' = 0` of the statement
+  along paths of maps below.
+* *Paths of maps.* A moduli space of the family varies the map as well as the neck length. Transport
+  along the family and the maps $`u + d(L, \cdot)`, for $`d` of class $`C^3` on the neck lengths
+  $`L > 4` and vanishing for $`|s| \ge R_d`, agrees with transport along any other path of data and
+  maps $`u + d'(\mu, \cdot)` with the same endpoints
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_congr)}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_congr`,
+  in the namespace {name}`TauCeti.SymplecticForm`). Here the continuity in the neck length and the
+  Fredholm property on $`[[a, b]]` of the operators $`D_{u + d(L, \cdot)}` are assumed, not derived.
+  This is the invariance of transport on the cylinder under homotopies of data with fixed end
+  Hamiltonians and paths of maps
+  ({name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_fun_add_congr`)
+  applied to the family read at the neck lengths $`\theta(\mu)`, which agrees with the family on the
+  interval of transport ({name}`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`).
 
-* **Comparison with a continuation cylinder.** The continuation datum
-  `TauCeti.Floer.continuationHomotopy H_∞ H_0`, with the structures
-  `TauCeti.Floer.continuationAlmostComplex`, has the same end Hamiltonians, so the segment of data
-  `S_L` from the member `L` to it (`TauCeti.Floer.pathAlmostComplex`,
-  `TauCeti.Floer.pathHamiltonian`) transports orientations of the determinant line of `D_u` for
-  the member `L` to orientations for the continuation datum. This comparison does not depend on
-  the neck length: transport along the family from `a` to `b` followed by `S_b` is transport along
-  `S_a`
-  (`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_pathAlmostComplex_comm`
-  in the namespace `TauCeti.SymplecticForm`).
-  This is the square of transports between the family and the constant path at the continuation
-  datum
-  (`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm`)
-  applied to the family read at the neck lengths `θ(μ)`.
-* **Comparison along paths of maps.** The same holds along the maps `u + d(L, ·)` that a moduli
-  space of the family varies: transport along the family and these maps from `a` to `b` followed by
-  `S_b` along `u + d(b, ·)` is `S_a` along `u + d(a, ·)` followed by transport along the
-  continuation datum and the same maps
-  (`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_comm` in the
-  namespace `TauCeti.SymplecticForm`). This is the square of transports between two paths of data
-  along one path of maps
-  (`detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm`, in the same
-  namespace) applied to the family and the maps read at the neck lengths `θ(μ)`. The comparison
-  along the fixed map `u` above is its case `d = 0`, along which transport for the continuation
-  datum is the identity.
+* *Comparison with a continuation cylinder.* The continuation datum
+  {name}`TauCeti.Floer.continuationHomotopy` applied to $`H_{\infty}` and $`H_0`, with the
+  structures {name}`TauCeti.Floer.continuationAlmostComplex`, has the same end Hamiltonians, so the
+  segment of data $`S_L` from the member $`L` to it ({name}`TauCeti.Floer.pathAlmostComplex`,
+  {name}`TauCeti.Floer.pathHamiltonian`) transports orientations of the determinant line of $`D_u`
+  for the member $`L` to orientations for the continuation datum. This comparison does not depend on
+  the neck length: transport along the family from $`a` to $`b` followed by $`S_b` is transport
+  along $`S_a`
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_pathAlmostComplex_comm)}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_pathAlmostComplex_comm`
+  in the namespace {name}`TauCeti.SymplecticForm`). This is the square of transports between the
+  family and the constant path at the continuation datum
+  ({name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_comm`)
+  applied to the family read at the neck lengths $`\theta(\mu)`.
+* *Comparison along paths of maps.* The same holds along the maps $`u + d(L, \cdot)` that a moduli
+  space of the family varies: transport along the family and these maps from $`a` to $`b` followed
+  by $`S_b` along $`u + d(b, \cdot)` is $`S_a` along $`u + d(a, \cdot)` followed by transport along
+  the continuation datum and the same maps
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_comm)}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_comm`
+  in the namespace {name}`TauCeti.SymplecticForm`). This is the square of transports between two
+  paths of data along one path of maps
+  ({name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm)}`detLineOrientationTransport_floerSobolevOperator_pathAlmostComplex_fun_add_comm`,
+  in the same namespace) applied to the family and the maps read at the neck lengths $`\theta(\mu)`.
+  The comparison along the fixed map $`u` above is its case $`d = 0`, along which transport for the
+  continuation datum is the identity.
 
 ## References
 
@@ -89,9 +94,9 @@ neck lengths `L > 4`, and equal to `J₋(L, t)` and `J₊(L, t)` on the two ends
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -105,8 +110,8 @@ namespace TauCeti.SymplecticForm
 
 open Floer
 
-/-- Neck lengths `L ≥ c > 4` can be read through a smooth reparametrization of `ℝ` with values
-above `4` which is the identity on `[c, ∞)`. -/
+/-- Neck lengths $`L \ge c > 4` can be read through a smooth reparametrization of $`\mathbb{R}` with
+values above $`4` which is the identity on $`[c, \infty)`. -/
 private theorem exists_contDiff_four_lt_and_eq_self {c : ℝ} (hc : 4 < c) :
     ∃ θ : ℝ → ℝ, (∀ {n : ℕ∞}, ContDiff ℝ n θ) ∧ (∀ μ, 4 < θ μ) ∧ ∀ μ, c ≤ μ → θ μ = μ :=
   ⟨smoothLowerTruncation ((4 + c) / 2) c, contDiff_smoothLowerTruncation _ _,
@@ -118,9 +123,9 @@ section Data
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Read at the neck lengths `θ(μ)` of a smooth `θ` with values above `4`, the data of the capping
-family are smooth in the parameter `μ`, the cylinder point and the target point: the almost
-complex structures are `C¹`, and both components of the perturbation are `C²`. -/
+/-- Read at the neck lengths $`\theta(\mu)` of a smooth {lean}`θ` with values above $`4`, the data
+of the capping family are smooth in the parameter $`\mu`, the cylinder point and the target point:
+the almost complex structures are $`C^1`, and both components of the perturbation are $`C^2`. -/
 private theorem contDiff_cappedCylinder_data {Hb : Puncture → ℝ → V → ℝ}
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r)))
     {J : ℝ × (ℝ × ℝ) → V → AlmostComplexStructure V}
@@ -139,8 +144,9 @@ private theorem contDiff_cappedCylinder_data {Hb : Puncture → ℝ → V → �
       ((hθ.comp contDiff_fst.fst).prodMk (contDiff_fst.snd.prodMk contDiff_snd))
       fun _ ↦ ⟨hθ4 _, mem_univ _⟩⟩
 
-/-- At a neck length `L > 4` the member of the capping family is cylindrical near the ends along
-any map, with end data `(Jm L, Hb ∞)` at `-∞` and `(Jp L, Hb 0)` at `+∞`. -/
+/-- At a neck length $`L > 4` the member of the capping family is cylindrical near the ends along
+any map, with end data $`(\operatorname{Jm}(L), \operatorname{Hb}(\infty))` at $`-\infty` and
+$`(\operatorname{Jp}(L), \operatorname{Hb}(0))` at $`+\infty`. -/
 private theorem isCylindricalNearEnds_cappedCylinderComponent_of_four_lt
     {Hb : Puncture → ℝ → V → ℝ} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r))) {J : ℝ × (ℝ × ℝ) → V → AlmostComplexStructure V}
@@ -161,16 +167,18 @@ end Data
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The linearized operators along the capping family are continuous in the neck length.** Let
-`Hb r` be jointly `C²` Hamiltonians of period one in `t` on a finite-dimensional symplectic inner
-product space `(V, ω)`, and let `J(L, z)` be almost complex structures on the cylinder, `C¹`
-jointly in the neck length, the cylinder point and the target point on the neck lengths `L > 4`,
-equal to `Jp L t` for `s ≥ R` and to `Jm L t` for `s ≤ -R`. Let `u` be a `C¹` map whose loops
-converge uniformly to continuous loops `xm` at `-∞` and `xp` at `+∞`, with slice defects for
-`Hb ∞` and `Hb 0` tending uniformly to zero there. Then the realization
-`D_u : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, V)` of the linearized Floer operator of `J(L, ·)` and of the
-datum of the pair of pants with Hamiltonians `Hb` capped at `1` along a neck of length `L` depends
-continuously on `L > 4` in the operator norm. -/
+/-- *The linearized operators along the capping family are continuous in the neck length.* Let
+$`\operatorname{Hb}(r)` be jointly $`C^2` Hamiltonians of period one in $`t` on a finite-dimensional
+symplectic inner product space $`(V, \omega)`, and let $`J(L, z)` be almost complex structures on
+the cylinder, $`C^1` jointly in the neck length, the cylinder point and the target point on the neck
+lengths $`L > 4`, equal to $`\operatorname{Jp}(L, t)` for $`s \ge R` and to
+$`\operatorname{Jm}(L, t)` for $`s \le -R`. Let {lean}`u` be a $`C^1` map whose loops converge
+uniformly to continuous loops {lean}`xm` at $`-\infty` and {lean}`xp` at $`+\infty`, with slice
+defects for $`\operatorname{Hb}(\infty)` and $`\operatorname{Hb}(0)` tending uniformly to zero
+there. Then the realization
+$`D_u : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, V)` of the linearized Floer
+operator of $`J(L, \cdot)` and of the datum of the pair of pants with Hamiltonians {lean}`Hb` capped
+at $`1` along a neck of length $`L` depends continuously on $`L > 4` in the operator norm. -/
 theorem continuousOn_floerSobolevOperator_cappedCylinderComponent (ω : SymplecticForm V)
     {Hb : Puncture → ℝ → V → ℝ} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r)))
@@ -212,24 +220,27 @@ theorem continuousOn_floerSobolevOperator_cappedCylinderComponent (ω : Symplect
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Orientation transport along the capping family and paths of maps depends only on the
-endpoints.** Let `F`, `ω`, the Hamiltonians `Hb`, the nondegenerate orbits `xm` and `xp`, the
-almost complex structures `J(L, z)` of the capping family and the map `u` be as in
-`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`. Let `d(L, z)` be
-`C³` jointly in the neck length and the cylinder point on the neck lengths `L > 4` and vanish for
-`|s| ≥ R_d`, so that the maps `u + d(L, ·)` agree with `u` near the ends; they need not solve the
-Floer equation. Let `μ ↦ (J'_μ, K'_{s,μ}, K'_{t,μ})` be a path of Floer data, jointly `C¹` in the
-parameter, the point of the cylinder and the target point (with `C²` Hamiltonians), with
-`ω`-compatible almost complex structures, and let `d'` be `C³` and vanish for `|s| ≥ R_d`; for
-`μ ∈ [[a, b]]` the data at `μ` are cylindrical near the ends with the end Hamiltonians `Hb ∞` and
-`Hb 0` along the map `u + d'(μ, ·)`. Suppose `a, b > 4`, that the operators `D_{u + d(L, ·)}` of the
-capping family and the operators `D_{u + d'(μ, ·)}` of the path are continuous and Fredholm on
-`[[a, b]]`, and that at `μ = a` and at `μ = b` the path has the data and the maps of the members `a`
-and `b` of the capping family. Then transporting an orientation of the determinant line of
-`D_{u + d(a, ·)}` for the member `a` to the member `b` along the capping family and the maps
-`u + d(L, ·)`, and along the path, gives the same orientation of the determinant line at `b`, once
-the determinant lines of the equal operators at `a` and at `b` are identified by
-`LinearMap.detLineCongrOfEq`. -/
+/-- *Orientation transport along the capping family and paths of maps depends only on the
+endpoints.* Let {lean}`F`, {lean}`ω`, the Hamiltonians {lean}`Hb`, the nondegenerate orbits
+{lean}`xm` and {lean}`xp`, the almost complex structures $`J(L, z)` of the capping family and the
+map {lean}`u` be as in
+{forward}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`. Let
+$`d(L, z)` be $`C^3` jointly in the neck length and the cylinder point on the neck lengths $`L > 4`
+and vanish for $`|s| \ge R_d`, so that the maps $`u + d(L, \cdot)` agree with {lean}`u` near the
+ends; they need not solve the Floer equation. Let $`\mu \mapsto (J'_{\mu}, K'_{s,\mu}, K'_{t,\mu})`
+be a path of Floer data, jointly $`C^1` in the parameter, the point of the cylinder and the target
+point (with $`C^2` Hamiltonians), with {lean}`ω`-compatible almost complex structures, and let
+{lean}`d'` be $`C^3` and vanish for $`|s| \ge R_d`; for $`\mu \in [[a, b]]` the data at $`\mu` are
+cylindrical near the ends with the end Hamiltonians $`\operatorname{Hb}(\infty)` and
+$`\operatorname{Hb}(0)` along the map $`u + d'(\mu, \cdot)`. Suppose $`a, b > 4`, that the operators
+$`D_{u + d(L, \cdot)}` of the capping family and the operators $`D_{u + d'(\mu, \cdot)}` of the path
+are continuous and Fredholm on $`[[a, b]]`, and that at $`\mu = a` and at $`\mu = b` the path has
+the data and the maps of the members {lean}`a` and {lean}`b` of the capping family. Then
+transporting an orientation of the determinant line of $`D_{u + d(a, \cdot)}` for the member
+{lean}`a` to the member {lean}`b` along the capping family and the maps $`u + d(L, \cdot)`, and
+along the path, gives the same orientation of the determinant line at {lean}`b`, once the
+determinant lines of the equal operators at {lean}`a` and at {lean}`b` are identified by
+{name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_congr
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hb : Puncture → ℝ → F → ℝ}
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r)))
@@ -333,28 +344,32 @@ theorem detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent
     (fun w ↦ by simp only [hθb, hdb]) (hT.congr heq.symm)
     (fun μ hμ ↦ by simpa only [hθ' μ hμ] using hF μ hμ) hT' hF')
 
-/-- **Orientation transport along the capping family depends only on the endpoints.** Let `F` be
-a finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, let
-`Hb r` be jointly `C²` Hamiltonians of period one in `t`, with `Hb 0` and `Hb ∞` jointly `C³` and
-their suspended vector fields globally Lipschitz, and let `xm` and `xp` be one-periodic orbits of
-`Hb ∞` and `Hb 0` starting at nondegenerate fixed points of the time-one maps. Let `J(L, z)` be
-`ω`-compatible almost complex structures on the cylinder for `L > 4`, `C¹` jointly in the neck
-length, the cylinder point and the target point there, equal to `Jp L t` for `s ≥ R` and to
-`Jm L t` for `s ≤ -R`. Let `u` be a `C¹` map whose loops converge uniformly to `xm` at `-∞` and to
-`xp` at `+∞`, with slice defects tending uniformly to zero at the corresponding ends.
+/-- *Orientation transport along the capping family depends only on the endpoints.* Let {lean}`F` be
+a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, let $`\operatorname{Hb}(r)` be jointly $`C^2`
+Hamiltonians of period one in $`t`, with $`\operatorname{Hb}(0)` and $`\operatorname{Hb}(\infty)`
+jointly $`C^3` and their suspended vector fields globally Lipschitz, and let {lean}`xm` and
+{lean}`xp` be one-periodic orbits of $`\operatorname{Hb}(\infty)` and $`\operatorname{Hb}(0)`
+starting at nondegenerate fixed points of the time-one maps. Let $`J(L, z)` be {lean}`ω`-compatible
+almost complex structures on the cylinder for $`L > 4`, $`C^1` jointly in the neck length, the
+cylinder point and the target point there, equal to $`\operatorname{Jp}(L, t)` for $`s \ge R` and to
+$`\operatorname{Jm}(L, t)` for $`s \le -R`. Let {lean}`u` be a $`C^1` map whose loops converge
+uniformly to {lean}`xm` at $`-\infty` and to {lean}`xp` at $`+\infty`, with slice defects tending
+uniformly to zero at the corresponding ends.
 
-Let `μ ↦ (J'_μ, K'_{s,μ}, K'_{t,μ})` be a path of Floer data, jointly `C¹` in the parameter, the
-point of the cylinder and the target point (with `C²` Hamiltonians), with `ω`-compatible almost
-complex structures, cylindrical near the ends with the end Hamiltonians `Hb ∞` and `Hb 0` for
-`μ ∈ [[a, b]]`, whose operators `D_u` are continuous in `μ` and Fredholm on `[[a, b]]`. Suppose
-`a, b > 4` and that at `μ = a` and at `μ = b` the path has the data of the members `a` and `b` of
-the capping family. Then transporting an orientation of the determinant line of `D_u` for the
-member `a` to the member `b` along the capping family, and along the path, gives the same
-orientation of the determinant line of `D_u` for the member `b`, once the determinant lines of
-the equal operators at `a` and at `b` are identified by `LinearMap.detLineCongrOfEq`. The
-continuity and the Fredholm property along the capping family are
-`continuousOn_floerSobolevOperator_cappedCylinderComponent` and
-`isFredholm_floerSobolevOperator_cappedCylinderComponent`. -/
+Let $`\mu \mapsto (J'_{\mu}, K'_{s,\mu}, K'_{t,\mu})` be a path of Floer data, jointly $`C^1` in the
+parameter, the point of the cylinder and the target point (with $`C^2` Hamiltonians), with
+{lean}`ω`-compatible almost complex structures, cylindrical near the ends with the end Hamiltonians
+$`\operatorname{Hb}(\infty)` and $`\operatorname{Hb}(0)` for $`\mu \in [[a, b]]`, whose operators
+$`D_u` are continuous in $`\mu` and Fredholm on $`[[a, b]]`. Suppose $`a, b > 4` and that at
+$`\mu = a` and at $`\mu = b` the path has the data of the members {lean}`a` and {lean}`b` of the
+capping family. Then transporting an orientation of the determinant line of $`D_u` for the member
+{lean}`a` to the member {lean}`b` along the capping family, and along the path, gives the same
+orientation of the determinant line of $`D_u` for the member {lean}`b`, once the determinant lines
+of the equal operators at {lean}`a` and at {lean}`b` are identified by
+{name}`LinearMap.detLineCongrOfEq`. The continuity and the Fredholm property along the capping
+family are {name}`continuousOn_floerSobolevOperator_cappedCylinderComponent` and
+{name}`isFredholm_floerSobolevOperator_cappedCylinderComponent`. -/
 theorem detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hb : Puncture → ℝ → F → ℝ}
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r)))
@@ -438,10 +453,10 @@ theorem detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent
     (by simpa only [add_zero] using huxp) (by simpa only [add_zero] using hδp) hJa hKsa hKta
     (fun _ ↦ rfl) hJb hKsb hKtb (fun _ ↦ rfl) _ _ hT' hF'
 
-/-- Where a reparametrization `θ` of the neck lengths with values above `4` fixes `L`, the segment
-of data from the member `L` of the capping family to the continuation datum, along the map `v L`, is
-the segment from the member `θ L` to the continuation datum read as a constant family, along the map
-`v (θ L)`. -/
+/-- Where a reparametrization {lean}`θ` of the neck lengths with values above $`4` fixes {lean}`L`,
+the segment of data from the member {lean}`L` of the capping family to the continuation datum, along
+the map {lean}`v L`, is the segment from the member {lean}`θ L` to the continuation datum read as a
+constant family, along the map {lean}`v (θ L)`. -/
 private theorem eqOn_floerSobolevOperator_pathAlmostComplex_cappedCylinderComponent
     (ω : SymplecticForm F) {Hb : Puncture → ℝ → F → ℝ}
     {J : ℝ × (ℝ × ℝ) → F → AlmostComplexStructure F}
@@ -471,28 +486,32 @@ private theorem eqOn_floerSobolevOperator_pathAlmostComplex_cappedCylinderCompon
         (fun w ↦ continuationHomotopy (Hb inf) (Hb zero) (L, w).2) (σ, w)) (v (θ L))) (uIcc 0 1) :=
   fun σ _ ↦ by simp only [hL]
 
-/-- **The comparison of the capping family with a continuation cylinder along paths of maps does
-not depend on the neck length.** Let `F`, `ω`, the Hamiltonians `Hb`, the nondegenerate orbits `xm`
-and `xp`, the almost complex structures `J(L, z)` of the capping family and the map `u` be as in
-`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`. Let `J₀` be
-compatible with `ω`, and let `J'₋` and `J'₊` be `C¹` families of `ω`-compatible almost complex
-structures, so that the continuation datum `TauCeti.Floer.continuationHomotopy (Hb ∞) (Hb 0)` with
-the structures `TauCeti.Floer.continuationAlmostComplex h₀ J'₋ J'₊` has the end Hamiltonians of
-the capping family. Let `d` be `C³` on the neck lengths `L > 4` and vanish for `|s| ≥ R_d`, so that
-the maps `u + d(L, ·)` agree with `u` near the ends; they need not solve the Floer equation. For a
-neck length `L > 4`, let `S_L` be the segment of data from the member `L` of the capping family to
-the continuation datum (`TauCeti.Floer.pathAlmostComplex` relative to `J₀`,
-`TauCeti.Floer.pathHamiltonian`), with parameter `σ ∈ [0, 1]`, along the map `u + d(L, ·)`.
+/-- *The comparison of the capping family with a continuation cylinder along paths of maps does not
+depend on the neck length.* Let {lean}`F`, {lean}`ω`, the Hamiltonians {lean}`Hb`, the nondegenerate
+orbits {lean}`xm` and {lean}`xp`, the almost complex structures $`J(L, z)` of the capping family and
+the map {lean}`u` be as in
+{name}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`. Let
+{lean}`J₀` be compatible with {lean}`ω`, and let $`J'_-` and $`J'_+` be $`C^1` families of
+{lean}`ω`-compatible almost complex structures, so that the continuation datum
+$`\operatorname{continuationHomotopy}(\operatorname{Hb}(\infty), \operatorname{Hb}(0))` with the
+structures $`\operatorname{continuationAlmostComplex}(h_0, J'_-, J'_+)` has the end Hamiltonians of
+the capping family. Let {lean}`d` be $`C^3` on the neck lengths $`L > 4` and vanish for
+$`|s| \ge R_d`, so that the maps $`u + d(L, \cdot)` agree with {lean}`u` near the ends; they need
+not solve the Floer equation. For a neck length $`L > 4`, let $`S_L` be the segment of data from the
+member $`L` of the capping family to the continuation datum ({name}`TauCeti.Floer.pathAlmostComplex`
+relative to {lean}`J₀`, {name}`TauCeti.Floer.pathHamiltonian`), with parameter $`\sigma \in [0, 1]`,
+along the map $`u + d(L, \cdot)`.
 
-For `a, b > 4`, transporting an orientation of the determinant line of `D_{u + d(a, ·)}` for the
-member `a` along the capping family and the maps `u + d(L, ·)` to the member `b` and then along
-`S_b` gives the same orientation for the continuation datum along `u + d(b, ·)` as transporting it
-along `S_a` and then along the continuation datum and the maps `u + d(L, ·)`, once the determinant
-lines of the equal operators at the ends of the segments are identified by
-`LinearMap.detLineCongrOfEq`. A moduli space of the capping family varies the map with the neck
-length, and this compares its orientations with those of the continuation cylinders along the same
-maps. The continuity and the Fredholm property along the capping family and the continuation datum
-with the maps `u + d(L, ·)`, and along the two segments, are assumed. -/
+For $`a, b > 4`, transporting an orientation of the determinant line of $`D_{u + d(a, \cdot)}` for
+the member {lean}`a` along the capping family and the maps $`u + d(L, \cdot)` to the member
+{lean}`b` and then along $`S_b` gives the same orientation for the continuation datum along
+$`u + d(b, \cdot)` as transporting it along $`S_a` and then along the continuation datum and the
+maps $`u + d(L, \cdot)`, once the determinant lines of the equal operators at the ends of the
+segments are identified by {name}`LinearMap.detLineCongrOfEq`. A moduli space of the capping family
+varies the map with the neck length, and this compares its orientations with those of the
+continuation cylinders along the same maps. The continuity and the Fredholm property along the
+capping family and the continuation datum with the maps $`u + d(L, \cdot)`, and along the two
+segments, are assumed. -/
 theorem detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_comm
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hb : Puncture → ℝ → F → ℝ}
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r)))
@@ -637,33 +656,34 @@ theorem detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent
   exact detLineOrientationTransport_comm_of_eqOn (heq _) (heq _) (hS a hθa) (hS b hθb) hT hF hT'
     hF' hSa hFSa hSb hFSb _ _ _ _ key o
 
-/-- **The comparison of the capping family with a continuation cylinder does not depend on the
-neck length.** Let `F`, `ω`, the Hamiltonians `Hb`, the nondegenerate orbits `xm` and `xp`, the
-almost complex structures `J(L, z)` of the capping family and the map `u` be as in
-`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`. Let `J₀` be
-compatible with `ω`, and let `J'₋` and `J'₊` be `C¹` families of `ω`-compatible almost complex
-structures, so that the continuation datum `TauCeti.Floer.continuationHomotopy (Hb ∞) (Hb 0)` with
-the structures `TauCeti.Floer.continuationAlmostComplex h₀ J'₋ J'₊` has the end Hamiltonians of
-the capping family. For a neck length `L > 4`, let `S_L` be the segment of data from the member
-`L` of the capping family to the continuation datum (`TauCeti.Floer.pathAlmostComplex` relative to
-`J₀`, `TauCeti.Floer.pathHamiltonian`), with parameter `σ ∈ [0, 1]`.
+/-- *The comparison of the capping family with a continuation cylinder does not depend on the neck
+length.* Let {lean}`F`, {lean}`ω`, the Hamiltonians {lean}`Hb`, the nondegenerate orbits {lean}`xm`
+and {lean}`xp`, the almost complex structures $`J(L, z)` of the capping family and the map {lean}`u`
+be as in {name}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_congr`. Let
+{lean}`J₀` be compatible with {lean}`ω`, and let $`J'_-` and $`J'_+` be $`C^1` families of
+{lean}`ω`-compatible almost complex structures, so that the continuation datum
+$`\operatorname{continuationHomotopy}(\operatorname{Hb}(\infty), \operatorname{Hb}(0))` with the
+structures $`\operatorname{continuationAlmostComplex}(h_0, J'_-, J'_+)` has the end Hamiltonians of
+the capping family. For a neck length $`L > 4`, let $`S_L` be the segment of data from the member
+$`L` of the capping family to the continuation datum ({name}`TauCeti.Floer.pathAlmostComplex`
+relative to {lean}`J₀`, {name}`TauCeti.Floer.pathHamiltonian`), with parameter $`\sigma \in [0, 1]`.
 
-Transport along `S_L` identifies orientations of the determinant line of `D_u` for the member `L`
-with orientations of the determinant line of `D_u` for the continuation datum. For `a, b > 4`,
-transporting an orientation for the member `a` along the capping family to the member `b` and then
-along `S_b` gives the same orientation for the continuation datum as transporting it along `S_a`,
-once the determinant lines of the equal operators at the ends of the segments are identified by
-`LinearMap.detLineCongrOfEq`. So the orientations of the determinant lines of the members of the
-capping family that correspond to one orientation for the continuation datum are transported into
-each other along the family. The continuity and the Fredholm property along the capping family
-and along the two segments are assumed; they hold by
-`continuousOn_floerSobolevOperator_cappedCylinderComponent`,
-`isFredholm_floerSobolevOperator_cappedCylinderComponent`,
-`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. This is the
-case `d = 0` of
-`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_comm`, along which
-transport for the continuation datum is the identity. -/
+Transport along $`S_L` identifies orientations of the determinant line of $`D_u` for the member $`L`
+with orientations of the determinant line of $`D_u` for the continuation datum. For $`a, b > 4`,
+transporting an orientation for the member {lean}`a` along the capping family to the member
+{lean}`b` and then along $`S_b` gives the same orientation for the continuation datum as
+transporting it along $`S_a`, once the determinant lines of the equal operators at the ends of the
+segments are identified by {name}`LinearMap.detLineCongrOfEq`. So the orientations of the
+determinant lines of the members of the capping family that correspond to one orientation for the
+continuation datum are transported into each other along the family. The continuity and the Fredholm
+property along the capping family and along the two segments are assumed; they hold by
+{name}`continuousOn_floerSobolevOperator_cappedCylinderComponent`,
+{name}`isFredholm_floerSobolevOperator_cappedCylinderComponent`,
+{name}`TauCeti.SymplecticForm.continuousOn_floerSobolevOperator_family` and
+{name}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_of_cylindrical_of_compatible`. This is
+the case $`d = 0` of
+{name}`detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_fun_add_comm`, along
+which transport for the continuation datum is the identity. -/
 theorem
     detLineOrientationTransport_floerSobolevOperator_cappedCylinderComponent_pathAlmostComplex_comm
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {Hb : Puncture → ℝ → F → ℝ}

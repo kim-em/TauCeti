@@ -10,76 +10,81 @@ public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 public import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 public import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures along the cutoff and neck-stretching family
 
-The comparison between the pair-of-pants product and the quantum product deforms a
-pseudoholomorphic problem on a sphere, for a domain-independent compatible structure `J₀`, into
-broken Floer configurations. Its Hamiltonian perturbations are the family
-`K_R = ρ(R) K ∘ (σ_{L(R)} × id)` of `TauCeti.Floer.cutoffNeckFamily`, which switches `K` on for
-`0 ≤ R ≤ 1` and inserts a neck of length `L(R)` at the line `s = c` for `R ≥ 1`. This file
-constructs the matching family of domain-dependent almost complex structures.
+The comparison between the pair-of-pants product and the quantum product deforms a pseudoholomorphic
+problem on a sphere, for a domain-independent compatible structure $`J_0`, into broken Floer
+configurations. Its Hamiltonian perturbations are the family
+$`K_R = \rho(R) K \circ (\sigma_{L(R)} \times id)` of {name}`TauCeti.Floer.cutoffNeckFamily`, which
+switches $`K` on for $`0 \le R \le 1` and inserts a neck of length $`L(R)` at the line $`s = c` for
+$`R \ge 1`. This file constructs the matching family of domain-dependent almost complex structures.
 
-Let `J(z, x)` be a family of `ω`-tame structures depending on a domain point `z = (s, t)` and an
-external point `x` (a target point, say). The Cayley chart at `J₀` identifies the tame structures
-with a convex ball of `J₀`-antilinear endomorphisms, with `J₀` at `0`. The ball is balanced
-(`TauCeti.SymplecticForm.Tames.balanced_cayleyBall`), so scaling a Cayley coordinate by
-`b ∈ [-1, 1]` stays in it. The family `TauCeti.Floer.cutoffNeckAlmostComplex` is
+Let $`J(z, x)` be a family of $`\omega`-tame structures depending on a domain point $`z = (s, t)`
+and an external point $`x` (a target point, say). The Cayley chart at $`J_0` identifies the tame
+structures with a convex ball of $`J_0`-antilinear endomorphisms, with $`J_0` at $`0`. The ball is
+balanced ({name}`TauCeti.SymplecticForm.Tames.balanced_cayleyBall`), so scaling a Cayley coordinate
+by $`b \in [-1, 1]` stays in it. The family {forward}`TauCeti.Floer.cutoffNeckAlmostComplex` is
 
-`J_R(z, x) = cayley⁻¹ (ρ(R) • cayley (J (σ_{L(R)}(s), t, x)))`,
+$`J_R(z, x) = \operatorname{cayley}^{-1}(\rho(R) \cdot \operatorname{cayley}(J(\sigma_{L(R)}(s), t, x)))`,
 
-with `ρ(R)` clamped to `[-1, 1]`. Thus `J_R` is the same Cayley rescaling `ρ(R)` as `K_R`,
-applied to the structure with the same neck inserted. It has the following properties.
+with $`\rho(R)` clamped to $`[-1, 1]`. Thus $`J_R` is the same Cayley rescaling $`\rho(R)` as
+$`K_R`, applied to the structure with the same neck inserted. It has the following properties.
 
-* Every `J_R(z, x)` is `ω`-tame, and `ω`-compatible when `J` is.
-* At `ρ(R) = 0` it is the domain-independent structure `J₀`. At `ρ(R) = 1` it is `J` with a neck of
-  length `L(R)` inserted, which is `J` itself where `L(R) = 0`.
-* Along the neck `c ≤ s ≤ c + L(R)` it does not depend on `s`.
-* Let `ρ` and `L ≥ 0` be smooth, and let `J` be smooth and independent of `s` near the line
-  `s = c`. Then the family is smooth jointly in `R`, the domain point and the external point near
-  every `R` with `|ρ| ≤ 1` nearby.
-* If the values of `J` lie in a compact set of tame structures, then one pair of constants
-  `a > 0` and `M` gives `a ‖v‖² ≤ ω(v, J_R(z, x) v)` and `‖J_R(z, x) v‖ ≤ M ‖v‖` for every member
-  of the family, whatever the cutoff and however long the neck. Consequently the Floer energy
-  density bounds the perturbed derivative of a solution uniformly over the family.
+* Every $`J_R(z, x)` is $`\omega`-tame, and $`\omega`-compatible when $`J` is.
+* At $`\rho(R) = 0` it is the domain-independent structure $`J_0`. At $`\rho(R) = 1` it is $`J` with
+  a neck of length $`L(R)` inserted, which is $`J` itself where $`L(R) = 0`.
+* Along the neck $`c \le s \le c + L(R)` it does not depend on $`s`.
+* Let $`\rho` and $`L \ge 0` be smooth, and let $`J` be smooth and independent of $`s` near the line
+  $`s = c`. Then the family is smooth jointly in $`R`, the domain point and the external point near
+  every $`R` with $`|\rho| \le 1` nearby.
+* If the values of $`J` lie in a compact set of tame structures, then one pair of constants $`a > 0`
+  and $`M` gives $`a \|v\|^2 \le \omega(v, J_R(z, x) v)` and $`\|J_R(z, x) v\| \le M \|v\|` for
+  every member of the family, whatever the cutoff and however long the neck. Consequently the Floer
+  energy density bounds the perturbed derivative of a solution uniformly over the family.
 
-For the chosen cutoff `TauCeti.Floer.comparisonCutoff` and neck length
-`TauCeti.Floer.comparisonNeckLength`, the family is `J₀` at `R = 0` and `J` on the collar
-`2/3 ≤ R ≤ 3/2`, and it has a neck of length `R - 1` for `R ≥ 2`. If `J` is smooth and
-independent of `s` near the line `s = c`, the family is smooth near every `R > -1`, in particular
-across the endpoint `R = 0`.
+For the chosen cutoff {name}`TauCeti.Floer.comparisonCutoff` and neck length
+{name}`TauCeti.Floer.comparisonNeckLength`, the family is $`J_0` at $`R = 0` and $`J` on the collar
+$`2/3 \le R \le 3/2`, and it has a neck of length $`R - 1` for $`R \ge 2`. If $`J` is smooth and
+independent of $`s` near the line $`s = c`, the family is smooth near every $`R > -1`, in particular
+across the endpoint $`R = 0`.
 
-As in `TauCeti.Geometry.Symplectic.Floer.ComparisonFamily`, the domain is a coordinate rectangle
-with one neck and the structures act on a fixed symplectic vector space. The family on a sphere
-with three necks and on the tangent bundle of a manifold is not treated here.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.ComparisonFamily`, the domain is a coordinate
+rectangle with one neck and the structures act on a fixed symplectic vector space. The family on a
+sphere with three necks and on the tangent bundle of a manifold is not treated here.
 
 ## Main definitions
 
-* `TauCeti.Floer.cutoffNeckAlmostComplex h₀ J hJ ρ L c R`: the structure `J_R`.
+* {forward}`TauCeti.Floer.cutoffNeckAlmostComplex`: the structure $`J_R`, built from the compatible
+  base $`J_0`, the tamed family $`J`, the cutoff $`\rho`, the neck length $`L`, the seam $`s = c`
+  and the parameter $`R`.
 
 ## Main results
 
-* `TauCeti.Floer.tames_cutoffNeckAlmostComplex` and
-  `TauCeti.Floer.compatible_cutoffNeckAlmostComplex`: tameness and compatibility.
-* `TauCeti.Floer.cayley_cutoffNeckAlmostComplex_of_abs_le`: the Cayley coordinate of `J_R` is
-  `ρ(R)` times that of the stretched structure.
-* `TauCeti.Floer.cutoffNeckAlmostComplex_of_cutoff_eq_zero`,
-  `TauCeti.Floer.cutoffNeckAlmostComplex_of_cutoff_eq_one`: the two ends of the cutoff.
-* `TauCeti.Floer.contDiffAt_cutoffNeckAlmostComplex`: smoothness of the family.
-* `TauCeti.Floer.exists_pos_forall_mul_norm_sq_le_cutoffNeckAlmostComplex`: uniform tameness and
-  boundedness constants.
-* `TauCeti.Floer.exists_pos_forall_mul_norm_sq_le_floerEnergyDensity_cutoffNeckAlmostComplex`:
+* {forward}`TauCeti.Floer.tames_cutoffNeckAlmostComplex` and
+  {forward}`TauCeti.Floer.compatible_cutoffNeckAlmostComplex`: tameness and compatibility.
+* {forward}`TauCeti.Floer.cayley_cutoffNeckAlmostComplex_of_abs_le`: the Cayley coordinate of $`J_R`
+  is $`\rho(R)` times that of the stretched structure.
+* {forward}`TauCeti.Floer.cutoffNeckAlmostComplex_of_cutoff_eq_zero`,
+  {forward}`TauCeti.Floer.cutoffNeckAlmostComplex_of_cutoff_eq_one`: the two ends of the cutoff.
+* {forward}`TauCeti.Floer.contDiffAt_cutoffNeckAlmostComplex`: smoothness of the family.
+* {forward}`TauCeti.Floer.exists_pos_forall_mul_norm_sq_le_cutoffNeckAlmostComplex`: uniform
+  tameness and boundedness constants.
+* {forward}`TauCeti.Floer.exists_pos_forall_mul_norm_sq_le_floerEnergyDensity_cutoffNeckAlmostComplex`:
   the uniform energy coercivity for solutions of the Floer equation.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Section 2.5,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Section 2.5,
   on the Cayley chart of the tame and compatible structures.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures for inhomogeneous equations.
 -/
 
@@ -98,10 +103,11 @@ variable {X : Type*} {J : ℝ × ℝ → X → AlmostComplexStructure V} {hJ : �
   {ρ L : ℝ → ℝ} {c R : ℝ}
 
 /-- The almost complex structures of the cutoff and neck-stretching family, relative to an
-`ω`-compatible structure `J₀`. At the parameter `R`, the domain point `z = (s, t)` and the point
-`x`, it is the tame structure whose Cayley coordinate at `J₀` is `ρ(R)`, clamped to `[-1, 1]` by
-`Set.projIcc`, times the Cayley coordinate of `J(σ(s), t, x)`. Here `σ = neckCollapse c (L R)`
-inserts a neck of length `L(R)` at the line `s = c`. -/
+{lean}`ω`-compatible structure {lean}`J₀`. At the parameter {lean}`R`, the domain point
+$`z = (s, t)` and the point {lean}`x`, it is the tame structure whose Cayley coordinate at
+{lean}`J₀` is $`\rho(R)`, clamped to $`[-1, 1]` by {name}`Set.projIcc`, times the Cayley coordinate
+of $`J(\sigma(s), t, x)`. Here $`\sigma = \operatorname{neckCollapse}(c, L(R))` inserts a neck of
+length $`L(R)` at the line $`s = c`. -/
 def cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) (J : ℝ × ℝ → X → AlmostComplexStructure V)
     (hJ : ∀ z x, ω.Tames (J z x)) (ρ L : ℝ → ℝ) (c R : ℝ) (z : ℝ × ℝ) (x : X) :
     AlmostComplexStructure V :=
@@ -110,7 +116,7 @@ def cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) (J : ℝ × ℝ → X �
         J₀.cayley (J (neckCollapse c (L R) z.1, z.2) x),
       h₀.smul_cayley_mem_cayleyBall (hJ _ _) (abs_projIcc_le _ _)⟩
 
-/-- Every member of the family is tamed by `ω`. -/
+/-- Every member of the family is tamed by {lean}`ω`. -/
 theorem tames_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) (R : ℝ) (z : ℝ × ℝ) (x : X) :
     ω.Tames (cutoffNeckAlmostComplex h₀ J hJ ρ L c R z x) :=
   (h₀.cayleyEquiv.symm _).property
@@ -124,8 +130,8 @@ theorem cayley_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) (R : ℝ) (z 
         J₀.cayley (J (neckCollapse c (L R) z.1, z.2) x) := by
   rw [cutoffNeckAlmostComplex, ← h₀.cayleyEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- Where `|ρ(R)| ≤ 1`, the Cayley coordinate of a member of the family is `ρ(R)` times the Cayley
-coordinate of the stretched structure. -/
+/-- Where $`|\rho(R)| \le 1`, the Cayley coordinate of a member of the family is $`\rho(R)` times
+the Cayley coordinate of the stretched structure. -/
 @[simp]
 theorem cayley_cutoffNeckAlmostComplex_of_abs_le (h₀ : ω.Compatible J₀) (hρ : |ρ R| ≤ 1)
     (z : ℝ × ℝ) (x : X) :
@@ -133,7 +139,7 @@ theorem cayley_cutoffNeckAlmostComplex_of_abs_le (h₀ : ω.Compatible J₀) (h�
       ρ R • J₀.cayley (J (neckCollapse c (L R) z.1, z.2) x) := by
   rw [cayley_cutoffNeckAlmostComplex, projIcc_of_mem _ (abs_le.1 hρ)]
 
-/-- The family is `ω`-compatible when `J` is. -/
+/-- The family is {lean}`ω`-compatible when {lean}`J` is. -/
 theorem compatible_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀)
     (hJc : ∀ z x, ω.Compatible (J z x)) (R : ℝ) (z : ℝ × ℝ) (x : X) :
     ω.Compatible (cutoffNeckAlmostComplex h₀ J hJ ρ L c R z x) := by
@@ -142,7 +148,7 @@ theorem compatible_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀)
   exact h₀.smul_cayley_mem_compatibleCayleyBall (hJc _ _)
     (abs_projIcc_le _ _)
 
-/-- Where the cutoff vanishes, the family is the domain-independent structure `J₀`. -/
+/-- Where the cutoff vanishes, the family is the domain-independent structure {lean}`J₀`. -/
 theorem cutoffNeckAlmostComplex_of_cutoff_eq_zero (h₀ : ω.Compatible J₀) (h : ρ R = 0) :
     cutoffNeckAlmostComplex h₀ J hJ ρ L c R = fun _ _ ↦ J₀ := by
   funext z x
@@ -150,7 +156,7 @@ theorem cutoffNeckAlmostComplex_of_cutoff_eq_zero (h₀ : ω.Compatible J₀) (h
   rw [cayley_cutoffNeckAlmostComplex_of_abs_le h₀ (by simp [h]), h, zero_smul,
     AlmostComplexStructure.cayley_self]
 
-/-- Where the cutoff is `1`, the family is `J` with a neck of length `L(R)` inserted. -/
+/-- Where the cutoff is $`1`, the family is {lean}`J` with a neck of length $`L(R)` inserted. -/
 theorem cutoffNeckAlmostComplex_of_cutoff_eq_one (h₀ : ω.Compatible J₀) (h : ρ R = 1) :
     cutoffNeckAlmostComplex h₀ J hJ ρ L c R = neckStretch c (L R) J := by
   funext z x
@@ -159,7 +165,7 @@ theorem cutoffNeckAlmostComplex_of_cutoff_eq_one (h₀ : ω.Compatible J₀) (h 
     exact hJ _ _
   · rw [cayley_cutoffNeckAlmostComplex_of_abs_le h₀ (by simp [h]), h, one_smul, neckStretch_apply]
 
-/-- Along the neck `c ≤ s ≤ c + L(R)` the family does not depend on `s`. -/
+/-- Along the neck $`c \le s \le c + L(R)` the family does not depend on {lean}`s`. -/
 theorem cutoffNeckAlmostComplex_apply_eq_of_mem_Icc (h₀ : ω.Compatible J₀) (hL : 0 ≤ L R)
     {s : ℝ} (hs : s ∈ Icc c (c + L R)) (t : ℝ) (x : X) :
     cutoffNeckAlmostComplex h₀ J hJ ρ L c R (s, t) x =
@@ -170,8 +176,8 @@ theorem cutoffNeckAlmostComplex_apply_eq_of_mem_Icc (h₀ : ω.Compatible J₀) 
     neckCollapse_of_le hL le_rfl]
 
 /-- In operator-norm coordinates, a member of the family is the Cayley path expression
-`J₀ (1 + b C)(1 - b C)⁻¹`, where `b` is the clamped cutoff and `C` is the Cayley coordinate of the
-stretched structure. -/
+$`J_0 (1 + b C)(1 - b C)^{-1}`, where $`b` is the clamped cutoff and $`C` is the Cayley coordinate
+of the stretched structure. -/
 theorem toContinuousLinearMap_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) (R : ℝ)
     (z : ℝ × ℝ) (x : X) :
     LinearMap.toContinuousLinearMap (cutoffNeckAlmostComplex h₀ J hJ ρ L c R z x).toLinearMap =
@@ -183,22 +189,22 @@ theorem toContinuousLinearMap_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀
     (LinearMap.coe_toContinuousLinearMap _)
 
 /-- For the chosen cutoff and neck length, the family starts at the domain-independent structure
-`J₀`. -/
+{lean}`J₀`. -/
 @[simp]
 theorem cutoffNeckAlmostComplex_comparison_zero (h₀ : ω.Compatible J₀) :
     cutoffNeckAlmostComplex h₀ J hJ comparisonCutoff comparisonNeckLength c 0 = fun _ _ ↦ J₀ :=
   cutoffNeckAlmostComplex_of_cutoff_eq_zero h₀ comparisonCutoff_zero
 
-/-- For the chosen cutoff and neck length, the family is constant, equal to `J`, on the collar
-`2/3 ≤ R ≤ 3/2` joining the cutoff phase to the neck-stretching phase. -/
+/-- For the chosen cutoff and neck length, the family is constant, equal to {lean}`J`, on the collar
+$`2/3 \le R \le 3/2` joining the cutoff phase to the neck-stretching phase. -/
 theorem cutoffNeckAlmostComplex_comparison_of_mem_Icc (h₀ : ω.Compatible J₀)
     (hR : R ∈ Icc (2 / 3 : ℝ) (3 / 2)) :
     cutoffNeckAlmostComplex h₀ J hJ comparisonCutoff comparisonNeckLength c R = J := by
   rw [cutoffNeckAlmostComplex_of_cutoff_eq_one h₀ (comparisonCutoff_of_ge hR.1),
     comparisonNeckLength_of_le hR.2, neckStretch_zero]
 
-/-- For the chosen cutoff and neck length, for `R ≥ 2` the family is `J` with a neck of length
-`R - 1`. -/
+/-- For the chosen cutoff and neck length, for $`R \ge 2` the family is {lean}`J` with a neck of
+length $`R - 1`. -/
 theorem cutoffNeckAlmostComplex_comparison_of_two_le (h₀ : ω.Compatible J₀) (hR : 2 ≤ R) :
     cutoffNeckAlmostComplex h₀ J hJ comparisonCutoff comparisonNeckLength c R =
       neckStretch c (R - 1) J := by
@@ -213,10 +219,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J : ℝ × ℝ → E → AlmostComplexStructure V} {hJ : ∀ z x, ω.Tames (J z x)}
   {ρ L : ℝ → ℝ} {c R : ℝ}
 
-/-- **Smoothness of the family.** Let `ρ` and `L ≥ 0` be smooth, and let `J` be a smooth family of
-tame structures which is independent of `s` near the line `s = c`. Near every `R` around which
-`|ρ| ≤ 1`, the family is smooth jointly in the parameter, the domain point and the external
-point. -/
+/-- *Smoothness of the family.* Let {lean}`ρ` and $`L \ge 0` be smooth, and let {lean}`J` be a
+smooth family of tame structures which is independent of $`s` near the line $`s = c`. Near every
+{lean}`R` around which $`|\rho| \le 1`, the family is smooth jointly in the parameter, the domain
+point and the external point. -/
 theorem contDiffAt_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) {n : WithTop ℕ∞}
     (hρ : ContDiff ℝ n ρ) (hρR : ∀ᶠ R' in 𝓝 R, |ρ R'| ≤ 1) (hL : ContDiff ℝ n L)
     (hL₀ : ∀ R, 0 ≤ L R) (hJc : ∀ᶠ s in 𝓝 c, ∀ t, J (s, t) = J (c, t))
@@ -250,9 +256,9 @@ theorem contDiffAt_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀) {n : With
   rw [toContinuousLinearMap_cutoffNeckAlmostComplex, projIcc_of_mem _ (abs_le.1 hq)]
   simp only [comp_apply, neckStretch_apply, G, A]
 
-/-- For the chosen cutoff and neck length, and `J` smooth and independent of `s` near the line
-`s = c`, the family is smooth near every `R > -1`, in particular across the endpoint `R = 0` of
-the comparison family. -/
+/-- For the chosen cutoff and neck length, and {lean}`J` smooth and independent of $`s` near the
+line $`s = c`, the family is smooth near every $`R > -1`, in particular across the endpoint $`R = 0`
+of the comparison family. -/
 theorem contDiffAt_cutoffNeckAlmostComplex_comparison (h₀ : ω.Compatible J₀) {n : ℕ∞}
     (hR : -1 < R) (hJc : ∀ᶠ s in 𝓝 c, ∀ t, J (s, t) = J (c, t))
     (hJd : ContDiff ℝ n fun p : (ℝ × ℝ) × E ↦
@@ -271,10 +277,11 @@ section Uniform
 
 variable {X : Type*} {J : ℝ × ℝ → X → AlmostComplexStructure V}
 
-/-- **Uniform tameness over the family.** If the values of `J` lie in a compact set of `ω`-tame
-structures, then there are constants `a > 0` and `M` with `a ‖v‖² ≤ ω(v, J_R(z, x) v)` and
-`‖J_R(z, x) v‖ ≤ M ‖v‖` for every member `J_R(z, x)` of the family and every vector `v`. The
-constants do not depend on the cutoff, the neck length or the neck position. -/
+/-- *Uniform tameness over the family.* If the values of {lean}`J` lie in a compact set of
+{lean}`ω`-tame structures, then there are constants $`a > 0` and $`M` with
+$`a \|v\|^2 \le \omega(v, J_R(z, x) v)` and $`\|J_R(z, x) v\| \le M \|v\|` for every member
+$`J_R(z, x)` of the family and every vector $`v`. The constants do not depend on the cutoff, the
+neck length or the neck position. -/
 theorem exists_pos_forall_mul_norm_sq_le_cutoffNeckAlmostComplex (h₀ : ω.Compatible J₀)
     {𝒦 : Set (AlmostComplexStructure V)} (h𝒦 : IsCompact 𝒦) (h𝒦t : ∀ J' ∈ 𝒦, ω.Tames J')
     (hJ𝒦 : ∀ z x, J z x ∈ 𝒦) :
@@ -310,11 +317,12 @@ theorem exists_pos_forall_mul_norm_sq_le_cutoffNeckAlmostComplex (h₀ : ω.Comp
   rw [← hFv]
   exact (e F).le_opNorm v |>.trans (mul_le_mul_of_nonneg_right (hM _ hmem) (norm_nonneg v))
 
-/-- **Uniform energy coercivity over the family.** If the values of `J` lie in a compact set of
-`ω`-tame structures, there are constants `a > 0` and `C` such that, for every member of the
-family, every perturbation `K = K_s ds + K_t dt` and every map `u` solving the Floer equation at
-`z` for the structure `J_R(z, u z)`, the Floer energy density at `z` controls the perturbed
-derivative: `a (‖∂_s u - X_{K_s}‖² + ‖∂_t u - X_{K_t}‖²) ≤ C ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t})`.
+/-- *Uniform energy coercivity over the family.* If the values of {lean}`J` lie in a compact set of
+{lean}`ω`-tame structures, there are constants $`a > 0` and $`C` such that, for every member of the
+family, every perturbation $`K = K_s ds + K_t dt` and every map $`u` solving the Floer equation at
+$`z` for the structure $`J_R(z, u z)`, the Floer energy density at $`z` controls the perturbed
+derivative:
+$`a (\|\partial_s u - X_{K_s}\|^2 + \|\partial_t u - X_{K_t}\|^2) \le C \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`.
 The constants do not depend on the cutoff, the neck length or the neck position. -/
 theorem exists_pos_forall_mul_norm_sq_le_floerEnergyDensity_cutoffNeckAlmostComplex
     (h₀ : ω.Compatible J₀) {J : ℝ × ℝ → V → AlmostComplexStructure V}

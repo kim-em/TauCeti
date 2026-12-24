@@ -9,85 +9,95 @@ public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Shift
 public import TauCeti.Geometry.Symplectic.Floer.Continuation.AlmostComplex.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures along the pair-of-pants continuation family on a manifold
 
-Pair-of-pants products for two choices of Floer data on the ends are compared by gluing
-continuation cylinders to the ends of the pair of pants `S = ℂ ∖ {0, 1}`. The Hamiltonian
-perturbations of this gluing are `TauCeti.Floer.pairOfPantsContinuationPerturbation`, defined for
-any target. This file constructs the matching domain-dependent almost complex structures on the
-tangent bundle of a manifold `M`, such as a closed symplectic manifold; the same structures on a
-symplectic vector space are `TauCeti.Floer.pairOfPantsContinuationAlmostComplex`.
+Pair-of-pants products for two choices of Floer data on the ends are compared by gluing continuation
+cylinders to the ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. The Hamiltonian
+perturbations of this gluing are
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation")}`TauCeti.Floer.pairOfPantsContinuationPerturbation`,
+defined for any target. This file constructs the matching domain-dependent almost complex structures
+on the tangent bundle of a manifold $`M`, such as a closed symplectic manifold; the same structures
+on a symplectic vector space are {name}`TauCeti.Floer.pairOfPantsContinuationAlmostComplex`.
 
-Let `σ` be a smooth two-form on `M` and `J₀` a smooth `σ`-compatible almost complex structure.
-Given inner and outer families `J₁ q t` and `J₂ q t` of smooth `σ`-tame structures on the three
-ends `q` and neck positions `L q`, the structure
-`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L w` is,
-on each tangent space `T_x M`, the linear structure
-`TauCeti.Floer.pairOfPantsContinuationAlmostComplex` of `J₁ q t x` and `J₂ q t x` relative to `J₀ x`
-(`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_pairOfPantsContinuationAlmostComplex`).
-Its Cayley coordinate relative to `J₀` is
+Let $`\sigma` be a smooth two-form on $`M` and $`J_0` a smooth $`\sigma`-compatible almost complex
+structure. Given inner and outer families $`J_1 q t` and $`J_2 q t` of smooth $`\sigma`-tame
+structures on the three ends $`q` and neck positions $`L(q)`, the structure
+{forward}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex` applied to $`h₀`,
+$`J₁`, $`J₂`, $`hJ₁`, $`hJ₂`, $`L` and $`w` is, on each tangent space $`T_x M`, the linear structure
+{name}`TauCeti.Floer.pairOfPantsContinuationAlmostComplex` of $`J_1 q t x` and $`J_2 q t x` relative
+to $`J_0 x`
+({forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_pairOfPantsContinuationAlmostComplex`).
+Its Cayley coordinate relative to $`J_0` is
 
-`∑ q, β(σ_q - 1) • cayley (J^c_q(σ_q - L q, t_q))`,
+$`\sum_q \beta(\sigma_q - 1) \cdot \operatorname{cayley}(J^c_q(\sigma_q - L(q), t_q))`,
 
-where `(s_q, t_q)` are the coordinates of the end `q`, `σ_q = ±s_q` is its signed longitudinal
-coordinate, `β` is the smooth transition from `0` to `1`, and `J^c_q` is the continuation homotopy
-`TauCeti.SmoothTwoForm.Compatible.continuationAlmostComplex` from `J₁ q` to `J₂ q`. Thus:
+where $`(s_q, t_q)` are the coordinates of the end $`q`, $`\sigma_q = \pm s_q` is its signed
+longitudinal coordinate, $`\beta` is the smooth transition from $`0` to $`1`, and $`J^c_q` is the
+continuation homotopy {name}`TauCeti.SmoothTwoForm.Compatible.continuationAlmostComplex` from
+$`J_1 q` to $`J_2 q`. Thus:
 
-* every member is `σ`-tame, and `σ`-compatible when the end families are;
-* where `σ_q ≤ L q` on every end, on the pants side of the necks, it is the pair-of-pants structure
-  `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` of `J₁`; for nonpositive neck
-  positions it is the pair-of-pants structure of `J₂`; for `J₁ = J₂` it is the pair-of-pants
-  structure for every choice of neck positions;
-* far out on the end `q`, where `σ_q ≥ 2`, it is the continuation homotopy `J^c_q(σ_q - L q, t_q)`
-  translated to the neck position, so for `L q ≥ 2` the neck `L q ≤ σ_q ≤ L q + 1` carries the
-  structure of a continuation cylinder; where `2 ≤ σ_q ≤ L q` it is `J₁ q t_q`, and once
-  `σ_q ≥ max 2 (L q + 1)` it is `J₂ q t_q`;
-* it is `J₀` where `σ_q ≤ 1` on every end;
-* for period-one end families that are jointly smooth on `ℝ × M`, it is jointly smooth in the neck
-  positions, the point of `S` and the point of `M`, as a section of the tangent endomorphism bundle.
+* every member is $`\sigma`-tame, and $`\sigma`-compatible when the end families are;
+* where $`\sigma_q \le L q` on every end, on the pants side of the necks, it is the pair-of-pants
+  structure {name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` of $`J_1`; for
+  nonpositive neck positions it is the pair-of-pants structure of $`J_2`; for $`J_1 = J_2` it is the
+  pair-of-pants structure for every choice of neck positions;
+* far out on the end $`q`, where $`\sigma_q \ge 2`, it is the continuation homotopy
+  $`J^c_q(\sigma_q - L q, t_q)` translated to the neck position, so for $`L q \ge 2` the neck
+  $`L q \le \sigma_q \le L q + 1` carries the structure of a continuation cylinder; where
+  $`2 \le \sigma_q \le L q` it is $`J_1 q t_q`, and once $`\sigma_q \ge \max 2 (L q + 1)` it is
+  $`J_2 q t_q`;
+* it is $`J_0` where $`\sigma_q \le 1` on every end;
+* for period-one end families that are jointly smooth on $`\mathbb{R} \times M`, it is jointly
+  smooth in the neck positions, the point of $`S` and the point of $`M`, as a section of the tangent
+  endomorphism bundle.
 
-These are the domain-dependent structures `J_z` that agree with the selected end structures on
-the tails and with continuation cylinders on the necks. Neither closedness of `σ` nor
-compactness of `M` is used.
+These are the domain-dependent structures $`J_z` that agree with the selected end structures on
+the tails and with continuation cylinders on the necks. Neither closedness of $`\sigma` nor
+compactness of $`M` is used.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`: the pair-of-pants
-  structure with continuation necks on the tangent bundle of `M`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex`: the
+  pair-of-pants structure with continuation necks on the tangent bundle of $`M`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_pairOfPantsContinuationAlmostComplex`:
+* {forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_pairOfPantsContinuationAlmostComplex`:
   on every tangent space it is the linear structure of the end structures there.
-* `TauCeti.SmoothTwoForm.Compatible.tames_pairOfPantsContinuationAlmostComplex`,
-  `TauCeti.SmoothTwoForm.Compatible.compatible_pairOfPantsContinuationAlmostComplex`: tameness and
-  compatibility.
-* `pairOfPantsContinuationAlmostComplex_eq_pairOfPantsAlmostComplex_of_forall_le`,
-  `pairOfPantsContinuationAlmostComplex_of_nonpos`, `pairOfPantsContinuationAlmostComplex_self`
-  (in `TauCeti.SmoothTwoForm.Compatible`): comparison with the pair-of-pants structures of the
+* {forward}`TauCeti.SmoothTwoForm.Compatible.tames_pairOfPantsContinuationAlmostComplex`,
+  {forward}`TauCeti.SmoothTwoForm.Compatible.compatible_pairOfPantsContinuationAlmostComplex`:
+  tameness and compatibility.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_eq_pairOfPantsAlmostComplex_of_forall_le)}`pairOfPantsContinuationAlmostComplex_eq_pairOfPantsAlmostComplex_of_forall_le`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_of_nonpos)}`pairOfPantsContinuationAlmostComplex_of_nonpos`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_self)}`pairOfPantsContinuationAlmostComplex_self`
+  (in {name}`TauCeti.SmoothTwoForm.Compatible`): comparison with the pair-of-pants structures of the
   inner and outer families.
-* `pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex`,
-  `pairOfPantsContinuationAlmostComplex_cylindricalEndLift`,
-  `pairOfPantsContinuationAlmostComplex_positiveEndChart`,
-  `pairOfPantsContinuationAlmostComplex_eq_innerEndStructure`,
-  `pairOfPantsContinuationAlmostComplex_eq_endStructure`: the structure far out on the ends.
-* `TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_endShift`: translating
-  along the end `q` by `L q - c` moves its neck to the position `c`: beyond the collar, the
-  structure at the translated point is the structure with every neck at `c`.
-* `TauCeti.SmoothTwoForm.Compatible.contMDiff_pairOfPantsContinuationAlmostComplex`: joint
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex)}`pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_cylindricalEndLift)}`pairOfPantsContinuationAlmostComplex_cylindricalEndLift`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_positiveEndChart)}`pairOfPantsContinuationAlmostComplex_positiveEndChart`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_eq_innerEndStructure)}`pairOfPantsContinuationAlmostComplex_eq_innerEndStructure`,
+  {forward (full := TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_eq_endStructure)}`pairOfPantsContinuationAlmostComplex_eq_endStructure`:
+  the structure far out on the ends.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsContinuationAlmostComplex_endShift`:
+  translating along the end $`q` by $`L(q) - c` moves its neck to the position $`c`: beyond the
+  collar, the structure at the translated point is the structure with every neck at $`c`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_pairOfPantsContinuationAlmostComplex`: joint
   smoothness in the neck positions, the domain point and the target point.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures agreeing with given ones on the cylindrical ends.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Section 2.5, on the
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Section 2.5, on the
   Cayley transform and the convexity of the spaces of tame and compatible structures.
 -/
 
@@ -107,12 +117,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hJ₁ : ∀ q t, σ.Tames (J₁ q t)) (hJ₂ : ∀ q t, σ.Tames (J₂ q t))
 
 /-- The almost complex structure on the tangent bundle over the pair of pants with continuation
-necks from the inner families `J₁ q t` to the outer families `J₂ q t` of smooth `σ`-tame
-structures on its ends, at the neck positions `L q`, relative to a `σ`-compatible base structure
-`J₀`. It is the pair-of-pants structure
-`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` of the continuation homotopies
-`J^c_q(σ_q - L q, t)` from `J₁ q` to `J₂ q`, so its Cayley coordinate relative to `J₀` is
-`∑ q, β(σ_q - 1) • cayley (J^c_q(σ_q - L q, t_q))`. -/
+necks from the inner families $`J_1 q t` to the outer families $`J_2 q t` of smooth {lean}`σ`-tame
+structures on its ends, at the neck positions $`L(q)`, relative to a {lean}`σ`-compatible base
+structure {lean}`J₀`. It is the pair-of-pants structure
+{name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` of the continuation homotopies
+$`J^c_q(\sigma_q - L q, t)` from $`J_1 q` to $`J_2 q`, so its Cayley coordinate relative to
+{lean}`J₀` is
+$`\sum_q \beta(\sigma_q - 1) \cdot \operatorname{cayley}(J^c_q(\sigma_q - L(q), t_q))`. -/
 def pairOfPantsContinuationAlmostComplex (L : Puncture → ℝ) (w : ThricePuncturedSphere) :
     SmoothAlmostComplexStructure I M :=
   h₀.pairOfPantsAlmostComplex
@@ -120,17 +131,17 @@ def pairOfPantsContinuationAlmostComplex (L : Puncture → ℝ) (w : ThricePunct
       (q.endSign * (q.endCoord w).re - L q, t))
     (fun _ _ => h₀.tames_continuationAlmostComplex _ _ _ _ _) w
 
-/-- The pair-of-pants structure with continuation necks is tamed by `σ`. -/
+/-- The pair-of-pants structure with continuation necks is tamed by {lean}`σ`. -/
 theorem tames_pairOfPantsContinuationAlmostComplex (L : Puncture → ℝ)
     (w : ThricePuncturedSphere) :
     σ.Tames (h₀.pairOfPantsContinuationAlmostComplex J₁ J₂ hJ₁ hJ₂ L w) :=
   tames_pairOfPantsAlmostComplex h₀ _ _ w
 
-/-- On every tangent space, the Cayley coordinate of the pair-of-pants structure with
-continuation necks relative to `J₀` is the cutoff-weighted sum
-`∑ q, β(σ_q - 1) • cayley (J^c_q(σ_q - L q, t_q))` of the Cayley coordinates of the continuation
-homotopies of the ends. This characterizes the structure, since the Cayley transform is injective
-on tame structures. -/
+/-- On every tangent space, the Cayley coordinate of the pair-of-pants structure with continuation
+necks relative to {lean}`J₀` is the cutoff-weighted sum
+$`\sum_q \beta(\sigma_q - 1) \cdot \operatorname{cayley}(J^c_q(\sigma_q - L(q), t_q))` of the Cayley
+coordinates of the continuation homotopies of the ends. This characterizes the structure, since the
+Cayley transform is injective on tame structures. -/
 @[simp]
 theorem cayley_pairOfPantsContinuationAlmostComplex (L : Puncture → ℝ)
     (w : ThricePuncturedSphere) (x : M) :
@@ -144,7 +155,7 @@ theorem cayley_pairOfPantsContinuationAlmostComplex (L : Puncture → ℝ)
   cayley_pairOfPantsAlmostComplex h₀ _ _ w x
 
 /-- On every tangent space, the structure is the linear pair-of-pants structure with continuation
-necks of the end structures there, relative to `J₀`. -/
+necks of the end structures there, relative to {lean}`J₀`. -/
 theorem almostComplexStructureAt_pairOfPantsContinuationAlmostComplex (L : Puncture → ℝ)
     (w : ThricePuncturedSphere) (x : M) :
     (h₀.pairOfPantsContinuationAlmostComplex J₁ J₂ hJ₁ hJ₂ L w).almostComplexStructureAt x =
@@ -161,7 +172,7 @@ theorem almostComplexStructureAt_pairOfPantsContinuationAlmostComplex (L : Punct
     Floer.cayley_pairOfPantsContinuationAlmostComplex,
     almostComplexStructureAt_continuationAlmostComplex]
 
-/-- The pair-of-pants structure with continuation necks is `σ`-compatible when the inner and
+/-- The pair-of-pants structure with continuation necks is {lean}`σ`-compatible when the inner and
 outer families are. -/
 theorem compatible_pairOfPantsContinuationAlmostComplex (hJ₁c : ∀ q t, σ.Compatible (J₁ q t))
     (hJ₂c : ∀ q t, σ.Compatible (J₂ q t)) (L : Puncture → ℝ) (w : ThricePuncturedSphere) :
@@ -171,9 +182,9 @@ theorem compatible_pairOfPantsContinuationAlmostComplex (hJ₁c : ∀ q t, σ.Co
 
 /-! ### Comparison with the pair-of-pants structures -/
 
-/-- **The structure is the pair-of-pants structure of `J₁` on the pants side of the necks.** At a
-point where the signed longitudinal coordinate `σ_q` of every end is at most the neck position
-`L q`, the structure is the pair-of-pants structure of the inner families. -/
+/-- *The structure is the pair-of-pants structure of {lean}`J₁` on the pants side of the necks.* At
+a point where the signed longitudinal coordinate $`\sigma_q` of every end is at most the neck
+position $`L(q)`, the structure is the pair-of-pants structure of the inner families. -/
 theorem pairOfPantsContinuationAlmostComplex_eq_pairOfPantsAlmostComplex_of_forall_le
     {L : Puncture → ℝ} {w : ThricePuncturedSphere}
     (h : ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ L q) :
@@ -184,7 +195,7 @@ theorem pairOfPantsContinuationAlmostComplex_eq_pairOfPantsAlmostComplex_of_fora
       almostComplexStructureAt_pairOfPantsAlmostComplex,
       Floer.pairOfPantsContinuationAlmostComplex_eq_pairOfPantsAlmostComplex_of_forall_le _ h]
 
-/-- **Without necks the structure is the pair-of-pants structure of `J₂`.** If every neck
+/-- *Without necks the structure is the pair-of-pants structure of {lean}`J₂`.* If every neck
 position is nonpositive, the continuation is already complete where the cutoff of each end is
 nonzero. -/
 theorem pairOfPantsContinuationAlmostComplex_of_nonpos {L : Puncture → ℝ} (hL : ∀ q, L q ≤ 0) :
@@ -206,8 +217,8 @@ theorem pairOfPantsContinuationAlmostComplex_self (L : Puncture → ℝ) :
       almostComplexStructureAt_pairOfPantsAlmostComplex,
       Floer.pairOfPantsContinuationAlmostComplex_self]
 
-/-- Where every end cutoff vanishes, that is, where `σ_q ≤ 1` on every end, the structure is the
-base structure `J₀`. -/
+/-- Where every end cutoff vanishes, that is, where $`\sigma_q \le 1` on every end, the structure is
+the base structure {lean}`J₀`. -/
 theorem pairOfPantsContinuationAlmostComplex_eq_base_of_forall_le_one {L : Puncture → ℝ}
     {w : ThricePuncturedSphere} (hw : ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ 1) :
     h₀.pairOfPantsContinuationAlmostComplex J₁ J₂ hJ₁ hJ₂ L w = J₀ :=
@@ -223,10 +234,11 @@ theorem pairOfPantsContinuationAlmostComplex_eq_base_of_forall_le_one {L : Punct
 
 variable {q : Puncture}
 
-/-- **The structure far out on an end.** On the part `σ_q ≥ 2` of the end `q`, the structure is
-the continuation homotopy from `J₁ q` to `J₂ q` at `(σ_q - L q, t_q)`. So for `L q ≥ 2` the neck
-`L q ≤ σ_q ≤ L q + 1` carries the structure of a continuation cylinder, translated to the neck
-position. No periodicity is needed. -/
+/-- *The structure far out on an end.* On the part $`\sigma_q \ge 2` of the end {lean}`q`, the
+structure is the continuation homotopy from {lean}`J₁ q` to {lean}`J₂ q` at
+$`(\sigma_q - L q, t_q)`. So for {lean}`L q ≥ 2` the neck $`L q \le \sigma_q \le L q + 1` carries
+the structure of a continuation cylinder, translated to the neck position. No periodicity is needed.
+-/
 theorem pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex (L : Puncture → ℝ)
     {w : ThricePuncturedSphere} (hw : 2 ≤ q.endSign * (q.endCoord w).re) :
     h₀.pairOfPantsContinuationAlmostComplex J₁ J₂ hJ₁ hJ₂ L w =
@@ -237,8 +249,8 @@ theorem pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex (L : P
       almostComplexStructureAt_continuationAlmostComplex,
       Floer.pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex _ hw]
 
-/-- **The structure beyond the neck.** Where `σ_q ≥ 2` and `σ_q ≥ L q + 1` on the end `q`, past
-the collar and the neck, the structure is the outer structure `J₂ q t_q`. -/
+/-- *The structure beyond the neck.* Where $`\sigma_q \ge 2` and $`\sigma_q \ge L q + 1` on the end
+{lean}`q`, past the collar and the neck, the structure is the outer structure $`J_2 q t_q`. -/
 theorem pairOfPantsContinuationAlmostComplex_eq_endStructure {L : Puncture → ℝ}
     {w : ThricePuncturedSphere} (hw : 2 ≤ q.endSign * (q.endCoord w).re)
     (hwL : L q + 1 ≤ q.endSign * (q.endCoord w).re) :
@@ -246,9 +258,9 @@ theorem pairOfPantsContinuationAlmostComplex_eq_endStructure {L : Puncture → �
   rw [pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L hw,
     continuationAlmostComplex_of_one_le h₀ _ _ _ _ (by dsimp only; linarith)]
 
-/-- **The structure between the collar and the neck.** Where `2 ≤ σ_q ≤ L q` on the end `q`, past
-the collar and before the neck, the structure is the inner structure `J₁ q t_q`. No condition on
-the other neck positions and no periodicity is needed. -/
+/-- *The structure between the collar and the neck.* Where $`2 \le \sigma_q \le L q` on the end
+{lean}`q`, past the collar and before the neck, the structure is the inner structure $`J_1 q t_q`.
+No condition on the other neck positions and no periodicity is needed. -/
 theorem pairOfPantsContinuationAlmostComplex_eq_innerEndStructure {L : Puncture → ℝ}
     {w : ThricePuncturedSphere} (hw : 2 ≤ q.endSign * (q.endCoord w).re)
     (hwL : q.endSign * (q.endCoord w).re ≤ L q) :
@@ -256,11 +268,12 @@ theorem pairOfPantsContinuationAlmostComplex_eq_innerEndStructure {L : Puncture 
   rw [pairOfPantsContinuationAlmostComplex_eq_continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ L hw,
     continuationAlmostComplex_of_nonpos h₀ _ _ _ _ (by dsimp only; linarith)]
 
-/-- **The neck of an end in coordinates independent of its position.** Let `χ` be the translation
-`TauCeti.ThricePuncturedSphere.Puncture.endShift q (L q - c)` along the end `q`, which moves the
-neck at `L q` to the position `c ≤ L q`. At every point `w` whose signed longitudinal coordinate on
-the end `q` is at least `2`, the structure with neck positions `L` at `χ w` is the structure with
-every neck at `c` at `w`: both are the continuation homotopy `J^c_q(σ_q - c, t_q)`. -/
+/-- *The neck of an end in coordinates independent of its position.* Let $`\chi` be the translation
+{lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q (L q - c)` along the end {lean}`q`, which
+moves the neck at {lean}`L q` to the position {lean}`c ≤ L q`. At every point {lean}`w` whose signed
+longitudinal coordinate on the end {lean}`q` is at least $`2`, the structure with neck positions
+{lean}`L` at $`\chi w` is the structure with every neck at {lean}`c` at {lean}`w`: both are the
+continuation homotopy $`J^c_q(\sigma_q - c, t_q)`. -/
 theorem pairOfPantsContinuationAlmostComplex_endShift {L : Puncture → ℝ} {c : ℝ} (hc : c ≤ L q)
     {w : ThricePuncturedSphere} (hw : 2 ≤ q.endSign * (q.endCoord w).re)
     (hχ : q.endShift (L q - c) w ≠ 0 ∧ q.endShift (L q - c) w ≠ 1) :
@@ -275,10 +288,11 @@ theorem pairOfPantsContinuationAlmostComplex_endShift {L : Puncture → ℝ} {c 
   rw [hσ, q.im_endCoord_endShift _ hcw, show q.endSign * (q.endCoord w).re + (L q - c) - L q =
     q.endSign * (q.endCoord w).re - c by ring]
 
-/-- **The structure on an end, in end coordinates.** If `J₁ q` and `J₂ q` have period one in `t`,
-then at the point of the part `σ_q > 0` of the end `q` with end coordinates `z = s + i t`, the
-Cayley coordinate of the structure relative to `J₀` is `β(±s - 1) • cayley (J^c_q(±s - L q, t))`,
-where `J^c_q` is the continuation homotopy from `J₁ q` to `J₂ q`. -/
+/-- *The structure on an end, in end coordinates.* If {lean}`J₁ q` and {lean}`J₂ q` have period one
+in $`t`, then at the point of the part $`\sigma_q > 0` of the end {lean}`q` with end coordinates
+$`z = s + i t`, the Cayley coordinate of the structure relative to {lean}`J₀` is
+$`\beta(\pm s - 1) \cdot \operatorname{cayley}(J^c_q(\pm s - L(q), t))`, where $`J^c_q` is the
+continuation homotopy from {lean}`J₁ q` to {lean}`J₂ q`. -/
 theorem cayley_pairOfPantsContinuationAlmostComplex_cylindricalEndLift_of_pos
     (hJ₁p : Periodic (J₁ q) 1) (hJ₂p : Periodic (J₂ q) 1) (L : Puncture → ℝ)
     (w : ThricePuncturedSphere) {z : ℂ} (hw : (w : ℂ) = q.cylindricalEndLift z)
@@ -293,10 +307,10 @@ theorem cayley_pairOfPantsContinuationAlmostComplex_cylindricalEndLift_of_pos
   exact Floer.cayley_pairOfPantsContinuationAlmostComplex_cylindricalEndLift_of_pos _
     (fun t => funext fun _ => by rw [hJ₁p t]) (fun t => funext fun _ => by rw [hJ₂p t]) hz ()
 
-/-- **The structure on an end, in end coordinates, past the collar.** If `J₁ q` and `J₂ q` have
-period one in `t`, then at the point of the end `q` with end coordinates `z = s + i t` and
-`±s ≥ 2`, the structure is the continuation homotopy `J^c_q(±s - L q, t)` from `J₁ q` to
-`J₂ q`. -/
+/-- *The structure on an end, in end coordinates, past the collar.* If {lean}`J₁ q` and {lean}`J₂ q`
+have period one in $`t`, then at the point of the end {lean}`q` with end coordinates $`z = s + i t`
+and $`\pm s \ge 2`, the structure is the continuation homotopy $`J^c_q(\pm s - L q, t)` from
+{lean}`J₁ q` to {lean}`J₂ q`. -/
 theorem pairOfPantsContinuationAlmostComplex_cylindricalEndLift (hJ₁p : Periodic (J₁ q) 1)
     (hJ₂p : Periodic (J₂ q) 1) (L : Puncture → ℝ) (w : ThricePuncturedSphere) {z : ℂ}
     (hw : (w : ℂ) = q.cylindricalEndLift z) (hz : 2 ≤ q.endSign * z.re) :
@@ -309,9 +323,10 @@ theorem pairOfPantsContinuationAlmostComplex_cylindricalEndLift (hJ₁p : Period
     rw [cayley_pairOfPantsContinuationAlmostComplex_cylindricalEndLift_of_pos h₀ J₁ J₂ hJ₁ hJ₂
       hJ₁p hJ₂p L w hw (by linarith) x, smoothTransition.one_of_one_le (by linarith), one_smul]
 
-/-- **The structure on an end, in its positive end chart.** If `J₁ q` and `J₂ q` have period one in
-`t`, then on the part `s ≥ 2` of the end `q`, read in its positive end chart `φ'_q`, the structure
-is the continuation homotopy `J^c_q(s - L q, ±t)` from `J₁ q` to `J₂ q`. -/
+/-- *The structure on an end, in its positive end chart.* If {lean}`J₁ q` and {lean}`J₂ q` have
+period one in $`t`, then on the part $`s \ge 2` of the end {lean}`q`, read in its positive end chart
+$`\varphi'_q`, the structure is the continuation homotopy $`J^c_q(s - L q, \pm t)` from {lean}`J₁ q`
+to {lean}`J₂ q`. -/
 theorem pairOfPantsContinuationAlmostComplex_positiveEndChart (hJ₁p : Periodic (J₁ q) 1)
     (hJ₂p : Periodic (J₂ q) 1) (L : Puncture → ℝ) {ζ : ℝ × ℝ} (hζ : 2 ≤ ζ.1)
     (hζS : Floer.positiveEndChart q ζ ∈ Floer.thricePuncturedSphereReal) :
@@ -327,11 +342,11 @@ theorem pairOfPantsContinuationAlmostComplex_positiveEndChart (hJ₁p : Periodic
 
 /-! ### Smoothness -/
 
-/-- **The pair-of-pants structure with continuation necks is smooth.** For inner and outer
-families of period one which are jointly `C^n` on `ℝ × M` as sections of the tangent endomorphism
-bundle, the structures are jointly `C^n` along `C^n` families of neck positions `L`, domain points
-`f` and target points `b`, as sections of the tangent endomorphism bundle along `b`. The domain
-family must avoid the two deleted points. -/
+/-- *The pair-of-pants structure with continuation necks is smooth.* For inner and outer families of
+period one which are jointly $`C^n` on $`\mathbb{R} \times M` as sections of the tangent
+endomorphism bundle, the structures are jointly $`C^n` along $`C^n` families of neck positions
+{lean}`L`, domain points {lean}`f` and target points {lean}`b`, as sections of the tangent
+endomorphism bundle along {lean}`b`. The domain family must avoid the two deleted points. -/
 theorem contMDiff_pairOfPantsContinuationAlmostComplex
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {I' : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]

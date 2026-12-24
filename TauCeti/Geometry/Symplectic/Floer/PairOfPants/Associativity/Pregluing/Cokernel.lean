@@ -9,58 +9,65 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Preglu
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Fredholm
 import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel along the associativity family pre-glued at an end
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. Let `u` solve the Floer equation of `K_τ`, converging along an end to an orbit `x`, and let
-`v` be a Floer cylinder breaking off there. Gluing the broken configuration starts from the map
-`w_R` pre-glued at that end: `TauCeti.Floer.preglueEnd ∞ x u v R` at the output end,
-`TauCeti.Floer.preglueAffineEnd c_i a_i 0 x u v R` at the input end `i`. It is `u` up to the height
-`R - 1` of the end and the translate of `v` beyond `R + 1`.
+The associativity family $`K_{\tau}` = {name}`TauCeti.Floer.associativityPerturbation` applied to
+$`H`, $`\mathit{Hout}`, $`G`, $`G'`, $`L` and $`\tau` lives on spheres with three input ends at the
+moving punctures $`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. Let $`u` solve the Floer equation of
+$`K_{\tau}`, converging along an end to an orbit $`x`, and let $`v` be a Floer cylinder breaking off
+there. Gluing the broken configuration starts from the map $`w_R` pre-glued at that end:
+{name}`TauCeti.Floer.preglueEnd` applied to $`\infty`, $`x`, $`u`, $`v` and $`R` at the output end,
+{name}`TauCeti.Floer.preglueAffineEnd` applied to $`c_i`, $`a_i`, $`0`, $`x`, $`u`, $`v` and $`R` at
+the input end $`i`. It is $`u` up to the height $`R - 1` of the end and the translate of $`v` beyond
+$`R + 1`.
 
-If `u` and `v` are regular in the sense that the formal adjoints `D^*_u` and `D^*_v` satisfy
-injectivity estimates, the formal adjoint along `w_R` satisfies an injectivity estimate whose
-constant does not depend on `R`
-(`eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd` in
-the namespace `TauCeti.SymplecticForm` at the output end, and its `preglueAffineEnd` form at an
-input end). This file draws the
-consequence for the realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized Floer operator of
-`K_τ` along `w_R` on the sphere minus the centers `c_i`, for the weight
-`TauCeti.Floer.movingEndsWeight`: for every large `R` at which its coefficient field is essentially
-bounded, the orthogonal complement of its range is zero. So the cokernel of the linearized operator
-along the pre-glued map vanishes for long necks: the range of `D_{w_R}` is dense, and `D_{w_R}` is
-onto whenever its range is closed. This is the linear surjectivity on which gluing a Floer cylinder
-to an end of the associativity family rests.
+If $`u` and $`v` are regular in the sense that the formal adjoints $`D^*_u` and $`D^*_v` satisfy
+injectivity estimates, the formal adjoint along $`w_R` satisfies an injectivity estimate whose
+constant does not depend on $`R`
+({name (full := TauCeti.SymplecticForm.eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd)}`eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd`
+in the namespace {name}`TauCeti.SymplecticForm` at the output end, and its
+{name}`TauCeti.Floer.preglueAffineEnd` form at an input end). This file draws the consequence for
+the realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` along
+$`w_R` on the sphere minus the centers $`c_i`, for the weight
+{name}`TauCeti.Floer.movingEndsWeight`: for every large $`R` at which its coefficient field is
+essentially bounded, the orthogonal complement of its range is zero. So the cokernel of the
+linearized operator along the pre-glued map vanishes for long necks: the range of $`D_{w_R}` is
+dense, and $`D_{w_R}` is onto whenever its range is closed. This is the linear surjectivity on which
+gluing a Floer cylinder to an end of the associativity family rests.
 
 The proof applies the vanishing of the cokernel under an injectivity estimate on a sphere with
 moving input ends,
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot`, to
-`w_R`, which is `C³` on the sphere minus the centers when `u`, `v` and the orbit `x` are
-(`TauCeti.Floer.contDiffOn_preglueAffineEnd`, `TauCeti.Floer.contDiffOn_preglueAffineEnd_inf`).
-The configurations of the associativity path satisfy the separation hypotheses of that criterion
-(`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
+{name}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot`, to
+$`w_R`, which is $`C^3` on the sphere minus the centers when $`u`, $`v` and the orbit $`x` are
+({name}`TauCeti.Floer.contDiffOn_preglueAffineEnd`,
+{name}`TauCeti.Floer.contDiffOn_preglueAffineEnd_inf`). The configurations of the associativity path
+satisfy the separation hypotheses of that criterion
+({name}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`, the cokernel along the associativity family pre-glued
-at its output end, respectively at the input end `i`, vanishes for long necks:
+In the namespace {name}`TauCeti.SymplecticForm`, the cokernel along the associativity family
+pre-glued at its output end, respectively at the input end $`i`, vanishes for long necks:
 
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`,
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_associativity`
+{forward (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`,
+{forward (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_associativity)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_associativity`
 
-The target is a symplectic vector space. A bound on the norm of a right inverse of `D_{w_R}` that
-is uniform in `R`, which the Newton iteration needs, is not treated here.
+The target is a symplectic vector space. A bound on the norm of a right inverse of $`D_{w_R}` that
+is uniform in $`R`, which the Newton iteration needs, is not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
 -/
 
@@ -78,30 +85,33 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
-/-- **The cokernel along the associativity family pre-glued at its output end vanishes for long
-necks.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C⁴` of period one, let
-`L > 4`, and let `K_τ` be the associativity family at a parameter `τ`, on the sphere minus the
-centers `c_i` of the associativity path. Let `J` be a family of almost complex structures, `C³` on
-the sphere minus the centers jointly with the target point, which far out on the output end, beyond
-the height `2` of the positive end chart `φ'_∞`, is a `C²` family of structures `J_∞(t)`. Let `x` be
-a one-periodic orbit of the Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read in its
-positive end chart. Let `u` be `C³` on the sphere minus the centers and a solution of the Floer
-equation of `K_τ` far out on the output end, and let `v` be a `C³` Floer cylinder for `J_∞(t)` and
-`H'(t) dt`, of period one in `t`. Suppose that `u` read in `φ'_∞` converges to `x` in `C¹` at the
-exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The cokernel along the associativity family pre-glued at its output end vanishes for long
+necks.* Let the Hamiltonians $`H_i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^4` of
+period one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at a parameter {lean}`τ`,
+on the sphere minus the centers $`c_i` of the associativity path. Let {lean}`J` be a family of
+almost complex structures, $`C^3` on the sphere minus the centers jointly with the target point,
+which far out on the output end, beyond the height $`2` of the positive end chart
+$`\varphi'_{\infty}`, is a $`C^2` family of structures $`J_{\infty}(t)`. Let {lean}`x` be a
+one-periodic orbit of the Hamiltonian $`H'(t, y) = -\mathit{Hout}(-t, y)` of the output end read in
+its positive end chart. Let {lean}`u` be $`C^3` on the sphere minus the centers and a solution of
+the Floer equation of $`K_{\tau}` far out on the output end, and let {lean}`v` be a $`C^3` Floer
+cylinder for $`J_{\infty}(t)` and $`H'(t)\, dt`, of period one in $`t`. Suppose that {lean}`u` read
+in $`\varphi'_{\infty}` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as
+$`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the sphere minus the centers, where `E_u(η)` is the
-  energy `TauCeti.SymplecticForm.adjointEnergy` of `η` beyond the height `T ≥ 1` in the end charts
-  `TauCeti.Floer.movingEndChart` plus its energy on the truncation `Σ_T`, and `ρ` is the weight
-  `TauCeti.Floer.movingEndsWeight` of the centers;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-  covector fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the sphere minus the centers,
+  where $`E_u(\eta)` is the energy {name}`TauCeti.SymplecticForm.adjointEnergy` of $`\eta` beyond
+  the height $`T \ge 1` in the end charts {name}`TauCeti.Floer.movingEndChart` plus its energy on
+  the truncation $`\Sigma_T`, and $`\rho` is the weight {name}`TauCeti.Floer.movingEndsWeight` of
+  the centers;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator of `(J, K_τ)` along `w_R = preglueEnd ∞ x u v R` on conformal jets is essentially bounded
-on the sphere minus the centers, the orthogonal complement of the range of the realization
-`D_{w_R} : W^{1,2}_0 → L²` is zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator of $`(J, K_{\tau})` along $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` on
+conformal jets is essentially bounded on the sphere minus the centers, the orthogonal complement of
+the range of the realization $`D_{w_R} : W^{1,2}_0 \to L^2` is zero. -/
 theorem
   eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
@@ -212,23 +222,25 @@ theorem
       hL hz _ Complex.I)
     (fun z hz ↦ hw.contDiffAt (hU.mem_nhds hz)) hM hT hR
 
-/-- **The cokernel along the associativity family pre-glued at an input end vanishes for long
-necks.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C⁴` of period one, let
-`L > 4`, and let `K_τ` be the associativity family at a parameter `τ`, on the sphere minus the
-centers `c_j` of the associativity path, with scales `a_j`. Let `i` be an input end, with chart
-`ψ_i = realChart (z ↦ c_i + a_i φ₀(z))`. Let `J` be a family of almost complex structures, `C³` on
-the sphere minus the centers jointly with the target point, which beyond the height `2` of `ψ_i`
-is a `C²` family of structures `J_i(t)`, and let `x` be a one-periodic orbit of `H i`. Let `u` be
-`C³` on the sphere minus the centers and a solution of the Floer equation of `K_τ` far out on the
-end `i`, and let `v` be a `C³` Floer cylinder for `J_i(t)` and `H i (t) dt`, of period one in `t`.
-Suppose that `u` read in `ψ_i` converges to `x` in `C¹` at the exponential rate `κ > 0` as
-`s → ∞`, and `v` as `s → -∞`, and that `D^*_u` and `D^*_v` satisfy the injectivity estimates of
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`.
+/-- *The cokernel along the associativity family pre-glued at an input end vanishes for long necks.*
+Let the Hamiltonians {lean}`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^4` of period
+one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at a parameter {lean}`τ`, on the
+sphere minus the centers $`c_j` of the associativity path, with scales $`a_j`. Let {lean}`i` be an
+input end, with chart $`\psi_i = \operatorname{realChart}(z \mapsto c_i + a_i \varphi_0(z))`. Let
+{lean}`J` be a family of almost complex structures, $`C^3` on the sphere minus the centers jointly
+with the target point, which beyond the height $`2` of $`\psi_i` is a $`C^2` family of structures
+$`J_i(t)`, and let {lean}`x` be a one-periodic orbit of {lean}`H i`. Let {lean}`u` be $`C^3` on the
+sphere minus the centers and a solution of the Floer equation of $`K_{\tau}` far out on the end
+{lean}`i`, and let {lean}`v` be a $`C^3` Floer cylinder for $`J_i(t)` and $`H_i(t)\, dt`, of period
+one in $`t`. Suppose that {lean}`u` read in $`\psi_i` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
+$`D^*_u` and $`D^*_v` satisfy the injectivity estimates of
+{name}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_associativity`.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator of `(J, K_τ)` along `w_R = preglueAffineEnd c_i a_i 0 x u v R` on conformal jets is
-essentially bounded on the sphere minus the centers, the orthogonal complement of the range of the
-realization `D_{w_R} : W^{1,2}_0 → L²` is zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator of $`(J, K_{\tau})` along $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)`
+on conformal jets is essentially bounded on the sphere minus the centers, the orthogonal complement
+of the range of the realization $`D_{w_R} : W^{1,2}_0 \to L^2` is zero. -/
 theorem
   eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bot_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)

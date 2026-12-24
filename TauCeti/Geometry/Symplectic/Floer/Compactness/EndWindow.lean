@@ -8,25 +8,29 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Windows covering a cylindrical end
 
-Compactness theorems for Floer solutions on a domain with cylindrical ends, such as a pair of
-pants or a PSS plane, are proved on countably many windows covering the domain. On an end with
-coordinates `(s, t) ∈ ℝ × ℝ`, angular coordinate `t` of period one, the windows beyond height `T`
-are the translates by `(m, 0)`, for `m ∈ ℕ`, of two end windows
-`TauCeti.Floer.endWindow T b = (T + 1, T + 3) × (c - 2/5, c + 2/5)`, with `c = 0` for `b = false`
-and `c = 1/2` for `b = true`.
+Compactness theorems for Floer solutions on a domain with cylindrical ends, such as a pair of pants
+or a PSS plane, are proved on countably many windows covering the domain. On an end with coordinates
+$`(s, t) \in \mathbb{R} \times \mathbb{R}`, angular coordinate $`t` of period one, the windows
+beyond height $`T` are the translates by $`(m, 0)`, for $`m \in \mathbb{N}`, of two end windows
+{forward}`TauCeti.Floer.endWindow` $`T` $`b`, given by
+$`\operatorname{endWindow}(T, b) = (T + 1, T + 3) \times (c - 2/5, c + 2/5)`, with $`c = 0` for
+{forward_lean}`b = false` and $`c = 1/2` for {forward_lean}`b = true`.
 
 This file records the bookkeeping that does not depend on a chart of the end: membership in an end
-window is characterized by `TauCeti.Floer.mem_endWindow_iff`, the end windows are open, their
-closures (`TauCeti.Floer.endWindow_closed_subset_Ioi_prod_Ioo`) and their translates by
-`(m, 0)`, `m ≥ 0` (`TauCeti.Floer.endWindow_add_mem_Ioi_prod_Ioo`), lie beyond any `T' ≤ T` in a
-band of angular width one, and every point `(s, t)` with `s > T + 1` is the translate of a point
-of an end window by `(m, k)` for some `m ∈ ℕ` and `k ∈ ℤ`
-(`TauCeti.Floer.exists_sub_mem_endWindow`). A chart of the end that is periodic of period one in
-`t` then maps the translated end windows onto a neighbourhood of the end.
+window is characterized by {forward}`TauCeti.Floer.mem_endWindow_iff`, the end windows are open,
+their closures ({forward}`TauCeti.Floer.endWindow_closed_subset_Ioi_prod_Ioo`) and their translates
+by $`(m, 0)`, $`m \ge 0` ({forward}`TauCeti.Floer.endWindow_add_mem_Ioi_prod_Ioo`), lie beyond any
+$`T' \le T` in a band of angular width one, and every point $`(s, t)` with $`s > T + 1` is the
+translate of a point of an end window by $`(m, k)` for some $`m \in \mathbb{N}` and
+$`k \in \mathbb{Z}` ({forward}`TauCeti.Floer.exists_sub_mem_endWindow`). A chart of the end that is
+periodic of period one in $`t` then maps the translated end windows onto a neighbourhood of the end.
 -/
 
 public section
@@ -35,14 +39,15 @@ open Set
 
 namespace TauCeti.Floer
 
-/-- The end windows `(T + 1, T + 3) × (c - 2/5, c + 2/5)` of the coordinates `(s, t)` of a
-cylindrical end, with `c = 0` for `b = false` and `c = 1/2` for `b = true`. -/
+/-- The end windows $`(T + 1, T + 3) \times (c - 2/5, c + 2/5)` of the coordinates $`(s, t)` of a
+cylindrical end, with $`c = 0` for {lean}`b = false` and $`c = 1/2` for {lean}`b = true`. -/
 noncomputable def endWindow (T : ℝ) (b : Bool) : Set (ℝ × ℝ) :=
   Ioo (T + 1) (T + 3) ×ˢ
     Ioo ((bif b then 1 / 2 else 0) - 2 / 5) ((bif b then 1 / 2 else 0) + 2 / 5)
 
-/-- Membership in an end window: `(s, t) ∈ endWindow T b` if and only if `T + 1 < s < T + 3`
-and `c - 2/5 < t < c + 2/5`, with `c = 0` for `b = false` and `c = 1/2` for `b = true`. -/
+/-- Membership in an end window: {forward_lean}`(s, t) ∈ endWindow T b` if and only if
+$`T + 1 < s < T + 3` and $`c - 2/5 < t < c + 2/5`, with $`c = 0` for {lean}`b = false` and
+$`c = 1/2` for {lean}`b = true`. -/
 @[simp]
 theorem mem_endWindow_iff {T : ℝ} {b : Bool} {y : ℝ × ℝ} :
     y ∈ endWindow T b ↔ T + 1 < y.1 ∧ y.1 < T + 3 ∧
@@ -53,13 +58,13 @@ theorem mem_endWindow_iff {T : ℝ} {b : Bool} {y : ℝ × ℝ} :
 theorem isOpen_endWindow (T : ℝ) (b : Bool) : IsOpen (endWindow T b) :=
   isOpen_Ioo.prod isOpen_Ioo
 
-/-- The end windows lie in the closed windows `[T + 1, T + 3] × [c - 2/5, c + 2/5]`. -/
+/-- The end windows lie in the closed windows $`[T + 1, T + 3] \times [c - 2/5, c + 2/5]`. -/
 theorem endWindow_subset_Icc_prod_Icc (T : ℝ) (b : Bool) :
     endWindow T b ⊆ Icc (T + 1) (T + 3) ×ˢ
       Icc ((bif b then (1 / 2 : ℝ) else 0) - 2 / 5) ((bif b then 1 / 2 else 0) + 2 / 5) :=
   prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self
 
-/-- The closed end windows lie beyond any `T' ≤ T` in a band of angular width one. -/
+/-- The closed end windows lie beyond any $`T' \le T` in a band of angular width one. -/
 theorem endWindow_closed_subset_Ioi_prod_Ioo {T' T : ℝ} (hT : T' ≤ T) (b : Bool) :
     Icc (T + 1) (T + 3) ×ˢ
         Icc ((bif b then (1 / 2 : ℝ) else 0) - 2 / 5) ((bif b then 1 / 2 else 0) + 2 / 5) ⊆
@@ -68,8 +73,8 @@ theorem endWindow_closed_subset_Ioi_prod_Ioo {T' T : ℝ} (hT : T' ≤ T) (b : B
   rintro y ⟨⟨hs, -⟩, ht₁, ht₂⟩
   exact ⟨mem_Ioi.2 (by linarith), by linarith, by linarith⟩
 
-/-- The translates by `(m, 0)`, `m ≥ 0`, of an end window beyond `T` lie beyond any `T' ≤ T` in
-a band of angular width one. -/
+/-- The translates by $`(m, 0)`, $`m \ge 0`, of an end window beyond {lean}`T` lie beyond any
+$`T' \le T` in a band of angular width one. -/
 theorem endWindow_add_mem_Ioi_prod_Ioo {T' T m : ℝ} (hT : T' ≤ T) (hm : 0 ≤ m) {b : Bool}
     {y : ℝ × ℝ} (hy : y ∈ endWindow T b) :
     y + (m, 0) ∈ Ioi T' ×ˢ
@@ -80,9 +85,9 @@ theorem endWindow_add_mem_Ioi_prod_Ioo {T' T m : ℝ} (hT : T' ≤ T) (hm : 0 �
   · rw [Prod.snd_add, add_zero]; linarith
   · rw [Prod.snd_add, add_zero]; linarith
 
-/-- **The translated end windows cover the end beyond `T + 1`.** Every point `(s, t)` with
-`s > T + 1` is the translate by `(m, k)` of a point of an end window, for some `m ∈ ℕ` and
-`k ∈ ℤ`. -/
+/-- *The translated end windows cover the end beyond $`T + 1`.* Every point $`(s, t)` with
+$`s > T + 1` is the translate by $`(m, k)` of a point of an end window, for some $`m \in \mathbb{N}`
+and $`k \in \mathbb{Z}`. -/
 theorem exists_sub_mem_endWindow {T s : ℝ} (hs : T + 1 < s) (t : ℝ) :
     ∃ (m : ℕ) (k : ℤ) (b : Bool), (s - m, t - k) ∈ endWindow T b := by
   -- Translate by the least natural number taking `s` to at most `T + 2`.

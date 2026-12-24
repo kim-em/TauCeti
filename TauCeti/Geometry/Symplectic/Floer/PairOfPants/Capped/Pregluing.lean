@@ -11,83 +11,90 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Error
 import TauCeti.Geometry.Symplectic.Floer.EndLinearization.Chart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.FloerOperator
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.LongNeck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-gluing PSS planes into the ends of a pair of pants
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes. For `R ≥ 2` the
-capped comparison datum `TauCeti.Floer.cappedComparisonPerturbation H R` is the capped perturbation
-`TauCeti.Floer.cappedPerturbation 1 L H` with necks of length `L = R - 1` on the three ends
-(`TauCeti.Floer.cappedComparisonPerturbation_of_two_le`), and as the necks grow the solutions
-break into a Floer pair of pants `u` for the pair-of-pants datum of `H` and, on each end `q`, a
-negative PSS plane `v_q` for the end Hamiltonian `H'_q = TauCeti.Floer.positiveEndHamiltonian H q`,
-read in the end coordinates of the plane (`TauCeti.Floer.PSSPlane.endComponent`). Gluing such a
-broken configuration back starts from an approximate solution. This file constructs it and proves
-that its error is exponentially small in `L²`, for a symplectic vector space target `(V, ω)`.
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes. For
+$`R \ge 2` the capped comparison datum
+{forward_lean}`TauCeti.Floer.cappedComparisonPerturbation H R` is the capped perturbation
+{forward_lean}`TauCeti.Floer.cappedPerturbation 1 L H` with necks of length $`L = R - 1` on the
+three ends ({name}`TauCeti.Floer.cappedComparisonPerturbation_of_two_le`), and as the necks grow the
+solutions break into a Floer pair of pants $`u` for the pair-of-pants datum of $`H` and, on each end
+$`q`, a negative PSS plane $`v_q` for the end Hamiltonian $`H'_q` =
+{forward_lean}`TauCeti.Floer.positiveEndHamiltonian H q`, read in the end coordinates of the plane
+({name}`TauCeti.Floer.PSSPlane.endComponent`). Gluing such a broken configuration back starts from
+an approximate solution. This file constructs it and proves that its error is exponentially small in
+$`L^2`, for a symplectic vector space target $`(V, \omega)`.
 
-* **The pre-glued map.** `TauCeti.Floer.preglueEnds x u v R` pre-glues `v_q` into the end `q` of
-  `u`, through the orbit `x_q`, at all three ends, by the pre-glued pair of pants
-  `TauCeti.Floer.preglueEnd`. A point of `S` lies beyond the height `0` of at most one end, so on
-  each end it is the pair of pants pre-glued at that end alone
-  (`TauCeti.Floer.preglueEnds_positiveEndChart`,
-  `TauCeti.Floer.preglueEnds_eventuallyEq_preglueEnd`): `u` up to the height `R - 1`,
-  interpolating through the orbit `x_q` on the neck `[R - 1, R + 1]`, and the translate
-  `v_q(s - 2R, t)` beyond `R + 1`. It is `u` wherever every signed longitudinal coordinate is at
-  most `R - 1` (`TauCeti.Floer.preglueEnds_of_forall_le`), and it is `Cⁿ` on `S` when its pieces
-  are (`TauCeti.Floer.contDiffOn_preglueEnds`).
-* **The matching neck length.** In the positive end chart `φ'_q` translated by `L + 4`, the capped
-  datum with neck length `L` is the datum of the negative PSS plane with Hamiltonian `H'_q` in its
-  end coordinates (`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`).
-  Beyond the neck the pre-glued map is `v_q` translated by `2R`, so the matching neck length is
-  `L = 2R - 4`, the comparison datum at the parameter `2R - 3`. The neck `[R - 1, R + 1]` of the
-  pre-glued map lies inside the neck `[2, 2R - 2]` of the datum once `R ≥ 3`, and there the datum
-  is the cylindrical datum `H'_q(t) dt` of the end.
-* **The pre-gluing error.** If `u` and the `v_q` solve their Floer equations and converge to the
-  orbits `x_q` in `C¹` at an exponential rate `κ`, then for every large `R` the Floer operator of
-  the capped datum with neck length `2R - 4` along the pre-glued map lies in `L²(S)` with norm at
-  most `C' e^{-κR}`
-  (`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnds_le`). It
-  vanishes below the necks, where the pre-glued map is `u` and the capped datum is the
-  pair-of-pants datum, and beyond them, where the pre-glued map is `v_q` read through the
+* *The pre-glued map.* {forward}`TauCeti.Floer.preglueEnds` applied to $`x`, $`u`, $`v` and $`R`
+  pre-glues $`v_q` into the end $`q` of $`u`, through the orbit $`x_q`, at all three ends, by the
+  pre-glued pair of pants {name}`TauCeti.Floer.preglueEnd`. A point of $`S` lies beyond the height
+  $`0` of at most one end, so on each end it is the pair of pants pre-glued at that end alone
+  ({forward}`TauCeti.Floer.preglueEnds_positiveEndChart`,
+  {forward}`TauCeti.Floer.preglueEnds_eventuallyEq_preglueEnd`): $`u` up to the height $`R - 1`,
+  interpolating through the orbit $`x_q` on the neck $`[R - 1, R + 1]`, and the translate
+  $`v_q(s - 2R, t)` beyond $`R + 1`. It is $`u` wherever every signed longitudinal coordinate is at
+  most $`R - 1` ({forward}`TauCeti.Floer.preglueEnds_of_forall_le`), and it is $`C^n` on $`S` when
+  its pieces are ({forward}`TauCeti.Floer.contDiffOn_preglueEnds`).
+* *The matching neck length.* In the positive end chart $`\varphi'_q` translated by $`L + 4`, the
+  capped datum with neck length $`L` is the datum of the negative PSS plane with Hamiltonian $`H'_q`
+  in its end coordinates
+  ({name}`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`). Beyond the
+  neck the pre-glued map is $`v_q` translated by $`2R`, so the matching neck length is
+  $`L = 2R - 4`, the comparison datum at the parameter $`2R - 3`. The neck $`[R - 1, R + 1]` of the
+  pre-glued map lies inside the neck $`[2, 2R - 2]` of the datum once $`R \ge 3`, and there the
+  datum is the cylindrical datum $`H'_q(t) dt` of the end.
+* *The pre-gluing error.* If $`u` and the $`v_q` solve their Floer equations and converge to the
+  orbits $`x_q` in $`C^1` at an exponential rate $`\kappa`, then for every large $`R` the Floer
+  operator of the capped datum with neck length $`2R - 4` along the pre-glued map lies in $`L^2(S)`
+  with norm at most $`C' e^{-\kappa R}`
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnds_le`).
+  It vanishes below the necks, where the pre-glued map is $`u` and the capped datum is the
+  pair-of-pants datum, and beyond them, where the pre-glued map is $`v_q` read through the
   translated chart, which is holomorphic and carries the capped datum to the plane datum. On the
   necks it is the cylindrical pre-gluing error of each end
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_Iio`), read
-  back on `S` through the band coordinates of the end.
+  ({name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_Iio`),
+  read back on $`S` through the band coordinates of the end.
 
-The almost complex structures `J_R` of the sphere are any family which is the pair-of-pants
-structure `J_p` where every signed longitudinal coordinate is at most `2R - 2`, and the plane
-structures `J_v q` read through the positive end chart of `q` translated by `2R`. The structures
+The almost complex structures $`J_R` of the sphere are any family which is the pair-of-pants
+structure $`J_p` where every signed longitudinal coordinate is at most $`2R - 2`, and the plane
+structures $`J_v q` read through the positive end chart of $`q` translated by $`2R`. The structures
 of the capped family are of this kind
-(`TauCeti.Floer.cappedAlmostComplex_eq_pairOfPantsAlmostComplex`,
-`TauCeti.Floer.cappedAlmostComplex_cylindricalEndLift_endSign_mul_add`).
+({name}`TauCeti.Floer.cappedAlmostComplex_eq_pairOfPantsAlmostComplex`,
+{name}`TauCeti.Floer.cappedAlmostComplex_cylindricalEndLift_endSign_mul_add`).
 
-A right inverse of the linearized operator along the pre-glued map bounded uniformly in `R`, and
+A right inverse of the linearized operator along the pre-glued map bounded uniformly in $`R`, and
 the Newton iteration correcting it to a solution, are not treated here.
 
 ## Main definitions
 
-* `TauCeti.Floer.preglueEnds x u v R`: the pair of pants `u` with the maps `v q` pre-glued at its
-  three ends, with gluing parameter `R`.
+* {forward}`TauCeti.Floer.preglueEnds` applied to $`x`, $`u`, $`v` and $`R`: the pair of pants $`u`
+  with the maps $`v(q)` pre-glued at its three ends, with gluing parameter $`R`.
 
 ## Main results
 
-* `TauCeti.Floer.preglueEnds_eventuallyEq_preglueEnd`, `TauCeti.Floer.preglueEnds_positiveEndChart`:
-  on an end, the map pre-glued at all ends is the map pre-glued at that end.
-* `TauCeti.Floer.preglueEnds_comp_positiveEndChart_add_eventuallyEq`: beyond the neck of `q`, the
-  pre-glued map read in the positive end chart translated by `2R` is `v q`.
-* `TauCeti.Floer.contDiffOn_preglueEnds`: the pre-glued map is smooth on `S`.
-* `TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnds_le`: the
-  capped pre-gluing error is exponentially small in `L²`.
+* {forward}`TauCeti.Floer.preglueEnds_eventuallyEq_preglueEnd`,
+  {forward}`TauCeti.Floer.preglueEnds_positiveEndChart`: on an end, the map pre-glued at all ends is
+  the map pre-glued at that end.
+* {forward}`TauCeti.Floer.preglueEnds_comp_positiveEndChart_add_eventuallyEq`: beyond the neck of
+  $`q`, the pre-glued map read in the positive end chart translated by $`2R` is $`v(q)`.
+* {forward}`TauCeti.Floer.contDiffOn_preglueEnds`: the pre-glued map is smooth on $`S`.
+* {forward}`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnds_le`:
+  the capped pre-gluing error is exponentially small in $`L^2`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing at the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction and its error estimate.
 -/
 
@@ -103,13 +110,14 @@ namespace Floer
 
 open Puncture
 
-/-- **The pair of pants pre-glued at all three ends.** The map `u` on the pair of pants
-`S = ℂ ∖ {0, 1}` with the maps `v q` pre-glued at its ends `q`, through the loops `x q`, with
-gluing parameter `R`: the pre-glued pair of pants `TauCeti.Floer.preglueEnd` applied at the end
-`0`, then at the end `1`, then at the end `∞`. Since a point lies beyond the height `0` of at most
-one end, the order does not matter: on each end `q` it is `preglueEnd q (x q) u (v q) R`
-(`TauCeti.Floer.preglueEnds_positiveEndChart`), and it is `u` wherever every signed longitudinal
-coordinate is at most `R - 1` (`TauCeti.Floer.preglueEnds_of_forall_le`). -/
+/-- *The pair of pants pre-glued at all three ends.* The map {lean}`u` on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with the maps $`v(q)` pre-glued at its ends $`q`, through the
+loops $`x(q)`, with gluing parameter {lean}`R`: the pre-glued pair of pants
+{name}`TauCeti.Floer.preglueEnd` applied at the end $`0`, then at the end $`1`, then at the end
+$`\infty`. Since a point lies beyond the height $`0` of at most one end, the order does not matter:
+on each end $`q` it is $`\operatorname{preglueEnd}(q, x(q), u, v(q), R)`
+({forward}`TauCeti.Floer.preglueEnds_positiveEndChart`), and it is {lean}`u` wherever every signed
+longitudinal coordinate is at most $`R - 1` ({forward}`TauCeti.Floer.preglueEnds_of_forall_le`). -/
 noncomputable def preglueEnds (x : Puncture → ℝ → V) (u : ℝ × ℝ → V)
     (v : Puncture → ℝ × ℝ → V) (R : ℝ) : ℝ × ℝ → V :=
   preglueEnd inf (x inf)
@@ -124,25 +132,25 @@ theorem preglueEnds_def (x : Puncture → ℝ → V) (u : ℝ × ℝ → V) (v :
 variable {x : Puncture → ℝ → V} {u : ℝ × ℝ → V} {v : Puncture → ℝ × ℝ → V} {R : ℝ}
   {z : ℝ × ℝ}
 
-/-- **Below the necks the pre-glued pair of pants is `u`.** At a point whose signed longitudinal
-coordinate on every end is at most `R - 1`, the pair of pants pre-glued at all three ends is
-`u`. -/
+/-- *Below the necks the pre-glued pair of pants is {lean}`u`.* At a point whose signed longitudinal
+coordinate on every end is at most $`R - 1`, the pair of pants pre-glued at all three ends is
+{lean}`u`. -/
 theorem preglueEnds_of_forall_le (h : ∀ q, (positiveEndCoord q z).1 ≤ R - 1) :
     preglueEnds x u v R z = u z := by
   rw [preglueEnds_def, preglueEnd_of_le (h inf), preglueEnd_of_le (h one),
     preglueEnd_of_le (h zero)]
 
-/-- Near a point of `S` whose signed longitudinal coordinate on every end is less than `R - 1`,
-the pair of pants pre-glued at all three ends agrees with `u`. -/
+/-- Near a point of $`S` whose signed longitudinal coordinate on every end is less than $`R - 1`,
+the pair of pants pre-glued at all three ends agrees with {lean}`u`. -/
 theorem preglueEnds_eventuallyEq_of_forall_lt (hz : z ∈ thricePuncturedSphereReal)
     (h : ∀ q, (positiveEndCoord q z).1 < R - 1) : preglueEnds x u v R =ᶠ[𝓝 z] u :=
   (preglueEnd_eventuallyEq_of_lt (ne_endCenter hz inf) (h inf)).trans
     ((preglueEnd_eventuallyEq_of_lt (ne_endCenter hz one) (h one)).trans
       (preglueEnd_eventuallyEq_of_lt (ne_endCenter hz zero) (h zero)))
 
-/-- **On an end the pre-glued pair of pants is pre-glued at that end only.** For `R > 1`, near a
-point of `S` with positive signed longitudinal coordinate on the end `q`, the pair of pants
-pre-glued at all three ends agrees with the pair of pants pre-glued at `q`. -/
+/-- *On an end the pre-glued pair of pants is pre-glued at that end only.* For $`R > 1`, near a
+point of $`S` with positive signed longitudinal coordinate on the end {lean}`q`, the pair of pants
+pre-glued at all three ends agrees with the pair of pants pre-glued at {lean}`q`. -/
 theorem preglueEnds_eventuallyEq_preglueEnd {q : Puncture} (hz : z ∈ thricePuncturedSphereReal)
     (hq : 0 < (positiveEndCoord q z).1) (hR : 1 < R) :
     preglueEnds x u v R =ᶠ[𝓝 z] preglueEnd q (x q) u (v q) R := by
@@ -160,17 +168,18 @@ theorem preglueEnds_eventuallyEq_preglueEnd {q : Puncture} (hz : z ∈ thricePun
       ((preglueEnd_eventuallyEq_of_ne (by decide) hz hq hR).trans
         (preglueEnd_eventuallyEq_of_ne (by decide) hz hq hR))
 
-/-- **On an end the pre-glued pair of pants is pre-glued at that end only.** For `R > 1`, at the
-image under the positive end chart of `q` of a point `(s, t)` with `s > 0`, the pair of pants
-pre-glued at all three ends is the pair of pants pre-glued at `q`. -/
+/-- *On an end the pre-glued pair of pants is pre-glued at that end only.* For $`R > 1`, at the
+image under the positive end chart of {lean}`q` of a point $`(s, t)` with $`s > 0`, the pair of
+pants pre-glued at all three ends is the pair of pants pre-glued at {lean}`q`. -/
 theorem preglueEnds_positiveEndChart {q : Puncture} {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) (hR : 1 < R) :
     preglueEnds x u v R (positiveEndChart q ζ) =
       preglueEnd q (x q) u (v q) R (positiveEndChart q ζ) :=
   (preglueEnds_eventuallyEq_preglueEnd (positiveEndChart_mem_thricePuncturedSphereReal hζ)
     (by rwa [fst_positiveEndCoord_positiveEndChart]) hR).eq_of_nhds
 
-/-- For `R > 1`, read in the positive end chart of `q`, the pair of pants pre-glued at all three
-ends agrees with the pair of pants pre-glued at `q` near every point `(s, t)` with `s > 0`. -/
+/-- For $`R > 1`, read in the positive end chart of {lean}`q`, the pair of pants pre-glued at all
+three ends agrees with the pair of pants pre-glued at {lean}`q` near every point $`(s, t)` with
+$`s > 0`. -/
 theorem preglueEnds_comp_positiveEndChart_eventuallyEq {q : Puncture} {ζ : ℝ × ℝ} (hζ : 0 < ζ.1)
     (hR : 1 < R) :
     preglueEnds x u v R ∘ positiveEndChart q =ᶠ[𝓝 ζ]
@@ -178,10 +187,10 @@ theorem preglueEnds_comp_positiveEndChart_eventuallyEq {q : Puncture} {ζ : ℝ 
   filter_upwards [(isOpen_lt continuous_const continuous_fst).mem_nhds hζ] with ζ' hζ'
   exact preglueEnds_positiveEndChart hζ' hR
 
-/-- **Beyond the necks the pre-glued pair of pants is the translated map.** For `R > 1`, if the
-loops `x q` and the maps `v q` have period one in `t`, then read in the positive end chart of `q`
-translated by `2R`, the pair of pants pre-glued at all three ends agrees with `v q` near every
-point `(s, t)` with `s > 1 - R`. -/
+/-- *Beyond the necks the pre-glued pair of pants is the translated map.* For $`R > 1`, if the loops
+{lean}`x q` and the maps {lean}`v q` have period one in $`t`, then read in the positive end chart of
+{lean}`q` translated by $`2R`, the pair of pants pre-glued at all three ends agrees with {lean}`v q`
+near every point $`(s, t)` with $`s > 1 - R`. -/
 theorem preglueEnds_comp_positiveEndChart_add_eventuallyEq (hxp : ∀ q, Periodic (x q) 1)
     (hvp : ∀ q s, Periodic (fun t ↦ v q (s, t)) 1) (hR : 1 < R) {q : Puncture} {y : ℝ × ℝ}
     (hy : 1 - R < y.1) :
@@ -197,9 +206,9 @@ theorem preglueEnds_comp_positiveEndChart_add_eventuallyEq (hxp : ∀ q, Periodi
   filter_upwards [ht.eventually h₁] with y' hy'
   simpa only [Function.comp_apply, add_sub_cancel_right] using hy'
 
-/-- **The pre-glued pair of pants is smooth.** For `R ≥ 1`, if `u` is `Cⁿ` on `S` and the loops
-`x q` and the maps `v q` are `Cⁿ` and of period one in `t`, the pair of pants pre-glued at all
-three ends is `Cⁿ` on `S`. -/
+/-- *The pre-glued pair of pants is smooth.* For $`R \ge 1`, if {lean}`u` is $`C^n` on $`S` and the
+loops $`x(q)` and the maps $`v(q)` are $`C^n` and of period one in $`t`, the pair of pants pre-glued
+at all three ends is $`C^n` on $`S`. -/
 theorem contDiffOn_preglueEnds {n : ℕ∞} (hx : ∀ q, ContDiff ℝ n (x q))
     (hxp : ∀ q, Periodic (x q) 1) (hu : ContDiffOn ℝ n u thricePuncturedSphereReal)
     (hv : ∀ q, ContDiff ℝ n (v q)) (hvp : ∀ q s, Periodic (fun t ↦ v q (s, t)) 1) (hR : 1 ≤ R) :
@@ -217,10 +226,11 @@ open Floer Puncture
 variable [FiniteDimensional ℝ V] {H : Puncture → ℝ → V → ℝ} {x : Puncture → ℝ → V}
   {u : ℝ × ℝ → V} {v : Puncture → ℝ × ℝ → V} {R : ℝ}
 
-/-- **Below the necks the capped pre-gluing error vanishes.** At a point `z` of `S` whose signed
-longitudinal coordinate on every end is less than `R - 1`, the pair of pants pre-glued at all
-three ends is `u` near `z`, the capped datum with neck length `2R - 4` is the pair-of-pants datum
-and the structure is `J_p`; so the capped Floer operator of the pre-glued map vanishes at `z`. -/
+/-- *Below the necks the capped pre-gluing error vanishes.* At a point {lean}`z` of $`S` whose
+signed longitudinal coordinate on every end is less than $`R - 1`, the pair of pants pre-glued at
+all three ends is {lean}`u` near {lean}`z`, the capped datum with neck length $`2R - 4` is the
+pair-of-pants datum and the structure is $`J_p`; so the capped Floer operator of the pre-glued map
+vanishes at {lean}`z`. -/
 private theorem floerOperator_preglueEnds_eq_zero_of_forall_lt (ω : SymplecticForm V)
     {J Jp : ℝ × ℝ → V → AlmostComplexStructure V}
     (hJp : ∀ z, (∀ q, (positiveEndCoord q z).1 ≤ 2 * R - 2) → J z = Jp z)
@@ -252,13 +262,13 @@ private theorem floerOperator_preglueEnds_eq_zero_of_forall_lt (ω : SymplecticF
         simp only [cappedPerturbation_eq_smul_pairOfPantsPerturbation hle, one_smul])]
   exact (ω.floerOperator_eq_zero_iff _ _ _ u z).1 (huF z hz)
 
-/-- **Beyond the necks the capped pre-gluing error vanishes.** At a point `z` of `S` with signed
-longitudinal coordinate `s_q > R + 1` on the end `q`, the pair of pants pre-glued at all three ends
-is near `z` the translate `v_q(s - 2R, t)` read through the positive end chart of `q`. Translated by
-`2R`, that chart turns the capped datum with neck length `2R - 4` into the datum of the negative
-PSS plane with Hamiltonian `H'_q` in its end coordinates, and the structure into `J_v q`; so the
-capped Floer operator of the pre-glued map vanishes at `z` when `v_q` solves the Floer equation of
-the plane. -/
+/-- *Beyond the necks the capped pre-gluing error vanishes.* At a point {lean}`z` of $`S` with
+signed longitudinal coordinate $`s_q > R + 1` on the end {lean}`q`, the pair of pants pre-glued at
+all three ends is near {lean}`z` the translate $`v_q(s - 2R, t)` read through the positive end chart
+of {lean}`q`. Translated by $`2R`, that chart turns the capped datum with neck length $`2R - 4` into
+the datum of the negative PSS plane with Hamiltonian $`H'_q` in its end coordinates, and the
+structure into $`J_v q`; so the capped Floer operator of the pre-glued map vanishes at {lean}`z`
+when $`v_q` solves the Floer equation of the plane. -/
 private theorem floerOperator_preglueEnds_eq_zero_of_add_one_lt (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -297,11 +307,12 @@ private theorem floerOperator_preglueEnds_eq_zero_of_add_one_lt (ω : Symplectic
       exact ((contDiffOn_preglueEnds hx hxp hu hv hvp hR.le).contDiffAt
         (isOpen_thricePuncturedSphereReal.mem_nhds hz)).differentiableAt one_ne_zero) hplane
 
-/-- **On the necks the capped Floer operator is the scaled end error.** At a point `ζ` of the neck
-`max T 2 ≤ s ≤ 2R - 2` of the end `q`, the capped datum with neck length `2R - 4` is the
-cylindrical datum `H'_q(t) dt` of the end and the structure is `J_e q (t)`, so the conformal scale
-`λ` of `φ'_q` times the capped Floer operator of the pre-glued map at `φ'_q ζ` is the scaled end
-error of the cylindrical Floer operator along `w_R ∘ φ'_q` at `ζ`. -/
+/-- *On the necks the capped Floer operator is the scaled end error.* At a point {lean}`ζ` of the
+neck $`\max T 2 \le s \le 2R - 2` of the end {lean}`q`, the capped datum with neck length $`2R - 4`
+is the cylindrical datum $`H'_q(t) dt` of the end and the structure is $`J_e q (t)`, so the
+conformal scale $`\lambda` of $`\varphi'_q` times the capped Floer operator of the pre-glued map at
+$`\varphi'_q \zeta` is the scaled end error of the cylindrical Floer operator along
+$`w_R \circ \varphi'_q` at {lean}`ζ`. -/
 private theorem positiveEndChartScale_smul_floerOperator_preglueEnds (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q)))
     {J Jp : ℝ × ℝ → V → AlmostComplexStructure V} {Je : Puncture → ℝ → V → AlmostComplexStructure V}
@@ -347,9 +358,9 @@ private theorem positiveEndChartScale_smul_floerOperator_preglueEnds (ω : Sympl
   rw [stdComplexLineReal_eq, hJζ] at h
   exact positiveEndChartScale_smul_eq_scaledEndError ω q h
 
-/-- Beyond the height `max T 2` of its end, `v_q` read backwards solves the Floer equation of the
-end: below the height `-max T 2` the plane datum is `H'_q(t) dt` and the plane structure is
-`J_e q (t)`. -/
+/-- Beyond the height {lean}`max T 2` of its end, $`v_q` read backwards solves the Floer equation of
+the end: below the height {lean}`-max T 2` the plane datum is $`H'_q(t) dt` and the plane structure
+is $`J_e q (t)`. -/
 private theorem floerOperator_plane_eq_zero_of_lt (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     {Jv : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V} {T : ℝ}
@@ -369,11 +380,12 @@ private theorem floerOperator_plane_eq_zero_of_lt (ω : SymplecticForm V)
     PSSPlane.endComponent_I (periodic_positiveEndHamiltonian (hH q))] at h
   simpa only [floerOperator_def, hβ, one_mul] using h
 
-/-- **The capped pre-gluing error, read in the band coordinates of the three ends.** For
-`R ≥ max T 2 + 2`, at every point of `S` the capped Floer operator of the pre-glued map `w_R` is the
-sum over the ends `q` of `λ⁻¹ 1_N Φ_q` read in the band coordinates of `q`, where
-`N = [R - 1, R + 1] × [0, 1]` is the neck and `Φ_q` is the scaled end error of the cylindrical
-Floer operator along `w_R ∘ φ'_q`. At most one of the terms is nonzero. -/
+/-- *The capped pre-gluing error, read in the band coordinates of the three ends.* For
+{lean}`R ≥ max T 2 + 2`, at every point of $`S` the capped Floer operator of the pre-glued map
+$`w_R` is the sum over the ends $`q` of $`\lambda^{-1} 1_N \Phi_q` read in the band coordinates of
+$`q`, where $`N = [R - 1, R + 1] \times [0, 1]` is the neck and $`\Phi_q` is the scaled end error of
+the cylindrical Floer operator along $`w_R \circ \varphi'_q`. At most one of the terms is nonzero.
+-/
 private theorem floerOperator_preglueEnds_eq_sum (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q)))
     {J Jp : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -437,12 +449,12 @@ private theorem floerOperator_preglueEnds_eq_sum (ω : SymplecticForm V)
       exact hN q ⟨⟨by rw [hfst]; exact hlt, by rw [hfst]; exact hbig q⟩,
         Ico_subset_Icc_self (endBandCoord_mem q z).2⟩
 
-/-- **The pre-gluing error on the neck of one end.** If `u ∘ φ'_q` and the map `v_q` converge to
-the orbit `x_q` exponentially and solve, beyond the height `max T 2` of the end, the Floer equation
-of the end, as the end of a Floer pair of pants and the end of a negative PSS plane do, then for
-every large `R` the cylindrical Floer operator of the end along the pair of pants pre-glued at `q`,
-read in the positive end chart, is at most `C' e^{-κ R}` on the neck
-`(max T 2, 2R - max T 2) × [0, 1]`. -/
+/-- *The pre-gluing error on the neck of one end.* If $`u \circ \varphi'_q` and the map $`v_q`
+converge to the orbit $`x_q` exponentially and solve, beyond the height {lean}`max T 2` of the end,
+the Floer equation of the end, as the end of a Floer pair of pants and the end of a negative PSS
+plane do, then for every large $`R` the cylindrical Floer operator of the end along the pair of
+pants pre-glued at {lean}`q`, read in the positive end chart, is at most $`C' e^{-\kappa R}` on the
+neck $`(\max T 2, 2R - \max T 2) \times [0, 1]`. -/
 private theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_plane
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q)))
     {Jp : ℝ × ℝ → V → AlmostComplexStructure V} {q : Puncture}
@@ -488,11 +500,11 @@ private theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_plane
     (fun y hy ↦ floerOperator_plane_eq_zero_of_lt ω hH hJve hvF hy.1)
   exact ⟨C', hC'.mono fun R hR ζ hζ ↦ hR ζ ⟨⟨hζ.1.1, by linarith [hζ.1.2]⟩, hζ.2⟩⟩
 
-/-- **The scaled end error on a neck is bounded.** On the neck `N = [R - 1, R + 1] × [0, 1]` of the
-end `q`, with `R ≥ T + 2` and `T ≥ 2`, the scaled end error of the pair of pants pre-glued at all
-three ends is at most `(1 + M) c` when the cylindrical Floer operator of the end along the pair of
-pants pre-glued at `q` is at most `c` on the neck `(T, 2R - T) × [0, 1]` and the end structures
-along it are at most `M` on `N`. -/
+/-- *The scaled end error on a neck is bounded.* On the neck $`N = [R - 1, R + 1] \times [0, 1]` of
+the end {lean}`q`, with $`R \ge T + 2` and $`T \ge 2`, the scaled end error of the pair of pants
+pre-glued at all three ends is at most {lean}`(1 + M) * c` when the cylindrical Floer operator of
+the end along the pair of pants pre-glued at {lean}`q` is at most {lean}`c` on the neck
+$`(T, 2R - T) \times [0, 1]` and the end structures along it are at most {lean}`M` on $`N`. -/
 private theorem norm_scaledEndError_preglueEnds_le (ω : SymplecticForm V)
     {Je : ℝ → V → V →L[ℝ] V} {q : Puncture} {T c M : ℝ} (hT : 2 ≤ T) (hRT : T + 2 ≤ R)
     (hc : ∀ ζ ∈ Ioo T (2 * R - T) ×ˢ Icc (0 : ℝ) 1,
@@ -518,20 +530,22 @@ private theorem norm_scaledEndError_preglueEnds_le (ω : SymplecticForm V)
     exact mul_le_mul_of_nonneg_left (hc ζ ⟨⟨by linarith [hζ.1.1], by linarith [hζ.1.2]⟩, hζ.2⟩)
       (by positivity)
 
-/-- **The capped pre-gluing error in `L²`.** Let `u` be `C¹` on `S = ℂ ∖ {0, 1}` and solve there
-the Floer equation of the pair-of-pants perturbation of `C²` Hamiltonians `H_q` of period one, for
-structures `J_p`, and for each end `q` let `v_q` be `C¹`, of period one in `t`, and solve on the
-whole plane of end coordinates the Floer equation of the negative PSS plane with the end
-Hamiltonian `H'_q` (`TauCeti.Floer.positiveEndHamiltonian`), for structures `J_v q`. Let `J_p`
-beyond the height `T` of the end `q`, read in its positive end chart, and `J_v q` below the
-height `-T` be a continuous family `J_e q (t)`, and let `x_q` be an orbit of `H'_q` of period one.
-Suppose that `u ∘ φ'_q` converges to `x_q` in `C¹` at the exponential rate `κ > 0` as `s → ∞`,
-and `v_q` as `s → -∞`. Let `J_R` be structures on the sphere which are `J_p` where every signed
-longitudinal coordinate is at most `2R - 2`, and `J_v q` read through the positive end chart of `q`
-translated by `2R`, as the structures of the capped comparison family are. Then for every large `R`
-the Floer operator of the capped perturbation with neck length `2R - 4` and the structures `J_R`,
-applied to the pair of pants pre-glued at all three ends `w_R = preglueEnds x u v R`, lies in
-`L²(S)` and has `L²` norm at most `C' e^{-κ R}`. -/
+/-- *The capped pre-gluing error in $`L^2`.* Let {lean}`u` be $`C^1` on
+$`S = \mathbb{C} \setminus \{0, 1\}` and solve there the Floer equation of the pair-of-pants
+perturbation of $`C^2` Hamiltonians $`H_q` of period one, for structures $`J_p`, and for each end
+$`q` let $`v_q` be $`C^1`, of period one in $`t`, and solve on the whole plane of end coordinates
+the Floer equation of the negative PSS plane with the end Hamiltonian $`H'_q`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), for structures $`J_v q`. Let $`J_p` beyond the
+height {lean}`T` of the end $`q`, read in its positive end chart, and $`J_v q` below the height
+$`-T` be a continuous family $`J_e q (t)`, and let $`x_q` be an orbit of $`H'_q` of period one.
+Suppose that $`u \circ \varphi'_q` converges to $`x_q` in $`C^1` at the exponential rate
+$`\kappa > 0` as $`s \to \infty`, and $`v_q` as $`s \to -\infty`. Let $`J_R` be structures on the
+sphere which are $`J_p` where every signed longitudinal coordinate is at most $`2R - 2`, and
+$`J_v q` read through the positive end chart of $`q` translated by $`2R`, as the structures of the
+capped comparison family are. Then for every large $`R` the Floer operator of the capped
+perturbation with neck length $`2R - 4` and the structures $`J_R`, applied to the pair of pants
+pre-glued at all three ends $`w_R = \operatorname{preglueEnds}(x, u, v, R)`, lies in $`L^2(S)` and
+has $`L^2` norm at most $`C' e^{-\kappa R}`. -/
 theorem exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnds_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q)))
     {J : ℝ → ℝ × ℝ → V → AlmostComplexStructure V} {Jp : ℝ × ℝ → V → AlmostComplexStructure V}

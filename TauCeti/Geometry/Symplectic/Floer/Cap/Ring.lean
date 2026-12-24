@@ -8,68 +8,76 @@ module
 public import TauCeti.Algebra.Homology.SquareZero.CohomologyRing
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Unit
 import TauCeti.Geometry.Symplectic.Floer.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology ring of class-indexed counts
 
-Fix finitely many orbits with capped generators `P` and reference caps `r`, actions `F` and
-gradings `μ` obeying the recapping laws, and let every count be recorded by a generating series
-in a common class group `G` mapping to the period group by an area-preserving homomorphism `q`,
-as in `TauCeti.Geometry.Symplectic.Floer.Cap.Product`. On the completed capped module, graded by
-the cochain degree `n - μ`, take
+Fix finitely many orbits with capped generators $`P` and reference caps $`r`, actions $`F` and
+gradings $`\mu` obeying the recapping laws, and let every count be recorded by a generating series
+in a common class group $`G` mapping to the period group by an area-preserving homomorphism $`q`, as
+in {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product`. On the completed capped module, graded
+by the cochain degree $`n - \mu`, take
 
-* the differential `d`, the ground-ring linear map of the counts `D` of rigid Floer cylinders;
-* the product `⋆`, the ground-ring bilinear map of the counts `Q` of rigid pairs of pants whose
-  three ends all lie in this complex, as for the product of a fixed Hamiltonian;
-* the unit `e`, the combination of the counts `E` of rigid PSS planes constrained by the
+* the differential $`d`, the ground-ring linear map of the counts $`D` of rigid Floer cylinders;
+* the product $`\star`, the ground-ring bilinear map of the counts $`Q` of rigid pairs of pants
+  whose three ends all lie in this complex, as for the product of a fixed Hamiltonian;
+* the unit $`e`, the combination of the counts $`E` of rigid PSS planes constrained by the
   fundamental cycle.
 
-The files `Cap/Product.lean` and `Cap/Unit.lean` derive the laws of `⋆` up to coboundaries from
-the identities given by the ends of one-dimensional moduli spaces, for products between possibly
-different complexes. This file applies them to a single complex, with each homotopy only
+The files {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product` and
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Unit` derive the laws of $`\star` up to coboundaries
+from the identities given by the ends of one-dimensional moduli spaces, for products between
+possibly different complexes. This file applies them to a single complex, with each homotopy only
 required to exist as a family of counts of the right index:
 
 * associativity, from the family of four-punctured spheres between the two broken triple products
-  (`TauCeti.Floer.kernelProduct_kernelProduct_coefficientComparison_sub_mem_coboundaries`);
-* graded commutativity, from the input-exchange family between `Q` and `Q` with its inputs
+  ({forward}`TauCeti.Floer.kernelProduct_kernelProduct_coefficientComparison_sub_mem_coboundaries`);
+* graded commutativity, from the input-exchange family between $`Q` and $`Q` with its inputs
   exchanged
-  (`kernelProduct_sub_negOnePowCast_smul_kernelProduct_coefficientComparison_mem_coboundaries`);
+  ({forward (full := TauCeti.Floer.kernelProduct_sub_negOnePowCast_smul_kernelProduct_coefficientComparison_mem_coboundaries)}`kernelProduct_sub_negOnePowCast_smul_kernelProduct_coefficientComparison_mem_coboundaries`);
 * the unit laws, from gluing a PSS plane into either input
-  (`TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_right` and
-  `TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_left`).
+  ({name}`TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_right` and
+  {name}`TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_left`).
 
 Together with the index conditions of rigid moduli spaces
-(`TauCeti.Floer.kernelProduct_coefficientComparison_mem_cochain_gradeBy`), the Leibniz identity
-(`TauCeti.Floer.kernelMap_kernelProduct_coefficientComparison_self_eq_add`) and the closedness
-of the fundamental cycle (`TauCeti.Floer.coordinates_symm_coefficientComparison_mem_cocycles_zero`),
-these make the degree-wise cohomology of `d` a graded ring with unit the class of `e`
-(`TauCeti.Floer.cohomologyGRingOfCounts`), through `LinearMap.cohomologyGRing`, and a graded
-algebra over the ground ring (`TauCeti.Floer.cohomologyGAlgebraOfCounts`). So `⨁ k, H^k` is an
-algebra in which `of i [a] * of j [b] = of (i + j) [a ⋆ b]`
-(`TauCeti.Floer.cohomologyGRingOfCounts_of_mk_mul_of_mk`) and `1 = of 0 [e]`
-(`TauCeti.Floer.cohomologyGRingOfCounts_one`), although the chain-level product need not be
-associative or unital. It is graded commutative when the input-exchange family exists
-(`TauCeti.Floer.cohomologyGRingOfCounts_of_mul_of_comm`).
+({forward}`TauCeti.Floer.kernelProduct_coefficientComparison_mem_cochain_gradeBy`), the Leibniz
+identity ({forward}`TauCeti.Floer.kernelMap_kernelProduct_coefficientComparison_self_eq_add`) and
+the closedness of the fundamental cycle
+({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_mem_cocycles_zero`), these make the
+degree-wise cohomology of $`d` a graded ring with unit the class of $`e`
+({forward}`TauCeti.Floer.cohomologyGRingOfCounts`), through {name}`LinearMap.cohomologyGRing`, and a
+graded algebra over the ground ring ({forward}`TauCeti.Floer.cohomologyGAlgebraOfCounts`). So
+$`\bigoplus k, H^k` is an algebra in which
+$`\operatorname{of}(i, [a]) \cdot \operatorname{of}(j, [b]) = \operatorname{of}(i + j, [a \star b])`
+({forward}`TauCeti.Floer.cohomologyGRingOfCounts_of_mk_mul_of_mk`) and
+$`1 = \operatorname{of}(0, [e])` ({forward}`TauCeti.Floer.cohomologyGRingOfCounts_one`), although
+the chain-level product need not be associative or unital. It is graded commutative when the
+input-exchange family exists ({forward}`TauCeti.Floer.cohomologyGRingOfCounts_of_mul_of_comm`).
 
-The ring does not depend on the auxiliary data of the product. Two choices of perturbation data
-and almost complex structures with the same end data have the same cylinder counts `D`, and a
-one-parameter family of such data with fixed ends joining them has rigid members, counted by `K`,
+The ring does not depend on the auxiliary data of the product. Two choices of perturbation data and
+almost complex structures with the same end data have the same cylinder counts $`D`, and a
+one-parameter family of such data with fixed ends joining them has rigid members, counted by $`K`,
 whose one-dimensional moduli spaces end at the two products and at the breaking of a Floer cylinder
-at one of the three ends. If the counts satisfy the resulting identity, then the two products
-differ by a coboundary on cocycles
-(`TauCeti.Floer.kernelProduct_sub_kernelProduct_coefficientComparison_mem_coboundaries`), so the
-two choices give the same graded ring (`TauCeti.Floer.cohomologyGRingOfCounts_eq_of_homotopy`). In
-particular their units, the classes of the two PSS cycles, agree
-(`TauCeti.Floer.coordinates_symm_coefficientComparison_sub_mem_coboundaries_zero`), with no family
-of PSS planes joining them.
+at one of the three ends. If the counts satisfy the resulting identity, then the two products differ
+by a coboundary on cocycles
+({forward}`TauCeti.Floer.kernelProduct_sub_kernelProduct_coefficientComparison_mem_coboundaries`),
+so the two choices give the same graded ring
+({forward}`TauCeti.Floer.cohomologyGRingOfCounts_eq_of_homotopy`). In particular their units, the
+classes of the two PSS cycles, agree
+({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_sub_mem_coboundaries_zero`), with no
+family of PSS planes joining them.
 
-Between two such complexes, counts `Φ` and `Ψ` of rigid maps in the two directions which are chain
-maps, are homotopy inverse to each other and make `Φ (a ⋆ b) - Φ a ⋆' Φ b` a coboundary on cocycles
-induce an isomorphism of algebras over the ground ring (`TauCeti.Floer.algEquivOfCounts`), sending
-the class of `a` to that of `Φ a` (`TauCeti.Floer.algEquivOfCounts_of_mk`), with inverse induced by
-`Ψ` (`TauCeti.Floer.algEquivOfCounts_symm_of_mk`). Continuation maps and PSS maps are instances,
-with multiplicativity supplied by the continuation family of pairs of pants and by the comparison
-family respectively.
+Between two such complexes, counts $`\Phi` and $`\Psi` of rigid maps in the two directions which are
+chain maps, are homotopy inverse to each other and make $`\Phi(a \star b) - \Phi(a) \star' \Phi(b)`
+a coboundary on cocycles induce an isomorphism of algebras over the ground ring
+({forward}`TauCeti.Floer.algEquivOfCounts`), sending the class of $`a` to that of $`\Phi a`
+({forward}`TauCeti.Floer.algEquivOfCounts_of_mk`), with inverse induced by $`\Psi`
+({forward}`TauCeti.Floer.algEquivOfCounts_symm_of_mk`). Continuation maps and PSS maps are
+instances, with multiplicativity supplied by the continuation family of pairs of pants and by the
+comparison family respectively.
 
 The construction applies to any capped complex with class-indexed product counts, for instance to
 capped Morse generators with the counts of the Morse quantum product. The energy, compactness,
@@ -79,10 +87,10 @@ moduli space, orientation or count is constructed here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich, 1995, for the associativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on the pair-of-pants product.
 -/
 
@@ -116,13 +124,13 @@ section Laws
 
 include hμ
 
-/-- **Associativity of class-indexed counts on a complex, on cocycles.** Let `⋆` be the
-ground-ring bilinear map of the counts `Q` of rigid pairs of pants with all three ends in the same
-complex. If some family `K` of counts of rigid members of the one-parameter family of
-four-punctured spheres, which lowers the cochain degree by one, satisfies the associativity
-identity of `TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add` with
-`Q` for all four products, then `(a ⋆ b) ⋆ c - a ⋆ (b ⋆ c)` is a coboundary of the cylinder
-differential for all cocycles `a`, `b`, `c`. -/
+/-- *Associativity of class-indexed counts on a complex, on cocycles.* Let $`\star` be the
+ground-ring bilinear map of the counts {lean}`Q` of rigid pairs of pants with all three ends in the
+same complex. If some family $`K` of counts of rigid members of the one-parameter family of
+four-punctured spheres, which lowers the cochain degree by one, satisfies the associativity identity
+of {name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add` with
+{lean}`Q` for all four products, then $`(a \star b) \star c - a \star (b \star c)` is a coboundary
+of the cylinder differential for all cocycles {lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem kernelProduct_kernelProduct_coefficientComparison_sub_mem_coboundaries
     (hassoc : ∃ K : ι → ι → ι → ι → NovikovSeries R G ωG,
       (∀ i j k l, ∀ A ∈ (K i j k l).support,
@@ -149,13 +157,14 @@ theorem kernelProduct_kernelProduct_coefficientComparison_sub_mem_coboundaries
     novikovProductOfMatrix_coefficientComparison_assoc_sub_mem_coboundaries r r r q hq r r r hF hF
       hF hF hμ hμ hF hF hμ hμ Q Q Q Q K D D D D n hδ hδ hδ hδ hK hA ha hb hc
 
-/-- **Graded commutativity of class-indexed counts on a complex, on cocycles.** Let `⋆` be the
-ground-ring bilinear map of the counts `Q` of rigid pairs of pants with all three ends in the same
-complex. If some family `K` of counts of rigid members of the input-exchange family, which lowers
-the cochain degree by one, satisfies the identity of
-`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison`
-between `Q` and `Q` with its two inputs exchanged, then `a ⋆ b - (-1)^(e f) b ⋆ a` is a coboundary
-of the cylinder differential for all cocycles `a` and `b` of cochain degrees `e` and `f`. -/
+/-- *Graded commutativity of class-indexed counts on a complex, on cocycles.* Let $`\star` be the
+ground-ring bilinear map of the counts {lean}`Q` of rigid pairs of pants with all three ends in the
+same complex. If some family $`K` of counts of rigid members of the input-exchange family, which
+lowers the cochain degree by one, satisfies the identity of
+{name}`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison`
+between {lean}`Q` and {lean}`Q` with its two inputs exchanged, then
+$`a \star b - (-1)^{e f} b \star a` is a coboundary of the cylinder differential for all cocycles
+{lean}`a` and {lean}`b` of cochain degrees {lean}`e` and {lean}`f`. -/
 theorem kernelProduct_sub_negOnePowCast_smul_kernelProduct_coefficientComparison_mem_coboundaries
     (hcomm : ∃ K : ι → ι → ι → NovikovSeries R G ωG,
       (∀ i j k, ∀ A ∈ (K i j k).support,
@@ -177,16 +186,17 @@ theorem kernelProduct_sub_negOnePowCast_smul_kernelProduct_coefficientComparison
     novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries r r r q
       hq hF hF hF hμ hμ Q Q K D D D n hμ hK hC hδ hδ hδ ha hb
 
-/-- **Independence of class-indexed counts from the auxiliary data, on cocycles.** Let `⋆` and
-`⋆'` be the ground-ring bilinear maps of the counts `Q` and `Q'` of rigid pairs of pants with all
-three ends in the same complex, for two choices of perturbation data and almost complex structures
-with the same end data. If some family `K` of counts of rigid members of a one-parameter family of
-such data with fixed ends, which lowers the cochain degree by one, satisfies the identity
+/-- *Independence of class-indexed counts from the auxiliary data, on cocycles.* Let $`\star` and
+$`\star'` be the ground-ring bilinear maps of the counts {lean}`Q` and {lean}`Q'` of rigid pairs of
+pants with all three ends in the same complex, for two choices of perturbation data and almost
+complex structures with the same end data. If some family $`K` of counts of rigid members of a
+one-parameter family of such data with fixed ends, which lowers the cochain degree by one, satisfies
+the identity
 
-`Qᵢⱼₗ - Q'ᵢⱼₗ = ∑ₖ Kᵢⱼₖ Dₖₗ + ∑ₖ Dᵢₖ Kₖⱼₗ + (-1)^(n - μ(r i)) ∑ₖ Dⱼₖ Kᵢₖₗ`
+$`Q_{ijl} - Q'_{ijl} = \sum_k K_{ijk} D_{kl} + \sum_k D_{ik} K_{kjl} + (-1)^{n - \mu(r(i))} \sum_k D_{jk} K_{ikl}`
 
-given by the ends of its one-dimensional moduli spaces, then `a ⋆ b - a ⋆' b` is a coboundary of
-the cylinder differential for all cocycles `a` and `b`. -/
+given by the ends of its one-dimensional moduli spaces, then $`a \star b - a \star' b` is a
+coboundary of the cylinder differential for all cocycles {lean}`a` and {lean}`b`. -/
 theorem kernelProduct_sub_kernelProduct_coefficientComparison_mem_coboundaries
     (Q' : ι → ι → ι → NovikovSeries R G ωG) {CQ' : ℝ}
     (hnQ' : ∀ p₁ p₂ p₀,
@@ -235,9 +245,9 @@ variable
 
 omit [Fintype ι] in
 include hμ hQ in
-/-- **The degree of the product of class-indexed counts on a complex.** If the counts `Q` of rigid
-pairs of pants with all three ends in the same complex satisfy the index condition `hQ`, then their
-ground-ring bilinear map adds cochain degrees `n - μ`. -/
+/-- *The degree of the product of class-indexed counts on a complex.* If the counts {lean}`Q` of
+rigid pairs of pants with all three ends in the same complex satisfy the index condition {lean}`hQ`,
+then their ground-ring bilinear map adds cochain degrees $`n - \mu`. -/
 theorem kernelProduct_coefficientComparison_mem_cochain_gradeBy [Finite ι] {i j : ℤ}
     {a b : NovikovModule R F} (ha : a ∈ gradeBy R F (fun p => n - μ p) i)
     (hb : b ∈ gradeBy R F (fun p => n - μ p) j) :
@@ -247,10 +257,11 @@ theorem kernelProduct_coefficientComparison_mem_cochain_gradeBy [Finite ι] {i j
     (grading_eq_of_kernelOfMatrix_coefficientComparison_ne_zero r r r q hq hμ hμ hμ hQ) ha hb
 
 include hμ hL in
-/-- **The Leibniz rule for class-indexed counts on a complex.** This is
-`TauCeti.Floer.kernelMap_kernelProduct_coefficientComparison_eq_add` when all three ends of the
-pairs of pants lie in the same complex: if the counts satisfy the Leibniz identity `hL`, then
-`d (a ⋆ b) = d a ⋆ b + (-1)^e a ⋆ d b` for `a` of cochain degree `e`. -/
+/-- *The Leibniz rule for class-indexed counts on a complex.* This is
+{name}`TauCeti.Floer.kernelMap_kernelProduct_coefficientComparison_eq_add` when all three ends of
+the pairs of pants lie in the same complex: if the counts satisfy the Leibniz identity {lean}`hL`,
+then $`d(a \star b) = d(a) \star b + (-1)^e a \star d(b)` for {lean}`a` of cochain degree {lean}`e`.
+-/
 theorem kernelMap_kernelProduct_coefficientComparison_self_eq_add {e : ℤ}
     {a : NovikovModule R F} (ha : a ∈ gradeBy R F (fun p => n - μ p) e) (b : NovikovModule R F) :
     kernelMap hδ (mapKernelOfMatrix_mem hF r r _)
@@ -263,9 +274,9 @@ theorem kernelMap_kernelProduct_coefficientComparison_self_eq_add {e : ℤ}
     hnQ ha b
 
 include hμ hE hED in
-/-- **The unit cocycle of class-indexed counts.** If the counts `E` of rigid PSS planes
-constrained by the fundamental cycle satisfy the index condition `hE` and the closedness
-`∑ᵢ Eᵢ Dᵢₗ = 0`, then their combination is a cocycle of cochain degree zero. -/
+/-- *The unit cocycle of class-indexed counts.* If the counts {lean}`E` of rigid PSS planes
+constrained by the fundamental cycle satisfy the index condition {lean}`hE` and the closedness
+$`\sum_i E_i D_{il} = 0`, then their combination is a cocycle of cochain degree zero. -/
 theorem coordinates_symm_coefficientComparison_mem_cocycles_zero :
     ((coordinates hF r).symm fun i => coefficientComparison q hq (E i)) ∈
       (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cocycles
@@ -290,16 +301,16 @@ variable [DecidableEq ι]
         negOnePowCast R (n - μ ⟨i, r i⟩) • ∑ m, D j m * K i m k l +
         negOnePowCast R (n - μ ⟨i, r i⟩ + (n - μ ⟨j, r j⟩)) • ∑ m, D k m * K i j m l)
 
-/-- **The cohomology ring of class-indexed counts.** Let `d` be the ground-ring linear map of the
-counts `D` of rigid Floer cylinders, `⋆` the ground-ring bilinear map of the counts `Q` of rigid
-pairs of pants with all three ends in the same complex, and `e` the combination of the counts `E`
-of rigid PSS planes, on the completed capped module graded by the cochain degree `n - μ`. Suppose
-that the counts satisfy the index conditions of rigid moduli spaces, the Leibniz identity `hL` and
-the closedness `∑ᵢ Eᵢ Dᵢₗ = 0` of the fundamental cycle, and that families of counts lowering the
-cochain degree by one give the unit homotopies `hone_mul` (a plane glued into the first input) and
-`hmul_one` (into the second) and the associativity homotopy `hassoc` of the four-punctured sphere.
-Then the degree-wise cohomology of `d` is a graded ring, with product induced by `⋆` and unit the
-class of `e`. -/
+/-- *The cohomology ring of class-indexed counts.* Let $`d` be the ground-ring linear map of the
+counts {lean}`D` of rigid Floer cylinders, $`\star` the ground-ring bilinear map of the counts
+{lean}`Q` of rigid pairs of pants with all three ends in the same complex, and $`e` the combination
+of the counts {lean}`E` of rigid PSS planes, on the completed capped module graded by the cochain
+degree $`n - \mu`. Suppose that the counts satisfy the index conditions of rigid moduli spaces, the
+Leibniz identity {lean}`hL` and the closedness $`\sum_i E_i D_{il} = 0` of the fundamental cycle,
+and that families of counts lowering the cochain degree by one give the unit homotopies
+{lean}`hone_mul` (a plane glued into the first input) and {lean}`hmul_one` (into the second) and the
+associativity homotopy {lean}`hassoc` of the four-punctured sphere. Then the degree-wise cohomology
+of $`d` is a graded ring, with product induced by $`\star` and unit the class of $`e`. -/
 abbrev cohomologyGRingOfCounts :
     DirectSum.GRing fun k => (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cohomology
       (gradeBy R F fun p => n - μ p) k :=
@@ -315,7 +326,7 @@ abbrev cohomologyGRingOfCounts :
       hnQ hassoc)
 
 /-- In the cohomology ring of class-indexed counts, the product of the classes of two cocycles
-`a` and `b` is the class of `a ⋆ b`. -/
+{lean}`a` and {lean}`b` is the class of $`a \star b`. -/
 theorem cohomologyGRingOfCounts_of_mk_mul_of_mk {i j : ℤ}
     (a : (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cocycles
       (gradeBy R F fun p => n - μ p) i)
@@ -366,9 +377,10 @@ theorem cohomologyGRingOfCounts_one :
     (kernelProduct_kernelProduct_coefficientComparison_sub_mem_coboundaries q hq r hF hμ n D hδ Q
       hnQ hassoc)
 
-/-- **The cohomology algebra of class-indexed counts.** The graded ring
-`TauCeti.Floer.cohomologyGRingOfCounts` is a graded algebra over the ground ring, with structure
-map `x ↦ x • [e]` into degree zero, so that `⨁ k, H^k` is an algebra over the ground ring. -/
+/-- *The cohomology algebra of class-indexed counts.* The graded ring
+{name}`TauCeti.Floer.cohomologyGRingOfCounts` is a graded algebra over the ground ring, with
+structure map $`x \mapsto x \cdot [e]` into degree zero, so that $`\bigoplus k, H^k` is an algebra
+over the ground ring. -/
 abbrev cohomologyGAlgebraOfCounts :
     @DirectSum.GAlgebra ℤ R (fun k => (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cohomology
       (gradeBy R F fun p => n - μ p) k) _ _ _ _
@@ -385,11 +397,11 @@ abbrev cohomologyGAlgebraOfCounts :
     (kernelProduct_kernelProduct_coefficientComparison_sub_mem_coboundaries q hq r hF hμ n D hδ Q
       hnQ hassoc)
 
-/-- **Graded commutativity of the cohomology ring of class-indexed counts.** If, in addition to
-the hypotheses of `TauCeti.Floer.cohomologyGRingOfCounts`, some family `K` of counts of rigid
+/-- *Graded commutativity of the cohomology ring of class-indexed counts.* If, in addition to the
+hypotheses of {name}`TauCeti.Floer.cohomologyGRingOfCounts`, some family $`K` of counts of rigid
 members of the input-exchange family, which lowers the cochain degree by one, gives a homotopy
-between `Q` and `Q` with its inputs exchanged, then `x y = (-1)^(i j) y x` in the cohomology ring
-for classes `x` and `y` of cochain degrees `i` and `j`. -/
+between {lean}`Q` and {lean}`Q` with its inputs exchanged, then $`x y = (-1)^{i j} y x` in the
+cohomology ring for classes {lean}`x` and {lean}`y` of cochain degrees {lean}`i` and {lean}`j`. -/
 theorem cohomologyGRingOfCounts_of_mul_of_comm
     (hcomm : ∃ K : ι → ι → ι → NovikovSeries R G ωG,
       (∀ i j k, ∀ A ∈ (K i j k).support,
@@ -454,13 +466,14 @@ variable (Q' : ι → ι → ι → NovikovSeries R G ωG) {CQ' : ℝ}
         negOnePowCast R (n - μ ⟨i, r i⟩) • ∑ k, D j k * K i k l)
 
 include hμ hnQ hE hED hone_mul hnQ' hQ' hL' hE' hED' hmul_one' hpath in
-/-- **The unit of class-indexed counts does not depend on the auxiliary data.** Let `Q`, `E` and
-`Q'`, `E'` be the counts of rigid pairs of pants and of rigid PSS planes constrained by the
-fundamental cycle for two choices of perturbation data and almost complex structures with the same
-end data, each satisfying the hypotheses of `TauCeti.Floer.cohomologyGRingOfCounts`. If the counts
-`K` of a one-parameter family of such data with fixed ends give the homotopy `hpath` between the
-two products, then the two unit cocycles are cohomologous. No family of PSS planes joining the two
-choices is needed: a unit is determined by the product on cohomology. -/
+/-- *The unit of class-indexed counts does not depend on the auxiliary data.* Let {lean}`Q`,
+{lean}`E` and {lean}`Q'`, {lean}`E'` be the counts of rigid pairs of pants and of rigid PSS planes
+constrained by the fundamental cycle for two choices of perturbation data and almost complex
+structures with the same end data, each satisfying the hypotheses of
+{name}`TauCeti.Floer.cohomologyGRingOfCounts`. If the counts $`K` of a one-parameter family of such
+data with fixed ends give the homotopy {lean}`hpath` between the two products, then the two unit
+cocycles are cohomologous. No family of PSS planes joining the two choices is needed: a unit is
+determined by the product on cohomology. -/
 theorem coordinates_symm_coefficientComparison_sub_mem_coboundaries_zero :
     (coordinates hF r).symm (fun i => coefficientComparison q hq (E i)) -
         (coordinates hF r).symm (fun i => coefficientComparison q hq (E' i)) ∈
@@ -481,15 +494,16 @@ theorem coordinates_symm_coefficientComparison_sub_mem_coboundaries_zero :
       hnQ Q' hnQ' hpath)
 
 include hpath in
-/-- **The cohomology ring of class-indexed counts does not depend on the auxiliary data.** Let
-`Q`, `E` and `Q'`, `E'` be the counts of rigid pairs of pants and of rigid PSS planes constrained
-by the fundamental cycle for two choices of perturbation data and almost complex structures with
-the same end data, so with the same cylinder counts `D`, each satisfying the hypotheses of
-`TauCeti.Floer.cohomologyGRingOfCounts`. Suppose that the counts `K` of the rigid members of a
-one-parameter family of such data with fixed ends, which lower the cochain degree by one, give the
-identity `hpath` of the ends of its one-dimensional moduli spaces,
+/-- *The cohomology ring of class-indexed counts does not depend on the auxiliary data.* Let
+{lean}`Q`, {lean}`E` and {lean}`Q'`, {lean}`E'` be the counts of rigid pairs of pants and of rigid
+PSS planes constrained by the fundamental cycle for two choices of perturbation data and almost
+complex structures with the same end data, so with the same cylinder counts {lean}`D`, each
+satisfying the hypotheses of {name}`TauCeti.Floer.cohomologyGRingOfCounts`. Suppose that the counts
+$`K` of the rigid members of a one-parameter family of such data with fixed ends, which lower the
+cochain degree by one, give the identity {lean}`hpath` of the ends of its one-dimensional moduli
+spaces,
 
-`Qᵢⱼₗ - Q'ᵢⱼₗ = ∑ₖ Kᵢⱼₖ Dₖₗ + ∑ₖ Dᵢₖ Kₖⱼₗ + (-1)^(n - μ(r i)) ∑ₖ Dⱼₖ Kᵢₖₗ`.
+$`Q_{ijl} - Q'_{ijl} = \sum_k K_{ijk} D_{kl} + \sum_k D_{ik} K_{kjl} + (-1)^{n - \mu(r(i))} \sum_k D_{jk} K_{ikl}`.
 
 Then the two choices give the same graded ring structure on the degree-wise cohomology: the same
 product and the same unit. -/
@@ -617,15 +631,16 @@ variable [CommRing R] {ι ι' : Type*} [Fintype ι] [Fintype ι'] {P : ι → Ty
     ∀ i l, ∑ k, Ψ i k * Φ k l - (if i = l then 1 else 0) =
       ∑ m, Y' i m * D' m l + ∑ m, D' i m * Y' m l)
 
-/-- **Homotopy-inverse multiplicative counts give algebra isomorphisms of count rings.** Let two
-complexes of class-indexed counts satisfy the hypotheses of `TauCeti.Floer.cohomologyGRingOfCounts`,
-so that their degree-wise cohomologies are algebras over the ground ring. Let `Φ` and `Ψ` be
-counts of rigid maps in the two directions which preserve the index (`hΦ`, `hΨ`), obey the
-chain-map identities (`hΦD`, `hΨD`) and whose composites are homotopic to the identities
-(`hΨΦ`, `hΦΨ`) through counts lowering the cochain degree by one. If `Φ (a ⋆ b) - Φ a ⋆' Φ b` is a
-coboundary for all cocycles `a` and `b` (`hmul`), then the maps induced by `Φ` on cohomology form
-an isomorphism of algebras over the ground ring. The units correspond although no identity relating
-the two unit cycles is assumed. -/
+/-- *Homotopy-inverse multiplicative counts give algebra isomorphisms of count rings.* Let two
+complexes of class-indexed counts satisfy the hypotheses of
+{name}`TauCeti.Floer.cohomologyGRingOfCounts`, so that their degree-wise cohomologies are algebras
+over the ground ring. Let {lean}`Φ` and {lean}`Ψ` be counts of rigid maps in the two directions
+which preserve the index ({lean}`hΦ`, {lean}`hΨ`), obey the chain-map identities ({lean}`hΦD`,
+{lean}`hΨD`) and whose composites are homotopic to the identities ({lean}`hΨΦ`, {lean}`hΦΨ`) through
+counts lowering the cochain degree by one. If $`\Phi(a \star b) - \Phi(a) \star' \Phi(b)` is a
+coboundary for all cocycles $`a` and $`b` ({lean}`hmul`), then the maps induced by {lean}`Φ` on
+cohomology form an isomorphism of algebras over the ground ring. The units correspond although no
+identity relating the two unit cycles is assumed. -/
 def algEquivOfCounts :
     letI := cohomologyGRingOfCounts q hq r hF hμ n D hδ Q hnQ hQ hL E hE hED hone_mul hmul_one
       hassoc
@@ -666,7 +681,7 @@ def algEquivOfCounts :
       hΦΨ)
 
 /-- The algebra isomorphism of homotopy-inverse multiplicative counts sends the class of a cocycle
-`a` to the class of its image `Φ a` under the map of the counts. -/
+{lean}`a` to the class of its image $`\Phi a` under the map of the counts. -/
 theorem algEquivOfCounts_of_mk {k : ℤ}
     (a : (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cocycles
       (gradeBy R F fun p => n - μ p) k)
@@ -689,8 +704,8 @@ theorem algEquivOfCounts_of_mk {k : ℤ}
   exact congrArg _ (congrArg _ (Subtype.ext ((countMap_apply r r' q hq hF hF' Φ a).trans hab)))
 
 /-- The inverse of the algebra isomorphism of homotopy-inverse multiplicative counts is induced by
-the counts `Ψ` in the opposite direction: it sends the class of a cocycle `b` to the class of
-`Ψ b`. -/
+the counts {lean}`Ψ` in the opposite direction: it sends the class of a cocycle {lean}`b` to the
+class of $`\Psi b`. -/
 theorem algEquivOfCounts_symm_of_mk {k : ℤ}
     (b : (kernelMap hδ' (mapKernelOfMatrix_mem hF' r' r' _)).cocycles
       (gradeBy R F' fun p => n - μ' p) k)

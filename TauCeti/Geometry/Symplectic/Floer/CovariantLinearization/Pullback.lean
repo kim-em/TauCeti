@@ -9,65 +9,73 @@ public import TauCeti.Geometry.Symplectic.Floer.CovariantLinearization
 public import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic Floer operator under holomorphic changes of domain coordinates
 
-A Riemann surface with cylindrical ends, such as the pair of pants, carries no global coordinate,
-so the Floer operator of a map into a manifold `M` and its linearization are read chart by chart
-on the domain. This file shows how the intrinsic Floer operator
-`F(u) = ∂ₛu - X_{K_s} + J (∂ₜu - X_{K_t})` (`TauCeti.SmoothTwoForm.floerOperator`) and, at a
-solution, its covariant linearization (`TauCeti.SmoothTwoForm.floerLinearization`) change under a
-holomorphic change of domain coordinates `ψ : ℝ × ℝ → ℝ × ℝ`. These are the manifold-target
-versions of `TauCeti.SymplecticForm.floerOperator_perturbationPullback` and
-`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`.
+A Riemann surface with cylindrical ends, such as the pair of pants, carries no global coordinate, so
+the Floer operator of a map into a manifold $`M` and its linearization are read chart by chart on
+the domain. This file shows how the intrinsic Floer operator
+$`F(u) = \partial_s u - X_{K_s} + J(\partial_t u - X_{K_t})`
+({name}`TauCeti.SmoothTwoForm.floerOperator`) and, at a solution, its covariant linearization
+({name}`TauCeti.SmoothTwoForm.floerLinearization`) change under a holomorphic change of domain
+coordinates $`\psi : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}`. These are the
+manifold-target versions of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback")}`TauCeti.SymplecticForm.floerOperator_perturbationPullback`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback")}`TauCeti.SymplecticForm.floerLinearization_perturbationPullback`.
 
-Let `dψ_w` be complex linear, so that it is multiplication by the complex number `a + i b`, with
-`(a, b) = dψ_w (1, 0)`. The perturbation datum pulls back to `ψ^*K`
-(`TauCeti.Floer.perturbationPullback`), the almost complex structures to `J(ψ w, ·)` and the map
-to `u ∘ ψ`.
+Let $`d\psi_w` be complex linear, so that it is multiplication by the complex number $`a + i b`,
+with $`(a, b) = d\psi_w(1, 0)`. The perturbation datum pulls back to $`\psi^*K`
+({name}`TauCeti.Floer.perturbationPullback`), the almost complex structures to $`J(\psi w, \cdot)`
+and the map to $`u \circ \psi`.
 
-* **The nonlinear operator.** The Floer operator of the pulled-back data along `u ∘ ψ` at `w` is
-  `a F(u) - b J F(u)`, with `F(u)` the Floer operator of `u` at `ψ w`
-  (`TauCeti.SmoothTwoForm.floerOperator_perturbationPullback`): the perturbed derivative of
-  `u ∘ ψ` is that of `u` composed with `dψ_w`
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_perturbationPullback`), and `dψ_w` sends `(0, 1)` to
-  `(-b, a)`. Multiplication by `a - b J` is invertible when `dψ_w ≠ 0`, so the two Floer equations
-  have the same solutions
-  (`TauCeti.SmoothTwoForm.floerOperator_perturbationPullback_eq_zero_iff`).
-* **The linearized operator at a solution.** Let `u_r` be a jointly `C²` family of maps whose
-  member `u_q` solves the Floer equation at `ψ w`, with variation field `ξ = ∂_r u_r` at `r = q`,
-  and let `∇` be any torsion-free connection on `M`. Then the covariant linearization of the
-  pulled-back data along `u_q ∘ ψ` in the direction `ξ ∘ ψ`, the variation field of the
-  reparametrized family `u_r ∘ ψ`, is `a D ξ - b J D ξ`, with `D ξ` the covariant linearization
-  of the original data along `u_q` at `ψ w`
-  (`TauCeti.SmoothTwoForm.floerLinearization_perturbationPullback`).
+* *The nonlinear operator.* The Floer operator of the pulled-back data along $`u \circ \psi` at $`w`
+  is $`a F(u) - b J F(u)`, with $`F(u)` the Floer operator of $`u` at $`\psi w`
+  ({forward}`TauCeti.SmoothTwoForm.floerOperator_perturbationPullback`): the perturbed derivative of
+  $`u \circ \psi` is that of $`u` composed with $`d\psi_w`
+  ({name}`TauCeti.SmoothTwoForm.perturbedMFDeriv_perturbationPullback`), and $`d\psi_w` sends
+  $`(0, 1)` to $`(-b, a)`. Multiplication by $`a - b J` is invertible when $`d\psi_w \ne 0`, so the
+  two Floer equations have the same solutions
+  ({forward}`TauCeti.SmoothTwoForm.floerOperator_perturbationPullback_eq_zero_iff`).
+* *The linearized operator at a solution.* Let $`u_r` be a jointly $`C^2` family of maps whose
+  member $`u_q` solves the Floer equation at $`\psi w`, with variation field $`\xi = \partial_r u_r`
+  at $`r = q`, and let $`\nabla` be any torsion-free connection on $`M`. Then the covariant
+  linearization of the pulled-back data along $`u_q \circ \psi` in the direction $`\xi \circ \psi`,
+  the variation field of the reparametrized family $`u_r \circ \psi`, is $`a D \xi - b J D \xi`,
+  with $`D \xi` the covariant linearization of the original data along $`u_q` at $`\psi w`
+  ({forward}`TauCeti.SmoothTwoForm.floerLinearization_perturbationPullback`).
 
 The linearization is the covariant derivative in the family parameter of the Floer operator of the
-family (`TauCeti.SmoothTwoForm.alongCurve_floerOperator`), and both families pass through the same
-points `u_r (ψ w)`. So the law for the linearization is the covariant derivative of the law for the
-operator, `a F(u_r) - b J F(u_r)`. The derivative of the endomorphism `J` along the parameter curve
-multiplies `F(u_q)`, which vanishes at a solution
-(`CovariantDerivative.alongCurve_clm_apply_of_eq_zero`), so neither the derivative of `J`
-nor any compatibility of the connection with `J` enters.
+family ({name}`TauCeti.SmoothTwoForm.alongCurve_floerOperator`), and both families pass through the
+same points $`u_r(\psi(w))`. So the law for the linearization is the covariant derivative of the law
+for the operator, $`a F(u_r) - b J F(u_r)`. The derivative of the endomorphism $`J` along the
+parameter curve multiplies $`F(u_q)`, which vanishes at a solution
+({name}`CovariantDerivative.alongCurve_clm_apply_of_eq_zero`), so neither the derivative of $`J` nor
+any compatibility of the connection with $`J` enters.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `floerOperator_perturbationPullback`: the Floer operator of the pulled-back data is
-  `a F(u) - b J F(u)`.
-* `floerOperator_perturbationPullback_eq_zero_iff`: for `dψ_w ≠ 0`, `u ∘ ψ` solves the
-  pulled-back Floer equation at `w` exactly when `u` solves the Floer equation at `ψ w`.
-* `floerLinearization_perturbationPullback`: at a solution, the covariant linearization of the
-  pulled-back data on the reparametrized variation field is `a D ξ - b J D ξ`.
+* {forward (full := TauCeti.SmoothTwoForm.floerOperator_perturbationPullback)}`floerOperator_perturbationPullback`:
+  the Floer operator of the pulled-back data is $`a F(u) - b J F(u)`.
+* {forward (full := TauCeti.SmoothTwoForm.floerOperator_perturbationPullback_eq_zero_iff)}`floerOperator_perturbationPullback_eq_zero_iff`:
+  for $`d\psi_w \ne 0`, $`u \circ \psi` solves the pulled-back Floer equation at $`w` exactly when
+  $`u` solves the Floer equation at $`\psi w`.
+* {forward (full := TauCeti.SmoothTwoForm.floerLinearization_perturbationPullback)}`floerLinearization_perturbationPullback`:
+  at a solution, the covariant linearization of the pulled-back data on the reparametrized variation
+  field is $`a D \xi - b J D \xi`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 3.1 and Section 8.1 (the linearized operator, and
   Hamiltonian perturbations as one-forms on the domain).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the linearized operator on surfaces with
   cylindrical ends.
 -/
@@ -87,10 +95,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Ks Kt : ℝ × ℝ → M → ℝ} {w : ℝ × ℝ}
   {J : ℝ × ℝ → ∀ x : M, AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Holomorphic changes of coordinates multiply the Floer operator by `a - b J`.** Let `dψ_w` be
-complex linear, with `(a, b) = dψ_w (1, 0)`. The Floer operator of `u ∘ ψ` for the pulled-back
-datum `ψ^*K` and the structures `J(ψ w, ·)` is `a F(u) - b J F(u)`, where `F(u)` is the Floer
-operator of `u` for `K` and `J` at `ψ w`. -/
+/-- *Holomorphic changes of coordinates multiply the Floer operator by $`a - b J`.* Let $`d\psi_w`
+be complex linear, with $`(a, b) = d\psi_w(1, 0)`. The Floer operator of $`u \circ \psi` for the
+pulled-back datum $`\psi^*K` and the structures $`J(\psi w, \cdot)` is $`a F(u) - b J F(u)`, where
+$`F(u)` is the Floer operator of {lean}`u` for $`K` and {lean}`J` at {lean}`ψ w`. -/
 theorem floerOperator_perturbationPullback (ω : SmoothTwoForm I M) {u : ℝ × ℝ → M}
     (hψ : DifferentiableAt ℝ ψ w)
     (hψJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -119,9 +127,10 @@ theorem floerOperator_perturbationPullback (ω : SmoothTwoForm I M) {u : ℝ × 
     AlmostComplexStructure.apply_apply, neg_smul, comp_apply]
   module
 
-/-- **Holomorphic changes of coordinates preserve the Floer equation.** Under a change of domain
-coordinates `ψ` with complex linear derivative `dψ_w ≠ 0`, `u ∘ ψ` solves the Floer equation for
-the pulled-back data at `w` exactly when `u` solves the Floer equation at `ψ w`. -/
+/-- *Holomorphic changes of coordinates preserve the Floer equation.* Under a change of domain
+coordinates {lean}`ψ` with complex linear derivative $`d\psi_w \ne 0`, $`u \circ \psi` solves the
+Floer equation for the pulled-back data at {lean}`w` exactly when {lean}`u` solves the Floer
+equation at {lean}`ψ w`. -/
 theorem floerOperator_perturbationPullback_eq_zero_iff (ω : SmoothTwoForm I M) {u : ℝ × ℝ → M}
     (hψJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) (fderiv ℝ ψ w : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ))
@@ -138,9 +147,9 @@ theorem floerOperator_perturbationPullback_eq_zero_iff (ω : SmoothTwoForm I M) 
   exact (J (ψ w) (u (ψ w))).smul_sub_smul_apply_eq_zero_iff
     (hψJ.sq_add_sq_ne_zero (ContinuousLinearMap.coe_injective.ne hψ₀))
 
-/-- Near a parameter `q`, the Floer operator of the reparametrized family `u_r ∘ ψ` at `w` is
-`a F(u_r) - b J F(u_r)` at `ψ w`, under the hypotheses of
-`floerLinearization_perturbationPullback`. -/
+/-- Near a parameter {lean}`q`, the Floer operator of the reparametrized family $`u_r \circ \psi` at
+{lean}`w` is $`a F(u_r) - b J F(u_r)` at {lean}`ψ w`, under the hypotheses of
+{forward}`floerLinearization_perturbationPullback`. -/
 private theorem eventually_floerOperator_perturbationPullback (ω : SmoothTwoForm I M)
     {u : ℝ → ℝ × ℝ → M} {q : ℝ} (hψ : DifferentiableAt ℝ ψ w)
     (hψJ : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -166,13 +175,14 @@ private theorem eventually_floerOperator_perturbationPullback (ω : SmoothTwoFor
   exact ω.floerOperator_perturbationPullback hψ hψJ (hur.mdifferentiableAt_slice_right (by simp))
     hKsr hKtr
 
-/-- **Holomorphic changes of coordinates multiply the linearized Floer operator by `a - b J`.**
-Let `dψ_w` be complex linear, with `(a, b) = dψ_w (1, 0)`, and `ψ` of class `C²` at `w`. Let
-`u_r` be a jointly `C²` family of maps whose member `u_q` solves the Floer equation for `K` and
-`J` at `ψ w`, with variation field `ξ = ∂_r u_r` at `r = q`. Then for every torsion-free
-connection the covariant linearization along `u_q ∘ ψ` of the pulled-back datum `ψ^*K` and the
-structures `J(ψ w, ·)`, in the direction `ξ ∘ ψ`, is `a D ξ - b J D ξ`, where `D ξ` is the
-covariant linearization along `u_q` of `K` and `J`, in the direction `ξ`, at `ψ w`. -/
+/-- *Holomorphic changes of coordinates multiply the linearized Floer operator by $`a - b J`.* Let
+$`d\psi_w` be complex linear, with $`(a, b) = d\psi_w(1, 0)`, and {lean}`ψ` of class $`C^2` at
+{lean}`w`. Let $`u_r` be a jointly $`C^2` family of maps whose member $`u_q` solves the Floer
+equation for $`K` and {lean}`J` at {lean}`ψ w`, with variation field $`\xi = \partial_r u_r` at
+$`r = q`. Then for every torsion-free connection the covariant linearization along $`u_q \circ \psi`
+of the pulled-back datum $`\psi^*K` and the structures $`J(\psi w, \cdot)`, in the direction
+$`\xi \circ \psi`, is $`a D \xi - b J D \xi`, where $`D \xi` is the covariant linearization along
+$`u_q` of $`K` and {lean}`J`, in the direction $`\xi`, at {lean}`ψ w`. -/
 theorem floerLinearization_perturbationPullback (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
     {u : ℝ → ℝ × ℝ → M} {q : ℝ} (hψ : ContDiffAt ℝ 2 ψ w)

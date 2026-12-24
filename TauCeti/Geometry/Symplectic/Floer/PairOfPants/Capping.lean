@@ -13,63 +13,68 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Curvature
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature bounds and energy identities for capping with PSS planes
 
 The perturbation data for the positive plane, negative plane and their plumbing families are
-constructed in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.Perturbation`. Here the
-curvature and energy estimates of the pair of pants are transferred to the capped surfaces.
+constructed in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.Perturbation`. Here
+the curvature and energy estimates of the pair of pants are transferred to the capped surfaces.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le`:
-  the integrated curvature of `negativePlanePerturbation H` along any map into a manifold
-  is at most a bound for `|H|`.
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_negativePlanePerturbation_closedBall`:
-  the energy identity over the disc bounded by the circle `s = -R` of the end, for a manifold
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le`:
+  the integrated curvature of {forward_lean (ns := TauCeti.Floer)}`negativePlanePerturbation H`
+  along any map into a manifold is at most a bound for $`|H|`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_negativePlanePerturbation_closedBall)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_negativePlanePerturbation_closedBall`:
+  the energy identity over the disc bounded by the circle $`s = -R` of the end, for a manifold
   target.
-* `IsNondegenerate.abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub_le`:
-  the resulting energy bound, uniform in `R`.
-* `SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf`:
-  on the inserted plane outside the circle `s_∞ = -L/2` of its end, composing with the plumbing
-  chart takes a solution of the capped Floer equation to a solution of the negative-plane equation
-  for a vector space target.
-* `SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`: the energy over the
-  image of a region of the inserted plane is the plane energy over the region.
-* `SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf` and
-  `SmoothTwoForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`: the same two
-  statements for a manifold target.
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub_le`:
+  the resulting energy bound, uniform in $`R`.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf`:
+  on the inserted plane outside the circle $`s_{\infty} = -L/2` of its end, composing with the
+  plumbing chart takes a solution of the capped Floer equation to a solution of the negative-plane
+  equation for a vector space target.
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf)}`SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`:
+  the energy over the image of a region of the inserted plane is the plane energy over the region.
+* {forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf)}`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_plumbingMap_single_inf)}`SmoothTwoForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`:
+  the same two statements for a manifold target.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le`:
   the integrated curvature of the capping family is bounded uniformly in the neck length.
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le`:
-  the integrated curvature of `positivePlanePerturbation H` along any map into a manifold
-  is at most a bound for `|H|`.
-* `IsNondegenerate.integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball`:
-  the energy identity over the annulus whose inner boundary is the circle `s = R` of the end, for a
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le`:
+  the integrated curvature of {forward_lean (ns := TauCeti.Floer)}`positivePlanePerturbation H`
+  along any map into a manifold is at most a bound for $`|H|`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball)}`IsNondegenerate.integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball`:
+  the energy identity over the annulus whose inner boundary is the circle $`s = R` of the end, for a
   manifold target.
-* `abs_integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball_sub_le`, in
-  `SmoothTwoForm.IsNondegenerate`: the resulting energy bound, uniform in `R` and in the outer
-  radius of the annulus.
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_zero_le`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball_sub_le)}`abs_integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball_sub_le`,
+  in {name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`SmoothTwoForm.IsNondegenerate`: the
+  resulting energy bound, uniform in $`R` and in the outer radius of the annulus.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_zero_le`:
   the integrated curvature of the output-capping family is bounded uniformly in the neck length.
 
-The four curvature bounds hold for Hamiltonians on a manifold `M` with a smooth two-form, such as
-a closed symplectic manifold. The energy identities on discs and annuli, and the energy bounds they
+The four curvature bounds hold for Hamiltonians on a manifold $`M` with a smooth two-form, such as a
+closed symplectic manifold. The energy identities on discs and annuli, and the energy bounds they
 give, hold on a finite-dimensional manifold with a nondegenerate two-form, with the intrinsic area
-density `u^*ω` on `T_{u(z)} M`. On the truncation `S_R` of the pair of pants they are the energy
-identity of the pair of pants with zero inputs or with a single input; the rest of the disc or
-annulus lies where the perturbation vanishes, and there the energy density is the area density
+density $`u^*\omega` on $`T_{u(z)} M`. On the truncation $`S_R` of the pair of pants they are the
+energy identity of the pair of pants with zero inputs or with a single input; the rest of the disc
+or annulus lies where the perturbation vanishes, and there the energy density is the area density
 and the curvature vanishes. A symplectic vector space is the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`, and the `TauCeti.SymplecticForm` versions of the curvature
-bounds, energy identities and energy bounds are derived from the manifold ones in this way.
+{name}`TauCeti.SymplecticForm.constSmooth`, and the {name}`TauCeti.SymplecticForm` versions of the
+curvature bounds, energy identities and energy bounds are derived from the manifold ones in this
+way.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   perturbed planes of the PSS maps and the unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants and gluing perturbation data.
 -/
 
@@ -83,8 +88,8 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {H : ℝ → M → ℝ}
 
-/-- A bound `|H| ≤ B` gives the bounds `Pi.single p B` for the family that is `H` at the end `p`
-and zero at the other two ends. -/
+/-- A bound $`|H| \le B` gives the bounds {lean}`(Pi.single p B : Puncture → ℝ)` for the family that
+is {lean}`H` at the end {lean}`p` and zero at the other two ends. -/
 private theorem abs_single_le (p : Puncture) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B) (r : Puncture)
     (t : ℝ) (x : M) :
     |(Pi.single p H : Puncture → ℝ → M → ℝ) r t x| ≤ (Pi.single p B : Puncture → ℝ) r := by
@@ -102,11 +107,11 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : ℝ → M → ℝ} {Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The integrated curvature of the negative plane, for a manifold target.** Let `K` be the
-negative plane perturbation of a period-one `C¹` Hamiltonian `H` on a manifold `M` with a two-form
-`ω`, with `|H| ≤ B`, and write its components in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map `u` into `M`, the integral of
-`|R_K(z, u(z))|` over the plane is at most `B`. -/
+/-- *The integrated curvature of the negative plane, for a manifold target.* Let $`K` be the
+negative plane perturbation of a period-one $`C^1` Hamiltonian {lean}`H` on a manifold {lean}`M`
+with a two-form {lean}`ω`, with $`|H| \le B`, and write its components in the global coordinate
+$`z = s + i t` of $`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for every map
+{lean}`u` into {lean}`M`, the integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`B`. -/
 theorem lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) (u : ℝ × ℝ → M) :
@@ -121,11 +126,12 @@ theorem lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le (ω : 
   rwa [pairOfPantsPerturbation_single_inf, Fintype.sum_eq_single inf fun r hr => by
     simp [Pi.single_eq_of_ne hr], Pi.single_eq_same] at h
 
-/-- **The integrated curvature of the capping family, for a manifold target.** Plumb the negative
-plane with Hamiltonian `Hb q` into the input end `q` of the pair of pants with period-one `C¹`
-Hamiltonians `Hb` on a manifold `M` with a two-form `ω`, along a neck of length `L > 4`. If
-`|Hb r| ≤ Bb r`, then for every map `u` into `M` the integral of `|R_K(z, u(z))|` over the plane
-is at most `Bb q + ∑ r, Bb r`, which does not depend on `L`. -/
+/-- *The integrated curvature of the capping family, for a manifold target.* Plumb the negative
+plane with Hamiltonian {lean}`Hb q` into the input end {lean}`q` of the pair of pants with
+period-one $`C^1` Hamiltonians {lean}`Hb` on a manifold {lean}`M` with a two-form {lean}`ω`, along a
+neck of length $`L > 4`. If $`|\operatorname{Hb}(r)| \le \operatorname{Bb}(r)`, then for every map
+{lean}`u` into {lean}`M` the integral of $`|R_K(z, u(z))|` over the plane is at most
+{lean}`Bb q + ∑ r, Bb r`, which does not depend on {lean}`L`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -143,11 +149,11 @@ theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le
   rwa [Fintype.sum_eq_single inf fun r hr => by simp [Pi.single_eq_of_ne hr],
     Pi.single_eq_same] at h
 
-/-- **The integrated curvature of the positive plane, for a manifold target.** Let `K` be the
-positive plane perturbation of a period-one `C¹` Hamiltonian `H` on a manifold `M` with a two-form
-`ω`, with `|H| ≤ B`, and write its components in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map `u` into `M`, the integral of
-`|R_K(z, u(z))|` over the plane is at most `B`. -/
+/-- *The integrated curvature of the positive plane, for a manifold target.* Let $`K` be the
+positive plane perturbation of a period-one $`C^1` Hamiltonian {lean}`H` on a manifold {lean}`M`
+with a two-form {lean}`ω`, with $`|H| \le B`, and write its components in the global coordinate
+$`z = s + i t` of $`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for every map
+{lean}`u` into {lean}`M`, the integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`B`. -/
 theorem lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) (u : ℝ × ℝ → M) :
@@ -162,11 +168,13 @@ theorem lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le (ω : 
   rwa [pairOfPantsPerturbation_single_zero, Fintype.sum_eq_single zero fun r hr => by
     simp [Pi.single_eq_of_ne hr], Pi.single_eq_same] at h
 
-/-- **The integrated curvature of the output-capping family, for a manifold target.** Plumb the
-output end of the pair of pants with period-one `C¹` Hamiltonians `Ha` on a manifold `M` with a
-two-form `ω` into the input end of the positive plane with Hamiltonian `Ha ∞`, along a neck of
-length `L > 4`. If `|Ha r| ≤ Ba r`, then for every map `u` into `M` the integral of
-`|R_K(z, u(z))|` over the plane is at most `∑ r, Ba r + Ba ∞`, which does not depend on `L`. -/
+/-- *The integrated curvature of the output-capping family, for a manifold target.* Plumb the output
+end of the pair of pants with period-one $`C^1` Hamiltonians {lean}`Ha` on a manifold {lean}`M` with
+a two-form {lean}`ω` into the input end of the positive plane with Hamiltonian {lean}`Ha inf`, along
+a neck of length $`L > 4`. If $`|\operatorname{Ha}(r)| \le \operatorname{Ba}(r)`, then for every map
+{lean}`u` into {lean}`M` the integral of $`|R_K(z, u(z))|` over the plane is at most
+{lean}`∑ r, Ba r + Ba inf`, which does not depend on {lean}`L`.
+-/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_zero_le
     (ω : SmoothTwoForm I M) {Ha : Puncture → ℝ → M → ℝ} (hHa : ∀ r, Periodic (Ha r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r))) (hL : 4 < L)
@@ -188,8 +196,9 @@ theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_zero_le
 
 /-! ### The energy identities of the planes, for a manifold target -/
 
-/-- A point of the truncation `S_R` outside the annulus `exp (-2πR) / 2 ≤ ‖w‖ ≤ ρ` lies outside
-the circle `‖w‖ = ρ`, hence in the region `‖w‖ > exp (-2π) / 2` when `ρ ≥ exp (-2π) / 2`. -/
+/-- A point of the truncation $`S_R` outside the annulus $`\exp(-2\pi R) / 2 \le \|w\| \le \rho`
+lies outside the circle $`\|w\| = \rho`, hence in the region $`\|w\| > \exp (-2\pi) / 2` when
+$`\rho \ge \exp (-2\pi) / 2`. -/
 private theorem lt_norm_of_mem_truncation_of_notMem_annulus {R ρ : ℝ}
     (hρ : Real.exp (-(2 * π)) / 2 ≤ ρ) {w : ℂ} (hT : w ∈ truncation R)
     (hD : w ∉ Metric.closedBall 0 ρ \ Metric.ball 0 (Real.exp (-(2 * π * R)) / 2)) :
@@ -200,9 +209,9 @@ private theorem lt_norm_of_mem_truncation_of_notMem_annulus {R ρ : ℝ}
     exact hD ⟨by simpa using h, by simpa using hT.1.1⟩
   linarith
 
-/-- For `R ≥ 0`, a point of the annulus `exp (-2πR) / 2 ≤ ‖w‖ ≤ ρ` outside the truncation `S_R`
-lies near `1` or outside the circle `‖w‖ = 2 exp (2πR)`, hence in the region
-`‖w‖ > exp (-2π) / 2`. -/
+/-- For $`R \ge 0`, a point of the annulus $`\exp(-2\pi R) / 2 \le \|w\| \le \rho` outside the
+truncation $`S_R` lies near $`1` or outside the circle $`\|w\| = 2 \exp(2\pi R)`, hence in the
+region $`\|w\| > \exp (-2\pi) / 2`. -/
 private theorem lt_norm_of_mem_annulus_of_notMem_truncation {R ρ : ℝ} (hR : 0 ≤ R) {w : ℂ}
     (hD : w ∈ Metric.closedBall 0 ρ \ Metric.ball 0 (Real.exp (-(2 * π * R)) / 2))
     (hT : w ∉ truncation R) : Real.exp (-(2 * π)) / 2 < ‖w‖ := by
@@ -222,19 +231,20 @@ private theorem lt_norm_of_mem_annulus_of_notMem_truncation {R ρ : ℝ} (hR : 0
 
 namespace IsNondegenerate
 
-/-- **The energy identity on discs of the negative plane, for a manifold target.** Let `K` be the
-negative plane perturbation of a period-one `C¹` Hamiltonian `H` on a finite-dimensional manifold
-`M` with a nondegenerate two-form `ω`, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`
-in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a `C¹` map into `M`. For `R ≥ 1`,
-over the disc `‖w‖ ≤ 2 exp (2πR)`, bounded by the circle `s = -R` of the end, the Floer energy of
-`u` is its symplectic area, minus `β(R - 1)` times the integral of `H(t)` along the boundary
-circle, minus the integrated curvature:
+/-- *The energy identity on discs of the negative plane, for a manifold target.* Let $`K` be the
+negative plane perturbation of a period-one $`C^1` Hamiltonian {lean}`H` on a finite-dimensional
+manifold {lean}`M` with a nondegenerate two-form {lean}`ω`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a
+$`C^1` map into {lean}`M`. For $`R \ge 1`, over the disc $`\|w\| \le 2 \exp(2\pi R)`, bounded by the
+circle $`s = -R` of the end, the Floer energy of {lean}`u` is its symplectic area, minus
+$`\beta(R - 1)` times the integral of $`H(t)` along the boundary circle, minus the integrated
+curvature:
 
-`∫_{D_R} E = ∫_{D_R} u^*ω - β(R - 1) ∫₀¹ H(t, u(φ(-R + i t))) dt - ∫_{D_R} R_K(u)`.
+$`\int_{D_R} E = \int_{D_R} u^*\omega - \beta(R - 1) \int_0^1 H(t, u(\varphi(-R + i t)))\, dt - \int_{D_R} R_K(u)`.
 
-Here `u^*ω` is the intrinsic area density on `T_{u(z)} M`, `φ` is the end lift `z ↦ 2 exp (-2πz)`
-and `β = smoothTransition`, so `β(R - 1) = 1` for `R ≥ 2`. The energy, area and curvature densities
-are integrable over the disc automatically. -/
+Here $`u^*\omega` is the intrinsic area density on $`T_{u(z)} M`, $`\varphi` is the end lift
+$`z \mapsto 2 \exp(-2\pi z)` and {forward_lean}`β = smoothTransition`, so $`\beta(R - 1) = 1` for
+$`R \ge 2`. The energy, area and curvature densities are integrable over the disc automatically. -/
 theorem integral_floerEnergyDensity_negativePlanePerturbation_closedBall
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -304,9 +314,9 @@ theorem integral_floerEnergyDensity_negativePlanePerturbation_closedBall
     hD.isClosed.measurableSet hTD (hK₀ 1) (hK₀ Complex.I) hE hA hRi
   linarith
 
-/-- **The energy bound on discs of the negative plane, for a manifold target.** If `|H| ≤ B`,
-then for every `R ≥ 1` the Floer energy over the disc `‖w‖ ≤ 2 exp (2πR)` differs from the
-symplectic area minus the Hamiltonian boundary term by at most `B`, uniformly in `R`. -/
+/-- *The energy bound on discs of the negative plane, for a manifold target.* If $`|H| \le B`, then
+for every $`R \ge 1` the Floer energy over the disc $`\|w\| \le 2 \exp(2\pi R)` differs from the
+symplectic area minus the Hamiltonian boundary term by at most {lean}`B`, uniformly in {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub_le
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -330,22 +340,24 @@ theorem abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub
   exact (eNorm_integral_le_lintegral_eNorm _).trans ((setLIntegral_le_lintegral _ _).trans
     (ω.lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le hH hHs hB u))
 
-/-- **The energy identity on annuli of the positive plane, for a manifold target.** Let `K` be the
-positive plane perturbation of a period-one `C¹` Hamiltonian `H` on a finite-dimensional manifold
-`M` with a nondegenerate two-form `ω`, with components `K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`
-in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a map into `M` which is `C¹` on
-`ℂ ∖ {0}`. For `R ≥ 1` and `ρ ≥ exp (-2π) / 2`, over the closed annulus
-`A = {exp (-2πR) / 2 ≤ ‖w‖ ≤ ρ}`, whose inner boundary is the circle `s = R` of the input end at
-`0`, the Floer energy of `u` is its symplectic area, plus `β(R - 1)` times the integral of `H(t)`
-along the inner boundary circle, minus the integrated curvature:
+/-- *The energy identity on annuli of the positive plane, for a manifold target.* Let $`K` be the
+positive plane perturbation of a period-one $`C^1` Hamiltonian {lean}`H` on a finite-dimensional
+manifold {lean}`M` with a nondegenerate two-form {lean}`ω`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a
+map into {lean}`M` which is $`C^1` on $`\mathbb{C} \setminus \{0\}`. For $`R \ge 1` and
+$`\rho \ge \exp (-2\pi) / 2`, over the closed annulus
+$`A = \{\exp(-2\pi R) / 2 \le \|w\| \le \rho\}`, whose inner boundary is the circle $`s = R` of the
+input end at $`0`, the Floer energy of {lean}`u` is its symplectic area, plus $`\beta(R - 1)` times
+the integral of $`H(t)` along the inner boundary circle, minus the integrated curvature:
 
-`∫_A E = ∫_A u^*ω + β(R - 1) ∫₀¹ H(t, u(φ(R + i t))) dt - ∫_A R_K(u)`.
+$`\int_A E = \int_A u^*\omega + \beta(R - 1) \int_0^1 H(t, u(\varphi(R + i t)))\, dt - \int_A R_K(u)`.
 
-Here `u^*ω` is the intrinsic area density on `T_{u(z)} M`, `φ` is the end lift
-`z ↦ exp (-2πz) / 2` and `β = smoothTransition`, so `β(R - 1) = 1` for `R ≥ 2`. The perturbation
-vanishes where `‖w‖ ≥ exp (-2π) / 2`, so the outer radius `ρ` only changes the region where the
-energy is the area, and the outer circle contributes no boundary term. The energy, area and
-curvature densities are integrable over the annulus automatically. -/
+Here $`u^*\omega` is the intrinsic area density on $`T_{u(z)} M`, $`\varphi` is the end lift
+$`z \mapsto \exp(-2\pi z) / 2` and {forward_lean}`β = smoothTransition`, so $`\beta(R - 1) = 1` for
+$`R \ge 2`. The perturbation vanishes where $`\|w\| \ge \exp (-2\pi) / 2`, so the outer radius
+{lean}`ρ` only changes the region where the energy is the area, and the outer circle contributes no
+boundary term. The energy, area and curvature densities are integrable over the annulus
+automatically. -/
 theorem integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -441,10 +453,10 @@ theorem integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_b
     (fun z hz => hK₀ 1 (hTD hz)) (fun z hz => hK₀ Complex.I (hTD hz)) hE hA hRi
   linarith
 
-/-- **The energy bound on annuli of the positive plane, for a manifold target.** If `|H| ≤ B`,
-then for every `R ≥ 1` and `ρ ≥ exp (-2π) / 2` the Floer energy over the annulus
-`exp (-2πR) / 2 ≤ ‖w‖ ≤ ρ` differs from the symplectic area plus the Hamiltonian boundary term by
-at most `B`, uniformly in `R` and `ρ`. -/
+/-- *The energy bound on annuli of the positive plane, for a manifold target.* If $`|H| \le B`, then
+for every $`R \ge 1` and $`\rho \ge \exp (-2\pi) / 2` the Floer energy over the annulus
+$`\exp(-2\pi R) / 2 \le \|w\| \le \rho` differs from the symplectic area plus the Hamiltonian
+boundary term by at most {lean}`B`, uniformly in {lean}`R` and {lean}`ρ`. -/
 theorem abs_integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball_sub_le
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -480,14 +492,16 @@ section PlumbingChart
 open _root_.Complex (equivRealProdCLM)
 open TauCeti.Complex (equivRealProdCLM_symm_realChart realChart_injective)
 
-/-- **The inserted plane solves its Floer equation**, for a manifold target. Let `u` solve the
-Floer equation `(du - X_K)^{0,1} = 0` of the capping datum `K` of the finite end `q` with neck
-length `L > 4` at the image `ψ_L(w)` of a point `w` of the inserted plane outside the circle
-`s_∞ = -L/2` of its end, where `ψ_L` is the plumbing chart of the end `q`. Then `u ∘ ψ_L` solves
-the Floer equation of the negative plane datum of `Hb q` at `w`, for the same almost complex
-structure, because the plumbing map is holomorphic. This includes the pole `0` of the plane and
-the point `1`, which the capping fills in. The vector-space case is
-`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf`. -/
+/-- *The inserted plane solves its Floer equation*, for a manifold target. Let {lean}`u` solve the
+Floer equation $`(du - X_K)^{0,1} = 0` of the capping datum $`K` of the finite end {lean}`q` with
+neck length $`L > 4` at the image $`\psi_L(w)` of a point {lean}`w` of the inserted plane outside
+the circle $`s_{\infty} = -L/2` of its end, where $`\psi_L` is the plumbing chart of the end
+{lean}`q`. Then $`u \circ \psi_L` solves the Floer equation of the negative plane datum of
+{lean}`Hb q` at {lean}`w`, for the same almost complex structure, because the plumbing map is
+holomorphic. This includes the pole $`0` of the plane and the point $`1`, which the capping fills
+in. The vector-space case is
+{forward}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf`.
+-/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_inf
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -522,13 +536,14 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap_single_in
       rw [perturbationPullback_realChart_plumbedPerturbation_single_inf hq hL hwL,
         equivRealProdCLM_symm_stdComplexLineImag])] at h'
 
-/-- **The energy along the plumbing chart of the capping family**, for a manifold target. On a
-measurable set `B` of the inserted plane outside the circle `s_∞ = -L/2` of its end, which may
-contain the pole `0` and the point `1`, the energy of a map `u` over `ψ_L(B)` for the capping
-datum of the finite end `q` with neck length `L > 4` is the energy of `u ∘ ψ_L` over `B` for the
-negative plane datum of `Hb q`, where `ψ_L` is the plumbing chart of the end `q`, as soon as `u` is
-differentiable on `ψ_L(B)`. The vector-space case is
-`SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`. -/
+/-- *The energy along the plumbing chart of the capping family*, for a manifold target. On a
+measurable set {lean}`B` of the inserted plane outside the circle $`s_{\infty} = -L/2` of its end,
+which may contain the pole $`0` and the point $`1`, the energy of a map {lean}`u` over $`\psi_L(B)`
+for the capping datum of the finite end {lean}`q` with neck length $`L > 4` is the energy of
+$`u \circ \psi_L` over {lean}`B` for the negative plane datum of {lean}`Hb q`, where $`\psi_L` is
+the plumbing chart of the end {lean}`q`, as soon as {lean}`u` is differentiable on $`\psi_L(B)`. The
+vector-space case is
+{forward}`SymplecticForm.integral_floerEnergyDensity_image_plumbingMap_single_inf`. -/
 theorem integral_floerEnergyDensity_image_plumbingMap_single_inf (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -575,10 +590,10 @@ open Floer MeasureTheory
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : ℝ → V → ℝ} {Hb : Puncture → ℝ → V → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The integrated curvature of the negative plane.** Let `K` be the negative plane
-perturbation of a period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`. Then for
-every map `u` into the target, the integral of `|R_K(z, u(z))|` over the plane is at most `B`. -/
+/-- *The integrated curvature of the negative plane.* Let $`K` be the negative plane perturbation of
+a period-one $`C^1` Hamiltonian {lean}`H` with $`|H| \le B`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`. Then for every map
+{lean}`u` into the target, the integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`B`. -/
 theorem lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     (u : ℝ × ℝ → V) :
@@ -589,18 +604,20 @@ theorem lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le (ω : 
   simpa using ω.constSmooth.lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le hH
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB u
 
-/-- **The energy identity on discs of the negative plane.** Let `K` be the negative plane
-perturbation of a period-one `C¹` Hamiltonian `H`, with components `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a `C¹` map. For
-`R ≥ 1`, over the disc `‖w‖ ≤ 2 exp (2πR)`, bounded by the circle `s = -R` of the end, the Floer
-energy of `u` is its symplectic area, minus `β(R - 1)` times the integral of `H(t)` along the
-boundary circle, minus the integrated curvature:
+/-- *The energy identity on discs of the negative plane.* Let $`K` be the negative plane
+perturbation of a period-one $`C^1` Hamiltonian {lean}`H`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a
+$`C^1` map. For $`R \ge 1`, over the disc $`\|w\| \le 2 \exp(2\pi R)`, bounded by the circle
+$`s = -R` of the end, the Floer energy of {lean}`u` is its symplectic area, minus $`\beta(R - 1)`
+times the integral of $`H(t)` along the boundary circle, minus the integrated curvature:
 
-`∫_{D_R} E = ∫_{D_R} u^*ω - β(R - 1) ∫₀¹ H(t, u(φ(-R + i t))) dt - ∫_{D_R} R_K(u)`.
+$`\int_{D_R} E = \int_{D_R} u^*\omega - \beta(R - 1) \int_0^1 H(t, u(\varphi(-R + i t)))\, dt - \int_{D_R} R_K(u)`.
 
-Here `φ` is the end lift `z ↦ 2 exp (-2πz)` and `β = smoothTransition`, so `β(R - 1) = 1` for
-`R ≥ 2`. This is the constant-form case of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_negativePlanePerturbation_closedBall`. -/
+Here $`\varphi` is the end lift $`z \mapsto 2 \exp(-2\pi z)` and
+{forward_lean}`β = smoothTransition`, so $`\beta(R - 1) = 1` for $`R \ge 2`. This is the
+constant-form case of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_negativePlanePerturbation_closedBall`.
+-/
 theorem integral_floerEnergyDensity_negativePlanePerturbation_closedBall (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u)
     {R : ℝ} (hR : 1 ≤ R) :
@@ -624,9 +641,9 @@ theorem integral_floerEnergyDensity_negativePlanePerturbation_closedBall (ω : S
     hω.integral_floerEnergyDensity_negativePlanePerturbation_closedBall
       hH (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hu.contMDiff hR
 
-/-- **The energy bound on discs of the negative plane.** If `|H| ≤ B`, then for every `R ≥ 1` the
-Floer energy over the disc `‖w‖ ≤ 2 exp (2πR)` differs from the symplectic area minus the
-Hamiltonian boundary term by at most `B`, uniformly in `R`. -/
+/-- *The energy bound on discs of the negative plane.* If $`|H| \le B`, then for every $`R \ge 1`
+the Floer energy over the disc $`\|w\| \le 2 \exp(2\pi R)` differs from the symplectic area minus
+the Hamiltonian boundary term by at most {lean}`B`, uniformly in {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub_le
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u) {R : ℝ} (hR : 1 ≤ R) :
@@ -645,11 +662,12 @@ theorem abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub
     hω.abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_sub_le
       hH (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB hu.contMDiff hR
 
-/-- **The integrated curvature of the capping family is bounded uniformly in the neck length.**
-Plumb the negative plane with Hamiltonian `Hb q` into the input end `q` of the pair of pants with
-period-one `C¹` Hamiltonians `Hb`, along a neck of length `L > 4`. If `|Hb r| ≤ Bb r`, then for
-every map `u` into the target the integral of `|R_K(z, u(z))|` over the plane is at most
-`Bb q + ∑ r, Bb r`, which does not depend on `L`. -/
+/-- *The integrated curvature of the capping family is bounded uniformly in the neck length.* Plumb
+the negative plane with Hamiltonian {lean}`Hb q` into the input end {lean}`q` of the pair of pants
+with period-one $`C^1` Hamiltonians {lean}`Hb`, along a neck of length $`L > 4`. If
+$`|\operatorname{Hb}(r)| \le \operatorname{Bb}(r)`, then for every map {lean}`u` into the target the
+integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`Bb q + ∑ r, Bb r`, which does not
+depend on {lean}`L`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le
     (ω : SymplecticForm V) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L) {Bb : Puncture → ℝ}
@@ -666,10 +684,10 @@ theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le
 
 /-! ### The positive plane and capping the output -/
 
-/-- **The integrated curvature of the positive plane.** Let `K` be the positive plane
-perturbation of a period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`. Then for
-every map `u` into the target, the integral of `|R_K(z, u(z))|` over the plane is at most `B`. -/
+/-- *The integrated curvature of the positive plane.* Let $`K` be the positive plane perturbation of
+a period-one $`C^1` Hamiltonian {lean}`H` with $`|H| \le B`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`. Then for every map
+{lean}`u` into the target, the integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`B`. -/
 theorem lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     (u : ℝ × ℝ → V) :
@@ -680,21 +698,23 @@ theorem lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le (ω : 
   simpa using ω.constSmooth.lintegral_enorm_hamiltonianCurvature_positivePlanePerturbation_le hH
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB u
 
-/-- **The energy identity on annuli of the positive plane.** Let `K` be the positive plane
-perturbation of a period-one `C¹` Hamiltonian `H`, with components `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a map which is
-`C¹` on `ℂ ∖ {0}`. For `R ≥ 1` and `ρ ≥ exp (-2π) / 2`, over the closed annulus
-`A = {exp (-2πR) / 2 ≤ ‖w‖ ≤ ρ}`, whose inner boundary is the circle `s = R` of the input end at
-`0`, the Floer energy of `u` is its symplectic area, plus `β(R - 1)` times the integral of `H(t)`
-along the inner boundary circle, minus the integrated curvature:
+/-- *The energy identity on annuli of the positive plane.* Let $`K` be the positive plane
+perturbation of a period-one $`C^1` Hamiltonian {lean}`H`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a
+map which is $`C^1` on $`\mathbb{C} \setminus \{0\}`. For $`R \ge 1` and
+$`\rho \ge \exp (-2\pi) / 2`, over the closed annulus
+$`A = \{\exp(-2\pi R) / 2 \le \|w\| \le \rho\}`, whose inner boundary is the circle $`s = R` of the
+input end at $`0`, the Floer energy of {lean}`u` is its symplectic area, plus $`\beta(R - 1)` times
+the integral of $`H(t)` along the inner boundary circle, minus the integrated curvature:
 
-`∫_A E = ∫_A u^*ω + β(R - 1) ∫₀¹ H(t, u(φ(R + i t))) dt - ∫_A R_K(u)`.
+$`\int_A E = \int_A u^*\omega + \beta(R - 1) \int_0^1 H(t, u(\varphi(R + i t)))\, dt - \int_A R_K(u)`.
 
-Here `φ` is the end lift `z ↦ exp (-2πz) / 2` and `β = smoothTransition`, so `β(R - 1) = 1` for
-`R ≥ 2`. The perturbation vanishes where `‖w‖ ≥ exp (-2π) / 2`, so the outer radius `ρ` only
-changes the region where the energy is the area, and the outer circle contributes no boundary
-term. This is the constant-form case of the manifold identity of the same name in
-`SmoothTwoForm.IsNondegenerate`. -/
+Here $`\varphi` is the end lift $`z \mapsto \exp(-2\pi z) / 2` and
+{forward_lean}`β = smoothTransition`, so $`\beta(R - 1) = 1` for $`R \ge 2`. The perturbation
+vanishes where $`\|w\| \ge \exp (-2\pi) / 2`, so the outer radius {lean}`ρ` only changes the region
+where the energy is the area, and the outer circle contributes no boundary term. This is the
+constant-form case of the manifold identity of the same name in
+{name}`SmoothTwoForm.IsNondegenerate`. -/
 theorem integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 1 u {z | Complex.equivRealProdCLM.symm z ≠ 0}) {R ρ : ℝ} (hR : 1 ≤ R)
@@ -723,10 +743,10 @@ theorem integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_b
       hH (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff)
       (contMDiffOn_iff_contDiffOn.mpr hu) hR hρ
 
-/-- **The energy bound on annuli of the positive plane.** If `|H| ≤ B`, then for every `R ≥ 1`
-and `ρ ≥ exp (-2π) / 2` the Floer energy over the annulus `exp (-2πR) / 2 ≤ ‖w‖ ≤ ρ` differs from
-the symplectic area plus the Hamiltonian boundary term by at most `B`, uniformly in `R` and
-`ρ`. -/
+/-- *The energy bound on annuli of the positive plane.* If $`|H| \le B`, then for every $`R \ge 1`
+and $`\rho \ge \exp (-2\pi) / 2` the Floer energy over the annulus
+$`\exp(-2\pi R) / 2 \le \|w\| \le \rho` differs from the symplectic area plus the Hamiltonian
+boundary term by at most {lean}`B`, uniformly in {lean}`R` and {lean}`ρ`. -/
 theorem abs_integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdiff_ball_sub_le
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) {u : ℝ × ℝ → V}
@@ -750,11 +770,12 @@ theorem abs_integral_floerEnergyDensity_positivePlanePerturbation_closedBall_sdi
       hH (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB
       (contMDiffOn_iff_contDiffOn.mpr hu) hR hρ
 
-/-- **The integrated curvature of the output-capping family is bounded uniformly in the neck
-length.** Plumb the output end of the pair of pants with period-one `C¹` Hamiltonians `Ha` into the
-input end of the positive plane with Hamiltonian `Ha ∞`, along a neck of length `L > 4`. If
-`|Ha r| ≤ Ba r`, then for every map `u` into the target the integral of `|R_K(z, u(z))|` over the
-plane is at most `∑ r, Ba r + Ba ∞`, which does not depend on `L`. -/
+/-- *The integrated curvature of the output-capping family is bounded uniformly in the neck length.*
+Plumb the output end of the pair of pants with period-one $`C^1` Hamiltonians {lean}`Ha` into the
+input end of the positive plane with Hamiltonian {lean}`Ha inf`, along a neck of length $`L > 4`. If
+$`|\operatorname{Ha}(r)| \le \operatorname{Ba}(r)`, then for every map {lean}`u` into the target the
+integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`∑ r, Ba r + Ba inf`, which does not
+depend on {lean}`L`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_zero_le
     (ω : SymplecticForm V) {Ha : Puncture → ℝ → V → ℝ} (hHa : ∀ r, Periodic (Ha r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hL : 4 < L) {Ba : Puncture → ℝ}
@@ -777,8 +798,8 @@ open _root_.Complex (equivRealProdCLM I)
 open TauCeti.Complex (equivRealProdCLM_symm_realChart realChart_injective)
 
 omit [FiniteDimensional ℝ V] in
-/-- At the image under `ψ_L` of a point of the inserted plane outside the circle `s_∞ = -L/2`, the
-capped datum is differentiable in the target point. -/
+/-- At the image under $`\psi_L` of a point of the inserted plane outside the circle
+$`s_{\infty} = -L/2`, the capped datum is differentiable in the target point. -/
 private theorem differentiableAt_plumbedPerturbation_single_inf_realChart (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     {w : ℝ × ℝ}
@@ -791,13 +812,13 @@ private theorem differentiableAt_plumbedPerturbation_single_inf_realChart (hq : 
     x v).differentiableAt one_ne_zero
   exact h.comp x ((differentiableAt_const _).prodMk differentiableAt_id)
 
-/-- **The inserted plane solves its Floer equation.** Let `u` solve the Floer equation
-`(du - X_K)^{0,1} = 0` of the capping datum `K` of the finite end `q` with neck length `L > 4` at
-the image `ψ_L(w)` of a point `w` of the inserted plane outside the circle `s_∞ = -L/2` of its end,
-where `ψ_L` is the plumbing chart of the end `q`. Then `u ∘ ψ_L` solves the Floer equation of the
-negative plane datum of `Hb q` at `w`, for the same almost complex structure, because the plumbing
-map is holomorphic. This includes the pole `0` of the plane and the point `1`, which the capping
-fills in. -/
+/-- *The inserted plane solves its Floer equation.* Let {lean}`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` of the capping datum $`K` of the finite end {lean}`q` with neck length
+$`L > 4` at the image $`\psi_L(w)` of a point {lean}`w` of the inserted plane outside the circle
+$`s_{\infty} = -L/2` of its end, where $`\psi_L` is the plumbing chart of the end {lean}`q`. Then
+$`u \circ \psi_L` solves the Floer equation of the negative plane datum of {lean}`Hb q` at
+{lean}`w`, for the same almost complex structure, because the plumbing map is holomorphic. This
+includes the pole $`0` of the plane and the point $`1`, which the capping fills in. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf
     (ω : SymplecticForm V) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L) {w : ℝ × ℝ}
@@ -829,12 +850,13 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap_single_inf
       rw [perturbationPullback_realChart_plumbedPerturbation_single_inf hq hL hwL,
         equivRealProdCLM_symm_stdComplexLineImag])] at h'
 
-/-- **The energy along the plumbing chart of the capping family.** On a measurable set `B` of the
-inserted plane outside the circle `s_∞ = -L/2` of its end, which may contain the pole `0` and the
-point `1`, the energy of a map `u` over `ψ_L(B)` for the capping datum of the finite end `q` with
-neck length `L > 4` is the energy of `u ∘ ψ_L` over `B` for the negative plane datum of `Hb q`,
-where `ψ_L` is the plumbing chart of the end `q`. Here `u` is differentiable on the capped plane:
-at the capped puncture `c_q` and on `ℂ ∖ {0, 1}`. -/
+/-- *The energy along the plumbing chart of the capping family.* On a measurable set {lean}`B` of
+the inserted plane outside the circle $`s_{\infty} = -L/2` of its end, which may contain the pole
+$`0` and the point $`1`, the energy of a map {lean}`u` over $`\psi_L(B)` for the capping datum of
+the finite end {lean}`q` with neck length $`L > 4` is the energy of $`u \circ \psi_L` over {lean}`B`
+for the negative plane datum of {lean}`Hb q`, where $`\psi_L` is the plumbing chart of the end
+{lean}`q`. Here {lean}`u` is differentiable on the capped plane: at the capped puncture $`c_q` and
+on $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem integral_floerEnergyDensity_image_plumbingMap_single_inf (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
     (hL : 4 < L) {B : Set (ℝ × ℝ)} (hBm : MeasurableSet B)

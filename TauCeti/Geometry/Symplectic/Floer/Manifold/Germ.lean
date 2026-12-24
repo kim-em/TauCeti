@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Floer quantities of a map into a manifold depend only on its germ
 
-The perturbed derivative `du - X_K`, the Floer energy density and the Floer equation of a map
-`u : ℝ × ℝ → M` at a point `y` only see `u` near `y`. These are the manifold counterparts of
-`TauCeti.SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq` and
-`TauCeti.SymplecticForm.floerEnergyDensity_congr_of_eventuallyEq` for a vector-space target.
+The perturbed derivative $`du - X_K`, the Floer energy density and the Floer equation of a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` at a point $`y` only see $`u` near $`y`. These are the
+manifold counterparts of {name}`TauCeti.SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq` and
+{name}`TauCeti.SymplecticForm.floerEnergyDensity_congr_of_eventuallyEq` for a vector-space target.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.perturbedMFDeriv_congr_of_eventuallyEq`: the perturbed derivative at `y`
-  only depends on the germ of the map at `y`.
-* `TauCeti.SmoothTwoForm.floerEnergyDensity_congr_of_eventuallyEq`: so does the energy density.
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_eventuallyEq`: so does the Floer
-  equation, for a family of almost complex structures on the tangent spaces of `M`.
+* {forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_congr_of_eventuallyEq`: the perturbed derivative
+  at $`y` only depends on the germ of the map at $`y`.
+* {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_congr_of_eventuallyEq`: so does the energy
+  density.
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_eventuallyEq`: so does the
+  Floer equation, for a family of almost complex structures on the tangent spaces of $`M`.
 -/
 
 public section
@@ -35,7 +39,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
   {u u' : ℝ × ℝ → M} {y : ℝ × ℝ}
 
-/-- The perturbed derivative at `y` only depends on the germ of the map at `y`. -/
+/-- The perturbed derivative at {lean}`y` only depends on the germ of the map at {lean}`y`. -/
 theorem perturbedMFDeriv_congr_of_eventuallyEq (ω : SmoothTwoForm I M) (Ks Kt : ℝ × ℝ → M → ℝ)
     (h : u =ᶠ[𝓝 y] u') :
     ω.perturbedMFDeriv Ks Kt u y =
@@ -47,7 +51,7 @@ theorem perturbedMFDeriv_congr_of_eventuallyEq (ω : SmoothTwoForm I M) (Ks Kt :
   -- The identification of the tangent spaces at `u y = u' y` is the identity.
   rfl
 
-/-- The Floer energy density at `y` only depends on the germ of the map at `y`. -/
+/-- The Floer energy density at {lean}`y` only depends on the germ of the map at {lean}`y`. -/
 theorem floerEnergyDensity_congr_of_eventuallyEq (ω : SmoothTwoForm I M) (Ks Kt : ℝ × ℝ → M → ℝ)
     (h : u =ᶠ[𝓝 y] u') : ω.floerEnergyDensity Ks Kt u y = ω.floerEnergyDensity Ks Kt u' y := by
   have hy : u y = u' y := h.eq_of_nhds
@@ -57,8 +61,8 @@ theorem floerEnergyDensity_congr_of_eventuallyEq (ω : SmoothTwoForm I M) (Ks Kt
   convert rfl using 2
   rw [hy]
 
-/-- The Floer equation at `y`, for a family `J` of almost complex structures on the tangent spaces
-of `M`, only depends on the germ of the map at `y`. -/
+/-- The Floer equation at {lean}`y`, for a family {lean}`J` of almost complex structures on the
+tangent spaces of {lean}`M`, only depends on the germ of the map at {lean}`y`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_of_eventuallyEq (ω : SmoothTwoForm I M)
     (Ks Kt : ℝ × ℝ → M → ℝ) {J : (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (h : u =ᶠ[𝓝 y] u')

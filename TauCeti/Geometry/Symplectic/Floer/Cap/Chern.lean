@@ -11,77 +11,87 @@ import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.UnitaryFrame
 import TauCeti.Topology.Homotopy.Extension.Cube
 import TauCeti.Topology.VectorBundle.Complex.RectangleTrans
 import TauCeti.Topology.VectorBundle.FiberCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of the sphere bounded by two caps
 
-Let `γ` be a loop in a space `X` based at `x`, and let `u` and `u'` be two caps of `γ`: maps of the
-unit square that run along `γ` on the edge `s = 0` and stay at `x` on the other three edges
-(`s = 1`, the centre of the disc, and `t = 0`, `t = 1`, its seam). Gluing `u` run backwards to
-`u'` along `γ` gives a sphere, whose square is
-`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`: `u` run backwards for `s ≤ 1/2` and `u'`
-for `s ≥ 1/2`. For smooth based caps of a loop in a manifold this sphere represents the class
-`D' -ᵥ D ∈ π₂(M, x)` by which the raw caps of `u'` and `u` differ
-(`TauCeti.Floer.IsSmoothBasedCap.homotopyClass_vsub_homotopyClass_toMul`).
+Let $`\gamma` be a loop in a space $`X` based at $`x`, and let $`u` and $`u'` be two caps of
+$`\gamma`: maps of the unit square that run along $`\gamma` on the edge $`s = 0` and stay at $`x` on
+the other three edges ($`s = 1`, the centre of the disc, and $`t = 0`, $`t = 1`, its seam). Gluing
+$`u` run backwards to $`u'` along $`\gamma` gives a sphere, whose square is
+{forward_lean (ns := TauCeti.Floer.IsSmoothBasedCap)}`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`:
+$`u` run backwards for $`s \le 1/2` and $`u'` for $`s \ge 1/2`. For smooth based caps of a loop in a
+manifold this sphere represents the class $`D' -_{v} D \in \pi_2(M, x)` by which the raw caps of
+$`u'` and $`u` differ
+({name}`TauCeti.Floer.IsSmoothBasedCap.homotopyClass_vsub_homotopyClass_toMul`).
 
-This file computes the first Chern number of that sphere from frames over the two caps. Let `E` be
-a complex vector bundle over `X`, and let `φ` and `φ'` be continuous frames of `E` along `u` and
-`u'` that are constant on the three edges at `x`, so that they are frames over the two discs.
-Along `γ` they differ by a loop `k` of automorphisms of the model fibre,
-`φ (0, t) = φ' (0, t) ∘ k t`. Then the clutching number of the sphere is minus the winding number
-of `det k` (`TauCeti.Floer.clutchingNumber_mul_two_pi_eq_of_rectangleTrans`): for every continuous
-lift `θ` of `t ↦ det (k t) / |det (k t)|` through `Circle.exp`,
+This file computes the first Chern number of that sphere from frames over the two caps. Let $`E` be
+a complex vector bundle over $`X`, and let $`\varphi` and $`\varphi'` be continuous frames of $`E`
+along $`u` and $`u'` that are constant on the three edges at $`x`, so that they are frames over the
+two discs. Along $`\gamma` they differ by a loop $`k` of automorphisms of the model fibre,
+$`\varphi (0, t) = \varphi' (0, t) \circ k t`. Then the clutching number of the sphere is minus the
+winding number of $`\det k`
+({forward}`TauCeti.Floer.clutchingNumber_mul_two_pi_eq_of_rectangleTrans`): for every continuous
+lift $`\theta` of $`t \mapsto \det(k(t)) / |\det(k(t))|` through {name}`Circle.exp`,
 
-`2π c₁(E)[u' ∪ -u] = θ 0 - θ 1`.
+$`2\pi c_1(E)[u' \cup -u] = \theta 0 - \theta 1`.
 
-The proof computes the clutching number with the frame of the sphere that is `φ` on the half
-`s ≤ 1/2` and `φ' ∘ k` on the half `s ≥ 1/2`, continuous because the two agree along `γ`. Read in
-a trivialization near `x`, its clutching function is constant on the bottom, top and left edges of
-the square, where the frame is `φ` or `φ'` at `x`, and it is a constant times `det (k t)⁻¹` along
-the right edge, where the frame is `φ' ∘ k t` at the centre of `u'`.
+The proof computes the clutching number with the frame of the sphere that is $`\varphi` on the half
+$`s \le 1/2` and $`\varphi' \circ k` on the half $`s \ge 1/2`, continuous because the two agree
+along $`\gamma`. Read in a trivialization near $`x`, its clutching function is constant on the
+bottom, top and left edges of the square, where the frame is $`\varphi` or $`\varphi'` at $`x`, and
+it is a constant times $`\det (k t)^{-1}` along the right edge, where the frame is
+$`\varphi' \circ k t` at the centre of $`u'`.
 
-For the tangent bundle `(TM, J)` of a manifold with a fiberwise nondegenerate two-form `σ` and an
-almost complex structure `J` tamed by `σ`, this computes the first Chern number of the sphere by
-which two smooth based caps of a loop differ
-(`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`).
-Real frames `χ`, `χ'` of `TM` along the caps that are complex linear for `J`
-(`χ z (i v) = J (χ z v)`) and constant on the three edges at the base point differ along `γ` by a
-loop `k` of complex-linear automorphisms of the model `G`, and `2π c₁(D' -ᵥ D) = θ 0 - θ 1` for
-every continuous lift `θ` of `det_ℂ k / |det_ℂ k|`. Such frames exist along every smooth based cap
-(`TauCeti.Floer.IsSmoothBasedCap.exists_frame_eq_on_edges`): any frame along the cap becomes
-constant on the three edges after composing it with the change of frame read through a retraction
-of the plane onto these edges. When `J` is compatible with `σ`, the same normalization of a unitary
-frame gives frames over the cap which are moreover symplectic, hence unitary for `σ` and `J`
-(`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`).
+For the tangent bundle $`(TM, J)` of a manifold with a fiberwise nondegenerate two-form $`\sigma`
+and an almost complex structure $`J` tamed by $`\sigma`, this computes the first Chern number of the
+sphere by which two smooth based caps of a loop differ
+({forward}`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`).
+Real frames $`\chi`, $`\chi'` of $`TM` along the caps that are complex linear for $`J`
+($`\chi(z)(i v) = J(\chi(z)(v))`) and constant on the three edges at the base point differ along
+$`\gamma` by a loop $`k` of complex-linear automorphisms of the model $`G`, and
+$`2\pi c_1(D' -_{v} D) = \theta(0) - \theta(1)` for every continuous lift $`\theta` of
+$`\det_{\mathbb{C}} k / |\det_{\mathbb{C}} k|`. Such frames exist along every smooth based cap
+({forward}`TauCeti.Floer.IsSmoothBasedCap.exists_frame_eq_on_edges`): any frame along the cap
+becomes constant on the three edges after composing it with the change of frame read through a
+retraction of the plane onto these edges. When $`J` is compatible with $`\sigma`, the same
+normalization of a unitary frame gives frames over the cap which are moreover symplectic, hence
+unitary for $`\sigma` and $`J`
+({forward}`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`).
 
 This is the topological half of the recapping law for the grading of capped orbits. The
-Conley–Zehnder index of a capped orbit, read in a symplectic trivialization over the cap, changes
-by twice the Maslov index of the change of trivialization
-(`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_add_maslovIndex`). For unitary frames over the
-two caps, the change of trivialization along the orbit is the loop `k⁻¹` of unitary maps, whose
-Maslov index is minus the winding of its complex determinant; the recapping law that results is
-`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`, in
-`TauCeti.Geometry.Symplectic.Floer.Cap.ConleyZehnder`.
+Conley–Zehnder index of a capped orbit, read in a symplectic trivialization over the cap, changes by
+twice the Maslov index of the change of trivialization
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder")}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_add_maslovIndex`).
+For unitary frames over the two caps, the change of trivialization along the orbit is the loop
+$`k^{-1}` of unitary maps, whose Maslov index is minus the winding of its complex determinant; the
+recapping law that results is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.ConleyZehnder")}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.ConleyZehnder`.
 
 ## Main results
 
-* `TauCeti.Floer.clutchingNumber_mul_two_pi_eq_of_rectangleTrans`: the clutching number of the
-  sphere glued from two caps is minus the winding of the change of frame along their common loop.
-* `TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`:
+* {forward}`TauCeti.Floer.clutchingNumber_mul_two_pi_eq_of_rectangleTrans`: the clutching number of
+  the sphere glued from two caps is minus the winding of the change of frame along their common
+  loop.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`:
   the first Chern number of the sphere by which two smooth based caps differ, from complex frames
   over the caps.
-* `TauCeti.Floer.IsSmoothBasedCap.exists_frame_eq_on_edges`: complex frames of the tangent bundle
-  along a smooth based cap, constant on the three edges at the base point, exist.
-* `TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`: for a compatible almost
-  complex structure, such frames can moreover be taken unitary.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.exists_frame_eq_on_edges`: complex frames of the tangent
+  bundle along a smooth based cap, constant on the three edges at the base point, exist.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`: for a compatible
+  almost complex structure, such frames can moreover be taken unitary.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a surface by clutching) and Section 12.1
   (the grading of capped periodic orbits and its change under recapping).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (trivializations over caps and the recapping law).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (trivializations over caps and the recapping law).
 -/
 
 public section
@@ -105,9 +115,10 @@ variable {X : Type*} [TopologicalSpace X]
 
 omit [FiniteDimensional ℂ F] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
   [VectorBundle ℂ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℂ (E x)] in
-/-- On the boundary of the square, the frame of `exists_frame_rectangleTrans` is `φ₀` on the half
-`s ≤ 1/2` and `φ₀' ∘ k` on the half `s ≥ 1/2`, when `φ` and `φ'` are constant, equal to `φ₀` and
-`φ₀'`, on the edges `s = 1`, `t = 0`, `t = 1` of the unit square. -/
+/-- On the boundary of the square, the frame of {name}`exists_frame_rectangleTrans` is {lean}`φ₀` on
+the half $`s \le 1/2` and $`\varphi_0' \circ k` on the half $`s \ge 1/2`, when {lean}`φ` and
+{lean}`φ'` are constant, equal to {lean}`φ₀` and {lean}`φ₀'`, on the edges $`s = 1`, $`t = 0`,
+$`t = 1` of the unit square. -/
 private theorem mk_frame_rectangleTrans_of_boundary {x : X} {u u' : ℝ × ℝ → X}
     {p : Ω^ (Fin 2) X x} {φ : ∀ z, F ≃L[ℂ] E (u z)} {φ' : ∀ z, F ≃L[ℂ] E (u' z)}
     {φ₀ φ₀' : F ≃L[ℂ] E x}
@@ -142,14 +153,16 @@ private theorem mk_frame_rectangleTrans_of_boundary {x : X} {u u' : ℝ × ℝ �
     · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr h)
 
-/-- **The clutching number of a sphere glued from two caps.** Let `u` and `u'` be maps of the
-plane that agree on the line `s = 0`, and let `p` be the sphere at `x` whose square is
-`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, `u` run backwards followed by `u'`. Let `φ`
-and `φ'` be continuous frames of `E` along `u` and `u'` that are constant, equal to `φ₀` and `φ₀'`,
-on the three edges `s = 1`, `t = 0` and `t = 1` of the unit square, and let `k` be a family of
-automorphisms of `F` with `φ (0, t) = φ' (0, t) ∘ k t` along the edge `s = 0` (it is automatically
-continuous, since `φ` and `φ'` are). Then for every continuous lift `θ` of the normalized
-determinant of `k` through `Circle.exp`, `2π` times the clutching number of `p` is `θ 0 - θ 1`. -/
+/-- *The clutching number of a sphere glued from two caps.* Let {lean}`u` and {lean}`u'` be maps of
+the plane that agree on the line $`s = 0`, and let {lean}`p` be the sphere at {lean}`x` whose square
+is {lean}`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`, {lean}`u` run backwards followed by
+{lean}`u'`. Let {lean}`φ` and {lean}`φ'` be continuous frames of {lean}`E` along {lean}`u` and
+{lean}`u'` that are constant, equal to {lean}`φ₀` and {lean}`φ₀'`, on the three edges $`s = 1`,
+$`t = 0` and $`t = 1` of the unit square, and let {lean}`k` be a family of automorphisms of
+{lean}`F` with $`\varphi (0, t) = \varphi' (0, t) \circ k t` along the edge $`s = 0` (it is
+automatically continuous, since {lean}`φ` and {lean}`φ'` are). Then for every continuous lift
+{lean}`θ` of the normalized determinant of {lean}`k` through {name}`Circle.exp`, $`2\pi` times the
+clutching number of {lean}`p` is {lean}`θ 0 - θ 1`. -/
 theorem clutchingNumber_mul_two_pi_eq_of_rectangleTrans {x : X} {u u' : ℝ × ℝ → X}
     (hseam : ∀ t, u (0, t) = u' (0, t)) {p : Ω^ (Fin 2) X x}
     (hp : ∀ y, p y = rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' ((y 0 : ℝ), (y 1 : ℝ)))
@@ -235,7 +248,7 @@ variable [T2Space M] [SigmaCompactSpace M] {σ : SmoothTwoForm I M} {x : M} {γ 
   {u u' : ℝ × ℝ → M}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-/-- A smooth based cap is at the base point on the three edges `s = 1`, `t = 0`, `t = 1` of the
+/-- A smooth based cap is at the base point on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the
 unit square. -/
 private theorem IsSmoothBasedCap.apply_eq_of_edge (hu : IsSmoothBasedCap I γ u) {s t : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
@@ -246,10 +259,10 @@ private theorem IsSmoothBasedCap.apply_eq_of_edge (hu : IsSmoothBasedCap I γ u)
   · simpa using hu.apply_seam_one ⟨s, hs⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- A continuous real frame `χ` of the tangent bundle along a smooth based cap `u`, complex linear
-for `J` and constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square, gives a
-continuous complex frame of `(TM, J)` along `u` that is constant on these edges, where `u` is at
-the base point. -/
+/-- A continuous real frame {lean}`χ` of the tangent bundle along a smooth based cap {lean}`u`,
+complex linear for {lean}`J` and constant on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the
+unit square, gives a continuous complex frame of $`(TM, J)` along {lean}`u` that is constant on
+these edges, where {lean}`u` is at the base point. -/
 private theorem IsSmoothBasedCap.complexFrame_of_eq_on_edges (hu : IsSmoothBasedCap I γ u)
     {χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)}
     (hχ : Continuous fun q : (ℝ × ℝ) × G ↦ (⟨u q.1, χ q.1 q.2⟩ : TangentBundle I M))
@@ -272,15 +285,18 @@ private theorem IsSmoothBasedCap.complexFrame_of_eq_on_edges (hu : IsSmoothBased
   -- The tangent spaces are all the model space, so equal points carry the same vectors.
   exact TotalSpace.ext ((hu.apply_eq_of_edge hs ht hst).trans hx₀.symm) HEq.rfl
 
-/-- **The first Chern number of the sphere bounded by two smooth caps.** Let `u` and `u'` be
-smooth based caps of a loop `γ` at `x`, in a manifold with a fiberwise nondegenerate two-form `σ`
-taming an almost complex structure `J`. Let `χ` and `χ'` be real frames of the tangent bundle along
-`u` and `u'`, continuous into the tangent bundle, complex linear for `J`, and constant on the three
-edges `s = 1`, `t = 0`, `t = 1` of the unit square, where the caps are at `x`. Along `γ` they
-differ by a family `k` of complex-linear automorphisms of the model (necessarily a continuous
-loop), `χ (0, t) = χ' (0, t) ∘ k t`. Then for every continuous lift `θ` of the normalized complex
-determinant of `k` through `Circle.exp`, `2π` times the first Chern number of the sphere
-`D' -ᵥ D` by which the raw caps of `u'` and `u` differ is `θ 0 - θ 1`. -/
+/-- *The first Chern number of the sphere bounded by two smooth caps.* Let {lean}`u` and {lean}`u'`
+be smooth based caps of a loop {lean}`γ` at {lean}`x`, in a manifold with a fiberwise nondegenerate
+two-form {lean}`σ` taming an almost complex structure {lean}`J`. Let {lean}`χ` and {lean}`χ'` be
+real frames of the tangent bundle along {lean}`u` and {lean}`u'`, continuous into the tangent
+bundle, complex linear for {lean}`J`, and constant on the three edges $`s = 1`, $`t = 0`, $`t = 1`
+of the unit square, where the caps are at {lean}`x`. Along {lean}`γ` they differ by a family
+{lean}`k` of complex-linear automorphisms of the model (necessarily a continuous loop),
+$`\chi (0, t) = \chi' (0, t) \circ k t`. Then for every continuous lift {lean}`θ` of the normalized
+complex determinant of {lean}`k` through {name}`Circle.exp`, $`2\pi` times the first Chern number of
+the sphere $`D' -_{v} D` by which the raw caps of {lean}`u'` and {lean}`u` differ is
+{lean}`θ 0 - θ 1`.
+-/
 theorem IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq
     (h : σ.IsNondegenerate) (hJ : σ.Tames J) (hu : IsSmoothBasedCap I γ u)
     (hu' : IsSmoothBasedCap I γ u')
@@ -316,9 +332,10 @@ theorem IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_
 
 /-! ### Frames over a cap that are constant on its edges at the base point -/
 
-/-- A retraction of the plane onto the three edges `s = 1`, `t = 0`, `t = 1` of the unit square:
-clamp to the square, then apply, in the coordinates `(1 - s, t)`, a retraction of the cylinder
-`I × I` onto `{0} × I ∪ I × {0, 1}` given by the homotopy extension property of `{0, 1}`. -/
+/-- A retraction of the plane onto the three edges $`s = 1`, $`t = 0`, $`t = 1` of the unit square:
+clamp to the square, then apply, in the coordinates $`(1 - s, t)`, a retraction of the cylinder
+$`I \times I` onto $`\{0\} \times I \cup I \times \{0, 1\}` given by the homotopy extension property
+of $`\{0, 1\}`. -/
 private theorem exists_capEdgeRetraction :
     ∃ ρ : ℝ × ℝ → ℝ × ℝ, Continuous ρ ∧
       (∀ z, (ρ z).1 ∈ Icc (0 : ℝ) 1 ∧ (ρ z).2 ∈ Icc (0 : ℝ) 1 ∧
@@ -353,12 +370,13 @@ private theorem exists_capEdgeRetraction :
 
 omit [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M]
   [SigmaCompactSpace M] in
-/-- **Normalizing a frame over a cap on its edges.** Let `φ` be a continuous frame of the tangent
-bundle along a smooth based cap `u`, complex linear for `J`. Composing it with the change of frame
-`A z = φ(ρ z)⁻¹ ∘ φ(1, 0)`, read through a retraction `ρ` of the plane onto the three edges
-`s = 1`, `t = 0`, `t = 1` of the unit square, gives a frame `z ↦ φ z ∘ A z` which is still
-continuous and complex linear, and is constant on these edges. Each `A z` compares two values of
-`φ` at the base point: `φ y ∘ A z = φ (1, 0)` for a point `y` where `u` is at the base point. -/
+/-- *Normalizing a frame over a cap on its edges.* Let {lean}`φ` be a continuous frame of the
+tangent bundle along a smooth based cap {lean}`u`, complex linear for {lean}`J`. Composing it with
+the change of frame $`A z = \varphi(\rho z)^{-1} \circ \varphi(1, 0)`, read through a retraction
+$`\rho` of the plane onto the three edges $`s = 1`, $`t = 0`, $`t = 1` of the unit square, gives a
+frame $`z \mapsto \varphi z \circ A z` which is still continuous and complex linear, and is constant
+on these edges. Each $`A z` compares two values of {lean}`φ` at the base point:
+$`\varphi y \circ A z = \varphi (1, 0)` for a point $`y` where {lean}`u` is at the base point. -/
 private theorem IsSmoothBasedCap.exists_frame_eq_on_edges_of_frame (hu : IsSmoothBasedCap I γ u)
     {φ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)}
     (hφ : Continuous fun q : (ℝ × ℝ) × G ↦ (⟨u q.1, φ q.1 q.2⟩ : TangentBundle I M))
@@ -408,11 +426,13 @@ private theorem IsSmoothBasedCap.exists_frame_eq_on_edges_of_frame (hu : IsSmoot
   · rw [hfix hs ht hst, hfix hcorner.1 hcorner.2 (Or.inl rfl)]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- **Frames over a cap.** Along every smooth based cap `u` of a loop at `x` there is a real frame
-of the tangent bundle, continuous into the tangent bundle and complex linear for an almost complex
-structure `J`, that is constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square,
-where `u` is at `x`: a frame of the tangent bundle over the disc. Such frames are the input of
-`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`. -/
+/-- *Frames over a cap.* Along every smooth based cap {lean}`u` of a loop at {lean}`x` there is a
+real frame of the tangent bundle, continuous into the tangent bundle and complex linear for an
+almost complex structure {lean}`J`, that is constant on the three edges $`s = 1`, $`t = 0`, $`t = 1`
+of the unit square, where {lean}`u` is at {lean}`x`: a frame of the tangent bundle over the disc.
+Such frames are the input of
+{name}`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`.
+-/
 theorem IsSmoothBasedCap.exists_frame_eq_on_edges (hu : IsSmoothBasedCap I γ u) :
     ∃ χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z),
       Continuous (fun q : (ℝ × ℝ) × G ↦ (⟨u q.1, χ q.1 q.2⟩ : TangentBundle I M)) ∧
@@ -426,12 +446,14 @@ theorem IsSmoothBasedCap.exists_frame_eq_on_edges (hu : IsSmoothBasedCap I γ u)
   exact ⟨fun z ↦ (A z).trans (φ z), hc, hJ, hedge⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- **Unitary frames over a cap.** Let `J` be an almost complex structure compatible with a
-two-form `σ`, and `K` a complex inner product space of the right dimension. Along every smooth
-based cap `u` of a loop at `x` there is a real frame `χ z : K ≃ T_(u z) M`, continuous into the
-tangent bundle, complex linear for `J`, carrying the symplectic form `Im ⟪·, ·⟫_ℂ` of `K` to `σ`,
-and constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square, where `u` is at
-`x`: a unitary trivialization of `(TM, σ, J)` over the disc. -/
+/-- *Unitary frames over a cap.* Let {lean}`J` be an almost complex structure compatible with a
+two-form {lean}`σ`, and {lean}`K` a complex inner product space of the right dimension. Along every
+smooth based cap {lean}`u` of a loop at {lean}`x` there is a real frame
+$`\chi z : K \simeq T_{u z} M`, continuous into the tangent bundle, complex linear for {lean}`J`,
+carrying the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of
+{lean}`K` to {lean}`σ`, and constant on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the unit
+square, where {lean}`u` is at {lean}`x`: a unitary trivialization of $`(TM, \sigma, J)` over the
+disc. -/
 theorem IsSmoothBasedCap.exists_unitary_frame_eq_on_edges {K : Type*} [NormedAddCommGroup K]
     [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [Fact (finrank ℝ E = 2 * finrank ℂ K)]
     (hJ : σ.Compatible J) (hu : IsSmoothBasedCap I γ u) :
@@ -454,9 +476,9 @@ theorem IsSmoothBasedCap.exists_unitary_frame_eq_on_edges {K : Type*} [NormedAdd
     _ = (inner ℂ v w).im := hφσ _ _ _
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-/-- A frame over the unit square constant on its three edges `s = 1`, `t = 0`, `t = 1`, such as
-the frames over a cap of `TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`, takes
-the same value at any two points of these edges. -/
+/-- A frame over the unit square constant on its three edges $`s = 1`, $`t = 0`, $`t = 1`, such as
+the frames over a cap of {name}`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`,
+takes the same value at any two points of these edges. -/
 theorem apply_eq_apply_of_eq_on_edges {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     {χ : ∀ z, K ≃L[ℝ] TangentSpace I (u z)}
     (hχ : ∀ s t : ℝ, s ∈ Icc 0 1 → t ∈ Icc 0 1 → (s = 1 ∨ t = 0 ∨ t = 1) → ∀ v,
@@ -467,8 +489,8 @@ theorem apply_eq_apply_of_eq_on_edges {K : Type*} [NormedAddCommGroup K] [Normed
   (hχ s t hs ht hst v).trans (hχ s' t' hs' ht' hst' v).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-/-- A frame over the unit square constant on its three edges `s = 1`, `t = 0`, `t = 1` takes the
-same value at the two ends `(0, 0)` and `(0, 1)` of the edge `s = 0`: along the loop of a cap,
+/-- A frame over the unit square constant on its three edges $`s = 1`, $`t = 0`, $`t = 1` takes the
+same value at the two ends $`(0, 0)` and $`(0, 1)` of the edge $`s = 0`: along the loop of a cap,
 frames over the cap restrict to periodic frames. -/
 theorem apply_zero_eq_apply_one_of_eq_on_edges {K : Type*} [NormedAddCommGroup K]
     [NormedSpace ℝ K] {χ : ∀ z, K ≃L[ℝ] TangentSpace I (u z)}

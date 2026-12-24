@@ -22,90 +22,101 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Geometry.Symplectic.JHolomorphic.Prod.Skew
 import TauCeti.MeasureTheory.Integral.WithLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gromov's graph construction for the inhomogeneous Floer equation
 
-Let `(V, ω)` be a symplectic vector space, `J` a family of almost complex structures on `V`
-depending on a domain point `z = (s, t)` and a target point `x`, and `K = K_s ds + K_t dt` a
-Hamiltonian perturbation. Write `X_K = ds ⊗ X_{K_s} + dt ⊗ X_{K_t}`
-(`TauCeti.SymplecticForm.hamiltonianOneForm`) and `j` for the standard complex structure on
-`ℝ × ℝ`. Following Gromov, put on `(ℝ × ℝ) × V` the almost complex structure
+Let $`(V, \omega)` be a symplectic vector space, $`J` a family of almost complex structures on $`V`
+depending on a domain point $`z = (s, t)` and a target point $`x`, and $`K = K_s ds + K_t dt` a
+Hamiltonian perturbation. Write $`X_K = ds \otimes X_{K_s} + dt \otimes X_{K_t}`
+({name}`TauCeti.SymplecticForm.hamiltonianOneForm`) and $`j` for the standard complex structure on
+$`\mathbb{R} \times \mathbb{R}`. Following Gromov, put on $`(\mathbb{R} \times \mathbb{R}) \times V`
+the almost complex structure
 
-`J_K(z, x)(ξ, v) = (j ξ, J(z, x) (v - X_K ξ) + X_K (j ξ))`,
+$`J_K(z, x)(\xi, v) = (j \xi, J(z, x)(v - X_K \xi) + X_K(j \xi))`,
 
-the skew product of `j` and `J(z, x)` along `X_K(z, x)`
-(`TauCeti.SymplecticForm.floerGraphAlmostComplex`). Then:
+the skew product of $`j` and $`J(z, x)` along $`X_K(z, x)`
+({forward}`TauCeti.SymplecticForm.floerGraphAlmostComplex`). Then:
 
-* a map `u` solves the Floer equation `(du - X_K)^{0,1} = 0` at `z` exactly when its graph
-  `w ↦ (w, u w)` is `J_K`-holomorphic at `z`
-  (`TauCeti.SymplecticForm.isJHolomorphicAt_graph_floerGraphAlmostComplex_iff`);
-* the projection of a `J_K`-holomorphic map to `ℝ × ℝ` is `j`-holomorphic
-  (`TauCeti.IsJHolomorphicAt.fst_of_floerGraphAlmostComplex`), and a map into a
-  single fibre `{z} × V` is `J_K`-holomorphic exactly when it is holomorphic for the frozen
-  structure `J(z, ·)`
-  (`TauCeti.SymplecticForm.isJHolomorphicAt_prodMk_floerGraphAlmostComplex_iff`).
+* a map $`u` solves the Floer equation $`(du - X_K)^{0,1} = 0` at $`z` exactly when its graph
+  $`w \mapsto (w, u w)` is $`J_K`-holomorphic at $`z`
+  ({forward}`TauCeti.SymplecticForm.isJHolomorphicAt_graph_floerGraphAlmostComplex_iff`);
+* the projection of a $`J_K`-holomorphic map to $`\mathbb{R} \times \mathbb{R}` is $`j`-holomorphic
+  ({forward}`TauCeti.IsJHolomorphicAt.fst_of_floerGraphAlmostComplex`), and a map into a
+  single fibre $`\{z\} \times V` is $`J_K`-holomorphic exactly when it is holomorphic for the frozen
+  structure $`J(z, \cdot)`
+  ({forward}`TauCeti.SymplecticForm.isJHolomorphicAt_prodMk_floerGraphAlmostComplex_iff`).
 
 Thus solutions of the inhomogeneous equation become pseudoholomorphic curves of a product, and
-the vertical maps, those lying in one fibre, are the pseudoholomorphic spheres for `J` frozen at a
+the vertical maps, those lying in one fibre, are the pseudoholomorphic spheres for $`J` frozen at a
 domain point.
 
-The same structure in complex coordinates `z = s + i t ∈ ℂ`, for a structure `J(z, x)` and a
-one-form `X(z, x) : ℂ →L[ℝ] V` that need not come from a symplectic form, is
-`J' = TauCeti.Floer.graphStructure J X`, a continuous-linear-map-valued function on the Euclidean
-product `WithLp 2 (ℂ × V)` sending `(ξ, v)` to `(i ξ, J(z, x)(v - X(z, x) ξ) + X(z, x)(i ξ))`. For
-Floer data `ω`, `J`, `K_s`, `K_t` it is `J_K` read in the complex coordinate `z = s + i t`
-(`TauCeti.Floer.graphStructure_toLp_eq_floerGraphAlmostComplex`). This is the form consumed by
-the local compactness theory of pseudoholomorphic curves. The arbitrary-one-form operator is the
+The same structure in complex coordinates $`z = s + i t \in \mathbb{C}`, for a structure $`J(z, x)`
+and a one-form $`X(z, x)` (a continuous $`\mathbb{R}`-linear map from $`\mathbb{C}` to $`V`) that
+need not come from a symplectic form, is $`J'` = {forward_lean}`TauCeti.Floer.graphStructure J X`, a
+continuous-linear-map-valued function on the Euclidean product {forward_lean}`WithLp 2 (ℂ × V)`
+sending $`(\xi, v)` to $`(i \xi, J(z, x)(v - X(z, x) \xi) + X(z, x)(i \xi))`. For Floer data
+$`\omega`, $`J`, $`K_s`, $`K_t` it is $`J_K` read in the complex coordinate $`z = s + i t`
+({forward}`TauCeti.Floer.graphStructure_toLp_eq_floerGraphAlmostComplex`). This is the form consumed
+by the local compactness theory of pseudoholomorphic curves. The arbitrary-one-form operator is the
 native algebraic skew product in these coordinates
-(`TauCeti.Floer.graphStructure_toLp_eq_skewProd`),
-without a finite-dimensionality requirement on the target. It squares to `-1` wherever `J` does
-(`TauCeti.Floer.graphStructure_graphStructure`), is as regular as `J` and `X`
-(`TauCeti.Floer.contDiffOn_graphStructure`), is invariant under the translations along `(1, 0)`
-when `J` and `X` do not depend on `re z` (`TauCeti.Floer.graphStructure_periodic`), has derivatives
-independent of `z` when `J` and `X` do not depend on `z` at all
-(`TauCeti.Floer.iteratedFDeriv_graphStructure_comp_snd_eq`), and `u` solves
-`∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` at `y` exactly when its graph `U` solves
-`∂ₜU = J'(U) ∂ₛU` there (`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`). The same
-holds for the graph `w ↦ (μ w, u w)` with the domain coordinate rescaled by `μ ≠ 0`, for the
-rescaled data `J(μ⁻¹ ζ, x)` and `μ⁻¹ X(μ⁻¹ ζ, x)`
-(`TauCeti.Floer.fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff`). When the inner product of `V`
-is the metric `ω(·, J₀ ·)`, the split form `σ ⊕ ω` of the standard area form `σ` on `ℂ` and `ω`
-tames `J'` wherever `ω` tames `J` and `X` is small compared with the taming constant
-(`TauCeti.Floer.mul_norm_sq_le_prodL2_graphStructure`); rescaling makes `X` small. On a compact
-window `D × K`, one scale does this uniformly, and the rescaled structure is then `C²`, squares to
-`-1` and is bounded near the image of the window
-(`TauCeti.Floer.exists_rescaled_graphStructure`). The rescaled graph has energy density
-`μ² + ‖∂ₛu‖²` (`TauCeti.Floer.norm_fderiv_toLp_smul_prodMk_sq`), so its energy over a region is
-`μ²` times the area plus the energy of `u`
-(`TauCeti.Floer.setIntegral_norm_fderiv_toLp_smul_prodMk_sq`). The same holds for derivatives
-taken within a set, as on a half-disc
-(`TauCeti.Floer.setIntegral_norm_fderivWithin_toLp_smul_prodMk_sq`).
+({forward}`TauCeti.Floer.graphStructure_toLp_eq_skewProd`), without a finite-dimensionality
+requirement on the target. It squares to $`-1` wherever $`J` does
+({forward}`TauCeti.Floer.graphStructure_graphStructure`), is as regular as $`J` and $`X`
+({forward}`TauCeti.Floer.contDiffOn_graphStructure`), is invariant under the translations along
+$`(1, 0)` when $`J` and $`X` do not depend on $`\operatorname{re}(z)`
+({forward}`TauCeti.Floer.graphStructure_periodic`), has derivatives independent of $`z` when $`J`
+and $`X` do not depend on $`z` at all
+({forward}`TauCeti.Floer.iteratedFDeriv_graphStructure_comp_snd_eq`), and $`u` solves
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` at $`y` exactly when its graph
+$`U` solves $`\partial_t U = J'(U) \partial_s U` there
+({forward}`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`). The same holds for the graph
+$`w \mapsto (\mu w, u w)` with the domain coordinate rescaled by $`\mu \ne 0`, for the rescaled data
+$`J(\mu^{-1} \zeta, x)` and $`\mu^{-1} X(\mu^{-1} \zeta, x)`
+({forward}`TauCeti.Floer.fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff`). When the inner product
+of $`V` is the metric $`\omega(\cdot, J_0 \cdot)`, the split form $`\sigma \oplus \omega` of the
+standard area form $`\sigma` on $`\mathbb{C}` and $`\omega` tames $`J'` wherever $`\omega` tames
+$`J` and $`X` is small compared with the taming constant
+({forward}`TauCeti.Floer.mul_norm_sq_le_prodL2_graphStructure`); rescaling makes $`X` small. On a
+compact window $`D \times K`, one scale does this uniformly, and the rescaled structure is then
+$`C^2`, squares to $`-1` and is bounded near the image of the window
+({forward}`TauCeti.Floer.exists_rescaled_graphStructure`). The rescaled graph has energy density
+$`\mu^2 + \|\partial_s u\|^2` ({forward}`TauCeti.Floer.norm_fderiv_toLp_smul_prodMk_sq`), so its
+energy over a region is $`\mu^2` times the area plus the energy of $`u`
+({forward}`TauCeti.Floer.setIntegral_norm_fderiv_toLp_smul_prodMk_sq`). The same holds for
+derivatives taken within a set, as on a half-disc
+({forward}`TauCeti.Floer.setIntegral_norm_fderivWithin_toLp_smul_prodMk_sq`).
 
-For a constant `c`, consider the two-form `Ω_c = pr₂^* ω + dK + c ds ∧ dt` on `(ℝ × ℝ) × V`, where
-`K` is read as the one-form `K_s ds + K_t dt` on the product
-(`TauCeti.Floer.perturbationOneForm`) and `dK` is its exterior derivative. Since `dK` is
-exact and the other two terms are constant, `Ω_c` is closed (for `C²` perturbations,
-`d(dK) = 0` by `extDeriv_extDeriv` and `TauCeti.Floer.contDiff_perturbationOneForm`). Its values
-are recorded by `TauCeti.SymplecticForm.floerGraphForm`, and the curvature `R_K` of
-`TauCeti.Geometry.Symplectic.Floer.Energy` measures how far it is from a split form:
+For a constant $`c`, consider the two-form
+$`\Omega_c = \operatorname{pr}_2^* \omega + dK + c \, ds \wedge dt` on
+$`(\mathbb{R} \times \mathbb{R}) \times V`, where $`K` is read as the one-form $`K_s ds + K_t dt` on
+the product ({forward}`TauCeti.Floer.perturbationOneForm`) and $`dK` is its exterior derivative.
+Since $`dK` is exact and the other two terms are constant, $`\Omega_c` is closed (for $`C^2`
+perturbations, $`d(dK) = 0` by {name}`extDeriv_extDeriv` and
+{forward}`TauCeti.Floer.contDiff_perturbationOneForm`). Its values are recorded by
+{forward}`TauCeti.SymplecticForm.floerGraphForm`, and the curvature $`R_K` of
+{module}`TauCeti.Geometry.Symplectic.Floer.Energy` measures how far it is from a split form:
 
-`Ω_c((ξ, v), (ξ', v')) = ω(v - X_K ξ, v' - X_K ξ') + (c + R_K) (ds ∧ dt)(ξ, ξ')`
+$`\Omega_c((\xi, v), (\xi', v')) = \omega(v - X_K \xi, v' - X_K \xi') + (c + R_K) (ds \land dt)(\xi, \xi')`
 
-(`TauCeti.SymplecticForm.floerGraphForm_eq`). Consequently `Ω_c` is the skew product of
-`(c + R_K) ds ∧ dt` and `ω` along `X_K`, and it tames `J_K` wherever `c + R_K > 0` and `ω` tames
-`J` (`TauCeti.SymplecticForm.floerGraphForm_floerGraphAlmostComplex_pos`). On a graph,
-`Ω_c(∂_s Γ_u, ∂_t Γ_u)` is the Floer energy density plus `c + R_K`
-(`TauCeti.SymplecticForm.floerGraphForm_graph`). On a domain of finite area and with bounded
-curvature, a large constant `c` therefore makes the `Ω_c`-energy of the graph the Floer energy
-plus a bounded term. This is how compactness for pseudoholomorphic curves applies to solutions
-of the inhomogeneous Floer equation.
+({forward}`TauCeti.SymplecticForm.floerGraphForm_eq`). Consequently $`\Omega_c` is the skew product
+of $`(c + R_K) ds \land dt` and $`\omega` along $`X_K`, and it tames $`J_K` wherever $`c + R_K > 0`
+and $`\omega` tames $`J`
+({forward}`TauCeti.SymplecticForm.floerGraphForm_floerGraphAlmostComplex_pos`). On a graph,
+$`\Omega_c(\partial_s \Gamma_u, \partial_t \Gamma_u)` is the Floer energy density plus $`c + R_K`
+({forward}`TauCeti.SymplecticForm.floerGraphForm_graph`). On a domain of finite area and with
+bounded curvature, a large constant $`c` therefore makes the $`\Omega_c`-energy of the graph the
+Floer energy plus a bounded term. This is how compactness for pseudoholomorphic curves applies to
+solutions of the inhomogeneous Floer equation.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   graph construction, its taming form and the energy of graphs.
 -/
 
@@ -122,10 +133,10 @@ section AlmostComplex
 variable (ω : SymplecticForm V) (J : ℝ × ℝ → V → AlmostComplexStructure V)
   (Ks Kt : ℝ × ℝ → V → ℝ)
 
-/-- **Gromov's almost complex structure** of the Floer equation on `(ℝ × ℝ) × V`: at the point
-`p = (z, x)` it is the skew product of the standard structure `j` of `ℝ × ℝ` and `J(z, x)` along
-the Hamiltonian one-form `X_K(z, x)`, so it sends `(ξ, v)` to
-`(j ξ, J(z, x) (v - X_K ξ) + X_K (j ξ))`. -/
+/-- *Gromov's almost complex structure* of the Floer equation on
+$`(\mathbb{R} \times \mathbb{R}) \times V`: at the point $`p = (z, x)` it is the skew product of the
+standard structure $`j` of $`\mathbb{R} \times \mathbb{R}` and $`J(z, x)` along the Hamiltonian
+one-form $`X_K(z, x)`, so it sends $`(\xi, v)` to $`(j \xi, J(z, x)(v - X_K \xi) + X_K(j \xi))`. -/
 noncomputable def floerGraphAlmostComplex (p : (ℝ × ℝ) × V) :
     AlmostComplexStructure ((ℝ × ℝ) × V) :=
   (AlmostComplexStructure.product ℝ).skewProd (J p.1 p.2)
@@ -147,9 +158,9 @@ theorem floerGraphAlmostComplex_apply (p ζ : (ℝ × ℝ) × V) :
 
 variable {ω J Ks Kt}
 
-/-- **Gromov's graph construction.** A map `u` solves the Floer equation
-`(du - X_K)^{0,1} = 0` at `z` exactly when its graph `w ↦ (w, u w)` is holomorphic at `z` from
-the standard structure of `ℝ × ℝ` to Gromov's structure `J_K`. -/
+/-- *Gromov's graph construction.* A map {lean}`u` solves the Floer equation $`(du - X_K)^{0,1} = 0`
+at {lean}`z` exactly when its graph $`w \mapsto (w, u w)` is holomorphic at {lean}`z` from the
+standard structure of $`\mathbb{R} \times \mathbb{R}` to Gromov's structure $`J_K`. -/
 theorem isJHolomorphicAt_graph_floerGraphAlmostComplex_iff {u : ℝ × ℝ → V} {z : ℝ × ℝ} :
     IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.product ℝ)
         (ω.floerGraphAlmostComplex J Ks Kt) (fun w ↦ (w, u w)) z ↔
@@ -159,8 +170,8 @@ theorem isJHolomorphicAt_graph_floerGraphAlmostComplex_iff {u : ℝ × ℝ → V
   rw [perturbedFDeriv_eq_sub, ContinuousLinearMap.toLinearMap_sub]
   exact AlmostComplexStructure.isJHolomorphicAt_graph_skewProd_iff (J₁ := fun _ ↦ _)
 
-/-- **Gromov's graph construction, globally.** A map `u` solves the Floer equation everywhere
-exactly when its graph is `J_K`-holomorphic. -/
+/-- *Gromov's graph construction, globally.* A map {lean}`u` solves the Floer equation everywhere
+exactly when its graph is $`J_K`-holomorphic. -/
 theorem isJHolomorphic_graph_floerGraphAlmostComplex_iff {u : ℝ × ℝ → V} :
     IsJHolomorphic (fun _ ↦ AlmostComplexStructure.product ℝ)
         (ω.floerGraphAlmostComplex J Ks Kt) (fun w ↦ (w, u w)) ↔
@@ -172,15 +183,16 @@ theorem isJHolomorphic_graph_floerGraphAlmostComplex_iff {u : ℝ × ℝ → V} 
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] {J' : U → AlmostComplexStructure U}
 
-/-- The projection to `ℝ × ℝ` of a `J_K`-holomorphic map is holomorphic for the standard structure
-of `ℝ × ℝ`. -/
+/-- The projection to $`\mathbb{R} \times \mathbb{R}` of a $`J_K`-holomorphic map is holomorphic for
+the standard structure of $`\mathbb{R} \times \mathbb{R}`. -/
 theorem _root_.TauCeti.IsJHolomorphicAt.fst_of_floerGraphAlmostComplex {f : U → (ℝ × ℝ) × V}
     {y : U} (hf : IsJHolomorphicAt J' (ω.floerGraphAlmostComplex J Ks Kt) f y) :
     IsJHolomorphicAt J' (fun _ ↦ AlmostComplexStructure.product ℝ) (fun y ↦ (f y).1) y :=
   IsJHolomorphicAt.fst_of_skewProd (J₁ := fun _ ↦ _) hf
 
-/-- **Vertical maps.** A map `y ↦ (z, g y)` into the fibre over a fixed domain point `z` is
-`J_K`-holomorphic exactly when `g` is holomorphic for the structure `J(z, ·)` frozen at `z`. -/
+/-- *Vertical maps.* A map $`y \mapsto (z, g y)` into the fibre over a fixed domain point {lean}`z`
+is $`J_K`-holomorphic exactly when {lean}`g` is holomorphic for the structure $`J(z, \cdot)` frozen
+at {lean}`z`. -/
 theorem isJHolomorphicAt_prodMk_floerGraphAlmostComplex_iff {g : U → V} {z : ℝ × ℝ} {y : U} :
     IsJHolomorphicAt J' (ω.floerGraphAlmostComplex J Ks Kt) (fun y ↦ (z, g y)) y ↔
       IsJHolomorphicAt J' (J z) g y :=
@@ -195,8 +207,9 @@ namespace TauCeti.Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 
-/-- The perturbation `K = K_s ds + K_t dt` as a one-form on `(ℝ × ℝ) × V`: at `p = (z, x)` it
-sends `(ξ, v)` to `K_s(z, x) ξ₁ + K_t(z, x) ξ₂`. -/
+/-- The perturbation $`K = K_s ds + K_t dt` as a one-form on
+$`(\mathbb{R} \times \mathbb{R}) \times V`: at $`p = (z, x)` it sends $`(\xi, v)` to
+$`K_s(z, x) \xi_1 + K_t(z, x) \xi_2`. -/
 noncomputable def perturbationOneForm (Ks Kt : ℝ × ℝ → V → ℝ) (p : (ℝ × ℝ) × V) :
     ((ℝ × ℝ) × V) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ ((ℝ × ℝ) × V) ℝ (0 : Fin 1)
@@ -211,8 +224,9 @@ theorem perturbationOneForm_apply (Ks Kt : ℝ × ℝ → V → ℝ) (p : (ℝ �
 
 variable {Ks Kt : ℝ × ℝ → V → ℝ} {p : (ℝ × ℝ) × V}
 
-/-- The perturbation one-form is the linear isometry `ContinuousAlternatingMap.ofSubsingletonLIE`
-applied to the family of covectors `K_s ds + K_t dt`. -/
+/-- The perturbation one-form is the linear isometry
+{name}`ContinuousAlternatingMap.ofSubsingletonLIE` applied to the family of covectors
+$`K_s ds + K_t dt`. -/
 private theorem perturbationOneForm_eq :
     perturbationOneForm Ks Kt = fun q ↦
       ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := ℝ) (E := (ℝ × ℝ) × V) (F := ℝ) (0 : Fin 1)
@@ -222,8 +236,8 @@ private theorem perturbationOneForm_eq :
   funext ⟨z, x⟩
   simp [perturbationOneForm]
 
-/-- The perturbation one-form is as smooth as its coefficients. In particular, for `C²`
-coefficients `d(dK) = 0` by `extDeriv_extDeriv`. -/
+/-- The perturbation one-form is as smooth as its coefficients. In particular, for $`C^2`
+coefficients $`d(dK) = 0` by {name}`extDeriv_extDeriv`. -/
 theorem contDiff_perturbationOneForm {n : WithTop ℕ∞} (hKs : ContDiff ℝ n (uncurry Ks))
     (hKt : ContDiff ℝ n (uncurry Kt)) : ContDiff ℝ n (perturbationOneForm Ks Kt) := by
   rw [perturbationOneForm_eq]
@@ -231,8 +245,8 @@ theorem contDiff_perturbationOneForm {n : WithTop ℕ∞} (hKs : ContDiff ℝ n 
     (0 : Fin 1)).toContinuousLinearEquiv.contDiff.comp
       ((hKs.smul contDiff_const).add (hKt.smul contDiff_const))
 
-/-- The exterior derivative of the perturbation one-form, in terms of the derivatives of `K_s`
-and `K_t` on the product. -/
+/-- The exterior derivative of the perturbation one-form, in terms of the derivatives of $`K_s`
+and $`K_t` on the product. -/
 theorem extDeriv_perturbationOneForm_apply (hKs : DifferentiableAt ℝ (uncurry Ks) p)
     (hKt : DifferentiableAt ℝ (uncurry Kt) p) (ζ ζ' : (ℝ × ℝ) × V) :
     extDeriv (perturbationOneForm Ks Kt) p ![ζ, ζ'] =
@@ -263,9 +277,10 @@ section TamingForm
 
 variable {Ks Kt : ℝ × ℝ → V → ℝ} {p : (ℝ × ℝ) × V}
 
-/-- **Gromov's taming form** `Ω_c = pr₂^* ω + dK + c ds ∧ dt` on `(ℝ × ℝ) × V`, evaluated at the
-point `p` on the tangent vectors `ζ` and `ζ'`. Here `dK` is the exterior derivative of the
-perturbation one-form `TauCeti.Floer.perturbationOneForm`. -/
+/-- *Gromov's taming form* $`\Omega_c = \operatorname{pr}_2^* \omega + dK + c \, ds \wedge dt` on
+$`(\mathbb{R} \times \mathbb{R}) \times V`, evaluated at the point {lean}`p` on the tangent vectors
+{lean}`ζ` and {lean}`ζ'`. Here $`dK` is the exterior derivative of the perturbation one-form
+{name}`TauCeti.Floer.perturbationOneForm`. -/
 noncomputable def floerGraphForm (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ) (c : ℝ)
     (p ζ ζ' : (ℝ × ℝ) × V) : ℝ :=
   ω ζ.2 ζ'.2 + extDeriv (perturbationOneForm Ks Kt) p ![ζ, ζ'] +
@@ -301,12 +316,13 @@ private theorem fderiv_uncurry_apply (ω : SymplecticForm V) {K : ℝ × ℝ →
   rw [hsplit, ← hleft, ← hright, apply_hamiltonianVectorField, hcoord]
 
 /-- The algebra behind the curvature identity for Gromov's taming form, shared by its vector-space
-and manifold versions. For vectors `X_s`, `X_t` and the one-form `X(a, b) = a X_s + b X_t`, the
-value `ω(v - X ξ, v' - X ξ')` plus `c + R` times `(ds ∧ dt)(ξ, ξ')`, where
-`R = D_ts - D_st - ω(X_s, X_t)`, expands to `ω(v, v')` plus the coordinate expression of `dK` for
-`K = K_s ds + K_t dt` plus `c (ds ∧ dt)(ξ, ξ')`. Here `D_ss`, `D_st`, `D_ts`, `D_tt` stand for the
-domain derivatives `∂_s K_s`, `∂_t K_s`, `∂_s K_t`, `∂_t K_t`, and the target derivatives of `K_s`
-and `K_t` are the contractions `ω(X_s, ·)` and `ω(X_t, ·)`. -/
+and manifold versions. For vectors $`X_s`, $`X_t` and the one-form $`X(a, b) = a X_s + b X_t`, the
+value $`\omega(v - X \xi, v' - X \xi')` plus $`c + R` times $`(ds \land dt)(\xi, \xi')`, where
+$`R = D_{ts} - D_{st} - \omega(X_s, X_t)`, expands to $`\omega(v, v')` plus the coordinate
+expression of $`dK` for $`K = K_s ds + K_t dt` plus $`c (ds \land dt)(\xi, \xi')`. Here $`D_{ss}`,
+$`D_{st}`, $`D_{ts}`, $`D_{tt}` stand for the domain derivatives $`\partial_s K_s`,
+$`\partial_t K_s`, $`\partial_s K_t`, $`\partial_t K_t`, and the target derivatives of $`K_s` and
+$`K_t` are the contractions $`\omega(X_s, \cdot)` and $`\omega(X_t, \cdot)`. -/
 theorem apply_sub_smul_add_smul_add_mul {W : Type*} [AddCommGroup W] [Module ℝ W]
     (ω : SymplecticForm W) (Xs Xt v v' : W) (ξ ξ' : ℝ × ℝ) (Dss Dst Dts Dtt c : ℝ) :
     ω (v - (ξ.1 • Xs + ξ.2 • Xt)) (v' - (ξ'.1 • Xs + ξ'.2 • Xt)) +
@@ -326,9 +342,10 @@ theorem apply_sub_smul_add_smul_add_mul {W : Type*} [AddCommGroup W] [Module ℝ
   linear_combination -ξ'.1 * hv - ξ'.2 * hv' + ξ.1 * ξ'.1 * hXs + ξ.2 * ξ'.2 * hXt +
     ξ.2 * ξ'.1 * hXts
 
-/-- **The curvature identity for Gromov's taming form.** At `p = (z, x)`, the form
-`Ω_c = pr₂^* ω + dK + c ds ∧ dt` evaluates to `ω(v - X_K ξ, v' - X_K ξ')` plus `c + R_K(z, x)`
-times `(ds ∧ dt)(ξ, ξ')`, on tangent vectors `(ξ, v)` and `(ξ', v')`. -/
+/-- *The curvature identity for Gromov's taming form.* At $`p = (z, x)`, the form
+$`\Omega_c = \operatorname{pr}_2^* \omega + dK + c \, ds \wedge dt` evaluates to
+$`\omega(v - X_K \xi, v' - X_K \xi')` plus $`c + R_K(z, x)` times $`(ds \land dt)(\xi, \xi')`, on
+tangent vectors $`(\xi, v)` and $`(\xi', v')`. -/
 theorem floerGraphForm_eq (ω : SymplecticForm V) (hKs : DifferentiableAt ℝ (uncurry Ks) p)
     (hKt : DifferentiableAt ℝ (uncurry Kt) p) (c : ℝ) (ζ ζ' : (ℝ × ℝ) × V) :
     ω.floerGraphForm Ks Kt c p ζ ζ' =
@@ -341,8 +358,8 @@ theorem floerGraphForm_eq (ω : SymplecticForm V) (hKs : DifferentiableAt ℝ (u
   simp only [hamiltonianOneForm_apply]
   exact (ω.apply_sub_smul_add_smul_add_mul _ _ _ _ _ _ _ _ _ _ _).symm
 
-/-- Where `c + R_K ≠ 0`, Gromov's taming form at `p = (z, x)` is the skew product of
-`(c + R_K(z, x)) ds ∧ dt` and `ω` along the Hamiltonian one-form `X_K(z, x)`. -/
+/-- Where $`c + R_K \ne 0`, Gromov's taming form at $`p = (z, x)` is the skew product of
+$`(c + R_K(z, x)) ds \land dt` and {lean}`ω` along the Hamiltonian one-form $`X_K(z, x)`. -/
 theorem floerGraphForm_eq_skewProd (ω : SymplecticForm V) (hKs : DifferentiableAt ℝ (uncurry Ks) p)
     (hKt : DifferentiableAt ℝ (uncurry Kt) p) {c : ℝ}
     (hc : c + ω.hamiltonianCurvature Ks Kt p.1 p.2 ≠ 0) (ζ ζ' : (ℝ × ℝ) × V) :
@@ -353,8 +370,8 @@ theorem floerGraphForm_eq_skewProd (ω : SymplecticForm V) (hKs : Differentiable
   simp only [ContinuousLinearMap.coe_coe, Real.inner_apply]
   ring
 
-/-- **Gromov's taming form tames Gromov's almost complex structure** at every point
-`p = (z, x)` where `ω` tames `J(z, x)` and `c + R_K(z, x) > 0`. -/
+/-- *Gromov's taming form tames Gromov's almost complex structure* at every point
+$`p = (z, x)` where {lean}`ω` tames $`J(z, x)` and $`c + R_K(z, x) > 0`. -/
 theorem floerGraphForm_floerGraphAlmostComplex_pos (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} (hKs : DifferentiableAt ℝ (uncurry Ks) p)
     (hKt : DifferentiableAt ℝ (uncurry Kt) p) (hJ : ω.Tames (J p.1 p.2)) {c : ℝ}
@@ -363,9 +380,10 @@ theorem floerGraphForm_floerGraphAlmostComplex_pos (ω : SymplecticForm V)
   rw [floerGraphForm_eq_skewProd ω hKs hKt hc.ne', floerGraphAlmostComplex_def]
   exact skewProd_tames (stdSymplecticForm_tames_product.rescale_of_pos hc) hJ _ ζ hζ
 
-/-- **The energy of a graph.** On the coordinate derivatives `∂_s Γ_u = (1, ∂_s u)` and
-`∂_t Γ_u = (i, ∂_t u)` of the graph `Γ_u(w) = (w, u w)`, Gromov's taming form evaluates to the Floer
-energy density of `u` plus `c + R_K(z, u z)`. -/
+/-- *The energy of a graph.* On the coordinate derivatives
+$`\partial_s \Gamma_u = (1, \partial_s u)` and $`\partial_t \Gamma_u = (i, \partial_t u)` of the
+graph $`\Gamma_u(w) = (w, u w)`, Gromov's taming form evaluates to the Floer energy density of
+{lean}`u` plus $`c + R_K(z, u z)`. -/
 theorem floerGraphForm_graph (ω : SymplecticForm V) {u : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hKs : DifferentiableAt ℝ (uncurry Ks) (z, u z))
     (hKt : DifferentiableAt ℝ (uncurry Kt) (z, u z)) (c : ℝ) :
@@ -390,10 +408,10 @@ section GraphStructure
 
 variable (J : ℂ × V → V →L[ℝ] V) (X : ℂ × V → ℂ →L[ℝ] V)
 
-/-- **Gromov's structure in Euclidean graph coordinates.** For a domain-dependent structure
-`J(z, x)` on `V` and a Hamiltonian one-form `X(z, x) : ℂ →L[ℝ] V`, this is the matrix-valued
-structure on `WithLp 2 (ℂ × V)` sending `(ξ, v)` at `p = (z, x)` to
-`(i ξ, J(z, x)(v - X(z, x) ξ) + X(z, x)(i ξ))`. -/
+/-- *Gromov's structure in Euclidean graph coordinates.* For a domain-dependent structure $`J(z, x)`
+on {lean}`V` and a Hamiltonian one-form $`X(z, x)` (a continuous $`\mathbb{R}`-linear map from
+$`\mathbb{C}` to $`V`), this is the matrix-valued structure on {lean}`WithLp 2 (ℂ × V)` sending
+$`(\xi, v)` at $`p = (z, x)` to $`(i \xi, J(z, x)(v - X(z, x) \xi) + X(z, x)(i \xi))`. -/
 noncomputable def graphStructure (p : WithLp 2 (ℂ × V)) :
     WithLp 2 (ℂ × V) →L[ℝ] WithLp 2 (ℂ × V) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ ℂ V).symm.toContinuousLinearMap ∘L
@@ -409,7 +427,7 @@ theorem graphStructure_apply (p ζ : WithLp 2 (ℂ × V)) :
   simp [graphStructure, WithLp.ext_iff]
 
 /-- The arbitrary-one-form Euclidean graph operator is the existing algebraic skew product,
-read through the canonical `WithLp` product coordinates. A continuous-linear representation of
+read through the canonical {name}`WithLp` product coordinates. A continuous-linear representation of
 the target structure at the point suffices, without a finite-dimensionality assumption. -/
 theorem graphStructure_toLp_eq_skewProd (p ζ : ℂ × V) (K : AlmostComplexStructure V)
     (hK : ∀ v, J p v = K v) :
@@ -420,7 +438,7 @@ theorem graphStructure_toLp_eq_skewProd (p ζ : ℂ × V) (K : AlmostComplexStru
 
 variable {J X}
 
-/-- Gromov's structure squares to `-1` wherever `J` does. -/
+/-- Gromov's structure squares to $`-1` wherever {lean}`J` does. -/
 theorem graphStructure_graphStructure {p : WithLp 2 (ℂ × V)}
     (hJ : ∀ v, J p.ofLp (J p.ofLp v) = -v) (ζ : WithLp 2 (ℂ × V)) :
     graphStructure J X p (graphStructure J X p ζ) = -ζ := by
@@ -440,8 +458,8 @@ theorem contDiffOn_graphStructure {n : WithTop ℕ∞} {W : Set (ℂ × V)}
     ((hJ'.clm_comp (contDiffOn_const.sub (hX'.clm_comp contDiffOn_const))).add
       (hX'.clm_comp contDiffOn_const)))).clm_comp contDiffOn_const)
 
-/-- Gromov's structure for data independent of `re z` is invariant under the translations along
-`(1, 0)`. -/
+/-- Gromov's structure for data independent of {forward_lean}`re z` is invariant under the
+translations along $`(1, 0)`. -/
 theorem graphStructure_periodic (hJ : ∀ x (τ : ℝ), Periodic (fun z ↦ J (z, x)) τ)
     (hX : ∀ x (τ : ℝ), Periodic (fun z ↦ X (z, x)) τ) (τ : ℝ) :
     Periodic (graphStructure J X) (τ • WithLp.toLp 2 ((1 : ℂ), (0 : V))) := fun p ↦ by
@@ -450,7 +468,7 @@ theorem graphStructure_periodic (hJ : ∀ x (τ : ℝ), Periodic (fun z ↦ J (z
   ext1 ζ
   simp only [graphStructure_apply, hp, hJ p.ofLp.2 τ p.ofLp.1, hX p.ofLp.2 τ p.ofLp.1]
 
-/-- Gromov's structure of data `J(x)` and `X(x)` independent of the domain point, and all its
+/-- Gromov's structure of data $`J(x)` and $`X(x)` independent of the domain point, and all its
 derivatives, do not depend on the first coordinate. -/
 theorem iteratedFDeriv_graphStructure_comp_snd_eq {J : V → V →L[ℝ] V} {X : V → ℂ →L[ℝ] V} (n : ℕ)
     (p : WithLp 2 (ℂ × V)) :
@@ -474,9 +492,10 @@ section EuclideanGraph
 
 variable {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {u : ℂ → V} {y : ℂ}
 
-/-- **Gromov's graph construction in Euclidean coordinates.** A map `u` differentiable at `y`
-solves the inhomogeneous equation `∂ₜu - X(y, u) i = J(y, u)(∂ₛu - X(y, u) 1)` at `y` exactly when
-its graph solves `∂ₜU = J'(U) ∂ₛU` there. -/
+/-- *Gromov's graph construction in Euclidean coordinates.* A map {lean}`u` differentiable at
+{lean}`y` solves the inhomogeneous equation
+$`\partial_t u - X(y, u)(i) = J(y, u)(\partial_s u - X(y, u)(1))` at {lean}`y` exactly when its
+graph solves $`\partial_t U = J'(U) \partial_s U` there. -/
 theorem fderiv_toLp_prodMk_I_eq_graphStructure_iff (hu : DifferentiableAt ℝ u y) :
     fderiv ℝ (fun w ↦ WithLp.toLp 2 (w, u w)) y I =
         graphStructure J X (WithLp.toLp 2 (y, u y))
@@ -487,10 +506,11 @@ theorem fderiv_toLp_prodMk_I_eq_graphStructure_iff (hu : DifferentiableAt ℝ u 
     ContinuousLinearMap.id_apply, mul_one, true_and]
   exact sub_eq_iff_eq_add.symm
 
-/-- **The rescaled graph.** For `μ ≠ 0`, a map `u` differentiable at `y` solves the inhomogeneous
-equation `∂ₜu - X(y, u) i = J(y, u)(∂ₛu - X(y, u) 1)` at `y` exactly when its graph
-`w ↦ (μ w, u w)`, with the domain coordinate rescaled by `μ`, solves the Cauchy–Riemann equation of
-Gromov's structure for the rescaled data `J(μ⁻¹ ζ, x)` and `μ⁻¹ X(μ⁻¹ ζ, x)` there. -/
+/-- *The rescaled graph.* For $`\mu \ne 0`, a map {lean}`u` differentiable at {lean}`y` solves the
+inhomogeneous equation $`\partial_t u - X(y, u)(i) = J(y, u)(\partial_s u - X(y, u)(1))` at
+{lean}`y` exactly when its graph $`w \mapsto (\mu w, u w)`, with the domain coordinate rescaled by
+{lean}`μ`, solves the Cauchy–Riemann equation of Gromov's structure for the rescaled data
+$`J(\mu^{-1} \zeta, x)` and $`\mu^{-1} X(\mu^{-1} \zeta, x)` there. -/
 theorem fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff {μ : ℝ} (hμ : μ ≠ 0)
     (hu : DifferentiableAt ℝ u y) :
     fderiv ℝ (fun w ↦ WithLp.toLp 2 (μ • w, u w)) y I =
@@ -506,8 +526,9 @@ theorem fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff {μ : ℝ} (hμ : μ ≠
     smul_inv_smul₀ hμ, true_and]
   exact sub_eq_iff_eq_add.symm
 
-/-- **The energy density of the rescaled graph.** Where `u` is differentiable, the graph
-`w ↦ (μ w, u w)` has energy density `‖∂ₛ(μ w, u w)‖² = μ² + ‖∂ₛu‖²`. -/
+/-- *The energy density of the rescaled graph.* Where {lean}`u` is differentiable, the graph
+$`w \mapsto (\mu w, u w)` has energy density
+$`\|\partial_s(\mu w, u(w))\|^2 = \mu^2 + \|\partial_s u\|^2`. -/
 theorem norm_fderiv_toLp_smul_prodMk_sq (μ : ℝ) (hu : DifferentiableAt ℝ u y) :
     ‖fderiv ℝ (fun w ↦ WithLp.toLp 2 (μ • w, u w)) y 1‖ ^ 2 = μ ^ 2 + ‖fderiv ℝ u y 1‖ ^ 2 := by
   have hfd : HasFDerivAt (fun w : ℂ ↦ μ • w) (μ • ContinuousLinearMap.id ℝ ℂ) y :=
@@ -515,9 +536,9 @@ theorem norm_fderiv_toLp_smul_prodMk_sq (μ : ℝ) (hu : DifferentiableAt ℝ u 
   rw [norm_fderiv_toLp_prodMk_apply_sq hfd.differentiableAt hu, hfd.fderiv]
   simp
 
-/-- **The energy of the rescaled graph.** Over a measurable set `S` of finite area on which `u` is
-differentiable and has integrable energy, the graph `w ↦ (μ w, u w)` has energy `μ²` times the area
-of `S` plus the energy of `u`. -/
+/-- *The energy of the rescaled graph.* Over a measurable set {lean}`S` of finite area on which
+{lean}`u` is differentiable and has integrable energy, the graph $`w \mapsto (\mu w, u w)` has
+energy $`\mu^2` times the area of {lean}`S` plus the energy of {lean}`u`. -/
 theorem setIntegral_norm_fderiv_toLp_smul_prodMk_sq {S : Set ℂ} (μ : ℝ)
     (hS : MeasurableSet S) (hSf : volume S ≠ ⊤) (hu : ∀ z ∈ S, DifferentiableAt ℝ u z)
     (hint : IntegrableOn (fun z ↦ ‖fderiv ℝ u z 1‖ ^ 2) S) :
@@ -532,9 +553,9 @@ theorem setIntegral_norm_fderiv_toLp_smul_prodMk_sq {S : Set ℂ} (μ : ℝ)
   simp_rw [hfd]
   rw [setIntegral_const, smul_eq_mul, mul_comm]
 
-/-- **The rescaled graph within a set.** At a point where the set `s` has unique derivatives and
-`u` is differentiable within `s`, the graph `w ↦ (μ w, u w)` has derivative `(μ, du)` within
-`s`. -/
+/-- *The rescaled graph within a set.* At a point where the set {lean}`s` has unique derivatives and
+{lean}`u` is differentiable within {lean}`s`, the graph $`w \mapsto (\mu w, u w)` has derivative
+$`(\mu, du)` within {lean}`s`. -/
 theorem fderivWithin_toLp_smul_prodMk_apply {s : Set ℂ} (μ : ℝ) (hs : UniqueDiffWithinAt ℝ s y)
     (hu : DifferentiableWithinAt ℝ u s y) (ζ : ℂ) :
     fderivWithin ℝ (fun w ↦ WithLp.toLp 2 (μ • w, u w)) s y ζ =
@@ -547,9 +568,9 @@ theorem fderivWithin_toLp_smul_prodMk_apply {s : Set ℂ} (μ : ℝ) (hs : Uniqu
   rw [h.fderivWithin hs]
   simp
 
-/-- **The energy density of the rescaled graph within a set.** At a point where the set `s` has
-unique derivatives and `u` is differentiable within `s`, the graph `w ↦ (μ w, u w)` has energy
-density `μ² + ‖∂ₛu‖²` within `s`. -/
+/-- *The energy density of the rescaled graph within a set.* At a point where the set {lean}`s` has
+unique derivatives and {lean}`u` is differentiable within {lean}`s`, the graph
+$`w \mapsto (\mu w, u w)` has energy density $`\mu^2 + \|\partial_s u\|^2` within {lean}`s`. -/
 theorem norm_fderivWithin_toLp_smul_prodMk_sq {s : Set ℂ} (μ : ℝ) (hs : UniqueDiffWithinAt ℝ s y)
     (hu : DifferentiableWithinAt ℝ u s y) :
     ‖fderivWithin ℝ (fun w ↦ WithLp.toLp 2 (μ • w, u w)) s y 1‖ ^ 2 =
@@ -557,10 +578,10 @@ theorem norm_fderivWithin_toLp_smul_prodMk_sq {s : Set ℂ} (μ : ℝ) (hs : Uni
   rw [fderivWithin_toLp_smul_prodMk_apply μ hs hu, WithLp.prod_norm_sq_eq_of_L2]
   simp
 
-/-- **The energy of the rescaled graph within a set.** Over a measurable set `S` of finite area at
-whose points the set `s` has unique derivatives, `u` is differentiable within `s` and has
-integrable energy, the graph `w ↦ (μ w, u w)` has energy `μ²` times the area of `S` plus the
-energy of `u`, with derivatives taken within `s`. -/
+/-- *The energy of the rescaled graph within a set.* Over a measurable set {lean}`S` of finite area
+at whose points the set {lean}`s` has unique derivatives, {lean}`u` is differentiable within
+{lean}`s` and has integrable energy, the graph $`w \mapsto (\mu w, u w)` has energy $`\mu^2` times
+the area of {lean}`S` plus the energy of {lean}`u`, with derivatives taken within {lean}`s`. -/
 theorem setIntegral_norm_fderivWithin_toLp_smul_prodMk_sq {S s : Set ℂ} (μ : ℝ)
     (hS : MeasurableSet S) (hSf : volume S ≠ ⊤) (hs : ∀ z ∈ S, UniqueDiffWithinAt ℝ s z)
     (hu : ∀ z ∈ S, DifferentiableWithinAt ℝ u s z)
@@ -577,10 +598,13 @@ section FloerData
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Gromov's structure in Euclidean coordinates is `floerGraphAlmostComplex`.** Read Floer
-data `ω`, `J`, `K_s`, `K_t` on `ℝ × ℝ` in the complex coordinate `Complex.equivRealProd`, so that
-the Hamiltonian one-form becomes `X(z, x) ξ = (re ξ) X_{K_s} + (im ξ) X_{K_t}`. Then
-`graphStructure J X` is `TauCeti.SymplecticForm.floerGraphAlmostComplex` in these coordinates. -/
+/-- *Gromov's structure in Euclidean coordinates is
+{name (full := TauCeti.SymplecticForm.floerGraphAlmostComplex)}`floerGraphAlmostComplex`.* Read
+Floer data {lean}`ω`, {lean}`J`, $`K_s`, $`K_t` on $`\mathbb{R} \times \mathbb{R}` in the complex
+coordinate {name}`Complex.equivRealProd`, so that the Hamiltonian one-form becomes
+$`X(z, x) \xi = (re \xi) X_{K_s} + (im \xi) X_{K_t}`. Then
+{name (full := TauCeti.Floer.graphStructure)}`graphStructure` applied to $`J` and $`X` is
+{name}`TauCeti.SymplecticForm.floerGraphAlmostComplex` in these coordinates. -/
 theorem graphStructure_toLp_eq_floerGraphAlmostComplex (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ) (z ξ : ℂ) (x v : V) :
     graphStructure
@@ -606,11 +630,12 @@ open Complex Filter Set Topology
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {ω : SymplecticForm V}
   {J₀ : AlmostComplexStructure V}
 
-/-- **The split form tames Gromov's structure when the Hamiltonian term is small.** Let the inner
-product of `V` be the metric `ω(·, J₀ ·)`, let `J(p)` be tamed by `ω` with constant `c`, with
-`‖J(p)‖ ≤ B`, and let `‖X(p)‖ ≤ η`, where `η ≤ 1/2` and `2 (η (B + 1))² ≤ c`. Then the split form
-`σ ⊕ ω` of the standard area form `σ` on `ℂ` and `ω` tames `graphStructure J X` at `p` with
-constant `min 1 c / 4`. -/
+/-- *The split form tames Gromov's structure when the Hamiltonian term is small.* Let the inner
+product of {lean}`V` be the metric $`\omega(\cdot, J_0 \cdot)`, let $`J(p)` be tamed by {lean}`ω`
+with constant {lean}`c`, with $`\|J(p)\| \le B`, and let $`\|X(p)\| \le \eta`, where $`\eta \le 1/2`
+and $`2 (\eta (B + 1))^2 \le c`. Then the split form $`\sigma \oplus \omega` of the standard area
+form $`\sigma` on $`\mathbb{C}` and {lean}`ω` tames {lean}`graphStructure J X` at {lean}`p` with
+constant {lean}`min 1 c / 4`. -/
 theorem mul_norm_sq_le_prodL2_graphStructure (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w)
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {p : WithLp 2 (ℂ × V)} {c B η : ℝ}
     (hc : 0 < c) (hη : 0 ≤ η) (hη2 : η ≤ 1 / 2) (hηB : 2 * (η * (B + 1)) ^ 2 ≤ c)
@@ -666,12 +691,13 @@ theorem mul_norm_sq_le_prodL2_graphStructure (hg : ∀ v w, ω v (J₀ w) = inne
   rw [hζ]
   nlinarith [norm_nonneg ζ.fst, norm_nonneg a]
 
-/-- **Choosing the scale of the graph.** Given a taming constant `c > 0` and bounds `B` for `J`
-and `M` for `X`, there is a scale `μ > 0` such that at every point `(z, x)` where these hold, the
-split form `σ ⊕ ω` tames Gromov's structure of the rescaled data `J(μ⁻¹ ζ, x)`, `μ⁻¹ X(μ⁻¹ ζ, x)`
-at `(μ z, x)`, with constant `min 1 c / 4`. This is the scale at which the rescaled graph
-`w ↦ (μ w, u w)` of a Floer solution is a pseudoholomorphic curve for a tamed structure
-(`TauCeti.Floer.fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff`). -/
+/-- *Choosing the scale of the graph.* Given a taming constant $`c > 0` and bounds {lean}`B` for
+{lean}`J` and {lean}`M` for {lean}`X`, there is a scale $`\mu > 0` such that at every point
+$`(z, x)` where these hold, the split form $`\sigma \oplus \omega` tames Gromov's structure of the
+rescaled data $`J(\mu^{-1} \zeta, x)`, $`\mu^{-1} X(\mu^{-1} \zeta, x)` at $`(\mu z, x)`, with
+constant {lean}`min 1 c / 4`. This is the scale at which the rescaled graph
+$`w \mapsto (\mu w, u w)` of a Floer solution is a pseudoholomorphic curve for a tamed structure
+({name}`TauCeti.Floer.fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff`). -/
 theorem exists_pos_forall_mul_norm_sq_le_prodL2_graphStructure
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V}
     {c : ℝ} (hc : 0 < c) (B M : ℝ) :
@@ -697,14 +723,15 @@ theorem exists_pos_forall_mul_norm_sq_le_prodL2_graphStructure
   rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hμ.le)]
   exact mul_le_mul_of_nonneg_left (hX.trans (le_abs_self M)) (inv_nonneg.2 hμ.le)
 
-/-- **The rescaled graph of a Floer solution on a compact window.** Let `J` and `X` be `C²` on an
-open set `W ⊇ D × K`, `D` and `K` compact, with `J² = -1` on `D × K`, and let `c > 0`. There is a
-scale `μ > 0` such that Gromov's structure `J'` of the data rescaled by `μ` is `C²` on an open set
-`W'` containing the compact image `K'` of `D × K` under `(z, x) ↦ (μ z, x)`, squares to `-1` and is
-bounded on `K'`, and is tamed by the split form `σ ⊕ ω`, with a constant `c' > 0` independent of
-the point, at every `(μ z, x) ∈ K'` where `ω` tames `J(z, x)` with constant `c`. The graph
-`w ↦ (μ w, u w)` of a solution of the Floer equation solves the Cauchy–Riemann equation of
-`J'`. -/
+/-- *The rescaled graph of a Floer solution on a compact window.* Let {lean}`J` and {lean}`X` be
+$`C^2` on an open set $`W \supseteq D \times K`, {lean}`D` and {lean}`K` compact, with $`J^2 = -1`
+on $`D \times K`, and let $`c > 0`. There is a scale $`\mu > 0` such that Gromov's structure $`J'`
+of the data rescaled by $`\mu` is $`C^2` on an open set $`W'` containing the compact image $`K'` of
+$`D \times K` under $`(z, x) \mapsto (\mu z, x)`, squares to $`-1` and is bounded on $`K'`, and is
+tamed by the split form $`\sigma \oplus \omega`, with a constant $`c' > 0` independent of the point,
+at every $`(\mu z, x) \in K'` where {lean}`ω` tames $`J(z, x)` with constant {lean}`c`. The graph
+$`w \mapsto (\mu w, u w)` of a solution of the Floer equation solves the Cauchy–Riemann equation of
+$`J'`. -/
 theorem exists_rescaled_graphStructure (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w)
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {D : Set ℂ} {K : Set V}
     {c : ℝ} (hc : 0 < c) (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W)

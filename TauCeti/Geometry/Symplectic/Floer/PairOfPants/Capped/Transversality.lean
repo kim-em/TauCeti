@@ -9,51 +9,57 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.SemiFredholm
 public import TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal
 import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.Fredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian variations along the capped comparison family detect the cokernel
 
 The comparison between the pair-of-pants product and the quantum product attaches a
 Piunikhin–Salamon–Schwarz plane to each of the three ends of a pair of pants. The domains of the
-resulting one-parameter family of Floer problems are spheres with three poles, `0`, `1` and `∞` in
-the coordinate `w` of `ℂ`, with the Hamiltonian data `K_R`
-(`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures `J_R`
-(`TauCeti.Floer.cappedComparisonAlmostComplex`), on a finite-dimensional symplectic vector space
-`(V, ω)`.
+resulting one-parameter family of Floer problems are spheres with three poles, $`0`, $`1` and
+$`\infty` in the coordinate $`w` of $`\mathbb{C}`, with the Hamiltonian data $`K_R`
+({name}`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures $`J_R`
+({name}`TauCeti.Floer.cappedComparisonAlmostComplex`), on a finite-dimensional symplectic vector
+space $`(V, \omega)`.
 
 This file proves that Hamiltonian variations detect the whole cokernel of the linearized operator
-`D_u` of every member of the family, realized from `W^{1,2}` of the sphere to `L²` as
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.sphereWeight`: for any nonempty open set `O` of the plane chart and any
-neighbourhood `W` of the graph of `u` over `O`, the range of `D_u` and the Hamiltonian variations
-supported in `W` (`TauCeti.SymplecticForm.hamiltonianVariationsOn`) span a dense subspace of `L²`
-(`topologicalClosure_range_sup_span_hamiltonianVariationsOn_cappedComparison_eq_top`, in the
-namespace `TauCeti.SymplecticForm`). This is the cokernel detection of
-`TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal` on the whole plane, with the
-essential boundedness of the coefficient field of `D_u` on conformal jets
-(`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedComparison`). The smoothness it needs
-is that of the data read in the plane chart
-(`TauCeti.Floer.contDiff_cappedComparisonAlmostComplex_equivRealProdCLM`,
-`TauCeti.Floer.contDiff_cappedComparisonPerturbation_equivRealProdCLM`). No hypothesis is
-placed on `u` over `O`, which may be constant there.
+$`D_u` of every member of the family, realized from $`W^{1,2}` of the sphere to $`L^2` as
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
+{name}`TauCeti.Floer.sphereWeight`: for any nonempty open set $`O` of the plane chart and any
+neighbourhood $`W` of the graph of $`u` over $`O`, the range of $`D_u` and the Hamiltonian
+variations supported in $`W` ({name}`TauCeti.SymplecticForm.hamiltonianVariationsOn`) span a dense
+subspace of $`L^2`
+({forward (full := TauCeti.SymplecticForm.topologicalClosure_range_sup_span_hamiltonianVariationsOn_cappedComparison_eq_top)}`topologicalClosure_range_sup_span_hamiltonianVariationsOn_cappedComparison_eq_top`,
+in the namespace {name}`TauCeti.SymplecticForm`). This is the cokernel detection of
+{module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal` on the whole plane, with the
+essential boundedness of the coefficient field of $`D_u` on conformal jets
+({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedComparison`). The smoothness it
+needs is that of the data read in the plane chart
+({name}`TauCeti.Floer.contDiff_cappedComparisonAlmostComplex_equivRealProdCLM`,
+{name}`TauCeti.Floer.contDiff_cappedComparisonPerturbation_equivRealProdCLM`). No hypothesis is
+placed on $`u` over $`O`, which may be constant there.
 
-The statement is linear: it holds for every member `R`, including the member `R = 0`, whose
+The statement is linear: it holds for every member $`R`, including the member $`R = 0`, whose
 perturbation vanishes.
 
-Where `D_u` is Fredholm, for compatible structures
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedComparison`), its closed
-range of finite codimension turns density into surjectivity. Finitely many Hamiltonian variations
-`y₁, …, y_N` supported in `W` make the universal operator `(ξ, a) ↦ D_u ξ + ∑ aᵢ yᵢ` onto
-(`exists_surjective_floerConformalSobolevOperator_coprod_cappedComparison`, in the namespace
-`TauCeti.SymplecticForm`). If `yᵢ` is the class of `-X_{δKᵢ}(u)`, this operator is the
-linearization at `(u, 0)` of the Floer operator of the perturbations `K_R + ∑ aᵢ δKᵢ`.
+Where $`D_u` is Fredholm, for compatible structures
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedComparison`), its
+closed range of finite codimension turns density into surjectivity. Finitely many Hamiltonian
+variations $`y_1, \ldots, y_N` supported in $`W` make the universal operator
+$`(\xi, a) \mapsto D_u \xi + \sum_i a_i y_i` onto
+({forward (full := TauCeti.SymplecticForm.exists_surjective_floerConformalSobolevOperator_coprod_cappedComparison)}`exists_surjective_floerConformalSobolevOperator_coprod_cappedComparison`,
+in the namespace {name}`TauCeti.SymplecticForm`). If $`y_i` is the class of $`-X_{\delta K_i}(u)`,
+this operator is the linearization at $`(u, 0)` of the Floer operator of the perturbations
+$`K_R + \sum_i a_i \, \delta K_i`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 and Section 8.1.
 -/
 
@@ -69,14 +75,14 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Puncture → ℝ → V → ℝ} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → V → AlmostComplexStructure V}
 
-/-- **Hamiltonian variations make the linearized operator along the capped comparison family
-dense.** Let `J₀` be `ω`-compatible, let `J_q(t, x)` be period-one `C²` families of `ω`-tame
-structures on the three ends, and let `H_q` be period-one `C³` Hamiltonians. For every member `R`
-of the comparison family, every `C²` map `u` of the plane chart of the three-pole sphere, every
-nonempty open set `O` of the plane chart and every neighbourhood `W` of the graph of `u` over `O`,
-the range of the realization `D_u` of the linearized operator of the data `K_R` and `J_R` from
-`W^{1,2}` of the sphere to `L²`, and the Hamiltonian variations supported in `W`, span a dense
-subspace of `L²`. -/
+/-- *Hamiltonian variations make the linearized operator along the capped comparison family dense.*
+Let {lean}`J₀` be {lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^2` families of
+{lean}`ω`-tame structures on the three ends, and let $`H_q` be period-one $`C^3` Hamiltonians. For
+every member {lean}`R` of the comparison family, every $`C^2` map {lean}`u` of the plane chart of
+the three-pole sphere, every nonempty open set {lean}`O` of the plane chart and every neighbourhood
+{lean}`W` of the graph of {lean}`u` over {lean}`O`, the range of the realization $`D_u` of the
+linearized operator of the data $`K_R` and $`J_R` from $`W^{1,2}` of the sphere to $`L^2`, and the
+Hamiltonian variations supported in {lean}`W`, span a dense subspace of $`L^2`. -/
 theorem topologicalClosure_range_sup_span_hamiltonianVariationsOn_cappedComparison_eq_top
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJp : ∀ q, Periodic (J q) 1)
@@ -101,14 +107,15 @@ theorem topologicalClosure_range_sup_span_hamiltonianVariationsOn_cappedComparis
       hH (fun q ↦ (hHs q).of_le (by norm_num)) R (hu.of_le one_le_two))
     hO hOne (subset_univ O) hW
 
-/-- **The universal linearized operator along the capped comparison family is onto.** Let `J₀` be
-`ω`-compatible, let `J_q(t, x)` be period-one `C³` families of `ω`-compatible structures on the
-three ends, and let `H_q` be period-one `C⁴` Hamiltonians. For every member `R` of the comparison
-family, every `C³` map `u` of the plane chart of the three-pole sphere, every nonempty open set `O`
-of the plane chart and every neighbourhood `W` of the graph of `u` over `O`, there are finitely
-many Hamiltonian variations `y₁, …, y_N` supported in `W` such that the operator
-`(ξ, a) ↦ D_u ξ + ∑ aᵢ yᵢ` from `W^{1,2}` of the sphere times `ℝᴺ` to `L²` is onto, where `D_u` is
-the linearized operator of the data `K_R` and `J_R`. -/
+/-- *The universal linearized operator along the capped comparison family is onto.* Let {lean}`J₀`
+be {lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^3` families of {lean}`ω`-compatible
+structures on the three ends, and let $`H_q` be period-one $`C^4` Hamiltonians. For every member
+{lean}`R` of the comparison family, every $`C^3` map {lean}`u` of the plane chart of the three-pole
+sphere, every nonempty open set {lean}`O` of the plane chart and every neighbourhood {lean}`W` of
+the graph of {lean}`u` over {lean}`O`, there are finitely many Hamiltonian variations
+$`y_1, \ldots, y_N` supported in {lean}`W` such that the operator
+$`(\xi, a) \mapsto D_u \xi + \sum_i a_i y_i` from $`W^{1,2}` of the sphere times $`\mathbb{R}^N` to
+$`L^2` is onto, where $`D_u` is the linearized operator of the data $`K_R` and $`J_R`. -/
 theorem exists_surjective_floerConformalSobolevOperator_coprod_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)

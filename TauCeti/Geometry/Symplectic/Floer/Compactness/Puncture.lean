@@ -13,120 +13,136 @@ import TauCeti.Geometry.Manifold.ContMDiff.AddSmul
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Measure.InterBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer solutions and pseudoholomorphic maps in a closed manifold near a finite-energy puncture
 
 ## Floer solutions
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, and let `u : ℝ × ℝ → M` solve the Floer equation `(du - X_K)^{0,1} = 0` for
-domain-dependent almost complex structures `J(z, x)` tamed by `ω` on a punctured neighbourhood of
-a point `z₀`, with integrable Floer energy density `ρ = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})`. Two such
-punctures occur in Gromov–Floer compactness: the bubbling points of a limit of Floer solutions, once
-the limit is known to be a Floer solution of finite energy off them, and the point at infinity of a
-bubble, a `J₀`-holomorphic plane of finite area, read in the chart `w ↦ w⁻¹` at infinity
-(`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`). This file proves that the derivative of
-`u` blows up strictly slower than `1 / |z - z₀|`:
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, and let $`u : \mathbb{R} \times \mathbb{R} \to M` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` for domain-dependent almost complex structures $`J(z, x)` tamed by $`\omega`
+on a punctured neighbourhood of a point $`z_0`, with integrable Floer energy density
+$`\rho = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`. Two such punctures occur in
+Gromov–Floer compactness: the bubbling points of a limit of Floer solutions, once the limit is known
+to be a Floer solution of finite energy off them, and the point at infinity of a bubble, a
+$`J_0`-holomorphic plane of finite area, read in the chart $`w \mapsto w^{-1}` at infinity
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`). This file proves that
+the derivative of $`u` blows up strictly slower than $`1 / |z - z_0|`:
 
-`|z - z₀|² ρ(z) → 0` as `z → z₀`, `z ≠ z₀`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_sq_dist_mul_floerEnergyDensity_nhdsNE`),
+$`|z - z_0|^2 \rho(z) \to 0` as $`z \to z_0`, $`z \ne z_0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_sq_dist_mul_floerEnergyDensity_nhdsNE`),
 
-and, measuring sizes in `M` through an injective differentiable map `e : M → F` into a normed space
-such as the Whitney embedding, `|z - z₀| ‖d(e ∘ u)(z)‖ → 0`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_dist_mul_norm_fderiv_comp_nhdsNE`). This is the
-first step of the removal of the puncture, the manifold counterpart of
-`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE` for a vector-space target. Balls of `ℝ × ℝ` are
-squares for its sup norm, and `|z - z₀|` is the sup distance.
+and, measuring sizes in $`M` through an injective differentiable map $`e : M \to F` into a normed
+space such as the Whitney embedding, $`|z - z_0| \|d(e \circ u)(z)\| \to 0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_dist_mul_norm_fderiv_comp_nhdsNE`). This is
+the first step of the removal of the puncture, the manifold counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Puncture")}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE`
+for a vector-space target. Balls of $`\mathbb{R} \times \mathbb{R}` are squares for its sup norm,
+and $`|z - z_0|` is the sup distance.
 
 The proof has two steps, each local in the target through the closed-manifold estimates of
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`.
 
-* **Boundedness.** `|z - z₀| √ρ(z)` stays bounded near `z₀`. Otherwise Hofer's lemma
-  (`TauCeti.hofer_of_continuousOn_closedBall`), applied to `√ρ` on the disc of radius
-  `|z - z₀| / 4` about `z`, finds a disc on which `√ρ` is at most twice its value `N` at the centre
-  and whose radius is large compared with `1 / N`. Such a disc carries a fixed amount `δ` of energy
-  (`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`),
-  while the energy of the punctured disc of radius `2 |z - z₀|` about `z₀` tends to `0`.
-* **Decay.** By boundedness, `ρ ≤ (2 A / |z - z₀|)²` on the disc of radius `|z - z₀| / 2` about
-  `z`, so `e ∘ u` is Lipschitz there with a constant of order `1 / |z - z₀|`, and the disc of radius
-  `θ |z - z₀|` about `z`, for a fixed small `θ`, has image under `e` small enough for the
-  mean-value inequality on a closed manifold
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`).
-  It gives `θ² |z - z₀|² ρ(z) ≤ C (θ² |z - z₀|² + ∫ ρ)`, the integral over the punctured disc of
-  radius `2 |z - z₀|` about `z₀`, which tends to `0`.
+* *Boundedness.* $`|z - z_0| \sqrt{\rho}(z)` stays bounded near $`z_0`. Otherwise Hofer's lemma
+  ({name}`TauCeti.hofer_of_continuousOn_closedBall`), applied to $`\sqrt{\rho}` on the disc of
+  radius $`|z - z_0| / 4` about $`z`, finds a disc on which $`\sqrt{\rho}` is at most twice its
+  value $`N` at the centre and whose radius is large compared with $`1 / N`. Such a disc carries a
+  fixed amount $`\delta` of energy
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le)}`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`),
+  while the energy of the punctured disc of radius $`2 |z - z_0|` about $`z_0` tends to $`0`.
+* *Decay.* By boundedness, $`\rho \le (2 A / |z - z_0|)^2` on the disc of radius $`|z - z_0| / 2`
+  about $`z`, so $`e \circ u` is Lipschitz there with a constant of order $`1 / |z - z_0|`, and the
+  disc of radius $`\theta |z - z_0|` about $`z`, for a fixed small $`\theta`, has image under $`e`
+  small enough for the mean-value inequality on a closed manifold
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`).
+  It gives $`\theta^2 |z - z_0|^2 \rho(z) \le C (\theta^2 |z - z_0|^2 + \int \rho)`, the integral
+  over the punctured disc of radius $`2 |z - z_0|` about $`z_0`, which tends to $`0`.
 
 ## Pseudoholomorphic maps
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, taming a smooth almost complex structure `J₀`, and let `u` be a
-`J₀`-holomorphic map, a solution of `∂ₜu = J₀(u) ∂ₛu`, written as the Floer equation with zero
-perturbation. Its energy density `ρ = ω(∂ₛu, ∂ₜu)` is the Floer energy density for the zero
-perturbation. This file proves the first step of the removal of singularities for such maps
-(McDuff and Salamon, Section 4.5) in a closed manifold, with no condition on where the map takes
-its values: near a puncture of finite energy the energy density blows up strictly slower than
-`1 / |z - z₀|²`.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, taming a smooth almost complex structure $`J_0`, and let $`u` be a
+$`J_0`-holomorphic map, a solution of $`\partial_t u = J_0(u) \partial_s u`, written as the Floer
+equation with zero perturbation. Its energy density $`\rho = \omega(\partial_s u, \partial_t u)` is
+the Floer energy density for the zero perturbation. This file proves the first step of the removal
+of singularities for such maps (McDuff and Salamon, Section 4.5) in a closed manifold, with no
+condition on where the map takes its values: near a puncture of finite energy the energy density
+blows up strictly slower than $`1 / |z - z_0|^2`.
 
-* **The mean-value inequality without a constant term**
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_mul_setIntegral`). The
-  mean-value inequality for Floer solutions in a closed manifold
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`) reads
-  `r² ρ(z₀) ≤ C (r² + ∫_{B_r(z₀)} ρ)`, the term `r²` accounting for the Hamiltonian perturbation.
-  For `J₀`-holomorphic maps the equation is invariant under the rescalings `w ↦ z₀ + ε w` of the
-  domain, which multiply the energy density by `ε²` and preserve the energy
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`,
-  `TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`). Applying the inequality to the
-  rescaled map on the disc of radius `r / ε` and letting `ε → ∞` removes the term `r²`:
-  `r² ρ(z₀) ≤ C ∫_{B_r(z₀)} ρ`, as long as the energy is below a threshold and the image of the
-  disc is small, measured through an injective map `e : M → X`.
-* **Small energy, small density**
-  (`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`).
-  For every `η > 0` there is `δ > 0` such that a `J₀`-holomorphic map on the unit disc of energy
-  less than `δ` has energy density less than `η` at the centre. Otherwise there are maps `uₖ` with
-  energies tending to zero and densities at the centre bounded below. Along a subsequence the maps
-  converge off finitely many bubbling points by the compactness theorem in a closed manifold
-  (`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`). Every
-  bubbling point carries a fixed amount of energy, so there is none, and the energy densities are
-  bounded on the disc of radius `1 / 2`. The maps are then uniformly Lipschitz through `e`
-  (`IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le`), so a disc of a fixed small
-  radius has small image, and the mean-value inequality without constant term bounds the density
-  at the centre by a multiple of the energy, which tends to zero. Its rescaled form
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`), for the
-  rescaled maps of `TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`,
-  says that on a disc `B_s(p)` of any radius, energy less than `δ` gives `s² ρ(p) < η`; so if the
-  energies over discs `B_{s a}(p a)` tend to zero along any filter, then so do the scaled
-  densities `(s a)² ρ(p a)`
-  (`IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_setIntegral`).
-* **Decay at a puncture** (`IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE`,
-  `IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE`). For a `J₀`-holomorphic map of
-  finite energy on a punctured disc `B_R(z₀) \ {z₀}`, `|z - z₀|² ρ(z) → 0` and
-  `|z - z₀| ‖d (e ∘ u)(z)‖ → 0` as `z → z₀`. The disc of radius `|z - z₀| / 2` about `z` lies in
-  the punctured disc of radius `2 |z - z₀|`, whose energy tends to zero.
-  This is the zero-perturbation case of the decay of Floer solutions above, stated with
-  hypotheses only on the punctured disc and proved instead through the small-energy estimate.
-* **Decay at infinity** (`IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact`,
-  `IsNondegenerate.tendsto_norm_mul_norm_fderiv_comp_cocompact`). For a `J₀`-holomorphic map of
-  finite energy outside a disc, `|z|² ρ(z) → 0` and `|z| ‖d (e ∘ u)(z)‖ → 0` as `z → ∞`: the disc
-  of radius `|z| / 2` about `z` lies outside the disc of radius `|z| / 2` about `0`, whose
-  complement carries energy tending to zero. This is the end of a bubble, a finite-energy
-  `J₀`-holomorphic plane, at the point at infinity of the sphere.
+* *The mean-value inequality without a constant term*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_mul_setIntegral)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_mul_setIntegral`).
+  The mean-value inequality for Floer solutions in a closed manifold
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`)
+  reads $`r^2 \rho(z_0) \le C (r^2 + \int_{B_r(z_0)} \rho)`, the term $`r^2` accounting for the
+  Hamiltonian perturbation. For $`J_0`-holomorphic maps the equation is invariant under the
+  rescalings $`w \mapsto z_0 + \varepsilon w` of the domain, which multiply the energy density by
+  $`\varepsilon^2` and preserve the energy
+  ({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`,
+  {name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`). Applying the inequality to
+  the rescaled map on the disc of radius $`r / \varepsilon` and letting $`\varepsilon \to \infty`
+  removes the term $`r^2`: $`r^2 \rho(z_0) \le C \int_{B_r(z_0)} \rho`, as long as the energy is
+  below a threshold and the image of the disc is small, measured through an injective map
+  $`e : M \to X`.
+* *Small energy, small density*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt)}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`).
+  For every $`\eta > 0` there is $`\delta > 0` such that a $`J_0`-holomorphic map on the unit disc
+  of energy less than $`\delta` has energy density less than $`\eta` at the centre. Otherwise there
+  are maps $`u_k` with energies tending to zero and densities at the centre bounded below. Along a
+  subsequence the maps converge off finitely many bubbling points by the compactness theorem in a
+  closed manifold
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
+  Every bubbling point carries a fixed amount of energy, so there is none, and the energy densities
+  are bounded on the disc of radius $`1 / 2`. The maps are then uniformly Lipschitz through $`e`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le)}`IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le`),
+  so a disc of a fixed small radius has small image, and the mean-value inequality without constant
+  term bounds the density at the centre by a multiple of the energy, which tends to zero. Its
+  rescaled form
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`),
+  for the rescaled maps of
+  {name}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`, says that on a disc
+  $`B_s(p)` of any radius, energy less than $`\delta` gives $`s^2 \rho(p) < \eta`; so if the
+  energies over discs $`B_{s a}(p a)` tend to zero along any filter, then so do the scaled densities
+  $`(s a)^2 \rho(p a)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_setIntegral)}`IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_setIntegral`).
+* *Decay at a puncture*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE)}`IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE)}`IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE`).
+  For a $`J_0`-holomorphic map of finite energy on a punctured disc $`B_R(z_0) \setminus \{z_0\}`,
+  $`|z - z_0|^2 \rho(z) \to 0` and $`|z - z_0| \|d (e \circ u)(z)\| \to 0` as $`z \to z_0`. The disc
+  of radius $`|z - z_0| / 2` about $`z` lies in the punctured disc of radius $`2 |z - z_0|`, whose
+  energy tends to zero. This is the zero-perturbation case of the decay of Floer solutions above,
+  stated with hypotheses only on the punctured disc and proved instead through the small-energy
+  estimate.
+* *Decay at infinity*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact)}`IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_norm_mul_norm_fderiv_comp_cocompact)}`IsNondegenerate.tendsto_norm_mul_norm_fderiv_comp_cocompact`).
+  For a $`J_0`-holomorphic map of finite energy outside a disc, $`|z|^2 \rho(z) \to 0` and
+  $`|z| \|d (e \circ u)(z)\| \to 0` as $`z \to \infty`: the disc of radius $`|z| / 2` about $`z`
+  lies outside the disc of radius $`|z| / 2` about $`0`, whose complement carries energy tending to
+  zero. This is the end of a bubble, a finite-energy $`J_0`-holomorphic plane, at the point at
+  infinity of the sphere.
 
-So the images of the circles about the puncture, and of the large circles about `0`, have
-derivative `o(1)` in the angle through `e`. In a vector space the corresponding statement is
-`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE`; there the isoperimetric inequality then gives
-the decay of the energy and the continuous extension across the puncture. In a closed manifold the
-continuous extension across a puncture is proved from these estimates in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.RemovableSingularity`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuousOn_update_of_finite_energy`), together
-with the smoothness of the filling
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`), and the
-removal of the singularity at infinity of a bubble in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`).
+So the images of the circles about the puncture, and of the large circles about $`0`, have
+derivative $`o(1)` in the angle through $`e`. In a vector space the corresponding statement is
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Puncture")}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE`;
+there the isoperimetric inequality then gives the decay of the energy and the continuous extension
+across the puncture. In a closed manifold the continuous extension across a puncture is proved from
+these estimates in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.RemovableSingularity`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.RemovableSingularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuousOn_update_of_finite_energy`),
+together with the smoothness of the filling
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.RemovableSingularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`),
+and the removal of the singularity at infinity of a bubble in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.2
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.2
   (Hofer's lemma), Section 4.3 (the mean-value inequality), Section 4.5 (removal of
   singularities) and Section 4.6 (bubbling off finitely many points).
 -/
@@ -152,7 +168,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace H] [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- The distance to `z₀` tends to `0` in the punctured neighbourhoods of `z₀`. -/
+/-- The distance to {lean}`z₀` tends to $`0` in the punctured neighbourhoods of {lean}`z₀`. -/
 private theorem tendsto_dist_nhdsNE : Tendsto (fun z ↦ dist z z₀) (𝓝[≠] z₀) (𝓝 0) := by
   have h : Tendsto (fun z ↦ dist z z₀) (𝓝 z₀) (𝓝 (dist z₀ z₀)) :=
     (continuous_id.dist continuous_const).tendsto z₀
@@ -161,8 +177,8 @@ private theorem tendsto_dist_nhdsNE : Tendsto (fun z ↦ dist z z₀) (𝓝[≠]
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace H] [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- The integral of an integrable function on `Ω` over the part of `Ω` in the ball of radius
-`2 |z - z₀|` about `z₀` tends to `0` as `z → z₀`. -/
+/-- The integral of an integrable function on {lean}`Ω` over the part of {lean}`Ω` in the ball of
+radius $`2 |z - z_0|` about {lean}`z₀` tends to $`0` as $`z \to z_0`. -/
 private theorem tendsto_setIntegral_ball_two_mul_dist_inter {f : ℝ × ℝ → ℝ}
     (hf : IntegrableOn f Ω) :
     Tendsto (fun z ↦ ∫ y in ball z₀ (2 * dist z z₀) ∩ Ω, f y) (𝓝[≠] z₀) (𝓝 0) := by
@@ -175,9 +191,9 @@ private theorem tendsto_setIntegral_ball_two_mul_dist_inter {f : ℝ × ℝ → 
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace H] [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- Points of the closed ball of radius `a ≤ 3 d / 4` about a point `z` at distance `d > 0` from
-`z₀` lie in the punctured ball of radius `2 d` about `z₀`, at distance at least `d - a` from
-`z₀`. -/
+/-- Points of the closed ball of radius $`a \le 3 d / 4` about a point {lean}`z` at distance
+$`d > 0` from {lean}`z₀` lie in the punctured ball of radius $`2 d` about {lean}`z₀`, at distance at
+least $`d - a` from {lean}`z₀`. -/
 private theorem mem_ball_two_mul_dist_of_mem_closedBall {z y : ℝ × ℝ} {a : ℝ} (hz : z ≠ z₀)
     (ha : a ≤ dist z z₀ * (3 / 4)) (hy : y ∈ closedBall z a) :
     y ∈ ball z₀ (2 * dist z z₀) ∧ y ≠ z₀ ∧ dist z z₀ - a ≤ dist y z₀ := by
@@ -190,7 +206,7 @@ private theorem mem_ball_two_mul_dist_of_mem_closedBall {z y : ℝ × ℝ} {a : 
   linarith
 
 /-- Energy on the discs of Hofer's lemma for a single datum: the case of a one-point parameter
-window of `IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`. -/
+window of {name}`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`. -/
 private theorem IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le'
     (hω : ω.IsNondegenerate) (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e)
     (hU : IsOpen U) (hD : IsCompact D) (hDU : D ⊆ U)
@@ -226,7 +242,7 @@ private theorem IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDens
       (fun _ _ ↦ hJt) hc (fun _ _ ↦ hJc) (fun _ _ ↦ hBs) fun _ _ ↦ hBt
   exact ⟨σ, hσ, δ, hδ, κ, hκ, fun u Ω T z₀ N ↦ hdisc (p := ()) (mem_univ _)⟩
 
-/-- Near a finite-energy puncture, `|z - z₀| √ρ(z)` is bounded. -/
+/-- Near a finite-energy puncture, $`|z - z_0| \sqrt{\rho}(z)` is bounded. -/
 private theorem IsNondegenerate.exists_eventually_dist_mul_sqrt_floerEnergyDensity_le
     (hω : ω.IsNondegenerate) (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e)
     (hU : IsOpen U) (hD : IsCompact D) (hDU : D ⊆ U)
@@ -299,7 +315,7 @@ private theorem IsNondegenerate.exists_eventually_dist_mul_sqrt_floerEnergyDensi
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace H] [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- From `t √ρ ≤ A` with `d / 2 ≤ t` and `d > 0`, `ρ ≤ (2 max A 0 / d)²`. -/
+/-- From $`t \sqrt{\rho} \le A` with $`d / 2 \le t` and $`d > 0`, $`\rho \le (2 \max A 0 / d)^2`. -/
 private theorem le_sq_div_of_mul_sqrt_le {t d ρ A : ℝ} (hd : 0 < d) (ht : d / 2 ≤ t)
     (hρ : 0 ≤ ρ) (h : t * √ρ ≤ A) : ρ ≤ (2 * max A 0 / d) ^ 2 := by
   have h₂ : √ρ ≤ 2 * max A 0 / d := by
@@ -310,7 +326,8 @@ private theorem le_sq_div_of_mul_sqrt_le {t d ρ A : ℝ} (hd : 0 < d) (ht : d /
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace H] [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- From `(θ d)² ρ ≤ C ((θ d)² + G)` with `θ > 0`, `d² ρ ≤ C (d² + G / θ²)`. -/
+/-- From $`(\theta d)^2 \rho \le C ((\theta d)^2 + G)` with $`\theta > 0`,
+$`d^2 \rho \le C (d^2 + G / \theta^2)`. -/
 private theorem sq_mul_le_mul_add_div_sq {θ d ρ C G : ℝ} (hθ : 0 < θ)
     (h : (θ * d) ^ 2 * ρ ≤ C * ((θ * d) ^ 2 + G)) : d ^ 2 * ρ ≤ C * (d ^ 2 + G / θ ^ 2) := by
   have hθ2 : 0 < θ ^ 2 := by positivity
@@ -318,12 +335,13 @@ private theorem sq_mul_le_mul_add_div_sq {θ d ρ C G : ℝ} (hθ : 0 < θ)
     le_div_iff₀ hθ2]
   linarith [h]
 
-/-- **The mean-value inequality at the scale of a density bound.** Under the hypotheses of the
-mean-value inequality on a closed manifold, for every `A ≥ 0` there are a ratio `θ > 0`, a
-threshold `η > 0` and a constant `C'` with the following property. Let `0 < d ≤ 1`, let the closed
-disc of radius `θ d` about `z` lie in `Ω`, and let `ρ ≤ (A / d)²` on it. If
-`(θ d)² + ∫_{B_{θ d}(z)} ρ < η`, then `(θ d)² ρ(z) ≤ C' ((θ d)² + ∫_{B_{θ d}(z)} ρ)`. The density
-bound makes `e ∘ u` Lipschitz on the disc with a constant of order `1 / d`, so its image under `e`
+/-- *The mean-value inequality at the scale of a density bound.* Under the hypotheses of the
+mean-value inequality on a closed manifold, for every $`A \ge 0` there are a ratio $`\theta > 0`, a
+threshold $`\eta > 0` and a constant $`C'` with the following property. Let $`0 < d \le 1`, let the
+closed disc of radius $`\theta d` about $`z` lie in {lean}`Ω`, and let $`\rho \le (A / d)^2` on it.
+If $`(\theta d)^2 + \int_{B_{\theta d}(z)} \rho < \eta`, then
+$`(\theta d)^2 \rho(z) \le C' ((\theta d)^2 + \int_{B_{\theta d}(z)} \rho)`. The density bound makes
+$`e \circ u` Lipschitz on the disc with a constant of order $`1 / d`, so its image under {lean}`e`
 is small enough for the mean-value inequality. -/
 private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_le_sq_div
     (hω : ω.IsNondegenerate) (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e)
@@ -396,16 +414,18 @@ private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_o
     (fun y hy ↦ hfl y (hrΩ (ball_subset_closedBall hy))) hdist
     (hint.mono_set (ball_subset_closedBall.trans hrΩ)) hsm
 
-/-- **The energy density of a Floer solution in a closed manifold near a finite-energy
-puncture.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, and let
-the structures `J(z, x)` and the Hamiltonian vector fields of `K_s` and `K_t`, read in the chart at
-every point, be `C²` on `U × (extChartAt I α).target` for an open set `U` of the domain containing
-a compact window `D`, with `J(z, x)` tamed by `ω` for `z ∈ D`. Let `e : M → F` be an injective
-differentiable map into a normed space, such as the Whitney embedding, with the structures
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards
-`d e (X_{K_s})`, `d e (X_{K_t})` at most `B`. Let `u` be a `C³` solution of the Floer equation
-`(du - X_K)^{0,1} = 0` on an open set `Ω ⊆ D` which is a punctured neighbourhood of `z₀`, with
-integrable Floer energy density `ρ`. Then `|z - z₀|² ρ(z) → 0` as `z → z₀`, `z ≠ z₀`. -/
+/-- *The energy density of a Floer solution in a closed manifold near a finite-energy puncture.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, and let the
+structures $`J(z, x)` and the Hamiltonian vector fields of $`K_s` and $`K_t`, read in the chart at
+every point, be $`C^2` on $`U \times T_\alpha`, with $`T_\alpha` the target of the extended chart at
+$`\alpha` for an open set {lean}`U` of the domain containing a compact window {lean}`D`, with
+$`J(z, x)` tamed by {lean}`ω` for $`z \in D`. Let $`e : M \to F` be an injective differentiable map
+into a normed space, such as the Whitney embedding, with the structures uniformly tame with respect
+to {lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_s})`, $`d e (X_{K_t})` at most {lean}`B`. Let {lean}`u` be a $`C^3` solution of the
+Floer equation $`(du - X_K)^{0,1} = 0` on an open set $`\Omega \subseteq D` which is a punctured
+neighbourhood of {lean}`z₀`, with integrable Floer energy density $`\rho`. Then
+$`|z - z_0|^2 \rho(z) \to 0` as $`z \to z_0`, $`z \ne z_0`. -/
 theorem IsNondegenerate.tendsto_sq_dist_mul_floerEnergyDensity_nhdsNE
     (hω : ω.IsNondegenerate) (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e)
     (hU : IsOpen U) (hD : IsCompact D) (hDU : D ⊆ U)
@@ -475,10 +495,10 @@ theorem IsNondegenerate.tendsto_sq_dist_mul_floerEnergyDensity_nhdsNE
   have h := hmv hd0 hz1 (fun y hy ↦ (hmem hy).1.2) hρA (by linarith)
   exact sq_mul_le_mul_add_div_sq hθ (h.trans (mul_le_mul_of_nonneg_left (by linarith) hC'))
 
-/-- **The derivative of a Floer solution in a closed manifold near a finite-energy puncture.**
-Under the hypotheses of `IsNondegenerate.tendsto_sq_dist_mul_floerEnergyDensity_nhdsNE`, the
-derivative of `e ∘ u` blows up strictly slower than `1 / |z - z₀|`:
-`|z - z₀| ‖d(e ∘ u)(z)‖ → 0` as `z → z₀`, `z ≠ z₀`. -/
+/-- *The derivative of a Floer solution in a closed manifold near a finite-energy puncture.*
+Under the hypotheses of {name}`IsNondegenerate.tendsto_sq_dist_mul_floerEnergyDensity_nhdsNE`, the
+derivative of $`e \circ u` blows up strictly slower than $`1 / |z - z_0|`:
+$`|z - z_0| \|d(e \circ u)(z)\| \to 0` as $`z \to z_0`, $`z \ne z_0`. -/
 theorem IsNondegenerate.tendsto_dist_mul_norm_fderiv_comp_nhdsNE
     (hω : ω.IsNondegenerate) (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : Injective e)
     (hU : IsOpen U) (hD : IsCompact D) (hDU : D ⊆ U)
@@ -530,7 +550,8 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 section Data
 
-/-- If `a ≤ C (t² + E)` for every small `t > 0` with `t² + E < δ`, and `E < δ`, then `a ≤ C E`. -/
+/-- If $`a \le C (t^2 + E)` for every small $`t > 0` with $`t^2 + E < \delta`, and $`E < \delta`,
+then $`a \le C E`. -/
 private theorem le_mul_of_forall_le_mul_sq_add {a C E δ : ℝ} (hE : E < δ)
     (h : ∀ t ∈ Ioc (0 : ℝ) 1, t ^ 2 + E < δ → a ≤ C * (t ^ 2 + E)) : a ≤ C * E := by
   have hcont : Continuous fun t : ℝ ↦ t ^ 2 + E := by fun_prop
@@ -547,20 +568,21 @@ section Closed
 
 variable [I.Boundaryless] [CompactSpace M]
 
-/-- **The mean-value inequality for pseudoholomorphic maps in a closed manifold.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M` taming a smooth almost complex
-structure `J₀`, and let `e : M → X` be a continuous injective map into a metric space, such as an
-embedding into a Euclidean space. There are `l > 0`, a threshold `δ > 0` and a constant `C` with
-the following property. Let `u` be `C³` on an open set `Ω` containing the closed ball
-`closedBall z₀ r` of `ℝ × ℝ`, `J₀`-holomorphic on the open ball, with `e(u(y))` within `l` of
-`e(u(z₀))` for `y` in the closed ball. If the energy density `ρ = ω(∂ₛu, ∂ₜu)` is integrable on the
-open ball `B_r(z₀)` and `∫_{B_r(z₀)} ρ < δ`, then
+/-- *The mean-value inequality for pseudoholomorphic maps in a closed manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M` taming a smooth almost complex
+structure {lean}`J₀`, and let $`e : M \to X` be a continuous injective map into a metric space, such
+as an embedding into a Euclidean space. There are $`l > 0`, a threshold $`\delta > 0` and a constant
+$`C` with the following property. Let $`u` be $`C^3` on an open set $`\Omega` containing the closed
+ball $`\operatorname{closedBall}(z_0, r)` of $`\mathbb{R} \times \mathbb{R}`, {lean}`J₀`-holomorphic
+on the open ball, with $`e(u(y))` within $`l` of $`e(u(z_0))` for $`y` in the closed ball. If the
+energy density $`\rho = \omega(\partial_s u, \partial_t u)` is integrable on the open ball
+$`B_r(z_0)` and $`\int_{B_r(z_0)} \rho < \delta`, then
 
-`r² ρ(z₀) ≤ C ∫_{B_r(z₀)} ρ`.
+$`r^2 \rho(z_0) \le C \int_{B_r(z_0)} \rho`.
 
 Unlike the mean-value inequality for Floer solutions
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`), there is no
-constant term `C r²`: the equation and the energy are invariant under rescaling the domain. -/
+({name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`), there is no
+constant term $`C r^2`: the equation and the energy are invariant under rescaling the domain. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_mul_setIntegral
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x))
@@ -626,11 +648,12 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_mul_setIn
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The case of `IsNondegenerate.tendsto_floerEnergyDensity_of_tendsto_setIntegral` where the
-energy densities are uniformly bounded on `closedBall 0 (1 / 2)`. The maps are then uniformly
-Lipschitz there through `e`, so on the closed ball of a small fixed radius `r` their images are
-within the constant `l` of the mean-value inequality, and that inequality bounds `r² ρₖ(0)` by a
-constant times the energy. -/
+/-- The case of
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_floerEnergyDensity_of_tendsto_setIntegral`
+where the energy densities are uniformly bounded on {lean}`closedBall 0 (1 / 2)`. The maps are then
+uniformly Lipschitz there through {lean}`e`, so on the closed ball of a small fixed radius $`r`
+their images are within the constant $`l` of the mean-value inequality, and that inequality bounds
+$`r^2 \rho_k(0)` by a constant times the energy. -/
 private theorem IsNondegenerate.tendsto_floerEnergyDensity_of_tendsto_setIntegral_of_le
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -693,9 +716,9 @@ private theorem IsNondegenerate.tendsto_floerEnergyDensity_of_tendsto_setIntegra
   simpa only [mul_zero] using hE.const_mul (C / r ^ 2)
 
 /-- The sequential form of
-`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`: if `J₀`-holomorphic
-maps `uₖ` on the unit ball have energies tending to `0`, their energy densities at the centre tend
-to `0`. -/
+{forward}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`: if
+{lean}`J₀`-holomorphic maps $`u_k` on the unit ball have energies tending to $`0`, their energy
+densities at the centre tend to $`0`. -/
 private theorem IsNondegenerate.tendsto_floerEnergyDensity_of_tendsto_setIntegral
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -741,13 +764,15 @@ private theorem IsNondegenerate.tendsto_floerEnergyDensity_of_tendsto_setIntegra
   exact ⟨φ, hω.tendsto_floerEnergyDensity_of_tendsto_setIntegral_of_le J₀ hJ₀ he he_inj hc hJc
     (fun k ↦ hu (ns (φ k))) (fun k ↦ hhol (ns (φ k))) (fun k ↦ hint (ns (φ k))) hEφ hA⟩
 
-/-- **Small energy, small energy density.** Let `ω` be a nondegenerate two-form on a compact
-boundaryless manifold `M` taming a smooth almost complex structure `J₀`, and let `e : M → F` be an
-injective differentiable map into a normed space, such as the Whitney embedding, with `J₀`
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J₀ v)` with `c > 0`. For every `η > 0`
-there is `δ > 0` with the following property. Let `u` be `C³` on the unit ball `B_1(0)` of
-`ℝ × ℝ`, `J₀`-holomorphic there, with integrable energy density `ρ`. If the energy `∫_{B_1(0)} ρ`
-is less than `δ`, then `ρ(0) < η`. No condition is put on where the map takes its values. -/
+/-- *Small energy, small energy density.* Let {lean}`ω` be a nondegenerate two-form on a compact
+boundaryless manifold {lean}`M` taming a smooth almost complex structure {lean}`J₀`, and let
+$`e : M \to F` be an injective differentiable map into a normed space, such as the Whitney
+embedding, with {lean}`J₀` uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J_0 v)` with $`c > 0`. For every $`\eta > 0` there is $`\delta > 0`
+with the following property. Let $`u` be $`C^3` on the unit ball $`B_1(0)` of
+$`\mathbb{R} \times \mathbb{R}`, {lean}`J₀`-holomorphic there, with integrable energy density
+$`\rho`. If the energy $`\int_{B_1(0)} \rho` is less than $`\delta`, then $`\rho(0) < \eta`. No
+condition is put on where the map takes its values. -/
 theorem IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -772,13 +797,14 @@ theorem IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_l
   obtain ⟨k, hk⟩ := (hlim.eventually (gt_mem_nhds hη)).exists
   exact (hρ k).not_gt hk
 
-/-- **Small energy, small energy density, at every scale.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, for every `η > 0`
-there is `δ > 0` with the following property. Let `u` be `C³` and `J₀`-holomorphic on a ball
-`B_s(p)` of `ℝ × ℝ`, `s > 0`, with integrable energy density `ρ`. If the energy `∫_{B_s(p)} ρ` is
-less than `δ`, then the scaled energy density `s² ρ(p)` at the centre is less than `η`. This is
-the unit-ball statement for the rescaled map `w ↦ u(p + s • w)`; the threshold does not depend on
-the radius. -/
+/-- *Small energy, small energy density, at every scale.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, for every
+$`\eta > 0` there is $`\delta > 0` with the following property. Let $`u` be $`C^3` and
+{lean}`J₀`-holomorphic on a ball $`B_s(p)` of $`\mathbb{R} \times \mathbb{R}`, $`s > 0`, with
+integrable energy density $`\rho`. If the energy $`\int_{B_s(p)} \rho` is less than $`\delta`, then
+the scaled energy density $`s^2 \rho(p)` at the centre is less than {lean}`η`. This is the unit-ball
+statement for the rescaled map $`w \mapsto u(p + s \cdot w)`; the threshold does not depend on the
+radius. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -811,13 +837,14 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setInt
       (hhol _ (hmem hw))) hintv (hEv.trans_lt hE)
   rwa [floerEnergyDensity_zero_rescale, smul_zero, add_zero] at h
 
-/-- **Small energy, small energy density, along a filter.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, let `u` be `C³` on a
-set `U ⊆ ℝ × ℝ` and `J₀`-holomorphic there, with energy density `ρ`. Let `B_{s a}(p a)` be
-discs, indexed by `a` along a filter `l`, that eventually have positive radius, lie in `U` and
-carry integrable `ρ`. If the energies `∫_{B_{s a}(p a)} ρ` tend to `0` along `l`, then so do the
-scaled energy densities `(s a)² ρ(p a)` at the centres
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`). -/
+/-- *Small energy, small energy density, along a filter.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, let {lean}`u` be
+$`C^3` on a set $`U \subseteq \mathbb{R} \times \mathbb{R}` and {lean}`J₀`-holomorphic there, with
+energy density $`\rho`. Let $`B_{s a}(p a)` be discs, indexed by $`a` along a filter {lean}`l`, that
+eventually have positive radius, lie in {lean}`U` and carry integrable $`\rho`. If the energies
+$`\int_{B_{s a}(p a)} \rho` tend to $`0` along {lean}`l`, then so do the scaled energy densities
+$`(s a)^2 \rho(p a)` at the centres
+({name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`). -/
 theorem IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_setIntegral
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -847,7 +874,8 @@ theorem IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_setIntegral
     (floerEnergyDensity_nonneg hω (hJ₀ _) (hhol _ (hsub (mem_ball_self hsa)))))]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- From the decay of `t² ρ` to the decay of `t ‖d (e ∘ u)‖`, for a nonnegative weight `t`. -/
+/-- From the decay of $`t^2 \rho` to the decay of $`t \|d (e \circ u)\|`, for a nonnegative weight
+{lean}`t`. -/
 private theorem IsNondegenerate.tendsto_mul_norm_fderiv_comp_of_tendsto
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M) {e : M → F}
     (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x) {c : ℝ} (hc : 0 < c)
@@ -878,9 +906,9 @@ private theorem IsNondegenerate.tendsto_mul_norm_fderiv_comp_of_tendsto
         rw [mul_div_assoc, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (ht z)]
         ring
 
-/-- The common step of the two decay theorems: if `ρ` is integrable on `U` and the disc of radius
-`t z / 2` about `z` eventually lies in `U` and in a set `S z` whose energy `∫_{S z} |ρ|` over `U`
-tends to `0`, then `(t z)² ρ(z) → 0`. -/
+/-- The common step of the two decay theorems: if $`\rho` is integrable on {lean}`U` and the disc of
+radius $`t z / 2` about $`z` eventually lies in {lean}`U` and in a set $`S z` whose energy
+$`\int_{S z} |\rho|` over {lean}`U` tends to $`0`, then $`(t z)^2 \rho(z) \to 0`. -/
 private theorem IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_setIntegral_norm
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -918,11 +946,13 @@ private theorem IsNondegenerate.tendsto_sq_mul_floerEnergyDensity_of_tendsto_set
         setIntegral_mono_set hint.norm.integrableOn
           (Eventually.of_forall fun _ ↦ norm_nonneg _) (Eventually.of_forall hzS)
 
-/-- **Decay of the energy density at a finite-energy puncture.** Let `ω` be a nondegenerate
-two-form on a compact boundaryless manifold `M` taming a smooth almost complex structure `J₀`,
-uniformly tame with respect to an injective differentiable map `e : M → F` with constant `c > 0`.
-Let `u` be `C³` and `J₀`-holomorphic on a punctured disc `B_R(z₀) \ {z₀}`, with integrable energy
-density `ρ = ω(∂ₛu, ∂ₜu)` on `B_R(z₀)`. Then `|z - z₀|² ρ(z) → 0` as `z → z₀`. -/
+/-- *Decay of the energy density at a finite-energy puncture.* Let {lean}`ω` be a nondegenerate
+two-form on a compact boundaryless manifold {lean}`M` taming a smooth almost complex structure
+{lean}`J₀`, uniformly tame with respect to an injective differentiable map $`e : M \to F` with
+constant $`c > 0`. Let {lean}`u` be $`C^3` and {lean}`J₀`-holomorphic on a punctured disc
+$`B_R(z_0) \setminus \{z_0\}`, with integrable energy density
+$`\rho = \omega(\partial_s u, \partial_t u)` on $`B_R(z_0)`. Then $`|z - z_0|^2 \rho(z) \to 0` as
+$`z \to z_0`. -/
 theorem IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -960,10 +990,10 @@ theorem IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE
   rw [hUR]
   exact hε.comp htend
 
-/-- **Decay of the derivative at a finite-energy puncture.** Under the hypotheses of
-`IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE`,
-`|z - z₀| ‖d (e ∘ u)(z)‖ → 0` as `z → z₀`: the images under `e` of the circles about the puncture
-have derivative `o(1)` in the angle. -/
+/-- *Decay of the derivative at a finite-energy puncture.* Under the hypotheses of
+{name}`IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE`,
+$`|z - z_0| \|d (e \circ u)(z)\| \to 0` as $`z \to z_0`: the images under {lean}`e` of the circles
+about the puncture have derivative $`o(1)` in the angle. -/
 theorem IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -987,12 +1017,13 @@ theorem IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE
     (by filter_upwards [hU] with z hz using hhol z hz)
     (hω.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE J₀ hJ₀ he he_inj hc hJc hR hu hhol hint)
 
-/-- **Decay of the energy density at infinity.** Let `ω` be a nondegenerate two-form on a compact
-boundaryless manifold `M` taming a smooth almost complex structure `J₀`, uniformly tame with
-respect to an injective differentiable map `e : M → F` with constant `c > 0`. Let `u` be `C³` and
-`J₀`-holomorphic outside the closed disc of radius `T` about `0`, with integrable energy density
-`ρ = ω(∂ₛu, ∂ₜu)` there. Then `|z|² ρ(z) → 0` as `z → ∞`. This applies to the end at infinity of a
-finite-energy `J₀`-holomorphic plane, such as a bubble. -/
+/-- *Decay of the energy density at infinity.* Let {lean}`ω` be a nondegenerate two-form on a
+compact boundaryless manifold {lean}`M` taming a smooth almost complex structure {lean}`J₀`,
+uniformly tame with respect to an injective differentiable map $`e : M \to F` with constant
+$`c > 0`. Let {lean}`u` be $`C^3` and {lean}`J₀`-holomorphic outside the closed disc of radius
+{lean}`T` about $`0`, with integrable energy density $`\rho = \omega(\partial_s u, \partial_t u)`
+there. Then $`|z|^2 \rho(z) \to 0` as $`z \to \infty`. This applies to the end at infinity of a
+finite-energy {lean}`J₀`-holomorphic plane, such as a bubble. -/
 theorem IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -1024,9 +1055,10 @@ theorem IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact
       (inter_subset_left.trans (compl_subset_compl.2 ball_subset_closedBall)))
     (hε.comp htend)
 
-/-- **Decay of the derivative at infinity.** Under the hypotheses of
-`IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact`, `|z| ‖d (e ∘ u)(z)‖ → 0` as
-`z → ∞`: the images under `e` of the large circles about `0` have derivative `o(1)` in the angle. -/
+/-- *Decay of the derivative at infinity.* Under the hypotheses of
+{name}`IsNondegenerate.tendsto_norm_sq_mul_floerEnergyDensity_cocompact`,
+$`|z| \|d (e \circ u)(z)\| \to 0` as $`z \to \infty`: the images under {lean}`e` of the large
+circles about $`0` have derivative $`o(1)` in the angle. -/
 theorem IsNondegenerate.tendsto_norm_mul_norm_fderiv_comp_cocompact
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}

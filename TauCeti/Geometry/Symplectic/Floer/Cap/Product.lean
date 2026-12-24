@@ -17,132 +17,141 @@ import TauCeti.RingTheory.NovikovModule.Associativity
 import TauCeti.RingTheory.NovikovModule.Commutativity
 import TauCeti.RingTheory.NovikovModule.Continuation
 import TauCeti.RingTheory.NovikovModule.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair-of-pants product of class-indexed counts on capped generators
 
-Fix finitely many orbits for each end of the pair of pants, and a reference cap `rₗ` of each
-orbit. Capped generators of an orbit form a torsor under the period group `Γ = PeriodGroup ω c`,
-and their actions `F` obey the recapping law `F(γ # D) = F(D) + ω(γ)`. For each ordered triple
-`(i, j, k)` of orbits, the rigid pairs of pants `u` with input orbits `γ₁ = i`, `γ₂ = j` and
-output orbit `γ₀ = k` are counted in each class `A = D₀ + u - D₁ - D₂`, where `D₁`, `D₂`, `D₀` are
-the reference caps: the caps cancel the boundary `γ₁ + γ₂ - γ₀` of `u`, so `A` is a closed class.
-The class may be taken in any common class group `G` mapping to `Γ` by an area-preserving
-homomorphism `q`; the counts are recorded by their generating series `Q i j k = ∑_A N_A q^A`, a
-Novikov series in the area of `G`. That it is a Novikov series, that is, that only finitely many
-classes below any area carry a nonzero count, is Gromov–Floer compactness below an energy level.
+Fix finitely many orbits for each end of the pair of pants, and a reference cap $`r_l` of each
+orbit. Capped generators of an orbit form a torsor under the period group
+$`\Gamma = \operatorname{PeriodGroup}(\omega, c)`, and their actions $`F` obey the recapping law
+$`F(\gamma \# D) = F(D) + \omega(\gamma)`. For each ordered triple $`(i, j, k)` of orbits, the rigid
+pairs of pants $`u` with input orbits $`\gamma_1 = i`, $`\gamma_2 = j` and output orbit
+$`\gamma_0 = k` are counted in each class $`A = D_0 + u - D_1 - D_2`, where $`D_1`, $`D_2`, $`D_0`
+are the reference caps: the caps cancel the boundary $`\gamma_1 + \gamma_2 - \gamma_0` of $`u`, so
+$`A` is a closed class. The class may be taken in any common class group $`G` mapping to $`\Gamma`
+by an area-preserving homomorphism $`q`; the counts are recorded by their generating series
+$`Q i j k = \sum_A N_A q^A`, a Novikov series in the area of $`G`. That it is a Novikov series, that
+is, that only finitely many classes below any area carry a nonzero count, is Gromov–Floer
+compactness below an energy level.
 
-The *count matrix* `fun i j k => coefficientComparison q hq (Q i j k)` sends each generating
-series to the Floer Novikov ring by the coefficient comparison `q^A ↦ e^(-q A)` of
-`TauCeti.Floer.coefficientComparison`; by
-`TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_basis` it is the matrix of the product
-in the reference basis. A pair of pants of class `A` with inputs the reference caps has glued
-output cap `(-q A) # r₀`, so its contribution to the output in the reference basis is
-`e^(-q A)`. The kernel of this matrix on capped generators
-(`TauCeti.NovikovModule.kernelOfMatrix`) has as coefficient at `(D₁, D₂, D₀)` the finite sum of
-the counts over the classes `A` with `q A = (D₁ - r₁) + (D₂ - r₂) - (D₀ - r₀)`
-(`TauCeti.Floer.kernelOfMatrix_coefficientComparison_apply`), and its product
-(`TauCeti.NovikovModule.novikovProductOfMatrix`) is a bilinear map over the Floer Novikov ring
+The _count matrix_ $`(i, j, k) \mapsto \operatorname{coefficientComparison}(q, hq, Q(i, j, k))`
+sends each generating series to the Floer Novikov ring by the coefficient comparison
+$`q^A \mapsto e^{-q A}` of {name}`TauCeti.Floer.coefficientComparison`; by
+{name}`TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_basis` it is the matrix of the
+product in the reference basis. A pair of pants of class $`A` with inputs the reference caps has
+glued output cap $`(-q A) \# r_0`, so its contribution to the output in the reference basis is
+$`e^{-q A}`. The kernel of this matrix on capped generators
+({name}`TauCeti.NovikovModule.kernelOfMatrix`) has as coefficient at $`(D_1, D_2, D_0)` the finite
+sum of the counts over the classes $`A` with $`q A = (D_1 - r_1) + (D_2 - r_2) - (D_0 - r_0)`
+({forward}`TauCeti.Floer.kernelOfMatrix_coefficientComparison_apply`), and its product
+({name}`TauCeti.NovikovModule.novikovProductOfMatrix`) is a bilinear map over the Floer Novikov ring
 on the completed capped modules. This file proves:
 
-* **Support from the energy bound.** The energy of a pair of pants of class `A` is
-  `E = F₁(r₁) + F₂(r₂) - F₀(r₀) + ω(A) - ∫ R_K`, so `E ≥ 0` and `∫ |R_K| ≤ C` give
-  `ω(A) ≥ F₀(r₀) - F₁(r₁) - F₂(r₂) - C` whenever `N_A ≠ 0`, that is, `Q i j k` lies in the period
-  filtration at this level. Under this hypothesis the matrix entries have a uniform lower
-  valuation bound (`TauCeti.Floer.coefficientComparison_mem_periodFiltration`), so the kernel obeys
-  the potential bound `F₀ ≤ F₁ + F₂ + C` on all capped generators and the product shifts action
-  cutoffs by `C`
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_mem_potentialFiltration`).
-* **Degree from the index.** If every counted class satisfies the rigidity condition
-  `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n`, and the gradings obey the recapping law
-  `μ(γ # D) = 2 c₁(γ) + μ(D)`, then the kernel has raw degree `-n` on all capped generators
-  (`TauCeti.Floer.grading_eq_of_kernelOfMatrix_coefficientComparison_ne_zero`), and the product
-  preserves the cochain degree `n - μ` and its residues
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy`). More
-  generally, under the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n - ε` the product
-  shifts the cochain degree and its residues by `ε`
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy_add`); the
-  rigid counts of a one-parameter family of pairs of pants, whose index at a fixed parameter is
-  `-1`, have `ε = -1`.
-* **Change of reference caps.** Moving the reference caps by lifts `g₁, g₂, g₀ ∈ G` multiplies
-  the generating series by `q^(g₀ - g₁ - g₂)` and leaves the kernel, hence the product, unchanged
-  (`TauCeti.Floer.kernelOfMatrix_coefficientComparison_vadd`), by
-  `TauCeti.NovikovModule.kernelOfMatrix_vadd_single_mul`. Likewise the trilinear map of the
-  associativity homotopy is unchanged when its series are multiplied by `q^(g₀ - g₁ - g₂ - g₃)`
-  (`TauCeti.Floer.novikovTrilinearOfMatrix_coefficientComparison_vadd`).
-* **The Leibniz rule from the count identity.** The rigid Floer cylinders between reference
-  capped orbits of each end are counted in the same way, by generating series `Dₗ` whose
-  comparisons are the matrices of the differentials on the completed capped modules
-  (`TauCeti.NovikovModule.novikovMapOfMatrix`). If the series obey the identity
-  `∑ₖ Qᵢⱼₖ D₀ₖₗ = ∑ₖ D₁ᵢₖ Qₖⱼₗ + (-1)^(n - μ₁(r₁ i)) ∑ₖ D₂ⱼₖ Qᵢₖₗ` given by the ends of the
-  one-dimensional moduli spaces, then the product obeys `d (a ⋆ b) = d a ⋆ b + (-1)^e a ⋆ d b`
-  for `a` of cochain degree `e`
-  (`TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add`).
-* **Graded commutativity from the count identity.** Let `Q'` be the generating series of the
-  rigid pairs of pants with the two inputs exchanged, and `K` those of the rigid members of the
+* *Support from the energy bound.* The energy of a pair of pants of class $`A` is
+  $`E = F_1(r_1) + F_2(r_2) - F_0(r_0) + \omega(A) - \int R_K`, so $`E \ge 0` and
+  $`\int |R_K| \le C` give $`\omega(A) \ge F_0(r_0) - F_1(r_1) - F_2(r_2) - C` whenever
+  $`N_A \ne 0`, that is, $`Q(i, j, k)` lies in the period filtration at this level. Under this
+  hypothesis the matrix entries have a uniform lower valuation bound
+  ({name}`TauCeti.Floer.coefficientComparison_mem_periodFiltration`), so the kernel obeys the
+  potential bound $`F_0 \le F_1 + F_2 + C` on all capped generators and the product shifts action
+  cutoffs by $`C`
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_mem_potentialFiltration`).
+* *Degree from the index.* If every counted class satisfies the rigidity condition
+  $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n`, and the gradings obey the recapping law
+  $`\mu(\gamma \# D) = 2 c_1(\gamma) + \mu(D)`, then the kernel has raw degree $`-n` on all capped
+  generators ({forward}`TauCeti.Floer.grading_eq_of_kernelOfMatrix_coefficientComparison_ne_zero`),
+  and the product preserves the cochain degree $`n - \mu` and its residues
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy`).
+  More generally, under the index condition
+  $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n - \varepsilon` the product shifts the
+  cochain degree and its residues by $`\varepsilon`
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy_add`);
+  the rigid counts of a one-parameter family of pairs of pants, whose index at a fixed parameter is
+  $`-1`, have $`\varepsilon = -1`.
+* *Change of reference caps.* Moving the reference caps by lifts $`g_1, g_2, g_0 \in G` multiplies
+  the generating series by $`q^{g_0 - g_1 - g_2}` and leaves the kernel, hence the product,
+  unchanged ({forward}`TauCeti.Floer.kernelOfMatrix_coefficientComparison_vadd`), by
+  {name}`TauCeti.NovikovModule.kernelOfMatrix_vadd_single_mul`. Likewise the trilinear map of the
+  associativity homotopy is unchanged when its series are multiplied by $`q^{g_0 - g_1 - g_2 - g_3}`
+  ({forward}`TauCeti.Floer.novikovTrilinearOfMatrix_coefficientComparison_vadd`).
+* *The Leibniz rule from the count identity.* The rigid Floer cylinders between reference capped
+  orbits of each end are counted in the same way, by generating series $`D_l` whose comparisons are
+  the matrices of the differentials on the completed capped modules
+  ({name}`TauCeti.NovikovModule.novikovMapOfMatrix`). If the series obey the identity
+  $`\sum_k Q_{ijk} D_{0,kl} = \sum_k D_{1,ik} Q_{kjl} + (-1)^{n - \mu_1(r_1 i)} \sum_k D_{2,jk} Q_{ikl}`
+  given by the ends of the one-dimensional moduli spaces, then the product obeys
+  $`d(a \star b) = d a \star b + (-1)^e a \star d b` for $`a` of cochain degree $`e`
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add`).
+* *Graded commutativity from the count identity.* Let $`Q'` be the generating series of the rigid
+  pairs of pants with the two inputs exchanged, and $`K` those of the rigid members of the
   input-exchange family. If the series obey the identity
-  `Qᵢⱼₗ - (-1)^(e₁ e₂) Q'ⱼᵢₗ = ∑ₖ Kᵢⱼₖ D₀ₖₗ + ∑ₖ D₁ᵢₖ Kₖⱼₗ + (-1)^e₁ ∑ₖ D₂ⱼₖ Kᵢₖₗ` given by the
-  ends of the one-dimensional moduli spaces of the family, with `e₁ = n - μ₁(r₁ i)` and
-  `e₂ = n - μ₂(r₂ j)`, then
-  `a ⋆ b - (-1)^(e f) b ⋆' a = d₀ K(a, b) + K(d₁ a, b) + (-1)^e K(a, d₂ b)`
-  for `a` and `b` of cochain degrees `e` and `f`
-  (`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison`).
-  If moreover the classes counted by `K` satisfy the index condition of rigid members of the
-  family, whose Fredholm index at a fixed parameter is `-1`, then `K` lowers the cochain degree by
-  one, and for cocycles `a` and `b` the graded commutator is the coboundary of `K(a, b)`
-  (`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries`).
-* **Graded commutativity on cohomology.** Hence the products induced on the cohomology of the
-  cylinder differentials satisfy `[a] ⋆ [b] = (-1)^(e f) [b] ⋆' [a]` for classes of cochain
-  degrees `e` and `f`
-  (`cohomologyProduct_kernelProduct_coefficientComparison_eq_negOnePowCast_smul_cohomologyProduct`).
-* **The associativity homotopy from the count identity.** The rigid elements of the
-  one-parameter family of four-punctured spheres between the two broken triple products are
-  counted by generating series `K` indexed by three input orbits and an output orbit; their
-  comparisons define a trilinear map on the completed capped modules
-  (`TauCeti.NovikovModule.novikovTrilinearOfMatrix`). Under the rigidity condition
-  `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) + μ₃(r₃) - 2n + 1` it lowers the cochain degree by one
-  (`TauCeti.Floer.novikovTrilinearOfMatrix_coefficientComparison_mem_map_cochain_gradeBy`). If
-  the series obey the identity given by the ends of the one-dimensional moduli spaces of the
+  $`Q_{ijl} - (-1)^{e_1 e_2} Q'_{jil} = \sum_k K_{ijk} D_{0,kl} + \sum_k D_{1,ik} K_{kjl} + (-1)^{e_1} \sum_k D_{2,jk} K_{ikl}`
+  given by the ends of the one-dimensional moduli spaces of the family, with
+  $`e_1 = n - \mu_1(r_1 i)` and $`e_2 = n - \mu_2(r_2 j)`, then
+  $`a \star b - (-1)^{e f} b \star' a = d_0 K(a, b) + K(d_1 a, b) + (-1)^e K(a, d_2 b)` for $`a` and
+  $`b` of cochain degrees $`e` and $`f`
+  ({forward (full := TauCeti.Floer.novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison)}`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison`).
+  If moreover the classes counted by $`K` satisfy the index condition of rigid members of the
+  family, whose Fredholm index at a fixed parameter is $`-1`, then $`K` lowers the cochain degree by
+  one, and for cocycles $`a` and $`b` the graded commutator is the coboundary of $`K(a, b)`
+  ({forward (full := TauCeti.Floer.novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries)}`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries`).
+* *Graded commutativity on cohomology.* Hence the products induced on the cohomology of the cylinder
+  differentials satisfy $`[a] \star [b] = (-1)^{e f} [b] \star' [a]` for classes of cochain degrees
+  $`e` and $`f`
+  ({forward (full := TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_eq_negOnePowCast_smul_cohomologyProduct)}`cohomologyProduct_kernelProduct_coefficientComparison_eq_negOnePowCast_smul_cohomologyProduct`).
+* *The associativity homotopy from the count identity.* The rigid elements of the one-parameter
+  family of four-punctured spheres between the two broken triple products are counted by generating
+  series $`K` indexed by three input orbits and an output orbit; their comparisons define a
+  trilinear map on the completed capped modules
+  ({name}`TauCeti.NovikovModule.novikovTrilinearOfMatrix`). Under the rigidity condition
+  $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) + \mu_3(r_3) - 2n + 1` it lowers the cochain
+  degree by one
+  ({forward}`TauCeti.Floer.novikovTrilinearOfMatrix_coefficientComparison_mem_map_cochain_gradeBy`).
+  If the series obey the identity given by the ends of the one-dimensional moduli spaces of the
   family, the two broken products and the cylinder breakings at the four ends, then
-  `(a ⋆ b) ⋆' c - a ⋆''' (b ⋆'' c) = d K(a, b, c) + K(d a, b, c) + (-1)^e₁ K(a, d b, c) +
-  (-1)^(e₁ + e₂) K(a, b, d c)` for `a`, `b` of cochain degrees `e₁`, `e₂`
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add`).
-* **Associativity on cohomology.** If moreover the classes counted by `K` satisfy the index
-  condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) + μ₃(r₃) - 2n + 1`, then for cocycles of the
+  $`(a \star b) \star' c - a \star''' (b \star'' c) = d K(a, b, c) + K(d a, b, c) + (-1)^{e_1} K(a, d b, c) + (-1)^{e_1 + e_2} K(a, b, d c)`
+  for $`a`, $`b` of cochain degrees $`e_1`, $`e_2`
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add`).
+* *Associativity on cohomology.* If moreover the classes counted by $`K` satisfy the index condition
+  $`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) + \mu_3(r_3) - 2n + 1`, then for cocycles of the
   cylinder differentials the difference of the two bracketings is the coboundary of
-  `K(x₁, x₂, x₃)`
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_mem_coboundaries`), so
-  the products induced on the cohomology of the cylinder differentials are associative,
-  `([x] ⋆ [y]) ⋆' [z] = [x] ⋆''' ([y] ⋆'' [z])`
-  (`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_assoc`).
-* **Compatibility with continuation maps from the count identity.** Let `Q'` be the generating
-  series of the rigid pairs of pants for a second choice of end Hamiltonians, `Φ₁`, `Φ₂`, `Φ₀`
-  those of the rigid continuation cylinders from the orbits of each end of the first choice to
-  those of the second, and `K` those of the rigid members of the continuation family of pairs of
-  pants. If the series obey the identity
-  `∑ₖ Qᵢⱼₖ Φ₀ₖₗ - ∑ₛ ∑ₜ Φ₁ᵢₛ Φ₂ⱼₜ Q'ₛₜₗ = ∑ₘ Kᵢⱼₘ D₀'ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₗ + (-1)^e₁ ∑ₘ D₂ⱼₘ Kᵢₘₗ`
-  given by the ends of the one-dimensional moduli spaces of the family, with `e₁ = n - μ₁(r₁ i)`
-  and `D₀'` the cylinder counts of the output of the second choice, then
-  `Φ₀ (a ⋆ b) - Φ₁ a ⋆' Φ₂ b = d₀' K(a, b) + K(d₁ a, b) + (-1)^e K(a, d₂ b)` for `a` of cochain
-  degree `e` (`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`). If
-  moreover the classes counted by `K` satisfy the index condition of rigid members of the family,
-  then for cocycles `a` and `b` the difference is the coboundary of `K(a, b)`, so the two
+  $`K(x_1, x_2, x_3)`
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_mem_coboundaries`),
+  so the products induced on the cohomology of the cylinder differentials are associative,
+  $`([x] \star [y]) \star' [z] = [x] \star''' ([y] \star'' [z])`
+  ({forward}`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_assoc`).
+* *Compatibility with continuation maps from the count identity.* Let $`Q'` be the generating series
+  of the rigid pairs of pants for a second choice of end Hamiltonians, $`\Phi_1`, $`\Phi_2`,
+  $`\Phi_0` those of the rigid continuation cylinders from the orbits of each end of the first
+  choice to those of the second, and $`K` those of the rigid members of the continuation family of
+  pairs of pants. If the series obey the identity
+  $`\sum_k Q_{ijk} \Phi_{0,kl} - \sum_s \sum_t \Phi_{1,is} \Phi_{2,jt} Q'_{stl} = \sum_m K_{ijm} D'_{0,ml} + \sum_m D_{1,im} K_{mjl} + (-1)^{e_1} \sum_m D_{2,jm} K_{iml}`
+  given by the ends of the one-dimensional moduli spaces of the family, with
+  $`e_1 = n - \mu_1(r_1 i)` and $`D_0'` the cylinder counts of the output of the second choice, then
+  $`\Phi_0(a \star b) - \Phi_1 a \star' \Phi_2 b = d_0' K(a, b) + K(d_1 a, b) + (-1)^e K(a, d_2 b)`
+  for $`a` of cochain degree $`e`
+  ({forward (full := TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add)}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`).
+  If moreover the classes counted by $`K` satisfy the index condition of rigid members of the
+  family, then for cocycles $`a` and $`b` the difference is the coboundary of $`K(a, b)`, so the two
   composites agree on cohomology
-  (`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries`).
+  ({forward (full := TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries)}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries`).
 
 The energy, compactness, index and boundary-count hypotheses are the ones the geometric moduli
 spaces are to supply; no moduli space, orientation or count is constructed here.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, for the independence from the choice of reference
   caps.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich, 1995, for the associativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on
   Floer homology and the pair-of-pants product.
 -/
 
@@ -169,10 +178,10 @@ section Kernel
 
 variable [Semiring R]
 
-/-- **The kernel of class-indexed counts on capped generators.** Its coefficient at capped
-generators `D₁`, `D₂`, `D₀` of the orbits `i`, `j`, `k` is the finite sum of the counts over all
-classes `A` with `q A = (D₁ - r₁) + (D₂ - r₂) - (D₀ - r₀)`: the pairs of pants whose glued output
-cap is `D₀`. -/
+/-- *The kernel of class-indexed counts on capped generators.* Its coefficient at capped generators
+{lean}`D₁`, {lean}`D₂`, {lean}`D₀` of the orbits {lean}`i`, {lean}`j`, {lean}`k` is the finite sum
+of the counts over all classes $`A` with $`q A = (D_1 - r_1) + (D_2 - r_2) - (D_0 - r_0)`: the pairs
+of pants whose glued output cap is {lean}`D₀`. -/
 theorem kernelOfMatrix_coefficientComparison_apply (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG)
     {i : ι₁} {j : ι₂} {k : ι₀} (D₁ : P₁ i) (D₂ : P₂ j) (D₀ : P₀ k) :
     kernelOfMatrix r₁ r₂ r₀ (fun i j k => coefficientComparison q hq (Q i j k))
@@ -185,9 +194,9 @@ theorem kernelOfMatrix_coefficientComparison_apply (Q : ι₁ → ι₂ → ι�
     neg_eq_iff_eq_neg, neg_sub]
   exact iff_of_eq (congrArg _ (by abel))
 
-/-- If `q` is injective, for instance for counts indexed by the period group itself, the kernel
-of class-indexed counts is the count in the single class
-`q A = (D₁ - r₁) + (D₂ - r₂) - (D₀ - r₀)`. -/
+/-- If {lean}`q` is injective, for instance for counts indexed by the period group itself, the
+kernel of class-indexed counts is the count in the single class
+$`q A = (D_1 - r_1) + (D_2 - r_2) - (D_0 - r_0)`. -/
 theorem kernelOfMatrix_coefficientComparison_apply_of_injective
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (hqi : Function.Injective q) {i : ι₁} {j : ι₂}
     {k : ι₀} (D₁ : P₁ i) (D₂ : P₂ j) (D₀ : P₀ k)
@@ -197,9 +206,10 @@ theorem kernelOfMatrix_coefficientComparison_apply_of_injective
   rw [kernelOfMatrix_coefficientComparison_apply, ← hA, ← Set.image_singleton,
     hqi.preimage_image, finsum_mem_singleton]
 
-/-- **Degree of the kernel from the index.** If the gradings obey the recapping law and every
-class with nonzero count satisfies the rigidity condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n`
-relative to the reference caps, then the kernel has raw degree `-n` at all capped generators. -/
+/-- *Degree of the kernel from the index.* If the gradings obey the recapping law and every class
+with nonzero count satisfies the rigidity condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n` relative to the reference caps, then the
+kernel has raw degree $`-n` at all capped generators. -/
 theorem grading_eq_of_kernelOfMatrix_coefficientComparison_ne_zero {μ₁ : (Σ i, P₁ i) → ℤ}
     {μ₂ : (Σ j, P₂ j) → ℤ} {μ₀ : (Σ k, P₀ k) → ℤ}
     (hμ₁ : ∀ i γ (D : P₁ i), μ₁ ⟨i, γ +ᵥ D⟩ = degree ω c γ + μ₁ ⟨i, D⟩)
@@ -235,10 +245,10 @@ variable [Finite ι₁] [Finite ι₂] [Finite ι₀] {F₁ : (Σ i, P₁ i) →
   (hF₂ : ∀ j γ (D : P₂ j), F₂ ⟨j, γ +ᵥ D⟩ = F₂ ⟨j, D⟩ - (-area ω c) γ)
   (hF₀ : ∀ k γ (D : P₀ k), F₀ ⟨k, γ +ᵥ D⟩ = F₀ ⟨k, D⟩ - (-area ω c) γ)
 
-/-- **The product of class-indexed counts.** If the counts satisfy the energy bound with
-curvature constant `C`, their product on capped generators is the kernel product of their kernel
-with that constant, so it shifts action cutoffs by `C`: if `a` and `b` vanish above the actions
-`D₁` and `D₂`, then their product vanishes above `D₁ + D₂ + C`. -/
+/-- *The product of class-indexed counts.* If the counts satisfy the energy bound with curvature
+constant {lean}`C`, their product on capped generators is the kernel product of their kernel with
+that constant, so it shifts action cutoffs by {lean}`C`: if {lean}`a` and {lean}`b` vanish above the
+actions {lean}`D₁` and {lean}`D₂`, then their product vanishes above $`D_1 + D_2 + C`. -/
 theorem novikovProductOfMatrix_coefficientComparison_mem_potentialFiltration [CommRing R]
     {Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG} {C : ℝ}
     (hE : ∀ i j k,
@@ -268,12 +278,13 @@ variable {ε : ℤ} (hQ : ∀ i j k, ∀ A ∈ (Q i j k).support,
 
 include hQ
 
-/-- **The product of counts of index shifted by `ε` shifts cochain degree by `ε`.** If every class
-counted by `Q` satisfies the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n - ε`, then
-the product of class-indexed counts sends combinations of degrees `i'` and `j'` in an additive
-image `f` of the cochain degree `n - μ` to one of degree `i' + j' + f ε`. Rigid pairs of pants
-have `ε = 0`; the rigid members of a one-parameter family of pairs of pants, whose Fredholm index
-at a fixed parameter is `-1`, have `ε = -1`. -/
+/-- *The product of counts of index shifted by {lean}`ε` shifts cochain degree by {lean}`ε`.* If
+every class counted by {lean}`Q` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n - \varepsilon`, then the product of
+class-indexed counts sends combinations of degrees {lean}`i'` and {lean}`j'` in an additive image
+{lean}`f` of the cochain degree $`n - \mu` to one of degree {lean}`i' + j' + f ε`. Rigid pairs of
+pants have $`\varepsilon = 0`; the rigid members of a one-parameter family of pairs of pants, whose
+Fredholm index at a fixed parameter is $`-1`, have $`\varepsilon = -1`. -/
 theorem novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy_add {D : Type*}
     [AddMonoid D] (f : ℤ →+ D) {i' j' : D} {a : NovikovModule R F₁} {b : NovikovModule R F₂}
     (ha : a ∈ gradeBy R F₁ (fun p => f (n - μ₁ p)) i')
@@ -291,8 +302,8 @@ theorem novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy_add
   congr 1
   ring
 
-/-- The product of class-indexed counts of index shifted by `ε` shifts the cochain degree `n - μ`
-by `ε`. -/
+/-- The product of class-indexed counts of index shifted by {lean}`ε` shifts the cochain degree
+$`n - \mu` by {lean}`ε`. -/
 theorem novikovProductOfMatrix_coefficientComparison_mem_cochain_gradeBy_add {i' j' : ℤ}
     {a : NovikovModule R F₁} {b : NovikovModule R F₂}
     (ha : a ∈ gradeBy R F₁ (fun p => n - μ₁ p) i') (hb : b ∈ gradeBy R F₂ (fun p => n - μ₂ p) j') :
@@ -309,10 +320,11 @@ variable (hQ : ∀ i j k, ∀ A ∈ (Q i j k).support,
 
 include hQ
 
-/-- **The product of rigid counts preserves cochain degree.** Under the rigidity condition of
-`TauCeti.Floer.grading_eq_of_kernelOfMatrix_coefficientComparison_ne_zero`, the product of
-class-indexed counts is additive in every additive image `f` of the cochain degree `n - μ`; for
-`f` the quotient map modulo the degrees of the period group this is the residue grading. -/
+/-- *The product of rigid counts preserves cochain degree.* Under the rigidity condition of
+{name}`TauCeti.Floer.grading_eq_of_kernelOfMatrix_coefficientComparison_ne_zero`, the product of
+class-indexed counts is additive in every additive image {lean}`f` of the cochain degree $`n - \mu`;
+for {lean}`f` the quotient map modulo the degrees of the period group this is the residue grading.
+-/
 theorem novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy {D : Type*}
     [AddMonoid D] (f : ℤ →+ D) {i' j' : D} {a : NovikovModule R F₁} {b : NovikovModule R F₂}
     (ha : a ∈ gradeBy R F₁ (fun p => f (n - μ₁ p)) i')
@@ -326,7 +338,7 @@ theorem novikovProductOfMatrix_coefficientComparison_mem_map_cochain_gradeBy {D 
       ha hb
 
 /-- The product of rigid class-indexed counts has degree zero on capped generators regraded by
-the cochain degree `n - μ`. -/
+the cochain degree $`n - \mu`. -/
 theorem novikovProductOfMatrix_coefficientComparison_mem_cochain_gradeBy {i' j' : ℤ}
     {a : NovikovModule R F₁} {b : NovikovModule R F₂}
     (ha : a ∈ gradeBy R F₁ (fun p => n - μ₁ p) i') (hb : b ∈ gradeBy R F₂ (fun p => n - μ₂ p) j') :
@@ -349,19 +361,19 @@ variable [CommRing R] [Fintype ι₁] [Fintype ι₂] [Fintype ι₀] {F₁ : (�
 
 include hμ₁
 
-/-- **The Leibniz rule for class-indexed counts.** Let `Q` be the generating series of rigid
-pairs of pants between reference capped orbits, and `D₁`, `D₂`, `D₀` those of rigid Floer
-cylinders of the two inputs and the output, all indexed by a common class group `G`. Suppose the
-series obey the identity
+/-- *The Leibniz rule for class-indexed counts.* Let {lean}`Q` be the generating series of rigid
+pairs of pants between reference capped orbits, and {lean}`D₁`, {lean}`D₂`, {lean}`D₀` those of
+rigid Floer cylinders of the two inputs and the output, all indexed by a common class group
+{lean}`G`. Suppose the series obey the identity
 
-`∑ₖ Qᵢⱼₖ D₀ₖₗ = ∑ₖ D₁ᵢₖ Qₖⱼₗ + (-1)^(n - μ₁(r₁ i)) ∑ₖ D₂ⱼₖ Qᵢₖₗ`
+$`\sum_k Q_{ijk} D_{0,kl} = \sum_k D_{1,ik} Q_{kjl} + (-1)^{n - \mu_1(r_1 i)} \sum_k D_{2,jk} Q_{ikl}`
 
-in `G`-indexed series, which is the count, class by class, of the ends of one-dimensional
-pair-of-pants moduli spaces between reference capped orbits. Then on the completed capped
-modules, with the first input graded by the cochain degree `n - μ₁`, the product and the maps of
-the cylinder counts obey `d₀ (a ⋆ b) = d₁ a ⋆ b + (-1)^e a ⋆ d₂ b` for every `a` of degree `e`.
-The sign is constant on the capped generators of each orbit, because recapping changes the degree
-by the even number `2 c₁(γ)`. -/
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of one-dimensional
+pair-of-pants moduli spaces between reference capped orbits. Then on the completed capped modules,
+with the first input graded by the cochain degree $`n - \mu_1`, the product and the maps of the
+cylinder counts obey $`d_0(a \star b) = d_1 a \star b + (-1)^e a \star d_2 b` for every {lean}`a` of
+degree {lean}`e`. The sign is constant on the capped generators of each orbit, because recapping
+changes the degree by the even number $`2 c_1(\gamma)`. -/
 theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
     (D₂ : ι₂ → ι₂ → NovikovSeries R G ωG) (D₀ : ι₀ → ι₀ → NovikovSeries R G ωG) (n : ℤ)
@@ -384,11 +396,11 @@ theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add
   simpa only [map_sum, map_add, _root_.map_mul, map_negOnePowCast_smul] using
     congrArg (coefficientComparison q hq) (hL i j l)
 
-/-- **The Leibniz rule for the ground-ring product of class-indexed counts.** This is
-`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add` for the ground-ring
+/-- *The Leibniz rule for the ground-ring product of class-indexed counts.* This is
+{name}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_eq_add` for the ground-ring
 linear and bilinear maps of the kernels, for any potential bounds of the kernels: the Leibniz
-hypothesis of `LinearMap.cohomologyProduct` for the product of class-indexed counts and the maps
-of the cylinder counts. -/
+hypothesis of {name}`LinearMap.cohomologyProduct` for the product of class-indexed counts and the
+maps of the cylinder counts. -/
 theorem kernelMap_kernelProduct_coefficientComparison_eq_add
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
     (D₂ : ι₂ → ι₂ → NovikovSeries R G ωG) (D₀ : ι₀ → ι₀ → NovikovSeries R G ωG) (n : ℤ)
@@ -439,22 +451,23 @@ variable [CommRing R] [Fintype ι₁] [Fintype ι₂] [Fintype ι₀] {F₁ : (�
 
 include hμ₁ hμ₂
 
-/-- **Graded commutativity of class-indexed counts up to homotopy.** Let `Q` be the generating
-series of rigid pairs of pants between reference capped orbits, `Q'` those of the rigid pairs of
-pants with the two inputs exchanged, `K` those of the rigid members of the input-exchange family,
-and `D₁`, `D₂`, `D₀` those of rigid Floer cylinders of the two inputs and the output, all indexed by
-a common class group `G`. Suppose the series obey the identity
+/-- *Graded commutativity of class-indexed counts up to homotopy.* Let {lean}`Q` be the generating
+series of rigid pairs of pants between reference capped orbits, {lean}`Q'` those of the rigid pairs
+of pants with the two inputs exchanged, {lean}`K` those of the rigid members of the input-exchange
+family, and {lean}`D₁`, {lean}`D₂`, {lean}`D₀` those of rigid Floer cylinders of the two inputs and
+the output, all indexed by a common class group {lean}`G`. Suppose the series obey the identity
 
-`Qᵢⱼₗ - (-1)^(e₁ e₂) Q'ⱼᵢₗ = ∑ₖ Kᵢⱼₖ D₀ₖₗ + ∑ₖ D₁ᵢₖ Kₖⱼₗ + (-1)^e₁ ∑ₖ D₂ⱼₖ Kᵢₖₗ`
+$`Q_{ijl} - (-1)^{e_1 e_2} Q'_{jil} = \sum_k K_{ijk} D_{0,kl} + \sum_k D_{1,ik} K_{kjl} + (-1)^{e_1} \sum_k D_{2,jk} K_{ikl}`
 
-in `G`-indexed series, where `e₁ = n - μ₁(r₁ i)` and `e₂ = n - μ₂(r₂ j)` are the cochain degrees
-of the reference caps. This is the count, class by class, of the ends of the one-dimensional moduli
-spaces of the input-exchange family between reference capped orbits. Then on the completed capped
-modules, graded by the cochain degrees `n - μ₁` and `n - μ₂`, the product, the product with
-exchanged inputs and the operation `K` of the family obey
-`a ⋆ b - (-1)^(e f) b ⋆' a = d₀ K(a, b) + K(d₁ a, b) + (-1)^e K(a, d₂ b)` for `a` of degree `e` and
-`b` of degree `f`. The signs are constant on the capped generators of each orbit, because recapping
-changes the degree by the even number `2 c₁(γ)`. -/
+in {lean}`G`-indexed series, where $`e_1 = n - \mu_1(r_1 i)` and $`e_2 = n - \mu_2(r_2 j)` are the
+cochain degrees of the reference caps. This is the count, class by class, of the ends of the
+one-dimensional moduli spaces of the input-exchange family between reference capped orbits. Then on
+the completed capped modules, graded by the cochain degrees $`n - \mu_1` and $`n - \mu_2`, the
+product, the product with exchanged inputs and the operation {lean}`K` of the family obey
+$`a \star b - (-1)^{e f} b \star' a = d_0 K(a, b) + K(d_1 a, b) + (-1)^e K(a, d_2 b)` for {lean}`a`
+of degree {lean}`e` and {lean}`b` of degree {lean}`f`. The signs are constant on the capped
+generators of each orbit, because recapping changes the degree by the even number $`2 c_1(\gamma)`.
+-/
 theorem
     novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison
     (hC : ∀ i j l, Q i j l -
@@ -484,15 +497,15 @@ theorem
   simpa only [map_sum, map_add, map_sub, _root_.map_mul, map_negOnePowCast_smul] using
     congrArg (coefficientComparison q hq) (hC i j l)
 
-/-- **Graded commutativity of class-indexed counts on cohomology.** Under the identity of
-`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison`,
-suppose that every class counted by `K` satisfies the index condition
-`μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n + 1` of rigid members of the input-exchange family, whose
-Fredholm index at a fixed parameter is `-1`, so that `K` lowers the cochain degree by one. Then
-for cocycles `a` and `b` of the cylinder differentials, of cochain degrees `e` and `f`, the graded
-commutator `a ⋆ b - (-1)^(e f) b ⋆' a` is the coboundary of `K(a, b)` in cochain degree `e + f`.
-The differentials are the ground-ring linear maps of the cylinder counts, for any potential bounds
-of their kernels. -/
+/-- *Graded commutativity of class-indexed counts on cohomology.* Under the identity of
+{name}`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_coefficientComparison`,
+suppose that every class counted by {lean}`K` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n + 1` of rigid members of the input-exchange
+family, whose Fredholm index at a fixed parameter is $`-1`, so that {lean}`K` lowers the cochain
+degree by one. Then for cocycles {lean}`a` and {lean}`b` of the cylinder differentials, of cochain
+degrees {lean}`e` and {lean}`f`, the graded commutator $`a \star b - (-1)^{e f} b \star' a` is the
+coboundary of $`K(a, b)` in cochain degree $`e + f`. The differentials are the ground-ring linear
+maps of the cylinder counts, for any potential bounds of their kernels. -/
 theorem novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries
     {μ₀ : (Σ k, P₀ k) → ℤ} (hμ₀ : ∀ k γ (D : P₀ k), μ₀ ⟨k, γ +ᵥ D⟩ = degree ω c γ + μ₀ ⟨k, D⟩)
     (hK : ∀ i j k, ∀ A ∈ (K i j k).support,
@@ -584,14 +597,14 @@ variable {μ₀ : (Σ k, P₀ k) → ℤ}
           (kernelMap hδ₁ (mapKernelOfMatrix_mem hF₁ r₁ r₁ _) b)}
 
 include hμ₀ in
-/-- **Graded commutativity of class-indexed counts on cohomology.** Let the product `⋆` of
-class-indexed counts and the product `⋆'` with exchanged inputs, as ground-ring bilinear maps for
-any potential bounds of their kernels, induce products on the cohomology of the cylinder
-differentials, graded by the cochain degrees `n - μ`. The degree shift `ε` of `⋆` must be zero, as
-the shift of the product of rigid counts is. Under the identity and the index condition of
-`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries`, the
-induced products are graded commutative: `[a] ⋆ [b] = (-1)^(e f) [b] ⋆' [a]` for classes of
-cochain degrees `e` and `f`. -/
+/-- *Graded commutativity of class-indexed counts on cohomology.* Let the product $`\star` of
+class-indexed counts and the product $`\star'` with exchanged inputs, as ground-ring bilinear maps
+for any potential bounds of their kernels, induce products on the cohomology of the cylinder
+differentials, graded by the cochain degrees $`n - \mu`. The degree shift {lean}`ε` of $`\star` must
+be zero, as the shift of the product of rigid counts is. Under the identity and the index condition
+of {name}`novikovProductOfMatrix_sub_negOnePowCast_smul_novikovProductOfMatrix_mem_coboundaries`,
+the induced products are graded commutative: $`[a] \star [b] = (-1)^{e f} [b] \star' [a]` for
+classes of cochain degrees {lean}`e` and {lean}`f`. -/
 theorem
     cohomologyProduct_kernelProduct_coefficientComparison_eq_negOnePowCast_smul_cohomologyProduct
     (hK : ∀ i j k, ∀ A ∈ (K i j k).support,
@@ -651,12 +664,12 @@ variable [CommSemiring R] {μ₃ : (Σ k, P₃ k) → ℤ} {μ₀ : (Σ l, P₀ 
 
 include hμ₃ hμ₀ hK
 
-/-- **The homotopy of rigid counts lowers cochain degree by one.** Let `K` be the generating
-series of the rigid elements of a one-parameter family of four-punctured spheres with three
-inputs, between reference capped orbits. If every class with nonzero count satisfies the rigidity
-condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) + μ₃(r₃) - 2n + 1`, and the gradings obey the
-recapping law, then the trilinear map of the counts on capped generators shifts every additive
-image `f` of the cochain degree `n - μ` by `f (-1)`. -/
+/-- *The homotopy of rigid counts lowers cochain degree by one.* Let {lean}`K` be the generating
+series of the rigid elements of a one-parameter family of four-punctured spheres with three inputs,
+between reference capped orbits. If every class with nonzero count satisfies the rigidity condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) + \mu_3(r_3) - 2n + 1`, and the gradings obey the
+recapping law, then the trilinear map of the counts on capped generators shifts every additive image
+{lean}`f` of the cochain degree $`n - \mu` by {lean}`f (-1)`. -/
 theorem novikovTrilinearOfMatrix_coefficientComparison_mem_map_cochain_gradeBy {D : Type*}
     [AddMonoid D] (f : ℤ →+ D) {e₁ e₂ e₃ : D} {x₁ : NovikovModule R F₁}
     {x₂ : NovikovModule R F₂} {x₃ : NovikovModule R F₃}
@@ -674,8 +687,8 @@ theorem novikovTrilinearOfMatrix_coefficientComparison_mem_map_cochain_gradeBy {
   rw [hμ₀, hμ₁, hμ₂, hμ₃, map_add, map_add, map_add, AddMonoidHom.neg_apply, map_neg]
   linarith [hK i j k l A hA]
 
-/-- The trilinear map of rigid homotopy counts has degree `-1` on capped generators regraded by
-the cochain degree `n - μ`. -/
+/-- The trilinear map of rigid homotopy counts has degree $`-1` on capped generators regraded by
+the cochain degree $`n - \mu`. -/
 theorem novikovTrilinearOfMatrix_coefficientComparison_mem_cochain_gradeBy {e₁ e₂ e₃ : ℤ}
     {x₁ : NovikovModule R F₁} {x₂ : NovikovModule R F₂} {x₃ : NovikovModule R F₃}
     (ha : x₁ ∈ gradeBy R F₁ (fun p => n - μ₁ p) e₁) (hb : x₂ ∈ gradeBy R F₂ (fun p => n - μ₂ p) e₂)
@@ -693,24 +706,25 @@ variable [CommRing R] [Fintype ι₁₂] [Fintype ι₂₃] {F₁₂ : (Σ t, P�
   (hF₁₂ : ∀ t γ (D : P₁₂ t), F₁₂ ⟨t, γ +ᵥ D⟩ = F₁₂ ⟨t, D⟩ - (-area ω c) γ)
   (hF₂₃ : ∀ u γ (D : P₂₃ u), F₂₃ ⟨u, γ +ᵥ D⟩ = F₂₃ ⟨u, D⟩ - (-area ω c) γ)
 
-/-- **The associativity homotopy for class-indexed counts.** Let `Q`, `Q'` be the generating
-series of rigid pairs of pants for the products in `(x₁ ⋆ x₂) ⋆' x₃`, and `T`, `T'` those for the
-products in `x₁ ⋆''' (x₂ ⋆'' x₃)`. Let `D₁`, `D₂`, `D₃`, `D₀` be those of rigid Floer cylinders of
-the three inputs and the output, and `K` that of the rigid elements of the one-parameter family of
-four-punctured spheres between the two broken configurations, all between reference capped orbits
-and indexed by a common class group `G`. Suppose the series obey the identity
+/-- *The associativity homotopy for class-indexed counts.* Let {lean}`Q`, {lean}`Q'` be the
+generating series of rigid pairs of pants for the products in $`(x_1 \star x_2) \star' x_3`, and
+{lean}`T`, {lean}`T'` those for the products in $`x_1 \star''' (x_2 \star'' x_3)`. Let {lean}`D₁`,
+{lean}`D₂`, {lean}`D₃`, {lean}`D₀` be those of rigid Floer cylinders of the three inputs and the
+output, and {lean}`K` that of the rigid elements of the one-parameter family of four-punctured
+spheres between the two broken configurations, all between reference capped orbits and indexed by a
+common class group {lean}`G`. Suppose the series obey the identity
 
-`∑ₜ Qᵢⱼₜ Q'ₜₖₗ - ∑ᵤ Tⱼₖᵤ T'ᵢᵤₗ = ∑ₘ Kᵢⱼₖₘ D₀ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₖₗ +
-  (-1)^(n - μ₁(r₁ i)) ∑ₘ D₂ⱼₘ Kᵢₘₖₗ + (-1)^((n - μ₁(r₁ i)) + (n - μ₂(r₂ j))) ∑ₘ D₃ₖₘ Kᵢⱼₘₗ`
+$`\sum_t Q_{ijt} Q'_{tkl} - \sum_u T_{jku} T'_{iul} = \sum_m K_{ijkm} D_{0,ml} + \sum_m D_{1,im} K_{mjkl} + (-1)^{n - \mu_1(r_1 i)} \sum_m D_{2,jm} K_{imkl} + (-1)^{(n - \mu_1(r_1 i)) + (n - \mu_2(r_2 j))} \sum_m D_{3,km} K_{ijml}`
 
-in `G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
-moduli spaces of the family: the two broken products and the breaking of a Floer cylinder at one
-of the four ends. Then on the completed capped modules, with the first two inputs graded by the
-cochain degrees `n - μ₁` and `n - μ₂`, the trilinear map of `K` is a homotopy between the two
-products: `(x₁ ⋆ x₂) ⋆' x₃ - x₁ ⋆''' (x₂ ⋆'' x₃) = d₀ K(x₁, x₂, x₃) + K(d₁ x₁, x₂, x₃) +
-(-1)^e₁ K(x₁, d₂ x₂, x₃) + (-1)^(e₁ + e₂) K(x₁, x₂, d₃ x₃)` for `x₁` of degree `e₁` and `x₂` of
-degree `e₂`. The signs are constant on the capped generators of each orbit, because recapping
-changes the degree by the even number `2 c₁(γ)`. -/
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
+moduli spaces of the family: the two broken products and the breaking of a Floer cylinder at one of
+the four ends. Then on the completed capped modules, with the first two inputs graded by the cochain
+degrees $`n - \mu_1` and $`n - \mu_2`, the trilinear map of {lean}`K` is a homotopy between the two
+products:
+$`(x_1 \star x_2) \star' x_3 - x_1 \star''' (x_2 \star'' x_3) = d_0 K(x_1, x_2, x_3) + K(d_1 x_1, x_2, x_3) + (-1)^{e_1} K(x_1, d_2 x_2, x_3) + (-1)^{e_1 + e_2} K(x_1, x_2, d_3 x_3)`
+for {lean}`x₁` of degree {lean}`e₁` and {lean}`x₂` of degree {lean}`e₂`. The signs are constant on
+the capped generators of each orbit, because recapping changes the degree by the even number
+$`2 c_1(\gamma)`. -/
 theorem novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add
     (Q : ι₁ → ι₂ → ι₁₂ → NovikovSeries R G ωG) (Q' : ι₁₂ → ι₃ → ι₀ → NovikovSeries R G ωG)
     (T : ι₂ → ι₃ → ι₂₃ → NovikovSeries R G ωG) (T' : ι₁ → ι₂₃ → ι₀ → NovikovSeries R G ωG)
@@ -779,15 +793,16 @@ variable {μ₃ : (Σ k, P₃ k) → ℤ} {μ₀ : (Σ l, P₀ l) → ℤ}
 
 include hμ₃ hμ₀
 
-/-- **Associativity of class-indexed counts on cocycles.** Under the identity of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add`, suppose that every
-class counted by `K` satisfies the index condition
-`μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) + μ₃(r₃) - 2n + 1` of rigid elements of the one-parameter
-family of four-punctured spheres, so that `K` lowers the cochain degree by one. Then for cocycles
-`x₁`, `x₂`, `x₃` of the cylinder differentials, of cochain degrees `e₁`, `e₂`, `e₃`, the difference
-`(x₁ ⋆ x₂) ⋆' x₃ - x₁ ⋆''' (x₂ ⋆'' x₃)` is the coboundary of `K(x₁, x₂, x₃)` in cochain degree
-`e₁ + e₂ + e₃`. The differentials are the ground-ring linear maps of the cylinder counts, for any
-potential bounds of their kernels. -/
+/-- *Associativity of class-indexed counts on cocycles.* Under the identity of
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_eq_add`, suppose that
+every class counted by {lean}`K` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) + \mu_3(r_3) - 2n + 1` of rigid elements of the
+one-parameter family of four-punctured spheres, so that {lean}`K` lowers the cochain degree by one.
+Then for cocycles {lean}`x₁`, {lean}`x₂`, {lean}`x₃` of the cylinder differentials, of cochain
+degrees {lean}`e₁`, {lean}`e₂`, {lean}`e₃`, the difference
+$`(x_1 \star x_2) \star' x_3 - x_1 \star''' (x_2 \star'' x_3)` is the coboundary of
+$`K(x_1, x_2, x_3)` in cochain degree $`e_1 + e_2 + e_3`. The differentials are the ground-ring
+linear maps of the cylinder counts, for any potential bounds of their kernels. -/
 theorem novikovProductOfMatrix_coefficientComparison_assoc_sub_mem_coboundaries
     (hK : ∀ i j k l, ∀ A ∈ (K i j k l).support,
       μ₀ ⟨l, r₀ l⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩ + μ₂ ⟨j, r₂ j⟩ + μ₃ ⟨k, r₃ k⟩ - 2 * n + 1)
@@ -887,15 +902,15 @@ variable {G₁₂ : ℤ → Submodule R (NovikovModule R F₁₂)}
           (kernelMap hδ₁ (mapKernelOfMatrix_mem hF₁ r₁ r₁ _) a) b +
         negOnePowCast R i • kernelProduct hnT' (kernelOfMatrix_mem hF₀ r₁ r₂₃ r₀ _) a (δ₂₃ b)}
 
-/-- **Associativity of class-indexed counts on cohomology.** Let the four products of
-class-indexed counts in `(x ⋆ y) ⋆' z` and `x ⋆''' (y ⋆'' z)`, as ground-ring bilinear maps for any
-potential bounds of their kernels, induce products on the cohomology of the cylinder
-differentials, graded by the cochain degrees `n - μ`. The intermediate complexes of `x ⋆ y` and
-`y ⋆'' z` may carry any differentials and gradings for which the products obey the Leibniz rule,
-and the degree shifts `ε₁` and `ε₂` of the first bracketing must add up to zero, as the shifts of
-products of rigid counts do. Under the identity and the index condition of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_mem_coboundaries`, the
-induced products are associative: `([x] ⋆ [y]) ⋆' [z] = [x] ⋆''' ([y] ⋆'' [z])`. -/
+/-- *Associativity of class-indexed counts on cohomology.* Let the four products of class-indexed
+counts in $`(x \star y) \star' z` and $`x \star''' (y \star'' z)`, as ground-ring bilinear maps for
+any potential bounds of their kernels, induce products on the cohomology of the cylinder
+differentials, graded by the cochain degrees $`n - \mu`. The intermediate complexes of $`x \star y`
+and $`y \star'' z` may carry any differentials and gradings for which the products obey the Leibniz
+rule, and the degree shifts {lean}`ε₁` and {lean}`ε₂` of the first bracketing must add up to zero,
+as the shifts of products of rigid counts do. Under the identity and the index condition of
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_assoc_sub_mem_coboundaries`, the
+induced products are associative: $`([x] \star [y]) \star' [z] = [x] \star''' ([y] \star'' [z])`. -/
 theorem cohomologyProduct_kernelProduct_coefficientComparison_assoc
     (hK : ∀ i j k l, ∀ A ∈ (K i j k l).support,
       μ₀ ⟨l, r₀ l⟩ - degree ω c (q A) = μ₁ ⟨i, r₁ i⟩ + μ₂ ⟨j, r₂ j⟩ + μ₃ ⟨k, r₃ k⟩ - 2 * n + 1)
@@ -957,26 +972,26 @@ variable {ι₁' ι₂' ι₀' : Type*} {P₁' : ι₁' → Type*} {P₂' : ι�
 
 include hμ₁
 
-/-- **Compatibility of class-indexed counts with continuation maps up to homotopy.** Let `Q` be the
-generating series of rigid pairs of pants between reference capped orbits for one choice of end
-Hamiltonians and `Q'` those for another, let `Φ₁`, `Φ₂`, `Φ₀` be those of rigid continuation
-cylinders from the orbits of each end of the first choice to those of the second, `D₁`, `D₂` those
-of rigid Floer cylinders of the two inputs of the first choice and `D₀'` those of the output of the
-second, and `K` those of the rigid members of the continuation family of pairs of pants, all indexed
-by a common class group `G`. Suppose the series obey the identity
+/-- *Compatibility of class-indexed counts with continuation maps up to homotopy.* Let {lean}`Q` be
+the generating series of rigid pairs of pants between reference capped orbits for one choice of end
+Hamiltonians and {lean}`Q'` those for another, let {lean}`Φ₁`, {lean}`Φ₂`, {lean}`Φ₀` be those of
+rigid continuation cylinders from the orbits of each end of the first choice to those of the second,
+{lean}`D₁`, {lean}`D₂` those of rigid Floer cylinders of the two inputs of the first choice and
+{lean}`D₀'` those of the output of the second, and {lean}`K` those of the rigid members of the
+continuation family of pairs of pants, all indexed by a common class group {lean}`G`. Suppose the
+series obey the identity
 
-`∑ₖ Qᵢⱼₖ Φ₀ₖₗ - ∑ₛ ∑ₜ Φ₁ᵢₛ Φ₂ⱼₜ Q'ₛₜₗ =
-  ∑ₘ Kᵢⱼₘ D₀'ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₗ + (-1)^(n - μ₁(r₁ i)) ∑ₘ D₂ⱼₘ Kᵢₘₗ`
+$`\sum_k Q_{ijk} \Phi_{0,kl} - \sum_s \sum_t \Phi_{1,is} \Phi_{2,jt} Q'_{stl} = \sum_m K_{ijm} D'_{0,ml} + \sum_m D_{1,im} K_{mjl} + (-1)^{n - \mu_1(r_1 i)} \sum_m D_{2,jm} K_{iml}`
 
-in `G`-indexed series, which is the count, class by class, of the ends of the one-dimensional moduli
-spaces of the continuation family between reference capped orbits: the pair of pants broken at its
-output from a continuation cylinder, the continuation cylinders broken at the two inputs from a
-pair of pants, and the breaking of a Floer cylinder at one of the three ends. Then on the completed
-capped modules, with the first input graded by the cochain degree `n - μ₁`, the operation of `K` is
-a homotopy between the two composites:
-`Φ₀ (a ⋆ b) - Φ₁ a ⋆' Φ₂ b = d₀' K(a, b) + K(d₁ a, b) + (-1)^e K(a, d₂ b)` for `a` of degree `e`.
-The sign is constant on the capped generators of each orbit, because recapping changes the degree
-by the even number `2 c₁(γ)`. -/
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
+moduli spaces of the continuation family between reference capped orbits: the pair of pants broken
+at its output from a continuation cylinder, the continuation cylinders broken at the two inputs from
+a pair of pants, and the breaking of a Floer cylinder at one of the three ends. Then on the
+completed capped modules, with the first input graded by the cochain degree $`n - \mu_1`, the
+operation of {lean}`K` is a homotopy between the two composites:
+$`\Phi_0(a \star b) - \Phi_1 a \star' \Phi_2 b = d_0' K(a, b) + K(d_1 a, b) + (-1)^e K(a, d_2 b)`
+for {lean}`a` of degree {lean}`e`. The sign is constant on the capped generators of each orbit,
+because recapping changes the degree by the even number $`2 c_1(\gamma)`. -/
 theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add
     (hcont : ∀ i j l, ∑ k, Q i j k * Φ₀ k l - ∑ s, ∑ t, Φ₁ i s * Φ₂ j t * Q' s t l =
       ∑ m, K i j m * D₀' m l + ∑ m, D₁ i m * K m j l +
@@ -1006,15 +1021,15 @@ theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_a
   simpa only [map_sum, map_add, map_sub, _root_.map_mul, map_negOnePowCast_smul] using
     congrArg (coefficientComparison q hq) (hcont i j l)
 
-/-- **Compatibility of class-indexed counts with continuation maps on cohomology.** Under the
-identity of `novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`, suppose
-that every class counted by `K` satisfies the index condition
-`μ₀'(r₀') - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n + 1` of rigid members of the continuation family, whose
-Fredholm index at a fixed parameter is `-1`, so that `K` lowers the cochain degree by one. Then for
-cocycles `a` and `b` of the cylinder differentials, of cochain degrees `e` and `f`, the difference
-`Φ₀ (a ⋆ b) - Φ₁ a ⋆' Φ₂ b` is the coboundary of `K(a, b)` in cochain degree `e + f`. The
-differentials are the ground-ring linear maps of the cylinder counts, for any potential bounds of
-their kernels. -/
+/-- *Compatibility of class-indexed counts with continuation maps on cohomology.* Under the identity
+of {name}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`, suppose that
+every class counted by {lean}`K` satisfies the index condition
+$`\mu_0'(r_0') - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n + 1` of rigid members of the continuation
+family, whose Fredholm index at a fixed parameter is $`-1`, so that {lean}`K` lowers the cochain
+degree by one. Then for cocycles {lean}`a` and {lean}`b` of the cylinder differentials, of cochain
+degrees {lean}`e` and {lean}`f`, the difference $`\Phi_0(a \star b) - \Phi_1 a \star' \Phi_2 b` is
+the coboundary of $`K(a, b)` in cochain degree $`e + f`. The differentials are the ground-ring
+linear maps of the cylinder counts, for any potential bounds of their kernels. -/
 theorem novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries
     {μ₂ : (Σ j, P₂ j) → ℤ} (hμ₂ : ∀ j γ (D : P₂ j), μ₂ ⟨j, γ +ᵥ D⟩ = degree ω c γ + μ₂ ⟨j, D⟩)
     {μ₀' : (Σ l, P₀' l) → ℤ}
@@ -1075,9 +1090,9 @@ section Reference
 variable {G : Type*} [AddGroup G] {ωG : G →+ ℝ} (q : G →+ PeriodGroup ω c)
   (hq : ∀ A, area ω c (q A) = ωG A)
 
-/-- **Change of reference caps.** Moving the reference caps to `q gₗ # rₗ` changes the class of a
-pair of pants relative to the reference caps by `g₀ - g₁ - g₂`, so the generating series become
-`q^(g₀ - g₁ - g₂) Q`. The kernel on capped generators is unchanged. -/
+/-- *Change of reference caps.* Moving the reference caps to $`q g_l \# r_l` changes the class of a
+pair of pants relative to the reference caps by $`g_0 - g_1 - g_2`, so the generating series become
+$`q^{g_0 - g_1 - g_2} Q`. The kernel on capped generators is unchanged. -/
 theorem kernelOfMatrix_coefficientComparison_vadd [Semiring R]
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (g₁ : ι₁ → G) (g₂ : ι₂ → G) (g₀ : ι₀ → G) :
     kernelOfMatrix (fun i => q (g₁ i) +ᵥ r₁ i) (fun j => q (g₂ j) +ᵥ r₂ j)
@@ -1099,9 +1114,9 @@ variable [CommSemiring R] {F₁ : (Σ i, P₁ i) → ℝ}
   (hF₂ : ∀ j γ (D : P₂ j), F₂ ⟨j, γ +ᵥ D⟩ = F₂ ⟨j, D⟩ - (-area ω c) γ)
   (hF₀ : ∀ k γ (D : P₀ k), F₀ ⟨k, γ +ᵥ D⟩ = F₀ ⟨k, D⟩ - (-area ω c) γ)
 
-/-- **The product of class-indexed counts does not depend on the reference caps.** Moving the
-reference caps to `q gₗ # rₗ` and the generating series to `q^(g₀ - g₁ - g₂) Q` gives the same
-product on capped generators. -/
+/-- *The product of class-indexed counts does not depend on the reference caps.* Moving the
+reference caps to $`q g_l \# r_l` and the generating series to $`q^{g_0 - g_1 - g_2} Q` gives the
+same product on capped generators. -/
 theorem novikovProductOfMatrix_coefficientComparison_vadd [Finite ι₁] [Finite ι₂] [Finite ι₀]
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (g₁ : ι₁ → G) (g₂ : ι₂ → G) (g₀ : ι₀ → G) :
     novikovProductOfMatrix hF₁ hF₂ hF₀ (fun i => q (g₁ i) +ᵥ r₁ i) (fun j => q (g₂ j) +ᵥ r₂ j)
@@ -1116,10 +1131,10 @@ theorem novikovProductOfMatrix_coefficientComparison_vadd [Finite ι₁] [Finite
   rw [novikovProductOfMatrix_apply_val, novikovProductOfMatrix_apply_val,
     kernelOfMatrix_coefficientComparison_vadd]
 
-/-- **The associativity homotopy of class-indexed counts does not depend on the reference caps.**
-Moving the reference caps to `q gₗ # rₗ` changes the class of a counted four-punctured sphere
-relative to the reference caps by `g₀ - g₁ - g₂ - g₃`, so the generating series become
-`q^(g₀ - g₁ - g₂ - g₃) K`; the trilinear map on capped generators is unchanged. -/
+/-- *The associativity homotopy of class-indexed counts does not depend on the reference caps.*
+Moving the reference caps to $`q g_l \# r_l` changes the class of a counted four-punctured sphere
+relative to the reference caps by $`g_0 - g_1 - g_2 - g_3`, so the generating series become
+$`q^{g_0 - g_1 - g_2 - g_3} K`; the trilinear map on capped generators is unchanged. -/
 theorem novikovTrilinearOfMatrix_coefficientComparison_vadd {ι₃ : Type*} {P₃ : ι₃ → Type*}
     [∀ k, AddTorsor (PeriodGroup ω c) (P₃ k)] (r₃ : ∀ k, P₃ k) [Fintype ι₁] [Fintype ι₂]
     [Fintype ι₃] [Fintype ι₀] {F₃ : (Σ k, P₃ k) → ℝ}

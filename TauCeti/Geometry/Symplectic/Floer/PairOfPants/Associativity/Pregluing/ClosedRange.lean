@@ -10,54 +10,64 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Chart
 import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the associativity family pre-glued at an end has closed range
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. Its input ends are charted by `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))` and its output end by the
-positive end chart `φ'_∞`. Let `u` solve the Floer equation of `K_τ` on the ends and converge
-there to orbits, and let `v` be a Floer cylinder breaking off one end at the orbit `x`. Gluing the
-broken configuration starts from the map `w_R` pre-glued at that end:
-`TauCeti.Floer.preglueEnd ∞ x u v R` at the output end and
-`TauCeti.Floer.preglueAffineEnd c_i a_i 0 x u v R` at the input end `i`. The Newton iteration that
-corrects `w_R` to a solution needs the realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized
-Floer operator of `K_τ` along `w_R` on the sphere minus the centers, for the weight
-`TauCeti.Floer.movingEndsWeight`, to be onto. This file proves that for `R > 2` the coefficient
-field of `D_{w_R}` is essentially bounded, and that its range is closed when the end orbits of
-`w_R` are nondegenerate.
+The associativity family $`K_{\tau}` (that is, {name}`TauCeti.Floer.associativityPerturbation`
+applied to $`H`, $`\mathrm{Hout}`, $`G`, $`G'`, $`L` and $`\tau`) lives on spheres with three input
+ends at the moving punctures $`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. Its input ends are charted by $`\psi_i = `
+{name}`TauCeti.Complex.realChart` of $`z \mapsto c_i + a_i \varphi_0(z)` and its output end by the
+positive end chart $`\varphi'_{\infty}`. Let $`u` solve the Floer equation of $`K_{\tau}` on the
+ends and converge there to orbits, and let $`v` be a Floer cylinder breaking off one end at the
+orbit $`x`. Gluing the broken configuration starts from the map $`w_R` pre-glued at that end:
+{name}`TauCeti.Floer.preglueEnd` applied to $`\infty`, $`x`, $`u`, $`v` and $`R` at the output end
+and $`\operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` at the input end $`i`. The Newton
+iteration that corrects $`w_R` to a solution needs the realization $`D_{w_R} : W^{1,2}_0 \to L^2` of
+the linearized Floer operator of $`K_{\tau}` along $`w_R` on the sphere minus the centers, for the
+weight {name}`TauCeti.Floer.movingEndsWeight`, to be onto. This file proves that for $`R > 2` the
+coefficient field of $`D_{w_R}` is essentially bounded, and that its range is closed when the end
+orbits of $`w_R` are nondegenerate.
 
-* **The ends of the pre-glued map.** For `R > 2`, beyond the height `1` of every end other than the
-  glued one the longitudinal coordinate of the glued end is at most `1`
-  (`TauCeti.Floer.movingEndCoord_le_one_of_ne`), so `w_R` agrees with `u` there; beyond the height
-  `R + 1` of the glued end it is the translate `v(s - 2R, t)`. Hence `w_R` solves the Floer
-  equation of `K_τ` far out on every end
-  (`isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueEnd` and
-  `isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueAffineEnd`), and its end
-  loops are those of `u`, except on the glued end, where they are those of `v` as `s → ∞`.
-* **The coefficient field is bounded.** So the coefficient field of `D_{w_R}` is essentially
-  bounded (`memLp_floerConformalJetCoeff_preglueEnd_of_associativity` and
-  `memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity`), by the boundedness of the
-  realization on spheres with moving input ends
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_movingEnds`).
-* **The range is closed.** When the end orbits of `w_R` are nondegenerate the range of `D_{w_R}`
-  is closed (`isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity` and
-  `isClosed_range_floerConformalSobolevOperator_preglueAffineEnd_of_associativity`), by the
-  Fredholm theory of the family
-  (`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_associativityPerturbation`).
+* *The ends of the pre-glued map.* For $`R > 2`, beyond the height $`1` of every end other than the
+  glued one the longitudinal coordinate of the glued end is at most $`1`
+  ({name}`TauCeti.Floer.movingEndCoord_le_one_of_ne`), so $`w_R` agrees with $`u` there; beyond the
+  height $`R + 1` of the glued end it is the translate $`v(s - 2R, t)`. Hence $`w_R` solves the
+  Floer equation of $`K_{\tau}` far out on every end
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueEnd)}`isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueEnd`
+  and
+  {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueAffineEnd)}`isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueAffineEnd`),
+  and its end loops are those of $`u`, except on the glued end, where they are those of $`v` as
+  $`s \to \infty`.
+* *The coefficient field is bounded.* So the coefficient field of $`D_{w_R}` is essentially bounded
+  ({forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_preglueEnd_of_associativity)}`memLp_floerConformalJetCoeff_preglueEnd_of_associativity`
+  and
+  {forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity)}`memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity`),
+  by the boundedness of the realization on spheres with moving input ends
+  ({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_movingEnds`).
+* *The range is closed.* When the end orbits of $`w_R` are nondegenerate the range of $`D_{w_R}` is
+  closed
+  ({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity)}`isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity`
+  and
+  {forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_preglueAffineEnd_of_associativity)}`isClosed_range_floerConformalSobolevOperator_preglueAffineEnd_of_associativity`),
+  by the Fredholm theory of the family
+  ({name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_associativityPerturbation`).
 
-All results are in the namespace `TauCeti.SymplecticForm`. The target is a symplectic vector
-space. The surjectivity of `D_{w_R}` for long necks is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Surjective`.
+All results are in the namespace {name}`TauCeti.SymplecticForm`. The target is a symplectic vector
+space. The surjectivity of $`D_{w_R}` for long necks is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Surjective`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve and its surjectivity.
 -/
 
@@ -78,9 +88,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- Beyond the height `1` of an input end of the associativity configuration, the map pre-glued
-at the output end with gluing parameter `R > 2` agrees with `u`: there the longitudinal coordinate
-of the output end is at most `1`. -/
+/-- Beyond the height $`1` of an input end of the associativity configuration, the map pre-glued at
+the output end with gluing parameter $`R > 2` agrees with {lean}`u`: there the longitudinal
+coordinate of the output end is at most $`1`. -/
 private theorem preglueEnd_inf_eventuallyEq_realChart_of_associativity (hL : 2 < L) (τ : ℝ)
     (i : Fin 3) {ζ : ℝ × ℝ} (hζ : 1 < ζ.1) {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} (hR : 2 < R) :
     preglueEnd inf x u v R =ᶠ[𝓝 (realChart (fun z ↦
@@ -95,17 +105,19 @@ private theorem preglueEnd_inf_eventuallyEq_realChart_of_associativity (hL : 2 <
   rw [movingEndChart_some, movingEndCoord_none] at h
   exact preglueEnd_inf_eventuallyEq_of_lt (by linarith) (by linarith)
 
-/-- **The map pre-glued at the output end of the associativity family solves the Floer equation
-far out on every end.** Let `L > 2`, let `K_τ` be the associativity family at the parameter `τ`,
-with the input ends charted by `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))`, and let `Hout` be a
-one-periodic Hamiltonian differentiable in the target point, whose end Hamiltonian in the positive
-end chart `φ'_∞` is `H'(t, y) = -Hout(-t, y)`. Let the structure be `J_∞(t)` beyond the height `2`
-of `φ'_∞`. Let `u` be `C¹` on the sphere minus the centers `c_i` and solve the Floer equation of
-`K_τ` beyond the height `2` of each input end, and let `v` be a `C¹` Floer cylinder for `J_∞(t)`
-and `H'(t) dt`, of period one in `t` like the `C¹` loop `x`. Then for `R > 2` the map
-`w_R = preglueEnd ∞ x u v R` solves the Floer equation of `K_τ` beyond the height `2` of each
-input end, where it is `u`, and beyond the height `R + 1` of the output end, where it is the
-translate of `v`. -/
+/-- *The map pre-glued at the output end of the associativity family solves the Floer equation far
+out on every end.* Let $`L > 2`, let $`K_{\tau}` be the associativity family at the parameter
+{lean}`τ`, with the input ends charted by $`\psi_i = ` {name}`TauCeti.Complex.realChart` of
+$`z \mapsto c_i + a_i \varphi_0(z)`, and let {lean}`Hout` be a one-periodic Hamiltonian
+differentiable in the target point, whose end Hamiltonian in the positive end chart
+$`\varphi'_{\infty}` is $`H'(t, y) = -\mathrm{Hout}(-t, y)`. Let the structure be $`J_{\infty}(t)`
+beyond the height $`2` of $`\varphi'_{\infty}`. Let {lean}`u` be $`C^1` on the sphere minus the
+centers $`c_i` and solve the Floer equation of $`K_{\tau}` beyond the height $`2` of each input end,
+and let {lean}`v` be a $`C^1` Floer cylinder for $`J_{\infty}(t)` and $`H'(t)\, dt`, of period one
+in $`t` like the $`C^1` loop {lean}`x`. Then for $`R > 2` the map
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` solves the Floer equation of $`K_{\tau}`
+beyond the height $`2` of each input end, where it is {lean}`u`, and beyond the height $`R + 1` of
+the output end, where it is the translate of {lean}`v`. -/
 theorem isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueEnd
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (hHout : Periodic Hout 1)
     (hHoutd : ∀ t, Differentiable ℝ (Hout t)) {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -184,7 +196,7 @@ theorem isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueEnd
 
 omit [FiniteDimensional ℝ V] in
 /-- The loops and slice defects on the input ends of the map pre-glued at the output end of the
-associativity family, for `R > 2`, are those of `u`. -/
+associativity family, for $`R > 2`, are those of {lean}`u`. -/
 private theorem tendstoUniformlyOn_preglueEnd_realChart_of_associativity (hL : 2 < L) (τ : ℝ)
     {X : Fin 3 → ℝ → V → V} {x : ℝ → V} {xin : Fin 3 → ℝ → V} {u v : ℝ × ℝ → V}
     (hux : ∀ i, TendstoUniformlyOn
@@ -211,19 +223,23 @@ private theorem tendstoUniformlyOn_preglueEnd_realChart_of_associativity (hL : 2
       (TauCeti.Complex.contDiff_realChart (n := 0) (by fun_prop)).continuous
       (fun ζ hζ ↦ preglueEnd_inf_eventuallyEq_realChart_of_associativity hL τ i hζ hR) (hδ i)⟩
 
-/-- **The coefficient field along the associativity family pre-glued at its output end is
-essentially bounded.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period
-one, let `L > 4`, and let `K_τ` be the associativity family at the parameter `τ`, with input-end
-charts `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))` and output-end chart `φ'_∞`. Let `J` be `C¹` on the
-sphere minus the centers jointly with the target point, equal beyond the height `2` of `ψ_i` to the
-`C¹` family `J_e,i(t)` and beyond the height `2` of `φ'_∞` to the `C¹` family `J_∞(t)`. Let `u` be
-`C¹` on the sphere minus the centers and solve the Floer equation of `K_τ` beyond the height `2` of
-each input end, with loops converging there uniformly to loops `x_i` continuous on `[0, 1]` and
-slice defects tending uniformly to zero. Let `v` be a `C¹` Floer cylinder for `J_∞(t)` and the end
-Hamiltonian `H'(t, y) = -Hout(-t, y)`, of period one in `t` like the `C¹` loop `x`, whose loops
-converge uniformly to a loop `y` continuous on `[0, 1]` as `s → ∞`, with slice defects tending to
-zero. Then for `R > 2` the coefficient field of the linearized Floer operator of `K_τ` on conformal
-jets along `w_R = preglueEnd ∞ x u v R` is essentially bounded on the sphere minus the centers. -/
+/-- *The coefficient field along the associativity family pre-glued at its output end is essentially
+bounded.* Let the Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2` of
+period one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at the parameter
+{lean}`τ`, with input-end charts $`\psi_i = ` {name}`TauCeti.Complex.realChart` of
+$`z \mapsto c_i + a_i \varphi_0(z)` and output-end chart $`\varphi'_{\infty}`. Let {lean}`J` be
+$`C^1` on the sphere minus the centers jointly with the target point, equal beyond the height $`2`
+of $`\psi_i` to the $`C^1` family $`J_e,i(t)` and beyond the height $`2` of $`\varphi'_{\infty}` to
+the $`C^1` family $`J_{\infty}(t)`. Let {lean}`u` be $`C^1` on the sphere minus the centers and
+solve the Floer equation of $`K_{\tau}` beyond the height $`2` of each input end, with loops
+converging there uniformly to loops $`x_i` continuous on $`[0, 1]` and slice defects tending
+uniformly to zero. Let {lean}`v` be a $`C^1` Floer cylinder for $`J_{\infty}(t)` and the end
+Hamiltonian $`H'(t, y) = -\mathrm{Hout}(-t, y)`, of period one in $`t` like the $`C^1` loop
+{lean}`x`, whose loops converge uniformly to a loop {lean}`y` continuous on $`[0, 1]` as
+$`s \to \infty`, with slice defects tending to zero. Then for $`R > 2` the coefficient field of the
+linearized Floer operator of $`K_{\tau}` on conformal jets along
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` is essentially bounded on the sphere minus
+the centers. -/
 theorem memLp_floerConformalJetCoeff_preglueEnd_of_associativity (ω : SymplecticForm V)
     (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 2 (uncurry Hout)) (hG : Periodic G 1)
@@ -313,14 +329,15 @@ theorem memLp_floerConformalJetCoeff_preglueEnd_of_associativity (ω : Symplecti
     (tendstoUniformlyOn_preglueEnd_positiveEndChart_self hxp hvp hvy (by linarith))
     (tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self hxp hvp _ hδv (by linarith))
 
-/-- **The linearized operator along the associativity family pre-glued at its output end has
-closed range.** Under the hypotheses of `memLp_floerConformalJetCoeff_preglueEnd_of_associativity`,
-let `J` be compatible with `ω` on the sphere minus the centers, let the loops `x_i` be orbits of
-`H_i` starting at nondegenerate fixed points of their time-one maps, let `y` be an orbit of the
-end Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end starting at a nondegenerate fixed
-point, and let these Hamiltonians have globally Lipschitz suspended vector fields. Then for
-`R > 2` the realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized Floer operator of `K_τ`
-along `w_R = preglueEnd ∞ x u v R` on the sphere minus the centers has closed range. -/
+/-- *The linearized operator along the associativity family pre-glued at its output end has closed
+range.* Under the hypotheses of {name}`memLp_floerConformalJetCoeff_preglueEnd_of_associativity`,
+let {lean}`J` be compatible with {lean}`ω` on the sphere minus the centers, let the loops $`x_i` be
+orbits of $`H_i` starting at nondegenerate fixed points of their time-one maps, let {lean}`y` be an
+orbit of the end Hamiltonian $`H'(t, y) = -\mathrm{Hout}(-t, y)` of the output end starting at a
+nondegenerate fixed point, and let these Hamiltonians have globally Lipschitz suspended vector
+fields. Then for $`R > 2` the realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer
+operator of $`K_{\tau}` along $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` on the sphere
+minus the centers has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_preglueEnd_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -435,9 +452,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- Beyond the height `1` of an end `e` other than the input end `i` of the associativity
-configuration, the map pre-glued at the input end `i` with gluing parameter `R > 2` agrees with
-`u`: there the longitudinal coordinate of the end `i` is at most `1`. -/
+/-- Beyond the height $`1` of an end {lean}`e` other than the input end {lean}`i` of the
+associativity configuration, the map pre-glued at the input end {lean}`i` with gluing parameter
+$`R > 2` agrees with {lean}`u`: there the longitudinal coordinate of the end {lean}`i` is at most
+$`1`. -/
 private theorem preglueAffineEnd_eventuallyEq_movingEndChart_of_associativity (hL : 2 < L)
     (τ : ℝ) (i : Fin 3) {e : Option (Fin 3)} (he : e ≠ some i) {ζ : ℝ × ℝ} (hζ : 1 < ζ.1)
     {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} (hR : 2 < R) :
@@ -463,16 +481,18 @@ private theorem preglueAffineEnd_eventuallyEq_movingEndChart_of_associativity (h
     exact equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne hsep (ha j)
       (by linarith) i
 
-/-- **The map pre-glued at an input end of the associativity family solves the Floer equation far
-out on every end.** Let `L > 2`, let `K_τ` be the associativity family at the parameter `τ`, with
-the input ends charted by `ψ_j = realChart (z ↦ c_j + a_j φ₀(z))`, and let `H_i` be a one-periodic
-Hamiltonian differentiable in the target point. Let the structure be `J_i(t)` beyond the height `2`
-of `ψ_i`. Let `u` be `C¹` on the sphere minus the centers `c_j` and solve the Floer equation of
-`K_τ` beyond the height `2` of the other input ends and of the output end, and let `v` be a `C¹`
-Floer cylinder for `J_i(t)` and `H_i(t) dt`, of period one in `t` like the `C¹` loop `x`. Then for
-`R > 2` the map `w_R = preglueAffineEnd c_i a_i 0 x u v R` solves the Floer equation of `K_τ`
-beyond the height `2` of the other input ends and of the output end, where it is `u`, and beyond
-the height `R + 1` of the end `i`, where it is the translate of `v`. -/
+/-- *The map pre-glued at an input end of the associativity family solves the Floer equation far out
+on every end.* Let $`L > 2`, let $`K_{\tau}` be the associativity family at the parameter {lean}`τ`,
+with the input ends charted by $`\psi_j = ` {name}`TauCeti.Complex.realChart` of
+$`z \mapsto c_j + a_j \varphi_0(z)`, and let $`H_i` be a one-periodic Hamiltonian differentiable in
+the target point. Let the structure be $`J_i(t)` beyond the height $`2` of $`\psi_i`. Let {lean}`u`
+be $`C^1` on the sphere minus the centers $`c_j` and solve the Floer equation of $`K_{\tau}` beyond
+the height $`2` of the other input ends and of the output end, and let {lean}`v` be a $`C^1` Floer
+cylinder for $`J_i(t)` and $`H_i(t) dt`, of period one in $`t` like the $`C^1` loop {lean}`x`. Then
+for $`R > 2` the map $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` solves the
+Floer equation of $`K_{\tau}` beyond the height $`2` of the other input ends and of the output end,
+where it is {lean}`u`, and beyond the height $`R + 1` of the end {lean}`i`, where it is the
+translate of {lean}`v`. -/
 theorem isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueAffineEnd
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (i : Fin 3) (hH : Periodic (H i) 1)
     (hHd : ∀ t, Differentiable ℝ (H i t)) {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -602,9 +622,9 @@ theorem isComplexLinearMap_perturbedFDeriv_associativityPerturbation_preglueAffi
     exact hFout ζ hζ
 
 omit [FiniteDimensional ℝ V] in
-/-- The end loops and slice defects of the map pre-glued at the input end `i` of the associativity
-family, for `R > 2`: on the other ends they are those of `u`, and on the end `i` those of `v` as
-`s → ∞`. -/
+/-- The end loops and slice defects of the map pre-glued at the input end {lean}`i` of the
+associativity family, for $`R > 2`: on the other ends they are those of {lean}`u`, and on the end
+{lean}`i` those of {lean}`v` as $`s \to \infty`. -/
 private theorem tendstoUniformlyOn_preglueAffineEnd_of_associativity (hL : 2 < L) (τ : ℝ)
     (i : Fin 3) {X : Fin 3 → ℝ → V → V} {Xout : ℝ → V → V} {x y xout : ℝ → V}
     {xin : Fin 3 → ℝ → V} {u v : ℝ × ℝ → V}
@@ -678,20 +698,22 @@ private theorem tendstoUniformlyOn_preglueAffineEnd_of_associativity (hL : 2 < L
     · exact tendstoUniformlyOn_sliceDefect_comp_of_eventuallyEq (a := 1)
         (TauCeti.Complex.contDiff_realChart (n := 0) (by fun_prop)).continuous (hin j hj) (hδ j hj)
 
-/-- **The coefficient field along the associativity family pre-glued at an input end is
-essentially bounded.** Let the Hamiltonians `H j`, `Hout`, `G` and `G'` be jointly `C²` of period
-one, let `L > 4`, and let `K_τ` be the associativity family at the parameter `τ`, with input-end
-charts `ψ_j = realChart (z ↦ c_j + a_j φ₀(z))` and output-end chart `φ'_∞`. Let `J` be `C¹` on the
-sphere minus the centers jointly with the target point, equal beyond the height `2` of `ψ_j` to the
-`C¹` family `J_e,j(t)` and beyond the height `2` of `φ'_∞` to the `C¹` family `J_∞(t)`. Let `u` be
-`C¹` on the sphere minus the centers and solve the Floer equation of `K_τ` beyond the height `2` of
-the input ends `j ≠ i` and of the output end, with loops converging there uniformly to loops
-continuous on `[0, 1]` and slice defects tending uniformly to zero. Let `v` be a `C¹` Floer cylinder
-for `J_e,i(t)` and `H_i(t) dt`, of period one in `t` like the `C¹` loop `x_i`, whose loops converge
-uniformly to a loop `y` continuous on `[0, 1]` as `s → ∞`, with slice defects tending to zero. Then
-for `R > 2` the coefficient field of the linearized Floer operator of `K_τ` on conformal jets along
-`w_R = preglueAffineEnd c_i a_i 0 x_i u v R` is essentially bounded on the sphere minus the
-centers. -/
+/-- *The coefficient field along the associativity family pre-glued at an input end is essentially
+bounded.* Let the Hamiltonians $`H(j)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2` of
+period one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at the parameter
+{lean}`τ`, with input-end charts $`\psi_j = ` {name}`TauCeti.Complex.realChart` of
+$`z \mapsto c_j + a_j \varphi_0(z)` and output-end chart $`\varphi'_{\infty}`. Let {lean}`J` be
+$`C^1` on the sphere minus the centers jointly with the target point, equal beyond the height $`2`
+of $`\psi_j` to the $`C^1` family $`J_e,j(t)` and beyond the height $`2` of $`\varphi'_{\infty}` to
+the $`C^1` family $`J_{\infty}(t)`. Let {lean}`u` be $`C^1` on the sphere minus the centers and
+solve the Floer equation of $`K_{\tau}` beyond the height $`2` of the input ends $`j \ne i` and of
+the output end, with loops converging there uniformly to loops continuous on $`[0, 1]` and slice
+defects tending uniformly to zero. Let {lean}`v` be a $`C^1` Floer cylinder for $`J_e,i(t)` and
+$`H_i(t) dt`, of period one in $`t` like the $`C^1` loop $`x_i`, whose loops converge uniformly to a
+loop {lean}`y` continuous on $`[0, 1]` as $`s \to \infty`, with slice defects tending to zero. Then
+for $`R > 2` the coefficient field of the linearized Floer operator of $`K_{\tau}` on conformal jets
+along $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x_i, u, v, R)` is essentially bounded on
+the sphere minus the centers. -/
 theorem memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity (ω : SymplecticForm V)
     (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 2 (uncurry Hout)) (hG : Periodic G 1)
@@ -804,16 +826,17 @@ theorem memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity (ω : Sym
     · exact hFwi ζ (by linarith)
     · exact hFw j hj ζ (by linarith)
 
-/-- **The linearized operator along the associativity family pre-glued at an input end has closed
-range.** Under the hypotheses of
-`memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity`, let `J` be compatible with `ω` on
-the sphere minus the centers, let the loops `x_j`, `j ≠ i`, be orbits of `H_j` starting at
-nondegenerate fixed points of their time-one maps, let `y` be an orbit of `H_i` starting at a
-nondegenerate fixed point, let the output loop be an orbit of the end Hamiltonian
-`H'(t, y) = -Hout(-t, y)` starting at a nondegenerate fixed point, and let these Hamiltonians have
-globally Lipschitz suspended vector fields. Then for `R > 2` the realization
-`D_{w_R} : W^{1,2}_0 → L²` of the linearized Floer operator of `K_τ` along
-`w_R = preglueAffineEnd c_i a_i 0 x_i u v R` on the sphere minus the centers has closed range. -/
+/-- *The linearized operator along the associativity family pre-glued at an input end has closed
+range.* Under the hypotheses of
+{name}`memLp_floerConformalJetCoeff_preglueAffineEnd_of_associativity`, let {lean}`J` be compatible
+with {lean}`ω` on the sphere minus the centers, let the loops $`x_j`, $`j \ne i`, be orbits of
+$`H_j` starting at nondegenerate fixed points of their time-one maps, let {lean}`y` be an orbit of
+$`H_i` starting at a nondegenerate fixed point, let the output loop be an orbit of the end
+Hamiltonian $`H'(t, y) = -\mathrm{Hout}(-t, y)` starting at a nondegenerate fixed point, and let
+these Hamiltonians have globally Lipschitz suspended vector fields. Then for $`R > 2` the
+realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` along
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x_i, u, v, R)` on the sphere minus the centers
+has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

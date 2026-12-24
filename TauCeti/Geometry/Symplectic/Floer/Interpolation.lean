@@ -12,80 +12,92 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex combinations of Hamiltonian perturbation data
 
 Floer-theoretic constructions do not depend on the choice of Hamiltonian perturbation data
-`K = K_s ds + K_t dt`. The comparison between two choices `K⁰`, `K¹` with the same ends uses the
-path `(1 - λ) K⁰ + λ K¹`, and comparisons between several choices use families parametrized by a
-simplex, `∑ λᵢ Kⁱ` with `λᵢ ≥ 0` and `∑ λᵢ = 1`. Patching local data by a partition of unity
-`βᵢ` on the domain produces the same kind of combination with domain-dependent weights. Since the
-energy identity turns curvature bounds into energy bounds, compactness for such a family needs a
-bound on the curvature of the combination that is uniform in the weights.
+$`K = K_s ds + K_t dt`. The comparison between two choices $`K^0`, $`K^1` with the same ends uses
+the path $`(1 - \lambda) K^0 + \lambda K^1`, and comparisons between several choices use families
+parametrized by a simplex, $`\sum \lambda_i K^i` with $`\lambda_i \ge 0` and $`\sum \lambda_i = 1`.
+Patching local data by a partition of unity $`\beta_i` on the domain produces the same kind of
+combination with domain-dependent weights. Since the energy identity turns curvature bounds into
+energy bounds, compactness for such a family needs a bound on the curvature of the combination that
+is uniform in the weights.
 
-The target is a manifold `M` with a smooth two-form `ω`, such as a closed symplectic manifold, and
-the Hamiltonian vector fields and Poisson brackets are the intrinsic ones of
-`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold` and
-`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket`. The curvature
-`R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}` (`TauCeti.SmoothTwoForm.hamiltonianCurvature`) is linear in
-`K` up to the quadratic Poisson bracket term. If the weights `βᵢ` sum to `1` at the domain point,
-the defect of this quadratic term is a variance:
+The target is a manifold $`M` with a smooth two-form $`\omega`, such as a closed symplectic
+manifold, and the Hamiltonian vector fields and Poisson brackets are the intrinsic ones of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold` and
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket`. The curvature
+$`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}`
+({name}`TauCeti.SmoothTwoForm.hamiltonianCurvature`) is linear in $`K` up to the quadratic Poisson
+bracket term. If the weights $`\beta_i` sum to $`1` at the domain point, the defect of this
+quadratic term is a variance:
 
-`R_{∑ βᵢ Kⁱ} = ∑ βᵢ R_{Kⁱ} + ½ ∑ᵢ ∑ⱼ βᵢ βⱼ {Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}`
-`  + ∑ ((∂_s βᵢ) Kⁱ_t - (∂_t βᵢ) Kⁱ_s)`
+$`R_{\sum \beta_i K^i} = \sum \beta_i R_{K^i} + \frac{1}{2} \sum_i \sum_j \beta_i \beta_j \{K^i_s - K^j_s, K^i_t - K^j_t\}`
+$`\quad + \sum ((\partial_s \beta_i) K^i_t - (\partial_t \beta_i) K^i_s)`
 
-(`SmoothTwoForm.hamiltonianCurvature_sum_mul`). The middle term only involves the differences of
-the data, so it vanishes wherever the data agree, and the last term vanishes for constant weights.
-Consequently:
+({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_sum_mul)}`SmoothTwoForm.hamiltonianCurvature_sum_mul`).
+The middle term only involves the differences of the data, so it vanishes wherever the data agree,
+and the last term vanishes for constant weights. Consequently:
 
-* for constant weights in the standard simplex, `|R_{∑ λᵢ Kⁱ}|` is at most `M₀ + P / 2` whenever
-  `M₀` bounds every `|R_{Kⁱ}|` and `P` bounds every `|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|`
-  (`SmoothTwoForm.abs_hamiltonianCurvature_sum_const_mul_le`), and the same holds after
-  integration along a map (`SmoothTwoForm.integral_abs_hamiltonianCurvature_sum_const_mul_le`)
+* for constant weights in the standard simplex, $`|R_{\sum \lambda_i K^i}|` is at most
+  $`M_0 + P / 2` whenever $`M_0` bounds every $`|R_{K^i}|` and $`P` bounds every
+  $`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|`
+  ({forward (full := TauCeti.SmoothTwoForm.abs_hamiltonianCurvature_sum_const_mul_le)}`SmoothTwoForm.abs_hamiltonianCurvature_sum_const_mul_le`),
+  and the same holds after integration along a map
+  ({forward (full := TauCeti.SmoothTwoForm.integral_abs_hamiltonianCurvature_sum_const_mul_le)}`SmoothTwoForm.integral_abs_hamiltonianCurvature_sum_const_mul_le`)
   and, for a nondegenerate form, for the difference between the Floer energy over a rectangle and
   its topological part
-  (`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le`);
-* where all the data agree near a point, so does every combination with weights summing to `1`,
-  and its curvature is the common curvature
-  (`SmoothTwoForm.hamiltonianCurvature_sum_mul_of_eventuallyEq`). On cylindrical ends where the
-  data all equal `H_t dt`, the curvature of every member of the family therefore vanishes.
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le`);
+* where all the data agree near a point, so does every combination with weights summing to $`1`, and
+  its curvature is the common curvature
+  ({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_sum_mul_of_eventuallyEq)}`SmoothTwoForm.hamiltonianCurvature_sum_mul_of_eventuallyEq`).
+  On cylindrical ends where the data all equal $`H_t dt`, the curvature of every member of the
+  family therefore vanishes.
 
-For two data, `SmoothTwoForm.hamiltonianCurvature_one_sub_mul_add_mul` is the formula for
-`(1 - β) K⁰ + β K¹`, with cross term `(β - β²) {K¹_s - K⁰_s, K¹_t - K⁰_t}`. The case `K⁰ = 0` is
-the cutoff formula `TauCeti.SymplecticForm.hamiltonianCurvature_mul` for a vector space target,
-which holds without the target differentiability needed here to expand the Poisson bracket of a
-sum.
+For two data,
+{forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_one_sub_mul_add_mul)}`SmoothTwoForm.hamiltonianCurvature_one_sub_mul_add_mul`
+is the formula for $`(1 - \beta) K^0 + \beta K^1`, with cross term
+$`(\beta - \beta^2) \{K^1_s - K^0_s, K^1_t - K^0_t\}`. The case $`K^0 = 0` is the cutoff formula
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cutoff")}`TauCeti.SymplecticForm.hamiltonianCurvature_mul`
+for a vector space target, which holds without the target differentiability needed here to expand
+the Poisson bracket of a sum.
 
-A symplectic vector space `(V, ω)` is the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`; the corresponding `TauCeti.SymplecticForm` statements are
-derived from the manifold ones. For a vector space target the energy estimate needs no
-integrability hypotheses (`SymplecticForm.abs_integral_floerEnergyDensity_sum_const_mul_sub_le`),
-since the energy identity `TauCeti.SymplecticForm.integral_floerEnergyDensity` provides them.
+A symplectic vector space $`(V, \omega)` is the case of the constant form
+{name}`TauCeti.SymplecticForm.constSmooth`; the corresponding {name}`TauCeti.SymplecticForm`
+statements are derived from the manifold ones. For a vector space target the energy estimate needs
+no integrability hypotheses
+({forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_sum_const_mul_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_sum_const_mul_sub_le`),
+since the energy identity {name}`TauCeti.SymplecticForm.integral_floerEnergyDensity` provides them.
 
 These are statements about the perturbation data and the energy identity; no moduli space,
 compactness theorem or transversality is asserted.
 
 ## Main results
 
-* `SmoothTwoForm.hamiltonianCurvature_sum_mul`: the curvature of `∑ βᵢ Kⁱ` with weights summing
-  to `1`.
-* `SmoothTwoForm.hamiltonianCurvature_one_sub_mul_add_mul`: the case of two data.
-* `SmoothTwoForm.abs_hamiltonianCurvature_sum_const_mul_le`: the pointwise bound, uniform over the
-  simplex of constant weights.
-* `SmoothTwoForm.integral_abs_hamiltonianCurvature_sum_const_mul_le`,
-  `SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le`: the
-  integrated curvature and energy bounds, uniform over the simplex.
-* `SmoothTwoForm.hamiltonianCurvature_sum_mul_of_eventuallyEq`: where the data agree, the
-  combination has their common curvature.
-* `SymplecticForm.hamiltonianCurvature_sum_mul` and the other `TauCeti.SymplecticForm` statements:
-  the same for a symplectic vector space.
+* {forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_sum_mul)}`SmoothTwoForm.hamiltonianCurvature_sum_mul`:
+  the curvature of $`\sum \beta_i K^i` with weights summing to $`1`.
+* {forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_one_sub_mul_add_mul)}`SmoothTwoForm.hamiltonianCurvature_one_sub_mul_add_mul`:
+  the case of two data.
+* {forward (full := TauCeti.SmoothTwoForm.abs_hamiltonianCurvature_sum_const_mul_le)}`SmoothTwoForm.abs_hamiltonianCurvature_sum_const_mul_le`:
+  the pointwise bound, uniform over the simplex of constant weights.
+* {forward (full := TauCeti.SmoothTwoForm.integral_abs_hamiltonianCurvature_sum_const_mul_le)}`SmoothTwoForm.integral_abs_hamiltonianCurvature_sum_const_mul_le`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le`:
+  the integrated curvature and energy bounds, uniform over the simplex.
+* {forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_sum_mul_of_eventuallyEq)}`SmoothTwoForm.hamiltonianCurvature_sum_mul_of_eventuallyEq`:
+  where the data agree, the combination has their common curvature.
+* {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_sum_mul)}`SymplecticForm.hamiltonianCurvature_sum_mul`
+  and the other {name}`TauCeti.SymplecticForm` statements: the same for a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 9, on the contractibility
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 9, on the contractibility
   of the spaces of perturbation data and the families comparing different choices.
 -/
 
@@ -102,14 +114,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M] {ι : Type*} {s : Finset ι} {Ks Kt : ι → ℝ × ℝ → M → ℝ}
 
-/-- **Curvature of a convex combination of perturbation data.** Let `βᵢ` be weights on the domain
-summing to `1` at `z`. For a smooth two-form `ω` on a manifold, the curvature of the combination
-`∑ βᵢ Kⁱ` of the perturbations `Kⁱ = Kⁱ_s ds + Kⁱ_t dt` is
+/-- *Curvature of a convex combination of perturbation data.* Let $`\beta_i` be weights on the
+domain summing to $`1` at {lean}`z`. For a smooth two-form {lean}`ω` on a manifold, the curvature of
+the combination $`\sum \beta_i K^i` of the perturbations $`K^i = K^i_s ds + K^i_t dt` is
 
-`∑ βᵢ R_{Kⁱ} + ½ ∑ᵢ ∑ⱼ βᵢ βⱼ {Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t} + ∑ ((∂_s βᵢ) Kⁱ_t - (∂_t βᵢ) Kⁱ_s)`.
+$`\sum \beta_i R_{K^i} + \frac{1}{2} \sum_i \sum_j \beta_i \beta_j \{K^i_s - K^j_s, K^i_t - K^j_t\} + \sum ((\partial_s \beta_i) K^i_t - (\partial_t \beta_i) K^i_s)`.
 
-The weights and data are assumed differentiable in the domain variable at `z`, and the data in
-the target variable at `x`. -/
+The weights and data are assumed differentiable in the domain variable at {lean}`z`, and the data in
+the target variable at {lean}`x`. -/
 theorem hamiltonianCurvature_sum_mul (ω : SmoothTwoForm I M) {β : ι → ℝ × ℝ → ℝ} {z : ℝ × ℝ}
     {x : M} (hβ : ∀ i ∈ s, DifferentiableAt ℝ (β i) z)
     (hKs : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Ks i w x) z)
@@ -171,12 +183,13 @@ theorem hamiltonianCurvature_sum_mul (ω : SmoothTwoForm I M) {β : ι → ℝ �
   simp only [hamiltonianCurvature_def, mul_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib]
   ring
 
-/-- **Curvature of an interpolation between two perturbation data.** For a smooth two-form on a
-manifold and a weight `β` on the domain, the curvature of `(1 - β) K⁰ + β K¹` is
+/-- *Curvature of an interpolation between two perturbation data.* For a smooth two-form on a
+manifold and a weight {lean}`β` on the domain, the curvature of $`(1 - \beta) K^0 + \beta K^1` is
 
-`(1 - β) R_{K⁰} + β R_{K¹} + (β - β²) {K¹_s - K⁰_s, K¹_t - K⁰_t}`
+$`(1 - \beta) R_{K^0} + \beta R_{K^1} + (\beta - \beta^2) \{K^1_s - K^0_s, K^1_t - K^0_t\}`
 
-plus the terms `(∂_s β) (K¹_t - K⁰_t) - (∂_t β) (K¹_s - K⁰_s)` from the derivative of `β`. -/
+plus the terms $`(\partial_s \beta) (K^1_t - K^0_t) - (\partial_t \beta) (K^1_s - K^0_s)` from the
+derivative of {lean}`β`. -/
 theorem hamiltonianCurvature_one_sub_mul_add_mul (ω : SmoothTwoForm I M)
     {Ks₀ Kt₀ Ks₁ Kt₁ : ℝ × ℝ → M → ℝ} {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {x : M}
     (hβ : DifferentiableAt ℝ β z) (hKs₀ : DifferentiableAt ℝ (fun w ↦ Ks₀ w x) z)
@@ -205,9 +218,9 @@ theorem hamiltonianCurvature_one_sub_mul_add_mul (ω : SmoothTwoForm I M)
   rw [h]
   ring
 
-/-- **Curvature of a convex combination with constant weights.** For a smooth two-form on a
-manifold and constant weights `cᵢ` with `∑ cᵢ = 1`, the curvature of `∑ cᵢ Kⁱ` is
-`∑ cᵢ R_{Kⁱ} + ½ ∑ᵢ ∑ⱼ cᵢ cⱼ {Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}`. -/
+/-- *Curvature of a convex combination with constant weights.* For a smooth two-form on a
+manifold and constant weights $`c_i` with $`\sum c_i = 1`, the curvature of $`\sum c_i K^i` is
+$`\sum c_i R_{K^i} + \frac{1}{2} \sum_i \sum_j c_i c_j \{K^i_s - K^j_s, K^i_t - K^j_t\}`. -/
 theorem hamiltonianCurvature_sum_const_mul (ω : SmoothTwoForm I M) (c : ι → ℝ) {z : ℝ × ℝ}
     {x : M} (hKs : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Ks i w x) z)
     (hKt : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Kt i w x) z)
@@ -221,10 +234,11 @@ theorem hamiltonianCurvature_sum_const_mul (ω : SmoothTwoForm I M) (c : ι → 
   simpa using ω.hamiltonianCurvature_sum_mul (β := fun i _ ↦ c i)
     (fun _ _ ↦ differentiableAt_const _) hKs hKt hKs' hKt' hc
 
-/-- **Uniform pointwise curvature bound over the simplex.** For a smooth two-form on a manifold,
-let `M₀` bound the curvatures `|R_{Kⁱ}|` and `P` bound the Poisson brackets
-`|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|` of the differences at `(z, x)`. Then for all nonnegative constant
-weights `cᵢ` with `∑ cᵢ = 1`, the curvature of `∑ cᵢ Kⁱ` is bounded by `M₀ + P / 2`. -/
+/-- *Uniform pointwise curvature bound over the simplex.* For a smooth two-form on a manifold, let
+{lean}`M₀` bound the curvatures $`|R_{K^i}|` and {lean}`P` bound the Poisson brackets
+$`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|` of the differences at $`(z, x)`. Then for all nonnegative
+constant weights $`c_i` with $`\sum c_i = 1`, the curvature of $`\sum c_i K^i` is bounded by
+$`M_0 + P / 2`. -/
 theorem abs_hamiltonianCurvature_sum_const_mul_le (ω : SmoothTwoForm I M) {c : ι → ℝ}
     (hc₀ : ∀ i ∈ s, 0 ≤ c i) (hc : ∑ i ∈ s, c i = 1) {z : ℝ × ℝ} {x : M}
     (hKs : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Ks i w x) z)
@@ -257,12 +271,13 @@ theorem abs_hamiltonianCurvature_sum_const_mul_le (ω : SmoothTwoForm I M) {c : 
       _ = P := by
           simp only [← Finset.sum_mul, ← Finset.mul_sum, hc, mul_one, one_mul]
 
-/-- **Uniform integrated curvature bound over the simplex.** For a smooth two-form on a manifold,
-let the data be differentiable in the domain variable at the points `z` of a measurable set `D` of
-the domain, and in the target variable at `u z`. Let `M₀` and `P` bound the curvatures `|R_{Kⁱ}|`
-and the Poisson brackets of the differences `|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|` along the map `u` over
-`D`. Then for all nonnegative constant weights `cᵢ` with `∑ cᵢ = 1`, the integrated curvature of
-`∑ cᵢ Kⁱ` along `u` over `D` is at most `∫ (M₀ + P / 2)`. -/
+/-- *Uniform integrated curvature bound over the simplex.* For a smooth two-form on a manifold, let
+the data be differentiable in the domain variable at the points $`z` of a measurable set {lean}`D`
+of the domain, and in the target variable at $`u(z)`. Let {lean}`M₀` and {lean}`P` bound the
+curvatures $`|R_{K^i}|` and the Poisson brackets of the differences
+$`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|` along the map {lean}`u` over {lean}`D`. Then for all
+nonnegative constant weights $`c_i` with $`\sum c_i = 1`, the integrated curvature of
+$`\sum c_i K^i` along {lean}`u` over {lean}`D` is at most $`\int (M_0 + P / 2)`. -/
 theorem integral_abs_hamiltonianCurvature_sum_const_mul_le (ω : SmoothTwoForm I M) {c : ι → ℝ}
     (hc₀ : ∀ i ∈ s, 0 ≤ c i) (hc : ∑ i ∈ s, c i = 1) (u : ℝ × ℝ → M) {D : Set (ℝ × ℝ)}
     (hD : MeasurableSet D)
@@ -282,15 +297,16 @@ theorem integral_abs_hamiltonianCurvature_sum_const_mul_le (ω : SmoothTwoForm I
       ω.abs_hamiltonianCurvature_sum_const_mul_le hc₀ hc (hKs z hz) (hKt z hz) (hKs' z hz)
         (hKt' z hz) (hM z hz) (hP z hz))
 
-/-- **Uniform energy estimate over the simplex.** For a nondegenerate two-form on a
-finite-dimensional manifold, let the map `u` and the data `Kⁱ` be `C¹` over an open neighbourhood
-`U` of the rectangle `[a₁, b₁] × [a₂, b₂]`, and let `M₀` and `P` bound the curvatures `|R_{Kⁱ}|`
-and the Poisson brackets of the differences `|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|` along `u` over the
-rectangle. Let `K = ∑ cᵢ Kⁱ` for nonnegative constant weights `cᵢ` with `∑ cᵢ = 1`, and suppose
-that the energy density of `u` for `K` and the curvature `R_K(u)` are integrable over the
-rectangle. Then the Floer energy of `u` over the rectangle for `K` differs from its symplectic area
-`∫ u^* ω` plus the boundary integral of the pulled-back one-form `K(u)` by at most
-`∫ (M₀ + P / 2)` over the rectangle. -/
+/-- *Uniform energy estimate over the simplex.* For a nondegenerate two-form on a finite-dimensional
+manifold, let the map {lean}`u` and the data $`K^i` be $`C^1` over an open neighbourhood {lean}`U`
+of the rectangle $`[a_1, b_1] \times [a_2, b_2]`, and let {lean}`M₀` and {lean}`P` bound the
+curvatures $`|R_{K^i}|` and the Poisson brackets of the differences
+$`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|` along {lean}`u` over the rectangle. Let $`K = \sum c_i K^i`
+for nonnegative constant weights $`c_i` with $`\sum c_i = 1`, and suppose that the energy density of
+{lean}`u` for $`K` and the curvature $`R_K(u)` are integrable over the rectangle. Then the Floer
+energy of {lean}`u` over the rectangle for $`K` differs from its symplectic area $`\int u^* \omega`
+plus the boundary integral of the pulled-back one-form $`K(u)` by at most $`\int (M_0 + P / 2)` over
+the rectangle. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le
     [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) {c : ι → ℝ}
     (hc₀ : ∀ i ∈ s, 0 ≤ c i) (hc : ∑ i ∈ s, c i = 1) {U : Set (ℝ × ℝ)} (hU : IsOpen U)
@@ -344,11 +360,12 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_sum_const_mul_sub_le
       (fun z hz i hi ↦ hleft (hKs i hi) hz) (fun z hz i hi ↦ hleft (hKt i hi) hz)
       (fun z hz i hi ↦ hright (hKs i hi) hz) (fun z hz i hi ↦ hright (hKt i hi) hz) hM hP hMi hPi)
 
-/-- **Combinations of agreeing data.** For a smooth two-form on a manifold, if the data `Kⁱ` all
-agree with `K⁰` near `z` and the weights `βᵢ` sum to `1` near `z`, then `∑ βᵢ Kⁱ` has the curvature
-of `K⁰` at `z`. In particular every member of a family of data with common cylindrical ends
-`H_t dt` has zero curvature there (`TauCeti.SmoothTwoForm.hamiltonianCurvature_cylindrical`). No
-differentiability is assumed. -/
+/-- *Combinations of agreeing data.* For a smooth two-form on a manifold, if the data $`K^i` all
+agree with $`K^0` near {lean}`z` and the weights $`\beta_i` sum to $`1` near {lean}`z`, then
+$`\sum \beta_i K^i` has the curvature of $`K^0` at {lean}`z`. In particular every member of a family
+of data with common cylindrical ends $`H_t dt` has zero curvature there
+({name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cylindrical`). No differentiability is assumed.
+-/
 theorem hamiltonianCurvature_sum_mul_of_eventuallyEq (ω : SmoothTwoForm I M)
     {β : ι → ℝ × ℝ → ℝ} {Ks₀ Kt₀ : ℝ × ℝ → M → ℝ} {z : ℝ × ℝ}
     (hs : ∀ i ∈ s, Ks i =ᶠ[𝓝 z] Ks₀) (ht : ∀ i ∈ s, Kt i =ᶠ[𝓝 z] Kt₀)
@@ -368,21 +385,21 @@ end TauCeti.SmoothTwoForm
 /-! ### Symplectic vector spaces
 
 The statements for a symplectic vector space are the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`. -/
+{name}`TauCeti.SymplecticForm.constSmooth`. -/
 
 namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} {s : Finset ι} {Ks Kt : ι → ℝ × ℝ → V → ℝ}
 
-/-- **Curvature of a convex combination of perturbation data.** Let `βᵢ` be weights on the domain
-summing to `1` at `z`. The curvature of the combination `∑ βᵢ Kⁱ` of the perturbations
-`Kⁱ = Kⁱ_s ds + Kⁱ_t dt` is
+/-- *Curvature of a convex combination of perturbation data.* Let $`\beta_i` be weights on the
+domain summing to $`1` at {lean}`z`. The curvature of the combination $`\sum \beta_i K^i` of the
+perturbations $`K^i = K^i_s ds + K^i_t dt` is
 
-`∑ βᵢ R_{Kⁱ} + ½ ∑ᵢ ∑ⱼ βᵢ βⱼ {Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t} + ∑ ((∂_s βᵢ) Kⁱ_t - (∂_t βᵢ) Kⁱ_s)`.
+$`\sum \beta_i R_{K^i} + \frac{1}{2} \sum_i \sum_j \beta_i \beta_j \{K^i_s - K^j_s, K^i_t - K^j_t\} + \sum ((\partial_s \beta_i) K^i_t - (\partial_t \beta_i) K^i_s)`.
 
-The weights and data are assumed differentiable in the domain variable at `z`, and the data in
-the target variable at `x`. -/
+The weights and data are assumed differentiable in the domain variable at {lean}`z`, and the data in
+the target variable at {lean}`x`. -/
 theorem hamiltonianCurvature_sum_mul (ω : SymplecticForm V) {β : ι → ℝ × ℝ → ℝ} {z : ℝ × ℝ}
     {x : V} (hβ : ∀ i ∈ s, DifferentiableAt ℝ (β i) z)
     (hKs : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Ks i w x) z)
@@ -400,14 +417,17 @@ theorem hamiltonianCurvature_sum_mul (ω : SymplecticForm V) {β : ι → ℝ ×
     ω.constSmooth.hamiltonianCurvature_sum_mul hβ hKs hKt
       (fun i hi ↦ (hKs' i hi).mdifferentiableAt) (fun i hi ↦ (hKt' i hi).mdifferentiableAt) hsum
 
-/-- **Curvature of an interpolation between two perturbation data.** For a weight `β` on the
-domain, the curvature of `(1 - β) K⁰ + β K¹` is
+/-- *Curvature of an interpolation between two perturbation data.* For a weight {lean}`β` on the
+domain, the curvature of $`(1 - \beta) K^0 + \beta K^1` is
 
-`(1 - β) R_{K⁰} + β R_{K¹} + (β - β²) {K¹_s - K⁰_s, K¹_t - K⁰_t}`
+$`(1 - \beta) R_{K^0} + \beta R_{K^1} + (\beta - \beta^2) \{K^1_s - K^0_s, K^1_t - K^0_t\}`
 
-plus the terms `(∂_s β) (K¹_t - K⁰_t) - (∂_t β) (K¹_s - K⁰_s)` from the derivative of `β`.
+plus the terms $`(\partial_s \beta) (K^1_t - K^0_t) - (\partial_t \beta) (K^1_s - K^0_s)` from the
+derivative of {lean}`β`.
 
-For `K⁰ = 0` this is `TauCeti.SymplecticForm.hamiltonianCurvature_mul`. -/
+For $`K^0 = 0` this is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cutoff")}`TauCeti.SymplecticForm.hamiltonianCurvature_mul`.
+-/
 theorem hamiltonianCurvature_one_sub_mul_add_mul (ω : SymplecticForm V)
     {Ks₀ Kt₀ Ks₁ Kt₁ : ℝ × ℝ → V → ℝ} {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {x : V}
     (hβ : DifferentiableAt ℝ β z) (hKs₀ : DifferentiableAt ℝ (fun w ↦ Ks₀ w x) z)
@@ -427,9 +447,9 @@ theorem hamiltonianCurvature_one_sub_mul_add_mul (ω : SymplecticForm V)
       hKs₀'.mdifferentiableAt hKt₀'.mdifferentiableAt hKs₁'.mdifferentiableAt
       hKt₁'.mdifferentiableAt
 
-/-- **Curvature of a convex combination with constant weights.** For constant weights `cᵢ` with
-`∑ cᵢ = 1`, the curvature of `∑ cᵢ Kⁱ` is
-`∑ cᵢ R_{Kⁱ} + ½ ∑ᵢ ∑ⱼ cᵢ cⱼ {Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}`. -/
+/-- *Curvature of a convex combination with constant weights.* For constant weights $`c_i` with
+$`\sum c_i = 1`, the curvature of $`\sum c_i K^i` is
+$`\sum c_i R_{K^i} + \frac{1}{2} \sum_i \sum_j c_i c_j \{K^i_s - K^j_s, K^i_t - K^j_t\}`. -/
 theorem hamiltonianCurvature_sum_const_mul (ω : SymplecticForm V) (c : ι → ℝ) {z : ℝ × ℝ}
     {x : V} (hKs : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Ks i w x) z)
     (hKt : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Kt i w x) z)
@@ -444,10 +464,10 @@ theorem hamiltonianCurvature_sum_const_mul (ω : SymplecticForm V) (c : ι → �
     ω.constSmooth.hamiltonianCurvature_sum_const_mul c hKs hKt
       (fun i hi ↦ (hKs' i hi).mdifferentiableAt) (fun i hi ↦ (hKt' i hi).mdifferentiableAt) hc
 
-/-- **Uniform pointwise curvature bound over the simplex.** Let `M` bound the curvatures
-`|R_{Kⁱ}|` and `P` bound the Poisson brackets `|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|` of the differences
-at `(z, x)`. Then for all nonnegative constant weights `cᵢ` with `∑ cᵢ = 1`, the curvature of
-`∑ cᵢ Kⁱ` is bounded by `M + P / 2`. -/
+/-- *Uniform pointwise curvature bound over the simplex.* Let {lean}`M` bound the curvatures
+$`|R_{K^i}|` and {lean}`P` bound the Poisson brackets $`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|` of the
+differences at $`(z, x)`. Then for all nonnegative constant weights $`c_i` with $`\sum c_i = 1`, the
+curvature of $`\sum c_i K^i` is bounded by $`M + P / 2`. -/
 theorem abs_hamiltonianCurvature_sum_const_mul_le (ω : SymplecticForm V) {c : ι → ℝ}
     (hc₀ : ∀ i ∈ s, 0 ≤ c i) (hc : ∑ i ∈ s, c i = 1) {z : ℝ × ℝ} {x : V}
     (hKs : ∀ i ∈ s, DifferentiableAt ℝ (fun w ↦ Ks i w x) z)
@@ -464,12 +484,12 @@ theorem abs_hamiltonianCurvature_sum_const_mul_le (ω : SymplecticForm V) {c : �
       (by simpa only [hamiltonianCurvature_constSmooth] using hM)
       (by simpa only [poissonBracket_constSmooth] using hP)
 
-/-- **Uniform integrated curvature bound over the simplex.** Let the data be differentiable in
-the domain variable at the points `z` of a measurable set `D` of the domain, and in the target
-variable at `u z`. Let `M` and `P` bound the curvatures `|R_{Kⁱ}|` and the Poisson brackets of the
-differences `|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|` along the map `u` over `D`. Then for all nonnegative
-constant weights `cᵢ` with `∑ cᵢ = 1`, the integrated curvature of `∑ cᵢ Kⁱ` along `u` over `D` is
-at most `∫ (M + P / 2)`. -/
+/-- *Uniform integrated curvature bound over the simplex.* Let the data be differentiable in the
+domain variable at the points $`z` of a measurable set {lean}`D` of the domain, and in the target
+variable at $`u(z)`. Let {lean}`M` and {lean}`P` bound the curvatures $`|R_{K^i}|` and the Poisson
+brackets of the differences $`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|` along the map {lean}`u` over
+{lean}`D`. Then for all nonnegative constant weights $`c_i` with $`\sum c_i = 1`, the integrated
+curvature of $`\sum c_i K^i` along {lean}`u` over {lean}`D` is at most $`\int (M + P / 2)`. -/
 theorem integral_abs_hamiltonianCurvature_sum_const_mul_le (ω : SymplecticForm V) {c : ι → ℝ}
     (hc₀ : ∀ i ∈ s, 0 ≤ c i) (hc : ∑ i ∈ s, c i = 1) (u : ℝ × ℝ → V) {D : Set (ℝ × ℝ)}
     (hD : MeasurableSet D)
@@ -491,13 +511,14 @@ theorem integral_abs_hamiltonianCurvature_sum_const_mul_le (ω : SymplecticForm 
       (by simpa only [hamiltonianCurvature_constSmooth] using hM)
       (by simpa only [poissonBracket_constSmooth] using hP) hMi hPi
 
-/-- **Uniform energy estimate over the simplex.** Let the map `u` and the data `Kⁱ` be `C¹` over
-an open neighbourhood `U` of the rectangle `[a₁, b₁] × [a₂, b₂]`, and let `M` and `P` bound the
-curvatures `|R_{Kⁱ}|` and the Poisson brackets of the differences `|{Kⁱ_s - Kʲ_s, Kⁱ_t - Kʲ_t}|`
-along `u` over the rectangle. Then for all nonnegative constant weights `cᵢ` with `∑ cᵢ = 1`, the
-Floer energy of `u` over the rectangle for the perturbation `K = ∑ cᵢ Kⁱ` differs from its
-symplectic area plus the boundary integral of the pulled-back one-form `K(u)` by at most
-`∫ (M + P / 2)` over the rectangle. -/
+/-- *Uniform energy estimate over the simplex.* Let the map {lean}`u` and the data $`K^i` be $`C^1`
+over an open neighbourhood {lean}`U` of the rectangle $`[a_1, b_1] \times [a_2, b_2]`, and let
+{lean}`M` and {lean}`P` bound the curvatures $`|R_{K^i}|` and the Poisson brackets of the
+differences $`|\{K^i_s - K^j_s, K^i_t - K^j_t\}|` along {lean}`u` over the rectangle. Then for all
+nonnegative constant weights $`c_i` with $`\sum c_i = 1`, the Floer energy of {lean}`u` over the
+rectangle for the perturbation $`K = \sum c_i K^i` differs from its symplectic area plus the
+boundary integral of the pulled-back one-form $`K(u)` by at most $`\int (M + P / 2)` over the
+rectangle. -/
 theorem abs_integral_floerEnergyDensity_sum_const_mul_sub_le (ω : SymplecticForm V)
     {c : ι → ℝ} (hc₀ : ∀ i ∈ s, 0 ≤ c i) (hc : ∑ i ∈ s, c i = 1) {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) {u : ℝ × ℝ → V} (hu : ContDiffOn ℝ 1 u U)
@@ -540,10 +561,11 @@ theorem abs_integral_floerEnergyDensity_sum_const_mul_sub_le (ω : SymplecticFor
       (fun z hz i hi ↦ hleft (hKs i hi) hz) (fun z hz i hi ↦ hleft (hKt i hi) hz)
       (fun z hz i hi ↦ hright (hKs i hi) hz) (fun z hz i hi ↦ hright (hKt i hi) hz) hM hP hMi hPi)
 
-/-- **Combinations of agreeing data.** If the data `Kⁱ` all agree with `K⁰` near `z` and the
-weights `βᵢ` sum to `1` near `z`, then `∑ βᵢ Kⁱ` has the curvature of `K⁰` at `z`. In particular
-every member of a family of data with common cylindrical ends `H_t dt` has zero curvature there
-(`TauCeti.SymplecticForm.hamiltonianCurvature_cylindrical`). No differentiability is assumed. -/
+/-- *Combinations of agreeing data.* If the data $`K^i` all agree with $`K^0` near {lean}`z` and the
+weights $`\beta_i` sum to $`1` near {lean}`z`, then $`\sum \beta_i K^i` has the curvature of $`K^0`
+at {lean}`z`. In particular every member of a family of data with common cylindrical ends $`H_t dt`
+has zero curvature there ({name}`TauCeti.SymplecticForm.hamiltonianCurvature_cylindrical`). No
+differentiability is assumed. -/
 theorem hamiltonianCurvature_sum_mul_of_eventuallyEq (ω : SymplecticForm V)
     {β : ι → ℝ × ℝ → ℝ} {Ks₀ Kt₀ : ℝ × ℝ → V → ℝ} {z : ℝ × ℝ}
     (hs : ∀ i ∈ s, Ks i =ᶠ[𝓝 z] Ks₀) (ht : ∀ i ∈ s, Kt i =ᶠ[𝓝 z] Kt₀)

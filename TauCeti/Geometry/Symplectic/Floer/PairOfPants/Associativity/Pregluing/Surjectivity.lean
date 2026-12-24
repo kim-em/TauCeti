@@ -8,81 +8,86 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.InputEnd
 import TauCeti.Analysis.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Members of the associativity family converging to a broken configuration are glued solutions
 
 Associativity of the pair-of-pants product counts the members of the associativity family
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, which live on spheres with three
-input ends at the moving punctures `c_i = associativityCenter f τ i`, of complex scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`, on the plane `U` minus the centers with the cylindrical weight
-`ρ = TauCeti.Floer.movingEndsWeight c`. Its one-dimensional moduli spaces break off Floer
-cylinders at the output end and at the three input ends. Let `u` solve the Floer equation of
-`K_τ` on `U`, let `v` be a Floer cylinder breaking off at one of these ends, and let `w_R` be the
-map pre-glued at that end:
+$`K_{\tau}` given by {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`Hout`, $`G`,
+$`G'`, $`L` and $`\tau`, which live on spheres with three input ends at the moving punctures
+$`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of complex scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`, on the plane $`U` minus the centers with the
+cylindrical weight $`\rho` given by {name}`TauCeti.Floer.movingEndsWeight` of $`c`. Its
+one-dimensional moduli spaces break off Floer cylinders at the output end and at the three input
+ends. Let $`u` solve the Floer equation of $`K_{\tau}` on $`U`, let $`v` be a Floer cylinder
+breaking off at one of these ends, and let $`w_R` be the map pre-glued at that end:
 
-* at the output end, `w_R = preglueEnd ∞ x u v R`, as in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Gluing`;
-* at the input end `i`, `w_R = preglueAffineEnd c_i a_i 0 x u v R`, as in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.InputEnd`.
+* at the output end, $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)`, as in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Gluing`;
+* at the input end $`i`, $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)`, as in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.InputEnd`.
 
-Given right inverses of the linearized operators `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)`,
-`2 < p < ∞`, of norm bounded independently of `R`, the solutions of the Floer equation of `K_τ`
-near `w_R` form a graph over the kernel of `D_{w_R}`, uniformly in `R`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.GluedSolution`). This
-file proves, at each of the four ends, that a sequence of solutions of `K_τ` converging to the
-broken configuration in `W^{1,p}` enters that graph: it is eventually in the image of the gluing
-construction.
+Given right inverses of the linearized operators $`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)`,
+$`2 < p < \infty`, of norm bounded independently of $`R`, the solutions of the Floer equation of
+$`K_{\tau}` near $`w_R` form a graph over the kernel of $`D_{w_R}`, uniformly in $`R`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.GluedSolution`).
+This file proves, at each of the four ends, that a sequence of solutions of $`K_{\tau}` converging
+to the broken configuration in $`W^{1,p}` enters that graph: it is eventually in the image of the
+gluing construction.
 
-Let `w_k` be maps of class `C²` on `U` solving the Floer equation of `K_τ` there, and `R_k → ∞`
-gluing parameters such that the orthonormal jets of the differences `w_k - w_{R_k}` eventually lie
-in `Lᵖ(U, ρ ds dt)`, with `Lᵖ` norms tending to zero. Then for every `ε > 0` and every large `k`,
-the class `ξ_k ∈ W^{1,p}_0(U)` of the jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel
-component has norm at most `ε`, and `ξ_k` is the only solution of the Floer equation of `K_τ`
-around `w_{R_k}` in the ball of the local surjectivity theorem with that kernel component. So, for
-`ε` at most half that radius, `w_k` is the solution which the gluing construction attaches to a
-small kernel element.
+Let $`w_k` be maps of class $`C^2` on $`U` solving the Floer equation of $`K_{\tau}` there, and
+$`R_k \to \infty` gluing parameters such that the orthonormal jets of the differences
+$`w_k - w_{R_k}` eventually lie in $`L^p(U, \rho ds dt)`, with $`L^p` norms tending to zero. Then
+for every $`\varepsilon > 0` and every large $`k`, the class $`\xi_k \in W^{1,p}_0(U)` of the jet of
+$`w_k - w_{R_k}` has norm at most $`\varepsilon`, its kernel component has norm at most
+$`\varepsilon`, and $`\xi_k` is the only solution of the Floer equation of $`K_{\tau}` around
+$`w_{R_k}` in the ball of the local surjectivity theorem with that kernel component. So, for
+$`\varepsilon` at most half that radius, $`w_k` is the solution which the gluing construction
+attaches to a small kernel element.
 
 This is the statement for families of approximate solutions on an open set with finite complement
-(`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`)
-applied on `U` (`TauCeti.finite_compl_setOf_forall_equivRealProdCLM_symm_ne`), whose cylindrical
-weight has bounded geometry (`TauCeti.Floer.hasBoundedGeometry_movingEndsWeight`) and on which
-every `C²` map with an `Lᵖ` orthonormal jet has the class of that jet in `W^{1,p}_0(U)`
-(`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_movingEnds`), to the maps `w_R`. These are of class
-`C²` on `U` for `R ≥ 1` (`TauCeti.Floer.contDiffOn_preglueEnd_inf`,
-`TauCeti.Floer.contDiffOn_preglueAffineEnd`), and their `t`-derivatives in the cylindrical metric
-and their defects for `K_τ` are bounded as the Newton iteration needs, uniformly in `R` (in the
-namespace `TauCeti.SymplecticForm`,
-`eventually_continuousOn_and_exists_le_preglueEnd_of_associativity` and
-`eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity`). They are the
-counterparts for the associativity family of the statement at the recentred output end of the
-input-exchange family in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Surjectivity`.
+({name}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`)
+applied on $`U` ({name}`TauCeti.finite_compl_setOf_forall_equivRealProdCLM_symm_ne`), whose
+cylindrical weight has bounded geometry ({name}`TauCeti.Floer.hasBoundedGeometry_movingEndsWeight`)
+and on which every $`C^2` map with an $`L^p` orthonormal jet has the class of that jet in
+$`W^{1,p}_0(U)` ({name}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_movingEnds`), to the maps $`w_R`.
+These are of class $`C^2` on $`U` for $`R \ge 1` ({name}`TauCeti.Floer.contDiffOn_preglueEnd_inf`,
+{name}`TauCeti.Floer.contDiffOn_preglueAffineEnd`), and their $`t`-derivatives in the cylindrical
+metric and their defects for $`K_{\tau}` are bounded as the Newton iteration needs, uniformly in
+$`R` (in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueEnd_of_associativity)}`eventually_continuousOn_and_exists_le_preglueEnd_of_associativity`
+and
+{name (full := TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity)}`eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity`).
+They are the counterparts for the associativity family of the statement at the recentred output end
+of the input-exchange family in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Surjectivity`.
 
-The convergence of the jets of `w_k - w_{R_k}` in `Lᵖ(U, ρ ds dt)` is a hypothesis; it does not
-involve the Floer data. The uniformly bounded right inverses on `W^{1,p}_0(U)` are a hypothesis as
-well; at the output end, for regular pieces `u` and `v`, they are
-`TauCeti.SymplecticForm.`
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_associativity`.
+The convergence of the jets of $`w_k - w_{R_k}` in $`L^p(U, \rho ds dt)` is a hypothesis; it does
+not involve the Floer data. The uniformly bounded right inverses on $`W^{1,p}_0(U)` are a hypothesis
+as well; at the output end, for regular pieces $`u` and $`v`, they are the theorem
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_associativity)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_associativity`.
 The target is a symplectic vector space.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.`
-  `exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_associativity`:
-  members of the associativity family converging in `W^{1,p}` to a configuration broken at the
+* the theorem
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_associativity)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_associativity`:
+  members of the associativity family converging in $`W^{1,p}` to a configuration broken at the
   output end are eventually glued solutions.
-* `TauCeti.SymplecticForm.`
-  `exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueAffineEnd_of_`
-  `associativity`: the same at an input end.
+* the theorem
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueAffineEnd_of_associativity)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueAffineEnd_of_associativity`:
+  the same at an input end.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the surjectivity of the gluing map.
 -/
 
@@ -101,7 +106,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {Jout Ji : ℝ → V → AlmostComplexStructure V}
   {R₁ : ℝ}
 
-/-! ### The output end -/
+/-! # The output end -/
 
 section OutputEnd
 
@@ -194,23 +199,25 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 < p) (hpt : p ≠ ∞)
 
 include hp hpt hJc hGc hJ'c hG'c hJC hJ hJ'K hJ'L hG hG'K hG'L hKs hKt hQ
 
-/-- **Members of the associativity family converging to a configuration broken at the output end
-are glued solutions.** Under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity`, with
-`u` and `v` of class `C²`, let `w_k` be maps of class `C²` on the plane `U` minus the centers
-solving the Floer equation of the member `τ` of the associativity family there, and `R_k → ∞`
-gluing parameters such that the orthonormal jets of `w_k - w_{R_k}`, for the maps
-`w_{R_k} = preglueEnd ∞ x u v R_k` pre-glued at the output end, eventually lie in
-`Lᵖ(U, ρ ds dt)` for the cylindrical weight `ρ`, with `Lᵖ` norms tending to zero.
+/-- *Members of the associativity family converging to a configuration broken at the output end are
+glued solutions.* Under the hypotheses of the theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity`,
+with {lean}`u` and {lean}`v` of class $`C^2`, let $`w_k` be maps of class $`C^2` on the plane $`U`
+minus the centers solving the Floer equation of the member {lean}`τ` of the associativity family
+there, and $`R_k \to \infty` gluing parameters such that the orthonormal jets of $`w_k - w_{R_k}`,
+for the maps $`w_{R_k} = \operatorname{preglueEnd}(\infty, x, u, v, R_k)` pre-glued at the output
+end, eventually lie in $`L^p(U, \rho ds dt)` for the cylindrical weight $`\rho`, with $`L^p` norms
+tending to zero.
 
-Then there is `r > 0`, the radius of the local surjectivity of gluing, such that for every `ε > 0`
-and every large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` of the member `τ`, of norm at most `C₁`. The class `ξ ∈ W^{1,p}_0(U)` of the
-orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation of the member
-`τ` in the orthonormal frame, and `ξ` is the only such solution of norm at most `r` with that kernel
-component. For `ε ≤ r / 2`, `w_k` is thus the solution that the gluing construction attaches to a
-kernel element of norm at most `r / 2`. -/
+Then there is $`r > 0`, the radius of the local surjectivity of gluing, such that for every
+$`\varepsilon > 0` and every large $`k` the following holds for some right inverse $`Q` of the
+linearized operator $`D_{w_{R_k}}` of the member {lean}`τ`, of norm at most {lean}`C₁`. The class
+$`\xi \in W^{1,p}_0(U)` of the orthonormal jet of $`w_k - w_{R_k}` has norm at most $`\varepsilon`,
+its kernel component $`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most $`\varepsilon`, $`w_{R_k} + \xi`
+solves the Floer equation of the member {lean}`τ` in the orthonormal frame, and $`\xi` is the only
+such solution of norm at most $`r` with that kernel component. For $`\varepsilon \le r / 2`, $`w_k`
+is thus the solution that the gluing construction attaches to a kernel element of norm at most
+$`r / 2`. -/
 theorem
 exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_associativity
     {ι : Type*} {l : Filter ι} {w : ι → ℝ × ℝ → V} {R : ι → ℝ} (hR : Tendsto R l atTop)
@@ -380,7 +387,7 @@ exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of
 
 end OutputEnd
 
-/-! ### The input ends -/
+/-! # The input ends -/
 
 section InputEnd
 
@@ -480,23 +487,25 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 < p) (hpt : p ≠ ∞)
 
 include hp hpt hJc hGc hJ'c hG'c hJC hJ hJ'K hJ'L hG hG'K hG'L hKs hKt hQ
 
-/-- **Members of the associativity family converging to a configuration broken at an input end
-are glued solutions.** Under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_associativity`,
-with `u` and `v` of class `C²`, let `w_k` be maps of class `C²` on the plane `U` minus the centers
-solving the Floer equation of the member `τ` of the associativity family there, and `R_k → ∞`
-gluing parameters such that the orthonormal jets of `w_k - w_{R_k}`, for the maps
-`w_{R_k} = preglueAffineEnd c_i a_i 0 x u v R_k` pre-glued at the input end `i`, eventually lie in
-`Lᵖ(U, ρ ds dt)` for the cylindrical weight `ρ`, with `Lᵖ` norms tending to zero.
+/-- *Members of the associativity family converging to a configuration broken at an input end are
+glued solutions.* Under the hypotheses of the theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_associativity`,
+with {lean}`u` and {lean}`v` of class $`C^2`, let $`w_k` be maps of class $`C^2` on the plane $`U`
+minus the centers solving the Floer equation of the member {lean}`τ` of the associativity family
+there, and $`R_k \to \infty` gluing parameters such that the orthonormal jets of $`w_k - w_{R_k}`,
+for the maps $`w_{R_k} = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R_k)` pre-glued at
+the input end {lean}`i`, eventually lie in $`L^p(U, \rho ds dt)` for the cylindrical weight $`\rho`,
+with $`L^p` norms tending to zero.
 
-Then there is `r > 0`, the radius of the local surjectivity of gluing, such that for every `ε > 0`
-and every large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` of the member `τ`, of norm at most `C₁`. The class `ξ ∈ W^{1,p}_0(U)` of the
-orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation of the member
-`τ` in the orthonormal frame, and `ξ` is the only such solution of norm at most `r` with that kernel
-component. For `ε ≤ r / 2`, `w_k` is thus the solution that the gluing construction attaches to a
-kernel element of norm at most `r / 2`. -/
+Then there is $`r > 0`, the radius of the local surjectivity of gluing, such that for every
+$`\varepsilon > 0` and every large $`k` the following holds for some right inverse $`Q` of the
+linearized operator $`D_{w_{R_k}}` of the member {lean}`τ`, of norm at most {lean}`C₁`. The class
+$`\xi \in W^{1,p}_0(U)` of the orthonormal jet of $`w_k - w_{R_k}` has norm at most $`\varepsilon`,
+its kernel component $`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most $`\varepsilon`, $`w_{R_k} + \xi`
+solves the Floer equation of the member {lean}`τ` in the orthonormal frame, and $`\xi` is the only
+such solution of norm at most $`r` with that kernel component. For $`\varepsilon \le r / 2`, $`w_k`
+is thus the solution that the gluing construction attaches to a kernel element of norm at most
+$`r / 2`. -/
 theorem
 exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueAffineEnd_of_associativity
     {ι : Type*} {l : Filter ι} {w : ι → ℝ × ℝ → V} {R : ι → ℝ} (hR : Tendsto R l atTop)

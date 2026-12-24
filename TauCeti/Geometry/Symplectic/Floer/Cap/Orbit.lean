@@ -12,137 +12,158 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Smoothing
 public import TauCeti.Geometry.Symplectic.Hamiltonian.LinearizedFlow
 public import TauCeti.Topology.Homotopy.AddCircle
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capped one-periodic orbits on a closed manifold
 
-The generators of the capped Hamiltonian Floer complex of a closed manifold `M` are the
-contractible one-periodic orbits `x` of a time-dependent vector field `X`, for instance the
-Hamiltonian vector field `X_H`, each equipped with a cap class: a disc bounding `x`, up to gluing
+The generators of the capped Hamiltonian Floer complex of a closed manifold $`M` are the
+contractible one-periodic orbits $`x` of a time-dependent vector field $`X`, for instance the
+Hamiltonian vector field $`X_H`, each equipped with a cap class: a disc bounding $`x`, up to gluing
 spheres of zero area and zero first Chern number. This file assembles these generators from the
-periodic solutions of `X` (`TauCeti.contractiblePeriodicSolutions`) and the cap classes of based
-loops (`TauCeti.Floer.SphericalCapClass`), and equips them with the capped action, in the form
-taken by the completed modules `TauCeti.NovikovModule` and the product of class-indexed counts of
-`TauCeti.Geometry.Symplectic.Floer.Cap.Product`.
+periodic solutions of $`X` ({name}`TauCeti.contractiblePeriodicSolutions`) and the cap classes of
+based loops ({name}`TauCeti.Floer.SphericalCapClass`), and equips them with the capped action, in
+the form taken by the completed modules
+{name (scope := "TauCeti.RingTheory.NovikovModule.Basic")}`TauCeti.NovikovModule` and the product of
+class-indexed counts of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Product`.
 
-* **The loop of an orbit.** A contractible `1`-periodic solution `x` traces the loop
-  `TauCeti.orbitLoop x : t ↦ x t`, `t ∈ [0, 1]`, based at `x 0`. It is null-homotopic
-  relative to its base point (`TauCeti.orbitLoop_homotopic_refl`), so it has raw caps, and
-  when `X` is `C^∞` it has a smooth based cap
-  (`TauCeti.Floer.exists_isSmoothBasedCap_orbitLoop`): the orbit is `C^∞`
-  (`TauCeti.contMDiff_of_contMDiff_of_forall_hasMFDerivAt_timeDependent`) and every raw cap of a
-  loop with a smooth periodic extension has a smooth representative
-  (`TauCeti.Floer.exists_isSmoothBasedCap_iff`).
-* **Cap classes with the orientation of discs.** The raw caps of a loop are oriented from the loop
-  to their centre, and the torsor `TauCeti.Floer.SphericalCapClass ω c γ` glues a class `B` at the
-  centre with that orientation, which lowers the capped action by the area of `B`
-  (`TauCeti.Floer.SphericalCapClass.action_vadd`). Capped Floer theory glues `B` to the disc
-  oriented from its centre to the loop, which raises the action by the area of `B` and the grading
-  by `2 c₁(B)`; this is the convention of the product of class-indexed counts, whose Floer Novikov
-  ring is `TauCeti.Floer.NovikovRing`. The cap classes of the orbit `x` with this orientation are
-  `TauCeti.Floer.OrbitCapClass ω c x`: the same classes, with `B +ᵥ q` the recapping `(-B) +ᵥ q`
-  of `SphericalCapClass` (`TauCeti.Floer.OrbitCapClass.toSphericalCapClass_vadd`). They form a
-  torsor under the spherical period group `Γ`.
-* **Capped orbits and their action.** The capped orbits are
-  `TauCeti.Floer.CappedOrbit ω c X = Σ x, OrbitCapClass ω c x`. For a closed `C¹` two-form `σ`
-  whose integral over spheres is `ω` of their Hurewicz classes, and a Hamiltonian `Ham`, the
-  capped action `TauCeti.Floer.CappedOrbit.action` is the capped action of the cap class
-  (`TauCeti.Floer.SphericalCapClass.action`). On the cap class of a smooth based cap `u` it is the
-  capped action `∫ D^* σ + ∫₀¹ Ham(t, x(t)) dt` of the disc `D` swept by `u` from its centre to `x`
-  (`TauCeti.Floer.CappedOrbit.action_mk_homotopyClass`), and it obeys the recapping law
-  `A(B +ᵥ q) = A(q) + ω(B)` (`TauCeti.Floer.CappedOrbit.action_vadd`). This is the equivariance
-  `F ⟨x, B +ᵥ q⟩ = F ⟨x, q⟩ - (-area) B` of a potential for the periods `-area` under which the
-  completed combinations of capped orbits, `NovikovModule R (CappedOrbit.action …)`, are a module
-  over the Floer Novikov ring, free on any choice of reference caps when there are finitely many
-  contractible orbits (`TauCeti.NovikovModule.basis`), as for a Hamiltonian whose contractible
-  orbits are nondegenerate (`finite_contractiblePeriodicSolutions_hamiltonianVectorField` in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`).
-* **The Conley–Zehnder index of a capped orbit.** When `X` is the field of Hamiltonian vector
-  fields of `Ham` for a symplectic form `σ`, the linearized flow along the loop of an orbit
-  (`TauCeti.orbitLinearizedFlow`) is a continuous family of linear maps preserving `σ`
-  (`TauCeti.continuous_orbitLinearizedFlow`, `TauCeti.SmoothTwoForm.eval₂_orbitLinearizedFlow`).
-  When `c` is the first Chern number of `σ` on spherical classes, its Conley–Zehnder index along
-  the discs of a cap class (`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`) is the
-  Conley–Zehnder index `TauCeti.Floer.CappedOrbit.conleyZehnderIndex` of the capped orbit. Gluing
-  `B` to the disc raises it by the degree `2 c₁(B)`
-  (`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_vadd`), as it raises the action by the area of
-  `B`. A capped orbit is determined by its orbit, its action and its index
-  (`TauCeti.Floer.CappedOrbit.eq_iff_action_eq_and_conleyZehnderIndex_eq`).
-* **The grading of a capped orbit.** The integer grading `TauCeti.Floer.CappedOrbit.grading` is the
-  nearest integer to the index. At a nondegenerate orbit it is the index itself
-  (`TauCeti.Floer.CappedOrbit.grading_eq_conleyZehnderIndex`), its parity `(-1) ^ (n + μ)` is the
-  sign of `det (1 - dφ_1)` (`TauCeti.Floer.CappedOrbit.negOnePow_add_grading`), and gluing `B`
-  raises it by `2 c₁(B)` for every orbit (`TauCeti.Floer.CappedOrbit.grading_vadd`). Its
-  normalization at the constant orbits of a small Morse function is in
-  `TauCeti.Geometry.Symplectic.Floer.Cap.ConstantOrbit`.
-* **The sign of the index.** The index is Tau Ceti's coordinate-free Conley–Zehnder index
-  (`TauCeti.SymplecticForm.conleyZehnderIndex`), which reads paths in bases in which the
-  symplectic form has the matrix `J`. In the complex coordinates of `ℂⁿ`, where the grading of
-  capped orbits is written `μ = -CZ`, the index has the opposite sign
-  (`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`). So with the index
-  of this file the grading `μ` is `+CZ`. It has the normalization of the grading: it is
-  `ind_p(F) - n` on the one-periodic orbits of a small multiple of a Morse function `F`
-  (`exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub` in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`). It also has its recapping law: gluing `B` raises it
-  by `2 c₁(B)` and the action by the area of `B`
-  (`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_vadd`, `TauCeti.Floer.CappedOrbit.action_vadd`).
-* **Reflected capped orbits.** For the reflected field `X' t = -X (1 - t)`, the field of the
-  reflected Hamiltonian `H∨ t = -H (1 - t)`, a capped orbit `⟨x, q⟩` of `X` reflects to the capped
-  orbit `TauCeti.Floer.CappedOrbit.reflect` of `X'`: the orbit run backwards, `t ↦ x (1 - t)`
-  (`TauCeti.reflectOrbit`), with the reflected cap class. Its loop is the reversed loop of `x`,
-  based at the same point only up to the periodicity `x 1 = x 0`, so the reflected cap class
-  (`TauCeti.Floer.SphericalCapClass.reflect`) is carried to it by
-  `TauCeti.Floer.SphericalCapClass.congrLoop`. Reflection negates the capped action,
-  `A_{H∨}(reflected x) = -A_H(x)` (`TauCeti.Floer.CappedOrbit.action_reflect`), and, when the
-  suspension of `X` is complete, as on a compact manifold, the Conley–Zehnder index,
-  `CZ(H∨, reflected cap) = -CZ(H, cap)` (`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_reflect`),
-  hence the grading at a nondegenerate orbit (`TauCeti.Floer.CappedOrbit.grading_reflect`). The
-  linearized flow along the reflected orbit is `Φ'(t) = Φ(1 - t) ∘ Φ(1)⁻¹`
-  (`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`). These are the identities of the reflection
-  dictionary between the capped conventions for `H` and for `H∨`, stated on the generators of the
-  capped Floer complex.
+* *The loop of an orbit.* A contractible $`1`-periodic solution $`x` traces the loop
+  {name}`TauCeti.orbitLoop` $`x`, the map $`t \mapsto x(t)`, $`t \in [0, 1]`, based at $`x(0)`. It
+  is null-homotopic relative to its base point ({name}`TauCeti.orbitLoop_homotopic_refl`), so it has
+  raw caps, and when $`X` is $`C^{\infty}` it has a smooth based cap
+  ({forward}`TauCeti.Floer.exists_isSmoothBasedCap_orbitLoop`): the orbit is $`C^{\infty}`
+  ({name}`TauCeti.contMDiff_of_contMDiff_of_forall_hasMFDerivAt_timeDependent`) and every raw cap of
+  a loop with a smooth periodic extension has a smooth representative
+  ({name}`TauCeti.Floer.exists_isSmoothBasedCap_iff`).
+* *Cap classes with the orientation of discs.* The raw caps of a loop are oriented from the loop to
+  their centre, and the torsor {name}`TauCeti.Floer.SphericalCapClass` ω c γ glues a class $`B` at
+  the centre with that orientation, which lowers the capped action by the area of $`B`
+  ({name}`TauCeti.Floer.SphericalCapClass.action_vadd`). Capped Floer theory glues $`B` to the disc
+  oriented from its centre to the loop, which raises the action by the area of $`B` and the grading
+  by $`2 c_1(B)`; this is the convention of the product of class-indexed counts, whose Floer Novikov
+  ring is
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.NovikovRing")}`TauCeti.Floer.NovikovRing`. The
+  cap classes of the orbit $`x` with this orientation are {forward}`TauCeti.Floer.OrbitCapClass` ω c
+  x: the same classes, with $`B +_v q` the recapping $`(-B) +_v q` of
+  {name}`TauCeti.Floer.SphericalCapClass`
+  ({forward}`TauCeti.Floer.OrbitCapClass.toSphericalCapClass_vadd`). They form a torsor under the
+  spherical period group $`\Gamma`.
+* *Capped orbits and their action.* The capped orbits are
+  {forward_lean (ns := TauCeti.Floer)}`TauCeti.Floer.CappedOrbit ω c X = Σ x, OrbitCapClass ω c x`.
+  For a closed $`C^1` two-form
+  $`\sigma` whose integral over spheres is $`\omega` of their Hurewicz classes, and a Hamiltonian
+  $`\operatorname{Ham}`, the capped action {forward}`TauCeti.Floer.CappedOrbit.action` is the capped
+  action of the cap class ({name}`TauCeti.Floer.SphericalCapClass.action`). On the cap class of a
+  smooth based cap $`u` it is the capped action
+  $`\int D^* \sigma + \int_0^1 \operatorname{Ham}(t, x(t))\, dt` of the disc $`D` swept by $`u` from
+  its centre to $`x` ({forward}`TauCeti.Floer.CappedOrbit.action_mk_homotopyClass`), and it obeys
+  the recapping law $`A(B +_v q) = A(q) + \omega(B)`
+  ({forward}`TauCeti.Floer.CappedOrbit.action_vadd`). This is the equivariance
+  $`F\langle x, B +_v q\rangle = F\langle x, q\rangle - (-\operatorname{area})(B)` of a potential
+  for the periods $`-\operatorname{area}` under which the completed combinations of capped orbits,
+  {name (scope := "TauCeti.RingTheory.NovikovModule.Basic")}`TauCeti.NovikovModule` over R for the
+  potential {forward}`TauCeti.Floer.CappedOrbit.action`, are a module over the Floer Novikov ring,
+  free on any choice of reference caps when there are finitely many contractible orbits
+  ({name (scope := "TauCeti.RingTheory.NovikovModule.Basic")}`TauCeti.NovikovModule.basis`), as for
+  a Hamiltonian whose contractible orbits are nondegenerate
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.finite_contractiblePeriodicSolutions_hamiltonianVectorField`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
+* *The Conley–Zehnder index of a capped orbit.* When $`X` is the field of Hamiltonian vector fields
+  of $`\operatorname{Ham}` for a symplectic form $`\sigma`, the linearized flow along the loop of an
+  orbit ({name}`TauCeti.orbitLinearizedFlow`) is a continuous family of linear maps preserving
+  $`\sigma` ({name}`TauCeti.continuous_orbitLinearizedFlow`,
+  {name}`TauCeti.SmoothTwoForm.eval₂_orbitLinearizedFlow`). When $`c` is the first Chern number of
+  $`\sigma` on spherical classes, its Conley–Zehnder index along the discs of a cap class
+  ({name}`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`) is the Conley–Zehnder index
+  {forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex` of the capped orbit. Gluing $`B` to the
+  disc raises it by the degree $`2 c_1(B)`
+  ({forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_vadd`), as it raises the action by the
+  area of $`B`. A capped orbit is determined by its orbit, its action and its index
+  ({forward}`TauCeti.Floer.CappedOrbit.eq_iff_action_eq_and_conleyZehnderIndex_eq`).
+* *The grading of a capped orbit.* The integer grading {forward}`TauCeti.Floer.CappedOrbit.grading`
+  is the nearest integer to the index. At a nondegenerate orbit it is the index itself
+  ({forward}`TauCeti.Floer.CappedOrbit.grading_eq_conleyZehnderIndex`), its parity $`(-1)^{n + \mu}`
+  is the sign of $`\det(1 - d\varphi_1)`
+  ({forward}`TauCeti.Floer.CappedOrbit.negOnePow_add_grading`), and gluing $`B` raises it by
+  $`2 c_1(B)` for every orbit ({forward}`TauCeti.Floer.CappedOrbit.grading_vadd`). Its normalization
+  at the constant orbits of a small Morse function is in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.ConstantOrbit`.
+* *The sign of the index.* The index is Tau Ceti's coordinate-free Conley–Zehnder index
+  ({name}`TauCeti.SymplecticForm.conleyZehnderIndex`), which reads paths in bases in which the
+  symplectic form has the matrix $`J`. In the complex coordinates of $`\mathbb{C}^n`, where the
+  grading of capped orbits is written $`\mu = -\operatorname{CZ}`, the index has the opposite sign
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_eq_card_sub_morseIndex`).
+  So with the index of this file the grading $`\mu` is $`+\operatorname{CZ}`. It has the
+  normalization of the grading: it is $`\operatorname{ind}_p(F) - n` on the one-periodic orbits of a
+  small multiple of a Morse function $`F`
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). It also has its recapping law:
+  gluing $`B` raises it by $`2 c_1(B)` and the action by the area of $`B`
+  ({forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_vadd`,
+  {forward}`TauCeti.Floer.CappedOrbit.action_vadd`).
+* *Reflected capped orbits.* For the reflected field $`X'(t) = -X(1 - t)`, the field of the
+  reflected Hamiltonian $`H\lor t = -H (1 - t)`, a capped orbit $`\langle x, q\rangle` of $`X`
+  reflects to the capped orbit {forward}`TauCeti.Floer.CappedOrbit.reflect` of $`X'`: the orbit run
+  backwards, $`t \mapsto x (1 - t)` ({name}`TauCeti.reflectOrbit`), with the reflected cap class.
+  Its loop is the reversed loop of $`x`, based at the same point only up to the periodicity
+  $`x(1) = x(0)`, so the reflected cap class ({name}`TauCeti.Floer.SphericalCapClass.reflect`) is
+  carried to it by {name}`TauCeti.Floer.SphericalCapClass.congrLoop`. Reflection negates the capped
+  action, $`A_{H\lor}(\operatorname{reflected}(x)) = -A_H(x)`
+  ({forward}`TauCeti.Floer.CappedOrbit.action_reflect`), and, when the suspension of $`X` is
+  complete, as on a compact manifold, the Conley–Zehnder index,
+  $`\operatorname{CZ}(H\lor, \text{reflected cap}) = -\operatorname{CZ}(H, \text{cap})`
+  ({forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_reflect`), hence the grading at a
+  nondegenerate orbit ({forward}`TauCeti.Floer.CappedOrbit.grading_reflect`). The linearized flow
+  along the reflected orbit is $`\Phi'(t) = \Phi(1 - t) \circ \Phi(1)^{-1}`
+  ({name}`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`). These are the identities of the
+  reflection dictionary between the capped conventions for $`H` and for $`H\lor`, stated on the
+  generators of the capped Floer complex.
 
 ## Main definitions
 
-* `TauCeti.Floer.OrbitCapClass`: the cap classes of the orbit, with the orientation of discs.
-* `TauCeti.Floer.CappedOrbit`: the capped contractible orbits.
-* `TauCeti.Floer.CappedOrbit.action`: the capped action of a capped orbit.
-* `TauCeti.Floer.CappedOrbit.conleyZehnderIndex`: the Conley–Zehnder index of a capped orbit.
-* `TauCeti.Floer.CappedOrbit.grading`: the integer grading of a capped orbit.
-* `TauCeti.Floer.CappedOrbit.reflect`: the reflected capped orbit, for the reflected field.
+* {forward}`TauCeti.Floer.OrbitCapClass`: the cap classes of the orbit, with the orientation of
+  discs.
+* {forward}`TauCeti.Floer.CappedOrbit`: the capped contractible orbits.
+* {forward}`TauCeti.Floer.CappedOrbit.action`: the capped action of a capped orbit.
+* {forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex`: the Conley–Zehnder index of a capped
+  orbit.
+* {forward}`TauCeti.Floer.CappedOrbit.grading`: the integer grading of a capped orbit.
+* {forward}`TauCeti.Floer.CappedOrbit.reflect`: the reflected capped orbit, for the reflected field.
 
 ## Main results
 
-* `TauCeti.Floer.exists_isSmoothBasedCap_orbitLoop`: the loop of an orbit of a `C^∞` field has a
-  smooth based cap.
-* `TauCeti.Floer.CappedOrbit.action_vadd`: the recapping law of the capped action.
-* `TauCeti.Floer.CappedOrbit.action_mk_homotopyClass`: the action of the class of a smooth cap is
-  the capped action of its disc.
-* `TauCeti.Floer.CappedOrbit.conleyZehnderIndex_vadd`: the recapping law of the Conley–Zehnder
-  index.
-* `TauCeti.Floer.CappedOrbit.conleyZehnderIndex_mk_homotopyClass`: the index of the class of a
-  smooth cap is the index of the linearized flow along the capped loop.
-* `TauCeti.Floer.CappedOrbit.grading_eq_conleyZehnderIndex`,
-  `TauCeti.Floer.CappedOrbit.grading_vadd`: the grading is the index at a nondegenerate orbit, and
-  its recapping law.
-* `TauCeti.Floer.CappedOrbit.action_reflect`,
-  `TauCeti.Floer.CappedOrbit.conleyZehnderIndex_reflect`,
-  `TauCeti.Floer.CappedOrbit.grading_reflect`: reflection negates the action, the Conley–Zehnder
-  index and, at a nondegenerate orbit, the grading.
-* `TauCeti.Floer.CappedOrbit.reflect_vadd`: reflection turns recapping by `B` into recapping by
-  `-B`.
-* `TauCeti.Floer.CappedOrbit.reflect_reflect`: reflection is an involution, so a bijection between
-  the capped orbits of `X` and of the reflected field.
+* {forward}`TauCeti.Floer.exists_isSmoothBasedCap_orbitLoop`: the loop of an orbit of a
+  $`C^{\infty}` field has a smooth based cap.
+* {forward}`TauCeti.Floer.CappedOrbit.action_vadd`: the recapping law of the capped action.
+* {forward}`TauCeti.Floer.CappedOrbit.action_mk_homotopyClass`: the action of the class of a smooth
+  cap is the capped action of its disc.
+* {forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_vadd`: the recapping law of the
+  Conley–Zehnder index.
+* {forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_mk_homotopyClass`: the index of the class
+  of a smooth cap is the index of the linearized flow along the capped loop.
+* {forward}`TauCeti.Floer.CappedOrbit.grading_eq_conleyZehnderIndex`,
+  {forward}`TauCeti.Floer.CappedOrbit.grading_vadd`: the grading is the index at a nondegenerate
+  orbit, and its recapping law.
+* {forward}`TauCeti.Floer.CappedOrbit.action_reflect`,
+  {forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_reflect`,
+  {forward}`TauCeti.Floer.CappedOrbit.grading_reflect`: reflection negates the action, the
+  Conley–Zehnder index and, at a nondegenerate orbit, the grading.
+* {forward}`TauCeti.Floer.CappedOrbit.reflect_vadd`: reflection turns recapping by $`B` into
+  recapping by $`-B`.
+* {forward}`TauCeti.Floer.CappedOrbit.reflect_reflect`: reflection is an involution, so a bijection
+  between the capped orbits of $`X` and of the reflected field.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, Section 3 (the capped orbits generating the Floer
   complex over the Novikov ring).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Section 12.1 (Floer homology of a closed symplectic manifold).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index of a capped periodic orbit and
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index of a capped periodic orbit and
   its change under recapping).
 -/
 
@@ -166,8 +187,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 instance (x : contractiblePeriodicSolutions X 1) : Nonempty (RawCap (orbitLoop x)) :=
   RawCap.nonempty_iff.2 (orbitLoop_homotopic_refl x)
 
-/-- **Orbits of a smooth field have smooth caps.** If the time-dependent field `X` is `C^∞`, the
-loop of every contractible `1`-periodic solution has a smooth based cap. -/
+/-- *Orbits of a smooth field have smooth caps.* If the time-dependent field {lean}`X` is
+$`C^{\infty}`, the loop of every contractible $`1`-periodic solution has a smooth based cap. -/
 theorem exists_isSmoothBasedCap_orbitLoop [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M] [T2Space M]
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ((⊤ : ℕ∞) : WithTop ℕ∞)
@@ -186,10 +207,11 @@ variable (ω : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.o
   (c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ)
 
-/-- The **cap classes of a contractible orbit** `x`, with the orientation of discs: the cap
-classes `TauCeti.Floer.SphericalCapClass ω c (orbitLoop x)`, on which a class `B` of the period
-group acts by gluing it to the disc oriented from its centre to the orbit, the recapping `(-B) +ᵥ q`
-of `SphericalCapClass` (`TauCeti.Floer.OrbitCapClass.toSphericalCapClass_vadd`). -/
+/-- The *cap classes of a contractible orbit* {lean}`x`, with the orientation of discs: the cap
+classes {lean}`TauCeti.Floer.SphericalCapClass ω c (orbitLoop x)`, on which a class $`B` of the
+period group acts by gluing it to the disc oriented from its centre to the orbit, the recapping
+$`(-B) +_v q` of {name}`SphericalCapClass`
+({forward}`TauCeti.Floer.OrbitCapClass.toSphericalCapClass_vadd`). -/
 def OrbitCapClass (x : contractiblePeriodicSolutions X 1) : Type :=
   SphericalCapClass ω c (orbitLoop x)
 
@@ -215,8 +237,8 @@ variable [PathConnectedSpace M]
 instance : VAdd (SphericalPeriodGroup ω c) (OrbitCapClass ω c x) :=
   ⟨fun B q ↦ toSphericalCapClass.symm ((-B) +ᵥ toSphericalCapClass q)⟩
 
-/-- **Recapping with the orientation of discs.** Gluing `B` to an orbit cap class is gluing `-B`
-to the corresponding cap class of the loop. -/
+/-- *Recapping with the orientation of discs.* Gluing {lean}`B` to an orbit cap class is gluing
+$`-B` to the corresponding cap class of the loop. -/
 @[simp]
 theorem toSphericalCapClass_vadd (B : SphericalPeriodGroup ω c) (q : OrbitCapClass ω c x) :
     toSphericalCapClass (B +ᵥ q) = (-B) +ᵥ toSphericalCapClass q :=
@@ -237,8 +259,9 @@ end OrbitCapClass
 
 /-! ### Capped orbits and their action -/
 
-/-- The **capped contractible `1`-periodic orbits** of `X`: pairs of a contractible orbit and a cap
-class of it, with the orientation of discs. They are the generators of the capped Floer complex. -/
+/-- The *capped contractible $`1`-periodic orbits* of {lean}`X`: pairs of a contractible orbit and a
+cap class of it, with the orientation of discs. They are the generators of the capped Floer complex.
+-/
 abbrev CappedOrbit (X : ℝ → (x : M) → TangentSpace I x) : Type :=
   Σ x : contractiblePeriodicSolutions X 1, OrbitCapClass ω c x
 
@@ -251,24 +274,26 @@ variable {ω c} [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ((⊤ :
   {σ : RoughForm I M ℝ 2} (hσ : IsSmoothForm I 1 σ) (hdσ : mextDeriv σ = 0)
   (hω : ∀ y a, ω (hurewiczIntHom M y 1 a) = sphereIntegralHom y hσ hdσ a) (Ham : ℝ → M → ℝ)
 
-/-- The **capped action** of a capped orbit `⟨x, q⟩`, for a closed `C¹` two-form `σ` whose
-integral over spheres is `ω` of their Hurewicz classes (`hω`) and a time-dependent Hamiltonian
-`Ham`: the capped action `∫ D^* σ + ∫₀¹ Ham(t, x(t)) dt` of the discs `D` of the class `q`
-(`TauCeti.Floer.SphericalCapClass.action`, characterized by
-`TauCeti.Floer.CappedOrbit.action_mk_homotopyClass`). -/
+/-- The *capped action* of a capped orbit $`\langle x, q\rangle`, for a closed $`C^1` two-form
+{lean}`σ` whose integral over spheres is {lean}`ω` of their Hurewicz classes ({lean}`hω`) and a
+time-dependent Hamiltonian {lean}`Ham`: the capped action
+$`\int D^* \sigma + \int_0^1 \operatorname{Ham}(t, x(t))\, dt` of the discs $`D` of the class $`q`
+({name}`TauCeti.Floer.SphericalCapClass.action`, characterized by
+{forward}`TauCeti.Floer.CappedOrbit.action_mk_homotopyClass`). -/
 def action (p : CappedOrbit ω c X) : ℝ :=
   SphericalCapClass.action hσ hdσ (hω (p.1.val 0)) Ham (exists_isSmoothBasedCap_orbitLoop hX p.1)
     (OrbitCapClass.toSphericalCapClass p.2)
 
 /-- The action of a capped orbit is the action of its cap class
-(`TauCeti.Floer.SphericalCapClass.action`). -/
+({name}`TauCeti.Floer.SphericalCapClass.action`). -/
 theorem action_def (p : CappedOrbit ω c X) :
     action hX hσ hdσ hω Ham p = SphericalCapClass.action hσ hdσ (hω (p.1.val 0)) Ham
       (exists_isSmoothBasedCap_orbitLoop hX p.1) (OrbitCapClass.toSphericalCapClass p.2) :=
   (rfl)
 
-/-- **The action of a smooth cap.** On the cap class of a smooth based cap `u` of the orbit `x`,
-the action is the capped action of `x` with the disc swept by `u` from its centre to `x`. -/
+/-- *The action of a smooth cap.* On the cap class of a smooth based cap {lean}`u` of the orbit
+{lean}`x`, the action is the capped action of {lean}`x` with the disc swept by {lean}`u` from its
+centre to {lean}`x`. -/
 theorem action_mk_homotopyClass {x : contractiblePeriodicSolutions X 1} {u : ℝ × ℝ → M}
     (hu : IsSmoothBasedCap I (orbitLoop x) u) :
     action hX hσ hdσ hω Ham
@@ -277,7 +302,7 @@ theorem action_mk_homotopyClass {x : contractiblePeriodicSolutions X 1} {u : ℝ
   rw [action_def, Equiv.apply_symm_apply, SphericalCapClass.action_mk,
     ← RawCap.action_homotopyClass hσ hdσ Ham hu]
 
-/-- **Two capped orbits of the same orbit differ by a class of the period group**, and their
+/-- *Two capped orbits of the same orbit differ by a class of the period group*, and their
 actions by its area. -/
 theorem action_sub_action (x : contractiblePeriodicSolutions X 1) (q' q : OrbitCapClass ω c x) :
     action hX hσ hdσ hω Ham ⟨x, q'⟩ - action hX hσ hdσ hω Ham ⟨x, q⟩ =
@@ -286,10 +311,13 @@ theorem action_sub_action (x : contractiblePeriodicSolutions X 1) (q' q : OrbitC
 
 variable [PathConnectedSpace M]
 
-/-- **The recapping law.** Gluing a class `B` of the period group to the disc of a capped orbit
-raises its action by the area of `B`. In the form taken by the completed combinations
-`TauCeti.NovikovModule` over the Floer Novikov ring `TauCeti.Floer.NovikovRing`, whose periods are
-minus the area, this reads `F ⟨x, B +ᵥ q⟩ = F ⟨x, q⟩ - (-area) B`. -/
+/-- *The recapping law.* Gluing a class {lean}`B` of the period group to the disc of a capped orbit
+raises its action by the area of {lean}`B`. In the form taken by the completed combinations
+{name (scope := "TauCeti.RingTheory.NovikovModule.Basic")}`TauCeti.NovikovModule` over the Floer
+Novikov ring
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.NovikovRing")}`TauCeti.Floer.NovikovRing`, whose
+periods are minus the area, this reads
+$`F\langle x, B +_v q\rangle = F\langle x, q\rangle - (-\operatorname{area})(B)`. -/
 @[simp]
 theorem action_vadd (x : contractiblePeriodicSolutions X 1) (B : SphericalPeriodGroup ω c)
     (q : OrbitCapClass ω c x) :
@@ -312,14 +340,15 @@ variable {ω c} [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ((⊤ :
   (hXH : ∀ t, σ.IsHamiltonianVectorField (Ham t) (X t)) (hHam : ∀ t, ContMDiff I 𝓘(ℝ) 2 (Ham t))
   (hc : ∀ y a, c (hurewiczIntHom M y 1 a) = hσ.isNondegenerate.firstChernHom y a)
 
-/-- The **Conley–Zehnder index of a capped orbit** `⟨x, q⟩` of the Hamiltonian vector fields `X t`
-of `Ham t` for a symplectic form `σ`, when `c` is the first Chern number of `σ` on spherical
-classes (`hc`): the Conley–Zehnder index (`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`)
-of the linearized flow along the loop of `x` (`TauCeti.orbitLinearizedFlow`), read in a symplectic
-frame that extends over the discs of the class `q`. It is characterized on the class of a smooth
-cap by `TauCeti.Floer.CappedOrbit.conleyZehnderIndex_mk_homotopyClass`. It is read in bases in
-which `σ` has the matrix `J`, the opposite sign to the index in the complex coordinates of `ℂⁿ`, so
-it is the grading `μ` itself rather than `-μ`. -/
+/-- The *Conley–Zehnder index of a capped orbit* $`\langle x, q\rangle` of the Hamiltonian vector
+fields $`X(t)` of $`\operatorname{Ham}(t)` for a symplectic form {lean}`σ`, when {lean}`c` is the
+first Chern number of {lean}`σ` on spherical classes ({lean}`hc`): the Conley–Zehnder index
+({name}`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`) of the linearized flow along the loop
+of $`x` ({name}`TauCeti.orbitLinearizedFlow`), read in a symplectic frame that extends over the
+discs of the class $`q`. It is characterized on the class of a smooth cap by
+{forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_mk_homotopyClass`. It is read in bases in
+which {lean}`σ` has the matrix $`J`, the opposite sign to the index in the complex coordinates of
+$`\mathbb{C}^n`, so it is the grading $`\mu` itself rather than $`-\mu`. -/
 def conleyZehnderIndex (p : CappedOrbit ω c X) : ℝ :=
   SphericalCapClass.conleyZehnderIndex hσ.isNondegenerate (hc (p.1.val 0))
     (exists_isSmoothBasedCap_orbitLoop hX p.1)
@@ -328,7 +357,7 @@ def conleyZehnderIndex (p : CappedOrbit ω c X) : ℝ :=
     (OrbitCapClass.toSphericalCapClass p.2)
 
 /-- The Conley–Zehnder index of a capped orbit is the index of its cap class
-(`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`). -/
+({name}`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`). -/
 theorem conleyZehnderIndex_def (p : CappedOrbit ω c X) :
     conleyZehnderIndex hX hσ hXH hHam hc p =
       SphericalCapClass.conleyZehnderIndex hσ.isNondegenerate (hc (p.1.val 0))
@@ -338,9 +367,9 @@ theorem conleyZehnderIndex_def (p : CappedOrbit ω c X) :
         (OrbitCapClass.toSphericalCapClass p.2) :=
   (rfl)
 
-/-- **The index of a smooth cap.** On the cap class of a smooth based cap `u` of the orbit `x`,
-the Conley–Zehnder index is the index of the linearized flow along the capped loop `(x, u)`
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`). -/
+/-- *The index of a smooth cap.* On the cap class of a smooth based cap {lean}`u` of the orbit
+{lean}`x`, the Conley–Zehnder index is the index of the linearized flow along the capped loop
+$`(x, u)` ({name}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`). -/
 theorem conleyZehnderIndex_mk_homotopyClass {x : contractiblePeriodicSolutions X 1}
     {u : ℝ × ℝ → M} (hu : IsSmoothBasedCap I (orbitLoop x) u) :
     conleyZehnderIndex hX hσ hXH hHam hc
@@ -351,8 +380,8 @@ theorem conleyZehnderIndex_mk_homotopyClass {x : contractiblePeriodicSolutions X
   rw [conleyZehnderIndex_def, Equiv.apply_symm_apply, SphericalCapClass.conleyZehnderIndex_mk,
     RawCap.conleyZehnderIndex_homotopyClass]
 
-/-- **Two capped orbits of the same orbit differ by a class of the period group**, and their
-Conley–Zehnder indices by its degree `2 c₁`. -/
+/-- *Two capped orbits of the same orbit differ by a class of the period group*, and their
+Conley–Zehnder indices by its degree $`2 c_1`. -/
 theorem conleyZehnderIndex_sub_conleyZehnderIndex (x : contractiblePeriodicSolutions X 1)
     (q' q : OrbitCapClass ω c x) :
     conleyZehnderIndex hX hσ hXH hHam hc ⟨x, q'⟩ - conleyZehnderIndex hX hσ hXH hHam hc ⟨x, q⟩ =
@@ -361,10 +390,10 @@ theorem conleyZehnderIndex_sub_conleyZehnderIndex (x : contractiblePeriodicSolut
     SphericalCapClass.conleyZehnderIndex_sub_conleyZehnderIndex, OrbitCapClass.vsub_def, map_neg,
     Int.cast_neg]
 
-/-- **A capped orbit is determined by its action and its Conley–Zehnder index.** For a closed `C¹`
-two-form `α` whose integral over every sphere is the value of `ω` on its Hurewicz class, for
-instance `σ` itself when `ω` is its area, two capped orbits of the same orbit are equal exactly
-when they have the same capped action and the same Conley–Zehnder index. -/
+/-- *A capped orbit is determined by its action and its Conley–Zehnder index.* For a closed $`C^1`
+two-form {lean}`α` whose integral over every sphere is the value of {lean}`ω` on its Hurewicz class,
+for instance {lean}`σ` itself when {lean}`ω` is its area, two capped orbits of the same orbit are
+equal exactly when they have the same capped action and the same Conley–Zehnder index. -/
 theorem eq_iff_action_eq_and_conleyZehnderIndex_eq [CompactSpace M]
     {α : RoughForm I M ℝ 2} (hα : IsSmoothForm I 1 α) (hdα : mextDeriv α = 0)
     (hω : ∀ y a, ω (hurewiczIntHom M y 1 a) = sphereIntegralHom y hα hdα a)
@@ -375,10 +404,10 @@ theorem eq_iff_action_eq_and_conleyZehnderIndex_eq [CompactSpace M]
   rw [action_def, action_def, conleyZehnderIndex_def, conleyZehnderIndex_def,
     ← SphericalCapClass.eq_iff_action_eq_and_conleyZehnderIndex_eq, Equiv.apply_eq_iff_eq]
 
-/-- The **grading** of a capped orbit: the nearest integer to its Conley–Zehnder index
-(`TauCeti.Floer.SphericalCapClass.grading` of its cap class). At a nondegenerate orbit it is the
-index itself (`TauCeti.Floer.CappedOrbit.grading_eq_conleyZehnderIndex`); it is the grading `μ` of
-the generators of the capped Floer complex. -/
+/-- The *grading* of a capped orbit: the nearest integer to its Conley–Zehnder index
+({name}`TauCeti.Floer.SphericalCapClass.grading` of its cap class). At a nondegenerate orbit it is
+the index itself ({forward}`TauCeti.Floer.CappedOrbit.grading_eq_conleyZehnderIndex`); it is the
+grading $`\mu` of the generators of the capped Floer complex. -/
 def grading (p : CappedOrbit ω c X) : ℤ :=
   SphericalCapClass.grading hσ.isNondegenerate (hc (p.1.val 0))
     (exists_isSmoothBasedCap_orbitLoop hX p.1)
@@ -387,7 +416,7 @@ def grading (p : CappedOrbit ω c X) : ℤ :=
     (OrbitCapClass.toSphericalCapClass p.2)
 
 /-- The grading of a capped orbit is the grading of its cap class
-(`TauCeti.Floer.SphericalCapClass.grading`). -/
+({name}`TauCeti.Floer.SphericalCapClass.grading`). -/
 theorem grading_def (p : CappedOrbit ω c X) :
     grading hX hσ hXH hHam hc p =
       SphericalCapClass.grading hσ.isNondegenerate (hc (p.1.val 0))
@@ -402,19 +431,20 @@ theorem grading_eq_round (p : CappedOrbit ω c X) :
     grading hX hσ hXH hHam hc p = round (conleyZehnderIndex hX hσ hXH hHam hc p) :=
   SphericalCapClass.grading_def _ _ _ _ _ _
 
-/-- **At a nondegenerate orbit the grading is the Conley–Zehnder index.** If `x 0` is a
-nondegenerate fixed point of the return map `φ_{0,1}` of the flow, the grading of every capped
-orbit `⟨x, q⟩` is its Conley–Zehnder index. -/
+/-- *At a nondegenerate orbit the grading is the Conley–Zehnder index.* If $`x(0)` is a
+nondegenerate fixed point of the return map $`\varphi_{0,1}` of the flow, the grading of every
+capped orbit $`\langle x, q\rangle` is its Conley–Zehnder index. -/
 theorem grading_eq_conleyZehnderIndex (p : CappedOrbit ω c X)
     (hp : IsNondegenerateFixedPt I (timeDependentFlowOf X 0 1) (p.1.val 0)) :
     (grading hX hσ hXH hHam hc p : ℝ) = conleyZehnderIndex hX hσ hXH hHam hc p :=
   SphericalCapClass.grading_eq _ _ _ _ _ (orbitLinearizedFlow_zero _ p.1)
     ((isNondegenerateFixedPt_iff_orbitLinearizedFlow (hX.of_le (by simp)) p.1).1 hp) _
 
-/-- **The parity of the grading.** If the differential of the return map `φ_{0,1}` at `x 0` is an
-endomorphism `P` of `T_(x 0) M` without the eigenvalue `1`, then `(-1) ^ (n + μ) = sign det (1 - P)`
-for the grading `μ` of every capped orbit `⟨x, q⟩`, where `2 n` is the dimension of `M`. So the
-parity of `n + μ` depends only on the orbit. -/
+/-- *The parity of the grading.* If the differential of the return map $`\varphi_{0,1}` at $`x(0)`
+is an endomorphism {lean}`P` of $`T_{x 0} M` without the eigenvalue $`1`, then
+$`(-1)^{n + \mu} = \operatorname{sign} \det(1 - P)` for the grading $`\mu` of every capped orbit
+$`\langle x, q\rangle`, where $`2n` is the dimension of {lean}`M`. So the parity of $`n + \mu`
+depends only on the orbit. -/
 theorem negOnePow_add_grading (p : CappedOrbit ω c X)
     {P : TangentSpace I (p.1.val 0) →ₗ[ℝ] TangentSpace I (p.1.val 0)}
     (hP : ∀ v, mfderiv I I (timeDependentFlowOf X 0 1) (p.1.val 0) v = P v)
@@ -424,8 +454,8 @@ theorem negOnePow_add_grading (p : CappedOrbit ω c X)
   SphericalCapClass.negOnePow_add_grading _ _ _ _ _ (orbitLinearizedFlow_zero _ p.1)
     (fun v ↦ (orbitLinearizedFlow_apply _ p.1 1 v).trans (hP v)) hPdet _
 
-/-- **Two capped orbits of the same orbit differ by a class of the period group**, and their
-gradings by its degree `2 c₁`. -/
+/-- *Two capped orbits of the same orbit differ by a class of the period group*, and their
+gradings by its degree $`2 c_1`. -/
 theorem grading_sub_grading (x : contractiblePeriodicSolutions X 1)
     (q' q : OrbitCapClass ω c x) :
     grading hX hσ hXH hHam hc ⟨x, q'⟩ - grading hX hσ hXH hHam hc ⟨x, q⟩ =
@@ -433,10 +463,10 @@ theorem grading_sub_grading (x : contractiblePeriodicSolutions X 1)
   rw [grading_def, grading_def, SphericalCapClass.grading_sub_grading, OrbitCapClass.vsub_def,
     map_neg]
 
-/-- **A capped orbit is determined by its action and its grading.** For a closed `C¹` two-form `α`
-whose integral over every sphere is the value of `ω` on its Hurewicz class, for instance `σ` itself
-when `ω` is its area, two capped orbits of the same orbit are equal exactly when they have the same
-capped action and the same grading. -/
+/-- *A capped orbit is determined by its action and its grading.* For a closed $`C^1` two-form
+{lean}`α` whose integral over every sphere is the value of {lean}`ω` on its Hurewicz class, for
+instance {lean}`σ` itself when {lean}`ω` is its area, two capped orbits of the same orbit are equal
+exactly when they have the same capped action and the same grading. -/
 theorem eq_iff_action_eq_and_grading_eq [CompactSpace M]
     {α : RoughForm I M ℝ 2} (hα : IsSmoothForm I 1 α) (hdα : mextDeriv α = 0)
     (hω : ∀ y a, ω (hurewiczIntHom M y 1 a) = sphereIntegralHom y hα hdα a)
@@ -448,9 +478,9 @@ theorem eq_iff_action_eq_and_grading_eq [CompactSpace M]
 
 variable [PathConnectedSpace M]
 
-/-- **The recapping law.** Gluing a class `B` of the period group to the disc of a capped orbit
-raises its Conley–Zehnder index by the degree `2 c₁(B)` of `B`, as it raises its action by the area
-of `B` (`TauCeti.Floer.CappedOrbit.action_vadd`). -/
+/-- *The recapping law.* Gluing a class {lean}`B` of the period group to the disc of a capped orbit
+raises its Conley–Zehnder index by the degree $`2 c_1(B)` of {lean}`B`, as it raises its action by
+the area of {lean}`B` ({name}`TauCeti.Floer.CappedOrbit.action_vadd`). -/
 @[simp]
 theorem conleyZehnderIndex_vadd (x : contractiblePeriodicSolutions X 1)
     (B : SphericalPeriodGroup ω c) (q : OrbitCapClass ω c x) :
@@ -459,9 +489,9 @@ theorem conleyZehnderIndex_vadd (x : contractiblePeriodicSolutions X 1)
   rw [conleyZehnderIndex_def, conleyZehnderIndex_def, OrbitCapClass.toSphericalCapClass_vadd,
     SphericalCapClass.conleyZehnderIndex_vadd, map_neg, Int.cast_neg, neg_neg, add_comm]
 
-/-- **The recapping law of the grading.** Gluing a class `B` of the period group to the disc of a
-capped orbit raises its grading by the degree `2 c₁(B)` of `B`, as it raises its action by the area
-of `B` (`TauCeti.Floer.CappedOrbit.action_vadd`). -/
+/-- *The recapping law of the grading.* Gluing a class {lean}`B` of the period group to the disc of
+a capped orbit raises its grading by the degree $`2 c_1(B)` of {lean}`B`, as it raises its action by
+the area of {lean}`B` ({name}`TauCeti.Floer.CappedOrbit.action_vadd`). -/
 @[simp]
 theorem grading_vadd (x : contractiblePeriodicSolutions X 1) (B : SphericalPeriodGroup ω c)
     (q : OrbitCapClass ω c x) :
@@ -478,13 +508,14 @@ namespace CappedOrbit
 
 variable {ω c} {X' : ℝ → (x : M) → TangentSpace I x} (hX'X : ∀ t y, X' t y = -X (1 - t) y)
 
-/-- The **reflected capped orbit** of a capped orbit `⟨x, q⟩` of `X`, for the reflected field
-`X' t = -X (1 - t)`: the reflected orbit `t ↦ x (1 - t)` (`TauCeti.reflectOrbit`) with the
-reflected cap class (`TauCeti.Floer.SphericalCapClass.reflect`), read as a cap class of the loop
-of the reflected orbit (`TauCeti.Floer.SphericalCapClass.congrLoop`). For the Hamiltonian vector
-fields of `H`, `X'` is the field of the reflected Hamiltonian `H∨ t = -H (1 - t)`, and reflection
-reverses the action (`TauCeti.Floer.CappedOrbit.action_reflect`) and the Conley–Zehnder index
-(`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_reflect`). -/
+/-- The *reflected capped orbit* of a capped orbit $`\langle x, q\rangle` of {lean}`X`, for the
+reflected field $`X'(t) = -X(1 - t)`: the reflected orbit $`t \mapsto x (1 - t)`
+({name}`TauCeti.reflectOrbit`) with the reflected cap class
+({name}`TauCeti.Floer.SphericalCapClass.reflect`), read as a cap class of the loop of the reflected
+orbit ({name}`TauCeti.Floer.SphericalCapClass.congrLoop`). For the Hamiltonian vector fields of
+{lean}`H`, {lean}`X'` is the field of the reflected Hamiltonian $`H\lor t = -H (1 - t)`, and
+reflection reverses the action ({forward}`TauCeti.Floer.CappedOrbit.action_reflect`) and the
+Conley–Zehnder index ({forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_reflect`). -/
 def reflect (p : CappedOrbit ω c X) : CappedOrbit ω c X' :=
   ⟨reflectOrbit hX'X p.1, OrbitCapClass.toSphericalCapClass.symm
     (SphericalCapClass.congrLoop (reflectOrbit_apply_zero hX'X p.1).symm
@@ -505,9 +536,10 @@ theorem reflect_def (p : CappedOrbit ω c X) :
         (SphericalCapClass.reflect (OrbitCapClass.toSphericalCapClass p.2)))⟩ :=
   (rfl)
 
-/-- **Reflection reverses recapping of capped orbits.** Reflecting the capped orbit `⟨x, B +ᵥ q⟩`
-gives the reflected capped orbit of `⟨x, q⟩`, whose orbit is the reflected orbit
-(`TauCeti.Floer.CappedOrbit.reflect_fst`), recapped by `-B`. -/
+/-- *Reflection reverses recapping of capped orbits.* Reflecting the capped orbit
+{lean}`(⟨x, B +ᵥ q⟩ : CappedOrbit ω c X)` gives the reflected capped orbit of
+$`\langle x, q\rangle`, whose orbit is the reflected orbit
+({name}`TauCeti.Floer.CappedOrbit.reflect_fst`), recapped by $`-B`. -/
 @[simp]
 theorem reflect_vadd [PathConnectedSpace M] (x : contractiblePeriodicSolutions X 1)
     (B : SphericalPeriodGroup ω c) (q : OrbitCapClass ω c x) :
@@ -517,10 +549,10 @@ theorem reflect_vadd [PathConnectedSpace M] (x : contractiblePeriodicSolutions X
   simp only [Equiv.apply_symm_apply, OrbitCapClass.toSphericalCapClass_vadd,
     SphericalCapClass.reflect_vadd, SphericalCapClass.congrLoop_vadd, neg_neg]
 
-/-- **Reflecting capped orbits is an involution.** Reflecting the reflected capped orbit, a capped
-orbit of `X'`, gives back the capped orbit; the field reflected from `X'` is `X` again
-(`TauCeti.reflectOrbit_reflectOrbit`). So reflection is a bijection between the generators of the
-capped complexes of `X` and of `X'`. -/
+/-- *Reflecting capped orbits is an involution.* Reflecting the reflected capped orbit, a capped
+orbit of {lean}`X'`, gives back the capped orbit; the field reflected from {lean}`X'` is {lean}`X`
+again ({name}`TauCeti.reflectOrbit_reflectOrbit`). So reflection is a bijection between the
+generators of the capped complexes of {lean}`X` and of {lean}`X'`. -/
 @[simp]
 theorem reflect_reflect (p : CappedOrbit ω c X) :
     reflect (X' := X) (fun t y ↦ by rw [hX'X, sub_sub_cancel, neg_neg]) (reflect hX'X p) = p := by
@@ -548,9 +580,9 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ((⊤ : ℕ∞
   {σ : RoughForm I M ℝ 2} (hσ : IsSmoothForm I 1 σ) (hdσ : mextDeriv σ = 0)
   (hω : ∀ y a, ω (hurewiczIntHom M y 1 a) = sphereIntegralHom y hσ hdσ a)
 
-/-- **The action of the reflected capped orbit.** For the reflected Hamiltonian
-`Ham' t = -Ham (1 - t)`, the capped action of the reflected capped orbit is minus the capped action
-of the capped orbit: `A_{H∨}(reflected x) = -A_H(x)`. -/
+/-- *The action of the reflected capped orbit.* For the reflected Hamiltonian
+{lean}`∀ t, Ham' t = -Ham (1 - t)`, the capped action of the reflected capped orbit is minus the
+capped action of the capped orbit: $`A_{H\lor}(\operatorname{reflected}(x)) = -A_H(x)`. -/
 theorem action_reflect {Ham Ham' : ℝ → M → ℝ} (hHam' : ∀ t y, Ham' t y = -Ham (1 - t) y)
     (p : CappedOrbit ω c X) :
     action hX' hσ hdσ hω Ham' (reflect hX'X p) = -action hX hσ hdσ hω Ham p := by
@@ -576,11 +608,12 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ((⊤ : ℕ∞
   (hHam' : ∀ t, ContMDiff I 𝓘(ℝ) 2 (Ham' t))
   (hc : ∀ y a, c (hurewiczIntHom M y 1 a) = hσ.isNondegenerate.firstChernHom y a)
 
-/-- **The Conley–Zehnder index of the reflected capped orbit.** If the suspension of `X` is
+/-- *The Conley–Zehnder index of the reflected capped orbit.* If the suspension of {lean}`X` is
 complete, as on a compact manifold, the Conley–Zehnder index of the reflected capped orbit, for the
-reflected field `X' t = -X (1 - t)`, is minus the index of the capped orbit:
-`CZ(H∨, reflected cap) = -CZ(H, cap)`. The linearized flow along the reflected orbit is
-`Φ'(t) = Φ(1 - t) ∘ Φ(1)⁻¹` (`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`). -/
+reflected field $`X'(t) = -X(1 - t)`, is minus the index of the capped orbit:
+$`\operatorname{CZ}(H\lor, \text{reflected cap}) = -\operatorname{CZ}(H, \text{cap})`. The
+linearized flow along the reflected orbit is $`\Phi'(t) = \Phi(1 - t) \circ \Phi(1)^{-1}`
+({name}`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`). -/
 theorem conleyZehnderIndex_reflect
     (hcomplete : IsCompleteVectorField (timeDependentSuspensionField X)) (p : CappedOrbit ω c X) :
     conleyZehnderIndex hX' hσ hXH' hHam' hc (reflect hX'X p) =
@@ -591,9 +624,9 @@ theorem conleyZehnderIndex_reflect
     (orbitLinearizedFlow_reflectOrbit_apply (hX.of_le (by simp)) hcomplete (hX'.of_le (by simp))
       hX'X p.1) _
 
-/-- **The grading of the reflected capped orbit.** At a nondegenerate orbit, if the suspension of
-`X` is complete, the grading of the reflected capped orbit is minus the grading of the capped
-orbit: `μ_{H∨}(reflected cap) = -μ_H(cap)`. -/
+/-- *The grading of the reflected capped orbit.* At a nondegenerate orbit, if the suspension of
+{lean}`X` is complete, the grading of the reflected capped orbit is minus the grading of the capped
+orbit: $`\mu_{H\lor}(\text{reflected cap}) = -\mu_H(\text{cap})`. -/
 theorem grading_reflect
     (hcomplete : IsCompleteVectorField (timeDependentSuspensionField X)) (p : CappedOrbit ω c X)
     (hp : IsNondegenerateFixedPt I (timeDependentFlowOf X 0 1) (p.1.val 0)) :

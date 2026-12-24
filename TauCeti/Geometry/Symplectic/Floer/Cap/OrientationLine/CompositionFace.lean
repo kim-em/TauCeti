@@ -7,61 +7,72 @@ module
 
 public import TauCeti.Algebra.Homology.LinearHomComplex.StableSplitting
 public import TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.PlaneReadout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition face of a positive and a negative plane through the Morse complex
 
-The comparison between the Floer complex `CF` of a closed symplectic manifold of dimension `2n` and
-its Morse complex `M` composes the positive-plane map `G : CF ⟶ M` with the negative-plane map
-`F : M ⟶ CF`. In the one-parameter family of plane pairs joined by a gradient segment of length
-`L`, the end `L = 0` is the nodal map `𝒩`, and the end `L → ∞` is the composite `FG`: the segment
-breaks at a critical point `q`, leaving a positive plane from the orbit `x` to `q` and a negative
-plane from `q` to the orbit `y`. This file computes the orientation readout of that broken end, on
-the orientation lines alone.
+The comparison between the Floer complex $`\mathit{CF}` of a closed symplectic manifold of dimension
+$`2n` and its Morse complex $`M` composes the positive-plane map
+$`G : \mathit{CF} \longrightarrow M` with the negative-plane map
+$`F : M \longrightarrow \mathit{CF}`. In the one-parameter family of plane pairs joined by a
+gradient segment of length $`L`, the end $`L = 0` is the nodal map $`\mathcal{N}`, and the end
+$`L \to \infty` is the composite $`FG`: the segment breaks at a critical point $`q`, leaving a
+positive plane from the orbit $`x` to $`q` and a negative plane from $`q` to the orbit $`y`. This
+file computes the orientation readout of that broken end, on the orientation lines alone.
 
-Let `o` and `o'` be the orientation lines of the orbits `x` and `y`, `λ` a line paired with `λ'`
-into the complex orientation line `V` of the tangent space at the node, a line of even degree `2n`,
-`U` the oriented Morse complex and `S = U∨ ⊗ V` its stable complex. The kernels of the two planes
-and of the family are those of `TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.PlaneReadout`
-and `TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.NodalReadout`:
+Let $`o` and $`o'` be the orientation lines of the orbits $`x` and $`y`, $`\lambda` a line paired
+with $`\lambda'` into the complex orientation line $`V` of the tangent space at the node, a line of
+even degree $`2n`, $`U` the oriented Morse complex and $`S = U\lor \otimes V` its stable complex.
+The kernels of the two planes and of the family are those of
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.PlaneReadout` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.NodalReadout`:
 
-* the positive plane, `E_G = (o ⊗ λ) ⊗ (S ⊗ V∨)`, read as an operator `o ⟶ m` into the shifted
-  Morse complex `m = U ⊗ λ∨` (`TauCeti.Floer.positivePlaneOperator`);
-* the negative plane, `E_F = U ⊗ (λ' ⊗ o'∨) ⊗ V∨`, read as an operator `m ⟶ o'`
-  (`TauCeti.Floer.negativePlaneOperator`);
-* the family, with the nodal kernel `C⁺ ⊗ C⁻ ⊗ V∨`, `C⁺ = o ⊗ λ` and `C⁻ = λ' ⊗ o'∨`, read as an
-  operator `o ⟶ o'` through the negative-plane readout with input `C⁺` and the positive
-  identification `o ≅ (o ⊗ λ) ⊗ λ∨` given by the coevaluation of `λ`.
+* the positive plane, $`E_G = (o \otimes \lambda) \otimes (S \otimes V\lor)`, read as an operator
+  $`o \longrightarrow m` into the shifted Morse complex $`m = U \otimes \lambda\lor`
+  ({name}`TauCeti.Floer.positivePlaneOperator`);
+* the negative plane, $`E_F = U \otimes (\lambda' \otimes o'\lor) \otimes V\lor`, read as an
+  operator $`m \longrightarrow o'` ({name}`TauCeti.Floer.negativePlaneOperator`);
+* the family, with the nodal kernel $`C^+ \otimes C^- \otimes V\lor`, $`C^+ = o \otimes \lambda` and
+  $`C^- = \lambda' \otimes o'\lor`, read as an operator $`o \longrightarrow o'` through the
+  negative-plane readout with input $`C^+` and the positive identification
+  $`o \cong (o \otimes \lambda) \otimes \lambda\lor` given by the coevaluation of $`\lambda`.
 
-At the broken end the gradient segment becomes the negative-gradient graph through `q`, oriented by
-its first projection, so its orientation line is `V`; it meets the two planes in two matching
-constraints instead of the single one at the node. Its orientation line is split into the stable
-and the unstable parts at `q` by the stable/unstable splitting `χ_M : V ⟶ S ⊗ U`. The
-**composition-face functional** (`TauCeti.Floer.fgCompositionFunctional`) inserts the coevaluation
-of `V` split by `χ_M`, the split coevaluation `R[0] ⟶ (S ⊗ V∨) ⊗ U`
-(`TauCeti.linearHomComplexSplitCoevaluation`), between `C⁺` and `C⁻ ⊗ V∨`, and applies the count
-functionals of the two planes: the new constraint `V∨` goes to the positive plane, the nodal one to
-the negative plane.
+At the broken end the gradient segment becomes the negative-gradient graph through $`q`, oriented by
+its first projection, so its orientation line is $`V`; it meets the two planes in two matching
+constraints instead of the single one at the node. Its orientation line is split into the stable and
+the unstable parts at $`q` by the stable/unstable splitting
+$`\chi_M : V \longrightarrow S \otimes U`. The *composition-face functional*
+({forward}`TauCeti.Floer.fgCompositionFunctional`) inserts the coevaluation of $`V` split by
+$`\chi_M`, the split coevaluation $`R[0] \longrightarrow (S \otimes V\lor) \otimes U`
+({name}`TauCeti.linearHomComplexSplitCoevaluation`), between $`C^+` and $`C^- \otimes V\lor`, and
+applies the count functionals of the two planes: the new constraint $`V\lor` goes to the positive
+plane, the nodal one to the negative plane.
 
-**The composition face.** Read through the family readout, the composition-face functional is
-`(-1)^n` times the composite of the plane operators
-(`TauCeti.Floer.rightUnitor_inv_comp_negativePlaneOperator_fgCompositionFunctional`), for `λ` of
-degree `n`. With the fixed factor `(-1)^n` of the family readout, the face is the positive
-composite `F ∘ G`, just as the nodal end, read with the same factor, is the identity on the
-stationary fibre
-(`rightUnitor_inv_comp_negativePlaneOperator_stationaryNodalFunctional_of_line`, in the namespace
-`TauCeti.Floer`).
+*The composition face.* Read through the family readout, the composition-face functional is
+$`(-1)^n` times the composite of the plane operators
+({forward}`TauCeti.Floer.rightUnitor_inv_comp_negativePlaneOperator_fgCompositionFunctional`), for
+$`\lambda` of degree $`n`. With the fixed factor $`(-1)^n` of the family readout, the face is the
+positive composite $`F \circ G`, just as the nodal end, read with the same factor, is the identity
+on the stationary fibre
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.NodalReadout")}`TauCeti.Floer.rightUnitor_inv_comp_negativePlaneOperator_stationaryNodalFunctional_of_line`,
+in the namespace TauCeti.Floer).
 
-The proof reads the split coevaluation as the coevaluation of an exact pairing of `S ⊗ V∨` with
-`U`: contracting `V ⊗ V∨` gives the coevaluation of the braided pairing `(U∨, U)`
-(`TauCeti.linearHomComplexSplitCoevaluation_comp_whiskerRight`). So the functional is a sewing
-(`CategoryTheory.ExactPairing.sewing`), and writing the positive-plane functional as an operator
-`T : o ⊗ λ ⟶ U` followed by the evaluation of that pairing makes it `T` followed by the
-negative-plane functional. It remains to read the positive-plane operator of such a functional: it
-is `(-1)^n` times `T` precomposed with the coevaluation of `λ`
-(`TauCeti.Floer.positivePlaneOperator_whiskerRight_comp`, in
-`TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.PlaneReadout`), the sign `(-1)^n` coming
-from the positive bidual map `b_λ = (-1)^n j` and the rest from the zigzag identity of `λ`.
+The proof reads the split coevaluation as the coevaluation of an exact pairing of $`S \otimes V\lor`
+with $`U`: contracting $`V \otimes V\lor` gives the coevaluation of the braided pairing
+$`(U\lor, U)` ({name}`TauCeti.linearHomComplexSplitCoevaluation_comp_whiskerRight`). So the
+functional is a sewing
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Sewing")}`CategoryTheory.ExactPairing.sewing`),
+and writing the positive-plane functional as an operator $`T : o \otimes \lambda \longrightarrow U`
+followed by the evaluation of that pairing makes it $`T` followed by the negative-plane functional.
+It remains to read the positive-plane operator of such a functional: it is $`(-1)^n` times $`T`
+precomposed with the coevaluation of $`\lambda`
+({name}`TauCeti.Floer.positivePlaneOperator_whiskerRight_comp`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.PlaneReadout`), the sign $`(-1)^n`
+coming from the positive bidual map $`b_\lambda = (-1)^n j` and the rest from the zigzag identity of
+$`\lambda`.
 
 These are identities between the orientation lines alone. Realizing them on the determinant lines
 of the actual Fredholm operators at the broken end, through the gluing of the planes, is a separate
@@ -69,21 +80,22 @@ matter, not treated here.
 
 ## Main definitions
 
-* `TauCeti.Floer.fgCompositionFunctional`: the functional on the nodal kernel of the broken end of
-  the family, glued from the count functionals of a positive and a negative plane.
+* {forward}`TauCeti.Floer.fgCompositionFunctional`: the functional on the nodal kernel of the broken
+  end of the family, glued from the count functionals of a positive and a negative plane.
 
 ## Main results
 
-* `TauCeti.Floer.rightUnitor_inv_comp_negativePlaneOperator_fgCompositionFunctional`: the readout of
-  the composition-face functional is `(-1)^n` times the composite of the plane operators.
+* {forward}`TauCeti.Floer.rightUnitor_inv_comp_negativePlaneOperator_fgCompositionFunctional`: the
+  readout of the composition-face functional is $`(-1)^n` times the composite of the plane
+  operators.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
   cohomology*, Publ. Newton Inst. 8 (1996), on the PSS maps and their composites.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   AMS Colloquium Publications 52, 2012, on the determinant lines of Fredholm operators.
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Section 2.10, on exact pairings and their zigzag identities.
 -/
 
@@ -102,10 +114,13 @@ section Composition
 variable {L L' V : CochainComplex (ModuleCat.{v} R) ℤ} (U O O' : CochainComplex (ModuleCat.{v} R) ℤ)
   [IsIso (linearHomComplexDualTensor R U U)] [IsIso (linearHomComplexDualTensor R V V)]
 
-/-- The **composition-face functional** on the nodal kernel `(o ⊗ λ) ⊗ (λ' ⊗ o'∨) ⊗ V∨`, glued from
-a count functional `G` on the positive-plane kernel `(o ⊗ λ) ⊗ (U∨ ⊗ V) ⊗ V∨` and a count
-functional `F` on the negative-plane kernel `U ⊗ (λ' ⊗ o'∨) ⊗ V∨`: insert the split coevaluation
-`R[0] ⟶ ((U∨ ⊗ V) ⊗ V∨) ⊗ U` of `V` between `o ⊗ λ` and the rest, and apply `G ⊗ F`. -/
+/-- The *composition-face functional* on the nodal kernel
+$`(o \otimes \lambda) \otimes (\lambda' \otimes o'\lor) \otimes V\lor`, glued from a count
+functional {lean}`G` on the positive-plane kernel
+$`(o \otimes \lambda) \otimes (U\lor \otimes V) \otimes V\lor` and a count functional {lean}`F` on
+the negative-plane kernel $`U \otimes (\lambda' \otimes o'\lor) \otimes V\lor`: insert the split
+coevaluation $`R[0] \longrightarrow ((U\lor \otimes V) \otimes V\lor) \otimes U` of {lean}`V`
+between $`o \otimes \lambda` and the rest, and apply $`G \otimes F`. -/
 noncomputable def fgCompositionFunctional
     (G : (O ⊗ L) ⊗ ((linearDual R U ⊗ V) ⊗ linearDual R V) ⟶ 𝟙_ _)
     (F : U ⊗ ((L' ⊗ linearDual R O') ⊗ linearDual R V) ⟶ 𝟙_ _) :
@@ -114,7 +129,7 @@ noncomputable def fgCompositionFunctional
     ((O ⊗ L) ◁ linearHomComplexSplitCoevaluation U V) ▷ ((L' ⊗ linearDual R O') ⊗ linearDual R V) ⊗≫
       (G ⊗ₘ F) ≫ (λ_ _).hom
 
-/-- The composition-face functional inserts the split coevaluation and applies `G ⊗ F`. -/
+/-- The composition-face functional inserts the split coevaluation and applies $`G \otimes F`. -/
 theorem fgCompositionFunctional_def
     (G : (O ⊗ L) ⊗ ((linearDual R U ⊗ V) ⊗ linearDual R V) ⟶ 𝟙_ _)
     (F : U ⊗ ((L' ⊗ linearDual R O') ⊗ linearDual R V) ⟶ 𝟙_ _) :
@@ -131,11 +146,12 @@ variable [IsIso (linearHomComplexDualTensor R L L)] (P : TwistedPairing L L' V)
   [IsIso (linearHomComplexDualDistrib R U (linearDual R L))] (n : ℤ)
   [∀ p, Module.IsReflexive R ((U ⊗ linearDual R L).X p)]
 
-/-- **The composition face is the composite of the plane operators.** Read through the
-negative-plane readout with input `o ⊗ λ` and the positive identification `o ≅ (o ⊗ λ) ⊗ λ∨`, the
-composition-face functional of `G` and `F` is `(-1)^n` times the positive-plane operator of `G`
-followed by the negative-plane operator of `F`. With the fixed factor `(-1)^n` of the family
-readout, the face is the composite itself. -/
+/-- *The composition face is the composite of the plane operators.* Read through the negative-plane
+readout with input $`o \otimes \lambda` and the positive identification
+$`o \cong (o \otimes \lambda) \otimes \lambda\lor`, the composition-face functional of {lean}`G` and
+{lean}`F` is $`(-1)^n` times the positive-plane operator of {lean}`G` followed by the negative-plane
+operator of {lean}`F`. With the fixed factor $`(-1)^n` of the family readout, the face is the
+composite itself. -/
 theorem rightUnitor_inv_comp_negativePlaneOperator_fgCompositionFunctional
     (G : (O ⊗ L) ⊗ ((linearDual R U ⊗ V) ⊗ linearDual R V) ⟶ 𝟙_ _)
     (F : U ⊗ ((L' ⊗ linearDual R O') ⊗ linearDual R V) ⟶ 𝟙_ _) :

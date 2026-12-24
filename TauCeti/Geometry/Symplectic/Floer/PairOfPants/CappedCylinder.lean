@@ -8,57 +8,64 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pair of pants capped at `1` as a Floer cylinder
+# The pair of pants capped at $`1` as a Floer cylinder
 
-Plumbing the negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of
-pants `ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the
-perturbation one-form `K = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` of the
-capping family (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.Perturbation`). It is smooth
-on the capped domain `ℂ ∖ {0}`, a cylinder with remaining input at `0` and output at `∞`.
-This file puts it on the standard cylinder `ℝ × ℝ/ℤ`, where, like a continuation datum
-from `H_0` to `H_∞`, it is `H_0(t) dt` and `H_∞(t) dt` on the two ends; the unit property of the
-pair-of-pants product compares the capping family with continuation maps in these coordinates.
+Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the perturbation one-form $`K` = {name}`TauCeti.Floer.plumbedPerturbation`
+applied to {name}`Pi.single` $`\infty` $`H_1`, $`H`, $`1` and $`L` of the capping family
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping.Perturbation`). It is smooth on the
+capped domain $`\mathbb{C} \setminus \{0\}`, a cylinder with remaining input at $`0` and output at
+$`\infty`. This file puts it on the standard cylinder $`\mathbb{R} \times \mathbb{R}/\mathbb{Z}`,
+where, like a continuation datum from $`H_0` to $`H_{\infty}`, it is $`H_0(t) dt` and
+$`H_{\infty}(t) dt` on the two ends; the unit property of the pair-of-pants product compares the
+capping family with continuation maps in these coordinates.
 
-The end lift `φ_0(z) = exp (-2πz) / 2` of the end at `0` maps the cylinder `ℂ / iℤ` onto
-`ℂ ∖ {0}`. The end lift at `∞` is centred at `0` too, so in the cylinder coordinate `z = s + i t`
-of `φ_0` the end at `∞` is the translate `z ↦ z + log 4 / (2π)` of its own end coordinate
-(`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_zero_eq_inf_add`). The pullback of `K`
-along `φ_0` has components `TauCeti.Floer.cappedCylinderComponent H L v` along a tangent vector `v`
-of the cylinder, and:
+The end lift $`\varphi_0(z) = \exp(-2\pi z) / 2` of the end at $`0` maps the cylinder
+$`\mathbb{C} / i\mathbb{Z}` onto $`\mathbb{C} \setminus \{0\}`. The end lift at $`\infty` is centred
+at $`0` too, so in the cylinder coordinate $`z = s + i t` of $`\varphi_0` the end at $`\infty` is
+the translate $`z \mapsto z + \log 4 / (2\pi)` of its own end coordinate
+({name}`TauCeti.ThricePuncturedSphere.Puncture.cylindricalEndLift_zero_eq_inf_add`). The pullback of
+$`K` along $`\varphi_0` has components {forward_lean}`TauCeti.Floer.cappedCylinderComponent H L v`
+along a tangent vector $`v` of the cylinder, and:
 
-* it is `H_0(t) dt` for `s ≥ 2` (`TauCeti.Floer.cappedCylinderComponent_of_two_le`, and for
-  large `s` together with structures `J_0(t)`,
-  `TauCeti.Floer.eventually_atTop_cappedCylinderComponent_eq`) and `H_∞(t) dt` for `s ≤ -3`
-  (`TauCeti.Floer.cappedCylinderComponent_of_le_neg_three`, and for large `-s` together with
-  structures `J_∞(t)`, `TauCeti.Floer.eventually_cappedCylinderComponent_eq`),
-  whatever the neck length `L ≥ 2`; the capping Hamiltonian `H_1` only enters on the preimage of
-  the end at `1`, a disc in the cylinder about the point that `φ_0` sends to the capped puncture
-  `1`;
-* it has period one in `t` (`TauCeti.Floer.periodic_cappedCylinderComponent`);
-* for `L > 4` and period-one `C^n` Hamiltonians it is `C^n` jointly in the cylinder point and the
-  target point (`TauCeti.Floer.contMDiff_cappedCylinderComponent`, for a manifold target, and
-  `TauCeti.Floer.contDiff_uncurry_cappedCylinderComponent`, for a vector space target), and
-  jointly in the neck length as well
-  (`TauCeti.Floer.contMDiffAt_cappedCylinderComponent_family`,
-  `TauCeti.Floer.contDiffOn_cappedCylinderComponent_family`).
+* it is $`H_0(t) dt` for $`s \ge 2` ({forward}`TauCeti.Floer.cappedCylinderComponent_of_two_le`, and
+  for large $`s` together with structures $`J_0(t)`,
+  {forward}`TauCeti.Floer.eventually_atTop_cappedCylinderComponent_eq`) and $`H_{\infty}(t) dt` for
+  $`s \le -3` ({forward}`TauCeti.Floer.cappedCylinderComponent_of_le_neg_three`, and for large $`-s`
+  together with structures $`J_{\infty}(t)`,
+  {forward}`TauCeti.Floer.eventually_cappedCylinderComponent_eq`), whatever the neck length
+  $`L \ge 2`; the capping Hamiltonian $`H_1` only enters on the preimage of the end at $`1`, a disc
+  in the cylinder about the point that $`\varphi_0` sends to the capped puncture $`1`;
+* it has period one in $`t` ({forward}`TauCeti.Floer.periodic_cappedCylinderComponent`);
+* for $`L > 4` and period-one $`C^n` Hamiltonians it is $`C^n` jointly in the cylinder point and the
+  target point ({forward}`TauCeti.Floer.contMDiff_cappedCylinderComponent`, for a manifold target,
+  and {forward}`TauCeti.Floer.contDiff_uncurry_cappedCylinderComponent`, for a vector space target),
+  and jointly in the neck length as well
+  ({forward}`TauCeti.Floer.contMDiffAt_cappedCylinderComponent_family`,
+  {forward}`TauCeti.Floer.contDiffOn_cappedCylinderComponent_family`).
 
 The curvature bounds, energy identities and action bounds of the capped cylinder are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy` (for a manifold target) and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action` (for a symplectic vector
-space target).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy` (for a
+manifold target) and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action` (for a
+symplectic vector space target).
 
-Capping the input at `0` instead leaves the cylinder `ℂ ∖ {1}`, whose remaining end at `1` is
-centred at `1` while the output end is centred at `0`; the two end coordinates then differ by more
-than a translation, and that family is not treated here.
+Capping the input at $`0` instead leaves the cylinder $`\mathbb{C} \setminus \{1\}`, whose remaining
+end at $`1` is centred at $`1` while the output end is centred at $`0`; the two end coordinates then
+differ by more than a translation, and that family is not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
 -/
 
@@ -71,12 +78,12 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {Hb : Puncture → ℝ → M → ℝ} {L : ℝ}
 
-/-- **The pair of pants capped at `1`, on the cylinder.** The component along a tangent vector
-`v` of the cylinder, at the point `z = (s, t)` and the target point `x`, of the pullback along the
-end lift `φ_0` of the end at `0` of the perturbation obtained by plumbing the negative plane with
-Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`, along a
-neck of length `L`. Its `ds` and `dt` components are `cappedCylinderComponent Hb L 1` and
-`cappedCylinderComponent Hb L Complex.I`. -/
+/-- *The pair of pants capped at $`1`, on the cylinder.* The component along a tangent vector
+{lean}`v` of the cylinder, at the point $`z = (s, t)` and the target point {lean}`x`, of the
+pullback along the end lift $`\varphi_0` of the end at $`0` of the perturbation obtained by plumbing
+the negative plane with Hamiltonian {lean}`Hb one` into the input end at $`1` of the pair of pants
+with Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`. Its $`ds` and $`dt` components are
+{lean}`cappedCylinderComponent Hb L 1` and {lean}`cappedCylinderComponent Hb L Complex.I`. -/
 def cappedCylinderComponent (Hb : Puncture → ℝ → M → ℝ) (L : ℝ) (v : ℂ) (z : ℝ × ℝ) (x : M) :
     ℝ :=
   plumbedPerturbation (Pi.single inf (Hb one)) Hb one L
@@ -91,22 +98,22 @@ theorem cappedCylinderComponent_def (Hb : Puncture → ℝ → M → ℝ) (L : �
         (deriv zero.cylindricalEndLift (Complex.equivRealProdCLM.symm z) * v) :=
   (rfl)
 
-/-- Where the signed longitudinal coordinate of the end at `1` is not positive, the capped datum is
+/-- Where the signed longitudinal coordinate of the end at $`1` is not positive, the capped datum is
 the datum of the receiving pair of pants. -/
 private theorem plumbedPerturbation_single_inf_one_of_re_endCoord_nonpos (hL : 2 ≤ L) {w : ℂ}
     (hw : (one.endCoord w).re ≤ 0) (x : M) :
     plumbedPerturbation (Pi.single inf (Hb one)) Hb one L w x = pairOfPantsPerturbation Hb w x :=
   plumbedPerturbation_of_re_endCoord_le (by simp) (by simp) (by linarith) x
 
-/-- On the part `±s ≥ 1` of an end other than `1`, the longitudinal coordinate of the end at `1` is
-not positive. -/
+/-- On the part $`\pm s \ge 1` of an end other than $`1`, the longitudinal coordinate of the end at
+$`1` is not positive. -/
 private theorem re_endCoord_one_cylindricalEndLift_nonpos {q : Puncture} (hq : q ≠ one) {w : ℂ}
     (hw : 1 ≤ q.endSign * w.re) : (one.endCoord (q.cylindricalEndLift w)).re ≤ 0 := by
   simpa using endSign_mul_re_endCoord_nonpos hq (w := q.cylindricalEndLift w)
     (by rw [re_endCoord_cylindricalEndLift]; linarith)
 
-/-- The end lift of the end at `0` maps the cylinder into `ℂ ∖ {0}`: every image point is the
-capped puncture `1` or a point of the pair of pants. -/
+/-- The end lift of the end at $`0` maps the cylinder into $`\mathbb{C} \setminus \{0\}`: every
+image point is the capped puncture $`1` or a point of the pair of pants. -/
 private theorem cylindricalEndLift_zero_eq_endCenter_one_or (w : ℂ) :
     zero.cylindricalEndLift w = one.endCenter ∨
       zero.cylindricalEndLift w ≠ 0 ∧ zero.cylindricalEndLift w ≠ 1 := by
@@ -114,7 +121,8 @@ private theorem cylindricalEndLift_zero_eq_endCenter_one_or (w : ℂ) :
   rw [endCenter_zero, sub_zero] at h₀
   exact eq_endCenter_one_or_of_ne_zero h₀
 
-/-- **The input end.** For `s ≥ 2`, the capped datum on the cylinder is `Hb 0 (t) dt`. -/
+/-- *The input end.* For $`s \ge 2`, the capped datum on the cylinder is
+$`\operatorname{Hb}(0)(t)\, dt`. -/
 theorem cappedCylinderComponent_of_two_le (hHb : Periodic (Hb zero) 1) (hL : 2 ≤ L)
     {z : ℝ × ℝ} (hz : 2 ≤ z.1) (v : ℂ) (x : M) :
     cappedCylinderComponent Hb L v z x = v.im * Hb zero z.2 x := by
@@ -127,7 +135,8 @@ theorem cappedCylinderComponent_of_two_le (hHb : Periodic (Hb zero) 1) (hL : 2 �
     pairOfPantsPerturbation_cylindricalEndLift hHb (by simpa [hw] using hz)]
   simp [w, Complex.equivRealProdCLM_symm_apply]
 
-/-- **The output end.** For `s ≤ -3`, the capped datum on the cylinder is `Hb ∞ (t) dt`. -/
+/-- *The output end.* For $`s \le -3`, the capped datum on the cylinder is
+$`\operatorname{Hb}(\infty)(t)\, dt`. -/
 theorem cappedCylinderComponent_of_le_neg_three (hHb : Periodic (Hb inf) 1) (hL : 2 ≤ L)
     {z : ℝ × ℝ} (hz : z.1 ≤ -3) (v : ℂ) (x : M) :
     cappedCylinderComponent Hb L v z x = v.im * Hb inf z.2 x := by
@@ -152,8 +161,9 @@ theorem cappedCylinderComponent_of_le_neg_three (hHb : Periodic (Hb inf) 1) (hL 
   simp [w, Complex.equivRealProdCLM_symm_apply]
 
 open Filter in
-/-- For large `-s`, the capped data on the cylinder are the cylindrical data `(J_∞, 0, H_∞)`, for
-any family `J(s, t)`, such as almost complex structures, that is `J_∞(t)` for large `-s`. -/
+/-- For large $`-s`, the capped data on the cylinder are the cylindrical data
+$`(J_{\infty}, 0, H_{\infty})`, for any family $`J(s, t)`, such as almost complex structures, that
+is $`J_{\infty}(t)` for large $`-s`. -/
 theorem eventually_cappedCylinderComponent_eq {α : Type*} {J : ℝ × ℝ → α} {Jm : ℝ → α}
     (hHb : Periodic (Hb inf) 1) (hL : 2 ≤ L) (hJm : ∀ᶠ s in atBot, ∀ t, J (s, t) = Jm t) :
     ∀ᶠ s in atBot, ∀ t, J (s, t) = Jm t ∧ cappedCylinderComponent Hb L 1 (s, t) = 0 ∧
@@ -163,8 +173,8 @@ theorem eventually_cappedCylinderComponent_eq {α : Type*} {J : ℝ × ℝ → �
     simp [cappedCylinderComponent_of_le_neg_three hHb hL (z := (s, t)) hs₃]
 
 open Filter in
-/-- For large `s`, the capped data on the cylinder are the cylindrical data `(J_0, 0, H_0)`, for
-any family `J(s, t)`, such as almost complex structures, that is `J_0(t)` for large `s`. -/
+/-- For large $`s`, the capped data on the cylinder are the cylindrical data $`(J_0, 0, H_0)`, for
+any family $`J(s, t)`, such as almost complex structures, that is $`J_0(t)` for large $`s`. -/
 theorem eventually_atTop_cappedCylinderComponent_eq {α : Type*} {J : ℝ × ℝ → α} {Jm : ℝ → α}
     (hHb : Periodic (Hb zero) 1) (hL : 2 ≤ L) (hJm : ∀ᶠ s in atTop, ∀ t, J (s, t) = Jm t) :
     ∀ᶠ s in atTop, ∀ t, J (s, t) = Jm t ∧ cappedCylinderComponent Hb L 1 (s, t) = 0 ∧
@@ -173,8 +183,8 @@ theorem eventually_atTop_cappedCylinderComponent_eq {α : Type*} {J : ℝ × ℝ
   refine ⟨hs t, funext fun y ↦ ?_, funext fun y ↦ ?_⟩ <;>
     simp [cappedCylinderComponent_of_two_le hHb hL (z := (s, t)) hs₂]
 
-/-- **Periodicity.** The capped datum on the cylinder has period one in the angular coordinate
-`t`. -/
+/-- *Periodicity.* The capped datum on the cylinder has period one in the angular coordinate
+$`t`. -/
 theorem periodic_cappedCylinderComponent (Hb : Puncture → ℝ → M → ℝ) (L : ℝ) (v : ℂ) (s : ℝ) :
     Periodic (fun t ↦ cappedCylinderComponent Hb L v (s, t)) 1 := by
   intro t
@@ -186,8 +196,8 @@ theorem periodic_cappedCylinderComponent (Hb : Puncture → ℝ → M → ℝ) (
   rw [cappedCylinderComponent_def, cappedCylinderComponent_def, deriv_cylindricalEndLift,
     deriv_cylindricalEndLift, h]
 
-/-- The capped datum on the cylinder is the pullback along the end chart of `0` of the capped
-datum on `ℂ ∖ {0}`, in real coordinates. -/
+/-- The capped datum on the cylinder is the pullback along the end chart of $`0` of the capped
+datum on $`\mathbb{C} \setminus \{0\}`, in real coordinates. -/
 theorem perturbationPullback_endChart_zero_plumbedPerturbation (Hb : Puncture → ℝ → M → ℝ)
     (L : ℝ) (v : ℝ × ℝ) :
     perturbationPullback (endChart zero)
@@ -200,8 +210,8 @@ theorem perturbationPullback_endChart_zero_plumbedPerturbation (Hb : Puncture �
   funext z x
   rw [cappedCylinderComponent_def]
 
-/-- The `ds` component of the pullback along the end chart of `0` of the capped datum on
-`ℂ ∖ {0}` is the `ds` component of the capped datum on the cylinder. -/
+/-- The $`ds` component of the pullback along the end chart of $`0` of the capped datum on
+$`\mathbb{C} \setminus \{0\}` is the $`ds` component of the capped datum on the cylinder. -/
 @[simp]
 theorem perturbationPullback_endChart_zero_plumbedPerturbation_stdComplexLineReal
     (Hb : Puncture → ℝ → M → ℝ) (L : ℝ) :
@@ -214,8 +224,8 @@ theorem perturbationPullback_endChart_zero_plumbedPerturbation_stdComplexLineRea
   rw [perturbationPullback_endChart_zero_plumbedPerturbation]
   simp [stdComplexLineReal_eq, Complex.equivRealProdCLM_symm_apply]
 
-/-- The `dt` component of the pullback along the end chart of `0` of the capped datum on
-`ℂ ∖ {0}` is the `dt` component of the capped datum on the cylinder. -/
+/-- The $`dt` component of the pullback along the end chart of $`0` of the capped datum on
+$`\mathbb{C} \setminus \{0\}` is the $`dt` component of the capped datum on the cylinder. -/
 @[simp]
 theorem perturbationPullback_endChart_zero_plumbedPerturbation_stdComplexLineImag
     (Hb : Puncture → ℝ → M → ℝ) (L : ℝ) :
@@ -233,9 +243,10 @@ section Smooth
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The capped datum on the cylinder is smooth in the neck length.** For period-one Hamiltonians
-`Hb` of class `C^n` on `ℝ × M`, every component of the capped datum on the cylinder is `C^n` jointly
-in the neck length, the cylinder point and the target point, at every neck length `L > 4`. -/
+/-- *The capped datum on the cylinder is smooth in the neck length.* For period-one Hamiltonians
+{lean}`Hb` of class $`C^n` on $`\mathbb{R} \times M`, every component of the capped datum on the
+cylinder is $`C^n` jointly in the neck length, the cylinder point and the target point, at every
+neck length $`L > 4`. -/
 theorem contMDiffAt_cappedCylinderComponent_family {n : ℕ∞} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Hb r))) (hL : 4 < L) (v : ℂ)
     (z : ℝ × ℝ) (x : M) :
@@ -261,9 +272,9 @@ theorem contMDiffAt_cappedCylinderComponent_family {n : ℕ∞} (hHb : ∀ r, Pe
   exact (hK.comp (L, (z, x)) hg).clm_apply
     (hderiv.contMDiff.comp (contMDiff_fst.comp contMDiff_snd)).contMDiffAt
 
-/-- **The capped datum on the cylinder is smooth.** For period-one Hamiltonians `Hb` of class
-`C^n` on `ℝ × M` and neck length `L > 4`, every component of the capped datum on the cylinder is
-`C^n` jointly in the cylinder point and the target point. -/
+/-- *The capped datum on the cylinder is smooth.* For period-one Hamiltonians {lean}`Hb` of class
+$`C^n` on $`\mathbb{R} \times M` and neck length $`L > 4`, every component of the capped datum on
+the cylinder is $`C^n` jointly in the cylinder point and the target point. -/
 theorem contMDiff_cappedCylinderComponent {n : ℕ∞} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Hb r))) (hL : 4 < L) (v : ℂ) :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (cappedCylinderComponent Hb L v)) :=
@@ -276,19 +287,20 @@ section VectorSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {Hb : Puncture → ℝ → V → ℝ}
 
-/-- **The capped datum on the cylinder is smooth**, for a vector space target. For period-one
-Hamiltonians `Hb` of class `C^n` on `ℝ × V` and neck length `L > 4`, every component of the capped
-datum on the cylinder is `C^n` jointly in the cylinder point and the target point. -/
+/-- *The capped datum on the cylinder is smooth*, for a vector space target. For period-one
+Hamiltonians {lean}`Hb` of class $`C^n` on $`\mathbb{R} \times V` and neck length $`L > 4`, every
+component of the capped datum on the cylinder is $`C^n` jointly in the cylinder point and the target
+point. -/
 theorem contDiff_uncurry_cappedCylinderComponent {n : ℕ∞} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ n (uncurry (Hb r))) (hL : 4 < L) (v : ℂ) :
     ContDiff ℝ n (uncurry (cappedCylinderComponent Hb L v)) :=
   (contMDiff_prod_modelWithCornersSelf_iff.1 (contMDiff_cappedCylinderComponent hHb
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hL v)).contDiff
 
-/-- **The capped datum on the cylinder is smooth in the neck length**, for a vector space target.
-For period-one Hamiltonians `Hb` of class `C^n` on `ℝ × V`, every component of the capped datum on
-the cylinder is `C^n` jointly in the neck length, the cylinder point and the target point, on the
-neck lengths `L > 4`. -/
+/-- *The capped datum on the cylinder is smooth in the neck length*, for a vector space target. For
+period-one Hamiltonians {lean}`Hb` of class $`C^n` on $`\mathbb{R} \times V`, every component of the
+capped datum on the cylinder is $`C^n` jointly in the neck length, the cylinder point and the target
+point, on the neck lengths $`L > 4`. -/
 theorem contDiffOn_cappedCylinderComponent_family {n : ℕ∞} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ n (uncurry (Hb r))) (v : ℂ) :
     ContDiffOn ℝ n (fun p : ℝ × ((ℝ × ℝ) × V) ↦ cappedCylinderComponent Hb p.1 v p.2.1 p.2.2)

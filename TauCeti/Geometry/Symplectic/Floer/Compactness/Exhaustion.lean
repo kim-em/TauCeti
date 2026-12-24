@@ -10,30 +10,33 @@ import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.Compactness.SigmaCompact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer solutions on a whole domain off a discrete set
 
-The compactness theorem of `TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`
-(`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`) works on
-a compact window `D` of the domain, with an energy threshold `δ > 0` depending on the window. On a
-domain `Ω` that is not relatively compact, such as a punctured Riemann surface, it applies on each
-window of a compact exhaustion of `Ω`, and a diagonal subsequence (`TauCeti.extraction_forall`)
-converges on all of `Ω`
-(`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_subseq_off_discrete`). The limits on the
-windows glue to one limit (`TauCeti.exists_tendstoLocallyUniformlyOn_iUnion`).
+The compactness theorem of {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`) works
+on a compact window $`D` of the domain, with an energy threshold $`\delta > 0` depending on the
+window. On a domain $`\Omega` that is not relatively compact, such as a punctured Riemann surface,
+it applies on each window of a compact exhaustion of $`\Omega`, and a diagonal subsequence
+({name}`TauCeti.extraction_forall`) converges on all of $`\Omega`
+({forward}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_subseq_off_discrete`). The limits
+on the windows glue to one limit ({name}`TauCeti.exists_tendstoLocallyUniformlyOn_iUnion`).
 
-The solutions may live on open sets `Uₖ` that only eventually contain each compact subset of `Ω`,
-as on domains whose necks stretch. A point of `Ω` is a bubbling point when it is a bubbling point
-of every window containing it, so the bubbling points form a set meeting each compact subset of `Ω`
-in finitely many points, each carrying a positive amount of energy
-(`TauCeti.exists_bubblingSet_of_forall_window`). Without an energy threshold uniform over `Ω`,
-which on cylindrical ends needs the translation invariance of the data there, this set is not shown
-to be finite.
+The solutions may live on open sets $`U_k` that only eventually contain each compact subset of
+$`\Omega`, as on domains whose necks stretch. A point of $`\Omega` is a bubbling point when it is a
+bubbling point of every window containing it, so the bubbling points form a set meeting each compact
+subset of $`\Omega` in finitely many points, each carrying a positive amount of energy
+({name}`TauCeti.exists_bubblingSet_of_forall_window`). Without an energy threshold uniform over
+$`\Omega`, which on cylindrical ends needs the translation invariance of the data there, this set is
+not shown to be finite.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain, through an exhaustion by compact
   sets).
 -/
@@ -47,10 +50,11 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Ks Kt : ℝ × ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
 
-/-- The compactness theorem on countably many windows `O j ⊆ D j` of a domain `Ω`, for solutions on
-open sets `Uₖ` which eventually contain each compact set `D j`: there are energy thresholds
-`δ j > 0` and one subsequence `φ` converging on every window `O j` off a finite set of bubbling
-points, through a diagonal extraction (`TauCeti.extraction_forall`). -/
+/-- The compactness theorem on countably many windows $`O j \subseteq D j` of a domain {lean}`Ω`,
+for solutions on open sets $`U_k` which eventually contain each compact set $`D(j)`: there are
+energy thresholds $`\delta j > 0` and one subsequence $`\varphi` converging on every window $`O(j)`
+off a finite set of bubbling points, through a diagonal extraction
+({name}`TauCeti.extraction_forall`). -/
 private theorem exists_subseq_forall_window (ω : SymplecticForm V)
     {W : Set ((ℝ × ℝ) × V)} {Ω : Set (ℝ × ℝ)} {D O : ℕ → Set (ℝ × ℝ)} {K : Set V}
     (hW : IsOpen W) (hKs : ContDiffOn ℝ 3 (Function.uncurry Ks) W)
@@ -108,16 +112,19 @@ private theorem exists_subseq_forall_window (ω : SymplecticForm V)
     exact ⟨M, eventually_of_eq_apply_of_le (p := fun k ↦ ∀ y ∈ C, ‖fderiv ℝ (u k) y‖ ≤ M) hψφ
       (.of_forall hM)⟩
 
-/-- **Floer solutions of bounded energy on a whole domain converge off a discrete set.** Let
-`K = K_s ds + K_t dt` be `C³` and `J(z, x)` be `C²` on an open set `W ⊆ (ℝ × ℝ) × V` containing
-`Ω × K` for an open domain `Ω ⊆ ℝ × ℝ` and a compact `K ⊆ V`, with `J(z, x)` tamed by `ω` on
-`Ω × K`. Let `uₖ` be `C³` solutions of the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on
-open sets `Uₖ ⊆ Ω` which eventually contain every compact subset of `Ω`, with `uₖ(Uₖ) ⊆ K` and
-Floer energy `∫_{Uₖ} ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ E`. Then there are a subsequence `φ`, a
-set `Z ⊆ Ω` of bubbling points meeting every compact subset of `Ω` in a finite set, and a
-continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries
-energy at least some `δ > 0` depending on the point, the differentials are eventually uniformly
-bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer solutions of bounded energy on a whole domain converge off a discrete set.* Let
+$`K = K_s ds + K_t dt` be $`C^3` and $`J(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V` containing $`\Omega \times K` for an open
+domain $`\Omega \subseteq \mathbb{R} \times \mathbb{R}` and a compact $`K \subseteq V`, with
+$`J(z, x)` tamed by {lean}`ω` on $`\Omega \times K`. Let $`u_k` be $`C^3` solutions of the Floer
+equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on open sets $`U_k \subseteq \Omega` which
+eventually contain every compact subset of {lean}`Ω`, with $`u_k(U_k) \subseteq K` and Floer energy
+$`\int_{U_k} \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le E`. Then there are a
+subsequence $`\varphi`, a set $`Z \subseteq \Omega` of bubbling points meeting every compact subset
+of {lean}`Ω` in a finite set, and a continuous $`v : \Omega \setminus Z \to K` such that along
+$`\varphi` every disc about a point of $`Z` eventually carries energy at least some $`\delta > 0`
+depending on the point, the differentials are eventually uniformly bounded on every compact subset
+of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_tendstoLocallyUniformlyOn_subseq_off_discrete (ω : SymplecticForm V)
     {W : Set ((ℝ × ℝ) × V)} {Ω : Set (ℝ × ℝ)} {K : Set V}
     (hW : IsOpen W) (hKs : ContDiffOn ℝ 3 (Function.uncurry Ks) W)

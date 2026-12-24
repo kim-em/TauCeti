@@ -10,89 +10,99 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Capped
 import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 import TauCeti.Geometry.Symplectic.Floer.CylinderAction
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The energy identity of the pair of pants capped at `1` in a manifold
+# The energy identity of the pair of pants capped at $`1` in a manifold
 
-Plumbing the negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of
-pants `ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the
-capping datum `K = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` on the capped plane
-`ℂ ∖ {0}`. Pulling `K` back along the end lift `φ_0` of the end at `0` puts it on the standard
-cylinder `ℝ × ℝ/ℤ`, with components `TauCeti.Floer.cappedCylinderComponent H L v`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). This file proves the curvature
-bound, the energy identity, the capped-action bounds, the integrability criteria and the energy
-bound on the capped plane for a manifold target `M` with a nondegenerate two-form `ω`, such as a
-closed symplectic manifold. The symplectic vector space counterpart, written in terms of the
-uncapped Hamiltonian action, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action`.
+Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the capping datum $`K` = {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` $`\infty` $`H_1`, $`H`, $`1` and $`L` on the capped plane
+$`\mathbb{C} \setminus \{0\}`. Pulling $`K` back along the end lift $`\varphi_0` of the end at $`0`
+puts it on the standard cylinder $`\mathbb{R} \times \mathbb{R}/\mathbb{Z}`, with components
+{forward_lean}`TauCeti.Floer.cappedCylinderComponent H L v`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). This file proves the
+curvature bound, the energy identity, the capped-action bounds, the integrability criteria and the
+energy bound on the capped plane for a manifold target $`M` with a nondegenerate two-form $`\omega`,
+such as a closed symplectic manifold. The symplectic vector space counterpart, written in terms of
+the uncapped Hamiltonian action, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action`.
 
-For bounds `|H_r| ≤ B_r` and neck length `L > 4`, the integrated curvature `∫ |R_K(u)|` over one
-period `ℝ × [t₀, t₀ + 1)` of the cylinder is at most `B_1 + (B_0 + B_1 + B_∞)` along every map `u`
-into `M`, uniformly in `L`
-(`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le`), since
-the curvature allowance does not depend on the chart. For a `C¹` map `u` with `u(s, 1) = u(s, 0)`,
-and `a ≤ -3`, `2 ≤ b`, the Floer energy over `[a, b] × [0, 1]` is
+For bounds $`|H_r| \le B_r` and neck length $`L > 4`, the integrated curvature $`\int |R_K(u)|` over
+one period $`\mathbb{R} \times [t_0, t_0 + 1)` of the cylinder is at most
+$`B_1 + (B_0 + B_1 + B_{\infty})` along every map $`u` into $`M`, uniformly in $`L`
+({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le`),
+since the curvature allowance does not depend on the chart. For a $`C^1` map $`u` with
+$`u(s, 1) = u(s, 0)`, and $`a \le -3`, $`2 \le b`, the Floer energy over $`[a, b] \times [0, 1]` is
 
-`∫ E = ∫ u^*ω + ∫₀¹ H_0(t, u(b, t)) dt - ∫₀¹ H_∞(t, u(a, t)) dt - ∫ R_K(u)`
+$`\int E = \int u^*\omega + \int_0^1 H_0(t, u(b, t))\,dt - \int_0^1 H_{\infty}(t, u(a, t))\,dt - \int R_K(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`). For a `C²`
-map, `1`-periodic in `t`, and a disc `D` bounding the output loop `γ_a = u(a, ·)`, the disc `D ⋆ u`
-transported along the cylinder bounds the input loop `γ_b = u(b, ·)`, and
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`).
+For a $`C^2` map, $`1`-periodic in $`t`, and a disc $`D` bounding the output loop
+$`\gamma_a = u(a, \cdot)`, the disc $`D \star u` transported along the cylinder bounds the input
+loop $`\gamma_b = u(b, \cdot)`, and
 
-`∫ E = A_{H_0}(γ_b, D ⋆ u) - A_{H_∞}(γ_a, D) - ∫ R_K(u)`
+$`\int E = A_{H_0}(\gamma_b, D \star u) - A_{H_{\infty}}(\gamma_a, D) - \int R_K(u)`
 
-for the capped action `A_H(γ, D) = ∫ D^*ω + ∫₀¹ H(t, γ(t)) dt` (`TauCeti.cappedLoopAction`)
-(`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_cappedLoopAction_sub`).
+for the capped action $`A_H(\gamma, D) = \int D^*\omega + \int_0^1 H(t, \gamma(t))\,dt`
+({name}`TauCeti.cappedLoopAction`)
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_cappedLoopAction_sub)}`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_cappedLoopAction_sub`).
 Hence for a Floer solution with tamed almost complex structures,
-`A_{H_∞}(γ_a, D) ≤ A_{H_0}(γ_b, D ⋆ u) + B_1 + (B_0 + B_1 + B_∞)`
-(`IsNondegenerate.cappedLoopAction_le_add_add_sum_of_cappedCylinderComponent`).
+$`A_{H_{\infty}}(\gamma_a, D) \le A_{H_0}(\gamma_b, D \star u) + B_1 + (B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.cappedLoopAction_le_add_add_sum_of_cappedCylinderComponent)}`IsNondegenerate.cappedLoopAction_le_add_add_sum_of_cappedCylinderComponent`).
 
-Over the whole cylinder, for a `C¹` map `u`, `1`-periodic in `t`, whose loops `u(a i, ·)` and
-`u(b i, ·)` converge pointwise to loops `x_inf` and `x₀` along some `a i → -∞` and `b i → ∞`, and
-whose energy and area densities are integrable over `ℝ × [0, 1]`,
+Over the whole cylinder, for a $`C^1` map $`u`, $`1`-periodic in $`t`, whose loops $`u(a i, \cdot)`
+and $`u(b i, \cdot)` converge pointwise to loops $`x_{\mathrm{inf}}` and $`x_0` along some
+$`a i \to -\infty` and $`b i \to \infty`, and whose energy and area densities are integrable over
+$`\mathbb{R} \times [0, 1]`,
 
-`∫ E = ∫ u^*ω + ∫₀¹ H_0(t, x₀(t)) dt - ∫₀¹ H_∞(t, x_inf(t)) dt - ∫ R_K(u)`
+$`\int E = \int u^*\omega + \int_0^1 H_0(t, x_0(t))\,dt - \int_0^1 H_{\infty}(t, x_{\mathrm{inf}}(t))\,dt - \int R_K(u)`
 
-(`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`), and for a Floer
-solution with tamed almost complex structures, whose energy density is then integrable,
-`∫₀¹ H_∞(t, x_inf(t)) dt ≤ ∫ u^*ω + ∫₀¹ H_0(t, x₀(t)) dt + B_1 + (B_0 + B_1 + B_∞)`
-(`IsNondegenerate.intervalIntegral_le_add_add_sum_of_cappedCylinderComponent`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod)}`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`),
+and for a Floer solution with tamed almost complex structures, whose energy density is then
+integrable,
+$`\int_0^1 H_{\infty}(t, x_{\mathrm{inf}}(t))\,dt \le \int u^*\omega + \int_0^1 H_0(t, x_0(t))\,dt + B_1 + (B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.intervalIntegral_le_add_add_sum_of_cappedCylinderComponent)}`IsNondegenerate.intervalIntegral_le_add_add_sum_of_cappedCylinderComponent`).
 Conversely the energy over the strip is at most
-`∫ u^*ω + ∫₀¹ H_0(t, x₀(t)) dt - ∫₀¹ H_∞(t, x_inf(t)) dt + B_1 + (B_0 + B_1 + B_∞)`
-(`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod_le`). Along a
-continuous map the curvature is integrable over the strip
-(`IsNondegenerate.integrableOn_hamiltonianCurvature_cappedCylinderComponent`), and a nonnegative
-energy density, as for a Floer solution, is integrable as soon as the area density is
-(`IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent`).
+$`\int u^*\omega + \int_0^1 H_0(t, x_0(t))\,dt - \int_0^1 H_{\infty}(t, x_{\mathrm{inf}}(t))\,dt + B_1 + (B_0 + B_1 + B_{\infty})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod_le)}`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod_le`).
+Along a continuous map the curvature is integrable over the strip
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_cappedCylinderComponent)}`IsNondegenerate.integrableOn_hamiltonianCurvature_cappedCylinderComponent`),
+and a nonnegative energy density, as for a Floer solution, is integrable as soon as the area density
+is
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent)}`IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent`).
 
-On the capped plane `ℂ ∖ {0}` itself, the end chart `φ_0` is holomorphic, so a solution `u` gives
-the solution `u ∘ φ_0` on the cylinder
-(`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_cappedCylinderComponent_comp_endChart`) with
-the same energy over corresponding regions
-(`SmoothTwoForm.integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation`): the energy
-density of `u ∘ φ_0` for the capped datum on the cylinder is the Jacobian determinant of `φ_0`
-times that of `u` for the capping datum
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_cappedCylinderComponent_comp_endChart`). For a Floer
-solution whose area density in these coordinates is integrable over the strip, so is the energy
-density of `u ∘ φ_0`
-(`IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent_comp_endChart`), and that
-of `u` is integrable on every measurable subset `Ω` of the capped plane
-(`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf`), and for
-a Floer solution the energy of `u` over `Ω` is at most the bound above for `u ∘ φ_0`, whatever the
-neck length
-(`IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`). This is the
-energy bound for compactness of the capping family on a manifold target.
+On the capped plane $`\mathbb{C} \setminus \{0\}` itself, the end chart $`\varphi_0` is holomorphic,
+so a solution $`u` gives the solution $`u \circ \varphi_0` on the cylinder
+({forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_cappedCylinderComponent_comp_endChart)}`SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_cappedCylinderComponent_comp_endChart`)
+with the same energy over corresponding regions
+({forward (full := TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation)}`SmoothTwoForm.integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation`):
+the energy density of $`u \circ \varphi_0` for the capped datum on the cylinder is the Jacobian
+determinant of $`\varphi_0` times that of $`u` for the capping datum
+({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_cappedCylinderComponent_comp_endChart`). For a
+Floer solution whose area density in these coordinates is integrable over the strip, so is the
+energy density of $`u \circ \varphi_0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent_comp_endChart)}`IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent_comp_endChart`),
+and that of $`u` is integrable on every measurable subset $`\Omega` of the capped plane
+({forward}`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf`),
+and for a Floer solution the energy of $`u` over $`\Omega` is at most the bound above for
+$`u \circ \varphi_0`, whatever the neck length
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le)}`IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`).
+This is the energy bound for compactness of the capping family on a manifold target.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity of Hamiltonian perturbations.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on the energy of Floer cylinders between capped
   orbits.
 -/
@@ -111,11 +121,12 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I (⊤ : ℕ∞) M] {Hb : Puncture → ℝ → M → ℝ} {L : ℝ} {Bb : Puncture → ℝ}
   {ω : SmoothTwoForm I M} {u : ℝ × ℝ → M} {a b : ℝ}
 
-/-- **The integrated curvature of the capped cylinder is bounded uniformly in the neck length**,
-for a manifold target. For period-one `C¹` Hamiltonians on a manifold `M` with a two-form `ω`,
-with `|Hb r| ≤ Bb r`, and neck length `L > 4`, along every map `u` into `M` the integral of
-`|R_K(z, u(z))|` over one period `ℝ × [t₀, t₀ + 1)` of the cylinder is at most
-`Bb 1 + ∑ r, Bb r`. -/
+/-- *The integrated curvature of the capped cylinder is bounded uniformly in the neck length*, for a
+manifold target. For period-one $`C^1` Hamiltonians on a manifold {lean}`M` with a two-form
+{lean}`ω`, with {lean}`∀ r t x, |Hb r t x| ≤ Bb r`, and neck length $`L > 4`, along every map
+{lean}`u` into {lean}`M` the integral of $`|R_K(z, u(z))|` over one period
+$`\mathbb{R} \times [t_0, t_0 + 1)` of the cylinder is at most
+$`\operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le (ω : SmoothTwoForm I M)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -178,9 +189,10 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le (ω : Sm
     _ ≤ _ := ω.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le
         (q := one) (by simp) hHb hHbs hL hBb u'
 
-/-- The integrated curvature of the capped cylinder over any subset `s` of the strip
-`ℝ × [0, 1]`, such as a rectangle `[a, b] × [0, 1]` or the whole strip, is at most
-`Bb 1 + ∑ r, Bb r` in absolute value, whatever the neck length `L > 4`. -/
+/-- The integrated curvature of the capped cylinder over any subset {lean}`s` of the strip
+$`\mathbb{R} \times [0, 1]`, such as a rectangle $`[a, b] \times [0, 1]` or the whole strip, is at
+most $`\operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)` in absolute value, whatever the neck
+length $`L > 4`. -/
 theorem abs_setIntegral_hamiltonianCurvature_cappedCylinderComponent_le (ω : SmoothTwoForm I M)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -204,15 +216,17 @@ theorem abs_setIntegral_hamiltonianCurvature_cappedCylinderComponent_le (ω : Sm
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The energy identity of the capped cylinder**, for a manifold target. Let `ω` be a
-nondegenerate two-form on a finite-dimensional manifold `M`, `Hb` period-one `C¹` Hamiltonians
-on `M` and `L > 4`, and let `u` be `C¹` with `u(s, 1) = u(s, 0)` for `s ∈ [a, b]`. If `a ≤ -3`
-and `2 ≤ b`, then the Floer energy of `u` over `[a, b] × [0, 1]` for the capped datum on the
-cylinder is the symplectic area of `u` over the rectangle, plus the Hamiltonian term of the input
-loop at `s = b` for `Hb 0`, minus that of the output loop at `s = a` for `Hb ∞`, minus the
-integrated curvature:
+/-- *The energy identity of the capped cylinder*, for a manifold target. Let {lean}`ω` be a
+nondegenerate two-form on a finite-dimensional manifold {lean}`M`, {lean}`Hb` period-one $`C^1`
+Hamiltonians on {lean}`M` and $`L > 4`, and let {lean}`u` be $`C^1` with $`u(s, 1) = u(s, 0)` for
+$`s \in [a, b]`. If $`a \le -3` and $`2 \le b`, then the Floer energy of {lean}`u` over
+$`[a, b] \times [0, 1]` for the capped datum on the cylinder is the symplectic area of {lean}`u`
+over the rectangle, plus the Hamiltonian term of the input loop at $`s = b` for
+$`\operatorname{Hb}(0)`, minus that of the output loop at $`s = a` for $`\operatorname{Hb}(\infty)`,
+minus the integrated curvature:
 
-`∫ E = ∫ u^*ω + ∫₀¹ Hb 0 (t, u(b, t)) dt - ∫₀¹ Hb ∞ (t, u(a, t)) dt - ∫ R_K(u)`. -/
+$`\int E = \int u^*\omega + \int_0^1 \operatorname{Hb}(0)(t, u(b, t))\,dt - \int_0^1 \operatorname{Hb}(\infty)(t, u(a, t))\,dt - \int R_K(u)`.
+-/
 theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -239,18 +253,21 @@ theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent
     ← Icc_prod_Icc]
   simp only [SmoothBundleForm.eval₂_apply, stdComplexLineReal_eq, stdComplexLineImag_eq]
 
-/-- **The energy of the capped cylinder in terms of capped actions**, for a manifold target.
-Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`, let
-`u` be `C²` and `1`-periodic in `t`, and let `D` be a disc bounding the output loop
-`γ_a = u(a, ·)`. Gluing to `D` the cylinder swept by `u` from `γ_a` to the input loop
-`γ_b = u(b, ·)` gives a disc `D ⋆ u` bounding `γ_b`, and the Floer energy of `u` over
-`[a, b] × [0, 1]` is the capped action of the input for `Hb 0` minus that of the output for `Hb ∞`,
-minus the integrated curvature:
+/-- *The energy of the capped cylinder in terms of capped actions*, for a manifold target. Under the
+hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`,
+let {lean}`u` be $`C^2` and $`1`-periodic in $`t`, and let {lean}`D` be a disc bounding the output
+loop $`\gamma_a = u(a, \cdot)`. Gluing to {lean}`D` the cylinder swept by {lean}`u` from $`\gamma_a`
+to the input loop $`\gamma_b = u(b, \cdot)` gives a disc $`D \star u` bounding $`\gamma_b`, and the
+Floer energy of {lean}`u` over $`[a, b] \times [0, 1]` is the capped action of the input for
+$`\operatorname{Hb}(0)` minus that of the output for $`\operatorname{Hb}(\infty)`, minus the
+integrated curvature:
 
-`∫ E = A_{Hb 0}(γ_b, D ⋆ u) - A_{Hb ∞}(γ_a, D) - ∫ R_K(u)`,
+$`\int E = A_{\operatorname{Hb}(0)}(\gamma_b, D \star u) - A_{\operatorname{Hb}(\infty)}(\gamma_a, D) - \int R_K(u)`,
 
-for the capped action `A_H(γ, D) = ∫ D^*ω + ∫₀¹ H(t, γ(t)) dt` (`TauCeti.cappedLoopAction`). -/
+for the capped action $`A_H(\gamma, D) = \int D^*\omega + \int_0^1 H(t, \gamma(t))\,dt`
+({name}`TauCeti.cappedLoopAction`).
+-/
 theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_cappedLoopAction_sub
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -273,11 +290,13 @@ theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_c
   rw [cappedLoopAction_def, cappedLoopAction_def] at h ⊢
   linarith
 
-/-- **The energy bound of the capped cylinder**, for a manifold target. Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_cappedLoopAction_sub`, if
-`|Hb r| ≤ Bb r`, then the Floer energy over `[a, b] × [0, 1]` differs from the change of capped
-action `A_{Hb 0}(γ_b, D ⋆ u) - A_{Hb ∞}(γ_a, D)` by at most `Bb 1 + ∑ r, Bb r`, uniformly in the
-neck length and in `a` and `b`. -/
+/-- *The energy bound of the capped cylinder*, for a manifold target. Under the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_eq_cappedLoopAction_sub`,
+if {lean}`∀ r t x, |Hb r t x| ≤ Bb r`, then the Floer energy over $`[a, b] \times [0, 1]` differs
+from the change of capped action
+$`A_{\operatorname{Hb}(0)}(\gamma_b, D \star u) - A_{\operatorname{Hb}(\infty)}(\gamma_a, D)` by at
+most $`\operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`, uniformly in the neck length and in
+{lean}`a` and {lean}`b`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -296,13 +315,14 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_cappedCylinderComponent_
   exact ω.abs_setIntegral_hamiltonianCurvature_cappedCylinderComponent_le hHb hHbs hL hBb u
     (prod_mono (subset_univ _) subset_rfl)
 
-/-- **The action bound of the capped cylinder**, for a manifold target. Under the hypotheses of
-`IsNondegenerate.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le`, if `u` solves
-the Floer equation on the rectangle for almost complex structures `J z` on `T_{u z} M` tamed by
-`ω`, then the capped action of the output loop `γ_a = u(a, ·)` with its disc `D` is at most that
-of the input loop `γ_b = u(b, ·)` with the transported disc `D ⋆ u`, plus `Bb 1 + ∑ r, Bb r`:
+/-- *The action bound of the capped cylinder*, for a manifold target. Under the hypotheses of
+{name}`IsNondegenerate.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le`, if {lean}`u`
+solves the Floer equation on the rectangle for almost complex structures $`J(z)` on $`T_{u z} M`
+tamed by {lean}`ω`, then the capped action of the output loop $`\gamma_a = u(a, \cdot)` with its
+disc {lean}`D` is at most that of the input loop $`\gamma_b = u(b, \cdot)` with the transported disc
+$`D \star u`, plus $`\operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`:
 
-`A_{Hb ∞}(γ_a, D) ≤ A_{Hb 0}(γ_b, D ⋆ u) + Bb 1 + ∑ r, Bb r`.
+$`A_{\operatorname{Hb}(\infty)}(\gamma_a, D) \le A_{\operatorname{Hb}(0)}(\gamma_b, D \star u) + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`.
 
 This is the action filtration shift of the capping family on a manifold target, the same at
 every neck length. -/
@@ -328,11 +348,11 @@ theorem IsNondegenerate.cappedLoopAction_le_add_add_sum_of_cappedCylinderCompone
     hL hBb hu hper ha hb hD)).2
   linarith
 
-/-- **The curvature of the capped cylinder is integrable**, for a manifold target. For a
-nondegenerate two-form on a finite-dimensional manifold, period-one `C¹` Hamiltonians `Hb` and
-`L > 4`, the curvature of the capped datum along a continuous map `u` is integrable over the strip
-`ℝ × [0, 1]`: it is continuous, and it vanishes for `s > 2` and for `s < -3`, where the datum is
-`Hb 0 (t) dt` and `Hb ∞ (t) dt`. -/
+/-- *The curvature of the capped cylinder is integrable*, for a manifold target. For a nondegenerate
+two-form on a finite-dimensional manifold, period-one $`C^1` Hamiltonians {lean}`Hb` and $`L > 4`,
+the curvature of the capped datum along a continuous map {lean}`u` is integrable over the strip
+$`\mathbb{R} \times [0, 1]`: it is continuous, and it vanishes for $`s > 2` and for $`s < -3`, where
+the datum is $`\operatorname{Hb}(0)(t)\,dt` and $`\operatorname{Hb}(\infty)(t)\,dt`. -/
 theorem IsNondegenerate.integrableOn_hamiltonianCurvature_cappedCylinderComponent
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -364,13 +384,13 @@ theorem IsNondegenerate.integrableOn_hamiltonianCurvature_cappedCylinderComponen
   · simp [hσ]
   · simp [hσ, hq.self_of_nhds]
 
-/-- **The energy density of the capped cylinder is integrable**, for a manifold target. Let `ω` be
-a nondegenerate two-form on a finite-dimensional manifold, `Hb` bounded period-one `C¹`
-Hamiltonians and `L > 4`, and let `u` be a `C¹` map with `u(s, 1) = u(s, 0)` whose symplectic area
-density is integrable over the strip `ℝ × [0, 1]` and whose Floer energy density for the capped
-datum is nonnegative there, as for a solution of the Floer equation with almost complex structures
-tamed by `ω`. Then the energy density is integrable over the strip. No convergence of the loops of
-`u` is assumed. -/
+/-- *The energy density of the capped cylinder is integrable*, for a manifold target. Let {lean}`ω`
+be a nondegenerate two-form on a finite-dimensional manifold, {lean}`Hb` bounded period-one $`C^1`
+Hamiltonians and $`L > 4`, and let {lean}`u` be a $`C^1` map with $`u(s, 1) = u(s, 0)` whose
+symplectic area density is integrable over the strip $`\mathbb{R} \times [0, 1]` and whose Floer
+energy density for the capped datum is nonnegative there, as for a solution of the Floer equation
+with almost complex structures tamed by {lean}`ω`. Then the energy density is integrable over the
+strip. No convergence of the loops of {lean}`u` is assumed. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -396,17 +416,18 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent
   · simp [cappedCylinderComponent_of_le_neg_three (hHb inf) hL₂ hz]
   · simp [cappedCylinderComponent_of_two_le (hHb zero) hL₂ (by linarith : 2 ≤ z.1)]
 
-/-- **The energy identity of the capped cylinder over the whole cylinder**, for a manifold target.
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold, `Hb` bounded period-one `C¹`
-Hamiltonians and `L > 4`, and let `u` be a `C¹` map with `u(s, 1) = u(s, 0)`, whose energy
-density and symplectic area density for the capped datum are integrable over the strip
-`ℝ × [0, 1]`. If along a countably generated filter `a i → -∞` and `b i → ∞`, and the loops
-`u(a i, ·)` and `u(b i, ·)` converge pointwise to loops `x_inf` and `x₀`, then
+/-- *The energy identity of the capped cylinder over the whole cylinder*, for a manifold target. Let
+{lean}`ω` be a nondegenerate two-form on a finite-dimensional manifold, {lean}`Hb` bounded
+period-one $`C^1` Hamiltonians and $`L > 4`, and let {lean}`u` be a $`C^1` map with
+$`u(s, 1) = u(s, 0)`, whose energy density and symplectic area density for the capped datum are
+integrable over the strip $`\mathbb{R} \times [0, 1]`. If along a countably generated filter
+$`a i \to -\infty` and $`b i \to \infty`, and the loops $`u(a i, \cdot)` and $`u(b i, \cdot)`
+converge pointwise to loops {lean}`x_inf` and {lean}`x₀`, then
 
-`∫ E = ∫ u^*ω + ∫₀¹ Hb 0 (t, x₀(t)) dt - ∫₀¹ Hb ∞ (t, x_inf(t)) dt - ∫ R_K(u)`
+$`\int E = \int u^*\omega + \int_0^1 \operatorname{Hb}(0)(t, x_0(t))\,dt - \int_0^1 \operatorname{Hb}(\infty)(t, x_{\mathrm{inf}}(t))\,dt - \int R_K(u)`
 
-over the strip: the input loop `x₀` is asymptotic to the end at `0` and the output loop `x_inf`
-to the end at `∞`. -/
+over the strip: the input loop {lean}`x₀` is asymptotic to the end at $`0` and the output loop
+{lean}`x_inf` to the end at $`\infty`. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod
     {ι : Type*} (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -442,17 +463,18 @@ theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ
   · simp [cappedCylinderComponent_of_le_neg_three (hHb inf) hL₂ hz]
   · simp [cappedCylinderComponent_of_two_le (hHb zero) hL₂ (by linarith : 2 ≤ z.1)]
 
-/-- **The action bound of the capped cylinder at its asymptotic loops**, for a manifold target.
-Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`, if `u` solves the
-Floer equation on the strip `ℝ × [0, 1]` for almost complex structures `J z` on `T_{u z} M` tamed
-by `ω`, then, without assuming that its energy density is integrable,
+/-- *The action bound of the capped cylinder at its asymptotic loops*, for a manifold target. Under
+the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`, if {lean}`u`
+solves the Floer equation on the strip $`\mathbb{R} \times [0, 1]` for almost complex structures
+$`J(z)` on $`T_{u z} M` tamed by {lean}`ω`, then, without assuming that its energy density is
+integrable,
 
-`∫₀¹ Hb ∞ (t, x_inf(t)) dt ≤ ∫ u^*ω + ∫₀¹ Hb 0 (t, x₀(t)) dt + Bb 1 + ∑ r, Bb r`.
+$`\int_0^1 \operatorname{Hb}(\infty)(t, x_{\mathrm{inf}}(t))\,dt \le \int u^*\omega + \int_0^1 \operatorname{Hb}(0)(t, x_0(t))\,dt + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`.
 
-For a disc `D` bounding the output loop `x_inf`, this bounds the capped action of the output by
-that of the input capped by `D` glued to `u`, up to the same constant at every neck length: the
-action filtration shift of the capping family between asymptotic orbits. -/
+For a disc $`D` bounding the output loop {lean}`x_inf`, this bounds the capped action of the output
+by that of the input capped by $`D` glued to {lean}`u`, up to the same constant at every neck
+length: the action filtration shift of the capping family between asymptotic orbits. -/
 theorem IsNondegenerate.intervalIntegral_le_add_add_sum_of_cappedCylinderComponent
     {ι : Type*} (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -483,16 +505,17 @@ theorem IsNondegenerate.intervalIntegral_le_add_add_sum_of_cappedCylinderCompone
   linarith [(abs_le.1 (ω.abs_setIntegral_hamiltonianCurvature_cappedCylinderComponent_le hHb hHbs
     hL hBb u subset_rfl)).1]
 
-/-- **The energy bound of the capped cylinder over the whole cylinder**, for a manifold target.
-Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`, the Floer energy of
-`u` over the strip `ℝ × [0, 1]` is at most
+/-- *The energy bound of the capped cylinder over the whole cylinder*, for a manifold target. Under
+the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`, the Floer
+energy of {lean}`u` over the strip $`\mathbb{R} \times [0, 1]` is at most
 
-`∫ u^*ω + ∫₀¹ Hb 0 (t, x₀(t)) dt - ∫₀¹ Hb ∞ (t, x_inf(t)) dt + Bb 1 + ∑ r, Bb r`.
+$`\int u^*\omega + \int_0^1 \operatorname{Hb}(0)(t, x_0(t))\,dt - \int_0^1 \operatorname{Hb}(\infty)(t, x_{\mathrm{inf}}(t))\,dt + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`.
 
-For a disc `D` bounding the output loop `x_inf`, the first three terms are the capped action of the
-input `x₀`, capped by `D` glued to `u`, minus that of the output capped by `D`. So the energy is
-bounded by the change of capped action, up to the same constant at every neck length. -/
+For a disc $`D` bounding the output loop {lean}`x_inf`, the first three terms are the capped action
+of the input {lean}`x₀`, capped by $`D` glued to {lean}`u`, minus that of the output capped by $`D`.
+So the energy is bounded by the change of capped action, up to the same constant at every neck
+length. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod_le
     {ι : Type*} (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -519,11 +542,12 @@ theorem IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ
     hL hBb u subset_rfl)).1]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energy density of the capping family in the coordinates of the end at `0`**, for a
-manifold target. If `u` is differentiable at `φ_0(ζ)`, the Floer energy density of `u ∘ φ_0` at
-`ζ` for the capped datum on the cylinder is the Jacobian determinant of `φ_0` at `ζ` times the
-energy density of `u` at `φ_0(ζ)` for the datum obtained by plumbing the negative plane with
-Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`. -/
+/-- *The energy density of the capping family in the coordinates of the end at $`0`*, for a manifold
+target. If {lean}`u` is differentiable at $`\varphi_0(\zeta)`, the Floer energy density of
+$`u \circ \varphi_0` at {lean}`ζ` for the capped datum on the cylinder is the Jacobian determinant
+of $`\varphi_0` at {lean}`ζ` times the energy density of {lean}`u` at $`\varphi_0(\zeta)` for the
+datum obtained by plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the
+input end at $`1` of the pair of pants with Hamiltonians {lean}`Hb`. -/
 theorem floerEnergyDensity_cappedCylinderComponent_comp_endChart (ω : SmoothTwoForm I M)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -546,13 +570,13 @@ theorem floerEnergyDensity_cappedCylinderComponent_comp_endChart (ω : SmoothTwo
       Complex.I _)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energy of the capping family in the coordinates of the end at `0`**, for a manifold
-target. For period-one `C¹` Hamiltonians `Hb` and `L > 4`, and a map `u` differentiable at the
-points of the image under the end chart of `0` of a measurable set `s` in a band
-`ℝ × [t₀, t₀ + 1)`, the Floer energy of `u` over this image for the datum obtained by plumbing the
-negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with
-Hamiltonians `Hb` is the Floer energy of `u ∘ φ_0` over `s` for the capped datum on the
-cylinder. -/
+/-- *The energy of the capping family in the coordinates of the end at $`0`*, for a manifold target.
+For period-one $`C^1` Hamiltonians {lean}`Hb` and $`L > 4`, and a map {lean}`u` differentiable at
+the points of the image under the end chart of $`0` of a measurable set {lean}`s` in a band
+$`\mathbb{R} \times [t_0, t_0 + 1)`, the Floer energy of {lean}`u` over this image for the datum
+obtained by plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the input end
+at $`1` of the pair of pants with Hamiltonians {lean}`Hb` is the Floer energy of
+$`u \circ \varphi_0` over {lean}`s` for the capped datum on the cylinder. -/
 theorem integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation
     (ω : SmoothTwoForm I M) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -577,12 +601,13 @@ theorem integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation
     perturbationPullback_endChart_zero_plumbedPerturbation_stdComplexLineImag]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The capping family on the cylinder**, for a manifold target. For period-one `C¹`
-Hamiltonians `Hb` and `L > 4`, if `u` is differentiable at `φ_0(ζ)` and solves the Floer equation
-there for an almost complex structure `J` on `T_{u(φ_0 ζ)} M` and the datum obtained by plumbing
-the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with
-Hamiltonians `Hb`, then `u ∘ φ_0` solves the Floer equation at `ζ` for `J` and the capped datum on
-the cylinder: the end chart `φ_0` of `0` is holomorphic. -/
+/-- *The capping family on the cylinder*, for a manifold target. For period-one $`C^1` Hamiltonians
+{lean}`Hb` and $`L > 4`, if {lean}`u` is differentiable at $`\varphi_0(\zeta)` and solves the Floer
+equation there for an almost complex structure {lean}`J` on $`T_{u(\varphi_0 \zeta)} M` and the
+datum obtained by plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the
+input end at $`1` of the pair of pants with Hamiltonians {lean}`Hb`, then $`u \circ \varphi_0`
+solves the Floer equation at {lean}`ζ` for {lean}`J` and the capped datum on the cylinder: the end
+chart $`\varphi_0` of $`0` is holomorphic. -/
 theorem isComplexLinearMap_perturbedMFDeriv_cappedCylinderComponent_comp_endChart
     (ω : SmoothTwoForm I M) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -608,12 +633,13 @@ theorem isComplexLinearMap_perturbedMFDeriv_cappedCylinderComponent_comp_endChar
     (isComplexLinearMap_fderiv_endChart zero ζ) hfloer
 
 omit [FiniteDimensional ℝ E] in
-/-- **The energy density of the capping family is integrable on the capped plane**, for a manifold
-target. Let `u` be differentiable on a measurable subset `Ω` of the capped plane `ℂ ∖ {0}`, in
-real coordinates. If the Floer energy density of `u ∘ φ_0` for the capped datum on the cylinder is
-integrable over the strip `ℝ × [0, 1]`, then the energy density of `u` for the datum obtained by
-plumbing the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants
-with Hamiltonians `Hb` is integrable on `Ω`. -/
+/-- *The energy density of the capping family is integrable on the capped plane*, for a manifold
+target. Let {lean}`u` be differentiable on a measurable subset {lean}`Ω` of the capped plane
+$`\mathbb{C} \setminus \{0\}`, in real coordinates. If the Floer energy density of
+$`u \circ \varphi_0` for the capped datum on the cylinder is integrable over the strip
+$`\mathbb{R} \times [0, 1]`, then the energy density of {lean}`u` for the datum obtained by plumbing
+the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the input end at $`1` of the pair
+of pants with Hamiltonians {lean}`Hb` is integrable on {lean}`Ω`. -/
 theorem integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf (ω : SmoothTwoForm I M)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -641,15 +667,16 @@ theorem integrableOn_floerEnergyDensity_plumbedPerturbation_single_inf (ω : Smo
           abs_of_nonneg (det_fderiv_endChart_nonneg zero ζ), smul_eq_mul]]
   exact hE.mono_set fun ζ hζ ↦ ⟨mem_univ _, Ico_subset_Icc_self hζ.2.2⟩
 
-/-- **The energy density of a solution of the capping family is integrable**, for a manifold
-target. Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, `Hb` bounded
-period-one `C¹` Hamiltonians and `L > 4`. Let `u` be a `C¹` map on the capped plane `ℂ ∖ {0}`, in
-real coordinates, solving the Floer equation there for almost complex structures `J z` on
-`T_{u z} M` tamed by `ω` and the datum obtained by plumbing the negative plane with Hamiltonian
-`Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`, along a neck of
-length `L`. If the symplectic area density of `u ∘ φ_0`, its reading in the coordinates `(s, t)`
-of the end at `0`, is integrable over the strip `ℝ × [0, 1]`, then so is its Floer energy density
-for the capped datum on the cylinder. -/
+/-- *The energy density of a solution of the capping family is integrable*, for a manifold target.
+Let {lean}`ω` be a nondegenerate two-form on a finite-dimensional manifold {lean}`M`, {lean}`Hb`
+bounded period-one $`C^1` Hamiltonians and $`L > 4`. Let {lean}`u` be a $`C^1` map on the capped
+plane $`\mathbb{C} \setminus \{0\}`, in real coordinates, solving the Floer equation there for
+almost complex structures $`J(z)` on $`T_{u z} M` tamed by {lean}`ω` and the datum obtained by
+plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the input end at $`1` of
+the pair of pants with Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`. If the symplectic
+area density of $`u \circ \varphi_0`, its reading in the coordinates $`(s, t)` of the end at $`0`,
+is integrable over the strip $`\mathbb{R} \times [0, 1]`, then so is its Floer energy density for
+the capped datum on the cylinder. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent_comp_endChart
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)
@@ -680,23 +707,24 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_cappedCylinderComponent_
     (ω.isComplexLinearMap_perturbedMFDeriv_cappedCylinderComponent_comp_endChart hHb hHbs hL
       ((hu.contMDiffAt (hS.mem_nhds (hφS ζ))).mdifferentiableAt one_ne_zero) (hfloer _ (hφS ζ)))
 
-/-- **The energy of the capping family on the capped plane**, for a manifold target. Let `ω` be a
-nondegenerate two-form on a finite-dimensional manifold `M`, `Hb` bounded period-one `C¹`
-Hamiltonians, `|Hb r| ≤ Bb r`, and `L > 4`. Let `u` be a `C¹` map on the capped plane `ℂ ∖ {0}`,
-in real coordinates, solving the Floer equation there for almost complex structures `J z` on
-`T_{u z} M` tamed by `ω` and the datum obtained by plumbing the negative plane with Hamiltonian
-`Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`, along a neck of
-length `L`. Read `u` in the coordinates `(s, t)` of the end at `0`, which cover the capped plane,
-and suppose that its loops `t ↦ u(s, t)` converge pointwise to `x₀` as `s → ∞` and to `x_inf` as
-`s → -∞`, and that its area density in these coordinates is integrable over the strip
-`ℝ × [0, 1]`. Then the Floer energy of `u` over every measurable subset `Ω` of the capped plane is
-at most
+/-- *The energy of the capping family on the capped plane*, for a manifold target. Let {lean}`ω` be
+a nondegenerate two-form on a finite-dimensional manifold {lean}`M`, {lean}`Hb` bounded period-one
+$`C^1` Hamiltonians, {lean}`∀ r t x, |Hb r t x| ≤ Bb r`, and $`L > 4`. Let {lean}`u` be a $`C^1` map
+on the capped plane $`\mathbb{C} \setminus \{0\}`, in real coordinates, solving the Floer equation
+there for almost complex structures $`J(z)` on $`T_{u z} M` tamed by {lean}`ω` and the datum
+obtained by plumbing the negative plane with Hamiltonian $`\operatorname{Hb}(1)` into the input end
+at $`1` of the pair of pants with Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`. Read
+{lean}`u` in the coordinates $`(s, t)` of the end at $`0`, which cover the capped plane, and suppose
+that its loops $`t \mapsto u(s, t)` converge pointwise to {lean}`x₀` as $`s \to \infty` and to
+{lean}`x_inf` as $`s \to -\infty`, and that its area density in these coordinates is integrable over
+the strip $`\mathbb{R} \times [0, 1]`. Then the Floer energy of {lean}`u` over every measurable
+subset {lean}`Ω` of the capped plane is at most
 
-`∫ (u ∘ φ_0)^*ω + ∫₀¹ Hb 0 (t, x₀(t)) dt - ∫₀¹ Hb ∞ (t, x_inf(t)) dt + Bb 1 + ∑ r, Bb r`,
+$`\int (u \circ \varphi_0)^*\omega + \int_0^1 \operatorname{Hb}(0)(t, x_0(t))\,dt - \int_0^1 \operatorname{Hb}(\infty)(t, x_{\mathrm{inf}}(t))\,dt + \operatorname{Bb}(1) + \sum_r \operatorname{Bb}(r)`,
 
-whatever the neck length. For a disc `D` bounding `x_inf`, the first three terms are the capped
-action of the input `x₀`, capped by `D` glued to `u`, minus the capped action of the output
-`x_inf`, capped by `D`. -/
+whatever the neck length. For a disc $`D` bounding {lean}`x_inf`, the first three terms are the
+capped action of the input {lean}`x₀`, capped by $`D` glued to {lean}`u`, minus the capped action of
+the output {lean}`x_inf`, capped by $`D`. -/
 theorem IsNondegenerate.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le
     (hω : ω.IsNondegenerate) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r))) (hL : 4 < L)

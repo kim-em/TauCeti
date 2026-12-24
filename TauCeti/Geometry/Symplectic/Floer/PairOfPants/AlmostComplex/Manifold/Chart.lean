@@ -8,27 +8,32 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Chart
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Capped
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The capped and pair-of-pants structures in the charts of a manifold
 
-Let `σ` be a two-form on a manifold `M` compatible with a smooth almost complex structure `J₀`,
-and let `J q t` be period-one `σ`-tame end structures which are `C^n` on `ℝ × M`. This file reads
-the capped structures `TauCeti.SmoothTwoForm.Compatible.cappedAlmostComplex h₀ J hJ` and the
-pair-of-pants structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ` in the
-charts of `M`, as families over the plane chart `ℝ × ℝ`, and shows that they are `C^n` there, which
-is the regularity the Floer compactness and asymptotic arguments ask of their structures.
+Let $`\sigma` be a two-form on a manifold $`M` compatible with a smooth almost complex structure
+$`J_0`, and let $`J(q, t)` be period-one $`\sigma`-tame end structures which are $`C^n` on
+$`\mathbb{R} \times M`. This file reads the capped structures
+{name}`TauCeti.SmoothTwoForm.Compatible.cappedAlmostComplex` and the pair-of-pants structure
+{name}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex` of this data (the compatibility
+of $`\sigma` with $`J_0` and the tame family $`J`) in the charts of $`M`, as
+families over the plane chart $`\mathbb{R} \times \mathbb{R}`, and shows that they are $`C^n` there,
+which is the regularity the Floer compactness and asymptotic arguments ask of their structures.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex`: the capped structures of a
-  fixed neck length are `C^n` in the charts of `M`.
-* `Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`: so is the pair-of-pants
-  structure, on the pair of pants.
-* `Compatible.exists_eq_pairOfPantsAlmostComplex`: the pair-of-pants structure extended to the
-  plane chart, `C²` and tamed on the pair of pants.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex)}`Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex`:
+  the capped structures of a fixed neck length are $`C^n` in the charts of $`M`.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex)}`Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`:
+  so is the pair-of-pants structure, on the pair of pants.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.exists_eq_pairOfPantsAlmostComplex)}`Compatible.exists_eq_pairOfPantsAlmostComplex`:
+  the pair-of-pants structure extended to the plane chart, $`C^2` and tamed on the pair of pants.
 -/
 
 public section
@@ -45,9 +50,10 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **The capped structures are `C^n` in the charts of `M`.** The capped structures with cutoff
-parameter `1` and a fixed neck length `L`, read in the chart at every point of `M`, are `C^n` on the
-whole plane chart `ℝ × ℝ`, for period-one end structures which are `C^n` on `ℝ × M`. -/
+/-- *The capped structures are $`C^n` in the charts of {lean}`M`.* The capped structures with cutoff
+parameter $`1` and a fixed neck length {lean}`L`, read in the chart at every point of {lean}`M`, are
+$`C^n` on the whole plane chart $`\mathbb{R} \times \mathbb{R}`, for period-one end structures which
+are $`C^n` on $`\mathbb{R} \times M`. -/
 theorem Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex {ω : SmoothTwoForm I M}
     {J₀ : SmoothAlmostComplexStructure I M} (h₀ : ω.Compatible J₀)
     {J : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJ : ∀ q t, ω.Tames (J q t))
@@ -65,12 +71,13 @@ theorem Compatible.contDiffOn_almostComplexInChartAt_cappedAlmostComplex {ω : S
     (fun z _ x ↦ (h₀.contMDiff_cappedAlmostComplex J hJ hJp hJs contMDiff_const contMDiff_const
       ((equivRealProdCLM.symm.contDiff.contMDiff).comp contMDiff_fst) contMDiff_snd) (z, x)) α
 
-/-- **The pair-of-pants structure is `C^n` in the charts of `M`.** A family of structures on the
-plane chart which agrees on the pair of pants `S` with the pair-of-pants structure
-`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ`, read in the chart at every
-point of `M`, is `C^n` on `S` times the chart target, for period-one end structures which are
-`C^n` on `ℝ × M`. Near each point of `S` it is a capped structure of a fixed neck length
-(`TauCeti.SmoothTwoForm.Compatible.cappedAlmostComplex_eq_pairOfPantsAlmostComplex`). -/
+/-- *The pair-of-pants structure is $`C^n` in the charts of {lean}`M`.* A family of structures on
+the plane chart which agrees on the pair of pants $`S` with the pair-of-pants structure
+{lean}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ`, read in the chart at
+every point of {lean}`M`, is $`C^n` on $`S` times the chart target, for period-one end structures
+which are $`C^n` on $`\mathbb{R} \times M`. Near each point of $`S` it is a capped structure of a
+fixed neck length
+({name}`TauCeti.SmoothTwoForm.Compatible.cappedAlmostComplex_eq_pairOfPantsAlmostComplex`). -/
 theorem Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex
     {ω : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M} (h₀ : ω.Compatible J₀)
     {J : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJ : ∀ q t, ω.Tames (J q t))
@@ -99,12 +106,12 @@ theorem Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex
     h₀.pairOfPantsAlmostComplex_eq_cappedAlmostComplex_of_mem_truncation J hJ
       (w := ⟨equivRealProdCLM.symm q.1, hq.1.1⟩) (interior_subset hq.2.1)]
 
-/-- **The pair-of-pants structure, extended to the plane chart.** Extending the pair-of-pants
-structure `TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ` off the pair of pants
-`S` by `J₀` gives a family of structures on the plane chart which agrees on `S` with the
-pair-of-pants structure, is `C²` on `S` in the charts of `M`
-(`TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`), and
-is tamed by `ω` on `S`. -/
+/-- *The pair-of-pants structure, extended to the plane chart.* Extending the pair-of-pants
+structure {lean}`TauCeti.SmoothTwoForm.Compatible.pairOfPantsAlmostComplex h₀ J hJ` off the pair of
+pants $`S` by {lean}`J₀` gives a family of structures on the plane chart which agrees on $`S` with
+the pair-of-pants structure, is $`C^2` on $`S` in the charts of {lean}`M`
+({name}`TauCeti.SmoothTwoForm.Compatible.contDiffOn_almostComplexInChartAt_pairOfPantsAlmostComplex`),
+and is tamed by {lean}`ω` on $`S`. -/
 theorem Compatible.exists_eq_pairOfPantsAlmostComplex {ω : SmoothTwoForm I M}
     {J₀ : SmoothAlmostComplexStructure I M} (h₀ : ω.Compatible J₀)
     {J : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJ : ∀ q t, ω.Tames (J q t))

@@ -11,100 +11,127 @@ import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of the linearized Floer operator
 
-Let `u : ℝ × ℝ → V` be a map into a finite-dimensional symplectic vector space, and let
-`D ξ = ∂s ξ + J(z, u z) ∂t ξ + C(z) ξ` be the linearized Floer operator along `u`
-(`TauCeti.SymplecticForm.floerLinearization`), written with its zeroth-order part
-`C = TauCeti.SymplecticForm.floerLinearizationCoeff` (`floerLinearization_eq_add`). The
-coefficients `J(z, u z)` and `C(z)` depend on the domain point, through `z` and through `u`.
+Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a map into a finite-dimensional symplectic vector
+space, and let $`D \xi = \partial s \xi + J(z, u z) \partial t \xi + C(z) \xi` be the linearized
+Floer operator along $`u` ({name}`TauCeti.SymplecticForm.floerLinearization`), written with its
+zeroth-order part $`C` = {name}`TauCeti.SymplecticForm.floerLinearizationCoeff`
+({name (full := TauCeti.SymplecticForm.floerLinearization_eq_add)}`floerLinearization_eq_add`). The
+coefficients $`J(z, u z)` and $`C(z)` depend on the domain point, through $`z` and through $`u`.
 
-Cokernel elements of `D` are fields `η : ℝ × ℝ → V →L[ℝ] ℝ` of covectors annihilating its range
-for the duality pairing `∫ η(D ξ) ds dt`. This is the form in which the transversality arguments
-of `TauCeti.Geometry.Symplectic.Floer.Perturbation.Basic` and
-`TauCeti.Geometry.Symplectic.Floer.Transversality.AlmostComplexVariation` take them: Hamiltonian
-variations of the perturbation, and variations of the almost complex structure at injective
-points, force such an `η` to vanish on an open set. The pairing uses no metric on `V`, so no
-compatibility of `J` with `ω` is needed in this file (the `ω`-form below only asks that `J`
-preserve `ω`), and `J` need not square to `-1`.
+Cokernel elements of $`D` are fields $`\eta`, defined on $`\mathbb{R} \times \mathbb{R}` with values
+the continuous $`\mathbb{R}`-linear maps from $`V` to $`\mathbb{R}`, of covectors annihilating its
+range for the duality pairing $`\int \eta(D \xi) \, ds \, dt`. This is the form in which the
+transversality arguments of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Perturbation.Basic`
+and {module -checked}`TauCeti.Geometry.Symplectic.Floer.Transversality.AlmostComplexVariation` take
+them: Hamiltonian variations of the perturbation, and variations of the almost complex structure at
+injective points, force such an $`\eta` to vanish on an open set. The pairing uses no metric on
+$`V`, so no compatibility of $`J` with $`\omega` is needed in this file (the $`\omega`-form below
+only asks that $`J` preserve $`\omega`), and $`J` need not square to $`-1`.
 
-Integrating by parts against this pairing gives the **formal adjoint**
+Integrating by parts against this pairing gives the *formal adjoint*
 
-`D^* η = -∂s η - ∂t (η ∘ J(z, u z)) + η ∘ C(z)`
+$`D^* \eta = -\partial s \eta - \partial t (\eta \circ J(z, u z)) + \eta \circ C(z)`
 
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`), again a field of covectors.
+({forward}`TauCeti.SymplecticForm.floerLinearizationAdjoint`), again a field of covectors.
 
-* **Cauchy–Riemann form.** Expanding `∂t (η ∘ J)`, the adjoint is
-  `D^* η = -(∂s η + (∂t η) ∘ J + η ∘ (∂t J - C))`
-  (`floerLinearizationAdjoint_eq_neg`), where `∂t J` is the `t`-derivative of `z ↦ J(z, u z)`.
-  So `D^* η = 0` is a first-order real Cauchy–Riemann equation for `η` with leading coefficient
-  `θ ↦ θ ∘ J`, which is again a complex structure, on the dual space, when `J` is one: this is the
-  equation on which unique continuation for cokernel elements acts. Written through `ω` as the
-  vector field `ζ = ω♭⁻¹ ∘ η` (`fderiv_flatEquiv_symm_apply`), at a point where `J` preserves `ω`
-  the adjoint is `-ω♭` of `∂s ζ - J ∂t ζ + Aᵀ ζ`, a Cauchy–Riemann operator for `-J`, with
-  `A = ∂t J - C` and `ᵀ` the `ω`-transpose (`floerLinearizationAdjoint_eq_neg_flatEquiv`); for a
-  constant structure `J₀` and the zero perturbation, `A = 0`
-  (`floerLinearizationAdjoint_const_eq_neg_flatEquiv`), and `D^* η = 0` reads
-  `∂s η = -(∂t η) ∘ J₀`
-  (`fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero`). From
-  the first form, two adjoints differ on `η` by at most `‖J - J₁‖ ‖∂t η‖ + ‖A - A₁‖ ‖η‖`
-  (`norm_floerLinearizationAdjoint_sub_floerLinearizationAdjoint_le`), and translating the data,
-  the map and `η` translates the adjoint (`floerLinearizationAdjoint_comp_add_right`). The adjoint
-  on `η` only sees the data over the support of `η`: the structures near it and the perturbation
-  on it (`floerLinearizationAdjoint_congr_data_of_tsupport`), and the map near it
-  (`floerLinearizationAdjoint_congr_map_of_tsupport`).
-* **Weights.** Multiplying `η` by a function `β(s)` gives `β D^* η - β' η`
-  (`floerLinearizationAdjoint_smul_fst`); for a function `f` of both variables the derivative of
-  `f` in `t` also enters, through `η ∘ J` (`floerLinearizationAdjoint_fun_smul`), so
-  `‖D^* (f η)‖ ≤ |f| ‖D^* η‖ + ‖df‖ (1 + ‖J‖) ‖η‖`
-  (`norm_floerLinearizationAdjoint_fun_smul_le`), which is `‖df‖ (1 + ‖J‖) ‖η‖` when `D^* η = 0`
-  (`norm_floerLinearizationAdjoint_fun_smul_le_of_eq_zero`), and for `|f| ≤ 1`, `‖df‖ ≤ M` and
-  `‖J‖ ≤ B`,
-  `‖D^* (f η)‖² ≤ 2 ‖D^* η‖² + 2 (M (1 + B))² ‖η‖²`
-  (`norm_floerLinearizationAdjoint_fun_smul_sq_le`). In particular the weight `e^{δ s}` shifts
-  the adjoint by `-δ` (`floerLinearizationAdjoint_exp_smul`). Since
-  `D (e^{-δ s} ξ) = e^{-δ s} (D - δ) ξ`
-  (`TauCeti.SymplecticForm.floerLinearization_exp_smul`), this is the weight dual to `e^{-δ s}`:
-  both conjugated operators are `D - δ` and its adjoint `D^* - δ`. Integrated against a
-  continuous weight `w ≥ 0`, a cutoff `β` with values in `[0, 1]` costs
-  `∫ w ‖D^* (β η)‖² ≤ 2 ∫ w ‖D^* η‖² + C ∫_K ‖η‖²`, with `K` a compact set off which `dβ`
-  vanishes (`exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le`, the weighted adjoint
-  counterpart of `exists_integral_norm_floerLinearization_smul_sq_le`); the weighted square norm
-  of `D^* η` is integrable for `η` of compact support in an open set on which the data and the
-  weight are regular (`integrable_mul_norm_floerLinearizationAdjoint_sq`).
-* **Green's formula.** Pointwise,
-  `η(D ξ) = (D^* η)(ξ) + ∂s (η(ξ)) + ∂t ((η ∘ J)(ξ))`
-  (`apply_floerLinearization_eq_floerLinearizationAdjoint_apply_add`). Integrated, when the
-  common support of `η` and `ξ` is compact and `η`, `ξ` and the data are `C¹` (Hamiltonians `C²`)
-  on it, `∫ η(D ξ) = ∫ (D^* η)(ξ)` over the plane
-  (`integral_apply_floerLinearization_eq_integral_floerLinearizationAdjoint_apply`). Over a closed
-  rectangle, with regularity only on the rectangle, the same identity holds when `η(ξ)` takes
-  equal values on the two vertical sides and `(η ∘ J)(ξ)` on the two horizontal sides
-  (`setIntegral_apply_floerLinearization_eq_setIntegral_floerLinearizationAdjoint_apply`, by the
-  divergence theorem); on `[a, b] × [0, 1]` this covers `ξ` vanishing at `s = a, b` with `η`, `ξ`
-  and `J(·, u ·)` of period one in `t`.
-* **Classical cokernel elements.** If `η` is `C¹` on an open set `U`, then it annihilates `D ξ` for
-  every smooth `ξ` compactly supported in `U` exactly when `D^* η = 0` on `U`
-  (`forall_integral_apply_floerLinearization_eq_zero_iff`). This is the fundamental lemma of
-  the calculus of variations (`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`), applied to
-  Green's formula with test maps `φ v`.
+* *Cauchy–Riemann form.* Expanding $`\partial t (\eta \circ J)`, the adjoint is
+  $`D^* \eta = -(\partial s \eta + (\partial t \eta) \circ J + \eta \circ (\partial t J - C))`
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg)}`floerLinearizationAdjoint_eq_neg`),
+  where $`\partial t J` is the $`t`-derivative of $`z \mapsto J(z, u z)`. So $`D^* \eta = 0` is a
+  first-order real Cauchy–Riemann equation for $`\eta` with leading coefficient
+  $`\theta \mapsto \theta \circ J`, which is again a complex structure, on the dual space, when $`J`
+  is one: this is the equation on which unique continuation for cokernel elements acts. Written
+  through $`\omega` as the vector field $`\zeta = (\omega^\flat)^{-1} \circ \eta`
+  ({name (full := TauCeti.SymplecticForm.fderiv_flatEquiv_symm_apply)}`fderiv_flatEquiv_symm_apply`),
+  at a point where $`J` preserves $`\omega` the adjoint is $`-\omega^\flat` of
+  $`\partial s \zeta - J \partial t \zeta + A^T \zeta`, a Cauchy–Riemann operator for $`-J`, with
+  $`A = \partial t J - C` and $`{}^T` the $`\omega`-transpose
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg_flatEquiv)}`floerLinearizationAdjoint_eq_neg_flatEquiv`);
+  for a constant structure $`J_0` and the zero perturbation, $`A = 0`
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_const_eq_neg_flatEquiv)}`floerLinearizationAdjoint_const_eq_neg_flatEquiv`),
+  and $`D^* \eta = 0` reads $`\partial s \eta = -(\partial t \eta) \circ J_0`
+  ({forward (full := TauCeti.SymplecticForm.fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero)}`fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero`).
+  From the first form, two adjoints differ on $`\eta` by at most
+  $`\|J - J_1\| \|\partial t \eta\| + \|A - A_1\| \|\eta\|`
+  ({forward (full := TauCeti.SymplecticForm.norm_floerLinearizationAdjoint_sub_floerLinearizationAdjoint_le)}`norm_floerLinearizationAdjoint_sub_floerLinearizationAdjoint_le`),
+  and translating the data, the map and $`\eta` translates the adjoint
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_comp_add_right)}`floerLinearizationAdjoint_comp_add_right`).
+  The adjoint on $`\eta` only sees the data over the support of $`\eta`: the structures near it and
+  the perturbation on it
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_congr_data_of_tsupport)}`floerLinearizationAdjoint_congr_data_of_tsupport`),
+  and the map near it
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_congr_map_of_tsupport)}`floerLinearizationAdjoint_congr_map_of_tsupport`).
+* *Weights.* Multiplying $`\eta` by a function $`\beta(s)` gives $`\beta D^* \eta - \beta' \eta`
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_smul_fst)}`floerLinearizationAdjoint_smul_fst`);
+  for a function $`f` of both variables the derivative of $`f` in $`t` also enters, through
+  $`\eta \circ J`
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul)}`floerLinearizationAdjoint_fun_smul`),
+  so $`\|D^* (f \eta)\| \le |f| \|D^* \eta\| + \|df\| (1 + \|J\|) \|\eta\|`
+  ({forward (full := TauCeti.SymplecticForm.norm_floerLinearizationAdjoint_fun_smul_le)}`norm_floerLinearizationAdjoint_fun_smul_le`),
+  which is $`\|df\| (1 + \|J\|) \|\eta\|` when $`D^* \eta = 0`
+  ({forward (full := TauCeti.SymplecticForm.norm_floerLinearizationAdjoint_fun_smul_le_of_eq_zero)}`norm_floerLinearizationAdjoint_fun_smul_le_of_eq_zero`),
+  and for $`|f| \le 1`, $`\|df\| \le M` and $`\|J\| \le B`,
+  $`\|D^* (f \eta)\|^2 \le 2 \|D^* \eta\|^2 + 2 (M (1 + B))^2 \|\eta\|^2`
+  ({forward (full := TauCeti.SymplecticForm.norm_floerLinearizationAdjoint_fun_smul_sq_le)}`norm_floerLinearizationAdjoint_fun_smul_sq_le`).
+  In particular the weight $`e^{\delta s}` shifts the adjoint by $`-\delta`
+  ({forward (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_exp_smul)}`floerLinearizationAdjoint_exp_smul`).
+  Since $`D (e^{-\delta s} \xi) = e^{-\delta s} (D - \delta) \xi`
+  ({name}`TauCeti.SymplecticForm.floerLinearization_exp_smul`), this is the weight dual to
+  $`e^{-\delta s}`: both conjugated operators are $`D - \delta` and its adjoint $`D^* - \delta`.
+  Integrated against a continuous weight $`w \ge 0`, a cutoff $`\beta` with values in $`[0, 1]`
+  costs $`\int w \|D^* (\beta \eta)\|^2 \le 2 \int w \|D^* \eta\|^2 + C \int_K \|\eta\|^2`, with
+  $`K` a compact set off which $`d\beta` vanishes
+  ({forward (full := TauCeti.SymplecticForm.exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le)}`exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le`,
+  the weighted adjoint counterpart of
+  {name (full := TauCeti.SymplecticForm.exists_integral_norm_floerLinearization_smul_sq_le)}`exists_integral_norm_floerLinearization_smul_sq_le`);
+  the weighted square norm of $`D^* \eta` is integrable for $`\eta` of compact support in an open
+  set on which the data and the weight are regular
+  ({forward (full := TauCeti.SymplecticForm.integrable_mul_norm_floerLinearizationAdjoint_sq)}`integrable_mul_norm_floerLinearizationAdjoint_sq`).
+* *Green's formula.* Pointwise,
+  $`\eta(D \xi) = (D^* \eta)(\xi) + \partial s (\eta(\xi)) + \partial t ((\eta \circ J)(\xi))`
+  ({forward (full := TauCeti.SymplecticForm.apply_floerLinearization_eq_floerLinearizationAdjoint_apply_add)}`apply_floerLinearization_eq_floerLinearizationAdjoint_apply_add`).
+  Integrated, when the common support of $`\eta` and $`\xi` is compact and $`\eta`, $`\xi` and the
+  data are $`C^1` (Hamiltonians $`C^2`) on it, $`\int \eta(D \xi) = \int (D^* \eta)(\xi)` over the
+  plane
+  ({forward (full := TauCeti.SymplecticForm.integral_apply_floerLinearization_eq_integral_floerLinearizationAdjoint_apply)}`integral_apply_floerLinearization_eq_integral_floerLinearizationAdjoint_apply`).
+  Over a closed rectangle, with regularity only on the rectangle, the same identity holds when
+  $`\eta(\xi)` takes equal values on the two vertical sides and $`(\eta \circ J)(\xi)` on the two
+  horizontal sides
+  ({forward (full := TauCeti.SymplecticForm.setIntegral_apply_floerLinearization_eq_setIntegral_floerLinearizationAdjoint_apply)}`setIntegral_apply_floerLinearization_eq_setIntegral_floerLinearizationAdjoint_apply`,
+  by the divergence theorem); on $`[a, b] \times [0, 1]` this covers $`\xi` vanishing at $`s = a, b`
+  with $`\eta`, $`\xi` and $`J(\cdot, u \cdot)` of period one in $`t`.
+* *Classical cokernel elements.* If $`\eta` is $`C^1` on an open set $`U`, then it annihilates
+  $`D \xi` for every smooth $`\xi` compactly supported in $`U` exactly when $`D^* \eta = 0` on $`U`
+  ({forward (full := TauCeti.SymplecticForm.forall_integral_apply_floerLinearization_eq_zero_iff)}`forall_integral_apply_floerLinearization_eq_zero_iff`).
+  This is the fundamental lemma of the calculus of variations
+  ({name}`IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`), applied to Green's formula with
+  test maps $`\varphi v`.
 
-For the cylindrical datum `(J_t, 0, H_t)`, the zeroth-order coefficient `∂t J - C` at `z` is a
-continuous function `cylindricalAdjointCoeff (t, w z, ∂t w z)` of the time, the value and the slice
-velocity of the map (`fderiv_sub_floerLinearizationCoeff_eq_cylindricalAdjointCoeff`,
-`continuous_cylindricalAdjointCoeff`), uniformly continuous near the curve of a stationary
-cylinder (`exists_pos_forall_norm_cylindricalAdjointCoeff_sub_le`). This is how the coefficients
-of the adjoint along maps close to an orbit in `C¹` are compared with those at the orbit.
+For the cylindrical datum $`(J_t, 0, H_t)`, the zeroth-order coefficient $`\partial t J - C` at $`z`
+is a continuous function {forward}`TauCeti.SymplecticForm.cylindricalAdjointCoeff` evaluated at
+$`(t, w z, \partial t w z)` of the time, the value and the slice velocity of the map
+({forward (full := TauCeti.SymplecticForm.fderiv_sub_floerLinearizationCoeff_eq_cylindricalAdjointCoeff)}`fderiv_sub_floerLinearizationCoeff_eq_cylindricalAdjointCoeff`,
+{forward (full := TauCeti.SymplecticForm.continuous_cylindricalAdjointCoeff)}`continuous_cylindricalAdjointCoeff`),
+uniformly continuous near the curve of a stationary cylinder
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_cylindricalAdjointCoeff_sub_le)}`exists_pos_forall_norm_cylindricalAdjointCoeff_sub_le`).
+This is how the coefficients of the adjoint along maps close to an orbit in $`C^1` are compared with
+those at the orbit.
 
-For `t`-dependent data along a stationary map, the metric version of this adjoint, for the pairing
-`∫ ω(·, J_t ·)`, is `TauCeti.Floer.stationaryCylinderAdjoint`. The regularity of weak (`L²`)
-cokernel elements, which makes them `C¹`, is not treated here.
+For $`t`-dependent data along a stationary map, the metric version of this adjoint, for the pairing
+$`\int \omega(\cdot, J_t \cdot)`, is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Adjoint")}`TauCeti.Floer.stationaryCylinderAdjoint`.
+The regularity of weak ($`L^2`) cokernel elements, which makes them $`C^1`, is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendix C.1, on the formal adjoint of a real
   Cauchy–Riemann operator and the cokernel in transversality arguments.
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
@@ -121,12 +148,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {u ξ : ℝ × ℝ → V} {η η₁ η₂ : ℝ × ℝ → V →L[ℝ] ℝ} {z : ℝ × ℝ}
 
-/-- The **formal adjoint** of the linearized Floer operator along `u`, for the duality pairing
-`∫ η(ξ) ds dt` between covector fields `η` and maps `ξ`:
+/-- The *formal adjoint* of the linearized Floer operator along {lean}`u`, for the duality pairing
+$`\int \eta(\xi) \, ds \, dt` between covector fields {lean}`η` and maps $`\xi`:
 
-`D^* η = -∂s η - ∂t (η ∘ J(z, u z)) + η ∘ C(z)`,
+$`D^* \eta = -\partial s \eta - \partial t (\eta \circ J(z, u z)) + \eta \circ C(z)`,
 
-with `C = floerLinearizationCoeff` the zeroth-order part of `floerLinearization`. -/
+with $`C` = {name}`floerLinearizationCoeff` the zeroth-order part of {name}`floerLinearization`. -/
 noncomputable def floerLinearizationAdjoint (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     (η : ℝ × ℝ → V →L[ℝ] ℝ) (z : ℝ × ℝ) : V →L[ℝ] ℝ :=
@@ -169,7 +196,7 @@ theorem floerLinearizationAdjoint_smul (ω : SymplecticForm V)
   simp only [Pi.smul_apply, smul_apply, smul_comp, smul_add, smul_sub, smul_neg]
 
 /-- The formal adjoint is additive on covector fields differentiable at the domain point, when
-`w ↦ J(w, u w)` is differentiable there. -/
+$`w \mapsto J(w, u w)` is differentiable there. -/
 @[simp]
 theorem floerLinearizationAdjoint_add (hη₁ : DifferentiableAt ℝ η₁ z)
     (hη₂ : DifferentiableAt ℝ η₂ z) (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
@@ -185,7 +212,7 @@ theorem floerLinearizationAdjoint_add (hη₁ : DifferentiableAt ℝ η₁ z)
   abel
 
 /-- The formal adjoint is subtractive on covector fields differentiable at the domain point, when
-`w ↦ J(w, u w)` is differentiable there. -/
+$`w \mapsto J(w, u w)` is differentiable there. -/
 @[simp]
 theorem floerLinearizationAdjoint_sub (hη₁ : DifferentiableAt ℝ η₁ z)
     (hη₂ : DifferentiableAt ℝ η₂ z) (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
@@ -200,7 +227,7 @@ theorem floerLinearizationAdjoint_sub (hη₁ : DifferentiableAt ℝ η₁ z)
   simp only [sub_apply, Pi.sub_apply, sub_comp]
   abel
 
-/-- The formal adjoint at `z` depends only on the germ of the covector field at `z`. -/
+/-- The formal adjoint at {lean}`z` depends only on the germ of the covector field at {lean}`z`. -/
 theorem floerLinearizationAdjoint_congr_of_eventuallyEq (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) {z : ℝ × ℝ}
     (h : η₁ =ᶠ[𝓝 z] η₂) :
@@ -210,9 +237,9 @@ theorem floerLinearizationAdjoint_congr_of_eventuallyEq (ω : SymplecticForm V)
   rw [floerLinearizationAdjoint_def, floerLinearizationAdjoint_def, h.fderiv_eq, hc.fderiv_eq,
     h.eq_of_nhds]
 
-/-- The formal adjoint at `z` depends on the structures `J` only near `z`, through the
-`t`-derivative of `w ↦ η w ∘ J(w, u w)`, and on the perturbation `Ks`, `Kt` only at `z`, through
-the zeroth-order coefficient. -/
+/-- The formal adjoint at {lean}`z` depends on the structures {lean}`J` only near {lean}`z`, through
+the $`t`-derivative of $`w \mapsto \eta w \circ J(w, u w)`, and on the perturbation {lean}`Ks`,
+{lean}`Kt` only at {lean}`z`, through the zeroth-order coefficient. -/
 theorem floerLinearizationAdjoint_congr_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → V →L[ℝ] V} {Ks Ks' Kt Kt' : ℝ × ℝ → V → ℝ} (u : ℝ × ℝ → V)
     (η : ℝ × ℝ → V →L[ℝ] ℝ) {z : ℝ × ℝ} (hJ : J =ᶠ[𝓝 z] J') (hKs : Ks z = Ks' z)
@@ -223,9 +250,9 @@ theorem floerLinearizationAdjoint_congr_data (ω : SymplecticForm V)
   rw [floerLinearizationAdjoint_def, floerLinearizationAdjoint_def, hc.fderiv_eq,
     ω.floerLinearizationCoeff_congr_data u hJ.eq_of_nhds hKs hKt]
 
-/-- **Translation invariance of the formal adjoint.** Translating the data, the map and the
-covector field by `v` translates the formal adjoint by `v`, as for the linearized operator
-(`floerLinearization_comp_add_right`). -/
+/-- *Translation invariance of the formal adjoint.* Translating the data, the map and the covector
+field by {lean}`v` translates the formal adjoint by {lean}`v`, as for the linearized operator
+({name}`floerLinearization_comp_add_right`). -/
 theorem floerLinearizationAdjoint_comp_add_right (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     (η : ℝ × ℝ → V →L[ℝ] ℝ) (v z : ℝ × ℝ) :
@@ -244,9 +271,10 @@ theorem floerLinearizationAdjoint_of_notMem_tsupport (hz : z ∉ tsupport η) :
   rw [floerLinearizationAdjoint_congr_of_eventuallyEq ω J Ks Kt u
     (notMem_tsupport_iff_eventuallyEq.1 hz), floerLinearizationAdjoint_zero]
 
-/-- The formal adjoint on a covector field `η` depends on the data only over the topological
-support of `η`: near each of its points for the structures `J`, and at the point for the
-perturbation `Ks`, `Kt`. This is the counterpart of `floerLinearization_congr_data_of_tsupport`. -/
+/-- The formal adjoint on a covector field {lean}`η` depends on the data only over the topological
+support of {lean}`η`: near each of its points for the structures {lean}`J`, and at the point for the
+perturbation {lean}`Ks`, {lean}`Kt`. This is the counterpart of
+{name}`floerLinearization_congr_data_of_tsupport`. -/
 theorem floerLinearizationAdjoint_congr_data_of_tsupport (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → V →L[ℝ] V} {Ks Ks' Kt Kt' : ℝ × ℝ → V → ℝ} (u : ℝ × ℝ → V)
     (η : ℝ × ℝ → V →L[ℝ] ℝ)
@@ -259,7 +287,7 @@ theorem floerLinearizationAdjoint_congr_data_of_tsupport (ω : SymplecticForm V)
   · rw [floerLinearizationAdjoint_of_notMem_tsupport hz,
       floerLinearizationAdjoint_of_notMem_tsupport hz]
 
-/-- The formal adjoint at `z` depends only on the germ of the map at `z`. -/
+/-- The formal adjoint at {lean}`z` depends only on the germ of the map at {lean}`z`. -/
 theorem floerLinearizationAdjoint_congr_map_of_eventuallyEq (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u u' : ℝ × ℝ → V}
     (η : ℝ × ℝ → V →L[ℝ] ℝ) {z : ℝ × ℝ} (h : u =ᶠ[𝓝 z] u') :
@@ -269,9 +297,9 @@ theorem floerLinearizationAdjoint_congr_map_of_eventuallyEq (ω : SymplecticForm
   rw [floerLinearizationAdjoint_def, floerLinearizationAdjoint_def, hc.fderiv_eq,
     ω.floerLinearizationCoeff_congr_of_eventuallyEq J Ks Kt h]
 
-/-- The formal adjoint on a covector field `η` depends on the map only near the topological
-support of `η`. This is the counterpart for the map of
-`floerLinearizationAdjoint_congr_data_of_tsupport`. -/
+/-- The formal adjoint on a covector field {lean}`η` depends on the map only near the topological
+support of {lean}`η`. This is the counterpart for the map of
+{name}`floerLinearizationAdjoint_congr_data_of_tsupport`. -/
 theorem floerLinearizationAdjoint_congr_map_of_tsupport (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u u' : ℝ × ℝ → V}
     (η : ℝ × ℝ → V →L[ℝ] ℝ) (h : ∀ z ∈ tsupport η, u =ᶠ[𝓝 z] u') :
@@ -284,10 +312,11 @@ theorem floerLinearizationAdjoint_congr_map_of_tsupport (ω : SymplecticForm V)
 
 /-! ### The Cauchy–Riemann form and weights -/
 
-/-- **The formal adjoint as a Cauchy–Riemann operator.** For a covector field `η` and
-`w ↦ J(w, u w)` differentiable at `z`,
-`D^* η = -(∂s η + (∂t η) ∘ J + η ∘ (∂t J - C))`, where `∂t J` is the `t`-derivative of
-`w ↦ J(w, u w)` and `C = floerLinearizationCoeff`. -/
+/-- *The formal adjoint as a Cauchy–Riemann operator.* For a covector field {lean}`η` and
+$`w \mapsto J(w, u w)` differentiable at {lean}`z`,
+$`D^* \eta = -(\partial s \eta + (\partial t \eta) \circ J + \eta \circ (\partial t J - C))`, where
+$`\partial t J` is the $`t`-derivative of $`w \mapsto J(w, u w)` and $`C` =
+{name}`floerLinearizationCoeff`. -/
 theorem floerLinearizationAdjoint_eq_neg (hη : DifferentiableAt ℝ η z)
     (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
     ω.floerLinearizationAdjoint J Ks Kt u η z =
@@ -298,14 +327,16 @@ theorem floerLinearizationAdjoint_eq_neg (hη : DifferentiableAt ℝ η z)
   simp only [add_apply, comp_apply, compL_apply, flip_apply, comp_sub]
   abel
 
-/-- **The formal adjoint through `ω`.** Write a covector field as `η = ω♭ ∘ ζ`, where
-`ω♭ v = ω(v, ·)`. At a point where `J(z, u z)` preserves `ω`, the formal adjoint is `-ω♭` of
+/-- *The formal adjoint through {lean}`ω`.* Write a covector field as
+$`\eta = \omega^\flat \circ \zeta`, where $`\omega^\flat v = \omega(v, \cdot)`. At a point where
+$`J(z, u z)` preserves {lean}`ω`, the formal adjoint is $`-\omega^\flat` of
 
-`∂s ζ - J(z, u z) ∂t ζ + Aᵀ ζ`,
+$`\partial s \zeta - J(z, u z) \partial t \zeta + A^T \zeta`,
 
-where `A = ∂t J - C` is the zeroth-order coefficient of `floerLinearizationAdjoint_eq_neg` and `ᵀ`
-is the `ω`-transpose. This is a Cauchy–Riemann operator for `-J`, which is compatible with `-ω`
-when `J` is compatible with `ω`. -/
+where $`A = \partial t J - C` is the zeroth-order coefficient of
+{name}`floerLinearizationAdjoint_eq_neg` and $`{}^T` is the {lean}`ω`-transpose. This is a
+Cauchy–Riemann operator for $`-J`, which is compatible with $`-\omega` when {lean}`J` is compatible
+with {lean}`ω`. -/
 theorem floerLinearizationAdjoint_eq_neg_flatEquiv (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {η : ℝ × ℝ → V →L[ℝ] ℝ} {z : ℝ × ℝ} (hη : DifferentiableAt ℝ η z)
@@ -328,9 +359,10 @@ theorem floerLinearizationAdjoint_eq_neg_flatEquiv (ω : SymplecticForm V)
     LinearMap.coe_toContinuousLinearMap']
   ring
 
-/-- **The formal adjoint of constant data.** For a constant `ω`-invariant structure `J₀` and the
-zero perturbation, the formal adjoint along any map is `-ω♭ (∂s ζ - J₀ ∂t ζ)` for `ζ = ω♭⁻¹ ∘ η`:
-a Cauchy–Riemann operator for `-J₀`. -/
+/-- *The formal adjoint of constant data.* For a constant {lean}`ω`-invariant structure {lean}`J₀`
+and the zero perturbation, the formal adjoint along any map is
+$`-\omega^\flat (\partial s \zeta - J_0 \partial t \zeta)` for
+$`\zeta = (\omega^\flat)^{-1} \circ \eta`: a Cauchy–Riemann operator for $`-J_0`. -/
 theorem floerLinearizationAdjoint_const_eq_neg_flatEquiv (ω : SymplecticForm V)
     {J₀ : AlmostComplexStructure V} (u : ℝ × ℝ → V) {η : ℝ × ℝ → V →L[ℝ] ℝ} {z : ℝ × ℝ}
     (hη : DifferentiableAt ℝ η z) (h : ω.Invariant J₀) :
@@ -343,9 +375,10 @@ theorem floerLinearizationAdjoint_const_eq_neg_flatEquiv (ω : SymplecticForm V)
     ω.floerLinearizationCoeff_eq_zero_of_eq_base u (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)]
   simp
 
-/-- **The formal adjoint of constant data as a Cauchy–Riemann equation.** For a constant
-`ω`-invariant structure `J₀` and the zero perturbation, a covector field annihilated by the formal
-adjoint at `z` satisfies `∂s η = -(∂t η) ∘ J₀` there. -/
+/-- *The formal adjoint of constant data as a Cauchy–Riemann equation.* For a constant
+{lean}`ω`-invariant structure {lean}`J₀` and the zero perturbation, a covector field annihilated by
+the formal adjoint at {lean}`z` satisfies $`\partial s \eta = -(\partial t \eta) \circ J_0` there.
+-/
 theorem fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_zero
     {J₀ : AlmostComplexStructure V} (hJ₀ : ω.Invariant J₀) (u : ℝ × ℝ → V)
     (hD : ω.floerLinearizationAdjoint (fun _ _ ↦ J₀.toLinearMap.toContinuousLinearMap)
@@ -361,11 +394,13 @@ theorem fderiv_apply_eq_neg_fderiv_apply_apply_of_floerLinearizationAdjoint_eq_z
   -- `hD` says `ω♭⁻¹ (∂s η) = J₀ (ω♭⁻¹ (∂t η))`; pair both sides with `y` through `ω`.
   simpa [hJ₀.apply_apply_eq_neg] using congr(ω $hD y)
 
-/-- **Comparing two formal adjoints.** At a point where `w ↦ J(w, u w)` and
-`w ↦ J₁(w, u₁ w)` are differentiable, the formal adjoints along two data sets differ on `η` by at
-most `‖J(z, u z) - J₁(z, u₁ z)‖ ‖∂t η‖ + ‖A(z) - A₁(z)‖ ‖η‖`, where `A = ∂t J - C` is the
-zeroth-order coefficient of the Cauchy–Riemann form `floerLinearizationAdjoint_eq_neg`. This is the
-adjoint counterpart of `norm_floerLinearization_sub_floerLinearization_le`. -/
+/-- *Comparing two formal adjoints.* At a point where $`w \mapsto J(w, u w)` and
+$`w \mapsto J_1(w, u_1 w)` are differentiable, the formal adjoints along two data sets differ on
+{lean}`η` by at most
+$`\|J(z, u z) - J_1(z, u_1 z)\| \|\partial t \eta\| + \|A(z) - A_1(z)\| \|\eta\|`, where
+$`A = \partial t J - C` is the zeroth-order coefficient of the Cauchy–Riemann form
+{name}`floerLinearizationAdjoint_eq_neg`. This is the adjoint counterpart of
+{name}`norm_floerLinearization_sub_floerLinearization_le`. -/
 theorem norm_floerLinearizationAdjoint_sub_floerLinearizationAdjoint_le
     {J₁ : ℝ × ℝ → V → V →L[ℝ] V} {Ks₁ Kt₁ : ℝ × ℝ → V → ℝ} {u₁ : ℝ × ℝ → V}
     (hη : DifferentiableAt ℝ η z) (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z)
@@ -382,10 +417,11 @@ theorem norm_floerLinearizationAdjoint_sub_floerLinearizationAdjoint_le
   refine (norm_add_le _ _).trans (add_le_add ?_ ?_) <;>
     exact (opNorm_comp_le _ _).trans_eq (mul_comm _ _)
 
-/-- **Multiplying by a function.** If `f` and `η` are differentiable at `z`, the formal adjoint
-sends `f η` to `f D^* η - (∂s f) η - (∂t f) (η ∘ J(z, u z))`: the leading terms `-∂s η` and
-`-∂t (η ∘ J)` differentiate the factor. This is the adjoint counterpart of
-`floerLinearization_fun_smul`. -/
+/-- *Multiplying by a function.* If {lean}`f` and {lean}`η` are differentiable at {lean}`z`, the
+formal adjoint sends $`f \eta` to
+$`f D^* \eta - (\partial s f) \eta - (\partial t f) (\eta \circ J(z, u z))`: the leading terms
+$`-\partial s \eta` and $`-\partial t (\eta \circ J)` differentiate the factor. This is the adjoint
+counterpart of {name}`floerLinearization_fun_smul`. -/
 theorem floerLinearizationAdjoint_fun_smul {f : ℝ × ℝ → ℝ} (hf : DifferentiableAt ℝ f z)
     (hη : DifferentiableAt ℝ η z) (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
     ω.floerLinearizationAdjoint J Ks Kt u (fun w ↦ f w • η w) z =
@@ -401,10 +437,10 @@ theorem floerLinearizationAdjoint_fun_smul {f : ℝ × ℝ → ℝ} (hf : Differ
   simp only [add_apply, smul_apply, smulRight_apply, smul_comp]
   module
 
-/-- **Multiplying by a function of `s`.** If `β` has derivative `β'` at `s`, the formal adjoint at
-`z = (s, t)` sends `β(s) η` to `β(s) D^* η - β' η`: the factor only differentiates in the `s`
-direction, where the adjoint has the leading term `-∂s`. This is the case `f(s, t) = β(s)` of
-`floerLinearizationAdjoint_fun_smul`. -/
+/-- *Multiplying by a function of $`s`.* If {lean}`β` has derivative {lean}`β'` at $`s`, the formal
+adjoint at $`z = (s, t)` sends $`\beta(s) \eta` to $`\beta(s) D^* \eta - \beta' \eta`: the factor
+only differentiates in the $`s` direction, where the adjoint has the leading term $`-\partial s`.
+This is the case $`f(s, t) = \beta(s)` of {name}`floerLinearizationAdjoint_fun_smul`. -/
 theorem floerLinearizationAdjoint_smul_fst {β : ℝ → ℝ} {β' : ℝ} (hβ : HasDerivAt β β' z.1)
     (hη : DifferentiableAt ℝ η z) (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
     ω.floerLinearizationAdjoint J Ks Kt u (fun w ↦ β w.1 • η w) z =
@@ -413,8 +449,9 @@ theorem floerLinearizationAdjoint_smul_fst {β : ℝ → ℝ} {β' : ℝ} (hβ :
   rw [floerLinearizationAdjoint_fun_smul hb.differentiableAt hη hJu, hb.fderiv]
   simp [stdComplexLineReal_fst, stdComplexLineImag_fst]
 
-/-- **The adjoint on a cut-off covector field, pointwise.** At a point where `f`, `η` and
-`w ↦ J(w, u w)` are differentiable, `‖D^* (f η)‖ ≤ |f| ‖D^* η‖ + ‖df‖ (1 + ‖J‖) ‖η‖`. -/
+/-- *The adjoint on a cut-off covector field, pointwise.* At a point where {lean}`f`, {lean}`η` and
+$`w \mapsto J(w, u w)` are differentiable,
+$`\|D^* (f \eta)\| \le |f| \|D^* \eta\| + \|df\| (1 + \|J\|) \|\eta\|`. -/
 theorem norm_floerLinearizationAdjoint_fun_smul_le {f : ℝ × ℝ → ℝ} (hf : DifferentiableAt ℝ f z)
     (hη : DifferentiableAt ℝ η z) (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
     ‖ω.floerLinearizationAdjoint J Ks Kt u (fun w ↦ f w • η w) z‖ ≤
@@ -436,9 +473,10 @@ theorem norm_floerLinearizationAdjoint_fun_smul_le {f : ℝ × ℝ → ℝ} (hf 
   have h₂ := mul_le_mul hJ him (norm_nonneg _) (by positivity)
   nlinarith [norm_nonneg (fderiv ℝ f z), norm_nonneg (η z), norm_nonneg (J z (u z))]
 
-/-- **The adjoint on a cut-off solution, pointwise.** If `D^* η = 0` at `z`, where `f`, `η` and
-`w ↦ J(w, u w)` are differentiable, then `‖D^* (f η)‖ ≤ ‖df‖ (1 + ‖J‖) ‖η‖`: the adjoint of `f η`
-only involves the derivative of `f`. -/
+/-- *The adjoint on a cut-off solution, pointwise.* If $`D^* \eta = 0` at {lean}`z`, where
+{lean}`f`, {lean}`η` and $`w \mapsto J(w, u w)` are differentiable, then
+$`\|D^* (f \eta)\| \le \|df\| (1 + \|J\|) \|\eta\|`: the adjoint of $`f \eta` only involves the
+derivative of {lean}`f`. -/
 theorem norm_floerLinearizationAdjoint_fun_smul_le_of_eq_zero {f : ℝ × ℝ → ℝ}
     (hf : DifferentiableAt ℝ f z) (hη : DifferentiableAt ℝ η z)
     (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z)
@@ -448,9 +486,10 @@ theorem norm_floerLinearizationAdjoint_fun_smul_le_of_eq_zero {f : ℝ × ℝ �
   (ω.norm_floerLinearizationAdjoint_fun_smul_le hf hη hJu).trans_eq
     (by rw [hD, norm_zero, mul_zero, zero_add])
 
-/-- **The formal adjoint on a cut-off covector field, pointwise.** If `|f| ≤ 1`, `‖df‖ ≤ M` and
-`‖J‖ ≤ B` at `z`, then `‖D^* (f η)‖² ≤ 2 ‖D^* η‖² + 2 (M (1 + B))² ‖η‖²` at `z`. This is the
-adjoint counterpart of `norm_floerLinearization_fun_smul_sq_le`. -/
+/-- *The formal adjoint on a cut-off covector field, pointwise.* If $`|f| \le 1`, $`\|df\| \le M`
+and $`\|J\| \le B` at {lean}`z`, then
+$`\|D^* (f \eta)\|^2 \le 2 \|D^* \eta\|^2 + 2 (M (1 + B))^2 \|\eta\|^2` at {lean}`z`. This is the
+adjoint counterpart of {name}`norm_floerLinearization_fun_smul_sq_le`. -/
 theorem norm_floerLinearizationAdjoint_fun_smul_sq_le {f : ℝ × ℝ → ℝ}
     (hf : DifferentiableAt ℝ f z) (hη : DifferentiableAt ℝ η z)
     (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) (hf₁ : |f z| ≤ 1) {M B : ℝ}
@@ -470,9 +509,10 @@ theorem norm_floerLinearizationAdjoint_fun_smul_sq_le {f : ℝ × ℝ → ℝ}
   rw [floerLinearizationAdjoint_fun_smul hf hη hJu, sub_eq_add_neg, sub_eq_add_neg]
   exact norm_smul_add_add_sq_le hf₁ ((norm_neg _).trans_le h₁) ((norm_neg _).trans_le h₂)
 
-/-- **Conjugating the formal adjoint by an exponential weight.** On covector fields of the form
-`e^{δ s} η`, the formal adjoint acts as `e^{δ s} (D^* - δ) η`. This is the dual of
-`floerLinearization_exp_smul`, where the weight `e^{-δ s}` turns `D` into `D - δ`. -/
+/-- *Conjugating the formal adjoint by an exponential weight.* On covector fields of the form
+$`e^{\delta s} \eta`, the formal adjoint acts as $`e^{\delta s} (D^* - \delta) \eta`. This is the
+dual of {name}`floerLinearization_exp_smul`, where the weight $`e^{-\delta s}` turns $`D` into
+$`D - \delta`. -/
 theorem floerLinearizationAdjoint_exp_smul (δ : ℝ) (hη : DifferentiableAt ℝ η z)
     (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
     ω.floerLinearizationAdjoint J Ks Kt u (fun w ↦ Real.exp (δ * w.1) • η w) z =
@@ -483,9 +523,9 @@ theorem floerLinearizationAdjoint_exp_smul (δ : ℝ) (hη : DifferentiableAt �
 
 /-! ### Green's formula -/
 
-/-- **The pointwise Green identity.** For a map `ξ`, a covector field `η` and `w ↦ J(w, u w)`
-differentiable at `z`,
-`η(D ξ) = (D^* η)(ξ) + ∂s (η(ξ)) + ∂t ((η ∘ J)(ξ))`. -/
+/-- *The pointwise Green identity.* For a map {lean}`ξ`, a covector field {lean}`η` and
+$`w \mapsto J(w, u w)` differentiable at {lean}`z`,
+$`\eta(D \xi) = (D^* \eta)(\xi) + \partial s (\eta(\xi)) + \partial t ((\eta \circ J)(\xi))`. -/
 theorem apply_floerLinearization_eq_floerLinearizationAdjoint_apply_add
     (hξ : DifferentiableAt ℝ ξ z) (hη : DifferentiableAt ℝ η z)
     (hJu : DifferentiableAt ℝ (fun w ↦ J w (u w)) z) :
@@ -498,9 +538,9 @@ theorem apply_floerLinearization_eq_floerLinearizationAdjoint_apply_add
   simp only [map_add, add_apply, sub_apply, neg_apply, comp_apply, flip_apply]
   abel
 
-/-- **Continuity of the formal adjoint.** Let `u` and the covector field `η` be `C¹` at `z`, and
-let the coefficients `J` be `C¹` and the Hamiltonians `K_s`, `K_t` be `C²` at `(z, u z)`. Then the
-formal adjoint `D^* η` is continuous at `z`. -/
+/-- *Continuity of the formal adjoint.* Let {lean}`u` and the covector field {lean}`η` be $`C^1` at
+{lean}`z`, and let the coefficients {lean}`J` be $`C^1` and the Hamiltonians $`K_s`, $`K_t` be
+$`C^2` at {lean}`(z, u z)`. Then the formal adjoint $`D^* \eta` is continuous at {lean}`z`. -/
 theorem continuousAt_floerLinearizationAdjoint
     (hJ : ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
     (hKs : ContDiffAt ℝ 2 (Function.uncurry Ks) (z, u z))
@@ -515,10 +555,10 @@ theorem continuousAt_floerLinearizationAdjoint
     ((hA.continuousAt_fderiv one_ne_zero).clm_apply continuousAt_const)).add
     (hη.continuousAt.clm_comp (ω.continuousAt_floerLinearizationCoeff hJ hKs hKt hu))
 
-/-- **Global continuity of the formal adjoint.** Let `u` be `C¹` and the covector field `η` be
-`C¹`, and let the coefficients `J` be `C¹` and the Hamiltonians `K_s`, `K_t` be `C²` at every point
-`(z, u z)`. Then the formal adjoint `D^* η` is continuous. This is the adjoint counterpart of
-`continuous_floerLinearization`. -/
+/-- *Global continuity of the formal adjoint.* Let {lean}`u` be $`C^1` and the covector field
+{lean}`η` be $`C^1`, and let the coefficients {lean}`J` be $`C^1` and the Hamiltonians $`K_s`,
+$`K_t` be $`C^2` at every point $`(z, u(z))`. Then the formal adjoint $`D^* \eta` is continuous.
+This is the adjoint counterpart of {name}`continuous_floerLinearization`. -/
 theorem continuous_floerLinearizationAdjoint
     (hJ : ∀ z, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
     (hKs : ∀ z, ContDiffAt ℝ 2 (Function.uncurry Ks) (z, u z))
@@ -527,9 +567,9 @@ theorem continuous_floerLinearizationAdjoint
   continuous_iff_continuousAt.2 fun z ↦
     continuousAt_floerLinearizationAdjoint (hJ z) (hKs z) (hKt z) hu.contDiffAt hη.contDiffAt
 
-/-- The formal adjoint on a covector field `η` supported in a set `U` is continuous when `η` is
-`C¹` and the data are regular along `u` on `U`. This is the adjoint counterpart of
-`continuous_floerLinearization_of_tsupport_subset`. -/
+/-- The formal adjoint on a covector field {lean}`η` supported in a set {lean}`U` is continuous when
+{lean}`η` is $`C^1` and the data are regular along {lean}`u` on {lean}`U`. This is the adjoint
+counterpart of {name}`continuous_floerLinearization_of_tsupport_subset`. -/
 theorem continuous_floerLinearizationAdjoint_of_tsupport_subset {U : Set (ℝ × ℝ)}
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (Function.uncurry Ks) (z, u z))
@@ -545,10 +585,11 @@ theorem continuous_floerLinearizationAdjoint_of_tsupport_subset {U : Set (ℝ ×
         fun w hw ↦ floerLinearizationAdjoint_of_notMem_tsupport hw
     exact continuousAt_const.congr h.symm
 
-/-- For a `C¹` covector field `θ` supported in the support of a covector field `η` with compact
-support in an open set `S`, on which the data are regular along `u`, and a weight `w` continuous on
-`S`, the `w`-weighted square norm of `D^* θ` is integrable. For `θ = η` the right side
-`∫ w ‖D^* η‖²` of a weighted semi-Fredholm estimate of the formal adjoint is finite. -/
+/-- For a $`C^1` covector field {lean}`θ` supported in the support of a covector field {lean}`η`
+with compact support in an open set {lean}`S`, on which the data are regular along {lean}`u`, and a
+weight {lean}`w` continuous on {lean}`S`, the {lean}`w`-weighted square norm of $`D^* \theta` is
+integrable. For $`\theta = \eta` the right side $`\int w \|D^* \eta\|^2` of a weighted semi-Fredholm
+estimate of the formal adjoint is finite. -/
 theorem integrable_mul_norm_floerLinearizationAdjoint_sq (ω : SymplecticForm V)
     {S : Set (ℝ × ℝ)} (hS : IsOpen S)
     (hJ : ∀ z ∈ S, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -572,13 +613,13 @@ theorem integrable_mul_norm_floerLinearizationAdjoint_sq (ω : SymplecticForm V)
     ((closure_minimal hsupp (isClosed_tsupport η)).trans hηS)).integrable_of_hasCompactSupport
     (HasCompactSupport.intro hηc.isCompact hzero)
 
-/-- **The cost of a cutoff for the formal adjoint.** Let `w ≥ 0` be a continuous weight and `β` a
-`C¹` function with values in `[0, 1]` whose derivative vanishes off a compact set `K`. Then
-multiplying a `C¹` covector field `η` of compact support by `β` gives a field whose formal adjoint
-has `w`-weighted squared `L²` norm at most twice that of `D^* η` plus a multiple of the squared
-`L²` norm of `η` over `K`:
-`∫ w ‖D^* (β η)‖² ≤ 2 ∫ w ‖D^* η‖² + C ∫_K ‖η‖²`. This is the weighted adjoint counterpart of
-`exists_integral_norm_floerLinearization_smul_sq_le`. -/
+/-- *The cost of a cutoff for the formal adjoint.* Let $`w \ge 0` be a continuous weight and
+{lean}`β` a $`C^1` function with values in $`[0, 1]` whose derivative vanishes off a compact set
+{lean}`K`. Then multiplying a $`C^1` covector field $`\eta` of compact support by {lean}`β` gives a
+field whose formal adjoint has {lean}`w`-weighted squared $`L^2` norm at most twice that of
+$`D^* \eta` plus a multiple of the squared $`L^2` norm of $`\eta` over {lean}`K`:
+$`\int w \|D^* (\beta \eta)\|^2 \le 2 \int w \|D^* \eta\|^2 + C \int_K \|\eta\|^2`. This is the
+weighted adjoint counterpart of {name}`exists_integral_norm_floerLinearization_smul_sq_le`. -/
 theorem exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
     (hKs : ∀ z, ContDiffAt ℝ 2 (Function.uncurry Ks) (z, u z))
@@ -613,8 +654,8 @@ theorem exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le (ω : Symp
       (differentiableAt_id.prodMk ((hu.differentiable one_ne_zero) z)))
     (abs_le.2 ⟨by linarith [(hβ1 z).1], (hβ1 z).2⟩) hM' hB'
 
-/-- Off the common topological support of `η` and `ξ`, the pairings `η(D ξ)`, `(D^* η)(ξ)`,
-`η(ξ)` and `(η ∘ J)(ξ)` all vanish near the point. -/
+/-- Off the common topological support of {lean}`η` and {lean}`ξ`, the pairings $`\eta(D \xi)`,
+$`(D^* \eta)(\xi)`, $`\eta(\xi)` and $`(\eta \circ J)(\xi)` all vanish near the point. -/
 private theorem eventually_notMem_tsupport_inter (hz : z ∉ tsupport η ∩ tsupport ξ) :
     ∀ᶠ w in 𝓝 z, η w (ω.floerLinearization J Ks Kt u ξ w) = 0 ∧
       ω.floerLinearizationAdjoint J Ks Kt u η w (ξ w) = 0 ∧ η w (ξ w) = 0 ∧
@@ -628,12 +669,13 @@ private theorem eventually_notMem_tsupport_inter (hz : z ∉ tsupport η ∩ tsu
       (notMem_tsupport_iff_eventuallyEq.1 h)]
     simp [image_eq_zero_of_notMem_tsupport h]
 
-/-- **Green's formula over the plane.** Let the common topological support of the covector field
-`η` and the map `ξ` be compact, and on it let `u`, `η` and `ξ` be `C¹`, the coefficients `J` be
-`C¹` and the Hamiltonians `K_s`, `K_t` be `C²` (at `(z, u z)` for the coefficients). Then
-`∫ η(D ξ) = ∫ (D^* η)(ξ)` over the whole plane. This covers both a compactly supported `ξ` paired
-with any `η` that is `C¹` near its support, and a compactly supported `η` paired with any `ξ` that
-is `C¹` near the support of `η`. -/
+/-- *Green's formula over the plane.* Let the common topological support of the covector field
+{lean}`η` and the map {lean}`ξ` be compact, and on it let {lean}`u`, {lean}`η` and {lean}`ξ` be
+$`C^1`, the coefficients {lean}`J` be $`C^1` and the Hamiltonians $`K_s`, $`K_t` be $`C^2` (at
+$`(z, u(z))` for the coefficients). Then $`\int \eta(D \xi) = \int (D^* \eta)(\xi)` over the whole
+plane. This covers both a compactly supported {lean}`ξ` paired with any {lean}`η` that is $`C^1`
+near its support, and a compactly supported {lean}`η` paired with any {lean}`ξ` that is $`C^1` near
+the support of {lean}`η`. -/
 theorem integral_apply_floerLinearization_eq_integral_floerLinearizationAdjoint_apply
     (hJ : ∀ z ∈ tsupport η ∩ tsupport ξ, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
     (hKs : ∀ z ∈ tsupport η ∩ tsupport ξ, ContDiffAt ℝ 2 (Function.uncurry Ks) (z, u z))
@@ -694,13 +736,14 @@ theorem integral_apply_floerLinearization_eq_integral_floerLinearizationAdjoint_
     integral_fderiv_apply_eq_zero_of_hasCompactSupport (μ := volume) hF hFc,
     integral_fderiv_apply_eq_zero_of_hasCompactSupport (μ := volume) hG hGc, add_zero, add_zero]
 
-/-- **Green's formula on a rectangle.** On the closed rectangle `R = [a₁, b₁] × [a₂, b₂]` let `u`,
-the covector field `η` and the map `ξ` be `C¹`, the coefficients `J` be `C¹` and the Hamiltonians
-`K_s`, `K_t` be `C²` (at `(z, u z)` for the coefficients). If the pairing `η(ξ)` takes equal values
-on the vertical sides `s = a₁` and `s = b₁`, and `(η ∘ J)(ξ)` takes equal values on the horizontal
-sides `t = a₂` and `t = b₂`, then `∫ η(D ξ) = ∫ (D^* η)(ξ)` over `R`. On the fundamental domain
-`[a, b] × [0, 1]` of the cylinder, both side conditions hold when `ξ` vanishes at `s = a, b` and
-`η`, `ξ` and `J(·, u ·)` have period one in `t`. -/
+/-- *Green's formula on a rectangle.* On the closed rectangle $`R = [a_1, b_1] \times [a_2, b_2]`
+let {lean}`u`, the covector field {lean}`η` and the map {lean}`ξ` be $`C^1`, the coefficients
+{lean}`J` be $`C^1` and the Hamiltonians $`K_s`, $`K_t` be $`C^2` (at $`(z, u(z))` for the
+coefficients). If the pairing $`\eta(\xi)` takes equal values on the vertical sides $`s = a_1` and
+$`s = b_1`, and $`(\eta \circ J)(\xi)` takes equal values on the horizontal sides $`t = a_2` and
+$`t = b_2`, then $`\int \eta(D \xi) = \int (D^* \eta)(\xi)` over $`R`. On the fundamental domain
+$`[a, b] \times [0, 1]` of the cylinder, both side conditions hold when {lean}`ξ` vanishes at
+$`s = a, b` and {lean}`η`, {lean}`ξ` and $`J(\cdot, u \cdot)` have period one in $`t`. -/
 theorem setIntegral_apply_floerLinearization_eq_setIntegral_floerLinearizationAdjoint_apply
     {a₁ b₁ a₂ b₂ : ℝ}
     (hJ : ∀ z ∈ Icc a₁ b₁ ×ˢ Icc a₂ b₂, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -762,11 +805,12 @@ theorem setIntegral_apply_floerLinearization_eq_setIntegral_floerLinearizationAd
 
 /-! ### Classical cokernel elements -/
 
-/-- **`C¹` cokernel elements solve the adjoint equation.** Let `U` be open, and let `u` and the
-covector field `η` be `C¹`, the coefficients `J` be `C¹` and the Hamiltonians `K_s`, `K_t` be `C²`,
-at each point of `U` (at `(z, u z)` for the coefficients). Then `η` annihilates `D ξ`, for the
-pairing `∫ η(D ξ)`, for every smooth map `ξ` compactly supported in `U`, exactly when
-`D^* η = 0` on `U`. No compatibility of `J` with `ω` is needed. -/
+/-- *$`C^1` cokernel elements solve the adjoint equation.* Let {lean}`U` be open, and let {lean}`u`
+and the covector field {lean}`η` be $`C^1`, the coefficients {lean}`J` be $`C^1` and the
+Hamiltonians $`K_s`, $`K_t` be $`C^2`, at each point of {lean}`U` (at $`(z, u(z))` for the
+coefficients). Then {lean}`η` annihilates $`D \xi`, for the pairing $`\int \eta(D \xi)`, for every
+smooth map $`\xi` compactly supported in {lean}`U`, exactly when $`D^* \eta = 0` on {lean}`U`. No
+compatibility of {lean}`J` with {lean}`ω` is needed. -/
 theorem forall_integral_apply_floerLinearization_eq_zero_iff {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
     (hKs : ∀ z ∈ U, ContDiffAt ℝ 2 (Function.uncurry Ks) (z, u z))
@@ -810,19 +854,19 @@ theorem forall_integral_apply_floerLinearization_eq_zero_iff {U : Set (ℝ × �
 
 /-! ### The zeroth-order coefficient for cylindrical data -/
 
-/-- The zeroth-order coefficient `A = ∂t J - C` of the Cauchy–Riemann form
-`floerLinearizationAdjoint_eq_neg` of the formal adjoint, for the cylindrical datum
-`(J_t, 0, H_t)`, as a function of the time `t`, the value `y = w(z)` and the slice velocity
-`d = ∂t w(z)` of the map:
+/-- The zeroth-order coefficient $`A = \partial t J - C` of the Cauchy–Riemann form
+{name}`floerLinearizationAdjoint_eq_neg` of the formal adjoint, for the cylindrical datum
+$`(J_t, 0, H_t)`, as a function of the time $`t`, the value $`y = w(z)` and the slice velocity
+$`d = \partial t w(z)` of the map:
 
-`A(t, y, d) = dJ_{(t, y)}(1, d) - (dJ_t(y) (·)) (d - X_{H_t}(y)) + J_t(y) dX_{H_t}(y)`. -/
+$`A(t, y, d) = dJ_{(t, y)}(1, d) - (dJ_t(y) (\cdot)) (d - X_{H_t}(y)) + J_t(y) \, dX_{H_t}(y)`. -/
 noncomputable def cylindricalAdjointCoeff (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (p : ℝ × V × V) : V →L[ℝ] V :=
   fderiv ℝ (Function.uncurry J) (p.1, p.2.1) (1, p.2.2) -
     ((fderiv ℝ (J p.1) p.2.1).flip (p.2.2 - ω.hamiltonianVectorField (H p.1) p.2.1) -
       (J p.1 p.2.1).comp (fderiv ℝ (ω.hamiltonianVectorField (H p.1)) p.2.1))
 
-/-- The coordinate expression of `cylindricalAdjointCoeff`. -/
+/-- The coordinate expression of {name}`cylindricalAdjointCoeff`. -/
 theorem cylindricalAdjointCoeff_def (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (p : ℝ × V × V) :
     ω.cylindricalAdjointCoeff J H p =
@@ -831,8 +875,9 @@ theorem cylindricalAdjointCoeff_def (ω : SymplecticForm V) (J : ℝ → V → V
           (J p.1 p.2.1).comp (fderiv ℝ (ω.hamiltonianVectorField (H p.1)) p.2.1)) :=
   (rfl)
 
-/-- For the cylindrical datum `(J_t, 0, H_t)`, the zeroth-order coefficient `∂t J - C` of the
-formal adjoint along `w` at `z` is `cylindricalAdjointCoeff` at `(t, w z, ∂t w z)`. -/
+/-- For the cylindrical datum $`(J_t, 0, H_t)`, the zeroth-order coefficient $`\partial t J - C` of
+the formal adjoint along {lean}`w` at {lean}`z` is {name}`cylindricalAdjointCoeff` at
+$`(t, w z, \partial t w z)`. -/
 theorem fderiv_sub_floerLinearizationCoeff_eq_cylindricalAdjointCoeff (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} (hJ : Differentiable ℝ (Function.uncurry J))
     {w : ℝ × ℝ → V} {z : ℝ × ℝ} (hw : DifferentiableAt ℝ w z) :
@@ -847,7 +892,7 @@ theorem fderiv_sub_floerLinearizationCoeff_eq_cylindricalAdjointCoeff (ω : Symp
   ext y
   simp [floerLinearizationCoeff_apply]
 
-/-- `cylindricalAdjointCoeff` is continuous for `C¹` structures and `C²` Hamiltonians. -/
+/-- {name}`cylindricalAdjointCoeff` is continuous for $`C^1` structures and $`C^2` Hamiltonians. -/
 theorem continuous_cylindricalAdjointCoeff (ω : SymplecticForm V) {J : ℝ → V → V →L[ℝ] V}
     {H : ℝ → V → ℝ} (hJ : ContDiff ℝ 1 (Function.uncurry J))
     (hH : ContDiff ℝ 2 (Function.uncurry H)) :
@@ -871,9 +916,10 @@ theorem continuous_cylindricalAdjointCoeff (ω : SymplecticForm V) {J : ℝ → 
     ((((flipₗᵢ ℝ V V V).continuous.comp hdJ).clm_apply (continuous_snd.snd.sub hXp)).sub
       (hJp.clm_comp hdX))
 
-/-- Near the curve `t ↦ (x t, X_{H_t}(x t))`, `t ∈ [0, 1]`, of the stationary cylinder over `x`,
-the values of `J_t` and of `cylindricalAdjointCoeff` are uniformly continuous: for `ε > 0` there
-is `δ > 0` such that two points `δ`-close to the curve over the same `t` have `ε`-close values. -/
+/-- Near the curve $`t \mapsto (x t, X_{H_t}(x t))`, $`t \in [0, 1]`, of the stationary cylinder
+over {lean}`x`, the values of $`J_t` and of {name}`cylindricalAdjointCoeff` are uniformly
+continuous: for $`\varepsilon > 0` there is $`\delta > 0` such that two points $`\delta`-close to
+the curve over the same $`t` have {lean}`ε`-close values. -/
 theorem exists_pos_forall_norm_cylindricalAdjointCoeff_sub_le (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V}
     (hJ : ContDiff ℝ 1 (Function.uncurry J)) (hH : ContDiff ℝ 2 (Function.uncurry H))

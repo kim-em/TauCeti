@@ -25,9 +25,10 @@ $`\zeta' = \Phi' \eta + \Phi \eta'`, so
 $`A(\Phi \eta) = \Phi(J_0(\eta' - S'_t \eta))`,  $`S'_t = \Phi(t)^{-1} (S_t \Phi(t) - \Phi'(t))`
 
 ({forward}`TauCeti.Floer.asymptoticOperator_frame_apply`), where $`S'` is the loop
-{forward}`TauCeti.Floer.frameLoop` of $`\Phi` and $`S`. So in the frame, $`A` is the asymptotic operator of the constant
-structure $`J_0` and the loop $`S'`. If every $`\Phi(t)` carries a symplectic form $`\omega_0` of
-$`W` to $`\omega` and every $`S_t` is infinitesimally $`\omega`-symplectic, then every $`S'_t` is
+{forward}`TauCeti.Floer.frameLoop` of $`\Phi` and $`S`. So in the frame, $`A` is the asymptotic
+operator of the constant structure $`J_0` and the loop $`S'`. If every $`\Phi(t)` carries a
+symplectic form $`\omega_0` of $`W` to $`\omega` and every $`S_t` is infinitesimally
+$`\omega`-symplectic, then every $`S'_t` is
 infinitesimally $`\omega_0`-symplectic ({forward}`TauCeti.Floer.frameLoop_apply_add_apply_eq_zero`);
 $`S'` is continuous when $`\Phi` is a $`C^1` path of invertible frames and $`S` is continuous
 ({forward}`TauCeti.Floer.continuous_frameLoop`), and periodic when $`\Phi` and $`S` are

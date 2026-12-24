@@ -14,55 +14,60 @@ import TauCeti.MeasureTheory.Integral.Bochner.PeriodicStrip
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubble trees on the levels breaking off along the end of Floer half-cylinders
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-`H` a Hamiltonian of period one in time and `J_t` almost complex structures of period one in `t`,
-tamed by `ω`, with every structure `J_t` a smooth almost complex structure. Let `uₖ` be maps of
-period one in `t`, smooth on an open half-cylinder `s > a`, which solve the Floer equation
-`∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` on the half-cylinder `s ≥ b`, `b > a`, with energy at most
-`E₀` there: the ends of continuation cylinders, pairs of pants, PSS planes and their families, read
-in end coordinates. Along a subsequence the ends break into a chain of levels, Floer cylinders
-joined at orbits, each the limit of the ends read at a height escaping along the end, off the
-translates `Z + (0, n)` of a finite set `Z` of bubbling points
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, $`H` a Hamiltonian of period one in time and $`J_t` almost complex structures of period
+one in $`t`, tamed by $`\omega`, with every structure $`J_t` a smooth almost complex structure. Let
+$`u_k` be maps of period one in $`t`, smooth on an open half-cylinder $`s > a`, which solve the
+Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder
+$`s \ge b`, $`b > a`, with energy at most $`E_0` there: the ends of continuation cylinders, pairs of
+pants, PSS planes and their families, read in end coordinates. Along a subsequence the ends break
+into a chain of levels, Floer cylinders joined at orbits, each the limit of the ends read at a
+height escaping along the end, off the translates $`Z + (0, n)` of a finite set $`Z` of bubbling
+points
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`).
 This file attaches to every bubbling point of every level a bubble tree
-(`TauCeti.SmoothTwoForm.IsBubbleTree`): a finite tree of spheres, holomorphic for the structure
-frozen at the point, found by rescaling the ends there.
+({name}`TauCeti.SmoothTwoForm.IsBubbleTree`): a finite tree of spheres, holomorphic for the
+structure frozen at the point, found by rescaling the ends there.
 
-All names below are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All names below are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **One height** (`exists_pos_forall_exists_isBubbleTree_off_translates_add_Ici`). Read at heights
-  `Rₖ → ∞`, the translates `uₖ(z + (Rₖ, 0))` converge along a subsequence to a Floer cylinder off
-  the translates of a finite set `Z`, and every `z ∈ Z` carries a mass `m z ≥ δ`
-  (`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_translates_add_Ici`). The
-  translates solve the equation on a bounded open set about `Z` from some index on, so the bubble
-  trees at all the points of `Z` are those of
-  `exists_strictMono_forall_mem_exists_isBubbleTree_of_contMDiff`.
-* **The chain of levels**
-  (`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_floer_Ioi`). Along one
-  subsequence, the chain of levels along the end carries at every bubbling point of every level a
-  mass and a bubble tree of that mass. For each of the finitely many heights, the translates at
-  that height have a limit with masses and trees along a further subsequence, and one subsequence
-  serves for all of them
-  (`TauCeti.extraction_forall_mem_finset`). This limit is the level at that height off the
-  translates of the two finite sets of bubbling points, where both are limits of the same maps, so
-  it agrees with the level far out along both ends, where there are no bubbling points, and runs
-  between the same two orbits. It replaces the level in the chain.
+* *One height*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_isBubbleTree_off_translates_add_Ici)}`exists_pos_forall_exists_isBubbleTree_off_translates_add_Ici`).
+  Read at heights $`R_k \to \infty`, the translates $`u_k(z + (R_k, 0))` converge along a
+  subsequence to a Floer cylinder off the translates of a finite set $`Z`, and every $`z \in Z`
+  carries a mass $`m z \ge \delta`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_translates_add_Ici)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_translates_add_Ici`).
+  The translates solve the equation on a bounded open set about $`Z` from some index on, so the
+  bubble trees at all the points of $`Z` are those of
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree_of_contMDiff)}`exists_strictMono_forall_mem_exists_isBubbleTree_of_contMDiff`.
+* *The chain of levels*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_floer_Ioi)}`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_floer_Ioi`).
+  Along one subsequence, the chain of levels along the end carries at every bubbling point of every
+  level a mass and a bubble tree of that mass. For each of the finitely many heights, the translates
+  at that height have a limit with masses and trees along a further subsequence, and one subsequence
+  serves for all of them ({name}`TauCeti.extraction_forall_mem_finset`). This limit is the level at
+  that height off the translates of the two finite sets of bubbling points, where both are limits of
+  the same maps, so it agrees with the level far out along both ends, where there are no bubbling
+  points, and runs between the same two orbits. It replaces the level in the chain.
 
-As recorded in `TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`, a bubble tree does not record
-that no energy is lost on the necks between its levels, so the energy identity, that the areas of
-the spheres of a tree add up to its mass, is not proved here; nor is the energy carried by the
-necks between consecutive levels of the chain.
+As recorded in {module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`, a bubble tree does not
+record that no energy is lost on the necks between its levels, so the energy identity, that the
+areas of the spheres of a tree add up to its mass, is not proved here; nor is the energy carried by
+the necks between consecutive levels of the chain.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 (bubbling off at the points where energy
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 (bubbling off at the points where energy
   concentrates) and the proof of Theorem 5.3.1 (the bubble tree).
 -/
 
@@ -85,10 +90,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] in
-/-- From some index on, the translates `w ↦ uₖ(w + (Rₖ, 0))`, by heights `Rₖ → ∞`, of maps `uₖ` of
-period one in `t`, smooth for `s > a`, which solve the Floer equation for `H_t dt` and `J_t` for
-`s ≥ b > a` with energy density integrable there, are smooth and solve the equation on the bounded
-set `B_S(0) ∩ ℝ × (-1, 1)`, with energy density integrable there. -/
+/-- From some index on, the translates $`w \mapsto u_k(w + (R_k, 0))`, by heights $`R_k \to \infty`,
+of maps $`u_k` of period one in $`t`, smooth for $`s > a`, which solve the Floer equation for
+$`H_t dt` and $`J_t` for $`s \ge b > a` with energy density integrable there, are smooth and solve
+the equation on the bounded set $`B_S(0) \cap \mathbb{R} \times (-1, 1)`, with energy density
+integrable there. -/
 private theorem eventually_contMDiffOn_and_floer_and_integrableOn_comp_add (hHper : Periodic H 1)
     {a b : ℝ} {u : ℕ → ℝ × ℝ → M} {R : ℕ → ℝ} {E₀ : ℝ} (hR : Tendsto R atTop atTop)
     (hab : a < b) (hu : ∀ k, ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I (⊤ : ℕ∞) (u k) (Ioi a ×ˢ univ))
@@ -129,28 +135,33 @@ private theorem eventually_contMDiffOn_and_floer_and_integrableOn_comp_add (hHpe
     (by rw [zero_add, ← hpre]; exact hend.2.1)).mono_set fun y hy ↦
       ⟨mem_Ici.2 (by linarith [hUb hy]), by simpa using Ioo_subset_Ico_self hy.2.2⟩
 
-/-- **The translates of Floer half-cylinders in a closed manifold converge to a Floer cylinder,
-with a bubble tree at every bubbling point.** Let `ω` be a nondegenerate two-form on a compact
-boundaryless manifold `M`, `H` a `C³` Hamiltonian of period one in time and `J_t` almost complex
-structures on the tangent spaces of `M`, of period one in `t`, tamed by `ω` and `C²` in the charts
-of `M`, with every structure `J_t` a smooth almost complex structure. Let `e : M → F` be an
-injective `C¹` map into a normed space, such as the Whitney embedding. There is a threshold `δ > 0`
-with the following property. Let `uₖ : ℝ × ℝ → M` be maps of period one in `t`, smooth on an open
-half-cylinder `s > a`, which solve the Floer equation `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` on the
-half-cylinder `s ≥ b`, `b > a`, with integrable energy density over the half-strip
-`[b, ∞) × [0, 1)` and energy at most `E₀` there, and let `Rₖ → ∞` be heights. Then there are a
-subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, a map `v` of period
-one in `t` and masses `m` such that, along `φ`, for the translates `vₖ(z) = uₖ(z + (Rₖ, 0))` and
-writing `G` for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translates of Floer half-cylinders in a closed manifold converge to a Floer cylinder, with
+a bubble tree at every bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a compact
+boundaryless manifold {lean}`M`, {lean}`H` a $`C^3` Hamiltonian of period one in time and $`J_t`
+almost complex structures on the tangent spaces of {lean}`M`, of period one in $`t`, tamed by
+{lean}`ω` and $`C^2` in the charts of {lean}`M`, with every structure $`J_t` a smooth almost complex
+structure. Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney
+embedding. There is a threshold $`\delta > 0` with the following property. Let
+$`u_k : \mathbb{R} \times \mathbb{R} \to M` be maps of period one in $`t`, smooth on an open
+half-cylinder $`s > a`, which solve the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s \ge b`, $`b > a`,
+with integrable energy density over the half-strip $`[b, \infty) \times [0, 1)` and energy at most
+$`E_0` there, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, a map
+$`v` of period one in $`t` and masses $`m` such that, along $`\varphi`, for the translates
+$`v_k(z) = u_k(z + (R_k, 0))` and writing {lean}`G` for the complement of the translates
+$`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G`, the translates converge to it on `G` locally uniformly after applying `e`, and
-  it solves the Floer equation there, with energy density integrable over the strip;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for small `ε > 0` the energies of the translates
-  over `B_ε(z)` converge to `m z` plus the energy of `v` over the punctured disc, and
-  `∫_{ℝ × [0, 1)} ρ(v) + ∑ m z ≤ E₀`;
-* every point `z = (s, t) ∈ Z` carries a bubble tree of mass `m z` along the translates, for the
-  smooth structure `J_t` frozen at `z`, with a mass gap `η > 0`
-  (`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling `w ↦ v_{φ n}(0 + 1 • w)`). -/
+* $`v` is $`C^1` on {lean}`G`, the translates converge to it on {lean}`G` locally uniformly after
+  applying {lean}`e`, and it solves the Floer equation there, with energy density integrable over
+  the strip;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for small $`\varepsilon > 0` the energies
+  of the translates over $`B_{\varepsilon}(z)` converge to $`m z` plus the energy of $`v` over the
+  punctured disc, and $`\int_{\mathbb{R} \times [0, 1)} \rho(v) + \sum m z \le E_0`;
+* every point $`z = (s, t) \in Z` carries a bubble tree of mass $`m z` along the translates, for the
+  smooth structure $`J_t` frozen at $`z`, with a mass gap $`\eta > 0`
+  ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling
+  $`w \mapsto v_{\varphi n}(0 + 1 \cdot w)`). -/
 theorem exists_pos_forall_exists_isBubbleTree_off_translates_add_Ici
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
     (hHper : Periodic H 1)
@@ -229,9 +240,9 @@ theorem exists_pos_forall_exists_isBubbleTree_off_translates_add_Ici
 variable [FiniteDimensional ℝ F]
 
 variable (ω H J e) in
-/-- The maps `w n` converge to `v`, off the translates `Z + (0, ℤ)` of a finite set `Z` of the strip
-with `#Z * κ ≤ E₀`, as a Floer cylinder of finite energy with a mass `μ z ≥ κ` and a bubble tree of
-that mass at every point `z` of `Z`. -/
+/-- The maps $`w(n)` converge to {lean}`v`, off the translates $`Z + (0, \mathbb{Z})` of a finite
+set {lean}`Z` of the strip with {lean}`(Z.card : ℝ) * κ ≤ E₀`, as a Floer cylinder of finite energy
+with a mass $`\mu z \ge \kappa` and a bubble tree of that mass at every point $`z` of {lean}`Z`. -/
 private def IsTreeLimit (κ E₀ : ℝ) (w : ℕ → ℝ × ℝ → M) (Z : Finset (ℝ × ℝ)) (v : ℝ × ℝ → M)
     (μ : ℝ × ℝ → ℝ) : Prop :=
   (Z : Set (ℝ × ℝ)) ⊆ univ ×ˢ Ico 0 1 ∧ Z.card * κ ≤ E₀ ∧
@@ -267,38 +278,42 @@ private theorem IsTreeLimit.comp_strictMono {κ E₀ : ℝ} {w : ℕ → ℝ × 
     fun z hz ↦ (hμ z hz).mono fun _ h ↦ h.comp hψ.tendsto_atTop, hμE,
     fun z hz ↦ (htree z hz).imp fun _ ⟨hJz, η, hη, hT⟩ ↦ ⟨hJz, η, hη, hT.comp_strictMono hψ⟩⟩
 
-/-- **Breaking Floer half-cylinders in a closed manifold converge to a chain of levels with a bubble
-tree at every bubbling point of every level.** Under the hypotheses of
-`exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`, with moreover every structure `J_t` a
-smooth almost complex structure, there are `δ > 0`, `ℓ > 0` and `κ > 0` with the following
-property. Let `u_k` be maps of period one in `t`, smooth on an open half-cylinder `s > a`, which
-solve the Floer equation on the half-cylinder `s ≥ b`, `b > a`, with energy density integrable over
-the half-strip `[b, ∞) × [0, 1)` and energy at most `E₀` there, and which converge at `t = 0` to a
-`1`-periodic orbit `x₁` as `s → ∞`, measured through `e`. Then along a subsequence `φ` there are
-heights `σ i n`, `i < m`, with the properties of that theorem: they drift apart and escape along the
-end, all above `b`, the energy concentrates at each of them and nowhere else away from the base.
-There are `1`-periodic orbits `γ 0, …, γ m = x₁`, finite sets `Z i` of the strip `ℝ × [0, 1)` with
-`#(Z i) * κ ≤ E₀`, levels `v i` of period one in `t` and masses `μ i` such that, writing `G i` for
-the complement of the translates `Z i + (0, n)`:
+/-- *Breaking Floer half-cylinders in a closed manifold converge to a chain of levels with a bubble
+tree at every bubbling point of every level.* Under the hypotheses of
+{name}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`, with moreover every structure
+$`J_t` a smooth almost complex structure, there are $`\delta > 0`, $`\mathcal{l} > 0` and
+$`\kappa > 0` with the following property. Let $`u_k` be maps of period one in $`t`, smooth on an
+open half-cylinder $`s > a`, which solve the Floer equation on the half-cylinder $`s \ge b`,
+$`b > a`, with energy density integrable over the half-strip $`[b, \infty) \times [0, 1)` and energy
+at most $`E_0` there, and which converge at $`t = 0` to a $`1`-periodic orbit $`x_1` as
+$`s \to \infty`, measured through {lean}`e`. Then along a subsequence $`\varphi` there are heights
+$`\sigma i n`, $`i < m`, with the properties of that theorem: they drift apart and escape along the
+end, all above $`b`, the energy concentrates at each of them and nowhere else away from the base.
+There are $`1`-periodic orbits $`\gamma 0, \ldots, \gamma m = x_1`, finite sets $`Z i` of the strip
+$`\mathbb{R} \times [0, 1)` with $`\#(Z i) \cdot \kappa \le E_0`, levels $`v i` of period one in
+$`t` and masses $`\mu i` such that, writing $`G i` for the complement of the translates
+$`Z i + (0, n)`:
 
-* `v i` is `C¹` on `G i`, the translates `z ↦ u_(φ n)(z + (σ i n, 0))` converge to it on `G i`,
-  locally uniformly after applying `e`, and it solves the Floer equation there, with energy density
-  integrable over the strip;
-* every point `z ∈ Z i` carries a mass `μ i z ≥ κ`: for small `ε > 0` the energies of the
-  translates over `B_ε(z)` converge to `μ i z` plus the energy of `v i` over the punctured disc,
-  and `∫_{ℝ × [0, 1)} ρ(v i) + ∑ μ i z ≤ E₀`;
-* every point `z = (s, t) ∈ Z i` carries a bubble tree of mass `μ i z` along the translates, for
-  the smooth structure `J_t` frozen at `z`, with a mass gap `η > 0`
-  (`TauCeti.SmoothTwoForm.IsBubbleTree`);
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
+* $`v i` is $`C^1` on $`G i`, the translates $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))`
+  converge to it on $`G i`, locally uniformly after applying {lean}`e`, and it solves the Floer
+  equation there, with energy density integrable over the strip;
+* every point $`z \in Z i` carries a mass $`\mu i z \ge \kappa`: for small $`\varepsilon > 0` the
+  energies of the translates over $`B_{\varepsilon}(z)` converge to $`\mu i z` plus the energy of
+  $`v i` over the punctured disc, and
+  $`\int_{\mathbb{R} \times [0, 1)} \rho(v i) + \sum \mu i z \le E_0`;
+* every point $`z = (s, t) \in Z i` carries a bubble tree of mass $`\mu i z` along the translates,
+  for the smooth structure $`J_t` frozen at $`z`, with a mass gap $`\eta > 0`
+  ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`);
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
 * the chain starts at the end orbit of the limit on the half-cylinder: along every further
-  subsequence `χ`, if the maps `u_(φ (χ n))` converge at `t = 0`, far out along the end, to a map
-  `g` whose loops at `t = 0` converge to a `1`-periodic orbit `x` as `s → ∞`, measured through
-  `e`, then `γ 0 = x`.
+  subsequence $`\chi`, if the maps $`u_{\varphi(\chi(n))}` converge at $`t = 0`, far out along the
+  end, to a map $`g` whose loops at $`t = 0` converge to a $`1`-periodic orbit $`x` as
+  $`s \to \infty`, measured through {lean}`e`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`. A level may be stationary, the energy concentrating at its height
-having gone into the bubble trees at the points of `Z i`. -/
+With no heights, $`\gamma 0 = x_1`. A level may be stationary, the energy concentrating at its
+height having gone into the bubble trees at the points of $`Z i`. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_of_floer_Ioi
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))
     (hHper : Periodic H 1)

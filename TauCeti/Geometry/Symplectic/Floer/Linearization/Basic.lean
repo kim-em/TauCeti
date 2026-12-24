@@ -14,89 +14,132 @@ import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-coordinate linearization of the inhomogeneous Floer equation
 
-The nonlinear operator is `∂s u - X_Ks + J(z,u)(∂t u - X_Kt)`. For the cylindrical datum
-`K = H_t dt` and `J_t` independent of `s` it commutes with translations in `s`
-(`floerOperator_comp_sub`). It is quasilinear: it is `∂s u + J(z, u) ∂t u + G(z, u)` for the
-zeroth-order term `G = -X_Ks - J X_Kt` (`floerZerothOrder`,
-`floerOperator_eq_add_floerZerothOrder`), which is affine in `K_s`
-(`floerZerothOrder_add_apply`, `floerZerothOrder_add`, `floerZerothOrder_add_sum_mul`) and `Cⁿ`
-in `(z, y)` when `J` is `Cⁿ` and the Hamiltonians are `Cⁿ⁺¹`
-(`contDiff_uncurry_floerZerothOrder`); for such data with `n ≥ 1`, the target derivatives of `J`
-and `G` are jointly continuous and the Hamiltonian vector fields are differentiable
-(`continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff`), in
-particular for the data `(J_t, 0, H_t)` of `K = H_t dt` (`floerData_of_contDiff`).
-Adding a jointly `C¹` variation `δK` to `K_s` keeps it continuous
-(`continuous_floerZerothOrder_add`), and a jointly `C²` one subtracts `dX_{δK}` from its target
-derivative (`hasFDerivAt_floerZerothOrder_add`). We differentiate it along jointly `C²` families
-of maps and Hamiltonians and differentiable families of endomorphisms.
-The formula includes the target derivative of `J`, both Hamiltonian linearizations, and the
-independent parameter variations of `K` and `J`. Domain dependence of the coefficients is
-allowed; the derivative is at a fixed domain point. Along a line `J + q Y` of endomorphism fields
-the derivative is `Y(u)(∂t u - X_Kt)` (`hasDerivAt_floerOperator_add_smul`).
+The nonlinear operator is $`\partial s u - X_{K_s} + J(z,u)(\partial t u - X_{K_t})`. For the
+cylindrical datum $`K = H_t dt` and $`J_t` independent of $`s` it commutes with translations in $`s`
+({forward (full := TauCeti.SymplecticForm.floerOperator_comp_sub)}`floerOperator_comp_sub`). It is
+quasilinear: it is $`\partial s u + J(z, u) \partial t u + G(z, u)` for the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}`
+({forward (full := TauCeti.SymplecticForm.floerZerothOrder)}`floerZerothOrder`,
+{forward (full := TauCeti.SymplecticForm.floerOperator_eq_add_floerZerothOrder)}`floerOperator_eq_add_floerZerothOrder`),
+which is affine in $`K_s`
+({forward (full := TauCeti.SymplecticForm.floerZerothOrder_add_apply)}`floerZerothOrder_add_apply`,
+{forward (full := TauCeti.SymplecticForm.floerZerothOrder_add)}`floerZerothOrder_add`,
+{forward (full := TauCeti.SymplecticForm.floerZerothOrder_add_sum_mul)}`floerZerothOrder_add_sum_mul`)
+and $`C^n` in $`(z, y)` when $`J` is $`C^n` and the Hamiltonians are $`C^{n+1}`
+({forward (full := TauCeti.SymplecticForm.contDiff_uncurry_floerZerothOrder)}`contDiff_uncurry_floerZerothOrder`);
+for such data with $`n \ge 1`, the target derivatives of $`J` and $`G` are jointly continuous and
+the Hamiltonian vector fields are differentiable
+({forward (full := TauCeti.SymplecticForm.continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff)}`continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff`),
+in particular for the data $`(J_t, 0, H_t)` of $`K = H_t dt`
+({forward (full := TauCeti.SymplecticForm.floerData_of_contDiff)}`floerData_of_contDiff`). Adding a
+jointly $`C^1` variation $`\delta K` to $`K_s` keeps it continuous
+({forward (full := TauCeti.SymplecticForm.continuous_floerZerothOrder_add)}`continuous_floerZerothOrder_add`),
+and a jointly $`C^2` one subtracts $`dX_{\delta K}` from its target derivative
+({forward (full := TauCeti.SymplecticForm.hasFDerivAt_floerZerothOrder_add)}`hasFDerivAt_floerZerothOrder_add`).
+We differentiate it along jointly $`C^2` families of maps and Hamiltonians and differentiable
+families of endomorphisms. The formula includes the target derivative of $`J`, both Hamiltonian
+linearizations, and the independent parameter variations of $`K` and $`J`. Domain dependence of the
+coefficients is allowed; the derivative is at a fixed domain point. Along a line $`J + q Y` of
+endomorphism fields the derivative is $`Y(u)(\partial t u - X_{K_t})`
+({forward (full := TauCeti.SymplecticForm.hasDerivAt_floerOperator_add_smul)}`hasDerivAt_floerOperator_add_smul`).
 
-`floerLinearization` is the map-direction operator with coefficients fixed. For a constant almost
-complex structure `J` and `K = H dt`, with `H` allowed to depend on the domain point, it is
-`∂s ξ + J (∂t ξ - dX_H(u) ξ)` (`floerLinearization_const_eq`), so it vanishes at a point exactly
-when `∂s ξ = -J ∂t ξ + J dX_H(u) ξ` there (`floerLinearization_const_eq_zero_iff`), and on a
-direction `(s, t) ↦ ζ(s)` it is `ζ' - J dX_H(u) ζ` (`floerLinearization_comp_fst`). On a direction
-multiplied by a function `f` of both variables it acts as `f D ξ + (∂s f) ξ + (∂t f) J ξ`
-(`floerLinearization_fun_smul`), a case of the same rule
-for any operator `∂s + J ∂t + A` (`TauCeti.cauchyRiemann_fun_smul` in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Line`), so that
-`‖D (f ξ)‖² ≤ 2 ‖D ξ‖² + 2 (M (1 + B))² ‖ξ‖²` where `|f| ≤ 1`, `‖df‖ ≤ M` and `‖J‖ ≤ B`
-(`norm_floerLinearization_fun_smul_sq_le`). On a direction multiplied by a cutoff `β(s)` it acts as
-`β D ξ + β' ξ` (`floerLinearization_smul_fst`), the corresponding case of the general operator
-(`TauCeti.cauchyRiemann_smul_fst`); in particular, conjugated by an exponential weight `e^{κ(s)}`
-it becomes `floerLinearization - κ'` (`floerLinearization_exp_neg_smul`;
-`floerLinearization_exp_smul` for `κ(s) = δ s`). Its value at a point depends only on the germ of
-the direction there (`floerLinearization_congr_of_eventuallyEq`), so it vanishes off the support of
-the direction (`floerLinearization_of_notMem_tsupport`) and its support lies in that of the
-direction (`tsupport_floerLinearization_subset`), and on the Floer data only through their values at
-that point (`floerLinearization_congr_data`). For `C¹` coefficients `J` and `C²` Hamiltonians it is
-continuous wherever the map and the direction are `C¹` (`continuousAt_floerLinearization`), and
-continuous everywhere when they are so everywhere (`continuous_floerLinearization`), or when the
-direction is supported in an open set on which the data are regular
-(`continuous_floerLinearization_of_tsupport_subset`), so its `L²` norms over compact sets are
-finite. A compactly supported direction has a compactly supported image
-(`hasCompactSupport_floerLinearization`), whose square norm is then integrable
-(`integrable_norm_floerLinearization_sq`). Multiplying a direction of compact support by a cutoff
-`β` with values in `[0, 1]` bounds `‖D_u (β ξ)‖²` in `L²` by `2 ‖D_u ξ‖²` plus a multiple of `‖ξ‖²`
-over a compact set off which `dβ` vanishes (`exists_integral_norm_floerLinearization_smul_sq_le`,
-and `exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset` for data regular on a
-set containing the direction's support); the integration step is shared with the formal adjoint and
-other operators satisfying the same pointwise bound on a set `S`
-(`TauCeti.integral_mul_norm_fun_smul_sq_le`).
-It is `∂s ξ + J(z, u z) ∂t ξ` plus a zeroth-order term `floerLinearizationCoeff`
-(`floerLinearization_eq_add`), which is `η ↦ (dJ(z, u) η) ∂t u + dG(z, u) η`, the derivative in the
-target point of the coefficients of the quasilinear form, with `∂t u` held fixed
-(`hasFDerivAt_floerZerothOrder`, `floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder`).
-This coefficient is continuous in `z` where the data are `C¹`
-(`continuousAt_floerLinearizationCoeff`, `continuousOn_floerLinearizationCoeff`), and `Cⁿ` where
-`J` and `u` are `Cⁿ⁺¹` and the Hamiltonians `Cⁿ⁺²` (`contDiffAt_floerLinearizationCoeff`); so two
-linearized operators differ pointwise by the differences of their coefficients
-(`norm_floerLinearization_sub_floerLinearization_le`); for a `C¹` family `J_q(t)` and Hamiltonians
-`H_{p,t}` jointly `C²` in a parameter `p`, the coefficients of `H_{p,t} dt` converge to those of
-`H_{lam,t} dt` as `p → lam`, uniformly over a band of times and a ball of points
-(`eventually_forall_mul_norm_floerLinearizationCoeff_sub_le`). Moving the map by `d` changes the
-coefficient as reading the data at the moved target point `y + d(z)` does, with `K_t` corrected by
-`-ω(∂t d(z), ·)` (`floerLinearizationCoeff_fun_add_eq_comp_add_right`). For a family of data that
-is `Cⁿ⁺¹` (with `Cⁿ⁺²` Hamiltonians) and a family of maps that is `Cⁿ⁺¹`, jointly in a parameter,
-the coefficient is `Cⁿ` jointly in the parameter and `z`
-(`contDiffAt_floerLinearizationCoeff_family`), in particular continuous for `C¹` data and maps
-(`continuousAt_floerLinearizationCoeff_family`). Translating the data and the direction translates
-the operator (`floerLinearization_comp_add_right`).
-For jointly continuous `J` and jointly `C¹` Hamiltonians, the Floer operator of an almost
+{forward (full := TauCeti.SymplecticForm.floerLinearization)}`floerLinearization` is the
+map-direction operator with coefficients fixed. For a constant almost complex structure $`J` and
+$`K = H \, dt`, with $`H` allowed to depend on the domain point, it is
+$`\partial s \xi + J (\partial t \xi - dX_H(u) \xi)`
+({forward (full := TauCeti.SymplecticForm.floerLinearization_const_eq)}`floerLinearization_const_eq`),
+so it vanishes at a point exactly when $`\partial s \xi = -J \partial t \xi + J dX_H(u) \xi` there
+({forward (full := TauCeti.SymplecticForm.floerLinearization_const_eq_zero_iff)}`floerLinearization_const_eq_zero_iff`),
+and on a direction $`(s, t) \mapsto \zeta(s)` it is $`\zeta' - J dX_H(u) \zeta`
+({forward (full := TauCeti.SymplecticForm.floerLinearization_comp_fst)}`floerLinearization_comp_fst`).
+On a direction multiplied by a function $`f` of both variables it acts as
+$`f D \xi + (\partial s f) \xi + (\partial t f) J \xi`
+({forward (full := TauCeti.SymplecticForm.floerLinearization_fun_smul)}`floerLinearization_fun_smul`),
+a case of the same rule for any operator $`\partial s + J \partial t + A`
+({name}`TauCeti.cauchyRiemann_fun_smul` in {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Line`),
+so that $`\|D (f \xi)\|^2 \le 2 \|D \xi\|^2 + 2 (M (1 + B))^2 \|\xi\|^2` where $`|f| \le 1`,
+$`\|df\| \le M` and $`\|J\| \le B`
+({forward (full := TauCeti.SymplecticForm.norm_floerLinearization_fun_smul_sq_le)}`norm_floerLinearization_fun_smul_sq_le`).
+On a direction multiplied by a cutoff $`\beta(s)` it acts as $`\beta D \xi + \beta' \xi`
+({forward (full := TauCeti.SymplecticForm.floerLinearization_smul_fst)}`floerLinearization_smul_fst`),
+the corresponding case of the general operator ({name}`TauCeti.cauchyRiemann_smul_fst`); in
+particular, conjugated by an exponential weight $`e^{\kappa(s)}` it becomes the linearization minus
+$`\kappa'`
+({forward (full := TauCeti.SymplecticForm.floerLinearization_exp_neg_smul)}`floerLinearization_exp_neg_smul`;
+{forward (full := TauCeti.SymplecticForm.floerLinearization_exp_smul)}`floerLinearization_exp_smul`
+for $`\kappa(s) = \delta s`). Its value at a point depends only on the germ of the direction there
+({forward (full := TauCeti.SymplecticForm.floerLinearization_congr_of_eventuallyEq)}`floerLinearization_congr_of_eventuallyEq`),
+so it vanishes off the support of the direction
+({forward (full := TauCeti.SymplecticForm.floerLinearization_of_notMem_tsupport)}`floerLinearization_of_notMem_tsupport`)
+and its support lies in that of the direction
+({forward (full := TauCeti.SymplecticForm.tsupport_floerLinearization_subset)}`tsupport_floerLinearization_subset`),
+and on the Floer data only through their values at that point
+({forward (full := TauCeti.SymplecticForm.floerLinearization_congr_data)}`floerLinearization_congr_data`).
+For $`C^1` coefficients $`J` and $`C^2` Hamiltonians it is continuous wherever the map and the
+direction are $`C^1`
+({forward (full := TauCeti.SymplecticForm.continuousAt_floerLinearization)}`continuousAt_floerLinearization`),
+and continuous everywhere when they are so everywhere
+({forward (full := TauCeti.SymplecticForm.continuous_floerLinearization)}`continuous_floerLinearization`),
+or when the direction is supported in an open set on which the data are regular
+({forward (full := TauCeti.SymplecticForm.continuous_floerLinearization_of_tsupport_subset)}`continuous_floerLinearization_of_tsupport_subset`),
+so its $`L^2` norms over compact sets are finite. A compactly supported direction has a compactly
+supported image
+({forward (full := TauCeti.SymplecticForm.hasCompactSupport_floerLinearization)}`hasCompactSupport_floerLinearization`),
+whose square norm is then integrable
+({forward (full := TauCeti.SymplecticForm.integrable_norm_floerLinearization_sq)}`integrable_norm_floerLinearization_sq`).
+Multiplying a direction of compact support by a cutoff $`\beta` with values in $`[0, 1]` bounds
+$`\|D_u (\beta \xi)\|^2` in $`L^2` by $`2 \|D_u \xi\|^2` plus a multiple of $`\|\xi\|^2` over a
+compact set off which $`d\beta` vanishes
+({forward (full := TauCeti.SymplecticForm.exists_integral_norm_floerLinearization_smul_sq_le)}`exists_integral_norm_floerLinearization_smul_sq_le`,
+and
+{forward (full := TauCeti.SymplecticForm.exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset)}`exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset`
+for data regular on a set containing the direction's support); the integration step is shared with
+the formal adjoint and other operators satisfying the same pointwise bound on a set $`S`
+({forward}`TauCeti.integral_mul_norm_fun_smul_sq_le`). It is
+$`\partial s \xi + J(z, u z) \partial t \xi` plus a zeroth-order term
+{forward (full := TauCeti.SymplecticForm.floerLinearizationCoeff)}`floerLinearizationCoeff`
+({forward (full := TauCeti.SymplecticForm.floerLinearization_eq_add)}`floerLinearization_eq_add`),
+which is $`\eta \mapsto (dJ(z, u) \eta) \partial t u + dG(z, u) \eta`, the derivative in the target
+point of the coefficients of the quasilinear form, with $`\partial t u` held fixed
+({forward (full := TauCeti.SymplecticForm.hasFDerivAt_floerZerothOrder)}`hasFDerivAt_floerZerothOrder`,
+{forward (full := TauCeti.SymplecticForm.floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder)}`floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder`).
+This coefficient is continuous in $`z` where the data are $`C^1`
+({forward (full := TauCeti.SymplecticForm.continuousAt_floerLinearizationCoeff)}`continuousAt_floerLinearizationCoeff`,
+{forward (full := TauCeti.SymplecticForm.continuousOn_floerLinearizationCoeff)}`continuousOn_floerLinearizationCoeff`),
+and $`C^n` where $`J` and $`u` are $`C^{n+1}` and the Hamiltonians $`C^{n+2}`
+({forward (full := TauCeti.SymplecticForm.contDiffAt_floerLinearizationCoeff)}`contDiffAt_floerLinearizationCoeff`);
+so two linearized operators differ pointwise by the differences of their coefficients
+({forward (full := TauCeti.SymplecticForm.norm_floerLinearization_sub_floerLinearization_le)}`norm_floerLinearization_sub_floerLinearization_le`);
+for a $`C^1` family $`J_q(t)` and Hamiltonians $`H_{p,t}` jointly $`C^2` in a parameter $`p`, the
+coefficients of $`H_{p,t} dt` converge to those of $`H_{\mathit{lam},t} \, dt` as
+$`p \to \mathit{lam}`, uniformly over a band of times and a ball of points
+({forward (full := TauCeti.SymplecticForm.eventually_forall_mul_norm_floerLinearizationCoeff_sub_le)}`eventually_forall_mul_norm_floerLinearizationCoeff_sub_le`).
+Moving the map by $`d` changes the coefficient as reading the data at the moved target point
+$`y + d(z)` does, with $`K_t` corrected by $`-\omega(\partial t d(z), \cdot)`
+({forward (full := TauCeti.SymplecticForm.floerLinearizationCoeff_fun_add_eq_comp_add_right)}`floerLinearizationCoeff_fun_add_eq_comp_add_right`).
+For a family of data that is $`C^{n+1}` (with $`C^{n+2}` Hamiltonians) and a family of maps that is
+$`C^{n+1}`, jointly in a parameter, the coefficient is $`C^n` jointly in the parameter and $`z`
+({forward (full := TauCeti.SymplecticForm.contDiffAt_floerLinearizationCoeff_family)}`contDiffAt_floerLinearizationCoeff_family`),
+in particular continuous for $`C^1` data and maps
+({forward (full := TauCeti.SymplecticForm.continuousAt_floerLinearizationCoeff_family)}`continuousAt_floerLinearizationCoeff_family`).
+Translating the data and the direction translates the operator
+({forward (full := TauCeti.SymplecticForm.floerLinearization_comp_add_right)}`floerLinearization_comp_add_right`).
+For jointly continuous $`J` and jointly $`C^1` Hamiltonians, the Floer operator of an almost
 everywhere strongly measurable map is almost everywhere strongly measurable
-(`aestronglyMeasurable_floerOperator`), so its `Lᵖ` norms are defined.
-The universal variation theorem identifies its direction field with the actual parameter derivative
-of the map, using equality of mixed derivatives rather than assuming it. The endomorphism field need
-not square to minus one for differentiation. For an almost complex structure the zero equation
-agrees with complex linearity of the existing perturbed derivative. The parameter calculation
-extends the unforced formula `TauCeti.fderiv_cauchyRiemannOperator_apply`.
+({forward (full := TauCeti.SymplecticForm.aestronglyMeasurable_floerOperator)}`aestronglyMeasurable_floerOperator`),
+so its $`L^p` norms are defined. The universal variation theorem identifies its direction field with
+the actual parameter derivative of the map, using equality of mixed derivatives rather than assuming
+it. The endomorphism field need not square to minus one for differentiation. For an almost complex
+structure the zero equation agrees with complex linearity of the existing perturbed derivative. The
+parameter calculation extends the unforced formula
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Linearization")}`TauCeti.fderiv_cauchyRiemannOperator_apply`.
 
 These are local formulas for a constant symplectic form, not an intrinsic connection formula,
 a Sobolev operator, or a Fredholm or regularity assertion. See McDuff–Salamon, *J-holomorphic
@@ -108,10 +151,11 @@ public section
 
 namespace TauCeti
 
-/-- **The arithmetic of a Leibniz bound.** If `|r| ≤ 1`, `‖b‖ ≤ M y` and `‖c‖ ≤ M (B y)`, then
-`‖r a + b + c‖² ≤ 2 ‖a‖² + 2 (M (1 + B))² y²`. This is the estimate shared by the linearized Floer
-operator and its formal adjoint on a field multiplied by a cutoff, where `r a` is the cut-off
-operator term and `b`, `c` are the terms differentiating the cutoff. -/
+/-- *The arithmetic of a Leibniz bound.* If $`|r| \le 1`, $`\|b\| \le M y` and $`\|c\| \le M (B y)`,
+then $`\|r a + b + c\|^2 \le 2 \|a\|^2 + 2 (M (1 + B))^2 y^2`. This is the estimate shared by the
+linearized Floer operator and its formal adjoint on a field multiplied by a cutoff, where
+{lean}`r • a` is the cut-off operator term and {lean}`b`, {lean}`c` are the terms differentiating
+the cutoff. -/
 theorem norm_smul_add_add_sq_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {r M B y : ℝ} {a b c : E} (hr : |r| ≤ 1) (hb : ‖b‖ ≤ M * y) (hc : ‖c‖ ≤ M * (B * y)) :
     ‖r • a + b + c‖ ^ 2 ≤ 2 * ‖a‖ ^ 2 + 2 * (M * (1 + B)) ^ 2 * y ^ 2 := by
@@ -125,14 +169,15 @@ theorem norm_smul_add_add_sq_le {E : Type*} [SeminormedAddCommGroup E] [NormedSp
     _ ≤ _ := by nlinarith [sq_nonneg (‖a‖ - M * (1 + B) * y)]
 
 open MeasureTheory Set in
-/-- **The weighted `L²` norm of an operator on a cut-off field.** Let `f` have derivative supported,
-at the points of a set `S`, in a compact set `K`, and bounded by `M` there, let `b ≤ B` and the
-weight `w ≥ 0` satisfy `w ≤ Λ` on `K`. If an operator `D` vanishes on `f ξ` off `S` and, at each
-point of `S` where `‖df‖ ≤ M'` and `b ≤ B'`, satisfies
-`‖D (f ξ)‖² ≤ 2 ‖D ξ‖² + 2 (M' (1 + B'))² ‖ξ‖²`, then
-`∫ w ‖D (f ξ)‖² ≤ 2 ∫ w ‖D ξ‖² + 2 (M (1 + B))² Λ ∫_K ‖ξ‖²`. This is shared by the linearized
-Floer operator `D_u` and its formal adjoint, on the whole plane (`S = univ`) and on punctured
-domains. -/
+/-- *The weighted $`L^2` norm of an operator on a cut-off field.* Let {lean}`f` have derivative
+supported, at the points of a set {lean}`S`, in a compact set {lean}`K`, and bounded by {lean}`M`
+there, let $`b \le B` and the weight $`w \ge 0` satisfy $`w \le \Lambda` on {lean}`K`. If an
+operator {lean}`D` vanishes on $`f \xi` off {lean}`S` and, at each point of {lean}`S` where
+$`\|df\| \le M'` and $`b \le B'`, satisfies
+$`\|D (f \xi)\|^2 \le 2 \|D \xi\|^2 + 2 (M' (1 + B'))^2 \|\xi\|^2`, then
+$`\int w \|D (f \xi)\|^2 \le 2 \int w \|D \xi\|^2 + 2 (M (1 + B))^2 \Lambda \int_K \|\xi\|^2`. This
+is shared by the linearized Floer operator $`D_u` and its formal adjoint, on the whole plane
+({lean}`S = univ`) and on punctured domains. -/
 theorem integral_mul_norm_fun_smul_sq_le {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] {D : (ℝ × ℝ → E) → ℝ × ℝ → F} {S : Set (ℝ × ℝ)}
     {w : ℝ × ℝ → ℝ} (hw : ∀ z, 0 ≤ w z) {K : Set (ℝ × ℝ)} (hK : IsCompact K) {f : ℝ × ℝ → ℝ}
@@ -185,8 +230,8 @@ open scoped Topology
 variable {P V : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The local inhomogeneous Floer operator, with convention `ι_X ω = dH`. Its zeros are
-`∂s u - X_Ks + J(z,u)(∂t u - X_Kt) = 0`. -/
+/-- The local inhomogeneous Floer operator, with convention $`\iota_X \omega = dH`. Its zeros are
+$`\partial s u - X_{K_s} + J(z,u)(\partial t u - X_{K_t}) = 0`. -/
 noncomputable def floerOperator (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
@@ -202,15 +247,15 @@ theorem floerOperator_def (ω : SymplecticForm V)
         J z (u z) (fderiv ℝ u z stdComplexLineImag - ω.hamiltonianVectorField (Kt z) (u z)) :=
   (rfl)
 
-/-- The Floer operator at `z` depends on the Floer data `J`, `Ks`, `Kt` only through their values
-at `z`, as functions of the target point. -/
+/-- The Floer operator at {lean}`z` depends on the Floer data {lean}`J`, {lean}`Ks`, {lean}`Kt` only
+through their values at {lean}`z`, as functions of the target point. -/
 theorem floerOperator_congr_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → V →L[ℝ] V} {Ks Ks' Kt Kt' : ℝ × ℝ → V → ℝ} (u : ℝ × ℝ → V)
     {z : ℝ × ℝ} (hJ : J z = J' z) (hKs : Ks z = Ks' z) (hKt : Kt z = Kt' z) :
     ω.floerOperator J Ks Kt u z = ω.floerOperator J' Ks' Kt' u z := by
   rw [floerOperator_def, floerOperator_def, hJ, hKs, hKt]
 
-/-- The Floer operator at `z` only depends on the germ of the map at `z`. -/
+/-- The Floer operator at {lean}`z` only depends on the germ of the map at {lean}`z`. -/
 theorem floerOperator_congr_of_eventuallyEq (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u u' : ℝ × ℝ → V} {z : ℝ × ℝ}
     (h : u =ᶠ[nhds z] u') :
@@ -218,7 +263,7 @@ theorem floerOperator_congr_of_eventuallyEq (ω : SymplecticForm V)
   rw [floerOperator_def, floerOperator_def, h.eq_of_nhds, h.fderiv_eq]
 
 /-- The Floer operator commutes with translations of the domain: translating the map and the
-data by `v` translates the Floer operator by `v`. -/
+data by {lean}`v` translates the Floer operator by {lean}`v`. -/
 theorem floerOperator_comp_add_right (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (v z : ℝ × ℝ) :
     ω.floerOperator (fun w ↦ J (w + v)) (fun w ↦ Ks (w + v)) (fun w ↦ Kt (w + v))
@@ -226,7 +271,8 @@ theorem floerOperator_comp_add_right (ω : SymplecticForm V)
       ω.floerOperator J Ks Kt u (z + v) := by
   simp only [floerOperator_def, fderiv_comp_add_right]
 
-/-- The Floer operator is `P(∂s) + J P(∂t)` for the perturbed derivative `P = du - X_K`. -/
+/-- The Floer operator is $`P(\partial s) + J P(\partial t)` for the perturbed derivative
+$`P = du - X_K`. -/
 theorem floerOperator_eq_perturbedFDeriv (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
@@ -236,7 +282,7 @@ theorem floerOperator_eq_perturbedFDeriv (ω : SymplecticForm V)
   rw [floerOperator_def, perturbedFDeriv_apply_stdComplexLineReal,
     perturbedFDeriv_apply_stdComplexLineImag]
 
-/-- For almost complex coefficients, vanishing is complex linearity of `du - X_K`. -/
+/-- For almost complex coefficients, vanishing is complex linearity of $`du - X_K`. -/
 theorem floerOperator_eq_zero_iff (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
@@ -247,12 +293,12 @@ theorem floerOperator_eq_zero_iff (ω : SymplecticForm V)
   -- The linear and continuous-linear coercions of `J` have the same underlying function.
   rfl
 
-/-- **The difference of two Floer operators.** At a point where `u` and `v` are differentiable,
-with `w = u - v`, the difference of their Floer operators is the Cauchy–Riemann operator
-`∂ₛw + J(z, u) ∂ₜw` of `w` for the structure along `u`, corrected by the differences of the
-Hamiltonian vector fields and of the structures at the two values:
-`F(u) - F(v) = ∂ₛw + J(z, u) ∂ₜw - (X_{K_s}(u) - X_{K_s}(v)) - J(z, u) (X_{K_t}(u) - X_{K_t}(v))
-  + (J(z, u) - J(z, v)) (∂ₜv - X_{K_t}(v))`. -/
+/-- *The difference of two Floer operators.* At a point where {lean}`u` and {lean}`v` are
+differentiable, with $`w = u - v`, the difference of their Floer operators is the Cauchy–Riemann
+operator $`\partial_s w + J(z, u) \partial_t w` of $`w` for the structure along {lean}`u`, corrected
+by the differences of the Hamiltonian vector fields and of the structures at the two values:
+$`F(u) - F(v) = \partial_s w + J(z, u) \partial_t w - (X_{K_s}(u) - X_{K_s}(v)) - J(z, u) (X_{K_t}(u) - X_{K_t}(v)) + (J(z, u) - J(z, v)) (\partial_t v - X_{K_t}(v))`.
+-/
 theorem floerOperator_sub_floerOperator (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     {u v : ℝ × ℝ → V} {z : ℝ × ℝ} (hu : DifferentiableAt ℝ u z) (hv : DifferentiableAt ℝ v z) :
@@ -265,9 +311,9 @@ theorem floerOperator_sub_floerOperator (ω : SymplecticForm V)
   simp only [floerOperator_def, fderiv_sub hu hv, _root_.sub_apply, map_sub]
   abel
 
-/-- The zeroth-order term `G(z, y) = -X_{K_s(z)}(y) - J(z, y) X_{K_t(z)}(y)` of the Floer operator,
-which is `∂s u + J(u) ∂t u + G(u)`
-(`TauCeti.SymplecticForm.floerOperator_eq_add_floerZerothOrder`). -/
+/-- The zeroth-order term $`G(z, y) = -X_{K_s(z)}(y) - J(z, y) X_{K_t(z)}(y)` of the Floer operator,
+which is $`\partial s u + J(u) \partial t u + G(u)`
+({forward}`TauCeti.SymplecticForm.floerOperator_eq_add_floerZerothOrder`). -/
 noncomputable def floerZerothOrder (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (z : ℝ × ℝ) (y : V) : V :=
   -ω.hamiltonianVectorField (Ks z) y - J z y (ω.hamiltonianVectorField (Kt z) y)
@@ -279,8 +325,8 @@ theorem floerZerothOrder_def (ω : SymplecticForm V) (J : ℝ × ℝ → V → V
       -ω.hamiltonianVectorField (Ks z) y - J z y (ω.hamiltonianVectorField (Kt z) y) :=
   (rfl)
 
-/-- The zeroth-order term of the Floer operator of the cylindrical datum `K = H_t dt`, that is of
-the data `(J_t, 0, H_t)`, is `-J_t X_{H_t}`. -/
+/-- The zeroth-order term of the Floer operator of the cylindrical datum $`K = H_t dt`, that is of
+the data $`(J_t, 0, H_t)`, is $`-J_t X_{H_t}`. -/
 theorem floerZerothOrder_cylindrical (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (z : ℝ × ℝ) (y : V) :
     ω.floerZerothOrder (fun z ↦ J z.2) (fun _ _ ↦ 0) (fun z ↦ H z.2) z y =
@@ -288,9 +334,9 @@ theorem floerZerothOrder_cylindrical (ω : SymplecticForm V) (J : ℝ → V → 
   simp [floerZerothOrder_def, hamiltonianVectorField_const]
 
 open scoped NNReal in
-/-- The derivatives in the target point of the cylindrical datum `K = H_t dt`, read as
-domain-dependent data, are `J'_t` for `J_t` and `G'_t` for `-J_t X_{H_t}`, so they inherit the
-bounds and Lipschitz constants of `J'` and `G'`. -/
+/-- The derivatives in the target point of the cylindrical datum $`K = H_t dt`, read as
+domain-dependent data, are $`J'_t` for $`J_t` and $`G'_t` for $`-J_t X_{H_t}`, so they inherit the
+bounds and Lipschitz constants of {lean}`J'` and {lean}`G'`. -/
 theorem norm_fderiv_floerZerothOrder_cylindrical_le_and_lipschitzWith (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {K M L N : ℝ≥0}
     {J' : ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ → V → V →L[ℝ] V}
@@ -312,8 +358,8 @@ theorem norm_fderiv_floerZerothOrder_cylindrical_le_and_lipschitzWith (ω : Symp
   exact ⟨fun z ↦ by rw [hfJ]; exact hJ'K z.2, fun z ↦ by rw [hfJ]; exact hJ'L z.2,
     fun z ↦ by rw [hfG]; exact hG'K z.2, fun z ↦ by rw [hfG]; exact hG'L z.2⟩
 
-/-- **The Floer operator is quasilinear.** It is `∂s u + J(u) ∂t u + G(u)` for the zeroth-order
-term `G = -X_{K_s} - J X_{K_t}`. -/
+/-- *The Floer operator is quasilinear.* It is $`\partial s u + J(u) \partial t u + G(u)` for the
+zeroth-order term $`G = -X_{K_s} - J X_{K_t}`. -/
 theorem floerOperator_eq_add_floerZerothOrder (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerOperator J Ks Kt u z =
@@ -323,9 +369,10 @@ theorem floerOperator_eq_add_floerZerothOrder (ω : SymplecticForm V)
     map_sub]
   abel
 
-/-- **The zeroth-order term of a varied Hamiltonian.** Where `K_s(z)` and `δK(z)` are
-differentiable, the zeroth-order term `-X_{K_s} - J X_{K_t}` of the Floer operator of
-`(J, K_s + δK, K_t)` is that of `(J, K_s, K_t)` minus the Hamiltonian vector field of `δK(z)`. -/
+/-- *The zeroth-order term of a varied Hamiltonian.* Where $`K_s(z)` and $`\delta K(z)` are
+differentiable, the zeroth-order term $`-X_{K_s} - J X_{K_t}` of the Floer operator of
+$`(J, K_s + \delta K, K_t)` is that of $`(J, K_s, K_t)` minus the Hamiltonian vector field of
+$`\delta K(z)`. -/
 theorem floerZerothOrder_add_apply (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     {Ks : ℝ × ℝ → V → ℝ} (Kt : ℝ × ℝ → V → ℝ) {δK : ℝ × ℝ → V → ℝ} {z : ℝ × ℝ} {y : V}
     (hKs : DifferentiableAt ℝ (Ks z) y) (hδK : DifferentiableAt ℝ (δK z) y) :
@@ -337,9 +384,9 @@ theorem floerZerothOrder_add_apply (ω : SymplecticForm V) (J : ℝ × ℝ → V
   simp only [floerZerothOrder_def, h]
   abel
 
-/-- **The zeroth-order term of a varied Hamiltonian, as a vector field.** Where `K_s(z)` and
-`δK(z)` are differentiable, the zeroth-order term at `z` of `(J, K_s + δK, K_t)` is that of
-`(J, K_s, K_t)` minus the Hamiltonian vector field of `δK(z)`. -/
+/-- *The zeroth-order term of a varied Hamiltonian, as a vector field.* Where $`K_s(z)` and
+$`\delta K(z)` are differentiable, the zeroth-order term at {lean}`z` of $`(J, K_s + \delta K, K_t)`
+is that of $`(J, K_s, K_t)` minus the Hamiltonian vector field of $`\delta K(z)`. -/
 theorem floerZerothOrder_add (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     {Ks : ℝ × ℝ → V → ℝ} (Kt : ℝ × ℝ → V → ℝ) {δK : ℝ × ℝ → V → ℝ} {z : ℝ × ℝ}
     (hKs : Differentiable ℝ (Ks z)) (hδK : Differentiable ℝ (δK z)) :
@@ -354,10 +401,10 @@ open Function
 variable {ω : SymplecticForm V} {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
   {δK : ℝ × ℝ → V → ℝ}
 
-/-- **The zeroth-order term of a variation is continuous.** If the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` of `(J, K_s, K_t)` is continuous in `(z, y)` and `K_s(z)` is
-differentiable, then so is the zeroth-order term `G - X_{δK}` of `(J, K_s + δK, K_t)`, for a jointly
-`C¹` variation `δK`. -/
+/-- *The zeroth-order term of a variation is continuous.* If the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}` of $`(J, K_s, K_t)` is continuous in $`(z, y)` and $`K_s(z)` is
+differentiable, then so is the zeroth-order term $`G - X_{\delta K}` of $`(J, K_s + \delta K, K_t)`,
+for a jointly $`C^1` variation {lean}`δK`. -/
 theorem continuous_floerZerothOrder_add (hGc : Continuous (uncurry (ω.floerZerothOrder J Ks Kt)))
     (hKs : ∀ z, Differentiable ℝ (Ks z)) (hδK : ContDiff ℝ 1 (uncurry δK)) :
     Continuous (uncurry (ω.floerZerothOrder J (fun z y ↦ Ks z y + δK z y) Kt)) := by
@@ -366,10 +413,11 @@ theorem continuous_floerZerothOrder_add (hGc : Continuous (uncurry (ω.floerZero
       ((hδK.comp (contDiff_const.prodMk contDiff_id)).differentiable one_ne_zero)]
   exact hGc.sub (ω.contDiff_hamiltonianVectorField_uncurry (n := 0) (by simpa using hδK)).continuous
 
-/-- **The target derivative of the zeroth-order term of a variation.** If the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` of `(J, K_s, K_t)` has the target derivative `G'(z, y)` at every `y` and
-`K_s(z)` is differentiable, then for a jointly `C²` variation `δK` the zeroth-order term of
-`(J, K_s + δK, K_t)` has the target derivative `G'(z, y) - dX_{δK(z)}(y)`. -/
+/-- *The target derivative of the zeroth-order term of a variation.* If the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}` of $`(J, K_s, K_t)` has the target derivative $`G'(z, y)` at every
+{lean}`y` and $`K_s(z)` is differentiable, then for a jointly $`C^2` variation {lean}`δK` the
+zeroth-order term of $`(J, K_s + \delta K, K_t)` has the target derivative
+$`G'(z, y) - dX_{\delta K(z)}(y)`. -/
 theorem hasFDerivAt_floerZerothOrder_add {G' : V → V →L[ℝ] V} {z : ℝ × ℝ}
     (hG : ∀ y, HasFDerivAt (ω.floerZerothOrder J Ks Kt z) (G' y) y)
     (hKs : Differentiable ℝ (Ks z)) (hδK : ContDiff ℝ 2 (uncurry δK)) (y : V) :
@@ -382,10 +430,11 @@ theorem hasFDerivAt_floerZerothOrder_add {G' : V → V →L[ℝ] V} {z : ℝ × 
 
 end Variation
 
-/-- **The zeroth-order term of the Floer operator is affine in `K_s`.** If `K_s(z)` and the
-variations `δKᵢ(z)` are differentiable at `y`, then the zeroth-order term
-`G = -X_{K_s} - J X_{K_t}` of the data `(J, K_s + ∑ cᵢ δKᵢ, K_t)` at `(z, y)` is
-`G + ∑ cᵢ (Gᵢ - G)`, where `Gᵢ` is the zeroth-order term of `(J, K_s + δKᵢ, K_t)`. -/
+/-- *The zeroth-order term of the Floer operator is affine in $`K_s`.* If $`K_s(z)` and the
+variations $`\delta K_i(z)` are differentiable at {lean}`y`, then the zeroth-order term
+$`G = -X_{K_s} - J X_{K_t}` of the data $`(J, K_s + \sum_i c_i \delta K_i, K_t)` at $`(z, y)` is
+$`G + \sum_i c_i (G_i - G)`, where $`G_i` is the zeroth-order term of $`(J, K_s + \delta K_i, K_t)`.
+-/
 theorem floerZerothOrder_add_sum_mul {ι : Type*} [Fintype ι] (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) {Ks : ℝ × ℝ → V → ℝ} (Kt : ℝ × ℝ → V → ℝ)
     {δK : ι → ℝ × ℝ → V → ℝ} (c : ι → ℝ) {z : ℝ × ℝ} {y : V}
@@ -412,9 +461,9 @@ theorem floerZerothOrder_add_sum_mul {ι : Type*} [Fintype ι] (ω : SymplecticF
   simp only [floerZerothOrder_def, hX, hXi, hi, smul_neg, Finset.sum_neg_distrib]
   abel
 
-/-- **Smoothness of the zeroth-order term.** If `J` is `Cⁿ` and the Hamiltonians `K_s` and `K_t`
-are `Cⁿ⁺¹`, jointly in `(z, y)`, then the zeroth-order term `G = -X_Ks - J X_Kt` of the Floer
-operator is `Cⁿ` jointly in `(z, y)`. -/
+/-- *Smoothness of the zeroth-order term.* If {lean}`J` is $`C^n` and the Hamiltonians $`K_s` and
+$`K_t` are $`C^{n+1}`, jointly in $`(z, y)`, then the zeroth-order term $`G = -X_{K_s} - J X_{K_t}`
+of the Floer operator is $`C^n` jointly in $`(z, y)`. -/
 theorem contDiff_uncurry_floerZerothOrder (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {n : WithTop ℕ∞} (hJ : ContDiff ℝ n (Function.uncurry J))
     (hKs : ContDiff ℝ (n + 1) (Function.uncurry Ks))
@@ -423,10 +472,10 @@ theorem contDiff_uncurry_floerZerothOrder (ω : SymplecticForm V) {J : ℝ × �
   (ω.contDiff_hamiltonianVectorField_uncurry hKs).neg.sub
     (hJ.clm_apply (ω.contDiff_hamiltonianVectorField_uncurry hKt))
 
-/-- The continuity hypotheses of the Newton iteration hold for data `(J, K_s, K_t)` with `J` jointly
-`C^ℓ` and `K_s`, `K_t` jointly `C^(ℓ+1)`, `1 ≤ ℓ`, whose derivatives in the target point are `J'`
-and, for the zeroth-order term, `G'`; so does the differentiability of their Hamiltonian vector
-fields. -/
+/-- The continuity hypotheses of the Newton iteration hold for data $`(J, K_s, K_t)` with {lean}`J`
+jointly $`C^{\mathcal{l}}` and $`K_s`, $`K_t` jointly $`C^{\mathcal{l}+1}`, $`1 \le \mathcal{l}`,
+whose derivatives in the target point are {lean}`J'` and, for the zeroth-order term, {lean}`G'`; so
+does the differentiability of their Hamiltonian vector fields. -/
 theorem continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -457,13 +506,13 @@ theorem continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField
   · exact (hXt.differentiable one_ne_zero).comp ((differentiable_const z).prodMk
       differentiable_id) y
 
-/-- **Regularity of the data of `K = H_t dt`.** The Floer data `(J_t, 0, H_t)` on the plane, for a
-family `J_t(y)` jointly `C¹` and a Hamiltonian `H_t(y)` jointly `C²` in `(t, y)`, have the
-regularity the Newton iteration asks of Floer data: `J` and the zeroth-order term `G` are
-continuous and differentiable in the target point, with continuous derivatives, and the
-Hamiltonian vector fields are differentiable. This specializes
-`continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff` to these
-data, together with the derivatives in the target point. -/
+/-- *Regularity of the data of $`K = H_t dt`.* The Floer data $`(J_t, 0, H_t)` on the plane, for a
+family $`J_t(y)` jointly $`C^1` and a Hamiltonian $`H_t(y)` jointly $`C^2` in $`(t, y)`, have the
+regularity the Newton iteration asks of Floer data: {lean}`J` and the zeroth-order term $`G` are
+continuous and differentiable in the target point, with continuous derivatives, and the Hamiltonian
+vector fields are differentiable. This specializes
+{name}`continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff` to
+these data, together with the derivatives in the target point. -/
 theorem floerData_of_contDiff (ω : SymplecticForm V) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ}
     (hJ : ContDiff ℝ 1 (Function.uncurry J)) (hH : ContDiff ℝ 2 (Function.uncurry H)) :
     (∀ (z : ℝ × ℝ) y, HasFDerivAt (J z.2) (fderiv ℝ (J z.2) y) y) ∧
@@ -491,11 +540,12 @@ theorem floerData_of_contDiff (ω : SymplecticForm V) {J : ℝ → V → V →L[
     ω.continuous_uncurry_floerData_and_differentiableAt_hamiltonianVectorField_of_contDiff (ℓ := 1)
       le_rfl hJz contDiff_const ((hH.of_le (by norm_num)).comp hpt) hJd hGd⟩
 
-/-- **Smoothness of the zeroth-order term on an open set.** If `J` is `Cⁿ` and the Hamiltonians
-`K_s` and `K_t` are `Cⁿ⁺¹` jointly in `(z, y)` on `U × V`, `U` open, then the zeroth-order term
-`G = -X_Ks - J X_Kt` of the Floer operator is `Cⁿ` jointly in `(z, y)` there. This is the local
-form of `TauCeti.SymplecticForm.contDiff_uncurry_floerZerothOrder`, for data such as those of a
-pair of pants, smooth away from the punctures only. -/
+/-- *Smoothness of the zeroth-order term on an open set.* If {lean}`J` is $`C^n` and the
+Hamiltonians $`K_s` and $`K_t` are $`C^{n+1}` jointly in $`(z, y)` on $`U \times V`, {lean}`U` open,
+then the zeroth-order term $`G = -X_{K_s} - J X_{K_t}` of the Floer operator is $`C^n` jointly in
+$`(z, y)` there. This is the local form of
+{name}`TauCeti.SymplecticForm.contDiff_uncurry_floerZerothOrder`, for data such as those of a pair
+of pants, smooth away from the punctures only. -/
 theorem contDiffOn_uncurry_floerZerothOrder (ω : SymplecticForm V) {U : Set (ℝ × ℝ)}
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} (hU : IsOpen U) {n : WithTop ℕ∞}
     (hJ : ContDiffOn ℝ n (Function.uncurry J) (U ×ˢ Set.univ))
@@ -512,9 +562,9 @@ theorem contDiffOn_uncurry_floerZerothOrder (ω : SymplecticForm V) {U : Set (�
   exact ((hX hKs).neg.sub (hJ.clm_apply (hX hKt))).congr fun y _ ↦
     ω.floerZerothOrder_def J Ks Kt y.1 y.2
 
-/-- **The Floer operator of a translate in `s`.** For structures `J_t` and the datum
-`K = H_{(s - a, t)} dt`, the Floer operator along the translate `w(· - a, ·)` at `ζ` is that of the
-datum `H_{(s, t)} dt` along `w` at `(ζ.1 - a, ζ.2)`. -/
+/-- *The Floer operator of a translate in $`s`.* For structures $`J_t` and the datum
+$`K = H_{(s - a, t)} dt`, the Floer operator along the translate $`w(\cdot - a, \cdot)` at {lean}`ζ`
+is that of the datum $`H_{(s, t)} dt` along {lean}`w` at {lean}`(ζ.1 - a, ζ.2)`. -/
 theorem floerOperator_translate_comp_sub (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ × ℝ → V → ℝ) (w : ℝ × ℝ → V) (a : ℝ) (ζ : ℝ × ℝ) :
     ω.floerOperator (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H (p.1 - a, p.2))
@@ -528,9 +578,9 @@ theorem floerOperator_translate_comp_sub (ω : SymplecticForm V) (J : ℝ → V 
   simpa only [Prod.snd_add, add_zero] using
     ω.floerOperator_comp_add_right (fun p ↦ J p.2) (fun _ _ ↦ 0) H w (-a, 0) ζ
 
-/-- **Translation invariance of the Floer operator.** For the cylindrical datum `K = H_t dt` and a
-structure `J_t` independent of `s`, the Floer operator of the translate `w ↦ f(w - (R, 0))` at `z`
-is the Floer operator of `f` at `z - (R, 0)`. -/
+/-- *Translation invariance of the Floer operator.* For the cylindrical datum $`K = H_t dt` and a
+structure $`J_t` independent of $`s`, the Floer operator of the translate $`w \mapsto f(w - (R, 0))`
+at {lean}`z` is the Floer operator of {lean}`f` at $`z - (R, 0)`. -/
 theorem floerOperator_comp_sub (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V) (H : ℝ → V → ℝ)
     (f : ℝ × ℝ → V) (R : ℝ) (z : ℝ × ℝ) :
     ω.floerOperator (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) (fun w ↦ f (w - (R, 0))) z =
@@ -538,11 +588,11 @@ theorem floerOperator_comp_sub (ω : SymplecticForm V) (J : ℝ → V → V →L
   (ω.floerOperator_translate_comp_sub J (fun p ↦ H p.2) f R z).trans
     (congrArg _ (Prod.ext rfl (sub_zero _).symm))
 
-/-- **A map that is locally a translate of a Floer cylinder solves the Floer equation.** For the
-cylindrical datum `K = H_t dt` and almost complex structures `J_t` independent of `s`, let `v`
-solve the Floer equation at `z - (a, 0)`. If `w` agrees near `z` with the translate
-`y ↦ v(y - (a, 0))`, then `w` solves the Floer equation at `z`: `du - X_K` is complex linear for
-`J_t` at `w(z)`. -/
+/-- *A map that is locally a translate of a Floer cylinder solves the Floer equation.* For the
+cylindrical datum $`K = H_t dt` and almost complex structures $`J_t` independent of $`s`, let
+{lean}`v` solve the Floer equation at $`z - (a, 0)`. If {lean}`w` agrees near {lean}`z` with the
+translate $`y \mapsto v(y - (a, 0))`, then {lean}`w` solves the Floer equation at {lean}`z`:
+$`du - X_K` is complex linear for $`J_t` at $`w(z)`. -/
 theorem isComplexLinearMap_perturbedFDeriv_of_eventuallyEq_comp_sub (ω : SymplecticForm V)
     (J : ℝ → V → AlmostComplexStructure V) (H : ℝ → V → ℝ) {v w : ℝ × ℝ → V} {a : ℝ}
     {z : ℝ × ℝ}
@@ -555,9 +605,9 @@ theorem isComplexLinearMap_perturbedFDeriv_of_eventuallyEq_comp_sub (ω : Symple
   refine (ω.floerOperator_eq_zero_iff (fun p y ↦ J p.2 y) _ _ _ z).1 ?_
   rwa [floerOperator_comp_sub ω (fun t y ↦ (J t y).toLinearMap.toContinuousLinearMap)]
 
-/-- **The `J`-direction derivative of the Floer operator.** Along the line `J + q Y` of
-endomorphism fields, the coordinate Floer operator has derivative `Y(u)(∂t u - X_Kt)` at every
-parameter `q`. The fields may depend on the domain point. -/
+/-- *The {lean}`J`-direction derivative of the Floer operator.* Along the line $`J + q Y` of
+endomorphism fields, the coordinate Floer operator has derivative $`Y(u)(\partial t u - X_{K_t})` at
+every parameter {lean}`q`. The fields may depend on the domain point. -/
 theorem hasDerivAt_floerOperator_add_smul (ω : SymplecticForm V)
     (J Y : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) (q : ℝ) :
@@ -572,8 +622,8 @@ theorem hasDerivAt_floerOperator_add_smul (ω : SymplecticForm V)
   simpa using
     ((hasDerivAt_id q).smul_const (Y z (u z) ξ)).const_add (ω.floerOperator J Ks Kt u z)
 
-/-- The map-direction linearization with `J` and `K` fixed. Both Hamiltonian derivatives and
-the target derivative of `J` are retained, including along constant maps. -/
+/-- The map-direction linearization with {lean}`J` and $`K` fixed. Both Hamiltonian derivatives and
+the target derivative of {lean}`J` are retained, including along constant maps. -/
 noncomputable def floerLinearization (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u ξ : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
@@ -597,9 +647,10 @@ theorem floerLinearization_def (ω : SymplecticForm V)
           fderiv ℝ (ω.hamiltonianVectorField (Kt z)) (u z) (ξ z)) :=
   (rfl)
 
-/-- **The linearized Floer operator for a constant structure and `K = H dt`.** For a constant
-almost complex structure `J` and Hamiltonians `H_z` depending on the domain point, the linearized
-Floer operator of `K = H dt` along `u` is `D ξ = ∂s ξ + J (∂t ξ - dX_{H_z}(u) ξ)`. -/
+/-- *The linearized Floer operator for a constant structure and $`K = H \, dt`.* For a constant
+almost complex structure {lean}`J` and Hamiltonians $`H_z` depending on the domain point, the
+linearized Floer operator of $`K = H \, dt` along {lean}`u` is
+$`D \xi = \partial s \xi + J (\partial t \xi - dX_{H_z}(u) \xi)`. -/
 theorem floerLinearization_const_eq (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (H : ℝ × ℝ → V → ℝ) (u ξ : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerLinearization (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0) H u ξ z =
@@ -608,10 +659,11 @@ theorem floerLinearization_const_eq (ω : SymplecticForm V) (J : AlmostComplexSt
   simp [floerLinearization_def, hamiltonianVectorField_const, stdComplexLineReal_eq,
     stdComplexLineImag_eq]
 
-/-- **The zero equation for a constant structure and `K = H dt`.** Along any map `u`, the linearized
-Floer operator of `K = H dt` with the constant structure `J` vanishes at the point `z` exactly when
-`∂s ξ = -J ∂t ξ + J dX_{H_z}(u) ξ` holds at `z`. The partial derivatives are Mathlib's totalized
-`fderiv`, so neither side asserts that `ξ` is differentiable at `z`. -/
+/-- *The zero equation for a constant structure and $`K = H \, dt`.* Along any map {lean}`u`, the
+linearized Floer operator of $`K = H \, dt` with the constant structure {lean}`J` vanishes at the
+point {lean}`z` exactly when $`\partial s \xi = -J \partial t \xi + J dX_{H_z}(u) \xi` holds at
+{lean}`z`. The partial derivatives are Mathlib's totalized {name}`fderiv`, so neither side asserts
+that {lean}`ξ` is differentiable at {lean}`z`. -/
 theorem floerLinearization_const_eq_zero_iff (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (H : ℝ × ℝ → V → ℝ) {u ξ : ℝ × ℝ → V} {z : ℝ × ℝ} :
     ω.floerLinearization (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0) H u ξ z =
@@ -621,10 +673,11 @@ theorem floerLinearization_const_eq_zero_iff (ω : SymplecticForm V) (J : Almost
   rw [floerLinearization_const_eq, map_sub]
   constructor <;> intro h <;> linear_combination (norm := module) h
 
-/-- **The linearized operator on directions that do not depend on `t`.** Along any map `u`, the
-linearized Floer operator of `K = H dt` with the constant structure `J`, applied to the direction
-`(s, t) ↦ ζ(s)`, is `ζ'(s) - J dX_{H_z}(u(z)) ζ(s)` at `z = (s, t)`. Here `ζ'` is Mathlib's
-totalized `deriv`, so no differentiability of `ζ` is assumed. -/
+/-- *The linearized operator on directions that do not depend on $`t`.* Along any map {lean}`u`, the
+linearized Floer operator of $`K = H \, dt` with the constant structure {lean}`J`, applied to the
+direction $`(s, t) \mapsto \zeta(s)`, is $`\zeta'(s) - J dX_{H_z}(u(z)) \zeta(s)` at $`z = (s, t)`.
+Here $`\zeta'` is Mathlib's totalized {name}`deriv`, so no differentiability of {lean}`ζ` is
+assumed. -/
 theorem floerLinearization_comp_fst (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (H : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (ζ : ℝ → V) (z : ℝ × ℝ) :
     ω.floerLinearization (fun _ _ ↦ J.toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0) H u
@@ -673,7 +726,7 @@ theorem floerLinearization_zero (ω : SymplecticForm V)
     ω.floerLinearization J Ks Kt u 0 z = 0 := by
   simp [floerLinearization_def]
 
-/-- The linearization at `z` depends only on the germ of the direction at `z`. -/
+/-- The linearization at {lean}`z` depends only on the germ of the direction at {lean}`z`. -/
 theorem floerLinearization_congr_of_eventuallyEq (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) {ξ η : ℝ × ℝ → V} {z : ℝ × ℝ} (h : ξ =ᶠ[nhds z] η) :
@@ -695,9 +748,9 @@ theorem tsupport_floerLinearization_subset (ω : SymplecticForm V)
   closure_minimal (fun _ hz ↦ by_contra fun h ↦
     hz (ω.floerLinearization_of_notMem_tsupport J Ks Kt u h)) (isClosed_tsupport ξ)
 
-/-- **The linearized operator of a translate.** The linearized Floer operator of the data
-`w ↦ (J, K_s, K_t, u) (w + v)` in the direction `w ↦ ξ (w + v)` at `z` is the linearized operator of
-the data `(J, K_s, K_t, u)` in the direction `ξ` at `z + v`. -/
+/-- *The linearized operator of a translate.* The linearized Floer operator of the data
+$`w \mapsto (J, K_s, K_t, u) (w + v)` in the direction $`w \mapsto \xi (w + v)` at {lean}`z` is the
+linearized operator of the data $`(J, K_s, K_t, u)` in the direction {lean}`ξ` at $`z + v`. -/
 theorem floerLinearization_comp_add_right (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u ξ : ℝ × ℝ → V) (v z : ℝ × ℝ) :
     ω.floerLinearization (fun w ↦ J (w + v)) (fun w ↦ Ks (w + v)) (fun w ↦ Kt (w + v))
@@ -705,16 +758,17 @@ theorem floerLinearization_comp_add_right (ω : SymplecticForm V) (J : ℝ × �
       ω.floerLinearization J Ks Kt u ξ (z + v) := by
   simp only [floerLinearization_def, fderiv_comp_add_right]
 
-/-- The linearization at `z` depends on the Floer data `J`, `Ks`, `Kt` only through their values
-at `z`, as functions of the target point. -/
+/-- The linearization at {lean}`z` depends on the Floer data {lean}`J`, {lean}`Ks`, {lean}`Kt` only
+through their values at {lean}`z`, as functions of the target point. -/
 theorem floerLinearization_congr_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → V →L[ℝ] V} {Ks Ks' Kt Kt' : ℝ × ℝ → V → ℝ} (u ξ : ℝ × ℝ → V)
     {z : ℝ × ℝ} (hJ : J z = J' z) (hKs : Ks z = Ks' z) (hKt : Kt z = Kt' z) :
     ω.floerLinearization J Ks Kt u ξ z = ω.floerLinearization J' Ks' Kt' u ξ z := by
   rw [floerLinearization_def, floerLinearization_def, hJ, hKs, hKt]
 
-/-- The linearization in the direction `ξ` depends on the Floer data `J`, `Ks`, `Kt` only through
-their values on the support of `ξ`: off the support both linearizations vanish. -/
+/-- The linearization in the direction {lean}`ξ` depends on the Floer data {lean}`J`, {lean}`Ks`,
+{lean}`Kt` only through their values on the support of {lean}`ξ`: off the support both
+linearizations vanish. -/
 theorem floerLinearization_congr_data_of_tsupport (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → V →L[ℝ] V} {Ks Ks' Kt Kt' : ℝ × ℝ → V → ℝ} (u ξ : ℝ × ℝ → V)
     (h : ∀ z ∈ tsupport ξ, J z = J' z ∧ Ks z = Ks' z ∧ Kt z = Kt' z) :
@@ -726,8 +780,9 @@ theorem floerLinearization_congr_data_of_tsupport (ω : SymplecticForm V)
   · rw [ω.floerLinearization_of_notMem_tsupport J Ks Kt u hz,
       ω.floerLinearization_of_notMem_tsupport J' Ks' Kt' u hz]
 
-/-- The zeroth-order part `ξ ↦ (dJ(u) ξ)(∂t u - X_Kt(u)) - dX_Ks(u) ξ - J(u) dX_Kt(u) ξ` of the
-linearized Floer operator at the domain point `z`. -/
+/-- The zeroth-order part
+$`\xi \mapsto (dJ(u) \xi)(\partial t u - X_{K_t}(u)) - dX_{K_s}(u) \xi - J(u) dX_{K_t}(u) \xi` of
+the linearized Floer operator at the domain point {lean}`z`. -/
 noncomputable def floerLinearizationCoeff (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     V →L[ℝ] V :=
@@ -736,16 +791,17 @@ noncomputable def floerLinearizationCoeff (ω : SymplecticForm V)
     fderiv ℝ (ω.hamiltonianVectorField (Ks z)) (u z) -
     (J z (u z)).comp (fderiv ℝ (ω.hamiltonianVectorField (Kt z)) (u z))
 
-/-- The zeroth-order part of the linearized operator at `z` depends on the Floer data `J`, `Ks`,
-`Kt` only through their values at `z`, as functions of the target point. -/
+/-- The zeroth-order part of the linearized operator at {lean}`z` depends on the Floer data
+{lean}`J`, {lean}`Ks`, {lean}`Kt` only through their values at {lean}`z`, as functions of the target
+point. -/
 theorem floerLinearizationCoeff_congr_data (ω : SymplecticForm V)
     {J J' : ℝ × ℝ → V → V →L[ℝ] V} {Ks Ks' Kt Kt' : ℝ × ℝ → V → ℝ} (u : ℝ × ℝ → V)
     {z : ℝ × ℝ} (hJ : J z = J' z) (hKs : Ks z = Ks' z) (hKt : Kt z = Kt' z) :
     ω.floerLinearizationCoeff J Ks Kt u z = ω.floerLinearizationCoeff J' Ks' Kt' u z := by
   rw [floerLinearizationCoeff, floerLinearizationCoeff, hJ, hKs, hKt]
 
-/-- The zeroth-order part of the linearized operator at `z` only depends on the germ of the map at
-`z`. -/
+/-- The zeroth-order part of the linearized operator at {lean}`z` only depends on the germ of the
+map at {lean}`z`. -/
 theorem floerLinearizationCoeff_congr_of_eventuallyEq (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u u' : ℝ × ℝ → V} {z : ℝ × ℝ}
     (h : u =ᶠ[nhds z] u') :
@@ -762,12 +818,12 @@ theorem floerLinearizationCoeff_apply (ω : SymplecticForm V)
         J z (u z) (fderiv ℝ (ω.hamiltonianVectorField (Kt z)) (u z) v) :=
   (rfl)
 
-/-- **Moving the map is moving the data.** Moving the map `u` by `d` changes the zeroth-order
-part of the linearized Floer operator at `z` as reading the data along the moved target point
-`y + d(z)` does, when the Hamiltonian `K_t` is also corrected by the linear function
-`-ω(∂t d(z), ·)`, whose Hamiltonian vector field is `-∂t d(z)`: the correction keeps the slice
-defect `∂t u - X_{K_t}(u)` of the moved map. The Hamiltonian `K_s` enters only through the target
-derivative of its vector field and needs no correction. -/
+/-- *Moving the map is moving the data.* Moving the map {lean}`u` by {lean}`d` changes the
+zeroth-order part of the linearized Floer operator at {lean}`z` as reading the data along the moved
+target point $`y + d(z)` does, when the Hamiltonian $`K_t` is also corrected by the linear function
+$`-\omega(\partial t d(z), \cdot)`, whose Hamiltonian vector field is $`-\partial t d(z)`: the
+correction keeps the slice defect $`\partial t u - X_{K_t}(u)` of the moved map. The Hamiltonian
+$`K_s` enters only through the target derivative of its vector field and needs no correction. -/
 theorem floerLinearizationCoeff_fun_add_eq_comp_add_right (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u d : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hu : DifferentiableAt ℝ u z) (hd : DifferentiableAt ℝ d z)
@@ -795,8 +851,9 @@ theorem floerLinearizationCoeff_fun_add_eq_comp_add_right (ω : SymplecticForm V
   congr 3
   abel
 
-/-- Where the structures are a fixed `J₀`, independent of the target point, and the Hamiltonian
-perturbations vanish, the zeroth-order part of the linearized Floer operator vanishes. -/
+/-- Where the structures are a fixed {lean}`J₀`, independent of the target point, and the
+Hamiltonian perturbations vanish, the zeroth-order part of the linearized Floer operator vanishes.
+-/
 theorem floerLinearizationCoeff_eq_zero_of_eq_base (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} (u : ℝ × ℝ → V) {z : ℝ × ℝ}
     {J₀ : V →L[ℝ] V} (hJ₀ : ∀ y, J z y = J₀) (hKs₀ : ∀ y, Ks z y = 0)
@@ -808,10 +865,11 @@ theorem floerLinearizationCoeff_eq_zero_of_eq_base (ω : SymplecticForm V)
   ext v
   simp [floerLinearizationCoeff_apply, hJ, hKs, hKt, hamiltonianVectorField_const]
 
-/-- **Changing the Hamiltonian `K_t` in the zeroth-order part.** For the same structures and the
-same `K_s`, the zeroth-order parts of the linearized Floer operators of `K_t` and `K'_t` at `z`
-differ by at most `‖dJ(u)‖ ‖X_{K_t}(u) - X_{K'_t}(u)‖ + ‖J(u)‖ ‖dX_{K_t}(u) - dX_{K'_t}(u)‖`, with
-`J`, `X` and their derivatives taken at `z` and `u z`. -/
+/-- *Changing the Hamiltonian $`K_t` in the zeroth-order part.* For the same structures and the same
+$`K_s`, the zeroth-order parts of the linearized Floer operators of $`K_t` and $`K'_t` at {lean}`z`
+differ by at most
+$`\|dJ(u)\| \|X_{K_t}(u) - X_{K'_t}(u)\| + \|J(u)\| \|dX_{K_t}(u) - dX_{K'_t}(u)\|`, with {lean}`J`,
+$`X` and their derivatives taken at {lean}`z` and {lean}`u z`. -/
 theorem norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_le (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt Kt' : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ‖ω.floerLinearizationCoeff J Ks Kt u z - ω.floerLinearizationCoeff J Ks Kt' u z‖ ≤
@@ -830,13 +888,14 @@ theorem norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_le (ω : Symple
   refine (norm_sub_le _ _).trans (add_le_add ((le_opNorm _ _).trans_eq ?_) (opNorm_comp_le _ _))
   rw [opNorm_flip, norm_sub_rev]
 
-/-- **Changing the Hamiltonian along a family, uniformly over a band.** Let `J_q(t)` be a `C¹`
-family of endomorphisms of `V` over the times `t` and the points, and let `H_{p,t}` be Hamiltonians
-jointly `C²` in the parameter `p`, the time and the point. Then for every `ε > 0` and `p` near
-`lam`, the zeroth-order parts `C_p` and `C_lam` of the linearized operators with the structures
-`J_q(t)` and the Hamiltonians `K_t = H_{p,t}` and `H_{lam,t}`, along any map `v`, satisfy
-`(1 + ‖J_q(t)(v ζ)‖) ‖C_p(ζ) - C_lam(ζ)‖ ≤ ε` at every point `ζ = (s, t)` with `t ∈ [0, 1]` and
-`‖v ζ‖ ≤ B`. -/
+/-- *Changing the Hamiltonian along a family, uniformly over a band.* Let $`J_q(t)` be a $`C^1`
+family of endomorphisms of {lean}`V` over the times $`t` and the points, and let $`H_{p,t}` be
+Hamiltonians jointly $`C^2` in the parameter $`p`, the time and the point. Then for every
+$`\varepsilon > 0` and $`p` near {lean}`lam`, the zeroth-order parts $`C_p` and $`C_{\mathit{lam}}`
+of the linearized operators with the structures $`J_q(t)` and the Hamiltonians $`K_t = H_{p,t}` and
+$`H_{\mathit{lam},t}`, along any map $`v`, satisfy
+$`(1 + \|J_q(t)(v \zeta)\|) \|C_p(\zeta) - C_{\mathit{lam}}(\zeta)\| \le \varepsilon` at every point
+$`\zeta = (s, t)` with $`t \in [0, 1]` and $`\|v \zeta\| \le B`. -/
 theorem eventually_forall_mul_norm_floerLinearizationCoeff_sub_le (ω : SymplecticForm V)
     {Jq : ℝ → V → V →L[ℝ] V} (hJq : ContDiff ℝ 1 fun q : ℝ × V ↦ Jq q.1 q.2)
     {H : P → ℝ → V → ℝ} (hH : ContDiff ℝ 2 fun r : P × ℝ × V ↦ H r.1 r.2.1 r.2.2) (lam : P)
@@ -873,8 +932,8 @@ theorem eventually_forall_mul_norm_floerLinearizationCoeff_sub_le (ω : Symplect
         simp only [η]
         field_simp
 
-/-- The linearized Floer operator is `∂s ξ + J(z, u z) ∂t ξ` plus its zeroth-order part
-`floerLinearizationCoeff`. -/
+/-- The linearized Floer operator is $`\partial s \xi + J(z, u z) \partial t \xi` plus its
+zeroth-order part {name}`floerLinearizationCoeff`. -/
 theorem floerLinearization_eq_add (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u ξ : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerLinearization J Ks Kt u ξ z =
@@ -883,10 +942,10 @@ theorem floerLinearization_eq_add (ω : SymplecticForm V)
   simp only [floerLinearization_def, floerLinearizationCoeff_apply, map_sub]
   abel
 
-/-- **The derivative of the zeroth-order term.** If `J(z, ·)`, `X_{K_s(z)}` and `X_{K_t(z)}` have
-derivatives `J'`, `S'` and `T'` at `y`, the zeroth-order term
-`G(z, ·) = -X_{K_s(z)} - J(z, ·) X_{K_t(z)}` of the Floer operator has derivative
-`η ↦ -S' η - (J(z, y) (T' η) + (J' η) X_{K_t(z)}(y))` at `y`. -/
+/-- *The derivative of the zeroth-order term.* If $`J(z, \cdot)`, $`X_{K_s(z)}` and $`X_{K_t(z)}`
+have derivatives {lean}`J'`, {lean}`S'` and {lean}`T'` at {lean}`y`, the zeroth-order term
+$`G(z, \cdot) = -X_{K_s(z)} - J(z, \cdot) X_{K_t(z)}` of the Floer operator has derivative
+$`\eta \mapsto -S' \eta - (J(z, y) (T' \eta) + (J' \eta) X_{K_t(z)}(y))` at {lean}`y`. -/
 theorem hasFDerivAt_floerZerothOrder (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {z : ℝ × ℝ} {y : V} {J' : V →L[ℝ] V →L[ℝ] V} {S' T' : V →L[ℝ] V}
     (hJ : HasFDerivAt (J z) J' y) (hS : HasFDerivAt (ω.hamiltonianVectorField (Ks z)) S' y)
@@ -898,12 +957,13 @@ theorem hasFDerivAt_floerZerothOrder (ω : SymplecticForm V) {J : ℝ × ℝ →
     funext (ω.floerZerothOrder_def J Ks Kt z)]
   exact hS.neg.sub (hJ.clm_apply hT)
 
-/-- **The zeroth-order part of the linearization in quasilinear form.** Where `J(z, ·)`,
-`X_{K_s(z)}` and `X_{K_t(z)}` are differentiable at `u z`, the zeroth-order part of the linearized
-Floer operator at `z` is `η ↦ (dJ(z, u z) η) ∂t u + dG(z, u z) η`: the derivative in the target
-point of the coefficients `J(z, y) ∂t u + G(z, y)` of the quasilinear form
-`∂s u + J(z, u) ∂t u + G(z, u)` of the Floer operator (`floerOperator_eq_add_floerZerothOrder`),
-with `∂t u` held fixed. -/
+/-- *The zeroth-order part of the linearization in quasilinear form.* Where $`J(z, \cdot)`,
+$`X_{K_s(z)}` and $`X_{K_t(z)}` are differentiable at {lean}`u z`, the zeroth-order part of the
+linearized Floer operator at {lean}`z` is
+$`\eta \mapsto (dJ(z, u z) \eta) \partial t u + dG(z, u z) \eta`: the derivative in the target point
+of the coefficients $`J(z, y) \partial t u + G(z, y)` of the quasilinear form
+$`\partial s u + J(z, u) \partial t u + G(z, u)` of the Floer operator
+({name}`floerOperator_eq_add_floerZerothOrder`), with $`\partial t u` held fixed. -/
 theorem floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hJ : DifferentiableAt ℝ (J z) (u z))
@@ -918,9 +978,10 @@ theorem floerLinearizationCoeff_eq_flip_add_fderiv_floerZerothOrder (ω : Symple
     neg_apply, comp_apply, flip_apply, map_sub]
   abel
 
-/-- **Comparing two linearized operators at a point.** The linearized Floer operators
-`∂s ξ + J(z, u z) ∂t ξ + C(z) ξ` of two data sets differ at `z` by at most
-`‖J(z, u z) - J₁(z, u₁ z)‖ ‖∂t ξ‖ + ‖C(z) - C₁(z)‖ ‖ξ‖`, where `C = floerLinearizationCoeff`. -/
+/-- *Comparing two linearized operators at a point.* The linearized Floer operators
+$`\partial s \xi + J(z, u z) \partial t \xi + C(z) \xi` of two data sets differ at {lean}`z` by at
+most $`\|J(z, u z) - J_1(z, u_1 z)\| \|\partial t \xi\| + \|C(z) - C_1(z)\| \|\xi\|`, where
+$`C` = {name}`floerLinearizationCoeff`. -/
 theorem norm_floerLinearization_sub_floerLinearization_le (ω : SymplecticForm V)
     (J J₁ : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt Ks₁ Kt₁ : ℝ × ℝ → V → ℝ) (u u₁ ξ : ℝ × ℝ → V)
     (z : ℝ × ℝ) :
@@ -933,8 +994,9 @@ theorem norm_floerLinearization_sub_floerLinearization_le (ω : SymplecticForm V
       intro a b c b' c'; abel, ← sub_apply, ← sub_apply]
   exact (norm_add_le _ _).trans (add_le_add (le_opNorm _ _) (le_opNorm _ _))
 
-/-- **Multiplying by a function.** If `f` and `ξ` are differentiable at `z`, the linearized Floer
-operator at `z` sends `f ξ` to `f D ξ + (∂s f) ξ + (∂t f) J ξ`. -/
+/-- *Multiplying by a function.* If {lean}`f` and {lean}`ξ` are differentiable at {lean}`z`, the
+linearized Floer operator at {lean}`z` sends $`f \xi` to
+$`f D \xi + (\partial s f) \xi + (\partial t f) J \xi`. -/
 theorem floerLinearization_fun_smul (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u ξ : ℝ × ℝ → V) {z : ℝ × ℝ}
     {f : ℝ × ℝ → ℝ} (hf : DifferentiableAt ℝ f z) (hξ : DifferentiableAt ℝ ξ z) :
@@ -945,8 +1007,9 @@ theorem floerLinearization_fun_smul (ω : SymplecticForm V)
   rw [cauchyRiemann_fun_smul (fun z ↦ J z (u z)) (ω.floerLinearizationCoeff J Ks Kt u) hf hξ,
     map_smul]
 
-/-- **The operator on a cut-off direction, pointwise.** If `|f| ≤ 1`, `‖df‖ ≤ M` and `‖J‖ ≤ B` at
-`z`, then `‖D (f ξ)‖² ≤ 2 ‖D ξ‖² + 2 (M (1 + B))² ‖ξ‖²` at `z`. -/
+/-- *The operator on a cut-off direction, pointwise.* If $`|f| \le 1`, $`\|df\| \le M` and
+$`\|J\| \le B` at {lean}`z`, then $`\|D (f \xi)\|^2 \le 2 \|D \xi\|^2 + 2 (M (1 + B))^2 \|\xi\|^2`
+at {lean}`z`. -/
 theorem norm_floerLinearization_fun_smul_sq_le (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u ξ : ℝ × ℝ → V) {z : ℝ × ℝ}
     {f : ℝ × ℝ → ℝ} (hf : DifferentiableAt ℝ f z) (hξ : DifferentiableAt ℝ ξ z)
@@ -966,9 +1029,9 @@ theorem norm_floerLinearization_fun_smul_sq_le (ω : SymplecticForm V)
   rw [ω.floerLinearization_fun_smul J Ks Kt u ξ hf hξ]
   exact norm_smul_add_add_sq_le hf₁ h₁ h₂
 
-/-- **Multiplying by a cutoff in `s`.** If `β` has derivative `β'` at `s`, the linearization at
-`z = (s, t)` sends `β(s) ξ` to `β(s) D ξ + β' ξ`: the factor only differentiates in the `s`
-direction, where the operator has the leading term `∂s`. -/
+/-- *Multiplying by a cutoff in $`s`.* If {lean}`β` has derivative {lean}`β'` at $`s`, the
+linearization at $`z = (s, t)` sends $`\beta(s) \xi` to $`\beta(s) D \xi + \beta' \xi`: the factor
+only differentiates in the $`s` direction, where the operator has the leading term $`\partial s`. -/
 theorem floerLinearization_smul_fst (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u ξ : ℝ × ℝ → V) {z : ℝ × ℝ} {β : ℝ → ℝ} {β' : ℝ} (hβ : HasDerivAt β β' z.1)
@@ -978,10 +1041,11 @@ theorem floerLinearization_smul_fst (ω : SymplecticForm V)
   simp only [floerLinearization_eq_add]
   exact cauchyRiemann_smul_fst (fun z ↦ J z (u z)) (ω.floerLinearizationCoeff J Ks Kt u) hβ hξ
 
-/-- **Conjugating the linearization by an exponential weight.** If the weight `κ` has derivative
-`κ'` at `s`, then on maps of the form `e^{-κ(s)} ξ` the linearized Floer operator acts at
-`z = (s, t)` as `e^{-κ(s)} (D ξ - κ' ξ)`: this is the case `β = e^{-κ}` of
-`floerLinearization_smul_fst`. So `D - κ'` is `D` conjugated by the weight `e^{κ(s)}`. -/
+/-- *Conjugating the linearization by an exponential weight.* If the weight {lean}`κ` has derivative
+{lean}`κ'` at $`s`, then on maps of the form $`e^{-\kappa(s)} \xi` the linearized Floer operator
+acts at $`z = (s, t)` as $`e^{-\kappa(s)} (D \xi - \kappa' \xi)`: this is the case
+$`\beta = e^{-\kappa}` of {name}`floerLinearization_smul_fst`. So $`D - \kappa'` is $`D` conjugated
+by the weight $`e^{\kappa(s)}`. -/
 theorem floerLinearization_exp_neg_smul (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u ξ : ℝ × ℝ → V) {z : ℝ × ℝ} {κ : ℝ → ℝ} {κ' : ℝ} (hκ : HasDerivAt κ κ' z.1)
@@ -991,9 +1055,9 @@ theorem floerLinearization_exp_neg_smul (ω : SymplecticForm V)
   rw [floerLinearization_smul_fst ω J Ks Kt u ξ (β := fun s ↦ Real.exp (-κ s)) hκ.neg.exp hξ]
   module
 
-/-- **Conjugating the linearization by a linear exponential weight.** On maps of the form
-`e^{-δ s} ξ`, the linearized Floer operator acts as `e^{-δ s} (D - δ) ξ`: this is the case
-`κ(s) = δ s` of `floerLinearization_exp_neg_smul`. -/
+/-- *Conjugating the linearization by a linear exponential weight.* On maps of the form
+$`e^{-\delta s} \xi`, the linearized Floer operator acts as $`e^{-\delta s} (D - \delta) \xi`: this
+is the case $`\kappa(s) = \delta s` of {name}`floerLinearization_exp_neg_smul`. -/
 theorem floerLinearization_exp_smul (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u ξ : ℝ × ℝ → V) {z : ℝ × ℝ} (δ : ℝ) (hξ : DifferentiableAt ℝ ξ z) :
@@ -1002,11 +1066,12 @@ theorem floerLinearization_exp_smul (ω : SymplecticForm V)
   simpa only [mul_one] using
     ω.floerLinearization_exp_neg_smul J Ks Kt u ξ ((hasDerivAt_id' z.1).const_mul δ) hξ
 
-/-- **Smoothness of the zeroth-order part along a family of data and maps.** For a family of data
-`(J_μ, K_{s,μ}, K_{t,μ})` and a family of maps `u_μ` with parameter `μ ∈ P`, the zeroth-order part
-of the linearized Floer operator of the data at `μ` along `u_μ`, at `z`, is `Cⁿ` jointly in
-`(μ, z)` at `p` when `J` is `Cⁿ⁺¹` and the Hamiltonians `Cⁿ⁺²` jointly in `μ`, `z` and the target
-point at `(p, u_{p.1} p.2)`, and the maps are `Cⁿ⁺¹` jointly in `μ` and `z` at `p`. -/
+/-- *Smoothness of the zeroth-order part along a family of data and maps.* For a family of data
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` and a family of maps $`u_{\mu}` with parameter $`\mu \in P`, the
+zeroth-order part of the linearized Floer operator of the data at $`\mu` along $`u_{\mu}`, at $`z`,
+is $`C^n` jointly in $`(\mu, z)` at {lean}`p` when {lean}`J` is $`C^{n+1}` and the Hamiltonians
+$`C^{n+2}` jointly in $`\mu`, $`z` and the target point at $`(p, u_{p_1}(p_2))`, and the maps are
+$`C^{n+1}` jointly in $`\mu` and $`z` at {lean}`p`. -/
 theorem contDiffAt_floerLinearizationCoeff_family (ω : SymplecticForm V)
     {J : P × (ℝ × ℝ) → V → V →L[ℝ] V} {Ks Kt : P × (ℝ × ℝ) → V → ℝ} {u : P → ℝ × ℝ → V}
     {p : P × (ℝ × ℝ)} {n : WithTop ℕ∞}
@@ -1041,9 +1106,10 @@ theorem contDiffAt_floerLinearizationCoeff_family (ω : SymplecticForm V)
     (flipₗᵢ ℝ V V V).contDiff.contDiffAt.comp p hdJ
   exact ((hflip.clm_apply (hut.sub hXtu)).sub hdXs).sub (hJu.clm_comp hdXt)
 
-/-- **Smoothness of the zeroth-order part.** The zeroth-order part of the linearized Floer operator
-is `Cⁿ` at `z` when `J` is `Cⁿ⁺¹` and the Hamiltonians `K_s`, `K_t` are `Cⁿ⁺²` at `(z, u z)`,
-jointly in the domain and target point, and `u` is `Cⁿ⁺¹` at `z`. -/
+/-- *Smoothness of the zeroth-order part.* The zeroth-order part of the linearized Floer operator is
+$`C^n` at {lean}`z` when {lean}`J` is $`C^{n+1}` and the Hamiltonians $`K_s`, $`K_t` are $`C^{n+2}`
+at {lean}`(z, u z)`, jointly in the domain and target point, and {lean}`u` is $`C^{n+1}` at
+{lean}`z`. -/
 theorem contDiffAt_floerLinearizationCoeff (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {z : ℝ × ℝ}
     {n : WithTop ℕ∞} (hJ : ContDiffAt ℝ (n + 1) (Function.uncurry J) (z, u z))
@@ -1060,8 +1126,9 @@ theorem contDiffAt_floerLinearizationCoeff (ω : SymplecticForm V)
     (hKt.comp (((0 : ℝ), z), u z) hπ) (hu.comp _ contDiffAt_snd)
   exact h.comp (f := fun w : ℝ × ℝ ↦ ((0 : ℝ), w)) z (contDiffAt_const.prodMk contDiffAt_id)
 
-/-- The zeroth-order part of the linearized Floer operator is continuous at `z` when the data are
-`C¹` (and the Hamiltonians `C²`) at `(z, u z)`, and `u` is `C¹` at `z`. -/
+/-- The zeroth-order part of the linearized Floer operator is continuous at {lean}`z` when the data
+are $`C^1` (and the Hamiltonians $`C^2`) at {lean}`(z, u z)`, and {lean}`u` is $`C^1` at {lean}`z`.
+-/
 theorem continuousAt_floerLinearizationCoeff (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hJ : ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -1071,11 +1138,12 @@ theorem continuousAt_floerLinearizationCoeff (ω : SymplecticForm V)
   (ω.contDiffAt_floerLinearizationCoeff (n := 0) (by simpa using hJ) (by simpa using hKs)
     (by simpa using hKt) (by simpa using hu)).continuousAt
 
-/-- **Continuity of the zeroth-order part along families of data and maps.** For a family of data
-`(J_μ, K_{s,μ}, K_{t,μ})` and a family of maps `u_μ` with parameter `μ ∈ P`, the zeroth-order part
-of the linearized Floer operator of the data at `μ` along `u_μ`, at `z`, is continuous jointly in
-`(μ, z)` at `p` when the data are `C¹` (with `C²` Hamiltonians) jointly in `μ`, `z` and the target
-point at `(p, u_{p.1} p.2)`, and the maps are `C¹` jointly in `μ` and `z` at `p`. -/
+/-- *Continuity of the zeroth-order part along families of data and maps.* For a family of data
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` and a family of maps $`u_{\mu}` with parameter $`\mu \in P`, the
+zeroth-order part of the linearized Floer operator of the data at $`\mu` along $`u_{\mu}`, at $`z`,
+is continuous jointly in $`(\mu, z)` at {lean}`p` when the data are $`C^1` (with $`C^2`
+Hamiltonians) jointly in $`\mu`, $`z` and the target point at $`(p, u_{p_1}(p_2))`, and the maps are
+$`C^1` jointly in $`\mu` and $`z` at {lean}`p`. -/
 theorem continuousAt_floerLinearizationCoeff_family (ω : SymplecticForm V)
     {J : P × (ℝ × ℝ) → V → V →L[ℝ] V} {Ks Kt : P × (ℝ × ℝ) → V → ℝ} {u : P → ℝ × ℝ → V}
     {p : P × (ℝ × ℝ)} (hJ : ContDiffAt ℝ 1 (Function.uncurry J) (p, u p.1 p.2))
@@ -1087,8 +1155,9 @@ theorem continuousAt_floerLinearizationCoeff_family (ω : SymplecticForm V)
   (ω.contDiffAt_floerLinearizationCoeff_family (n := 0) (by simpa using hJ) (by simpa using hKs)
     (by simpa using hKt) (by simpa using hu)).continuousAt
 
-/-- The zeroth-order part of the linearized Floer operator is continuous on `K` when the data are
-`C¹` (and the Hamiltonians `C²`) at the points `(z, u z)` with `z ∈ K`, and `u` is `C¹` on `K`. -/
+/-- The zeroth-order part of the linearized Floer operator is continuous on {lean}`K` when the data
+are $`C^1` (and the Hamiltonians $`C^2`) at the points $`(z, u(z))` with $`z \in K`, and {lean}`u`
+is $`C^1` on {lean}`K`. -/
 theorem continuousOn_floerLinearizationCoeff (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {K : Set (ℝ × ℝ)}
     (hJ : ∀ z ∈ K, ContDiffAt ℝ 1 (fun p : (ℝ × ℝ) × V ↦ J p.1 p.2) (z, u z))
@@ -1099,10 +1168,10 @@ theorem continuousOn_floerLinearizationCoeff (ω : SymplecticForm V)
   (ω.continuousAt_floerLinearizationCoeff (hJ z hz) (hKs z hz) (hKt z hz)
     (hu z hz)).continuousWithinAt
 
-/-- **Continuity of the linearization.** Let `u` and `ξ` be `C¹` at `z`, and let the
-coefficients `J` be `C¹` and the Hamiltonians `K_s`, `K_t` be `C²` at `(z, u z)`, jointly in the
-domain and target point. Then the linearized Floer operator along `u` in the direction `ξ` is
-continuous at `z`. -/
+/-- *Continuity of the linearization.* Let {lean}`u` and {lean}`ξ` be $`C^1` at {lean}`z`, and let
+the coefficients {lean}`J` be $`C^1` and the Hamiltonians $`K_s`, $`K_t` be $`C^2` at
+{lean}`(z, u z)`, jointly in the domain and target point. Then the linearized Floer operator along
+{lean}`u` in the direction {lean}`ξ` is continuous at {lean}`z`. -/
 theorem continuousAt_floerLinearization (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u ξ : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hJ : ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -1120,8 +1189,8 @@ theorem continuousAt_floerLinearization (ω : SymplecticForm V)
   exact ((hdξ _).add (hJu.clm_apply (hdξ _))).add
     ((ω.continuousAt_floerLinearizationCoeff hJ hKs hKt hu).clm_apply hξ.continuousAt)
 
-/-- The linearized Floer operator in a direction `ξ` supported in an open set `U` is continuous
-when the data are regular along `u` on `U`. -/
+/-- The linearized Floer operator in a direction {lean}`ξ` supported in an open set {lean}`U` is
+continuous when the data are regular along {lean}`u` on {lean}`U`. -/
 theorem continuous_floerLinearization_of_tsupport_subset (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u ξ : ℝ × ℝ → V} {U : Set (ℝ × ℝ)}
     (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -1138,9 +1207,10 @@ theorem continuous_floerLinearization_of_tsupport_subset (ω : SymplecticForm V)
         fun w hw ↦ ω.floerLinearization_of_notMem_tsupport J Ks Kt u hw
     exact continuousAt_const.congr h.symm
 
-/-- **Global continuity of the linearization.** Let `u` and `ξ` be `C¹`, and let the coefficients
-`J` be `C¹` and the Hamiltonians `K_s`, `K_t` be `C²` at every point `(z, u z)`. Then the linearized
-Floer operator along `u` in the direction `ξ` is continuous. -/
+/-- *Global continuity of the linearization.* Let {lean}`u` and {lean}`ξ` be $`C^1`, and let the
+coefficients {lean}`J` be $`C^1` and the Hamiltonians $`K_s`, $`K_t` be $`C^2` at every point
+$`(z, u(z))`. Then the linearized Floer operator along {lean}`u` in the direction {lean}`ξ` is
+continuous. -/
 theorem continuous_floerLinearization (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u ξ : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -1167,11 +1237,12 @@ theorem integrable_norm_floerLinearization_sq (ω : SymplecticForm V)
     ((ω.hasCompactSupport_floerLinearization J Ks Kt u hξ).comp_left (g := fun v ↦ ‖v‖ ^ 2)
       (by simp))
 
-/-- **The cost of a cutoff, for data regular on a set.** Let the data be regular along `u` on a
-set `U`, and let `β` be a `C¹` function with values in `[0, 1]` whose derivative vanishes off a
-compact set `K ⊆ U`. Then multiplying a `C¹` direction `ξ` of compact support in `U` by `β` gives a
-direction whose `D_u` has squared `L²` norm at most twice that of `D_u ξ` plus a multiple of the
-squared `L²` norm of `ξ` over `K`: `∫ ‖D_u (β ξ)‖² ≤ 2 ∫ ‖D_u ξ‖² + C ∫_K ‖ξ‖²`. -/
+/-- *The cost of a cutoff, for data regular on a set.* Let the data be regular along {lean}`u` on a
+set {lean}`U`, and let {lean}`β` be a $`C^1` function with values in $`[0, 1]` whose derivative
+vanishes off a compact set $`K \subseteq U`. Then multiplying a $`C^1` direction $`\xi` of compact
+support in {lean}`U` by {lean}`β` gives a direction whose $`D_u` has squared $`L^2` norm at most
+twice that of $`D_u \xi` plus a multiple of the squared $`L^2` norm of $`\xi` over {lean}`K`:
+$`\int \|D_u (\beta \xi)\|^2 \le 2 \int \|D_u \xi\|^2 + C \int_K \|\xi\|^2`. -/
 theorem exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {U : Set (ℝ × ℝ)} (hJ : ∀ z ∈ U, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -1204,11 +1275,11 @@ theorem exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset
     (fun z hz ↦ (hz (Set.mem_univ z)).elim) (hint hξ hξc hξU)
     (hint (hβ.smul hξ) hξc.smul_left ((tsupport_smul_subset_right _ _).trans hξU))
 
-/-- **The cost of a cutoff.** Let `β` be a `C¹` function with values in `[0, 1]` whose derivative
-vanishes off a compact set `K`. Then multiplying a `C¹` direction `ξ` of compact
-support by `β` gives a direction whose `D_u` has squared `L²` norm at most twice that of `D_u ξ`
-plus a multiple of the squared `L²` norm of `ξ` over `K`:
-`∫ ‖D_u (β ξ)‖² ≤ 2 ∫ ‖D_u ξ‖² + C ∫_K ‖ξ‖²`. -/
+/-- *The cost of a cutoff.* Let {lean}`β` be a $`C^1` function with values in $`[0, 1]` whose
+derivative vanishes off a compact set {lean}`K`. Then multiplying a $`C^1` direction $`\xi` of
+compact support by {lean}`β` gives a direction whose $`D_u` has squared $`L^2` norm at most twice
+that of $`D_u \xi` plus a multiple of the squared $`L^2` norm of $`\xi` over {lean}`K`:
+$`\int \|D_u (\beta \xi)\|^2 \le 2 \int \|D_u \xi\|^2 + C \int_K \|\xi\|^2`. -/
 theorem exists_integral_norm_floerLinearization_smul_sq_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -1224,11 +1295,11 @@ theorem exists_integral_norm_floerLinearization_smul_sq_le (ω : SymplecticForm 
     (Set.subset_univ K) hβK).imp fun _ ⟨hC, h⟩ ↦
       ⟨hC, fun _ hξ hξc ↦ h hξ hξc (Set.subset_univ _)⟩
 
-/-- **Measurability of the Floer operator.** Let the coefficients `J` be jointly continuous and the
-Hamiltonians `Ks`, `Kt` jointly `C¹`. Then the Floer operator of an almost everywhere strongly
-measurable map is almost everywhere strongly measurable for the same measure on `ℝ × ℝ`: it is a
-continuous function of the point, the value of the map and its two partial derivatives, which are
-measurable. -/
+/-- *Measurability of the Floer operator.* Let the coefficients {lean}`J` be jointly continuous and
+the Hamiltonians {lean}`Ks`, {lean}`Kt` jointly $`C^1`. Then the Floer operator of an almost
+everywhere strongly measurable map is almost everywhere strongly measurable for the same measure on
+$`\mathbb{R} \times \mathbb{R}`: it is a continuous function of the point, the value of the map and
+its two partial derivatives, which are measurable. -/
 theorem aestronglyMeasurable_floerOperator (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} (hJ : Continuous (Function.uncurry J))
     (hKs : ContDiff ℝ 1 (Function.uncurry Ks)) (hKt : ContDiff ℝ 1 (Function.uncurry Kt))
@@ -1296,9 +1367,9 @@ theorem differentiableAt_floerOperator :
     DifferentiableAt ℝ (fun q ↦ ω.floerOperator (J q) (Ks q) (Kt q) (u q) z) p :=
   (hasFDerivAt_floerOperator_aux ω J Ks Kt u p z hu hJ hKs hKt).differentiableAt
 
-/-- **Universal variation of the inhomogeneous Floer operator.** In addition to the map
-linearization, there are the terms `-X_(δKs) - J X_(δKt) + δJ(∂t u - X_Kt)`.
-The direction field in the linearization is the actual parameter derivative of `u`. -/
+/-- *Universal variation of the inhomogeneous Floer operator.* In addition to the map linearization,
+there are the terms $`-X_{\delta K_s} - J X_{\delta K_t} + \delta J(\partial t u - X_{K_t})`. The
+direction field in the linearization is the actual parameter derivative of {lean}`u`. -/
 theorem fderiv_floerOperator_apply (h : P) :
     fderiv ℝ (fun q ↦ ω.floerOperator (J q) (Ks q) (Kt q) (u q) z) p h =
       ω.floerLinearization (J p) (Ks p) (Kt p) (u p)

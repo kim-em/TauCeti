@@ -14,74 +14,81 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflection of Floer cylinders, for a manifold target
 
-The point reflection `ρ(s, t) = (-s, -t)` of the domain exchanges the two ends of a cylinder and
-reverses the direction of its loops. Let `u : ℝ × ℝ → M` be a map into a manifold with a two-form
-`ω`, and `K = K_s ds + K_t dt` a Hamiltonian perturbation. The reflected map is
-`v(w) = u(-w)`, and the reflected datum is the pullback `ρ^*K`, with components
-`K∨_s(w) = -K_s(-w)` and `K∨_t(w) = -K_t(-w)`. Then:
+The point reflection $`\rho(s, t) = (-s, -t)` of the domain exchanges the two ends of a cylinder and
+reverses the direction of its loops. Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a map into a
+manifold with a two-form $`\omega`, and $`K = K_s ds + K_t dt` a Hamiltonian perturbation. The
+reflected map is $`v(w) = u(-w)`, and the reflected datum is the pullback $`\rho^*K`, with
+components $`K^{\vee}_s(w) = -K_s(-w)` and $`K^{\vee}_t(w) = -K_t(-w)`. Then:
 
-* the perturbed derivative `dv - X_{K∨}` at `w` is minus the perturbed derivative `du - X_K` at
-  `-w` (`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_neg`). So `v` solves the Floer equation at `w`
-  for an almost complex structure on `T_{u(-w)} M` exactly when `u` solves it at `-w` for the same
-  structure (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`): the
-  reflected structures are `J∨(w) = J(-w)`;
-* since `ρ` preserves the orientation of the domain, the energy density and the curvature of the
-  reflected data along `v` at `w` are those of `K` along `u` at `-w`
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_neg`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_comp_neg`), and the energy of `v` over `ρ⁻¹(S)` is
-  the energy of `u` over `S` (`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_neg`).
+* the perturbed derivative $`dv - X_{K\lor}` at $`w` is minus the perturbed derivative $`du - X_K`
+  at $`-w` ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_neg`). So $`v` solves the Floer
+  equation at $`w` for an almost complex structure on $`T_{u(-w)} M` exactly when $`u` solves it at
+  $`-w` for the same structure
+  ({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`): the reflected
+  structures are $`J\lor(w) = J(-w)`;
+* since $`\rho` preserves the orientation of the domain, the energy density and the curvature of the
+  reflected data along $`v` at $`w` are those of $`K` along $`u` at $`-w`
+  ({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_neg`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_comp_neg`), and the energy of $`v` over
+  $`\rho^{-1}(S)` is the energy of $`u` over $`S`
+  ({forward}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_neg`).
 
-For a cylindrical perturbation `K = H_t dt`, the reflected datum is `H∨_t dt` with the reflected
-Hamiltonian `H∨_t = -H_{-t}`, and structures `J_t` independent of `s` reflect to `J∨_t = J_{-t}`;
-these reflected end data are as regular and as periodic as the end data
-(`TauCeti.Floer.contMDiff_and_periodic_and_contDiffOn_almostComplexInChartAt_neg`).
-If `u(s, ·)` converges to the loops `x₋` and `x₊` as `s → -∞` and `s → ∞`, then `v(s, ·)` converges
-to the reversed loop `t ↦ x₊(-t)` as `s → -∞` and to `t ↦ x₋(-t)` as `s → ∞`: the positive end of
-`u`, its input in the convention in which the action increases along Floer cylinders, is the
-negative end of `v`. The reversed loops are one-periodic orbits of `H∨` exactly when `x₊` and `x₋`
-are one-periodic orbits of `H`
-(`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`), and their
-actions, measured against the reversed caps, are opposite
-(`TauCeti.cylinderAction_comp_prodMap_id_one_sub`, where time is reversed by `t ↦ 1 - t`, which on
-loops of period one is `t ↦ -t` up to a translation, and
-`TauCeti.SymplecticForm.hamiltonianAction_comp_neg` on a symplectic vector space). When the map and
-the perturbation have period one in `t`, the reflected cylinder has the same energy over the strip
-`ℝ × [0, 1]`
-(`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_neg_univ_prod_Icc`). In the local
-model of a symplectic vector space, at a constant orbit of a small autonomous Hamiltonian `εF`, the
-reflected Hamiltonian `ε(-F)` has the opposite Conley–Zehnder index
-(`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_neg_eq_neg_conleyZehnderIndex`).
+For a cylindrical perturbation $`K = H_t dt`, the reflected datum is $`H^{\vee}_t \, dt` with the
+reflected Hamiltonian $`H^{\vee}_t = -H_{-t}`, and structures $`J_t` independent of $`s` reflect to
+$`J^{\vee}_t = J_{-t}`; these reflected end data are as regular and as periodic as the end data
+({forward}`TauCeti.Floer.contMDiff_and_periodic_and_contDiffOn_almostComplexInChartAt_neg`). If
+$`u(s, \cdot)` converges to the loops $`x_-` and $`x_+` as $`s \to -\infty` and $`s \to \infty`,
+then $`v(s, \cdot)` converges to the reversed loop $`t \mapsto x_+(-t)` as $`s \to -\infty` and to
+$`t \mapsto x_-(-t)` as $`s \to \infty`: the positive end of $`u`, its input in the convention in
+which the action increases along Floer cylinders, is the negative end of $`v`. The reversed loops
+are one-periodic orbits of $`H\lor` exactly when $`x_+` and $`x_-` are one-periodic orbits of $`H`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`),
+and their actions, measured against the reversed caps, are opposite
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Action.Basic")}`TauCeti.cylinderAction_comp_prodMap_id_one_sub`,
+where time is reversed by $`t \mapsto 1 - t`, which on loops of period one is $`t \mapsto -t` up to
+a translation, and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Action")}`TauCeti.SymplecticForm.hamiltonianAction_comp_neg`
+on a symplectic vector space). When the map and the perturbation have period one in $`t`, the
+reflected cylinder has the same energy over the strip $`\mathbb{R} \times [0, 1]`
+({forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_neg_univ_prod_Icc`). In the
+local model of a symplectic vector space, at a constant orbit of a small autonomous Hamiltonian
+$`\varepsilon F`, the reflected Hamiltonian $`\varepsilon(-F)` has the opposite Conley–Zehnder index
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder")}`TauCeti.SymplecticForm.eventually_conleyZehnderIndex_neg_eq_neg_conleyZehnderIndex`).
 
-The reflected data are stated through the pointwise hypotheses `K∨_s w x = -K_s (-w) x` and
-`K∨_t w x = -K_t (-w) x`, which hold by `rfl` for the cylindrical data `fun w ↦ H w.2` and
-`fun w x ↦ -H (-w.2) x`, and by `simp` for the zero datum.
+The reflected data are stated through the pointwise hypotheses $`K^{\vee}_s(w, x) = -K_s(-w, x)` and
+$`K^{\vee}_t(w, x) = -K_t(-w, x)`, which hold by {name}`rfl` for the cylindrical data
+$`w \mapsto H(w_2)` and $`(w, x) \mapsto -H(-w_2, x)`, and by {tactic}`simp` for the zero datum.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_neg`: the reflection negates the perturbed
+* {forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_comp_neg`: the reflection negates the perturbed
   derivative.
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`: the reflection
-  exchanges the solutions of the Floer equation for `K` and `J` with those for `K∨` and `J∨`.
-* `TauCeti.SmoothTwoForm.floerEnergyDensity_comp_neg`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_comp_neg`: the reflection preserves the energy
-  density and the curvature.
-* `TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_neg`,
-  `TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_neg_univ_prod_Icc`: the reflection
-  preserves the energy.
-* `TauCeti.Floer.contMDiff_and_periodic_and_contDiffOn_almostComplexInChartAt_neg`: the
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`: the reflection
+  exchanges the solutions of the Floer equation for $`K` and $`J` with those for $`K\lor` and
+  $`J\lor`.
+* {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_neg`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_comp_neg`: the reflection preserves the
+  energy density and the curvature.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_neg`,
+  {forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_neg_univ_prod_Icc`: the
+  reflection preserves the energy.
+* {forward}`TauCeti.Floer.contMDiff_and_periodic_and_contDiffOn_almostComplexInChartAt_neg`: the
   reflected Hamiltonian and end structures keep the regularity and the period of the end data.
-* `TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_comp_neg_univ_prod_Ico_iff`,
-  `TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_comp_neg_univ_prod_Ico`: the same for the
-  Bochner integral over the strip `ℝ × [0, 1)`, in which the energy bounds of compactness are
-  stated.
+* {forward}`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_comp_neg_univ_prod_Ico_iff`,
+  {forward}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_comp_neg_univ_prod_Ico`: the same
+  for the Bochner integral over the strip $`\mathbb{R} \times [0, 1)`, in which the energy bounds of
+  compactness are stated.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on Floer trajectories and the action functional.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2, on the conventions for Hamiltonian
@@ -99,9 +106,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
   {Ks Kt Ks' Kt' : ℝ × ℝ → M → ℝ}
 
-/-- **The reflection negates the perturbed derivative.** For the reflected map `w ↦ u (-w)` and
-reflected data `K∨_s w = -K_s (-w)`, `K∨_t w = -K_t (-w)`, the perturbed derivative at `z` is minus
-the perturbed derivative of `u` for `K` at `-z`. No differentiability is needed. -/
+/-- *The reflection negates the perturbed derivative.* For the reflected map $`w \mapsto u (-w)` and
+reflected data $`K^{\vee}_s(w) = -K_s(-w)`, $`K^{\vee}_t(w) = -K_t(-w)`, the perturbed derivative at
+{lean}`z` is minus the perturbed derivative of {lean}`u` for $`K` at $`-z`. No differentiability is
+needed. -/
 theorem perturbedMFDeriv_comp_neg (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M) (z : ℝ × ℝ)
     (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x) :
     ω.perturbedMFDeriv Ks' Kt' (fun w ↦ u (-w)) z = -ω.perturbedMFDeriv Ks Kt u (-z) := by
@@ -117,10 +125,10 @@ theorem perturbedMFDeriv_comp_neg (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M
     sub_neg_eq_add, neg_sub]
   abel
 
-/-- **The reflection exchanges the solutions of the Floer equation.** The reflected map
-`w ↦ u (-w)` solves the Floer equation for the reflected data at `z`, for an almost complex
-structure `J` on `T_{u (-z)} M`, exactly when `u` solves the Floer equation for `K` at `-z`, for the
-same structure. -/
+/-- *The reflection exchanges the solutions of the Floer equation.* The reflected map
+$`w \mapsto u (-w)` solves the Floer equation for the reflected data at {lean}`z`, for an almost
+complex structure {lean}`J` on $`T_{u (-z)} M`, exactly when {lean}`u` solves the Floer equation for
+$`K` at $`-z`, for the same structure. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_neg_iff (ω : SmoothTwoForm I M)
     (u : ℝ × ℝ → M) (z : ℝ × ℝ) (J : AlmostComplexStructure (TangentSpace I (u (-z))))
     (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x) :
@@ -131,8 +139,9 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_neg_iff (ω : SmoothTwoForm I M
   rw [ω.perturbedMFDeriv_comp_neg u z hs ht, ContinuousLinearMap.toLinearMap_neg,
     isComplexLinearMap_neg_iff]
 
-/-- **The reflection preserves the energy density.** The Floer energy density of the reflected map
-`w ↦ u (-w)` for the reflected data at `z` is the energy density of `u` for `K` at `-z`. -/
+/-- *The reflection preserves the energy density.* The Floer energy density of the reflected map
+$`w \mapsto u (-w)` for the reflected data at {lean}`z` is the energy density of {lean}`u` for $`K`
+at $`-z`. -/
 theorem floerEnergyDensity_comp_neg (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M) (z : ℝ × ℝ)
     (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x) :
     ω.floerEnergyDensity Ks' Kt' (fun w ↦ u (-w)) z = ω.floerEnergyDensity Ks Kt u (-z) := by
@@ -140,9 +149,9 @@ theorem floerEnergyDensity_comp_neg (ω : SmoothTwoForm I M) (u : ℝ × ℝ →
   simp only [neg_apply, SmoothBundleForm.eval₂_neg_left,
     SmoothBundleForm.eval₂_neg_right, neg_neg]
 
-/-- **The reflection preserves the curvature.** The curvature `∂_s K_t - ∂_t K_s - {K_s, K_t}` of
-the reflected data at `z` and `x` is the curvature of `K` at `-z` and `x`. No differentiability is
-needed. -/
+/-- *The reflection preserves the curvature.* The curvature
+$`\partial_s K_t - \partial_t K_s - \{K_s, K_t\}` of the reflected data at {lean}`z` and {lean}`x`
+is the curvature of $`K` at $`-z` and {lean}`x`. No differentiability is needed. -/
 theorem hamiltonianCurvature_comp_neg (ω : SmoothTwoForm I M) (z : ℝ × ℝ) (x : M)
     (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x) :
     ω.hamiltonianCurvature Ks' Kt' z x = ω.hamiltonianCurvature Ks Kt (-z) x := by
@@ -154,9 +163,9 @@ theorem hamiltonianCurvature_comp_neg (ω : SmoothTwoForm I M) (z : ℝ × ℝ) 
     fderiv_comp_neg (fun w ↦ Kt w x), hs', ht', hsz, htz, poissonBracket_neg_left,
     poissonBracket_neg_right]
 
-/-- **The reflection preserves the energy.** The energy of the reflected map `w ↦ u (-w)` for the
-reflected data over the preimage of a set `S` under the reflection is the energy of `u` for `K`
-over `S`. -/
+/-- *The reflection preserves the energy.* The energy of the reflected map $`w \mapsto u (-w)` for
+the reflected data over the preimage of a set {lean}`S` under the reflection is the energy of
+{lean}`u` for $`K` over {lean}`S`. -/
 theorem lintegral_floerEnergyDensity_comp_neg (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M)
     (S : Set (ℝ × ℝ)) (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x) :
     ∫⁻ z in (fun w ↦ -w) ⁻¹' S, ENNReal.ofReal (ω.floerEnergyDensity Ks' Kt' (fun w ↦ u (-w)) z) =
@@ -167,9 +176,9 @@ theorem lintegral_floerEnergyDensity_comp_neg (ω : SmoothTwoForm I M) (u : ℝ 
     (Homeomorph.neg (ℝ × ℝ)).measurableEmbedding
     (fun z ↦ ENNReal.ofReal (ω.floerEnergyDensity Ks Kt u z)) S
 
-/-- **The reflected cylinder has the same energy.** If the map `u` and the data `K` have period one
-in `t`, then the energy of the reflected map `w ↦ u (-w)` for the reflected data over the strip
-`ℝ × [0, 1]` is the energy of `u` for `K` over the same strip. -/
+/-- *The reflected cylinder has the same energy.* If the map {lean}`u` and the data $`K` have period
+one in $`t`, then the energy of the reflected map $`w \mapsto u (-w)` for the reflected data over
+the strip $`\mathbb{R} \times [0, 1]` is the energy of {lean}`u` for $`K` over the same strip. -/
 theorem setLIntegral_floerEnergyDensity_comp_neg_univ_prod_Icc (ω : SmoothTwoForm I M)
     (u : ℝ × ℝ → M) (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x)
     (hu : ∀ s t, u (s, t + 1) = u (s, t)) (hKs : ∀ s t, Ks (s, t + 1) = Ks (s, t))
@@ -200,9 +209,10 @@ theorem setLIntegral_floerEnergyDensity_comp_neg_univ_prod_Icc (ω : SmoothTwoFo
   nth_rw 1 [hneg]
   rw [ω.lintegral_floerEnergyDensity_comp_neg u _ hs ht, h]
 
-/-- On the strip `ℝ × [0, 1)`, the energy density of the reflected cylinder is that of `u` read
-along the affine involution `w ↦ -w + (0, 1)`, which carries the strip onto `ℝ × (0, 1]`: the
-reflection followed by the translation by one period in `t`, which fixes the map and the data. -/
+/-- On the strip $`\mathbb{R} \times [0, 1)`, the energy density of the reflected cylinder is that
+of {lean}`u` read along the affine involution $`w \mapsto -w + (0, 1)`, which carries the strip onto
+$`\mathbb{R} \times (0, 1]`: the reflection followed by the translation by one period in $`t`, which
+fixes the map and the data. -/
 private theorem floerEnergyDensity_comp_neg_eq_comp_neg_add (ω : SmoothTwoForm I M)
     (u : ℝ × ℝ → M) (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x)
     (hu : ∀ s t, u (s, t + 1) = u (s, t)) (hKs : ∀ s t, Ks (s, t + 1) = Ks (s, t))
@@ -213,9 +223,9 @@ private theorem floerEnergyDensity_comp_neg_eq_comp_neg_add (ω : SmoothTwoForm 
   rw [ω.floerEnergyDensity_comp_neg u _ hs ht, comp_apply]
   simpa using (ω.floerEnergyDensity_add_one_of_periodic hKs hKt hu (-s) (-t)).symm
 
-/-- The affine involution `w ↦ -w + (0, 1)` preserves Lebesgue measure, is a measurable
-embedding, and carries the strip `ℝ × [0, 1)` onto `ℝ × (0, 1]`, which agrees with the strip up to
-a null set. -/
+/-- The affine involution $`w \mapsto -w + (0, 1)` preserves Lebesgue measure, is a measurable
+embedding, and carries the strip $`\mathbb{R} \times [0, 1)` onto $`\mathbb{R} \times (0, 1]`, which
+agrees with the strip up to a null set. -/
 private theorem measurePreserving_neg_add_and_preimage_univ_prod_Ioc :
     MeasurePreserving (fun w : ℝ × ℝ ↦ -w + ((0 : ℝ), (1 : ℝ))) volume volume ∧
       MeasurableEmbedding (fun w : ℝ × ℝ ↦ -w + ((0 : ℝ), (1 : ℝ))) ∧
@@ -233,10 +243,10 @@ private theorem measurePreserving_neg_add_and_preimage_univ_prod_Ioc :
     mem_Ico, true_and]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-- **The reflected cylinder has integrable energy density exactly when the cylinder does.** If the
-map `u` and the data `K` have period one in `t`, then the energy density of the reflected map
-`w ↦ u (-w)` for the reflected data is integrable over the strip `ℝ × [0, 1)` exactly when the
-energy density of `u` for `K` is. -/
+/-- *The reflected cylinder has integrable energy density exactly when the cylinder does.* If the
+map {lean}`u` and the data $`K` have period one in $`t`, then the energy density of the reflected
+map $`w \mapsto u (-w)` for the reflected data is integrable over the strip
+$`\mathbb{R} \times [0, 1)` exactly when the energy density of {lean}`u` for $`K` is. -/
 theorem integrableOn_floerEnergyDensity_comp_neg_univ_prod_Ico_iff (ω : SmoothTwoForm I M)
     (u : ℝ × ℝ → M) (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x)
     (hu : ∀ s t, u (s, t + 1) = u (s, t)) (hKs : ∀ s t, Ks (s, t + 1) = Ks (s, t))
@@ -248,9 +258,10 @@ theorem integrableOn_floerEnergyDensity_comp_neg_univ_prod_Ico_iff (ω : SmoothT
   conv_lhs => rw [← hpre, hg.integrableOn_comp_preimage hemb]
   exact ⟨fun h ↦ h.congr_set_ae hae.symm, fun h ↦ h.congr_set_ae hae⟩
 
-/-- **The reflected cylinder has the same energy, as a Bochner integral.** If the map `u` and the
-data `K` have period one in `t`, then the energy of the reflected map `w ↦ u (-w)` for the
-reflected data over the strip `ℝ × [0, 1)` is the energy of `u` for `K` over the same strip. -/
+/-- *The reflected cylinder has the same energy, as a Bochner integral.* If the map {lean}`u` and
+the data $`K` have period one in $`t`, then the energy of the reflected map $`w \mapsto u (-w)` for
+the reflected data over the strip $`\mathbb{R} \times [0, 1)` is the energy of {lean}`u` for $`K`
+over the same strip. -/
 theorem setIntegral_floerEnergyDensity_comp_neg_univ_prod_Ico (ω : SmoothTwoForm I M)
     (u : ℝ × ℝ → M) (hs : ∀ w x, Ks' w x = -Ks (-w) x) (ht : ∀ w x, Kt' w x = -Kt (-w) x)
     (hu : ∀ s t, u (s, t + 1) = u (s, t)) (hKs : ∀ s t, Ks (s, t + 1) = Ks (s, t))
@@ -270,11 +281,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **The reflected end data are as regular as the end data.** Let `K` be a `Cᵐ` Hamiltonian of
-period one in time, and let the end structures `J(a, t)` of a family over the strip be `Cⁿ` in the
-charts of `M`. Then the reflected Hamiltonian `-K(-t)` is `Cᵐ` and of period one in time, and the
-reflected structures `J(a, -t)` are `Cⁿ` in the charts. These are the data at a negative end of a
-cylinder read through the reflection `(s, t) ↦ (-s, -t)`, in which it is a positive end. -/
+/-- *The reflected end data are as regular as the end data.* Let {lean}`K` be a $`C^m` Hamiltonian
+of period one in time, and let the end structures $`J(a, t)` of a family over the strip be $`C^n` in
+the charts of {lean}`M`. Then the reflected Hamiltonian $`-K(-t)` is $`C^m` and of period one in
+time, and the reflected structures $`J(a, -t)` are $`C^n` in the charts. These are the data at a
+negative end of a cylinder read through the reflection $`(s, t) \mapsto (-s, -t)`, in which it is a
+positive end. -/
 theorem contMDiff_and_periodic_and_contDiffOn_almostComplexInChartAt_neg {m n : WithTop ℕ∞}
     {K : ℝ → M → ℝ} (hK : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) m (uncurry K))
     (hKper : Periodic K 1) {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

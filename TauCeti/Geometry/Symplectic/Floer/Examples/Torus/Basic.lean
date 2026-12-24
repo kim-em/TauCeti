@@ -8,43 +8,49 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Torus.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Cap.ConstantOrbit
 public import TauCeti.Geometry.Symplectic.Manifold.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded generators of a small Morse Hamiltonian on the symplectic torus
 
-Let `T = ∀ i : ι ⊕ ι, AddCircle (p i)` be the torus of dimension `2 m`, `m = |ι|`, with its
-standard symplectic form `ω_T` (`TauCeti.torusSymplecticForm`), and `f = TauCeti.torusCos p` its
-cosine Morse function `x ↦ ∑ i, cos (2π xᵢ / pᵢ)`, which has `(2 m choose j)` critical points of
-Morse index `j` (`TauCeti.criticalCount_torusCos`). For small `ε > 0` the contractible
-`1`-periodic orbits of the autonomous Hamiltonian `ε f` are the constant orbits at the critical
-points of `f`, and the orbit at a critical point of index `j`, capped by the constant disc, has
-grading `j - m`
-(`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`). Counting
-these orbits by grading
-(`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_const_eq_criticalCount`), `ε f` has
-exactly `(2 m choose j)` constant capped orbits of grading `j - m`
-(`TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos`), the Betti number `b_j(T)`: the
-generators of grading `k` of the Floer complex of `ε f` are as many as the rank of `H_(k + m)(T)`,
-the rank that the isomorphism `FH_k(ε f) ≅ H_(k + m)(T)` gives to its homology.
+Let $`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p_i)` be the torus of dimension
+$`2 m`, $`m = |\iota|`, with its standard symplectic form $`\omega_T`
+({name}`TauCeti.torusSymplecticForm`), and $`f` = {name}`TauCeti.torusCos` applied to $`p` its
+cosine Morse function $`x \mapsto \sum_i \cos(2\pi x_i / p_i)`, which has $`\binom{2 m}{j}` critical
+points of Morse index $`j` ({name}`TauCeti.criticalCount_torusCos`). For small $`\varepsilon > 0`
+the contractible $`1`-periodic orbits of the autonomous Hamiltonian $`\varepsilon f` are the
+constant orbits at the critical points of $`f`, and the orbit at a critical point of index $`j`,
+capped by the constant disc, has grading $`j - m`
+({name}`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`).
+Counting these orbits by grading
+({name}`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_const_eq_criticalCount`),
+$`\varepsilon f` has exactly $`\binom{2 m}{j}` constant capped orbits of grading $`j - m`
+({forward}`TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos`), the Betti number
+$`b_j(T)`: the generators of grading $`k` of the Floer complex of $`\varepsilon f` are as many as
+the rank of $`H_{k + m}(T)`, the rank that the isomorphism
+$`\operatorname{FH}_k(\varepsilon f) \cong H_{k + m}(T)` gives to its homology.
 
-On the two-torus (`m = 1`) the four critical points of `f`, one minimum, two saddles and one
-maximum, give generators of gradings `-1`, `0`, `0` and `1`
-(`TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos_of_card_eq_one`), matching
-`H_0(T²)`, `H_1(T²)` and `H_2(T²)` of ranks `1`, `2` and `1`. The torus is symplectically
+On the two-torus ($`m = 1`) the four critical points of $`f`, one minimum, two saddles and one
+maximum, give generators of gradings $`-1`, $`0`, $`0` and $`1`
+({forward}`TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos_of_card_eq_one`), matching
+$`H_0(T^2)`, $`H_1(T^2)` and $`H_2(T^2)` of ranks $`1`, $`2` and $`1`. The torus is symplectically
 aspherical, so its capped Floer theory has trivial period group and these integer gradings are
 not identified with one another by recapping.
 
 ## Main results
 
-* `TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos`: for small `ε > 0`, `ε f` has
-  `(2 m choose j)` constant capped orbits of grading `j - m`.
-* `TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos_of_card_eq_one`: on the two-torus,
-  `1`, `2` and `1` of gradings `-1`, `0` and `1`.
+* {forward}`TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos`: for small
+  $`\varepsilon > 0`, $`\varepsilon f` has $`\binom{2 m}{j}` constant capped orbits of grading
+  $`j - m`.
+* {forward}`TauCeti.Floer.exists_pos_forall_encard_grading_const_torusCos_of_card_eq_one`: on the
+  two-torus, $`1`, $`2` and $`1` of gradings $`-1`, $`0` and $`1`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 1 (Floer homology of small Morse Hamiltonians) and
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 1 (Floer homology of small Morse Hamiltonians) and
   Lecture 2 (the grading of their constant orbits).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2.
@@ -65,11 +71,13 @@ variable {ι : Type} [Fintype ι] (p : ι ⊕ ι → ℝ) [∀ i, Fact (0 < p i)
   (hc : ∀ y a, c (hurewiczIntHom (∀ i, AddCircle (p i)) y 1 a) =
     (isSymplectic_torusSymplecticForm p).isNondegenerate.firstChernHom y a)
 
-/-- **The graded generators of a small Morse Hamiltonian on the torus.** On the torus
-`T = ∀ i : ι ⊕ ι, AddCircle (p i)` of dimension `2 m` with its standard symplectic form, there is
-`ε₀ > 0` such that for `0 < ε ≤ ε₀` and Hamiltonian vector fields `X t` of the autonomous
-Hamiltonian `Ham t = ε • torusCos p`, the contractible `1`-periodic orbits of `X` capped by the
-constant disc with grading `j - m` are `(2 m choose j)` in number, the Betti number `b_j(T)`. -/
+/-- *The graded generators of a small Morse Hamiltonian on the torus.* On the torus
+$`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p_i)` of dimension $`2 m` with its
+standard symplectic form, there is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` and Hamiltonian vector fields $`X(t)` of the autonomous
+Hamiltonian $`\operatorname{Ham}(t) = \varepsilon \cdot \operatorname{torusCos}(p)`, the
+contractible $`1`-periodic orbits of $`X` capped by the constant disc with grading $`j - m` are
+$`\binom{2 m}{j}` in number, the Betti number $`b_j(T)`. -/
 theorem exists_pos_forall_encard_grading_const_torusCos :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
       ∀ {X : ℝ → (x : ∀ i, AddCircle (p i)) →
@@ -96,11 +104,12 @@ theorem exists_pos_forall_encard_grading_const_torusCos :
   rw [hn, criticalCount_torusCos] at hj
   exact hj
 
-/-- **The graded generators of a small Morse Hamiltonian on the two-torus.** On the standard
-symplectic two-torus, for `ι` with a single element, there is `ε₀ > 0` such that for
-`0 < ε ≤ ε₀` the Hamiltonian `ε • torusCos p` has, capped by the constant disc, one contractible
-`1`-periodic orbit of grading `-1`, two of grading `0` and one of grading `1`: the ranks of
-`H_0(T²)`, `H_1(T²)` and `H_2(T²)`. -/
+/-- *The graded generators of a small Morse Hamiltonian on the two-torus.* On the standard
+symplectic two-torus, for {lean}`ι` with a single element, there is $`\varepsilon_0 > 0` such that
+for $`0 < \varepsilon \le \varepsilon_0` the Hamiltonian
+$`\varepsilon \cdot \operatorname{torusCos}(p)` has, capped by the constant disc, one contractible
+$`1`-periodic orbit of grading $`-1`, two of grading $`0` and one of grading $`1`: the ranks of
+$`H_0(T^2)`, $`H_1(T^2)` and $`H_2(T^2)`. -/
 theorem exists_pos_forall_encard_grading_const_torusCos_of_card_eq_one
     (hι : Fintype.card ι = 1) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →

@@ -10,67 +10,72 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Newton
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Analysis.Sobolev.Strip.Glued.Basic
 import TauCeti.Topology.UniformSpace.UniformConvergence.Rate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing Floer strips broken at a chord
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `F₀` and `F₁` two subspaces of `V`,
-such as two linear Lagrangians, `H_t` a Hamiltonian and `J_t(y)` a family of endomorphisms, with
-no periodicity in `t`, and let `x` be a chord of `X_{H_t}`, a solution of `x' = X_{H_t}(x)`. Let
-`u` and `v` be Floer strips of the datum `K = H_t dt` on `ℝ × [0, 1]`, with `u` converging to `x`
-as `s → +∞` and `v` converging to `x` as `s → -∞`, exponentially in `C¹` and uniformly in
-`t ∈ [0, 1]`, and suppose that the realizations
-`D_u`, `D_v : W^{1,q}_F(ℝ × [0, 1], V) → L^q(ℝ × [0, 1], V)` of their linearized operators on the
-sections with boundary values in `F₀` and `F₁` are onto, with bounded right inverses `Q_u` and
-`Q_v`, for an exponent `2 < q < ∞`. This file proves that for every large gluing parameter `R` the
-pre-glued map `w_R = TauCeti.Floer.preglue x u v R` is corrected to a weak solution `w_R + ξ_R` of
-the Floer equation by a section `ξ_R ∈ W^{1,q}_F` of norm `O(e^{-κ R})`, which is unique in a ball
-of radius independent of `R` in the range of a right inverse of `D_{w_R}`
-(`TauCeti.SymplecticForm.`
-`exists_eventually_exists_mem_range_ae_floer_preglue_add_continuousValueIccExtend`).
-When `x`, `u` and `v` take their values in `F₀` at `t = 0` and in `F₁` at `t = 1`, so does `w_R`
-(`TauCeti.Floer.preglue_mem`), and with it the glued strip `w_R + ξ_R`, since the continuous
-representative of `ξ_R` does too (`TauCeti.StripSobolev.continuousValueIccExtend_apply_zero_mem`,
-`TauCeti.StripSobolev.continuousValueIccExtend_apply_one_mem`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`F_0` and $`F_1` two subspaces
+of $`V`, such as two linear Lagrangians, $`H_t` a Hamiltonian and $`J_t(y)` a family of
+endomorphisms, with no periodicity in $`t`, and let $`x` be a chord of $`X_{H_t}`, a solution of
+$`x' = X_{H_t}(x)`. Let $`u` and $`v` be Floer strips of the datum $`K = H_t dt` on
+$`\mathbb{R} \times [0, 1]`, with $`u` converging to $`x` as $`s \to +\infty` and $`v` converging to
+$`x` as $`s \to -\infty`, exponentially in $`C^1` and uniformly in $`t \in [0, 1]`, and suppose that
+the realizations $`D_u`,
+$`D_v : W^{1,q}_F(\mathbb{R} \times [0, 1], V) \to L^q(\mathbb{R} \times [0, 1], V)` of their
+linearized operators on the sections with boundary values in $`F_0` and $`F_1` are onto, with
+bounded right inverses $`Q_u` and $`Q_v`, for an exponent $`2 < q < \infty`. This file proves that
+for every large gluing parameter $`R` the pre-glued map $`w_R = \operatorname{preglue}(x, u, v, R)`
+({name}`TauCeti.Floer.preglue`) is corrected to a weak solution $`w_R + \xi_R` of the Floer equation
+by a section $`\xi_R \in W^{1,q}_F` of norm $`O(e^{-\kappa R})`, which is unique in a ball of radius
+independent of $`R` in the range of a right inverse of $`D_{w_R}` ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add_continuousValueIccExtend)}`exists_eventually_exists_mem_range_ae_floer_preglue_add_continuousValueIccExtend`).
+When $`x`, $`u` and $`v` take their values in $`F_0` at $`t = 0` and in $`F_1` at $`t = 1`, so does
+$`w_R` ({name}`TauCeti.Floer.preglue_mem`), and with it the glued strip $`w_R + \xi_R`, since the
+continuous representative of $`\xi_R` does too
+({name}`TauCeti.StripSobolev.continuousValueIccExtend_apply_zero_mem`,
+{name}`TauCeti.StripSobolev.continuousValueIccExtend_apply_one_mem`).
 
 It is the strip counterpart of the gluing of Floer cylinders broken at an orbit
-(`TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add`), and follows the
-same three steps, each uniform in `R`:
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_mem_range_ae_floer_preglue_add`),
+and follows the same three steps, each uniform in $`R`:
 
-* **The linear estimate.** For every `ε > 0` and every large `R`, the realization of `D_{w_R}` on
-  `W^{1,q}_F` is within `ε` in operator norm of the first-order operator of the glued coefficient
-  field `TauCeti.gluedCoeff` of `D_u` and `D_v`
-  (`TauCeti.SymplecticForm.eventually_norm_floerStripSobolevOperator_preglue_sub_le`), since the
-  coefficient fields are within `ε` of each other at every point of the strip
-  (`TauCeti.SymplecticForm.eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le`). The linear
-  gluing estimate on the strip
-  (`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_jetOperator_gluedCoeff`) gives the
-  glued operator right inverses of norm at most `4 (‖Q_u‖ + ‖Q_v‖)`, and a Neumann series turns them
-  into right inverses of `D_{w_R}` of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`
-  (`TauCeti.SymplecticForm.eventually_exists_rightInverse_floerStripSobolevOperator_preglue`).
-  This holds for every exponent `1 ≤ q`.
-* **The error.** The Floer operator of `w_R` vanishes off the neck and has `L^q` norm `O(e^{-κ R})`
-  (`TauCeti.SymplecticForm.`
-  `exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`).
-* **The Newton iteration** on the strip
-  (`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`), with
-  local uniqueness from the Lipschitz dependence of solutions on their kernel components
-  (`TauCeti.SymplecticForm.`
-  `one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend`). Its quadratic
-  constant involves a bound on `∂t w_R`, which is uniform in `R` when `∂t u`, `∂t v` and `x'` are
-  bounded, since in the `t`-direction the cutoff of the pre-gluing is constant
-  (`TauCeti.Floer.norm_fderiv_preglue_apply_le`).
+* *The linear estimate.* For every $`\varepsilon > 0` and every large $`R`, the realization of
+  $`D_{w_R}` on $`W^{1,q}_F` is within $`\varepsilon` in operator norm of the first-order operator
+  of the glued coefficient field {name}`TauCeti.gluedCoeff` of $`D_u` and $`D_v`
+  ({forward}`TauCeti.SymplecticForm.eventually_norm_floerStripSobolevOperator_preglue_sub_le`),
+  since the coefficient fields are within $`\varepsilon` of each other at every point of the strip
+  ({name}`TauCeti.SymplecticForm.eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le`). The
+  linear gluing estimate on the strip
+  ({name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_jetOperator_gluedCoeff`) gives
+  the glued operator right inverses of norm at most $`4 (\|Q_u\| + \|Q_v\|)`, and a Neumann series
+  turns them into right inverses of $`D_{w_R}` of norm at most $`8 (\|Q_u\| + \|Q_v\|)`
+  ({forward}`TauCeti.SymplecticForm.eventually_exists_rightInverse_floerStripSobolevOperator_preglue`).
+  This holds for every exponent $`1 \le q`.
+* *The error.* The Floer operator of $`w_R` vanishes off the neck and has $`L^q` norm
+  $`O(e^{-\kappa R})` ({name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero)}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`).
+* *The Newton iteration* on the strip
+  ({name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floer_add_continuousValueIccExtend`),
+  with local uniqueness from the Lipschitz dependence of solutions on their kernel components
+  ({name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend)}`one_sub_mul_norm_sub_le_norm_sub_sub_of_ae_floer_add_continuousValueIccExtend`).
+  Its quadratic constant involves a bound on $`\partial t w_R`, which is uniform in $`R` when
+  $`\partial t u`, $`\partial t v` and $`x'` are bounded, since in the $`t`-direction the cutoff of
+  the pre-gluing is constant ({name}`TauCeti.Floer.norm_fderiv_preglue_apply_le`).
 
-No periodicity in `t` enters: the coefficients only need to be close at the times `t ∈ [0, 1]` of
-the strip, a compact set on which the continuity of the coefficients in the jet is uniform.
+No periodicity in $`t` enters: the coefficients only need to be close at the times $`t \in [0, 1]`
+of the strip, a compact set on which the continuity of the coefficients in the jet is uniform.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the gluing theorem.
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. 28 (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. 28 (1988),
   513–547, on gluing holomorphic strips with Lagrangian boundary conditions.
-* D. Auroux, *A beginner's introduction to Fukaya categories*, in *Contact and Symplectic
+* D. Auroux, _A beginner's introduction to Fukaya categories_, in *Contact and Symplectic
   Topology*, Bolyai Soc. Math. Stud. 26 (2014), §1.2, on Floer strips with Lagrangian boundary.
 -/
 
@@ -91,14 +96,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 /-! ### Uniformly bounded right inverses along the pre-glued strip -/
 
 variable (F₀ F₁) in
-/-- **The linearized operator along the pre-glued strip is close to the glued operator.** Let `J`
-be a `C¹` family of endomorphisms, `H` a `C²` Hamiltonian and `x` an orbit of `X_{H_t}`. Let `u`
-and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t ∈ [0, 1]`, as `s → +∞` and as
-`s → -∞` respectively. Then for every `ε > 0` and every large `R`, the realization
-`W^{1,q}_F(ℝ × [0, 1], V) → L^q(ℝ × [0, 1], V)` of the linearized operator along the pre-glued map
-`w_R`, on the sections with boundary values in `F₀` and `F₁` and for any exponent `1 ≤ q`, is
-within `ε` in operator norm of the realization of the first-order operator of the glued
-coefficient field `TauCeti.gluedCoeff` of the linearized operators along `u` and `v`. -/
+/-- *The linearized operator along the pre-glued strip is close to the glued operator.* Let
+{lean}`J` be a $`C^1` family of endomorphisms, {lean}`H` a $`C^2` Hamiltonian and {lean}`x` an orbit
+of $`X_{H_t}`. Let {lean}`u` and {lean}`v` be $`C^1` maps converging to {lean}`x` in $`C^1`,
+uniformly in $`t \in [0, 1]`, as $`s \to +\infty` and as $`s \to -\infty` respectively. Then for
+every $`\varepsilon > 0` and every large $`R`, the realization
+$`W^{1,q}_F(\mathbb{R} \times [0, 1], V) \to L^q(\mathbb{R} \times [0, 1], V)` of the linearized
+operator along the pre-glued map $`w_R`, on the sections with boundary values in {lean}`F₀` and
+{lean}`F₁` and for any exponent $`1 \le q`, is within {lean}`ε` in operator norm of the realization
+of the first-order operator of the glued coefficient field {name}`TauCeti.gluedCoeff` of the
+linearized operators along {lean}`u` and {lean}`v`. -/
 theorem eventually_norm_floerStripSobolevOperator_preglue_sub_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -136,16 +143,17 @@ theorem eventually_norm_floerStripSobolevOperator_preglue_sub_le (ω : Symplecti
         (Submodule.norm_subtypeL_le _) (by positivity) hε.le
     _ = ε := mul_one ε
 
-/-- **Uniformly bounded right inverses along the pre-glued strip.** Let `J` be a `C¹` family of
-endomorphisms, `H` a `C²` Hamiltonian and `x` an orbit of `X_{H_t}`, a chord when read on
-`[0, 1]`. Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t ∈ [0, 1]`, as
-`s → +∞` and as `s → -∞` respectively. Suppose that the realizations of the linearized operators
-`D_u` and `D_v` of the datum `K = H_t dt`, from the Sobolev space `W^{1,q}_F(ℝ × [0, 1], V)` of
-sections with boundary values in `F₀` and `F₁` to `L^q(ℝ × [0, 1], V)` for an exponent `1 ≤ q`,
-have bounded linear right inverses `Q_u` and `Q_v`, as they do when `u` and `v` are regular Floer
-strips. Then for every large gluing parameter `R`, the realization of the linearized operator
-`D_{w_R}` along the pre-glued map `w_R` has a bounded linear right inverse of norm at most
-`8 (‖Q_u‖ + ‖Q_v‖)`, independent of `R`. -/
+/-- *Uniformly bounded right inverses along the pre-glued strip.* Let {lean}`J` be a $`C^1` family
+of endomorphisms, {lean}`H` a $`C^2` Hamiltonian and {lean}`x` an orbit of $`X_{H_t}`, a chord when
+read on $`[0, 1]`. Let {lean}`u` and {lean}`v` be $`C^1` maps converging to {lean}`x` in $`C^1`,
+uniformly in $`t \in [0, 1]`, as $`s \to +\infty` and as $`s \to -\infty` respectively. Suppose that
+the realizations of the linearized operators $`D_u` and $`D_v` of the datum $`K = H_t dt`, from the
+Sobolev space $`W^{1,q}_F(\mathbb{R} \times [0, 1], V)` of sections with boundary values in
+{lean}`F₀` and {lean}`F₁` to $`L^q(\mathbb{R} \times [0, 1], V)` for an exponent $`1 \le q`, have
+bounded linear right inverses $`Q_u` and $`Q_v`, as they do when {lean}`u` and {lean}`v` are regular
+Floer strips. Then for every large gluing parameter $`R`, the realization of the linearized operator
+$`D_{w_R}` along the pre-glued map $`w_R` has a bounded linear right inverse of norm at most
+$`8 (\|Q_u\| + \|Q_v\|)`, independent of $`R`. -/
 theorem eventually_exists_rightInverse_floerStripSobolevOperator_preglue (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -187,15 +195,17 @@ theorem eventually_exists_rightInverse_floerStripSobolevOperator_preglue (ω : S
 
 /-! ### The gluing theorem -/
 
-/-- **The Newton correction of an approximate strip for the datum `K = H_t dt`.** Under the bounds
-on `J`, `∂_y J` and `∂_y G` of `TauCeti.SymplecticForm.`
-`exists_eventually_exists_mem_range_ae_floer_preglue_add_continuousValueIccExtend`, let `w` be
-a continuous map with `∂t w` bounded by `B'`, let `Q` be a right inverse of `D_w` on `W^{1,q}_F`
-of norm at most `A`, and let the Floer operator of `w` lie in `L^q` with norm at most `δ`. If
-`2 A² Λ δ < 1`, `A Λ r < 1` and `2 A δ ≤ r`, where `Λ ≥ ‖e‖ (2 K + M B' + N)` for the norm
-`‖e‖` of the Sobolev embedding `e = continuousValueIccExtend F₀ F₁ q`, then there is a section `ξ`
-in the range of `Q`, of norm at most `2 A δ`, which is the unique `η` in the range of `Q` with
-`‖η‖ ≤ r` for which `w + η` is a weak solution of the Floer equation. -/
+/-- *The Newton correction of an approximate strip for the datum $`K = H_t dt`.* Under the bounds on
+{lean}`J`, $`\partial_y J` and $`\partial_y G` of {name}`TauCeti.SymplecticForm`.
+{forward}`exists_eventually_exists_mem_range_ae_floer_preglue_add_continuousValueIccExtend`, let
+{lean}`w` be a continuous map with $`\partial t w` bounded by {lean}`B'`, let {lean}`Q` be a right
+inverse of $`D_w` on $`W^{1,q}_F` of norm at most {lean}`A`, and let the Floer operator of {lean}`w`
+lie in $`L^q` with norm at most {lean}`δ`. If $`2 A^2 \Lambda \delta < 1`, $`A \Lambda r < 1` and
+$`2 A \delta \le r`, where $`\Lambda \ge \|e\| (2 K + M B' + N)` for the norm $`\|e\|` of the
+Sobolev embedding $`e = \operatorname{continuousValueIccExtend}(F_0, F_1, q)`, then there is a
+section $`\xi` in the range of {lean}`Q`, of norm at most $`2 A \delta`, which is the unique $`\eta`
+in the range of {lean}`Q` with $`\|\eta\| \le r` for which $`w + \eta` is a weak solution of the
+Floer equation. -/
 private theorem exists_mem_range_ae_floer_add_continuousValueIccExtend_iff (ω : SymplecticForm V)
     (hq : 2 < q) (hqt : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) {C₀ : ℝ} {K L M N : ℝ≥0} (hJC : ∀ t y, ‖J t y‖ ≤ C₀)
@@ -266,24 +276,27 @@ private theorem exists_mem_range_ae_floer_add_continuousValueIccExtend_iff (ω :
   · rintro rfl
     exact (hform _).1 hξF
 
-/-- **Gluing two Floer strips broken at a chord.** Let `2 < q < ∞` and let `F₀`, `F₁` be subspaces
-of `V`. Let `J` be a `C¹` family of endomorphisms and `H` a `C²` Hamiltonian, with `J`, its
-derivative `∂_y J` and the derivative `∂_y G` of the zeroth-order term `G = -J X_H` of the Floer
-operator of the datum `K = H_t dt` bounded, and `∂_y J` and `∂_y G` Lipschitz in `y`, uniformly in
-the other variables. Let `x` be an orbit of `X_{H_t}` with `‖x'‖ ≤ B`, and let `u` and `v` be `C¹`
-solutions of the Floer equation on the strip `ℝ × [0, 1]` with `t`-derivatives bounded by `B`,
-converging to `x` in `C¹` as `s → +∞` and as `s → -∞` respectively, exponentially at the rate
-`κ > 0`, uniformly in `t ∈ [0, 1]`. Suppose that the realizations of `D_u` and `D_v` on the Sobolev
-space `W^{1,q}_F(ℝ × [0, 1], V)` of sections with boundary values in `F₀` and `F₁` have bounded
-right inverses `Q_u` and `Q_v`.
+/-- *Gluing two Floer strips broken at a chord.* Let $`2 < q < \infty` and let {lean}`F₀`,
+{lean}`F₁` be subspaces of {lean}`V`. Let {lean}`J` be a $`C^1` family of endomorphisms and
+{lean}`H` a $`C^2` Hamiltonian, with {lean}`J`, its derivative $`\partial_y J` and the derivative
+$`\partial_y G` of the zeroth-order term $`G = -J X_H` of the Floer operator of the datum
+$`K = H_t dt` bounded, and $`\partial_y J` and $`\partial_y G` Lipschitz in $`y`, uniformly in the
+other variables. Let {lean}`x` be an orbit of $`X_{H_t}` with $`\|x'\| \le B`, and let {lean}`u` and
+{lean}`v` be $`C^1` solutions of the Floer equation on the strip $`\mathbb{R} \times [0, 1]` with
+$`t`-derivatives bounded by {lean}`B`, converging to {lean}`x` in $`C^1` as $`s \to +\infty` and as
+$`s \to -\infty` respectively, exponentially at the rate $`\kappa > 0`, uniformly in
+$`t \in [0, 1]`. Suppose that the realizations of $`D_u` and $`D_v` on the Sobolev space
+$`W^{1,q}_F(\mathbb{R} \times [0, 1], V)` of sections with boundary values in {lean}`F₀` and
+{lean}`F₁` have bounded right inverses $`Q_u` and $`Q_v`.
 
-Then there are constants `C'` and `r > 0` such that for every large gluing parameter `R` the
-realization of `D_{w_R}` on `W^{1,q}_F` along the pre-glued map `w_R` has a right inverse `Q` of
-norm at most `8 (‖Q_u‖ + ‖Q_v‖)`, and a section `ξ` in the range of `Q` with `‖ξ‖ ≤ C' e^{-κ R}`
-and `‖ξ‖ ≤ r` is the unique `η` in the range of `Q` with `‖η‖ ≤ r` for which `w_R + η` solves the
-Floer equation `∂s u + J_t(u) (∂t u - X_{H_t}(u)) = 0` almost everywhere on the strip, with
-`u = w_R + η` read through the continuous representative of `η` and its derivatives
-`∂ w_R + η_s`, `∂ w_R + η_t` through the weak derivatives of `η`. -/
+Then there are constants $`C'` and $`r > 0` such that for every large gluing parameter $`R` the
+realization of $`D_{w_R}` on $`W^{1,q}_F` along the pre-glued map $`w_R` has a right inverse $`Q` of
+norm at most $`8 (\|Q_u\| + \|Q_v\|)`, and a section $`\xi` in the range of $`Q` with
+$`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` is the unique $`\eta` in the range of $`Q` with
+$`\|\eta\| \le r` for which $`w_R + \eta` solves the Floer equation
+$`\partial s u + J_t(u) (\partial t u - X_{H_t}(u)) = 0` almost everywhere on the strip, with
+$`u = w_R + \eta` read through the continuous representative of $`\eta` and its derivatives
+$`\partial w_R + \eta_s`, $`\partial w_R + \eta_t` through the weak derivatives of $`\eta`. -/
 theorem exists_eventually_exists_mem_range_ae_floer_preglue_add_continuousValueIccExtend
     (ω : SymplecticForm V) (hq : 2 < q) (hqt : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) {C₀ : ℝ} {K L M N : ℝ≥0} (hJC : ∀ t y, ‖J t y‖ ≤ C₀)

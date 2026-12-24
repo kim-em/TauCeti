@@ -10,69 +10,78 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.CloseHomotopy
 import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap classes of converging and breaking cylinders
 
-A cylinder `u : ℝ × ℝ → M` whose loops converge to loops `γ₀` at `s → -∞` and `γ₁` at `s → ∞`
-sweeps out a free homotopy of loops from `γ₁` to `γ₀` (`TauCeti.cylinderLoopHomotopy`), along which
-cap classes of `γ₁` lift to cap classes of `γ₀`
-(`TauCeti.Floer.SphericalCapClass.transportAlong`); for Floer cylinders between periodic orbits
-this lift gives the class of the cylinder relative to caps of its ends
-(`TauCeti.Floer.cylinderClass`). The coefficients of capped Floer theory are indexed by these
+A cylinder $`u : \mathbb{R} \times \mathbb{R} \to M` whose loops converge to loops $`\gamma_0` at
+$`s \to -\infty` and $`\gamma_1` at $`s \to \infty` sweeps out a free homotopy of loops from
+$`\gamma_1` to $`\gamma_0` ({name}`TauCeti.cylinderLoopHomotopy`), along which cap classes of
+$`\gamma_1` lift to cap classes of $`\gamma_0`
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong`); for Floer cylinders between periodic
+orbits this lift gives the class of the cylinder relative to caps of its ends
+({name}`TauCeti.Floer.cylinderClass`). The coefficients of capped Floer theory are indexed by these
 classes, so the classes must be conserved by the limits of compactness theorems: when Floer
 cylinders converge, without breaking, to a cylinder, they have its class, and when they break into
 two cylinders at an intermediate orbit, their class is the sum of the classes of the two pieces.
 This file proves both statements for continuous cylinders, under the convergence that compactness
 theorems provide: convergence in a locally equiconnected space, such as a closed manifold
-(`Manifold.locallyEquiconnectedSpace`), and breaking in a compact R₁ locally equiconnected space,
-again such as a closed manifold; the statements for cylinders between periodic orbits also need
-the space to be path-connected, as a closed connected manifold is. Closeness of points of `M` is
-measured by the neighbourhoods of the diagonal of `M × M`; on a compact Hausdorff space these are
-the entourages of its unique uniform structure, so this is uniform convergence.
+({name (scope := "TauCeti.Geometry.Manifold.LocallyEquiconnected")}`Manifold.locallyEquiconnectedSpace`),
+and breaking in a compact R₁ locally equiconnected space, again such as a closed manifold; the
+statements for cylinders between periodic orbits also need the space to be path-connected, as a
+closed connected manifold is. Closeness of points of $`M` is measured by the neighbourhoods of the
+diagonal of $`M \times M`; on a compact Hausdorff space these are the entourages of its unique
+uniform structure, so this is uniform convergence.
 
 Both rest on the fact that free homotopies of loops converging to each other uniformly eventually
-transport caps alike (`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_eq`, in
-`TauCeti.Geometry.Symplectic.Floer.Cap.CloseHomotopy`).
+transport caps alike ({name}`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_eq`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.CloseHomotopy`).
 
-* **Convergence without breaking.** If the cylinders `u_k` converge uniformly to a cylinder `g`
-  with the same asymptotic loops after translations `τ_k`, that is `u_k(s + τ_k, t) → g(s, t)`
-  uniformly on `ℝ × [0, 1]`, then eventually lifting caps along `u_k` is lifting caps along `g`
-  (`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq`): the
-  translation is a reparametrization of the time of the free homotopy of `g`, which does not change
-  the lift.
-* **Breaking into two cylinders.** Let `g₁` have the loop `γ'` at `-∞` and `γ₁` at `∞`, and `g₀` the
-  loop `γ₀` at `-∞` and `γ'` at `∞`. If, for cuts `m_k` with `m_k - τ₀_k → ∞` and `τ₁_k - m_k → ∞`,
-  the cylinders `u_k` are uniformly close to `g₀(s - τ₀_k, t)` below the cut and to
-  `g₁(s - τ₁_k, t)` above it, as a sequence converging to the broken trajectory `(g₁, g₀)` is,
-  then eventually lifting caps along `u_k` is lifting them along `g₁` and then along `g₀`
-  (`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq_trans`). The
-  comparison is the concatenation of the free homotopies of `g₁` and `g₀`, read along the mean
-  `(sigmoid (r + τ₁_k) + sigmoid (r + τ₀_k)) / 2` of the two translated logit coordinates, which is
-  uniformly close to the loops of `u_k` by uniform continuity of the concatenation.
+* *Convergence without breaking.* If the cylinders $`u_k` converge uniformly to a cylinder $`g` with
+  the same asymptotic loops after translations $`\tau_k`, that is $`u_k(s + \tau_k, t) \to g(s, t)`
+  uniformly on $`\mathbb{R} \times [0, 1]`, then eventually lifting caps along $`u_k` is lifting
+  caps along $`g`
+  ({forward}`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq`):
+  the translation is a reparametrization of the time of the free homotopy of $`g`, which does not
+  change the lift.
+* *Breaking into two cylinders.* Let $`g_1` have the loop $`\gamma'` at $`-\infty` and $`\gamma_1`
+  at $`\infty`, and $`g_0` the loop $`\gamma_0` at $`-\infty` and $`\gamma'` at $`\infty`. If, for
+  cuts $`m_k` with $`m_k - {\tau_0}_k \to \infty` and $`{\tau_1}_k - m_k \to \infty`, the cylinders
+  $`u_k` are uniformly close to $`g_0(s - {\tau_0}_k, t)` below the cut and to
+  $`g_1(s - {\tau_1}_k, t)` above it, as a sequence converging to the broken trajectory
+  $`(g_1, g_0)` is, then eventually lifting caps along $`u_k` is lifting them along $`g_1` and then
+  along $`g_0`
+  ({forward}`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq_trans`).
+  The comparison is the concatenation of the free homotopies of $`g_1` and $`g_0`, read along the
+  mean $`(\operatorname{sigmoid}(r + {\tau_1}_k) + \operatorname{sigmoid}(r + {\tau_0}_k)) / 2` of
+  the two translated logit coordinates, which is uniformly close to the loops of $`u_k` by uniform
+  continuity of the concatenation.
 
 For cylinders between periodic orbits these give the conservation of classes under convergence
-(`TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq`) and their
+({forward}`TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq`) and their
 additivity under breaking, for any cap class of the orbit at which the cylinders break
-(`TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq_add`): the geometric
-counterpart of the breaking law `TauCeti.Floer.OrbitCapClass.cylinderClass_transportAlong_trans` for
-homotopies.
+({forward}`TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq_add`): the
+geometric counterpart of the breaking law
+{name}`TauCeti.Floer.OrbitCapClass.cylinderClass_transportAlong_trans` for homotopies.
 
 ## Main results
 
-* `TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq`,
-  `TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq`: cylinders
-  converging after translation to a cylinder eventually have its class.
-* `TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq_trans`,
-  `TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq_add`: cylinders
-  breaking into two cylinders eventually have the sum of their classes.
+* {forward}`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq`,
+  {forward}`TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq`:
+  cylinders converging after translation to a cylinder eventually have its class.
+* {forward}`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_cylinderLoopHomotopy_eq_trans`,
+  {forward}`TauCeti.Floer.eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq_add`:
+  cylinders breaking into two cylinders eventually have the sum of their classes.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on capped orbits and the classes of Floer
   cylinders.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, §3.1, on convergence to broken trajectories.
 -/
 
@@ -89,8 +98,8 @@ namespace TauCeti.Floer
 
 section Reparam
 
-/-- The mean `(sigmoid (r + a) + sigmoid (r + b)) / 2` of two translates of the sigmoid, as a
-point of the unit interval. -/
+/-- The mean $`(\operatorname{sigmoid}(r + a) + \operatorname{sigmoid}(r + b)) / 2` of two
+translates of the sigmoid, as a point of the unit interval. -/
 private def sigmoidMean (a b r : ℝ) : I :=
   ⟨(Real.sigmoid (r + a) + Real.sigmoid (r + b)) / 2, by
     constructor <;>
@@ -123,8 +132,8 @@ private theorem tendsto_sigmoidMean_atTop (a b : ℝ) :
   norm_num [Function.comp_def] at h
   exact h
 
-/-- The reparametrization of the unit interval which reads the logit coordinate `r` at the mean
-`(sigmoid (r + a) + sigmoid (r + b)) / 2` of two of its translates. -/
+/-- The reparametrization of the unit interval which reads the logit coordinate $`r` at the mean
+$`(\operatorname{sigmoid}(r + a) + \operatorname{sigmoid}(r + b)) / 2` of two of its translates. -/
 private def sigmoidMeanPath (a b : ℝ) : Path (0 : I) 1 :=
   Path.ofTendstoAtBotAtTop (continuous_sigmoidMean a b) (tendsto_sigmoidMean_atBot a b)
     (tendsto_sigmoidMean_atTop a b)
@@ -134,7 +143,8 @@ private theorem sigmoidMeanPath_symm_sigmoid (a b s : ℝ) :
   rw [← sigmoid_neg, sigmoidMeanPath, Path.ofTendstoAtBotAtTop_apply_sigmoid]
 
 /-- The mean of a translate of the sigmoid with itself is that translate: at the point
-`1 - sigmoid s`, reading the logit coordinate translated by `a` gives `1 - sigmoid (s - a)`. -/
+$`1 - \operatorname{sigmoid}(s)`, reading the logit coordinate translated by {lean}`a` gives
+$`1 - \operatorname{sigmoid}(s - a)`. -/
 private theorem sigmoidMean_self_neg (a s : ℝ) : sigmoidMean a a (-s) = σ (sigmoid (s - a)) := by
   ext
   rw [coe_sigmoidMean, coe_symm_eq, coe_sigmoid, show -s + a = -(s - a) by ring, Real.sigmoid_neg]
@@ -160,9 +170,10 @@ variable {x' : M} {γ' : Path x' x'} {g₀ g₁ : ℝ × ℝ → M} (hg₀ : Con
   (hg₁₁ : Tendsto (cylinderLoops g₁ hg₁) atTop (𝓝 γ₁.toContinuousMap))
 
 include hg₁per hg₁₀ hg₁₁ in
-/-- The concatenation of the free homotopies of a cylinder `g₁` with ends `γ'` at `-∞` and `γ₁` at
-`∞` and a cylinder `g₀` with ends `γ₀` and `γ'` passes through the loop of `g₁` at height `s` at the
-parameter `(1 - sigmoid s) / 2`. -/
+/-- The concatenation of the free homotopies of a cylinder {lean}`g₁` with ends {lean}`γ'` at
+$`-\infty` and {lean}`γ₁` at $`\infty` and a cylinder {lean}`g₀` with ends {lean}`γ₀` and {lean}`γ'`
+passes through the loop of {lean}`g₁` at height {lean}`s` at the parameter
+$`(1 - \operatorname{sigmoid}(s)) / 2`. -/
 private theorem trans_cylinderLoopHomotopy_apply_of_coe_eq_one_sub (s : ℝ) {y : I}
     (hy : (y : ℝ) = (1 - Real.sigmoid s) / 2) (t : I) :
     ((cylinderLoopHomotopy hg₁ hg₁per hg₁₀ hg₁₁).trans
@@ -177,9 +188,10 @@ private theorem trans_cylinderLoopHomotopy_apply_of_coe_eq_one_sub (s : ℝ) {y 
   ring
 
 include hg₀per hg₀₀ hg₀₁ in
-/-- The concatenation of the free homotopies of a cylinder `g₁` with ends `γ'` at `-∞` and `γ₁` at
-`∞` and a cylinder `g₀` with ends `γ₀` and `γ'` passes through the loop of `g₀` at height `s` at the
-parameter `(2 - sigmoid s) / 2`. -/
+/-- The concatenation of the free homotopies of a cylinder {lean}`g₁` with ends {lean}`γ'` at
+$`-\infty` and {lean}`γ₁` at $`\infty` and a cylinder {lean}`g₀` with ends {lean}`γ₀` and {lean}`γ'`
+passes through the loop of {lean}`g₀` at height {lean}`s` at the parameter
+$`(2 - \operatorname{sigmoid}(s)) / 2`. -/
 private theorem trans_cylinderLoopHomotopy_apply_of_coe_eq_two_sub (s : ℝ) {y : I}
     (hy : (y : ℝ) = (2 - Real.sigmoid s) / 2) (t : I) :
     ((cylinderLoopHomotopy hg₁ hg₁per hg₁₀ hg₁₁).trans
@@ -192,12 +204,13 @@ private theorem trans_cylinderLoopHomotopy_apply_of_coe_eq_two_sub (s : ℝ) {y 
   simp only [coe_symm_eq, coe_sigmoid, hy]
   ring
 
-/-- **The comparison at one member of a breaking sequence.** Let `u` be close, for a
-neighbourhood `V` of the diagonal, to `g₀(s - τ₀, t)` below the cut `m` and to `g₁(s - τ₁, t)`
-above it, and let `δ` be a modulus of continuity of the concatenation `T` of the free homotopies of
-`g₁` and `g₀` for `V`, with `sigmoid (τ₀ - m) < δ` and `sigmoid (m - τ₁) < δ`. Then at every height
-the free homotopy of `u` is `V ○ V`-close to `T` read along the mean of the logit coordinates
-translated by `τ₁` and `τ₀`. -/
+/-- *The comparison at one member of a breaking sequence.* Let {lean}`u` be close, for a
+neighbourhood {lean}`V` of the diagonal, to $`g_0(s - \tau_0, t)` below the cut {lean}`m` and to
+$`g_1(s - \tau_1, t)` above it, and let {lean}`δ` be a modulus of continuity of the concatenation
+$`T` of the free homotopies of {lean}`g₁` and {lean}`g₀` for {lean}`V`, with
+{lean}`sigmoid (τ₀ - m) < δ` and {lean}`sigmoid (m - τ₁) < δ`. Then at every height the free
+homotopy of {lean}`u` is {lean}`V ○ V`-close to $`T` read along the mean of the logit coordinates
+translated by {lean}`τ₁` and {lean}`τ₀`. -/
 private theorem mem_cylinderLoopHomotopy_trans_sigmoidMean {u : ℝ × ℝ → M} (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))
@@ -254,10 +267,10 @@ variable {ω : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.o
 
 namespace SphericalCapClass
 
-/-- **Comparison along translated logit coordinates.** If, uniformly in the height `s`, the free
-homotopies of loops `F k` from `γ₁` to `γ₀` become close to the free homotopy `G` read along the
-mean of the logit coordinates translated by `a k` and `b k`, then eventually lifting cap classes
-along `F k` is lifting them along `G`. -/
+/-- *Comparison along translated logit coordinates.* If, uniformly in the height $`s`, the free
+homotopies of loops $`F(k)` from {lean}`γ₁` to {lean}`γ₀` become close to the free homotopy
+{lean}`G` read along the mean of the logit coordinates translated by $`a(k)` and $`b(k)`, then
+eventually lifting cap classes along $`F(k)` is lifting them along {lean}`G`. -/
 private theorem eventually_transportAlong_eq_of_sigmoidMean [LocallyEquiconnectedSpace M]
     {F : ι → HomotopyWith γ₁.toContinuousMap γ₀.toContinuousMap fun g => g 0 = g 1}
     {G : HomotopyWith γ₁.toContinuousMap γ₀.toContinuousMap fun g => g 0 = g 1} {a b : ι → ℝ}
@@ -278,13 +291,13 @@ private theorem eventually_transportAlong_eq_of_sigmoidMean [LocallyEquiconnecte
   rw [hk]
   exact funext fun q => transportAlong_reparamTime G _ _ _ q
 
-/-- **Cylinders converging to a cylinder transport cap classes as their limit.** Let `u k` be
-cylinders whose loops converge to `γ₀` at `-∞` and to `γ₁` at `∞`, and `g` a cylinder with the
-same asymptotic loops, in a locally
-equiconnected space, and suppose that the translates `u k (s + τ k, t)` converge to `g (s, t)`
-uniformly on `ℝ × [0, 1]`: for every neighbourhood `W` of the diagonal, eventually every pair
-`(u k (s, t), g (s - τ k, t))` lies in `W`. Then eventually lifting cap classes of `γ₁` along
-`u k` is lifting them along `g`. -/
+/-- *Cylinders converging to a cylinder transport cap classes as their limit.* Let $`u(k)` be
+cylinders whose loops converge to {lean}`γ₀` at $`-\infty` and to {lean}`γ₁` at $`\infty`, and
+{lean}`g` a cylinder with the same asymptotic loops, in a locally equiconnected space, and suppose
+that the translates $`u(k)(s + \tau(k), t)` converge to $`g(s, t)` uniformly on
+$`\mathbb{R} \times [0, 1]`: for every neighbourhood $`W` of the diagonal, eventually every pair
+$`(u(k)(s, t), g(s - \tau(k), t))` lies in $`W`. Then eventually lifting cap classes of {lean}`γ₁`
+along $`u(k)` is lifting them along {lean}`g`. -/
 theorem eventually_transportAlong_cylinderLoopHomotopy_eq [LocallyEquiconnectedSpace M]
     (hu : ∀ k, Continuous (u k)) (hper : ∀ k s, u k (s, 0) = u k (s, 1))
     (h₀ : ∀ k, Tendsto (cylinderLoops (u k) (hu k)) atBot (𝓝 γ₀.toContinuousMap))
@@ -303,17 +316,20 @@ theorem eventually_transportAlong_cylinderLoopHomotopy_eq [LocallyEquiconnectedS
     cylinderLoopHomotopy_apply_symm_sigmoid]
   exact hk s t
 
-/-- **Cylinders breaking into two cylinders transport cap classes along the broken trajectory.** Let
-`u k` be cylinders whose loops converge to `γ₀` at `-∞` and to `γ₁` at `∞`, in a compact R₁ locally
-equiconnected space such as a closed manifold, `g₁` a cylinder with ends `γ'` at `-∞` and `γ₁` at
-`∞`, and `g₀` a cylinder with ends `γ₀` and `γ'`. Suppose that for shifts `τ₀ k`, `τ₁ k` and cuts `m
-k` with `m k - τ₀ k → ∞` and `τ₁ k - m k → ∞`, the cylinders `u k` converge uniformly to the
-translate `g₀ (s - τ₀ k, t)` below the cut and to the translate `g₁ (s - τ₁ k, t)` above it: for
-every neighbourhood `W` of the diagonal, eventually every pair `(u k (s, t), g₀ (s - τ₀ k, t))` with
-`s ≤ m k`, and every pair `(u k (s, t), g₁ (s - τ₁ k, t))` with `m k ≤ s`, lies in `W`. This is how
-a sequence of Floer cylinders converges to the broken trajectory `(g₁, g₀)`. Then eventually lifting
-cap classes of `γ₁` along `u k` is lifting them along the concatenation of `g₁` and `g₀`, that is
-along `g₁` and then along `g₀` (`TauCeti.Floer.SphericalCapClass.transportAlong_trans`). -/
+/-- *Cylinders breaking into two cylinders transport cap classes along the broken trajectory.* Let
+$`u(k)` be cylinders whose loops converge to {lean}`γ₀` at $`-\infty` and to {lean}`γ₁` at
+$`\infty`, in a compact R₁ locally equiconnected space such as a closed manifold, {lean}`g₁` a
+cylinder with ends {lean}`γ'` at $`-\infty` and {lean}`γ₁` at $`\infty`, and {lean}`g₀` a cylinder
+with ends {lean}`γ₀` and {lean}`γ'`. Suppose that for shifts $`\tau_0 k`, $`\tau_1 k` and cuts
+$`m(k)` with $`m k - \tau_0 k \to \infty` and $`\tau_1 k - m k \to \infty`, the cylinders $`u(k)`
+converge uniformly to the translate $`g_0(s - \tau_0(k), t)` below the cut and to the translate
+$`g_1(s - \tau_1(k), t)` above it: for every neighbourhood $`W` of the diagonal, eventually every
+pair $`(u(k)(s, t), g_0(s - \tau_0(k), t))` with $`s \le m k`, and every pair
+$`(u(k)(s, t), g_1(s - \tau_1(k), t))` with $`m k \le s`, lies in $`W`. This is how a sequence of
+Floer cylinders converges to the broken trajectory $`(g_1, g_0)`. Then eventually lifting cap
+classes of {lean}`γ₁` along $`u(k)` is lifting them along the concatenation of {lean}`g₁` and
+{lean}`g₀`, that is along {lean}`g₁` and then along {lean}`g₀`
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong_trans`). -/
 theorem eventually_transportAlong_cylinderLoopHomotopy_eq_trans [CompactSpace M] [R1Space M]
     [LocallyEquiconnectedSpace M] {x' : M} {γ' : Path x' x'}
     (hu : ∀ k, Continuous (u k)) (hper : ∀ k s, u k (s, 0) = u k (s, 1))
@@ -372,11 +388,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {IM : ModelWithCorners ℝ E H} [ChartedSpace H M] {Y : ℝ → (x : M) → TangentSpace IM x}
   {y₀ y₁ : contractiblePeriodicSolutions Y 1}
 
-/-- **Cylinders between orbits converging to a cylinder eventually have its class.** Let `u k` be
-cylinders between the orbits `y₀` at `s → -∞`, the output, and `y₁` at `s → ∞`, the input, and `g` a
-cylinder between the same orbits, in a path-connected locally equiconnected space, such that the
-translates `u k (s + τ k, t)` converge to `g (s, t)` uniformly on `ℝ × [0, 1]`. Then eventually the
-class of `u k` relative to cap classes `q₁` of `y₁` and `q₀` of `y₀` is the class of `g`. -/
+/-- *Cylinders between orbits converging to a cylinder eventually have its class.* Let $`u(k)` be
+cylinders between the orbits {lean}`y₀` at $`s \to -\infty`, the output, and {lean}`y₁` at
+$`s \to \infty`, the input, and {lean}`g` a cylinder between the same orbits, in a path-connected
+locally equiconnected space, such that the translates $`u(k)(s + \tau(k), t)` converge to $`g(s, t)`
+uniformly on $`\mathbb{R} \times [0, 1]`. Then eventually the class of $`u(k)` relative to cap
+classes {lean}`q₁` of {lean}`y₁` and {lean}`q₀` of {lean}`y₀` is the class of {lean}`g`. -/
 theorem eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq [PathConnectedSpace M]
     [LocallyEquiconnectedSpace M] (hu : ∀ k, Continuous (u k))
     (hper : ∀ k s, u k (s, 0) = u k (s, 1))
@@ -395,15 +412,17 @@ theorem eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq [PathCon
     (c := c) hu hper h₀ h₁ hg hgper hg₀ hg₁ τ hconv] with k hk
   rw [OrbitCapClass.transportAlong_eq_of_sphericalCapClass_transportAlong_eq _ hk]
 
-/-- **Classes add when cylinders between orbits break into two cylinders.** Let `u k` be cylinders
-between the orbits `y₀` at `-∞` and `y₁` at `∞` in a closed connected manifold, or any
-path-connected compact R₁ locally equiconnected space, `g₁` a cylinder between an orbit `y'` at `-∞`
-and `y₁` at `∞`, and `g₀` a cylinder between `y₀` and `y'`, and suppose that the `u k` converge to
-the broken trajectory `(g₁, g₀)`: for shifts `τ₀ k`, `τ₁ k` and cuts `m k` with `m k - τ₀ k → ∞` and
-`τ₁ k - m k → ∞`, they converge uniformly to `g₀ (s - τ₀ k, t)` below the cut and to
-`g₁ (s - τ₁ k, t)` above it. Then eventually the class of `u k` relative to cap classes `q₁` of `y₁`
-and `q₀` of `y₀` is the class of `g₁` relative to `q₁` and `q'` plus the class of `g₀` relative to
-`q'` and `q₀`, for any cap class `q'` of `y'`. -/
+/-- *Classes add when cylinders between orbits break into two cylinders.* Let $`u(k)` be cylinders
+between the orbits {lean}`y₀` at $`-\infty` and {lean}`y₁` at $`\infty` in a closed connected
+manifold, or any path-connected compact R₁ locally equiconnected space, {lean}`g₁` a cylinder
+between an orbit {lean}`y'` at $`-\infty` and {lean}`y₁` at $`\infty`, and {lean}`g₀` a cylinder
+between {lean}`y₀` and {lean}`y'`, and suppose that the $`u(k)` converge to the broken trajectory
+$`(g_1, g_0)`: for shifts $`\tau_0 k`, $`\tau_1 k` and cuts $`m(k)` with
+$`m k - \tau_0 k \to \infty` and $`\tau_1 k - m k \to \infty`, they converge uniformly to
+$`g_0(s - \tau_0(k), t)` below the cut and to $`g_1(s - \tau_1(k), t)` above it. Then eventually the
+class of $`u(k)` relative to cap classes {lean}`q₁` of {lean}`y₁` and {lean}`q₀` of {lean}`y₀` is
+the class of {lean}`g₁` relative to {lean}`q₁` and {lean}`q'` plus the class of {lean}`g₀` relative
+to {lean}`q'` and {lean}`q₀`, for any cap class {lean}`q'` of {lean}`y'`. -/
 theorem eventually_cylinderClass_transportAlong_cylinderLoopHomotopy_eq_add
     [PathConnectedSpace M] [CompactSpace M] [R1Space M] [LocallyEquiconnectedSpace M]
     {Y' : ℝ → (x : M) → TangentSpace IM x} {y' : contractiblePeriodicSolutions Y' 1}

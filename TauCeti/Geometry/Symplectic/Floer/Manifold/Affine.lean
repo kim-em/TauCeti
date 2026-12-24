@@ -9,38 +9,44 @@ public import TauCeti.Analysis.Complex.RealChart
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer solutions read through affine maps of the domain, for a manifold target
 
-An end of a sphere whose punctures move, such as an input end with centre `c` and scale `a` of a
-sphere with moving input ends, is read through the affine map `A(w) = c + a w` of the domain. This
+An end of a sphere whose punctures move, such as an input end with centre $`c` and scale $`a` of a
+sphere with moving input ends, is read through the affine map $`A(w) = c + a w` of the domain. This
 file records how the Floer equation, its energy density and its energy behave under such a reading,
-for a map `u` into a manifold with a two-form and a perturbation datum `K`: the reading `u ∘ A`
-solves the Floer equation at `w` for the datum `w ↦ K(A w) ∘ (a ·)` when `u` solves it at `A w`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul`), its energy
-density is `|a|²` times that of `u` at `A w`
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_add_mul`), and its energy over a set is
-the energy of `u` over the image
-(`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_add_mul`).
-These are the cases of a holomorphic change of coordinates of the domain
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_perturbationPullback`,
-`TauCeti.SmoothTwoForm.floerEnergyDensity_perturbationPullback`), with Jacobian `|a|²`, read on
-the datum `K` rather than on its components.
+for a map $`u` into a manifold with a two-form and a perturbation datum $`K`: the reading
+$`u \circ A` solves the Floer equation at $`w` for the datum $`w \mapsto K(A w) \circ (a \cdot)`
+when $`u` solves it at $`A w`
+({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul`), its
+energy density is $`|a|^2` times that of $`u` at $`A w`
+({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_add_mul`), and its energy over a
+set is the energy of $`u` over the image
+({forward}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_add_mul`). These are
+the cases of a holomorphic change of coordinates of the domain
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_perturbationPullback`,
+{name}`TauCeti.SmoothTwoForm.floerEnergyDensity_perturbationPullback`), with Jacobian $`|a|^2`, read
+on the datum $`K` rather than on its components.
 
-Compactness arguments read a sequence of solutions `uₙ` through affine maps `Aₙ(w) = cₙ + aₙ w`
-whose coefficients converge, `cₙ → c₀` and `aₙ → a₀ ≠ 0`, and then move what they learn about the
-readings back to the solutions. Energy concentrating at a point `y` for the readings concentrates
-at `A₀ y` for the solutions
-(`TauCeti.SmoothTwoForm.eventually_le_withDensity_of_tendsto_realChart_add_mul`), and bounds on the
-energy densities of the readings near `y` give bounds on those of the solutions near `A₀ y`
-(`TauCeti.SmoothTwoForm.exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_realChart_add_mul`).
-For a translation, `a = 1`, the energy statement is the analogue of the translation invariance of
-the energy, `TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`.
+Compactness arguments read a sequence of solutions $`u_n` through affine maps
+$`A_n(w) = c_n + a_n w` whose coefficients converge, $`c_n \to c_0` and $`a_n \to a_0 \ne 0`, and
+then move what they learn about the readings back to the solutions. Energy concentrating at a point
+$`y` for the readings concentrates at $`A_0 y` for the solutions
+({forward}`TauCeti.SmoothTwoForm.eventually_le_withDensity_of_tendsto_realChart_add_mul`), and
+bounds on the energy densities of the readings near $`y` give bounds on those of the solutions near
+$`A_0 y`
+({forward}`TauCeti.SmoothTwoForm.exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_realChart_add_mul`).
+For a translation, $`a = 1`, the energy statement is the analogue of the translation invariance of
+the energy,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold.Translation")}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 8.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 8.1
   (the inhomogeneous Cauchy–Riemann equation and its energy under changes of coordinates).
 -/
 
@@ -60,12 +66,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {ω : SmoothTwoForm I M}
 
-/-- The affine map `w ↦ c + a w` has complex derivative `a`. -/
+/-- The affine map $`w \mapsto c + a w` has complex derivative {lean}`a`. -/
 private theorem hasDerivAt_add_mul (c a w : ℂ) : HasDerivAt (fun w ↦ c + a * w) a w := by
   simpa using ((hasDerivAt_id w).const_mul a).const_add c
 
-/-- **The Floer equation read through an affine map.** If `u` solves the Floer equation for `K` at
-`c + a w`, then `u ∘ (w ↦ c + a w)` solves it at `w` for the datum `w ↦ K(c + a w) ∘ (a ·)`. -/
+/-- *The Floer equation read through an affine map.* If {lean}`u` solves the Floer equation for
+{lean}`K` at {lean}`c + a * equivRealProdCLM.symm w`, then $`u \circ (w \mapsto c + a w)` solves it
+at {lean}`w` for the datum $`w \mapsto K(c + a w) \circ (a \cdot)`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {u : ℝ × ℝ → M} {c a : ℂ} {w : ℝ × ℝ}
     {J : AlmostComplexStructure (TangentSpace I (u (realChart (fun w ↦ c + a * w) w)))}
@@ -92,9 +99,9 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_realChart_add_mul
     (by simpa only [hsymm] using hK1) (by simpa only [hsymm] using hKI)
     (isComplexLinearMap_fderiv_realChart (hasDerivAt_add_mul c a _)) h
 
-/-- **The energy density read through an affine map.** The Floer energy density of
-`u ∘ (w ↦ c + a w)` for the datum `w ↦ K(c + a w) ∘ (a ·)` at `w` is `|a|²` times that of `u` for
-`K` at `c + a w`. -/
+/-- *The energy density read through an affine map.* The Floer energy density of
+$`u \circ (w \mapsto c + a w)` for the datum $`w \mapsto K(c + a w) \circ (a \cdot)` at {lean}`w` is
+$`|a|^2` times that of {lean}`u` for {lean}`K` at {lean}`c + a * equivRealProdCLM.symm w`. -/
 theorem floerEnergyDensity_comp_realChart_add_mul
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {u : ℝ × ℝ → M} {c a : ℂ} {w : ℝ × ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (realChart (fun w ↦ c + a * w) w))
@@ -119,9 +126,9 @@ theorem floerEnergyDensity_comp_realChart_add_mul
     TauCeti.Complex.det_fderiv_realChart (hasDerivAt_add_mul c a _)]
 
 
-/-- **The energy read through an affine map.** For `a ≠ 0`, the energy of `u ∘ (w ↦ c + a w)` for
-the datum `w ↦ K(c + a w) ∘ (a ·)` over a measurable set `s` is the energy of `u` for `K` over the
-image of `s`. -/
+/-- *The energy read through an affine map.* For $`a \ne 0`, the energy of
+$`u \circ (w \mapsto c + a w)` for the datum $`w \mapsto K(c + a w) \circ (a \cdot)` over a
+measurable set {lean}`s` is the energy of {lean}`u` for {lean}`K` over the image of {lean}`s`. -/
 theorem setLIntegral_floerEnergyDensity_comp_realChart_add_mul
     {K : ℂ → M → ℂ →L[ℝ] ℝ} {u : ℝ × ℝ → M} {c a : ℂ} (ha : a ≠ 0) {s : Set (ℝ × ℝ)}
     (hs : MeasurableSet s)
@@ -149,12 +156,13 @@ theorem setLIntegral_floerEnergyDensity_comp_realChart_add_mul
     TauCeti.Complex.det_fderiv_realChart (hasDerivAt_add_mul c a _),
     abs_of_nonneg (Complex.normSq_nonneg a), ENNReal.ofReal_mul (Complex.normSq_nonneg a)]
 
-/-- **Energy concentration along converging affine maps.** Let `Aₙ(w) = cₙ + aₙ w` with `cₙ → c₀`,
-`aₙ → a₀`, `aₙ ≠ 0`, map an open set `Û` into open sets `Uₙ`, on whose images the maps `uₙ` and the
-components of the data `Kₙ` are differentiable. If every neighbourhood of `y` eventually carries
-energy at least `d` for the energy measures on `Û` of the readings `uₙ ∘ Aₙ`, for the data
-`w ↦ Kₙ(Aₙ w) ∘ (aₙ ·)`, then every neighbourhood of `A₀ y` eventually carries energy at least `d`
-for the energy measures of the `uₙ` on `Uₙ`. -/
+/-- *Energy concentration along converging affine maps.* Let $`A_n(w) = c_n + a_n w` with
+$`c_n \to c_0`, $`a_n \to a_0`, $`a_n \ne 0`, map an open set {lean}`Û` into open sets $`U_n`, on
+whose images the maps $`u_n` and the components of the data $`K_n` are differentiable. If every
+neighbourhood of {lean}`y` eventually carries energy at least {lean}`d` for the energy measures on
+{lean}`Û` of the readings $`u_n \circ A_n`, for the data $`w \mapsto K_n(A_n w) \circ (a_n \cdot)`,
+then every neighbourhood of $`A_0 y` eventually carries energy at least {lean}`d` for the energy
+measures of the $`u_n` on $`U_n`. -/
 theorem eventually_le_withDensity_of_tendsto_realChart_add_mul
     {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ} {u : ℕ → ℝ × ℝ → M} {c a : ℕ → ℂ} {c₀ a₀ : ℂ}
     (hc : Tendsto c atTop (𝓝 c₀)) (ha : Tendsto a atTop (𝓝 a₀)) (hak : ∀ n, a n ≠ 0)
@@ -194,12 +202,12 @@ theorem eventually_le_withDensity_of_tendsto_realChart_add_mul
       fun z hz ↦ hd n z (image_mono inter_subset_right hz)]
   exact lintegral_mono_set himg
 
-/-- **Bounds on the energy densities along converging affine maps.** Let `Aₙ(w) = cₙ + aₙ w` with
-`cₙ → c₀`, `aₙ → a₀ ≠ 0`, and let the maps `uₙ` and the components of the data `Kₙ` be
-differentiable on the images `Aₙ(Û)` of an open set `Û`. If the energy densities of the readings
-`uₙ ∘ Aₙ`, for the data `w ↦ Kₙ(Aₙ w) ∘ (aₙ ·)`, are eventually bounded on a neighbourhood of a
-point `y ∈ Û`, then the energy densities of the `uₙ` are eventually bounded on a neighbourhood of
-`A₀ y`. -/
+/-- *Bounds on the energy densities along converging affine maps.* Let $`A_n(w) = c_n + a_n w` with
+$`c_n \to c_0`, $`a_n \to a_0 \ne 0`, and let the maps $`u_n` and the components of the data $`K_n`
+be differentiable on the images $`A_n(\hat{U})` of an open set {lean}`Û`. If the energy densities of
+the readings $`u_n \circ A_n`, for the data $`w \mapsto K_n(A_n w) \circ (a_n \cdot)`, are
+eventually bounded on a neighbourhood of a point {lean}`y ∈ Û`, then the energy densities of the
+$`u_n` are eventually bounded on a neighbourhood of $`A_0 y`. -/
 theorem exists_mem_nhds_forall_floerEnergyDensity_le_of_tendsto_realChart_add_mul
     {K : ℕ → ℂ → M → ℂ →L[ℝ] ℝ} {u : ℕ → ℝ × ℝ → M} {c a : ℕ → ℂ} {c₀ a₀ : ℂ}
     (hc : Tendsto c atTop (𝓝 c₀)) (ha : Tendsto a atTop (𝓝 a₀)) (ha₀ : a₀ ≠ 0)

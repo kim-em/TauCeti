@@ -10,135 +10,145 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Neck
 import TauCeti.Analysis.MarkCollision
 import TauCeti.Topology.Algebra.Order.Field
 import TauCeti.Topology.MetricSpace.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble is attached at its bubbling point
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, taming a smooth almost complex structure `J₀`, and let `uₙ` be
-`J₀`-holomorphic maps on open sets of `ℝ × ℝ`, read in the complex coordinate `w`
-(`Complex.equivRealProdCLM`). In Gromov compactness, energy concentrates at a point `z₀`; away
-from `z₀` the maps converge to a limit `f`, and the maps rescaled at centres `sₙ → z₀` by scales
-`εₙ → 0⁺`, `w ↦ uₙ(sₙ + εₙ w)`, converge to a bubble `g`. Between the two lies the *neck*, the
-annulus `R εₙ ≤ |w - sₙ| ≤ r` of the domain, which for large `R` and small `r` is a very long
-cylinder. This file shows that the neck carries no energy in the limit and maps close to the
-limit `p` of `f` at `z₀`, that the bubble is attached there: its limit `q` at infinity is `p`,
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, taming a smooth almost complex structure $`J_0`, and let $`u_n` be
+$`J_0`-holomorphic maps on open sets of $`\mathbb{R} \times \mathbb{R}`, read in the complex
+coordinate $`w` ({name}`Complex.equivRealProdCLM`). In Gromov compactness, energy concentrates at a
+point $`z_0`; away from $`z_0` the maps converge to a limit $`f`, and the maps rescaled at centres
+$`s_n \to z_0` by scales $`\varepsilon_n \to 0^+`, $`w \mapsto u_n(s_n + \varepsilon_n w)`, converge
+to a bubble $`g`. Between the two lies the _neck_, the annulus
+$`R \varepsilon_n \le |w - s_n| \le r` of the domain, which for large $`R` and small $`r` is a very
+long cylinder. This file shows that the neck carries no energy in the limit and maps close to the
+limit $`p` of $`f` at $`z_0`, that the bubble is attached there: its limit $`q` at infinity is $`p`,
 and that marked points in the neck lie at this node.
 
-The hypotheses are those of a soft rescaling at `z₀`, as in McDuff and Salamon, Section 4.7:
+The hypotheses are those of a soft rescaling at $`z_0`, as in McDuff and Salamon, Section 4.7:
 
-* **Small energy around the bubble.** The energy of `uₙ` on the annulus
-  `εₙ / 4 ≤ |w - sₙ| ≤ 2ρ` is eventually below a threshold `δ` depending only on `ω`, `J₀` and the
-  size function `e : M → F` (an injective differentiable map, such as a Whitney embedding, with
-  respect to which `J₀` is uniformly tame). The threshold is that of the collar control of
-  `TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le`.
-* **The bubble captures the energy near infinity.** For every `η > 0`, for all large `R`, the
-  energy of `uₙ` on the inner collar `R εₙ / 2 ≤ |w - sₙ| ≤ 3 R εₙ / 2` is eventually below `η`.
-  This is the energy of the rescaled maps on `R / 2 ≤ |w| ≤ 3R / 2`, which converges to that of
-  the bubble when the rescaled maps converge in `C¹` there, and is small for large `R` because the
+* *Small energy around the bubble.* The energy of $`u_n` on the annulus
+  $`\varepsilon_n / 4 \le |w - s_n| \le 2\rho` is eventually below a threshold $`\delta` depending
+  only on $`\omega`, $`J_0` and the size function $`e : M \to F` (an injective differentiable map,
+  such as a Whitney embedding, with respect to which $`J_0` is uniformly tame). The threshold is
+  that of the collar control of
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le`.
+* *The bubble captures the energy near infinity.* For every $`\eta > 0`, for all large $`R`, the
+  energy of $`u_n` on the inner collar
+  $`R \varepsilon_n / 2 \le |w - s_n| \le 3 R \varepsilon_n / 2` is eventually below $`\eta`. This
+  is the energy of the rescaled maps on $`R / 2 \le |w| \le 3R / 2`, which converges to that of the
+  bubble when the rescaled maps converge in $`C^1` there, and is small for large $`R` because the
   bubble has finite area.
-* **The limit captures the energy away from `z₀`.** For every `η > 0`, for all small `r > 0`, the
-  energy of `uₙ` on the outer collar `r / 2 ≤ |w - sₙ| ≤ 3r / 2` is eventually below `η`. This
-  holds when `uₙ` converges in `C¹` off `z₀` to a map of finite area.
+* *The limit captures the energy away from $`z_0`.* For every $`\eta > 0`, for all small $`r > 0`,
+  the energy of $`u_n` on the outer collar $`r / 2 \le |w - s_n| \le 3r / 2` is eventually below
+  $`\eta`. This holds when $`u_n` converges in $`C^1` off $`z_0` to a map of finite area.
 
 Under these hypotheses:
 
-* **No energy is lost in the neck**
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt`).
-  For every `η > 0`, for all large `R` and then all small `r > 0`, the energy of `uₙ` on the neck
-  `R εₙ ≤ |w - sₙ| ≤ r` is eventually below `η`. The collar control bounds the energy of the neck
-  by a fixed multiple of the energies of its two collars, whatever its length.
-* **The neck maps close to the bubbling point of the limit**
-  (`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`). If
-  moreover `uₙ(z) → f(z)` for `z ≠ z₀` near `z₀` and `f(z) → p` as `z → z₀`, then for every
-  `ε > 0`, for all large `R` and then all small `r > 0`, the middle `2 R εₙ ≤ |w - sₙ| ≤ 3r / 4` of
-  the neck is eventually mapped into the `ε`-neighbourhood of `p`, measured through `e`. A neck of
-  small energy has a middle of small image
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_dist_lt_annulus`), and its outer end
-  contains the point `z₀ + r / 2`, whose images converge to `f(z₀ + r / 2)`, close to `p`.
-* **The bubble is attached**
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale`). If moreover
-  the rescaled maps converge pointwise near infinity to `g` and `g(w) → q` as `w → ∞`, then
-  `q = p`: the inner end of the neck contains the points `sₙ + εₙ · 2R`, whose images converge to
-  `g(2R)`, close to `q`.
-* **Marks in the neck lie at the node**
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded`). Under
-  the hypotheses of the second statement, marks `zₙ → z₀` that leave the bubble through its point
-  at infinity, `εₙ⁻¹ • (zₙ - sₙ) → ∞`, have images `uₙ(zₙ) → p`. Along a sequence, finitely many
-  such marks sit on a constant ghost component in the neck: along a subsequence, rescaled at `sₙ`
-  by scales `τₙ` with `τₙ / εₙ → ∞` and `τₙ → 0`, they converge to points of the closed unit
-  ball, one of them on the unit sphere, while the maps rescaled in the same way converge through
-  `e` to the constant map at `p`, locally uniformly off `0`
-  (`IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn` in the namespace
-  `TauCeti.SmoothTwoForm`).
-  These are the general facts on marks in a neck of `TauCeti.Analysis.MarkCollision` applied to
-  the neck estimate.
+* *No energy is lost in the neck*
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt`).
+  For every $`\eta > 0`, for all large $`R` and then all small $`r > 0`, the energy of $`u_n` on the
+  neck $`R \varepsilon_n \le |w - s_n| \le r` is eventually below $`\eta`. The collar control bounds
+  the energy of the neck by a fixed multiple of the energies of its two collars, whatever its
+  length.
+* *The neck maps close to the bubbling point of the limit*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE)}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`).
+  If moreover $`u_n(z) \to f(z)` for $`z \ne z_0` near $`z_0` and $`f(z) \to p` as $`z \to z_0`,
+  then for every $`\varepsilon > 0`, for all large $`R` and then all small $`r > 0`, the middle
+  $`2 R \varepsilon_n \le |w - s_n| \le 3r / 4` of the neck is eventually mapped into the
+  $`\varepsilon`-neighbourhood of $`p`, measured through $`e`. A neck of small energy has a middle
+  of small image ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_dist_lt_annulus`),
+  and its outer end contains the point $`z_0 + r / 2`, whose images converge to $`f(z_0 + r / 2)`,
+  close to $`p`.
+* *The bubble is attached*
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale`). If
+  moreover the rescaled maps converge pointwise near infinity to $`g` and $`g(w) \to q` as
+  $`w \to \infty`, then $`q = p`: the inner end of the neck contains the points
+  $`s_n + \varepsilon_n \cdot 2R`, whose images converge to $`g(2R)`, close to $`q`.
+* *Marks in the neck lie at the node*
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded`).
+  Under the hypotheses of the second statement, marks $`z_n \to z_0` that leave the bubble through
+  its point at infinity, $`\varepsilon_n^{-1} \cdot (z_n - s_n) \to \infty`, have images
+  $`u_n(z_n) \to p`. Along a sequence, finitely many such marks sit on a constant ghost component in
+  the neck: along a subsequence, rescaled at $`s_n` by scales $`\tau_n` with
+  $`\tau_n / \varepsilon_n \to \infty` and $`\tau_n \to 0`, they converge to points of the closed
+  unit ball, one of them on the unit sphere, while the maps rescaled in the same way converge
+  through $`e` to the constant map at $`p`, locally uniformly off $`0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn)}`IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn`
+  in the namespace {name}`TauCeti.SmoothTwoForm`). These are the general facts on marks in a neck of
+  {module}`TauCeti.Analysis.MarkCollision` applied to the neck estimate.
 
-Removing the singularity of `g` at infinity
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`)
-makes `g` a sphere with `g(∞) = q`, so these are the statements that join a bubble and the limit
-off its bubbling point into a nodal map whose node is `z₀` on one side and `∞` on the other, with
-no energy lost between them. They apply where the
-maps are `J₀`-holomorphic for a fixed `J₀`: at the bubbling points of a sequence of
-pseudoholomorphic spheres, and near infinity on domains such as the three-pole sphere, whose data
-there carry no Hamiltonian perturbation.
+Removing the singularity of $`g` at infinity
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`)
+makes $`g` a sphere with $`g(\infty) = q`, so these are the statements that join a bubble and the
+limit off its bubbling point into a nodal map whose node is $`z_0` on one side and $`\infty` on the
+other, with no energy lost between them. They apply where the maps are $`J_0`-holomorphic for a
+fixed $`J_0`: at the bubbling points of a sequence of pseudoholomorphic spheres, and near infinity
+on domains such as the three-pole sphere, whose data there carry no Hamiltonian perturbation.
 
 ## Floer solutions
 
-The same statements hold for solutions `uₙ` of the Floer equation `(du - X_K)^{0,1} = 0`
-for a perturbation `K = K_s ds + K_t dt` and almost complex structures `J(z, x)` tamed by `ω`,
-both depending on the domain point `z`, as at a bubbling point in the interior of a pair of pants
-or of a continuation cylinder. The data are `C²` in charts over an open set `V` containing a
-compact domain window `D`, in which the maps are defined, with `J` uniformly tame with respect to
-`e` on `D` and the pushforwards through `e` of the Hamiltonian vector fields of `K_s` and `K_t`
-bounded there; the threshold `δ` depends only on these data. The neck estimates are then those of
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Closed`, whose collar control has an extra
-term `r²` in the outer radius `r` of the neck, which is harmless since `r` is taken small:
+The same statements hold for solutions $`u_n` of the Floer equation $`(du - X_K)^{0,1} = 0` for a
+perturbation $`K = K_s ds + K_t dt` and almost complex structures $`J(z, x)` tamed by $`\omega`,
+both depending on the domain point $`z`, as at a bubbling point in the interior of a pair of pants
+or of a continuation cylinder. The data are $`C^2` in charts over an open set $`V` containing a
+compact domain window $`D`, in which the maps are defined, with $`J` uniformly tame with respect to
+$`e` on $`D` and the pushforwards through $`e` of the Hamiltonian vector fields of $`K_s` and $`K_t`
+bounded there; the threshold $`\delta` depends only on these data. The neck estimates are then those
+of {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Closed`, whose collar control has
+an extra term $`r^2` in the outer radius $`r` of the neck, which is harmless since $`r` is taken
+small:
 
-* `IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`: no energy is lost
-  in the neck;
-* `IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`: the
-  neck maps close to the limit `p` at the bubbling point;
-* `IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer`: the bubble is attached, its
-  limit at infinity is `p`.
-* `IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded_of_floer` and
-  `IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn_of_floer`: marks in
-  the neck lie at the node, on a constant ghost component.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer)}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`:
+  no energy is lost in the neck;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer)}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`:
+  the neck maps close to the limit $`p` at the bubbling point;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer)}`IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer`:
+  the bubble is attached, its limit at infinity is $`p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded_of_floer)}`IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded_of_floer`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn_of_floer)}`IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn_of_floer`:
+  marks in the neck lie at the node, on a constant ghost component.
 
 In both settings the passage from the neck estimates to the attachment statements is the same
-point-set argument, at the points `z₀ + r / 2` and `sₙ + εₙ · 2R` of the two ends of the neck.
+point-set argument, at the points $`z_0 + r / 2` and $`s_n + \varepsilon_n \cdot 2R` of the two ends
+of the neck.
 
 ## A bubble inside an outer rescaling
 
-For Floer solutions the first three statements are proved more generally, for a bubble formed
-inside an outer rescaling `z ↦ uₙ(c'ₙ + κₙ z)` of the solutions, at centres `sₙ` with
-`κₙ⁻¹ (sₙ - c'ₙ) → z₀` and scales with `εₙ / κₙ → 0⁺`, the outer rescalings converging off `z₀`
-through `e` to a map `f` with `f(z) → p` as `z → z₀`. The neck is then `R εₙ ≤ |w - sₙ| ≤ r κₙ`,
-and the conclusions are the same:
+For Floer solutions the first three statements are proved more generally, for a bubble formed inside
+an outer rescaling $`z \mapsto u_n(c'_n + \kappa_n z)` of the solutions, at centres $`s_n` with
+$`\kappa_n^{-1} (s_n - c'_n) \to z_0` and scales with $`\varepsilon_n / \kappa_n \to 0^+`, the outer
+rescalings converging off $`z_0` through $`e` to a map $`f` with $`f(z) \to p` as $`z \to z_0`. The
+neck is then $`R \varepsilon_n \le |w - s_n| \le r \kappa_n`, and the conclusions are the same:
 
-* `IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer_nested`: no energy
-  is lost in the neck;
-* `IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer_nested`:
-  the neck maps close to `p`;
-* `IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested`: the bubble is attached
-  at `p`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer_nested)}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer_nested`:
+  no energy is lost in the neck;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer_nested)}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer_nested`:
+  the neck maps close to $`p`;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested)}`IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested`:
+  the bubble is attached at $`p`.
 
-The bubble of the solutions themselves is the case `c'ₙ = 0`, `κₙ = 1`. The general case is the
-configuration of two consecutive levels of a bubble tree, which are therefore attached to each
+The bubble of the solutions themselves is the case $`c'_n = 0`, $`\kappa_n = 1`. The general case is
+the configuration of two consecutive levels of a bubble tree, which are therefore attached to each
 other under the soft-rescaling hypotheses on the neck between them
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel`, in
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree.Attachment`). The statements are made for the
-solutions in their own domain, where the data are fixed, since the rescaled maps solve Floer
-equations whose data change with `n`.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree.Attachment")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree.Attachment`). The statements
+are made for the solutions in their own domain, where the data are fixed, since the rescaled maps
+solve Floer equations whose data change with $`n`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (bubbles connect: the energy and the image of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (bubbles connect: the energy and the image of
   the necks in the soft rescaling), Section 5.3 and the proof of Theorem 5.3.1 (marked points in the
   limit of a bubble tree and their ghost components) and Section 8.1 (the inhomogeneous
   Cauchy–Riemann equation).
-* T. H. Parker and J. G. Wolfson, *Pseudo-holomorphic maps and bubble trees*, J. Geom. Anal. **3**
+* T. H. Parker and J. G. Wolfson, _Pseudo-holomorphic maps and bubble trees_, J. Geom. Anal. *3*
   (1993), 63–98 (no energy is lost in the necks of a bubble tree).
 -/
 
@@ -155,7 +165,7 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} [I.Boundaryless]
 
-/-- The points `z₀ + r / 2` tend to `z₀` from outside as `r → 0⁺`. -/
+/-- The points $`z_0 + r / 2` tend to {lean}`z₀` from outside as $`r \to 0^+`. -/
 private theorem tendsto_add_ofReal_div_two_nhdsNE (z₀ : ℂ) :
     Tendsto (fun r : ℝ ↦ z₀ + ((r / 2 : ℝ) : ℂ)) (𝓝[>] 0) (𝓝[≠] z₀) := by
   refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
@@ -164,8 +174,8 @@ private theorem tendsto_add_ofReal_div_two_nhdsNE (z₀ : ℂ) :
   · filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
     simpa using hr.ne'
 
-/-- If the centre `s` is within `r / 4` of `z₀` and `2a ≤ r / 4`, the point `z₀ + r / 2` lies in
-the annulus `2a ≤ |w - s| ≤ 3r / 4`. -/
+/-- If the centre {lean}`s` is within $`r / 4` of {lean}`z₀` and $`2a \le r / 4`, the point
+$`z_0 + r / 2` lies in the annulus $`2a \le |w - s| \le 3r / 4`. -/
 private theorem le_norm_add_ofReal_div_two_sub_and_le {z₀ s : ℂ} {r a : ℝ} (hr : 0 ≤ r)
     (hs : ‖s - z₀‖ < r / 4) (ha : 2 * a ≤ r / 4) :
     2 * a ≤ ‖z₀ + ((r / 2 : ℝ) : ℂ) - s‖ ∧ ‖z₀ + ((r / 2 : ℝ) : ℂ) - s‖ ≤ 3 * r / 4 := by
@@ -177,10 +187,11 @@ private theorem le_norm_add_ofReal_div_two_sub_and_le {z₀ s : ℂ} {r a : ℝ}
   rw [heq]
   constructor <;> linarith
 
-/-- If the annuli `εₙ / 4 ≤ |w - sₙ| ≤ 2ρ κₙ`, `ρ > 0`, eventually lie in a bounded set `D`,
-with `κₙ > 0` and `εₙ / κₙ → 0⁺`, then for small `r > 0` the squares `(r κₙ) ^ 2` are eventually
-less than any given `a > 0`. The outer scales `κₙ` are eventually bounded above: the annuli contain
-the points `sₙ ± 2ρ κₙ`, at distance `4ρ κₙ` from each other. -/
+/-- If the annuli $`\varepsilon_n / 4 \le |w - s_n| \le 2\rho \kappa_n`, $`\rho > 0`, eventually lie
+in a bounded set {lean}`D`, with $`\kappa_n > 0` and $`\varepsilon_n / \kappa_n \to 0^+`, then for
+small $`r > 0` the squares $`(r \kappa_n)^2` are eventually less than any given $`a > 0`. The outer
+scales $`\kappa_n` are eventually bounded above: the annuli contain the points
+$`s_n \pm 2\rho \kappa_n`, at distance $`4\rho \kappa_n` from each other. -/
 private theorem eventually_eventually_mul_sq_lt_of_annulus_subset {ι : Type*} {l : Filter ι}
     {Ω : ι → Set (ℝ × ℝ)} {D : Set (ℝ × ℝ)} (hD : IsBounded D) {s : ι → ℂ} {ε κ : ι → ℝ}
     {ρ : ℝ} (hρ : 0 < ρ) (hεκ : Tendsto (fun n ↦ ε n / κ n) l (𝓝[>] 0))
@@ -216,15 +227,16 @@ private theorem eventually_eventually_mul_sq_lt_of_annulus_subset {ι : Type*} {
   exact (pow_le_pow_left₀ (mul_nonneg hr0.le hκn.le) (mul_le_mul_of_nonneg_left hKn hr0.le)
     2).trans_lt hr
 
-/-- **The middles of the necks map close to the bubbling point, from their diameters.** Let the
-maps rescaled at centres `c'ₙ` by scales `κₙ > 0`, `z ↦ uₙ(c'ₙ + κₙ z)`, converge through `e` to
-`f(z)` for every `z ≠ z₀` near `z₀`, let `f(z) → p` as `z → z₀`, and let the centres `sₙ`, read in
-the outer rescaling, tend to `z₀`, with `εₙ / κₙ → 0⁺`. If for every `ε > 0`, for all large `R` and
-then all small `r > 0`, the middles `2 R εₙ ≤ |w - sₙ| ≤ 3 r κₙ / 4` eventually have images of
-diameter less than `ε` through `e`, then they are eventually mapped into the `ε`-neighbourhood of
-`p`: their outer ends contain the points `c'ₙ + κₙ (z₀ + r / 2)`, whose images converge to
-`f(z₀ + r / 2)`, close to `p`. With `c'ₙ = 0` and `κₙ = 1` this is the case of the limit of the
-maps themselves. -/
+/-- *The middles of the necks map close to the bubbling point, from their diameters.* Let the maps
+rescaled at centres $`c'_n` by scales $`\kappa_n > 0`, $`z \mapsto u_n(c'_n + \kappa_n z)`, converge
+through {lean}`e` to $`f(z)` for every $`z \ne z_0` near {lean}`z₀`, let $`f(z) \to p` as
+$`z \to z_0`, and let the centres $`s_n`, read in the outer rescaling, tend to {lean}`z₀`, with
+$`\varepsilon_n / \kappa_n \to 0^+`. If for every $`\varepsilon > 0`, for all large $`R` and then
+all small $`r > 0`, the middles $`2 R \varepsilon_n \le |w - s_n| \le 3 r \kappa_n / 4` eventually
+have images of diameter less than {lean}`ε` through {lean}`e`, then they are eventually mapped into
+the {lean}`ε`-neighbourhood of {lean}`p`: their outer ends contain the points
+$`c'_n + \kappa_n (z_0 + r / 2)`, whose images converge to $`f(z_0 + r / 2)`, close to {lean}`p`.
+With $`c'_n = 0` and $`\kappa_n = 1` this is the case of the limit of the maps themselves. -/
 private theorem forall_eventually_dist_lt_annulus_of_forall_eventually_dist_lt_nested
     [MetricSpace F] {e : M → F} (he : Continuous e) {ι : Type*} {l : Filter ι}
     {u : ι → ℝ × ℝ → M} {s c' : ι → ℂ} {ε κ : ι → ℝ} {z₀ : ℂ} {f : ℂ → M} {p : M}
@@ -275,13 +287,14 @@ private theorem forall_eventually_dist_lt_annulus_of_forall_eventually_dist_lt_n
   linarith [dist_triangle4 (e (u n (equivRealProdCLM w)))
     (e (u n (equivRealProdCLM (c' n + κ n • z)))) (e (f z)) (e p), mem_ball.1 hzn]
 
-/-- **A bubble is attached where the middles of the necks accumulate.** Let `κₙ > 0` and
-`εₙ / κₙ → 0⁺` along a nontrivial filter, and suppose that for every `ε > 0`, for all large `R` and
-then all small `r > 0`, the middles `2 R εₙ ≤ |w - sₙ| ≤ 3 r κₙ / 4` are eventually mapped into the
-`ε`-neighbourhood of `p` through an injective continuous `e`. If the rescaled maps
-`w ↦ uₙ(sₙ + εₙ w)` converge through `e` near infinity to `g` and `g(w) → q` as `w → ∞`, then
-`p = q`: the inner ends of the middles contain the points `sₙ + εₙ · 2R`, whose images converge to
-`g(2R)`, close to `q`. -/
+/-- *A bubble is attached where the middles of the necks accumulate.* Let $`\kappa_n > 0` and
+$`\varepsilon_n / \kappa_n \to 0^+` along a nontrivial filter, and suppose that for every
+$`\varepsilon > 0`, for all large $`R` and then all small $`r > 0`, the middles
+$`2 R \varepsilon_n \le |w - s_n| \le 3 r \kappa_n / 4` are eventually mapped into the
+{lean}`ε`-neighbourhood of {lean}`p` through an injective continuous {lean}`e`. If the rescaled maps
+$`w \mapsto u_n(s_n + \varepsilon_n w)` converge through {lean}`e` near infinity to {lean}`g` and
+$`g(w) \to q` as $`w \to \infty`, then $`p = q`: the inner ends of the middles contain the points
+$`s_n + \varepsilon_n \cdot 2R`, whose images converge to $`g(2R)`, close to {lean}`q`. -/
 private theorem eq_of_forall_eventually_dist_lt_annulus_nested [MetricSpace F] {e : M → F}
     (he : Continuous e) (he_inj : Injective e) {ι : Type*} {l : Filter ι} [l.NeBot]
     {u : ι → ℝ × ℝ → M} {s : ι → ℂ} {ε κ : ι → ℝ} {p : M} {g : ℂ → M} {q : M}
@@ -326,10 +339,11 @@ private theorem eq_of_forall_eventually_dist_lt_annulus_nested [MetricSpace F] {
 
 omit [TopologicalSpace M] in
 /-- The neck estimate in the form of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, for large `R` and
-then small `r`, gives the neck hypothesis of `TauCeti.eventually_forall_dist_lt_of_neck` for the
-maps `w ↦ e (uₙ w)`: for every `η > 0` some neck `K εₙ ≤ |w - sₙ| ≤ r` is eventually mapped into
-the `η`-neighbourhood of `e p`. -/
+{forward}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, for large
+$`R` and then small $`r`, gives the neck hypothesis of
+{name}`TauCeti.eventually_forall_dist_lt_of_neck` for the maps $`w \mapsto e(u_n(w))`: for every
+$`\eta > 0` some neck $`K \varepsilon_n \le |w - s_n| \le r` is eventually mapped into the
+{lean}`η`-neighbourhood of {lean}`e p`. -/
 private theorem forall_exists_eventually_dist_lt_of_forall_eventually_dist_lt_annulus
     [MetricSpace F] {e : M → F} {ι : Type*} {l : Filter ι} {u : ι → ℝ × ℝ → M} {s : ι → ℂ}
     {ε : ι → ℝ} {p : M}
@@ -346,18 +360,20 @@ private theorem forall_exists_eventually_dist_lt_of_forall_eventually_dist_lt_an
 
 variable [FiniteDimensional ℝ E] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **No energy is lost in the neck between a bubble and its bubbling point.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, taming a smooth almost complex
-structure `J₀`, and let `e : M → F` be an injective differentiable map with `J₀` uniformly tame
-with respect to `e`. There is `δ > 0` with the following property. Let `uₙ`, indexed along a
-filter `l`, be eventually `C¹` and `J₀`-holomorphic on open sets `Uₙ ⊆ ℝ × ℝ`, read in the complex
-coordinate `w`, let `sₙ` be centres and `εₙ → 0⁺` scales along `l`, and let `ρ > 0`. Suppose
-that the annulus `εₙ / 4 ≤ |w - sₙ| ≤ 2ρ` eventually lies in `Uₙ` and carries energy less than
-`δ`, that for every `η > 0` and all large `R` the inner collars `R εₙ / 2 ≤ |w - sₙ| ≤ 3 R εₙ / 2`
-eventually carry energy less than `η`, and that for every `η > 0` and all small `r > 0` the outer
-collars `r / 2 ≤ |w - sₙ| ≤ 3r / 2` eventually carry energy less than `η`. Then for every
-`η > 0`, for all large `R` and then all small `r > 0`, the necks `R εₙ ≤ |w - sₙ| ≤ r` eventually
-carry energy less than `η`. -/
+/-- *No energy is lost in the neck between a bubble and its bubbling point.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M`, taming a smooth almost complex
+structure {lean}`J₀`, and let $`e : M \to F` be an injective differentiable map with {lean}`J₀`
+uniformly tame with respect to {lean}`e`. There is $`\delta > 0` with the following property. Let
+$`u_n`, indexed along a filter $`l`, be eventually $`C^1` and {lean}`J₀`-holomorphic on open sets
+$`U_n \subseteq \mathbb{R} \times \mathbb{R}`, read in the complex coordinate $`w`, let $`s_n` be
+centres and $`\varepsilon_n \to 0^+` scales along $`l`, and let $`\rho > 0`. Suppose that the
+annulus $`\varepsilon_n / 4 \le |w - s_n| \le 2\rho` eventually lies in $`U_n` and carries energy
+less than $`\delta`, that for every $`\eta > 0` and all large $`R` the inner collars
+$`R \varepsilon_n / 2 \le |w - s_n| \le 3 R \varepsilon_n / 2` eventually carry energy less than
+$`\eta`, and that for every $`\eta > 0` and all small $`r > 0` the outer collars
+$`r / 2 \le |w - s_n| \le 3r / 2` eventually carry energy less than $`\eta`. Then for every
+$`\eta > 0`, for all large $`R` and then all small $`r > 0`, the necks
+$`R \varepsilon_n \le |w - s_n| \le r` eventually carry energy less than $`\eta`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -425,12 +441,13 @@ theorem IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt
   refine hneck.trans_lt (lt_of_le_of_lt ?_ hCη)
   nlinarith [le_abs_self C, abs_nonneg C]
 
-/-- **The neck maps close to the bubbling point of the limit.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt`, with the same threshold
-`δ`, suppose moreover that the centres `sₙ` tend to `z₀`, that `uₙ(z) → f(z)` for every `z ≠ z₀`
-near `z₀`, and that `f(z) → p` as `z → z₀`. Then for every `ε > 0`, for all large `R` and then
-all small `r > 0`, the middles `2 R εₙ ≤ |w - sₙ| ≤ 3r / 4` of the necks are eventually mapped
-into the `ε`-neighbourhood of `p`, measured through `e`. -/
+/-- *The neck maps close to the bubbling point of the limit.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt`, with the same threshold
+$`\delta`, suppose moreover that the centres $`s_n` tend to $`z_0`, that $`u_n(z) \to f(z)` for
+every $`z \ne z_0` near $`z_0`, and that $`f(z) \to p` as $`z \to z_0`. Then for every
+$`\varepsilon > 0`, for all large $`R` and then all small $`r > 0`, the middles
+$`2 R \varepsilon_n \le |w - s_n| \le 3r / 4` of the necks are eventually mapped into the
+$`\varepsilon`-neighbourhood of $`p`, measured through {lean}`e`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -485,12 +502,12 @@ theorem IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_
     (fun w hw ↦ hAUn w ⟨by linarith [hw.1], by linarith [hw.2, hrρ.2]⟩) (by rwa [h4, h2]) w₁
     ⟨by linarith [hw₁.1], by linarith [hw₁.2]⟩ w₂ ⟨by linarith [hw₂.1], by linarith [hw₂.2]⟩
 
-/-- **A bubble is attached at its bubbling point.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, with the same
-threshold `δ` and a nontrivial filter `l`, suppose moreover that the rescaled maps
-`w ↦ uₙ(sₙ + εₙ w)` converge pointwise near infinity to a map `g`, and that `g(w) → q` as
-`w → ∞`. Then `q = p`: the limit of the bubble at infinity is the limit at the bubbling point `z₀`
-of the maps off `z₀`. -/
+/-- *A bubble is attached at its bubbling point.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, with the
+same threshold $`\delta` and a nontrivial filter $`l`, suppose moreover that the rescaled maps
+$`w \mapsto u_n(s_n + \varepsilon_n w)` converge pointwise near infinity to a map $`g`, and that
+$`g(w) \to q` as $`w \to \infty`. Then $`q = p`: the limit of the bubble at infinity is the limit at
+the bubbling point $`z_0` of the maps off $`z_0`. -/
 theorem IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -528,12 +545,12 @@ theorem IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale
       (by simpa using hε) (by simp) (by simpa using hneck hε hρ hU hu hhol hAU hE hin hout hs hf hp)
       (hg.mono fun w hw ↦ (he'.tendsto _).comp hw) hq⟩
 
-/-- **A mark in the neck converges to the node.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, with the same
-threshold `δ`, let marks `zₙ` converge to the bubbling point `z₀` while leaving the bubble through
-its point at infinity, `εₙ⁻¹ • (zₙ - sₙ) → ∞`. Then their images `uₙ(zₙ)` converge to the limit `p`
-at `z₀` of the maps off `z₀`: a mark in the neck between the bubble and its bubbling point lies at
-the node. -/
+/-- *A mark in the neck converges to the node.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, with the
+same threshold $`\delta`, let marks $`z_n` converge to the bubbling point $`z_0` while leaving the
+bubble through its point at infinity, $`\varepsilon_n^{-1} \cdot (z_n - s_n) \to \infty`. Then their
+images $`u_n(z_n)` converge to the limit $`p` at $`z_0` of the maps off $`z_0`: a mark in the neck
+between the bubble and its bubbling point lies at the node. -/
 theorem IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -571,16 +588,17 @@ theorem IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded
         (hneck hε hρ hU hu hhol hAU hE hin hout hs hf hp))
       (hε self_mem_nhdsWithin) hz (by simpa using hz₀.sub hs))
 
-/-- **The marks in the neck lie on a ghost component at the node.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, with the same
-threshold `δ`, along a sequence, let finitely many marks `z k n` converge to the bubbling point
-`z₀` while leaving the bubble through its point at infinity, `εₙ⁻¹ • (z k n - sₙ) → ∞`. Then there
-are a subsequence and scales `τₙ > 0` along it, tending to `0` with `τₙ / εₙ → ∞`, such that the
-marks rescaled at the centres by these scales, `τₙ⁻¹ • (z k n - sₙ)`, converge to points `ζ k` of
-the closed unit ball, with `‖ζ k‖ = 1` for some `k`, and the maps rescaled in the same way,
-`w ↦ uₙ(sₙ + τₙ w)`, converge through `e` to the constant map at `p`, locally uniformly off `0`.
-So the marks sit on a constant ghost component in the neck, with nodes at `0` towards the bubble
-and at infinity towards the limit off `z₀`. -/
+/-- *The marks in the neck lie on a ghost component at the node.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE`, with the
+same threshold $`\delta`, along a sequence, let finitely many marks $`z(k, n)` converge to the
+bubbling point $`z_0` while leaving the bubble through its point at infinity,
+$`\varepsilon_n^{-1} \cdot (z k n - s_n) \to \infty`. Then there are a subsequence and scales
+$`\tau_n > 0` along it, tending to $`0` with $`\tau_n / \varepsilon_n \to \infty`, such that the
+marks rescaled at the centres by these scales, $`\tau_n^{-1} \cdot (z k n - s_n)`, converge to
+points $`\zeta k` of the closed unit ball, with $`\|\zeta k\| = 1` for some $`k`, and the maps
+rescaled in the same way, $`w \mapsto u_n(s_n + \tau_n w)`, converge through {lean}`e` to the
+constant map at $`p`, locally uniformly off $`0`. So the marks sit on a constant ghost component in
+the neck, with nodes at $`0` towards the bubble and at infinity towards the limit off $`z_0`. -/
 theorem IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -634,32 +652,36 @@ variable {Ks Kt : ℝ × ℝ → M → ℝ} {J : ℝ × ℝ → (x : M) → Almo
 /-! #### A bubble inside an outer rescaling
 
 The statements below allow the bubble to sit inside an outer rescaling of the solutions: the maps
-`z ↦ uₙ(c'ₙ + κₙ z)` rescaled at centres `c'ₙ` by scales `κₙ > 0` converge off a
-point `z₀`, and the bubble `w ↦ uₙ(sₙ + εₙ w)` is formed at centres `sₙ` with
-`κₙ⁻¹ (sₙ - c'ₙ) → z₀`, at scales with `εₙ / κₙ → 0⁺`. The neck is then the annulus
-`R εₙ ≤ |w - sₙ| ≤ r κₙ`, which the outer rescaling reads as
-`R εₙ / κₙ ≤ |z - κₙ⁻¹ (sₙ - c'ₙ)| ≤ r`.
-This is the configuration of two consecutive levels of a bubble tree
-(`TauCeti.SmoothTwoForm.IsBubbleTree`), with the composed centres and scales of the parent level as
-`c'ₙ` and `κₙ` and those of the child level at a bubbling point `z₀` of the parent as `sₙ` and
-`εₙ`; the bubble of the solutions themselves is the case `c'ₙ = 0`, `κₙ = 1`. The rescaled maps
-solve rescaled Floer equations, whose data change with `n`; the statements are therefore made for
-the solutions `uₙ` themselves, in the coordinates of their common domain, where the data `K` and
-`J` are fixed. The convergence of the outer rescaling and of the bubble is asked only through `e`,
-as for the levels of a bubble tree. -/
+$`z \mapsto u_n(c'_n + \kappa_n z)` rescaled at centres $`c'_n` by scales $`\kappa_n > 0` converge
+off a point $`z_0`, and the bubble $`w \mapsto u_n(s_n + \varepsilon_n w)` is formed at centres
+$`s_n` with $`\kappa_n^{-1} (s_n - c'_n) \to z_0`, at scales with
+$`\varepsilon_n / \kappa_n \to 0^+`. The neck is then the annulus
+$`R \varepsilon_n \le |w - s_n| \le r \kappa_n`, which the outer rescaling reads as
+$`R \varepsilon_n / \kappa_n \le |z - \kappa_n^{-1} (s_n - c'_n)| \le r`. This is the configuration
+of two consecutive levels of a bubble tree
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree")}`TauCeti.SmoothTwoForm.IsBubbleTree`),
+with the composed centres and scales of the parent level as $`c'_n` and $`\kappa_n` and those of the
+child level at a bubbling point $`z_0` of the parent as $`s_n` and $`\varepsilon_n`; the bubble of
+the solutions themselves is the case $`c'_n = 0`, $`\kappa_n = 1`. The rescaled maps solve rescaled
+Floer equations, whose data change with $`n`; the statements are therefore made for the solutions
+$`u_n` themselves, in the coordinates of their common domain, where the data $`K` and $`J` are
+fixed. The convergence of the outer rescaling and of the bubble is asked only through $`e`, as for
+the levels of a bubble tree. -/
 
-/-- **No energy is lost in the neck between a bubble of Floer solutions and its bubbling point in
-an outer rescaling.** Under the hypotheses on the data of
-`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`, there is `δ > 0`
-with the following property. Let `uₙ`, indexed along a filter `l`, be eventually `C³` solutions of
-the Floer equation on open sets `Ωₙ ⊆ D`, read in the complex coordinate `w`, let `sₙ` be centres,
-`κₙ` eventually positive outer scales and `εₙ` scales with
-`εₙ / κₙ → 0⁺`, and let `ρ > 0`. Suppose that the annulus `εₙ / 4 ≤ |w - sₙ| ≤ 2ρ κₙ` eventually
-lies in `Ωₙ` and carries energy less than `δ`, that for every `η > 0` and all large `R` the inner
-collars `R εₙ / 2 ≤ |w - sₙ| ≤ 3 R εₙ / 2` eventually carry energy less than `η`, and that for every
-`η > 0` and all small `r > 0` the outer collars `r κₙ / 2 ≤ |w - sₙ| ≤ 3 r κₙ / 2` eventually carry
-energy less than `η`. Then for every `η > 0`, for all large `R` and then all small `r > 0`, the
-necks `R εₙ ≤ |w - sₙ| ≤ r κₙ` eventually carry energy less than `η`. -/
+/-- *No energy is lost in the neck between a bubble of Floer solutions and its bubbling point in an
+outer rescaling.* Under the hypotheses on the data of
+{forward}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`, there is
+$`\delta > 0` with the following property. Let $`u_n`, indexed along a filter $`l`, be eventually
+$`C^3` solutions of the Floer equation on open sets $`\Omega_n \subseteq D`, read in the complex
+coordinate $`w`, let $`s_n` be centres, $`\kappa_n` eventually positive outer scales and
+$`\varepsilon_n` scales with $`\varepsilon_n / \kappa_n \to 0^+`, and let $`\rho > 0`. Suppose that
+the annulus $`\varepsilon_n / 4 \le |w - s_n| \le 2\rho \kappa_n` eventually lies in $`\Omega_n` and
+carries energy less than $`\delta`, that for every $`\eta > 0` and all large $`R` the inner collars
+$`R \varepsilon_n / 2 \le |w - s_n| \le 3 R \varepsilon_n / 2` eventually carry energy less than
+$`\eta`, and that for every $`\eta > 0` and all small $`r > 0` the outer collars
+$`r \kappa_n / 2 \le |w - s_n| \le 3 r \kappa_n / 2` eventually carry energy less than $`\eta`. Then
+for every $`\eta > 0`, for all large $`R` and then all small $`r > 0`, the necks
+$`R \varepsilon_n \le |w - s_n| \le r \kappa_n` eventually carry energy less than $`\eta`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer_nested
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)
@@ -738,15 +760,16 @@ theorem IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_f
   refine hneck.trans_lt (lt_of_le_of_lt ?_ hCη)
   nlinarith [le_abs_self C, abs_nonneg C]
 
-/-- **The neck maps close to the bubbling point of an outer rescaling of Floer solutions.** Under
-the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer_nested`, with the same
-threshold `δ`, suppose moreover that the centres `sₙ`, read in the outer rescaling,
-tend to `z₀`, `κₙ⁻¹ (sₙ - c'ₙ) → z₀`, that the outer rescalings converge off `z₀` through `e`,
-`e (uₙ(c'ₙ + κₙ z)) → e (f(z))` for every `z ≠ z₀` near `z₀`, and that `f(z) → p` as `z → z₀`. Then
-for every `ε > 0`, for all large `R` and then all small `r > 0`, the middles
-`2 R εₙ ≤ |w - sₙ| ≤ 3 r κₙ / 4` of the necks are eventually mapped into the `ε`-neighbourhood of
-`p`, measured through `e`. -/
+/-- *The neck maps close to the bubbling point of an outer rescaling of Floer solutions.* Under the
+hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer_nested`, with
+the same threshold $`\delta`, suppose moreover that the centres $`s_n`, read in the outer rescaling,
+tend to $`z_0`, $`\kappa_n^{-1} (s_n - c'_n) \to z_0`, that the outer rescalings converge off $`z_0`
+through {lean}`e`, $`e (u_n(c'_n + \kappa_n z)) \to e (f(z))` for every $`z \ne z_0` near $`z_0`,
+and that $`f(z) \to p` as $`z \to z_0`. Then for every $`\varepsilon > 0`, for all large $`R` and
+then all small $`r > 0`, the middles $`2 R \varepsilon_n \le |w - s_n| \le 3 r \kappa_n / 4` of the
+necks are eventually mapped into the $`\varepsilon`-neighbourhood of $`p`, measured through
+{lean}`e`. -/
 theorem
     IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer_nested
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
@@ -812,15 +835,15 @@ theorem
     hfln (fun w hw ↦ hAΩn w ⟨by linarith [hw.1], by linarith [hw.2]⟩) (by rwa [h4, h2]) hb2
     w₁ ⟨by linarith [hw₁.1], by linarith [hw₁.2]⟩ w₂ ⟨by linarith [hw₂.1], by linarith [hw₂.2]⟩
 
-/-- **A bubble of Floer solutions is attached at its bubbling point in an outer rescaling.** Under
-the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer_nested`,
-with the same threshold `δ` and a nontrivial filter `l`, suppose moreover that the rescaled maps
-`w ↦ uₙ(sₙ + εₙ w)` converge through `e` near infinity to a map `g`, and that `g(w) → q` as
-`w → ∞`. Then `q = p`: the limit at infinity of the bubble is the value at the bubbling point `z₀`
-of the limit of the outer rescaling. For two consecutive levels of a bubble tree, the child level
-is attached to its parent at the bubbling point when the neck between them satisfies these
-hypotheses. -/
+/-- *A bubble of Floer solutions is attached at its bubbling point in an outer rescaling.* Under the
+hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer_nested`,
+with the same threshold $`\delta` and a nontrivial filter $`l`, suppose moreover that the rescaled
+maps $`w \mapsto u_n(s_n + \varepsilon_n w)` converge through {lean}`e` near infinity to a map $`g`,
+and that $`g(w) \to q` as $`w \to \infty`. Then $`q = p`: the limit at infinity of the bubble is the
+value at the bubbling point $`z_0` of the limit of the outer rescaling. For two consecutive levels
+of a bubble tree, the child level is attached to its parent at the bubbling point when the neck
+between them satisfies these hypotheses. -/
 theorem IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)
@@ -867,22 +890,25 @@ theorem IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested
 
 /-! #### The bubble of the solutions themselves -/
 
-/-- **No energy is lost in the neck between a bubble of Floer solutions and its bubbling point.**
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `e : M → F` be an
-injective differentiable map, and let `J(z, x)` be almost complex structures tamed by `ω` and
-`K = K_s ds + K_t dt` a perturbation, depending on the domain point `z`, whose structures and
-Hamiltonian vector fields read in every chart are `C²` on `V ×` the chart target for an open set `V`
-containing a compact domain window `D`, with `J` uniformly tame with respect to `e` on `D`,
-`c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` at most
-`B` there. There is `δ > 0` with the following property. Let `uₙ`, indexed along a filter `l`, be
-eventually `C³` solutions of the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on open sets
-`Ωₙ ⊆ D`, read in the complex coordinate `w`, let `sₙ` be centres and `εₙ → 0⁺` scales along `l`,
-and let `ρ > 0`. Suppose that the annulus `εₙ / 4 ≤ |w - sₙ| ≤ 2ρ` eventually lies in `Ωₙ` and
-carries energy less than `δ`, that for every `η > 0` and all large `R` the inner collars
-`R εₙ / 2 ≤ |w - sₙ| ≤ 3 R εₙ / 2` eventually carry energy less than `η`, and that for every
-`η > 0` and all small `r > 0` the outer collars `r / 2 ≤ |w - sₙ| ≤ 3r / 2` eventually carry energy
-less than `η`. Then for every `η > 0`, for all large `R` and then all small `r > 0`, the necks
-`R εₙ ≤ |w - sₙ| ≤ r` eventually carry energy less than `η`. -/
+/-- *No energy is lost in the neck between a bubble of Floer solutions and its bubbling point.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, let
+$`e : M \to F` be an injective differentiable map, and let $`J(z, x)` be almost complex structures
+tamed by {lean}`ω` and $`K = K_s ds + K_t dt` a perturbation, depending on the domain point $`z`,
+whose structures and Hamiltonian vector fields read in every chart are $`C^2` on $`V \times` the
+chart target for an open set {lean}`V` containing a compact domain window {lean}`D`, with {lean}`J`
+uniformly tame with respect to {lean}`e` on {lean}`D`, $`c \|d e(v)\|^2 \le \omega(v, J v)` with
+$`c > 0`, and the pushforwards $`d e (X_{K_s})`, $`d e (X_{K_t})` at most {lean}`B` there. There is
+$`\delta > 0` with the following property. Let $`u_n`, indexed along a filter $`l`, be eventually
+$`C^3` solutions of the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on open sets
+$`\Omega_n \subseteq D`, read in the complex coordinate $`w`, let $`s_n` be centres and
+$`\varepsilon_n \to 0^+` scales along $`l`, and let $`\rho > 0`. Suppose that the annulus
+$`\varepsilon_n / 4 \le |w - s_n| \le 2\rho` eventually lies in $`\Omega_n` and carries energy less
+than $`\delta`, that for every $`\eta > 0` and all large $`R` the inner collars
+$`R \varepsilon_n / 2 \le |w - s_n| \le 3 R \varepsilon_n / 2` eventually carry energy less than
+$`\eta`, and that for every $`\eta > 0` and all small $`r > 0` the outer collars
+$`r / 2 \le |w - s_n| \le 3r / 2` eventually carry energy less than $`\eta`. Then for every
+$`\eta > 0`, for all large $`R` and then all small $`r > 0`, the necks
+$`R \varepsilon_n \le |w - s_n| \le r` eventually carry energy less than $`\eta`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)
@@ -921,12 +947,13 @@ theorem IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_f
   simpa using h (κ := fun _ ↦ 1) (by simpa using hε) (by simp) hρ hΩ hΩD hu hfl
     (by simpa using hAΩ) (by simpa using hE) hin (by simpa using hout)
 
-/-- **The neck maps close to the bubbling point of a limit of Floer solutions.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`, with
-the same threshold `δ`, suppose moreover that the centres `sₙ` tend to `z₀`, that
-`uₙ(z) → f(z)` for every `z ≠ z₀` near `z₀`, and that `f(z) → p` as `z → z₀`. Then for every
-`ε > 0`, for all large `R` and then all small `r > 0`, the middles `2 R εₙ ≤ |w - sₙ| ≤ 3r / 4` of
-the necks are eventually mapped into the `ε`-neighbourhood of `p`, measured through `e`. -/
+/-- *The neck maps close to the bubbling point of a limit of Floer solutions.* Under the hypotheses
+of {name}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`, with the
+same threshold $`\delta`, suppose moreover that the centres $`s_n` tend to $`z_0`, that
+$`u_n(z) \to f(z)` for every $`z \ne z_0` near $`z_0`, and that $`f(z) \to p` as $`z \to z_0`. Then
+for every $`\varepsilon > 0`, for all large $`R` and then all small $`r > 0`, the middles
+$`2 R \varepsilon_n \le |w - s_n| \le 3r / 4` of the necks are eventually mapped into the
+$`\varepsilon`-neighbourhood of $`p`, measured through {lean}`e`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)
@@ -970,12 +997,12 @@ theorem IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_
     (by simpa using hs) (hf.mono fun z hz ↦ by
       simpa [Function.comp_def] using ((MDifferentiable.continuous he).tendsto _).comp hz) hp
 
-/-- **A bubble of Floer solutions is attached at its bubbling point.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`, with the
-same threshold `δ` and a nontrivial filter `l`, suppose moreover that the rescaled maps
-`w ↦ uₙ(sₙ + εₙ w)` converge pointwise near infinity to a map `g`, and that `g(w) → q` as
-`w → ∞`. Then `q = p`: the limit of the bubble at infinity is the limit at the bubbling point `z₀`
-of the Floer solutions off `z₀`. -/
+/-- *A bubble of Floer solutions is attached at its bubbling point.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`,
+with the same threshold $`\delta` and a nontrivial filter $`l`, suppose moreover that the rescaled
+maps $`w \mapsto u_n(s_n + \varepsilon_n w)` converge pointwise near infinity to a map $`g`, and
+that $`g(w) \to q` as $`w \to \infty`. Then $`q = p`: the limit of the bubble at infinity is the
+limit at the bubbling point $`z_0` of the Floer solutions off $`z_0`. -/
 theorem IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)
@@ -1022,12 +1049,13 @@ theorem IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer
     (hf.mono fun z hz ↦ by simpa [Function.comp_def] using (he'.tendsto _).comp hz) hp
     (hg.mono fun w hw ↦ (he'.tendsto _).comp hw) hq
 
-/-- **A mark in the neck of Floer solutions converges to the node.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`, with the
-same threshold `δ`, let marks `zₙ` converge to the bubbling point `z₀` while leaving the bubble
-through its point at infinity, `εₙ⁻¹ • (zₙ - sₙ) → ∞`. Then their images `uₙ(zₙ)` converge to the
-limit `p` at `z₀` of the Floer solutions off `z₀`: a mark in the neck between the bubble and its
-bubbling point lies at the node. -/
+/-- *A mark in the neck of Floer solutions converges to the node.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`,
+with the same threshold $`\delta`, let marks $`z_n` converge to the bubbling point $`z_0` while
+leaving the bubble through its point at infinity,
+$`\varepsilon_n^{-1} \cdot (z_n - s_n) \to \infty`. Then their images $`u_n(z_n)` converge to the
+limit $`p` at $`z_0` of the Floer solutions off $`z_0`: a mark in the neck between the bubble and
+its bubbling point lies at the node. -/
 theorem IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded_of_floer
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)
@@ -1072,15 +1100,17 @@ theorem IsNondegenerate.exists_pos_forall_tendsto_of_tendsto_cobounded_of_floer
         (hneck hε hρ hΩ hΩD hu hfl hAΩ hE hin hout hs hf hp))
       (hε self_mem_nhdsWithin) hz (by simpa using hz₀.sub hs))
 
-/-- **The marks in the neck of Floer solutions lie on a ghost component at the node.** Under the
+/-- *The marks in the neck of Floer solutions lie on a ghost component at the node.* Under the
 hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`, with the
-same threshold `δ`, along a sequence, let finitely many marks `z k n` converge to the bubbling
-point `z₀` while leaving the bubble through its point at infinity, `εₙ⁻¹ • (z k n - sₙ) → ∞`. Then
-there are a subsequence and scales `τₙ > 0` along it, tending to `0` with `τₙ / εₙ → ∞`, such that
-the marks rescaled at the centres by these scales, `τₙ⁻¹ • (z k n - sₙ)`, converge to points `ζ k`
-of the closed unit ball, with `‖ζ k‖ = 1` for some `k`, and the maps rescaled in the same way,
-`w ↦ uₙ(sₙ + τₙ w)`, converge through `e` to the constant map at `p`, locally uniformly off `0`. -/
+{name}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto_nhdsNE_of_floer`,
+with the same threshold $`\delta`, along a sequence, let finitely many marks $`z(k, n)` converge to
+the bubbling point $`z_0` while leaving the bubble through its point at infinity,
+$`\varepsilon_n^{-1} \cdot (z k n - s_n) \to \infty`. Then there are a subsequence and scales
+$`\tau_n > 0` along it, tending to $`0` with $`\tau_n / \varepsilon_n \to \infty`, such that the
+marks rescaled at the centres by these scales, $`\tau_n^{-1} \cdot (z k n - s_n)`, converge to
+points $`\zeta k` of the closed unit ball, with $`\|\zeta k\| = 1` for some $`k`, and the maps
+rescaled in the same way, $`w \mapsto u_n(s_n + \tau_n w)`, converge through {lean}`e` to the
+constant map at $`p`, locally uniformly off $`0`. -/
 theorem IsNondegenerate.exists_pos_forall_exists_strictMono_tendstoLocallyUniformlyOn_of_floer
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)

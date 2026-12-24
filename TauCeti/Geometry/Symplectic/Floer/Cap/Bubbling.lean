@@ -6,52 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.PairOfPants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spheres glued to cylinders and pairs of pants
 
-Let `X` be a space with a base point `x`. A homotopy of loops `p : γ₁ ⟶ γ₂` in the fundamental
-groupoid of the loop space `Ω X x` is a cylinder whose seam stays at `x`; when `γ₂ = γ ⬝ γ'` it is
-a pair of pants with inputs `γ`, `γ'` and output `γ₁`. A sphere `a ∈ π₂(X, x)` is a loop of loops
-at the constant loop (`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv`). Concatenating a loop of
-loops `ℓ` pointwise with `p` in the loop space, `s ↦ ℓ_s ⬝ p_s`, and reading the result back
-through the left unit homotopy of `Ω X x` gives a homotopy of loops `HSpace.loopHmul ℓ p` with the
-same ends.
+Let $`X` be a space with a base point $`x`. A homotopy of loops
+$`p : \gamma_1 \longrightarrow \gamma_2` in the fundamental groupoid of the loop space $`\Omega X x`
+is a cylinder whose seam stays at $`x`; when $`\gamma_2 = \gamma \cdot \gamma'` it is a pair of
+pants with inputs $`\gamma`, $`\gamma'` and output $`\gamma_1`. A sphere $`a \in \pi_2(X, x)` is a
+loop of loops at the constant loop ({name}`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv`).
+Concatenating a loop of loops $`\mathcal{l}` pointwise with $`p` in the loop space,
+$`s \mapsto \mathcal{l}_s \cdot p_s`, and reading the result back through the left unit homotopy of
+$`\Omega X x` gives a homotopy of loops {name}`HSpace.loopHmul` applied to ℓ and $`p` with the same
+ends.
 
-`TauCeti.Floer.insertSphere a p` is `HSpace.loopHmul` applied to the loop of loops `-a`: it is the
-cylinder or pair of pants `p` with the sphere `a` glued to it, oriented as a Floer surface. The
-sign is forced by the conventions for caps. A pair of pants `P : γ₀ ⟶ γ₁ ⬝ γ₂` enters the glued cap
-`TauCeti.Floer.RawCap.pantsGlue P D₁ D₂` with the same orientation as the caps `D₁`, `D₂`, while
-in the class `A = D₀ + u - D₁ - D₂` of `TauCeti.Floer.productClass` the pair of pants `u` enters
-with the opposite sign to `D₁`, `D₂`. As an oriented surface `u` is `P` reversed, running from the
-inputs to the output, so gluing `a` to `u` is gluing `-a` along `P`. This models the topological
-type of a configuration in which a sphere bubble has split off at an interior point of a Floer
-cylinder or pair of pants, the degeneration in which a sequence of Floer solutions loses the
-energy of a sphere.
+{forward}`TauCeti.Floer.insertSphere` applied to $`a` and $`p` is {name}`HSpace.loopHmul` applied to
+the loop of loops $`-a`: it is the cylinder or pair of pants $`p` with the sphere $`a` glued to it,
+oriented as a Floer surface. The sign is forced by the conventions for caps. A pair of pants
+$`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` enters the glued cap
+$`\operatorname{pantsGlue}(P, D_1, D_2)` with the same orientation as the caps $`D_1`, $`D_2`, while
+in the class $`A = D_0 + u - D_1 - D_2` of {name}`TauCeti.Floer.productClass` the pair of pants $`u`
+enters with the opposite sign to $`D_1`, $`D_2`. As an oriented surface $`u` is $`P` reversed,
+running from the inputs to the output, so gluing $`a` to $`u` is gluing $`-a` along $`P`. This
+models the topological type of a configuration in which a sphere bubble has split off at an interior
+point of a Floer cylinder or pair of pants, the degeneration in which a sequence of Floer solutions
+loses the energy of a sphere.
 
-Inserting spheres is an action of `π₂(X, x)` (`TauCeti.Floer.insertSphere_zero`,
-`TauCeti.Floer.insertSphere_add`) commuting with composition of homotopies of loops on both sides
-(`TauCeti.Floer.insertSphere_comp`, `TauCeti.Floer.comp_insertSphere`).
+Inserting spheres is an action of $`\pi_2(X, x)` ({forward}`TauCeti.Floer.insertSphere_zero`,
+{forward}`TauCeti.Floer.insertSphere_add`) commuting with composition of homotopies of loops on both
+sides ({forward}`TauCeti.Floer.insertSphere_comp`, {forward}`TauCeti.Floer.comp_insertSphere`).
 
 For caps, the class bookkeeping is the following.
 
-* A raw cap `D` of `γ` is a homotopy of loops from `γ` to the constant loop, and the recapping
-  `a +ᵥ D` glues `a` at the centre of `D` with the orientation of the cap. So gluing `a` to `D` as
-  above is recapping by `-a` (`TauCeti.Floer.RawCap.insertSphere_eq_vadd`).
-* Gluing a cap to a cylinder with the sphere `a` glued to it, or caps to a pair of pants with `a`
-  glued to it, recaps the glued cap by `-a`
-  (`TauCeti.Floer.RawCap.insertSphere_comp_eq_vadd`, `TauCeti.Floer.RawCap.pantsGlue_insertSphere`),
-  and the same holds for cap classes, with the class of the sphere in the spherical period group
-  (`TauCeti.Floer.SphericalCapClass.glue_insertSphere`,
-  `TauCeti.Floer.SphericalCapClass.pantsGlue_insertSphere`).
-* Consequently the product class `productClass (pantsGlue P) q₁ q₂ q₀ = q₀ -ᵥ pantsGlue P q₁ q₂`
-  of the pair of pants `P` relative to cap classes `q₁`, `q₂` of its inputs and `q₀` of its output
-  increases by the class of the sphere glued to `P`
-  (`TauCeti.Floer.SphericalCapClass.productClass_pantsGlue_insertSphere`, an instance of
-  `TauCeti.Floer.productClass_eq_sub_of_eq_vadd`). So a sphere of positive area adds its area to
-  the topological energy of the pair of pants. Bubbling at the centre of an input cap instead is
-  the equivariance `TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_left`,
-  `TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_right`.
+* A raw cap $`D` of $`\gamma` is a homotopy of loops from $`\gamma` to the constant loop, and the
+  recapping $`a +_v D` glues $`a` at the centre of $`D` with the orientation of the cap. So gluing
+  $`a` to $`D` as above is recapping by $`-a`
+  ({forward}`TauCeti.Floer.RawCap.insertSphere_eq_vadd`).
+* Gluing a cap to a cylinder with the sphere $`a` glued to it, or caps to a pair of pants with $`a`
+  glued to it, recaps the glued cap by $`-a`
+  ({forward}`TauCeti.Floer.RawCap.insertSphere_comp_eq_vadd`,
+  {forward}`TauCeti.Floer.RawCap.pantsGlue_insertSphere`), and the same holds for cap classes, with
+  the class of the sphere in the spherical period group
+  ({forward}`TauCeti.Floer.SphericalCapClass.glue_insertSphere`,
+  {forward}`TauCeti.Floer.SphericalCapClass.pantsGlue_insertSphere`).
+* Consequently the product class
+  $`\operatorname{productClass}(\operatorname{pantsGlue}(P), q_1, q_2, q_0) = q_0 -_v \operatorname{pantsGlue}(P, q_1, q_2)`
+  of the pair of pants $`P` relative to cap classes $`q_1`, $`q_2` of its inputs and $`q_0` of its
+  output increases by the class of the sphere glued to $`P`
+  ({forward}`TauCeti.Floer.SphericalCapClass.productClass_pantsGlue_insertSphere`, an instance of
+  {name}`TauCeti.Floer.productClass_eq_sub_of_eq_vadd`). So a sphere of positive area adds its area
+  to the topological energy of the pair of pants. Bubbling at the centre of an input cap instead is
+  the equivariance {name}`TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_left`,
+  {name}`TauCeti.Floer.SphericalCapClass.pantsGlue_vadd_right`.
 
 These are statements about homotopy classes; no moduli space, energy or compactness theorem is
 used, and the identification of a geometric bubble tree with the sphere inserted here is not
@@ -59,11 +68,11 @@ proved.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Chapter 4 (bubbling and the additivity of homology
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Chapter 4 (bubbling and the additivity of homology
   classes under Gromov convergence).
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes of pairs of pants relative to caps of their boundary orbits.
 -/
 
@@ -80,13 +89,14 @@ section Raw
 
 variable {X : Type*} [TopologicalSpace X] {x : X} {γ γ₀ γ₁ γ₂ : Ω X x}
 
-/-- **Gluing a sphere to a homotopy of loops.** For a sphere `a ∈ π₂(X, x)` and a homotopy class
-`p` of homotopies of loops from `γ₁` to `γ₂`, the class of the pointwise concatenation
-`s ↦ (-a)_s ⬝ p_s` of the loop of loops `-a` at the constant loop with `p`, read back as a homotopy
-of loops from `γ₁` to `γ₂` through the left unit homotopy of the loop space. The sign glues `a`
-with the orientation of the Floer surface, which runs opposite to `p`: the class
-`A = D₀ + u - D₁ - D₂` of `TauCeti.Floer.productClass` then increases by `a`
-(`TauCeti.Floer.SphericalCapClass.productClass_pantsGlue_insertSphere`). -/
+/-- *Gluing a sphere to a homotopy of loops.* For a sphere $`a \in \pi_2(X, x)` and a homotopy class
+{lean}`p` of homotopies of loops from {lean}`γ₁` to {lean}`γ₂`, the class of the pointwise
+concatenation $`s \mapsto (-a)_s \cdot p_s` of the loop of loops $`-a` at the constant loop with
+{lean}`p`, read back as a homotopy of loops from {lean}`γ₁` to {lean}`γ₂` through the left unit
+homotopy of the loop space. The sign glues {lean}`a` with the orientation of the Floer surface,
+which runs opposite to {lean}`p`: the class $`A = D_0 + u - D_1 - D_2` of
+{name}`TauCeti.Floer.productClass` then increases by {lean}`a`
+({forward}`TauCeti.Floer.SphericalCapClass.productClass_pantsGlue_insertSphere`). -/
 def insertSphere (a : Additive (π_ 2 X x)) (p : (⟨γ₁⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₂⟩) :
     (⟨γ₁⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₂⟩ :=
   HSpace.loopHmul (fundamentalGroupLoopSpaceMulEquiv.symm (-a).toMul).asHom p
@@ -130,25 +140,26 @@ theorem comp_insertSphere (a : Additive (π_ 2 X x))
 
 namespace RawCap
 
-/-- **On a cap, gluing a sphere is recapping.** Gluing a sphere `a` to a raw cap, a homotopy of
-loops from `γ` to the constant loop, is recapping it by `-a`: the recapping `a +ᵥ D` glues `a` with
-the orientation of the cap, opposite to that of the Floer surface. -/
+/-- *On a cap, gluing a sphere is recapping.* Gluing a sphere {lean}`a` to a raw cap, a homotopy of
+loops from {lean}`γ` to the constant loop, is recapping it by $`-a`: the recapping {lean}`a +ᵥ D`
+glues {lean}`a` with the orientation of the cap, opposite to that of the Floer surface. -/
 @[simp]
 theorem insertSphere_eq_vadd (a : Additive (π_ 2 X x)) (D : RawCap γ) :
     insertSphere a D = -a +ᵥ D := by
   rw [insertSphere_def, HSpace.loopHmul_eq_comp_loop, vadd_def]
 
-/-- **A sphere glued to a cylinder recaps the glued cap.** Gluing a cap of `γ₂` to a homotopy of
-loops from `γ₁` to `γ₂` with a sphere `a` glued to it gives the glued cap, recapped by `-a`. -/
+/-- *A sphere glued to a cylinder recaps the glued cap.* Gluing a cap of {lean}`γ₂` to a homotopy of
+loops from {lean}`γ₁` to {lean}`γ₂` with a sphere {lean}`a` glued to it gives the glued cap,
+recapped by $`-a`. -/
 @[simp]
 theorem insertSphere_comp_eq_vadd (a : Additive (π_ 2 X x))
     (p : (⟨γ₁⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₂⟩) (D : RawCap γ₂) :
     (insertSphere a p ≫ D : RawCap γ₁) = -a +ᵥ (p ≫ D) := by
   rw [← insertSphere_comp, insertSphere_eq_vadd]
 
-/-- **A sphere glued to a pair of pants recaps the glued cap.** Gluing caps of the inputs to a
-pair of pants with a sphere `a` glued to it gives the glued cap of the output, recapped by
-`-a`. -/
+/-- *A sphere glued to a pair of pants recaps the glued cap.* Gluing caps of the inputs to a
+pair of pants with a sphere {lean}`a` glued to it gives the glued cap of the output, recapped by
+$`-a`. -/
 @[simp]
 theorem pantsGlue_insertSphere (a : Additive (π_ 2 X x))
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (D₁ : RawCap γ₁)
@@ -171,7 +182,7 @@ namespace SphericalCapClass
 
 variable {γ₀ γ₁ γ₂ : Ω X x}
 
-/-- **A sphere glued to a cylinder recaps the glued cap class** by minus the class of the sphere
+/-- *A sphere glued to a cylinder recaps the glued cap class* by minus the class of the sphere
 in the spherical period group. -/
 @[simp]
 theorem glue_insertSphere (a : Additive (π_ 2 X x))
@@ -181,7 +192,7 @@ theorem glue_insertSphere (a : Additive (π_ 2 X x))
   | h D =>
     rw [glue_mk, glue_mk, ← map_neg, ofHomotopyGroup_vadd_mk, RawCap.insertSphere_comp_eq_vadd]
 
-/-- **A sphere glued to a pair of pants recaps the glued cap class** by minus the class of the
+/-- *A sphere glued to a pair of pants recaps the glued cap class* by minus the class of the
 sphere in the spherical period group. -/
 @[simp]
 theorem pantsGlue_insertSphere (a : Additive (π_ 2 X x))
@@ -195,10 +206,11 @@ theorem pantsGlue_insertSphere (a : Additive (π_ 2 X x))
     rw [pantsGlue_mk, pantsGlue_mk, ← map_neg, ofHomotopyGroup_vadd_mk,
       RawCap.pantsGlue_insertSphere]
 
-/-- **Classes split off with sphere bubbles.** The product class `q₀ -ᵥ pantsGlue P q₁ q₂` of a
-pair of pants `P : γ₀ ⟶ γ₁ ⬝ γ₂` relative to cap classes `q₁`, `q₂` of its inputs and `q₀` of its
-output, the class `A = D₀ + u - D₁ - D₂` of the pair of pants, increases by the class of a sphere
-`a` glued to `P` in the spherical period group. -/
+/-- *Classes split off with sphere bubbles.* The product class {lean}`q₀ -ᵥ pantsGlue P q₁ q₂` of a
+pair of pants $`P : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` relative to cap classes
+{lean}`q₁`, {lean}`q₂` of its inputs and {lean}`q₀` of its output, the class
+$`A = D_0 + u - D_1 - D_2` of the pair of pants, increases by the class of a sphere {lean}`a` glued
+to {lean}`P` in the spherical period group. -/
 @[simp]
 theorem productClass_pantsGlue_insertSphere [Nonempty (RawCap γ₀)] (a : Additive (π_ 2 X x))
     (P : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁.trans γ₂⟩) (q₁ : SphericalCapClass ω c γ₁)

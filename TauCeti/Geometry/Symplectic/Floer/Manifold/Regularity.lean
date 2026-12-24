@@ -8,54 +8,59 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap
 import TauCeti.LinearAlgebra.Complex.LinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic regularity of Floer solutions in a manifold
 
-Let `u : ℝ × ℝ → M` be a map into a manifold `M` with a two-form `ω` that solves the Floer
-equation `(du - X_K)^{0,1} = 0` on an open set `U` of the domain, for a perturbation
-`K = K_s ds + K_t dt` and domain-dependent almost complex structures `J(z, x)` on the tangent spaces
-of `M`. This file proves that a solution of class `C¹` is as regular as the data: if, read in the
-chart at every point of `M`, the structures and the Hamiltonian vector fields of `K_s` and `K_t`
-are of class `C^ℓ` over `U`, then `u` is of class `C^ℓ` on `U`, and smooth when the data are
-(`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`). In particular a `C¹`
-map that is `J₀`-holomorphic for a smooth almost complex structure `J₀` is smooth
-(`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero`).
+Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a map into a manifold $`M` with a two-form
+$`\omega` that solves the Floer equation $`(du - X_K)^{0,1} = 0` on an open set $`U` of the domain,
+for a perturbation $`K = K_s ds + K_t dt` and domain-dependent almost complex structures $`J(z, x)`
+on the tangent spaces of $`M`. This file proves that a solution of class $`C^1` is as regular as the
+data: if, read in the chart at every point of $`M`, the structures and the Hamiltonian vector fields
+of $`K_s` and $`K_t` are of class $`C^{\mathcal{l}}` over $`U`, then $`u` is of class
+$`C^{\mathcal{l}}` on $`U`, and smooth when the data are
+({forward}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`). In particular
+a $`C^1` map that is $`J_0`-holomorphic for a smooth almost complex structure $`J_0` is smooth
+({forward}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero`).
 
-The compactness theorems for Floer solutions produce limits that are `C¹` solutions of the Floer
+The compactness theorems for Floer solutions produce limits that are $`C^1` solutions of the Floer
 equation off their bubbling points, while the analysis of individual solutions (removal of
-punctures, the mean-value inequality, convergence along cylindrical ends) is stated for `C³`
+punctures, the mean-value inequality, convergence along cylindrical ends) is stated for $`C^3`
 solutions. This regularity theorem is the passage from the former to the latter.
 
-The proof is local. Near a point `z₀ ∈ U`, the coordinate expression `v = extChartAt I α ∘ u` in
-the chart at `α = u z₀` solves the coordinate Floer equation
+The proof is local. Near a point $`z_0 \in U`, the coordinate expression
+$`v = \operatorname{extChartAt}(I, \alpha) \circ u` in the chart at $`\alpha = u z_0` solves the
+coordinate Floer equation
 
-`∂ₜv - X(z, v) (0, 1) = J(z, v) (∂ₛv - X(z, v) (1, 0))`
+$`\partial_t v - X(z, v)(0, 1) = J(z, v)(\partial_s v - X(z, v)(1, 0))`
 
 with the structure and the Hamiltonian one-form read in the chart
-(`TauCeti.SmoothTwoForm.contDiffOn_extChartAt_comp_and_fderiv_stdComplexLineImag_sub`). Since
-`J(z, v)² = -1`, this is the inhomogeneous Cauchy–Riemann equation
-`∂ₛv + J(z, v) ∂ₜv = X(z, v) (1, 0) + J(z, v) X(z, v) (0, 1)`, and interior elliptic
-bootstrapping in the complex coordinate of the domain
-(`TauCeti.contDiffOn_of_cauchyRiemann`) gives the regularity of `v`
-(`TauCeti.Floer.contDiffOn_of_fderiv_stdComplexLineImag_sub`).
+({name}`TauCeti.SmoothTwoForm.contDiffOn_extChartAt_comp_and_fderiv_stdComplexLineImag_sub`). Since
+$`J(z, v)^2 = -1`, this is the inhomogeneous Cauchy–Riemann equation
+$`\partial_s v + J(z, v)\, \partial_t v = X(z, v)(1, 0) + J(z, v)\, X(z, v)(0, 1)`, and interior
+elliptic bootstrapping in the complex coordinate of the domain
+({name}`TauCeti.contDiffOn_of_cauchyRiemann`) gives the regularity of $`v`
+({forward}`TauCeti.Floer.contDiffOn_of_fderiv_stdComplexLineImag_sub`).
 
 ## Main results
 
-* `TauCeti.Floer.contDiffOn_of_fderiv_stdComplexLineImag_sub`: a `C¹` solution of the coordinate
-  Floer equation on an open subset of `ℝ × ℝ`, with values in a finite-dimensional vector space and
-  `C^ℓ` data, is `C^ℓ`.
-* `TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`: a `C¹` solution of
-  the Floer equation in a manifold without boundary, with data that are `C^ℓ` in every chart, is
-  `C^ℓ`.
-* `TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero`: a `C¹`
-  `J₀`-holomorphic map, for a smooth almost complex structure `J₀`, is smooth. Here a
-  `J₀`-holomorphic map is a solution of the Floer equation with zero perturbation, whose perturbed
-  derivative is the derivative (`TauCeti.SmoothTwoForm.perturbedMFDeriv_zero`).
+* {forward}`TauCeti.Floer.contDiffOn_of_fderiv_stdComplexLineImag_sub`: a $`C^1` solution of the
+  coordinate Floer equation on an open subset of $`\mathbb{R} \times \mathbb{R}`, with values in a
+  finite-dimensional vector space and $`C^{\mathcal{l}}` data, is $`C^{\mathcal{l}}`.
+* {forward}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`: a $`C^1`
+  solution of the Floer equation in a manifold without boundary, with data that are
+  $`C^{\mathcal{l}}` in every chart, is $`C^{\mathcal{l}}`.
+* {forward}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero`: a $`C^1`
+  $`J_0`-holomorphic map, for a smooth almost complex structure $`J_0`, is smooth. Here a
+  $`J_0`-holomorphic map is a solution of the Floer equation with zero perturbation, whose perturbed
+  derivative is the derivative ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_zero`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix B.4
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix B.4
   (Theorem B.4.1 and Remark B.4.3, elliptic bootstrapping) and Section 8.1 (the inhomogeneous
   Cauchy–Riemann equation).
 -/
@@ -71,10 +76,13 @@ namespace Floer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Regularity of `C¹` solutions of the coordinate Floer equation.** Let `J(z, x)` and the
-one-form `X(z, x)` be of class `C^ℓ`, `ℓ ≤ ∞`, on an open set `W ⊆ (ℝ × ℝ) × E` containing the graph
-of `v` over an open set `U ⊆ ℝ × ℝ`, with `J(z, v z)² = -1` on `U`. A map `v` of class `C¹` on `U`
-solving `∂ₜv - X(z, v) (0, 1) = J(z, v) (∂ₛv - X(z, v) (1, 0))` on `U` is of class `C^ℓ` on `U`. -/
+/-- *Regularity of $`C^1` solutions of the coordinate Floer equation.* Let $`J(z, x)` and the
+one-form $`X(z, x)` be of class $`C^{\mathcal{l}}`, $`\mathcal{l} \le \infty`, on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times E` containing the graph of {lean}`v` over an
+open set $`U \subseteq \mathbb{R} \times \mathbb{R}`, with $`J(z, v z)^2 = -1` on {lean}`U`. A map
+{lean}`v` of class $`C^1` on {lean}`U` solving
+$`\partial_t v - X(z, v)(0, 1) = J(z, v)(\partial_s v - X(z, v)(1, 0))` on {lean}`U` is of class
+$`C^{\mathcal{l}}` on {lean}`U`. -/
 theorem contDiffOn_of_fderiv_stdComplexLineImag_sub {ℓ : ℕ∞} {U : Set (ℝ × ℝ)}
     {W : Set ((ℝ × ℝ) × E)} {J : (ℝ × ℝ) × E → E →L[ℝ] E} {X : (ℝ × ℝ) × E → ℝ × ℝ →L[ℝ] E}
     {v : ℝ × ℝ → E} (hU : IsOpen U) (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W)
@@ -116,12 +124,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- **Elliptic regularity of Floer solutions in a manifold.** Let `u : ℝ × ℝ → M` be of class
-`C¹` on an open set `U`, with values in a manifold without boundary, and solve the Floer equation
-`(du - X_K)^{0,1} = 0` on `U` for the perturbation `K = K_s ds + K_t dt` and the structures
-`J(z, u)`. If, read in the chart at every point of `M`, the structures `J` and the Hamiltonian
-vector fields of `K_s` and `K_t` are of class `C^ℓ` on `U` times the chart target, then `u` is of
-class `C^ℓ` on `U`; in particular it is smooth when they are smooth. -/
+/-- *Elliptic regularity of Floer solutions in a manifold.* Let
+$`u : \mathbb{R} \times \mathbb{R} \to M` be of class $`C^1` on an open set {lean}`U`, with values
+in a manifold without boundary, and solve the Floer equation $`(du - X_K)^{0,1} = 0` on {lean}`U`
+for the perturbation $`K = K_s ds + K_t dt` and the structures $`J(z, u)`. If, read in the chart at
+every point of {lean}`M`, the structures {lean}`J` and the Hamiltonian vector fields of $`K_s` and
+$`K_t` are of class $`C^{\mathcal{l}}` on {lean}`U` times the chart target, then {lean}`u` is of
+class $`C^{\mathcal{l}}` on {lean}`U`; in particular it is smooth when they are smooth. -/
 theorem contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv (ω : SmoothTwoForm I M)
     {Ks Kt : ℝ × ℝ → M → ℝ} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {ℓ : ℕ∞} {U : Set (ℝ × ℝ)} {u : ℝ × ℝ → M} (hU : IsOpen U)
@@ -158,8 +167,9 @@ theorem contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv (ω : SmoothTwoForm I
   simpa [extChartAt_model_space_eq_id] using hvreg
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- For the zero perturbation the perturbed derivative `du - X_K` is the derivative `du`, so the
-Floer equation with zero perturbation and the structure `J₀` says that `u` is `J₀`-holomorphic. -/
+/-- For the zero perturbation the perturbed derivative $`du - X_K` is the derivative $`du`, so the
+Floer equation with zero perturbation and the structure $`J_0` says that {lean}`u` is
+$`J_0`-holomorphic. -/
 @[simp]
 theorem perturbedMFDeriv_zero (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M) (z : ℝ × ℝ) :
     ω.perturbedMFDeriv (fun _ _ ↦ 0) (fun _ _ ↦ 0) u z = mfderiv 𝓘(ℝ, ℝ × ℝ) I u z :=
@@ -167,11 +177,12 @@ theorem perturbedMFDeriv_zero (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M) (z
   -- the domain and of `M` at `u z` are written.
   ContinuousLinearMap.ext fun v ↦ by simp [perturbedMFDeriv_apply]; rfl
 
-/-- **Elliptic regularity of `J₀`-holomorphic maps in a manifold.** Let `J₀` be a smooth almost
-complex structure on a manifold `M` without boundary, and let `u : ℝ × ℝ → M` be of class `C¹`
-and `J₀`-holomorphic on an open set `U`, that is, solve the Floer equation on `U` with zero
-perturbation and the structure `J₀`. Then `u` is smooth on `U`. This is the case of
-`contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv` with constant structure and vanishing
+/-- *Elliptic regularity of {lean}`J₀`-holomorphic maps in a manifold.* Let {lean}`J₀` be a smooth
+almost complex structure on a manifold {lean}`M` without boundary, and let
+$`u : \mathbb{R} \times \mathbb{R} \to M` be of class $`C^1` and {lean}`J₀`-holomorphic on an open
+set {lean}`U`, that is, solve the Floer equation on {lean}`U` with zero perturbation and the
+structure {lean}`J₀`. Then {lean}`u` is smooth on {lean}`U`. This is the case of
+{name}`contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv` with constant structure and vanishing
 Hamiltonian vector fields. -/
 theorem contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero (ω : SmoothTwoForm I M)
     (J₀ : SmoothAlmostComplexStructure I M) {U : Set (ℝ × ℝ)} {u : ℝ × ℝ → M} (hU : IsOpen U)

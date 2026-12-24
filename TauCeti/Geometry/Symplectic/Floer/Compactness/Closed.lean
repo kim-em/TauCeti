@@ -10,87 +10,98 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity
 import TauCeti.Analysis.Hofer
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer solutions in a closed manifold off finitely many points
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, and let `u : ℝ × ℝ → M` solve the Floer equation `(du - X_K)^{0,1} = 0` for a
-perturbation `K = K_s ds + K_t dt` and domain-dependent almost complex structures `J(z, x)` tamed by
-`ω`. The compactness theorems of `TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold` and the
-mean-value inequality of `TauCeti.Geometry.Symplectic.Floer.Compactness.MeanValue` hold for
-solutions whose images stay in one chart. This file removes that condition: a sequence of solutions
-of bounded energy, with arbitrary images in `M`, converges off finitely many bubbling points.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, and let $`u : \mathbb{R} \times \mathbb{R} \to M` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` for a perturbation $`K = K_s ds + K_t dt` and domain-dependent almost
+complex structures $`J(z, x)` tamed by $`\omega`. The compactness theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold` and the mean-value inequality of
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.MeanValue` hold for solutions whose images
+stay in one chart. This file removes that condition: a sequence of solutions of bounded energy, with
+arbitrary images in $`M`, converges off finitely many bubbling points.
 
-Sizes in `M` are measured through an injective map `e : M → F` into a normed space, such as the
+Sizes in $`M` are measured through an injective map $`e : M \to F` into a normed space, such as the
 Whitney embedding of a closed manifold
-(`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`), as in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity`. The data are read in the charts
-of `M`, where they are assumed `C²`; for the Hamiltonian vector fields this holds as soon as the
-Hamiltonians are `C³` (`IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`), and then
-the energy density of a `C¹` map for one member of the family is continuous
-(`continuousOn_floerEnergyDensity_of_parametric`). The results are in the namespace
-`TauCeti.SmoothTwoForm`.
+({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean")}`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`),
+as in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity`. The data are read in
+the charts of $`M`, where they are assumed $`C^2`; for the Hamiltonian vector fields this holds as
+soon as the Hamiltonians are $`C^3`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt)}`IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`),
+and then the energy density of a $`C^1` map for one member of the family is continuous
+({forward (full := TauCeti.SmoothTwoForm.continuousOn_floerEnergyDensity_of_parametric)}`continuousOn_floerEnergyDensity_of_parametric`).
+The results are in the namespace {name}`TauCeti.SmoothTwoForm`.
 
-* **The mean-value inequality on a closed manifold.** Since `e` embeds the compact space `M`, a
-  Lebesgue number `l` of a finite cover of `e(M)` by images of chart pieces places every set
-  whose image under `e` has radius less than `l` in one chart piece. So a closed disc
-  `closedBall z₀ r` whose image under `e ∘ u` lies within `l` of `e(u(z₀))` satisfies the
-  mean-value inequality in a chart, with constants uniform over the finite cover:
-  `r² ρ(z₀) ≤ C (r² + ∫_{B_r(z₀)} ρ)` once `r² + ∫_{B_r(z₀)} ρ` is small, for the Floer energy
-  density `ρ = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})`
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`).
-* **Energy concentration at blow-up points.** If the densities `ρᵢ` of solutions `uᵢ` blow up at
-  points `zᵢ → z₀`, every disc about `z₀` eventually carries energy at least a fixed `δ > 0`
-  (`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`).
-  Hofer's lemma (`TauCeti.exists_tendsto_hofer`) applied to `√ρᵢ` gives centres `cᵢ → z₀` with
-  `ρᵢ ≤ 4 Nᵢ²` on discs of radii `sᵢ`, where `Nᵢ² = ρᵢ(cᵢ) → ∞` and `sᵢ Nᵢ → ∞`. On the disc of
-  radius `rᵢ = σ / Nᵢ` about `cᵢ` the derivative of `e ∘ uᵢ` is then of order `Nᵢ`
-  (`IsNondegenerate.norm_fderiv_comp_le`), so for a small fixed `σ` its image under `e ∘ uᵢ` has
-  radius less than `l`. The mean-value inequality on that disc reads
-  `σ² = rᵢ² ρᵢ(cᵢ) ≤ C (rᵢ² + ∫_{B_{rᵢ}(cᵢ)} ρᵢ)`. Since `rᵢ → 0`, the energy of the disc, and
-  hence of every disc about `z₀`, is eventually at least a threshold `δ` small compared with
-  `σ² / C`.
-* **Small energy on a small disc, small scaled energy density.** For every `η > 0` there is
-  `δ > 0` such that a solution on a closed disc `closedBall z₀ s` with `s² + ∫_{B_s(z₀)} ρ < δ` has
-  `s² ρ(z₀) < η`, whatever the image of the disc
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt`).
-  Hofer's lemma (`TauCeti.hofer_of_continuousOn_closedBall`) and the disc estimate above first give
-  `s √ρ < 8 σ` on `closedBall z₀ (s / 2)` for a fixed `σ`. Then `e ∘ u` is Lipschitz with constant
-  of order `1 / s` there, so a disc of radius proportional to `s` about `z₀` has image of radius
-  less than `l`, and the mean-value inequality on it gives the bound. This is the form in which
-  small energy enters the analysis of the necks between a bubble and its attachment point.
-* **Compactness off finitely many points.** A sequence of solutions on an open set `Ω` with Floer
-  energy at most `E₀` has a subsequence converging off a finite set `Z ⊆ Ω` of bubbling points with
-  `#Z * δ ≤ E₀`: energy at least `δ` concentrates at every point of `Z`, the energy densities are
-  bounded on compact subsets of `Ω \ Z`, and the solutions converge there to a continuous map,
-  locally uniformly after applying `e` and pointwise in `M`
-  (`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
-  The counting argument is `TauCeti.exists_strictMono_finset_forall_le_of_concentration`, and the
-  convergence where the densities are bounded is
-  `IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp`.
+* *The mean-value inequality on a closed manifold.* Since $`e` embeds the compact space $`M`, a
+  Lebesgue number $`l` of a finite cover of $`e(M)` by images of chart pieces places every set whose
+  image under $`e` has radius less than $`l` in one chart piece. So a closed disc
+  $`\operatorname{closedBall}(z_0, r)` whose image under $`e \circ u` lies within $`l` of
+  $`e(u(z_0))` satisfies the mean-value inequality in a chart, with constants uniform over the
+  finite cover: $`r^2 \rho(z_0) \le C (r^2 + \int_{B_r(z_0)} \rho)` once
+  $`r^2 + \int_{B_r(z_0)} \rho` is small, for the Floer energy density
+  $`\rho = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`).
+* *Energy concentration at blow-up points.* If the densities $`\rho_i` of solutions $`u_i` blow up
+  at points $`z_i \to z_0`, every disc about $`z_0` eventually carries energy at least a fixed
+  $`\delta > 0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball)}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`).
+  Hofer's lemma ({name}`TauCeti.exists_tendsto_hofer`) applied to $`\sqrt{\rho}_i` gives centres
+  $`c_i \to z_0` with $`\rho_i \le 4 N_i^2` on discs of radii $`s_i`, where
+  $`N_i^2 = \rho_i(c_i) \to \infty` and $`s_i N_i \to \infty`. On the disc of radius
+  $`r_i = \sigma / N_i` about $`c_i` the derivative of $`e \circ u_i` is then of order $`N_i`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le)}`IsNondegenerate.norm_fderiv_comp_le`),
+  so for a small fixed $`\sigma` its image under $`e \circ u_i` has radius less than $`l`. The
+  mean-value inequality on that disc reads
+  $`\sigma^2 = r_i^2 \rho_i(c_i) \le C (r_i^2 + \int_{B_{r_i}(c_i)} \rho_i)`. Since $`r_i \to 0`,
+  the energy of the disc, and hence of every disc about $`z_0`, is eventually at least a threshold
+  $`\delta` small compared with $`\sigma^2 / C`.
+* *Small energy on a small disc, small scaled energy density.* For every $`\eta > 0` there is
+  $`\delta > 0` such that a solution on a closed disc $`\operatorname{closedBall}(z_0, s)` with
+  $`s^2 + \int_{B_s(z_0)} \rho < \delta` has $`s^2 \rho(z_0) < \eta`, whatever the image of the disc
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt`).
+  Hofer's lemma ({name}`TauCeti.hofer_of_continuousOn_closedBall`) and the disc estimate above first
+  give $`s \sqrt{\rho} < 8 \sigma` on $`\operatorname{closedBall}(z_0, s / 2)` for a fixed
+  $`\sigma`. Then $`e \circ u` is Lipschitz with constant of order $`1 / s` there, so a disc of
+  radius proportional to $`s` about $`z_0` has image of radius less than $`l`, and the mean-value
+  inequality on it gives the bound. This is the form in which small energy enters the analysis of
+  the necks between a bubble and its attachment point.
+* *Compactness off finitely many points.* A sequence of solutions on an open set $`\Omega` with
+  Floer energy at most $`E_0` has a subsequence converging off a finite set $`Z \subseteq \Omega` of
+  bubbling points with $`\#Z \cdot \delta \le E_0`: energy at least $`\delta` concentrates at every
+  point of $`Z`, the energy densities are bounded on compact subsets of $`\Omega \setminus Z`, and
+  the solutions converge there to a continuous map, locally uniformly after applying $`e` and
+  pointwise in $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
+  The counting argument is {name}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`, and
+  the convergence where the densities are bounded is
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp)}`IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp`.
 
-**Compact parameter windows.** All of this holds uniformly over a compact window `C` of
-parameters `p` in a finite-dimensional normed space `P`, for data `J_p`, `K_{s,p}`, `K_{t,p}` that
-are jointly `C²` in the parameter, the domain point and the chart coordinate: one threshold `δ`
-serves every parameter of `C`, and the subsequence can be chosen so that its parameters converge
-in `C`
-(`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
+*Compact parameter windows.* All of this holds uniformly over a compact window $`C` of parameters
+$`p` in a finite-dimensional normed space $`P`, for data $`J_p`, $`K_{s,p}`, $`K_{t,p}` that are
+jointly $`C^2` in the parameter, the domain point and the chart coordinate: one threshold $`\delta`
+serves every parameter of $`C`, and the subsequence can be chosen so that its parameters converge in
+$`C`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
 The constants of the mean-value inequality in each chart are uniform over the window
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric`), and
-the convergence where the densities are bounded already allows the data to vary along the sequence.
-This is the compactness off finitely many points, over a compact domain window, that families of
-Floer data over a finite-dimensional parameter space, such as continuation homotopies, need; the
-breaking and the bubbles at `Z` that their boundary counts also require are not treated. A single
-datum is the constant family over a one-point window
-(`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric`),
+and the convergence where the densities are bounded already allows the data to vary along the
+sequence. This is the compactness off finitely many points, over a compact domain window, that
+families of Floer data over a finite-dimensional parameter space, such as continuation homotopies,
+need; the breaking and the bubbles at $`Z` that their boundary counts also require are not treated.
+A single datum is the constant family over a one-point window
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`).
 
-The bubbles at the points of `Z`, the regularity of the limit and breaking along cylindrical ends
+The bubbles at the points of $`Z`, the regularity of the limit and breaking along cylindrical ends
 are not treated.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.3
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.3
   (the mean-value inequality), Section 4.6 (bubbling off finitely many points) and Section 8.1
   (inhomogeneous equations).
 -/
@@ -111,9 +122,9 @@ variable {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I (⊤ : ℕ∞) M] [TopologicalSpace P] {ω : SmoothTwoForm I M}
   {Ks Kt : P → ℝ × ℝ → M → ℝ}
 
-/-- The Floer energy density of a `C¹` map for one member `K_p` of a family is continuous on an
-open set `Ω` with `{p} × Ω ⊆ W`, where the Hamiltonian vector fields of the family, read in every
-chart, are jointly continuous in the parameter and chart coordinate. -/
+/-- The Floer energy density of a $`C^1` map for one member $`K_p` of a family is continuous on an
+open set {lean}`Ω` with {lean}`{p} ×ˢ Ω ⊆ W`, where the Hamiltonian vector fields of the family,
+read in every chart, are jointly continuous in the parameter and chart coordinate. -/
 theorem continuousOn_floerEnergyDensity_of_parametric {W : Set (P × (ℝ × ℝ))}
     {Ω : Set (ℝ × ℝ)} {p : P} {u : ℝ × ℝ → M}
     (hXs : ∀ α, ContinuousOn (ω.hamiltonianVectorFieldInChartAt α (uncurry Ks))
@@ -128,10 +139,11 @@ theorem continuousOn_floerEnergyDensity_of_parametric {W : Set (P × (ℝ × ℝ
     (fun α ↦ continuousOn_hamiltonianVectorFieldInChartAt_of_uncurry (hXt α)
       fun y hy ↦ ⟨hpΩ y.1 hy.1, hy.2⟩)
 
-/-- The energy density `ε² ρ(z + ε v)` of the rescaling `v ↦ u(z + ε v)` of a `C¹` map `u` on an
-open set `Ω`, for one member `K_p` of a family as in
-`continuousOn_floerEnergyDensity_of_parametric`, is continuous on every set `s` whose rescaled
-image `z + ε • s` lies in `Ω` and in the open slice `{y | (p, y) ∈ W}`. -/
+/-- The energy density $`\varepsilon^2 \rho(z + \varepsilon v)` of the rescaling
+$`v \mapsto u(z + \varepsilon v)` of a $`C^1` map {lean}`u` on an open set {lean}`Ω`, for one member
+$`K_p` of a family as in {name}`continuousOn_floerEnergyDensity_of_parametric`, is continuous on
+every set {lean}`s` whose rescaled image $`z + \varepsilon \cdot s` lies in {lean}`Ω` and in the
+open slice {lean}`{y | (p, y) ∈ W}`. -/
 theorem continuousOn_floerEnergyDensity_rescale_of_parametric {W : Set (P × (ℝ × ℝ))}
     {Ω s : Set (ℝ × ℝ)} {p : P} {u : ℝ × ℝ → M} {z : ℝ × ℝ} {ε : ℝ}
     (hXs : ∀ α, ContinuousOn (ω.hamiltonianVectorFieldInChartAt α (uncurry Ks))
@@ -156,12 +168,12 @@ variable {E H M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
   {ω : SmoothTwoForm I M} {Ks Kt : P → ℝ × ℝ → M → ℝ}
   {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- A finite atlas adapted to the mean-value inequality over a compact parameter window: there
-are `l > 0` and constants `δ`, `C` such that for every `x` the points whose images under `e` are
-within `l` of `e x` lie in the source of one chart, with coordinates in a compact set `K` on which
-the mean-value inequality in the chart
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric`) holds
-with these constants for every parameter of the window. -/
+/-- A finite atlas adapted to the mean-value inequality over a compact parameter window: there are
+$`l > 0` and constants $`\delta`, {lean}`C` such that for every $`x` the points whose images under
+{lean}`e` are within $`l` of $`e(x)` lie in the source of one chart, with coordinates in a compact
+set $`K` on which the mean-value inequality in the chart
+({name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric`)
+holds with these constants for every parameter of the window. -/
 private theorem IsNondegenerate.exists_pos_forall_exists_chart_mean_value
     (hω : ω.IsNondegenerate) {X : Type*} [MetricSpace X] {e : M → X} (he : Continuous e)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -232,25 +244,28 @@ private theorem IsNondegenerate.exists_pos_forall_exists_chart_mean_value
     _ ≤ (∑ α ∈ t, C' α) * (r ^ 2 + ∫ y in ball z₀ r, ω.floerEnergyDensity (Ks p) (Kt p) u y) :=
         mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun α _ ↦ hC' α) hαt) hI0
 
-/-- **The mean-value inequality for Floer solutions in a closed manifold, over a compact parameter
-window.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`. Let the
-structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}` depend on a
-parameter `p` of a finite-dimensional normed space `P`, and, read in the chart at every point `α`,
-be jointly `C²` on `W × (extChartAt I α).target` for an open set `W ⊆ P × (ℝ × ℝ)` containing
-`C × D`, for a compact window `C` of parameters and a compact window `D` of the domain, with
-`J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ D`. Let `e : M → X` be a continuous injective map into
-a metric space, such as an embedding into a Euclidean space. There are `l > 0`, a threshold `δ > 0`
-and a constant `C'`, the same for every parameter `p ∈ C`, with the following property. Let `u` be
-`C³` on an open set `Ω` containing the closed ball `closedBall z₀ r ⊆ D` of `ℝ × ℝ` and solve the
-Floer equation `(du - X_{K_p})^{0,1} = 0` for `J_p(z, u)` on the open ball, and let `e(u(y))` lie
-within `l` of `e(u(z₀))` for `y ∈ closedBall z₀ r`. If the Floer energy density
-`ρ = ω(∂ₛu - X_{K_{s,p}}, ∂ₜu - X_{K_{t,p}})` of `u` is integrable on the open ball `B_r(z₀)` and
-`r² + ∫_{B_r(z₀)} ρ < δ`, then
+/-- *The mean-value inequality for Floer solutions in a closed manifold, over a compact parameter
+window.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`. Let
+the structures $`J_p(z, x)` and the Hamiltonian vector fields of $`K_{s,p}` and $`K_{t,p}` depend on
+a parameter $`p` of a finite-dimensional normed space {lean}`P`, and, read in the chart at every
+point $`\alpha`, be jointly $`C^2` on $`W` times the target of the extended chart {name}`extChartAt`
+of {lean}`I` at $`\alpha` for an open set $`W \subseteq P \times (\mathbb{R} \times \mathbb{R})`
+containing $`C \times D`, for a compact window {lean}`C` of parameters and a compact window
+{lean}`D` of the domain, with $`J_p(z, x)` tamed by {lean}`ω` for $`p \in C` and $`z \in D`. Let
+$`e : M \to X` be a continuous injective map into a metric space, such as an embedding into a
+Euclidean space. There are $`l > 0`, a threshold $`\delta > 0` and a constant $`C'`, the same for
+every parameter $`p \in C`, with the following property. Let $`u` be $`C^3` on an open set $`\Omega`
+containing the closed ball $`\operatorname{closedBall}(z_0, r) \subseteq D` of
+$`\mathbb{R} \times \mathbb{R}` and solve the Floer equation $`(du - X_{K_p})^{0,1} = 0` for
+$`J_p(z, u)` on the open ball, and let $`e(u(y))` lie within $`l` of $`e(u(z_0))` for
+$`y \in \operatorname{closedBall}(z_0, r)`. If the Floer energy density
+$`\rho = \omega(\partial_s u - X_{K_{s,p}}, \partial_t u - X_{K_{t,p}})` of $`u` is integrable on
+the open ball $`B_r(z_0)` and $`r^2 + \int_{B_r(z_0)} \rho < \delta`, then
 
-`r² ρ(z₀) ≤ C' (r² + ∫_{B_r(z₀)} ρ)`.
+$`r^2 \rho(z_0) \le C' (r^2 + \int_{B_r(z_0)} \rho)`.
 
-Balls of `ℝ × ℝ` are squares for its sup norm. For a single datum, take a one-point parameter
-space. -/
+Balls of $`\mathbb{R} \times \mathbb{R}` are squares for its sup norm. For a single datum, take a
+one-point parameter space. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt
     (hω : ω.IsNondegenerate) {X : Type*} [MetricSpace X] {e : M → X} (he : Continuous e)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -295,9 +310,9 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_l
     (hu.mono (ball_subset_closedBall.trans hrΩ)) hcont hfl
     (fun y hy ↦ huK (ball_subset_closedBall hy)) hint hE
 
-/-- The arithmetic of the radius `σ / N`, for `σ = l / (2 (2 √(4 / c) + 1))`: the Lipschitz
-constant `2 (√(4 N² / c) + B)` of `e ∘ u` on a disc where the density is at most `4 N²`, times the
-radius, is less than `l` once `2 B ≤ N`. -/
+/-- The arithmetic of the radius $`\sigma / N`, for $`\sigma = l / (2 (2 \sqrt{4 / c} + 1))`: the
+Lipschitz constant $`2 (\sqrt{4 N^2 / c} + B)` of $`e \circ u` on a disc where the density is at
+most $`4 N^2`, times the radius, is less than {lean}`l` once $`2 B \le N`. -/
 private theorem two_mul_sqrt_add_mul_div_lt {c N B l : ℝ} (hc : 0 < c) (hN : 0 < N)
     (hBN : 2 * B ≤ N) (hl : 0 < l) :
     2 * (√(4 * N ^ 2 / c) + B) * (l / (2 * (2 * √(4 / c) + 1)) / N) < l := by
@@ -316,14 +331,16 @@ private theorem two_mul_sqrt_add_mul_div_lt {c N B l : ℝ} (hc : 0 < c) (hN : 0
   rw [hsq]
   nlinarith
 
-/-- **The mean-value inequality at the scale of Hofer's lemma.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`, there are
-`σ > 0`, `δ > 0` and `C' ≥ 0` with the following property, for every parameter `p ∈ C`. Let `u` be
-a solution on an open set `Ω ⊆ D` containing the closed disc of radius `σ / N` about `z₀`, with
-`N > 0` and `2 B ≤ N`, on which `√ρ ≤ 2 N`. If `(σ / N)² + ∫_{B_{σ/N}(z₀)} ρ < δ`, then
-`(σ / N)² ρ(z₀) ≤ C' ((σ / N)² + ∫_{B_{σ/N}(z₀)} ρ)`. On such a disc `e ∘ u` is Lipschitz with
-constant of order `N`, so the image of the disc lies within the Lebesgue number of the mean-value
-inequality `IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`. -/
+/-- *The mean-value inequality at the scale of Hofer's lemma.* Under the hypotheses of
+{forward}`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`, there are
+$`\sigma > 0`, $`\delta > 0` and $`C' \ge 0` with the following property, for every parameter
+$`p \in C`. Let $`u` be a solution on an open set $`\Omega \subseteq D` containing the closed disc
+of radius $`\sigma / N` about $`z_0`, with $`N > 0` and $`2 B \le N`, on which
+$`\sqrt{\rho} \le 2 N`. If $`(\sigma / N)^2 + \int_{B_{\sigma/N}(z_0)} \rho < \delta`, then
+$`(\sigma / N)^2 \rho(z_0) \le C' ((\sigma / N)^2 + \int_{B_{\sigma/N}(z_0)} \rho)`. On such a disc
+$`e \circ u` is Lipschitz with constant of order $`N`, so the image of the disc lies within the
+Lebesgue number of the mean-value inequality
+{name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`. -/
 private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_sqrt_le
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -379,17 +396,18 @@ private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_o
   exact hmv hp hΩ hr0.le hrΩ (hrΩ.trans hΩD) hu
     (fun y hy ↦ hfl y (hrΩ (ball_subset_closedBall hy))) hdist hint hE
 
-/-- **Energy on the discs of Hofer's lemma, over a compact parameter window.** Under the hypotheses
-of the mean-value inequality on a closed manifold
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`), with the
-structures uniformly tame with respect to a differentiable injective `e : M → F`,
-`c ‖d e v‖² ≤ ω(v, J_p v)`, and the pushforwards of the Hamiltonian vector fields at most `B`,
-there are `σ > 0`, `δ > 0` and `κ > 0` with the following property, for every parameter `p ∈ C`.
-Let `N = √ρ(z₀)` for the Floer energy density `ρ` of a solution `u` for `K_p` and `J_p`, with
-`N > 0` and `2 B ≤ N`, and let `√ρ ≤ 2 N` on the closed disc of radius `σ / N` about `z₀`. If the
-radius is small, `(σ / N)² < κ`, then every measurable set `T ⊆ Ω` containing the disc carries
-energy `∫_T ρ ≥ δ`. The discs are those produced by Hofer's lemma
-(`TauCeti.hofer_of_continuousOn_closedBall`) applied to `√ρ`. -/
+/-- *Energy on the discs of Hofer's lemma, over a compact parameter window.* Under the hypotheses of
+the mean-value inequality on a closed manifold
+({name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`), with the
+structures uniformly tame with respect to a differentiable injective $`e : M \to F`,
+$`c \|d e (v)\|^2 \le \omega(v, J_p v)`, and the pushforwards of the Hamiltonian vector fields at
+most {lean}`B`, there are $`\sigma > 0`, $`\delta > 0` and $`\kappa > 0` with the following
+property, for every parameter $`p \in C`. Let $`N = \sqrt{\rho}(z_0)` for the Floer energy density
+$`\rho` of a solution $`u` for $`K_p` and $`J_p`, with $`N > 0` and $`2 B \le N`, and let
+$`\sqrt{\rho} \le 2 N` on the closed disc of radius $`\sigma / N` about $`z_0`. If the radius is
+small, $`(\sigma / N)^2 < \kappa`, then every measurable set $`T \subseteq \Omega` containing the
+disc carries energy $`\int_T \rho \ge \delta`. The discs are those produced by Hofer's lemma
+({name}`TauCeti.hofer_of_continuousOn_closedBall`) applied to $`\sqrt{\rho}`. -/
 theorem IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -444,24 +462,27 @@ theorem IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_s
   nlinarith [mul_le_mul_of_nonneg_left hI hC', sq_nonneg (σ / N), pow_pos hσ 2,
     setIntegral_nonneg (μ := volume) hT fun y hy ↦ hρ0 (hTΩ hy)]
 
-/-- **Energy concentrates where Floer solutions in a closed manifold blow up, uniformly over a
-compact parameter window.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold
-`M`. Let the structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}`
-depend on a parameter `p` of a finite-dimensional normed space `P`, and, read in the chart at every
-point `α`, be jointly `C²` on `W × (extChartAt I α).target` for an open set `W ⊆ P × (ℝ × ℝ)`
-containing `C × D`, for a compact window `C` of parameters and a compact window `D` of the domain,
-with `J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ D`. Let `e : M → F` be an injective
-differentiable map into a normed space, such as the Whitney embedding, with the structures
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_p v)` with `c > 0`, and the
-pushforwards `d e (X_{K_{s,p}})`, `d e (X_{K_{t,p}})` at most `B`. There is a threshold `δ > 0` with
-the following property. Let `uᵢ` be `C³` solutions of the Floer equation
-`(du - X_{K_{pᵢ}})^{0,1} = 0` for `J_{pᵢ}(z, u)` on an open set `Ω ⊆ D`, for parameters `pᵢ ∈ C`,
-with integrable Floer energy densities `ρᵢ`, and let `ρᵢ(zᵢ) → ∞` along points `zᵢ → z₀ ∈ Ω`.
-Then for every `ε > 0`, eventually `∫_{B_ε(z₀) ∩ Ω} ρᵢ ≥ δ`. For a single datum, take a one-point
-parameter space.
+/-- *Energy concentrates where Floer solutions in a closed manifold blow up, uniformly over a
+compact parameter window.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless
+manifold {lean}`M`. Let the structures $`J_p(z, x)` and the Hamiltonian vector fields of $`K_{s,p}`
+and $`K_{t,p}` depend on a parameter $`p` of a finite-dimensional normed space {lean}`P`, and, read
+in the chart at every point $`\alpha`, be jointly $`C^2` on $`W` times the target of the extended
+chart {name}`extChartAt` of {lean}`I` at $`\alpha` for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})` containing $`C \times D`, for a compact
+window {lean}`C` of parameters and a compact window {lean}`D` of the domain, with $`J_p(z, x)` tamed
+by {lean}`ω` for $`p \in C` and $`z \in D`. Let $`e : M \to F` be an injective differentiable map
+into a normed space, such as the Whitney embedding, with the structures uniformly tame with respect
+to {lean}`e`, $`c \|d e (v)\|^2 \le \omega(v, J_p v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_{s,p}})`, $`d e (X_{K_{t,p}})` at most {lean}`B`. There is a threshold $`\delta > 0`
+with the following property. Let $`u_i` be $`C^3` solutions of the Floer equation
+$`(du - X_{K_{p_i}})^{0,1} = 0` for $`J_{p_i}(z, u)` on an open set $`\Omega \subseteq D`, for
+parameters $`p_i \in C`, with integrable Floer energy densities $`\rho_i`, and let
+$`\rho_i(z_i) \to \infty` along points $`z_i \to z_0 \in \Omega`. Then for every $`\varepsilon > 0`,
+eventually $`\int_{B_{\varepsilon}(z_0) \cap \Omega} \rho_i \ge \delta`. For a single datum, take a
+one-point parameter space.
 
 This is the energy concentration hypothesis of the counting lemma
-`TauCeti.exists_strictMono_finset_forall_le_of_concentration`. -/
+{name}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -536,10 +557,10 @@ theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyD
         ((div_le_iff₀ hN0).2 (by simpa [mul_comm] using hsi)))) hr2).not_gt hSi
   exact hfalse.exists.elim fun _ h ↦ h
 
-/-- If `s² < (σ / (|B| + 1))²` with `s, σ > 0`, then `2 B ≤ 4 σ / s`. This is the radius condition
-under which the bound `2 B ≤ N` of
-`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le` holds for
-`N ≥ 4 σ / s`. -/
+/-- If $`s^2 < (\sigma / (|B| + 1))^2` with $`s, \sigma > 0`, then $`2 B \le 4 \sigma / s`. This is
+the radius condition under which the bound $`2 B \le N` of
+{name}`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le` holds for
+$`N \ge 4 \sigma / s`. -/
 private theorem two_mul_le_four_mul_div_of_sq_lt {s σ B : ℝ} (hs : 0 < s) (hσ : 0 < σ)
     (h : s ^ 2 < (σ / (|B| + 1)) ^ 2) : 2 * B ≤ 4 * σ / s := by
   have hsB : s * (|B| + 1) < σ := (lt_div_iff₀ (by positivity)).1 <|
@@ -547,14 +568,15 @@ private theorem two_mul_le_four_mul_div_of_sq_lt {s σ B : ℝ} (hs : 0 < s) (h�
   rw [le_div_iff₀ hs]
   nlinarith [le_abs_self B, abs_nonneg B, mul_le_mul_of_nonneg_right (le_abs_self B) hs.le]
 
-/-- **Hofer's lemma bounds the scaled energy density on discs of small energy.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`,
-there are `σ > 0` and `δ > 0` with the following property, for every parameter `p ∈ C`. Let `u` be
-a solution on an open set `Ω ⊆ D` containing the closed disc `closedBall z₀ s`, with integrable
-Floer energy density `ρ` on the open disc. If `s² < δ` and `∫_{B_s(z₀)} ρ < δ`, then
-`s √ρ(z₀) < 4 σ`. Otherwise Hofer's lemma for `√ρ` on the disc of radius `3 s / 4` gives a point
-`x'` and a disc of radius `σ / √ρ(x') ≤ s / 4` about it, inside `B_s(z₀)`, on which `√ρ` is at most
-`2 √ρ(x')`; such a disc carries energy at least `δ`. -/
+/-- *Hofer's lemma bounds the scaled energy density on discs of small energy.* Under the hypotheses
+of {name}`IsNondegenerate.exists_pos_forall_le_setIntegral_floerEnergyDensity_of_sqrt_le`, there are
+$`\sigma > 0` and $`\delta > 0` with the following property, for every parameter $`p \in C`. Let
+$`u` be a solution on an open set $`\Omega \subseteq D` containing the closed disc
+$`\operatorname{closedBall}(z_0, s)`, with integrable Floer energy density $`\rho` on the open disc.
+If $`s^2 < \delta` and $`\int_{B_s(z_0)} \rho < \delta`, then $`s \sqrt{\rho}(z_0) < 4 \sigma`.
+Otherwise Hofer's lemma for $`\sqrt{\rho}` on the disc of radius $`3 s / 4` gives a point $`x'` and
+a disc of radius $`\sigma / \sqrt{\rho}(x') \le s / 4` about it, inside $`B_s(z_0)`, on which
+$`\sqrt{\rho}` is at most $`2 \sqrt{\rho}(x')`; such a disc carries energy at least $`\delta`. -/
 private theorem IsNondegenerate.exists_pos_forall_mul_sqrt_floerEnergyDensity_lt
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -618,12 +640,13 @@ private theorem IsNondegenerate.exists_pos_forall_mul_sqrt_floerEnergyDensity_lt
       ((div_le_iff₀ hN0).2 hσN)))) hκ'
   linarith [hE.trans_le ((min_le_left _ _).trans (min_le_left δ κ))]
 
-/-- **Hofer's bound on the disc of half the radius.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_mul_sqrt_floerEnergyDensity_lt`, there are `σ > 0` and `δ > 0`
-such that, for every parameter `p ∈ C`, a solution on an open set `Ω ⊆ D` containing the closed
-disc `closedBall z₀ s`, with integrable Floer energy density `ρ` on the open disc and
-`s² + ∫_{B_s(z₀)} ρ < δ`, has `s √ρ(y) < 8 σ` at every point `y` of `closedBall z₀ (s / 2)`: the
-closed disc of radius `s / 2` about `y` lies in `closedBall z₀ s`. -/
+/-- *Hofer's bound on the disc of half the radius.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_mul_sqrt_floerEnergyDensity_lt`, there are $`\sigma > 0`
+and $`\delta > 0` such that, for every parameter $`p \in C`, a solution on an open set
+$`\Omega \subseteq D` containing the closed disc $`\operatorname{closedBall}(z_0, s)`, with
+integrable Floer energy density $`\rho` on the open disc and $`s^2 + \int_{B_s(z_0)} \rho < \delta`,
+has $`s \sqrt{\rho}(y) < 8 \sigma` at every point $`y` of $`\operatorname{closedBall}(z_0, s / 2)`:
+the closed disc of radius $`s / 2` about $`y` lies in $`\operatorname{closedBall}(z_0, s)`. -/
 private theorem IsNondegenerate.exists_pos_forall_mul_sqrt_floerEnergyDensity_lt_closedBall_half
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -664,8 +687,8 @@ private theorem IsNondegenerate.exists_pos_forall_mul_sqrt_floerEnergyDensity_lt
   linarith
 
 /-- The arithmetic closing the bound on the scaled energy density: from the mean-value inequality
-`(λ s)² ρ ≤ C' X` on the disc of radius `λ s`, with `X ≤ s² + E` and `s² + E < η λ² / (C' + 1)`,
-it follows that `s² ρ < η`. -/
+$`(\lambda s)^2 \rho \le C' X` on the disc of radius $`\lambda s`, with $`X \le s^2 + E` and
+$`s^2 + E < \eta \lambda^2 / (C' + 1)`, it follows that $`s^2 \rho < \eta`. -/
 private theorem sq_mul_lt_of_mul_sq_mul_le {lam s ρ C' X E η : ℝ} (hlam : 0 < lam) (hC' : 0 ≤ C')
     (hE0 : 0 ≤ s ^ 2 + E) (h : (lam * s) ^ 2 * ρ ≤ C' * X) (hX : X ≤ s ^ 2 + E)
     (hsE : s ^ 2 + E < η * lam ^ 2 / (C' + 1)) : s ^ 2 * ρ < η := by
@@ -674,30 +697,33 @@ private theorem sq_mul_lt_of_mul_sq_mul_le {lam s ρ C' X E η : ℝ} (hlam : 0 
     nlinarith [mul_le_mul_of_nonneg_left hX hC']
   exact lt_of_mul_lt_mul_left h₂ (by positivity)
 
-/-- **Small energy on a small disc bounds the scaled energy density of Floer solutions in a closed
-manifold, uniformly over a compact parameter window.** Let `ω` be a nondegenerate two-form on a
-compact boundaryless manifold `M`. Let the structures `J_p(z, x)` and the Hamiltonian vector fields
-of `K_{s,p}` and `K_{t,p}` depend on a parameter `p` of a finite-dimensional normed space `P`, and,
-read in the chart at every point `α`, be jointly `C²` on `W × (extChartAt I α).target` for an open
-set `W ⊆ P × (ℝ × ℝ)` containing `C × D`, for a compact window `C` of parameters and a compact
-window `D` of the domain, with `J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ D`. Let `e : M → F` be
-an injective differentiable map into a normed space, such as the Whitney embedding, with the
-structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_p v)` with `c > 0`, and the
-pushforwards `d e (X_{K_{s,p}})`, `d e (X_{K_{t,p}})` at most `B`.
+/-- *Small energy on a small disc bounds the scaled energy density of Floer solutions in a closed
+manifold, uniformly over a compact parameter window.* Let {lean}`ω` be a nondegenerate two-form on a
+compact boundaryless manifold {lean}`M`. Let the structures $`J_p(z, x)` and the Hamiltonian vector
+fields of $`K_{s,p}` and $`K_{t,p}` depend on a parameter $`p` of a finite-dimensional normed space
+{lean}`P`, and, read in the chart at every point $`\alpha`, be jointly $`C^2` on $`W` times the
+target of the extended chart {name}`extChartAt` of {lean}`I` at $`\alpha` for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})` containing $`C \times D`, for a compact
+window {lean}`C` of parameters and a compact window {lean}`D` of the domain, with $`J_p(z, x)` tamed
+by {lean}`ω` for $`p \in C` and $`z \in D`. Let $`e : M \to F` be an injective differentiable map
+into a normed space, such as the Whitney embedding, with the structures uniformly tame with respect
+to {lean}`e`, $`c \|d e (v)\|^2 \le \omega(v, J_p v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_{s,p}})`, $`d e (X_{K_{t,p}})` at most {lean}`B`.
 
-For every `η > 0` there is `δ > 0` with the following property. Let `u` be a `C³` solution of the
-Floer equation `(du - X_{K_p})^{0,1} = 0` for `J_p(z, u)` on an open set `Ω ⊆ D`, for a parameter
-`p ∈ C`, and let `Ω` contain the closed disc `closedBall z₀ s`, `s ≥ 0`. If
-`s² + ∫_{B_s(z₀)} ρ < δ` for the Floer energy density `ρ = ω(∂ₛu - X_{K_{s,p}}, ∂ₜu - X_{K_{t,p}})`,
-then `s² ρ(z₀) < η`.
+For every $`\eta > 0` there is $`\delta > 0` with the following property. Let $`u` be a $`C^3`
+solution of the Floer equation $`(du - X_{K_p})^{0,1} = 0` for $`J_p(z, u)` on an open set
+$`\Omega \subseteq D`, for a parameter $`p \in C`, and let $`\Omega` contain the closed disc
+$`\operatorname{closedBall}(z_0, s)`, $`s \ge 0`. If $`s^2 + \int_{B_s(z_0)} \rho < \delta` for the
+Floer energy density $`\rho = \omega(\partial_s u - X_{K_{s,p}}, \partial_t u - X_{K_{t,p}})`, then
+$`s^2 \rho(z_0) < \eta`.
 
 No condition is put on the image of the disc, unlike the mean-value inequality
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`. Discs are balls for
-the sup norm of `ℝ × ℝ`. For the unperturbed equation and a fixed structure this is the
-scale-invariant statement
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`; here the
-radius is assumed small as well, as in the mean-value inequality for the perturbed equation, whose
-constant terms do not scale with the disc. -/
+{name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_dist_lt`. Discs are balls
+for the sup norm of $`\mathbb{R} \times \mathbb{R}`. For the unperturbed equation and a fixed
+structure this is the scale-invariant statement
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Puncture")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`;
+here the radius is assumed small as well, as in the mean-value inequality for the perturbed
+equation, whose constant terms do not scale with the disc. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -773,30 +799,33 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add
   exact sq_mul_lt_of_mul_sq_mul_le hlam hC' (add_nonneg (sq_nonneg s) hE0)
     (by rw [← hrl]; exact h) (add_le_add hr2 hIr) (hEδ'.trans_le (min_le_right _ _))
 
-/-- **Gromov–Floer compactness in a closed manifold off finitely many points, over a compact
-parameter window.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`,
-such as a closed symplectic manifold. Let the structures `J_p(z, x)` and the Hamiltonian vector
-fields of `K_{s,p}` and `K_{t,p}` depend on a parameter `p` of a finite-dimensional normed space
-`P`, and, read in the chart at every point `α`, be jointly `C²` on `W × (extChartAt I α).target` for
-an open set `W ⊆ P × (ℝ × ℝ)` containing `C × D`, for a compact window `C` of parameters and a
-compact window `D` of the domain, with `J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ D`. Let
-`e : M → F` be an injective differentiable map into a normed space, such as the Whitney embedding,
-with the structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_p v)` with `c > 0`, and
-the pushforwards `d e (X_{K_{s,p}})`, `d e (X_{K_{t,p}})` at most `B`. There is a threshold `δ > 0`
-with the following property. Let `uₖ` be `C³` solutions of the Floer equation
-`(du - X_{K_{pₖ}})^{0,1} = 0` for `J_{pₖ}(z, u)` on an open set `Ω ⊆ D`, for parameters `pₖ ∈ C`,
-with integrable Floer energy densities `ρₖ` and Floer energy `∫_Ω ρₖ ≤ E₀`. Then there are a
-subsequence `φ`, a limit `p₀ ∈ C` of the parameters `p_{φ n}`, and a finite set `Z ⊆ Ω` of bubbling
-points with `#Z * δ ≤ E₀` such that, along `φ`,
+/-- *Gromov–Floer compactness in a closed manifold off finitely many points, over a compact
+parameter window.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, such as a closed symplectic manifold. Let the structures $`J_p(z, x)` and the Hamiltonian
+vector fields of $`K_{s,p}` and $`K_{t,p}` depend on a parameter $`p` of a finite-dimensional normed
+space {lean}`P`, and, read in the chart at every point $`\alpha`, be jointly $`C^2` on $`W` times
+the target of the extended chart {name}`extChartAt` of {lean}`I` at $`\alpha` for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})` containing $`C \times D`, for a compact
+window {lean}`C` of parameters and a compact window {lean}`D` of the domain, with $`J_p(z, x)` tamed
+by {lean}`ω` for $`p \in C` and $`z \in D`. Let $`e : M \to F` be an injective differentiable map
+into a normed space, such as the Whitney embedding, with the structures uniformly tame with respect
+to {lean}`e`, $`c \|d e (v)\|^2 \le \omega(v, J_p v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_{s,p}})`, $`d e (X_{K_{t,p}})` at most {lean}`B`. There is a threshold $`\delta > 0`
+with the following property. Let $`u_k` be $`C^3` solutions of the Floer equation
+$`(du - X_{K_{p_k}})^{0,1} = 0` for $`J_{p_k}(z, u)` on an open set $`\Omega \subseteq D`, for
+parameters $`p_k \in C`, with integrable Floer energy densities $`\rho_k` and Floer energy
+$`\int_{\Omega} \rho_k \le E_0`. Then there are a subsequence $`\varphi`, a limit $`p_0 \in C` of
+the parameters $`p_{\varphi n}`, and a finite set $`Z \subseteq \Omega` of bubbling points with
+$`\#Z \cdot \delta \le E_0` such that, along $`\varphi`,
 
-* energy at least `δ` concentrates at every point of `Z`: every disc about it eventually carries
-  energy at least `δ`;
-* the energy densities are uniformly bounded on every compact subset of `Ω \ Z`;
-* the solutions converge on `Ω \ Z` to a continuous map `v`, locally uniformly after applying `e`
-  and pointwise in `M`.
+* energy at least $`\delta` concentrates at every point of $`Z`: every disc about it eventually
+  carries energy at least $`\delta`;
+* the energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`;
+* the solutions converge on $`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`.
 
-The threshold `δ` does not depend on the parameters, and no condition is put on the images of the
-solutions. -/
+The threshold $`\delta` does not depend on the parameters, and no condition is put on the images of
+the solutions. -/
 theorem IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -864,29 +893,32 @@ theorem IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp
     fun z hz ε hε ↦ hψ.tendsto_atTop.eventually (hZ z hz ε hε),
     fun L hL hLΩ ↦ (hbd L hL hLΩ).imp fun A hA n ↦ hA (ψ n), v, hv, hconv, hpt⟩
 
-/-- **Gromov–Floer compactness in a closed manifold off finitely many points.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed symplectic
-manifold, and let the structures `J(z, x)` and the Hamiltonian vector fields of `K_s` and `K_t`,
-read in the chart at every point, be `C²` on `U × (extChartAt I α).target` for an open set `U` of
-the domain containing a compact window `D`, with `J(z, x)` tamed by `ω` for `z ∈ D`. Let
-`e : M → F` be an injective differentiable map into a normed space, such as the Whitney embedding,
-with the structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and
-the pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` at most `B`. There is a threshold `δ > 0` with
-the following property. Let `uₖ` be `C³` solutions of the Floer equation `(du - X_K)^{0,1} = 0` on
-an open set `Ω ⊆ D`, with integrable Floer energy densities `ρₖ` and Floer energy
-`∫_Ω ρₖ ≤ E₀`. Then there are a subsequence `φ` and a finite set `Z ⊆ Ω` of bubbling points with
-`#Z * δ ≤ E₀` such that, along `φ`,
+/-- *Gromov–Floer compactness in a closed manifold off finitely many points.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M`, such as a closed symplectic
+manifold, and let the structures $`J(z, x)` and the Hamiltonian vector fields of $`K_s` and $`K_t`,
+read in the chart at every point, be $`C^2` on $`U` times the target of the extended chart
+{name}`extChartAt` of {lean}`I` at $`\alpha` for an open set {lean}`U` of the domain containing a
+compact window {lean}`D`, with $`J(z, x)` tamed by {lean}`ω` for $`z \in D`. Let $`e : M \to F` be
+an injective differentiable map into a normed space, such as the Whitney embedding, with the
+structures uniformly tame with respect to {lean}`e`, $`c \|d e (v)\|^2 \le \omega(v, J v)` with
+$`c > 0`, and the pushforwards $`d e (X_{K_s})`, $`d e (X_{K_t})` at most {lean}`B`. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of the Floer
+equation $`(du - X_K)^{0,1} = 0` on an open set $`\Omega \subseteq D`, with integrable Floer energy
+densities $`\rho_k` and Floer energy $`\int_{\Omega} \rho_k \le E_0`. Then there are a subsequence
+$`\varphi` and a finite set $`Z \subseteq \Omega` of bubbling points with
+$`\#Z \cdot \delta \le E_0` such that, along $`\varphi`,
 
-* energy at least `δ` concentrates at every point of `Z`: every disc about it eventually carries
-  energy at least `δ`;
-* the energy densities are uniformly bounded on every compact subset of `Ω \ Z`;
-* the solutions converge on `Ω \ Z` to a continuous map `v`, locally uniformly after applying `e`
-  and pointwise in `M`.
+* energy at least $`\delta` concentrates at every point of $`Z`: every disc about it eventually
+  carries energy at least $`\delta`;
+* the energy densities are uniformly bounded on every compact subset of $`\Omega \setminus Z`;
+* the solutions converge on $`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`.
 
 Unlike the compactness theorems in one chart
-(`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`), no condition is put on the images of
-the solutions. This is the case of a one-point parameter window of
-`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`. -/
+({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`), no condition is put on the
+images of the solutions. This is the case of a one-point parameter window of
+{name}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`.
+-/
 theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset
     {Ks Kt : ℝ × ℝ → M → ℝ} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)

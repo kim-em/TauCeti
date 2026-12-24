@@ -19,98 +19,107 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Regularity
 import TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness at the point at infinity
 
 A domain of Floer theory such as the three-pole sphere of the pair-of-pants/quantum-product
-comparison is a Riemann sphere `ℂ ∪ {∞}`, and its maps are written in the plane chart `ℂ ≅ ℝ × ℝ`.
-The compactness theorems of `TauCeti.Geometry.Symplectic.Floer.Compactness.Basic` apply on compact
-windows of that chart, so they say nothing about a neighbourhood of `∞`. Near `∞` the data of such
-problems are usually standard: there is no Hamiltonian perturbation and the almost complex
-structure is a fixed `J₀`, so the solutions are `J₀`-holomorphic there. This file proves the
-compactness theorem near `∞` in the chart `w ↦ w⁻¹`.
+comparison is a Riemann sphere $`\mathbb{C} \cup \{\infty\}`, and its maps are written in the plane
+chart $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}`. The compactness theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic` apply on compact windows of that
+chart, so they say nothing about a neighbourhood of $`\infty`. Near $`\infty` the data of such
+problems are usually standard: there is no Hamiltonian perturbation and the almost complex structure
+is a fixed $`J_0`, so the solutions are $`J_0`-holomorphic there. This file proves the compactness
+theorem near $`\infty` in the chart $`w \mapsto w^{-1}`.
 
-Let `u` be `J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates, and let `w`
-be its expression `w(y) = u(y⁻¹)` in the chart at infinity, defined and `C¹` on an open set `Ω` of
-the disc `‖y‖ < T⁻¹` including possibly its centre `0`, which is the point `∞`.
+Let $`u` be $`J_0`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, and
+let $`w` be its expression $`w(y) = u(y^{-1})` in the chart at infinity, defined and $`C^1` on an
+open set $`\Omega` of the disc $`\|y\| < T^{-1}` including possibly its centre $`0`, which is the
+point $`\infty`.
 
-* `w` is `J₀`-holomorphic on all of `Ω`, the point at infinity included
-  (`TauCeti.isComplexLinearMap_fderiv_of_eq_comp_inv`).
-* The symplectic area density of `w` is that of `u` pulled back along the inversion, which is
-  holomorphic and injective. So if the area density of `u` is integrable outside the disc of radius
-  `T`, then that of `w` is integrable on `Ω`, and its integral over `Ω` is at most the area of `u`
-  outside the disc (`TauCeti.SymplecticForm.integrableOn_and_setIntegral_le_of_eq_comp_inv`).
-  Here `J₀` is tamed by the symplectic form, so the area density of `u` is nonnegative there.
-* **Compactness at infinity**
-  (`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_inv`):
-  for a compact `K` there is a threshold `δ > 0` such that every sequence of such maps `uₖ`, with
-  areas outside the disc of radius `T` at most `E` and expressions `wₖ` that are `C³` on `Ω` with
-  values in `K`, has a subsequence along which the `wₖ` converge locally uniformly on `Ω` off a
-  finite set `Z` of bubbling points, with `#Z * δ ≤ E`, and at least `δ` of area concentrating at
-  each point of `Z`.
+* $`w` is $`J_0`-holomorphic on all of $`\Omega`, the point at infinity included
+  ({name}`TauCeti.isComplexLinearMap_fderiv_of_eq_comp_inv`).
+* The symplectic area density of $`w` is that of $`u` pulled back along the inversion, which is
+  holomorphic and injective. So if the area density of $`u` is integrable outside the disc of radius
+  $`T`, then that of $`w` is integrable on $`\Omega`, and its integral over $`\Omega` is at most the
+  area of $`u` outside the disc
+  ({forward}`TauCeti.SymplecticForm.integrableOn_and_setIntegral_le_of_eq_comp_inv`). Here $`J_0` is
+  tamed by the symplectic form, so the area density of $`u` is nonnegative there.
+* *Compactness at infinity*
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_inv`):
+  for a compact $`K` there is a threshold $`\delta > 0` such that every sequence of such maps
+  $`u_k`, with areas outside the disc of radius $`T` at most $`E` and expressions $`w_k` that are
+  $`C^3` on $`\Omega` with values in $`K`, has a subsequence along which the $`w_k` converge locally
+  uniformly on $`\Omega` off a finite set $`Z` of bubbling points, with $`\#Z \cdot \delta \le E`,
+  and at least $`\delta` of area concentrating at each point of $`Z`.
 
-The `C³` regularity of `wₖ` at `0` is the removal of the singularity of `uₖ` at `∞`. When the inner
-product of `V` is the metric `⟪v, w⟫ = ω(v, J₀ w)` of `J₀`, it follows from the hypotheses on
-`uₖ` alone, once `uₖ` takes values in `K` outside the disc of radius `T`: by the removal of the
-singularity at infinity in real coordinates
-(`TauCeti.SymplecticForm.exists_tendsto_cocompact_and_contDiffOn_update_comp_inv`, in
-`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`), each `uₖ` has a limit
-`qₖ ∈ K` at infinity, and `y ↦ uₖ(y⁻¹)`, filled with `qₖ` at `0`, is smooth on the disc of radius
-`T⁻¹`.
+The $`C^3` regularity of $`w_k` at $`0` is the removal of the singularity of $`u_k` at $`\infty`.
+When the inner product of $`V` is the metric $`\langle v, w \rangle = \omega(v, J_0 w)` of $`J_0`,
+it follows from the hypotheses on $`u_k` alone, once $`u_k` takes values in $`K` outside the disc of
+radius $`T`: by the removal of the singularity at infinity in real coordinates
+({name}`TauCeti.SymplecticForm.exists_tendsto_cocompact_and_contDiffOn_update_comp_inv`, in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`), each $`u_k` has a
+limit $`q_k \in K` at infinity, and $`y \mapsto u_k(y^{-1})`, filled with $`q_k` at $`0`, is smooth
+on the disc of radius $`T^{-1}`.
 
-* **Compactness at infinity with the singularity removed**
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_update_inv`, in the namespace
-  `TauCeti.SymplecticForm`): the compactness theorem at infinity for these filled maps, with no
-  hypothesis on the `wₖ`.
+* *Compactness at infinity with the singularity removed*
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_update_inv)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_update_inv`,
+  in the namespace {name}`TauCeti.SymplecticForm`): the compactness theorem at infinity for these
+  filled maps, with no hypothesis on the $`w_k`.
 
-The same holds for maps into a closed manifold `M` with a nondegenerate two-form `ω` and a smooth
-almost complex structure `J₀` tamed by `ω`, in the namespace `TauCeti.SmoothTwoForm`. Holomorphy is
-the Floer equation with zero perturbation, and sizes in `M` are measured through an injective
-differentiable map `e : M → F`, such as the Whitney embedding.
+The same holds for maps into a closed manifold $`M` with a nondegenerate two-form $`\omega` and a
+smooth almost complex structure $`J_0` tamed by $`\omega`, in the namespace
+{name}`TauCeti.SmoothTwoForm`. Holomorphy is the Floer equation with zero perturbation, and sizes in
+$`M` are measured through an injective differentiable map $`e : M \to F`, such as the Whitney
+embedding.
 
-* Holomorphy extends across a single point of a `C¹` map, since both sides of the equation
-  `∂ₜv = J₀(v) ∂ₛv` in the chart at its value there are continuous
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne`). Hence `w` is
-  `J₀`-holomorphic on all of `Ω`, the point at infinity included
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_eq_comp_inv`).
-* The area of `w` over `Ω` is at most the area of `u` outside the disc of radius `T`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv`).
-* **Compactness at infinity in a closed manifold**
-  (`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv`, in
-  the namespace `TauCeti.SmoothTwoForm`): as above, with no condition on where the maps take
-  their values; the maps converge locally uniformly after applying `e`, and pointwise in `M`.
+* Holomorphy extends across a single point of a $`C^1` map, since both sides of the equation
+  $`\partial_t v = J_0(v) \, \partial_s v` in the chart at its value there are continuous
+  ({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne`). Hence
+  $`w` is $`J_0`-holomorphic on all of $`\Omega`, the point at infinity included
+  ({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_eq_comp_inv`).
+* The area of $`w` over $`\Omega` is at most the area of $`u` outside the disc of radius $`T`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv`).
+* *Compactness at infinity in a closed manifold*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`): as above, with no condition on where the maps
+  take their values; the maps converge locally uniformly after applying $`e`, and pointwise in $`M`.
   This is the compactness theorem in a closed manifold
-  (`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`) for the unperturbed equation of `J₀` on
-  the closed disc of radius `T⁻¹`.
-* Bubbling data in the chart at `∞` carry back to the exterior `‖z‖ > r` of the plane chart along
-  the inversion, which exchanges it with the punctured disc `0 < ‖y‖ < r⁻¹`: concentration of
-  area at finitely many points, local bounds on the area densities, and local uniform convergence
-  (`concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv`,
-  in the namespace `TauCeti.SmoothTwoForm`).
+  ({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`) for the unperturbed equation of
+  $`J_0` on the closed disc of radius $`T^{-1}`.
+* Bubbling data in the chart at $`\infty` carry back to the exterior $`\|z\| > r` of the plane chart
+  along the inversion, which exchanges it with the punctured disc $`0 < \|y\| < r^{-1}`:
+  concentration of area at finitely many points, local bounds on the area densities, and local
+  uniform convergence
+  ({forward (full := TauCeti.SmoothTwoForm.concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv)}`concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
 
-For maps into a closed manifold `M` the `C³` regularity of `wₖ` at `0` follows from the hypotheses
-on `uₖ` once these are `C¹` outside the disc of radius `T`, by the removal of finite-energy
-punctures in a closed manifold
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`, in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.RemovableSingularity`) applied in the chart at
-infinity, where the inversion `y ↦ y⁻¹` carries the neighbourhoods of infinity to the punctured
-neighbourhoods of `0` (`TauCeti.Complex.tendsto_realChart_inv_cocompact`).
+For maps into a closed manifold $`M` the $`C^3` regularity of $`w_k` at $`0` follows from the
+hypotheses on $`u_k` once these are $`C^1` outside the disc of radius $`T`, by the removal of
+finite-energy punctures in a closed manifold
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.RemovableSingularity`) applied in the chart
+at infinity, where the inversion $`y \mapsto y^{-1}` carries the neighbourhoods of infinity to the
+punctured neighbourhoods of $`0` ({name}`TauCeti.Complex.tendsto_realChart_inv_cocompact`).
 
-* **A finite-energy plane extends across infinity**
-  (`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`, in the namespace
-  `TauCeti.SmoothTwoForm`): a `C¹` map `u` that is `J₀`-holomorphic outside the disc of radius `T`
-  with integrable area density has a limit `q` at infinity, and `y ↦ u(y⁻¹)`, filled with `q` at
-  `0`, is smooth and `J₀`-holomorphic on the disc `‖y‖ < T⁻¹`. So the bubbles of
-  Gromov compactness in a closed manifold, finite-energy holomorphic planes, extend to spheres.
-* **Compactness at infinity in a closed manifold with the singularity removed**
-  (`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv`,
-  in the namespace `TauCeti.SmoothTwoForm`): the compactness theorem at infinity in a closed
-  manifold for the filled maps, with no hypothesis on the `wₖ`.
+* *A finite-energy plane extends across infinity*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`): a $`C^1` map $`u` that is $`J_0`-holomorphic
+  outside the disc of radius $`T` with integrable area density has a limit $`q` at infinity, and
+  $`y \mapsto u(y^{-1})`, filled with $`q` at $`0`, is smooth and $`J_0`-holomorphic on the disc
+  $`\|y\| < T^{-1}`. So the bubbles of Gromov compactness in a closed manifold, finite-energy
+  holomorphic planes, extend to spheres.
+* *Compactness at infinity in a closed manifold with the singularity removed*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`): the compactness theorem at infinity in a closed
+  manifold for the filled maps, with no hypothesis on the $`w_k`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 2.2
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 2.2
   (the energy depends only on the conformal structure of the domain), Section 4.5 (removal of
   singularities) and Section 4.6 (bubbling off finitely many points).
 -/
@@ -130,12 +139,13 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {J₀ : AlmostComplexStructure V} {u w : ℝ × ℝ → V} {Ω : Set (ℝ × ℝ)} {T : ℝ}
 
-/-- **The area near infinity in the chart at infinity.** Let `u` be differentiable and
-`J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates, for a structure `J₀`
-tamed by `ω`, with integrable area density `ω(∂ₛu, ∂ₜu)` on that exterior. Let `w` agree with
-`y ↦ u(y⁻¹)` on an open set `Ω` of the disc `‖y‖ < T⁻¹`, except possibly at `0`. Then the area
-density of `w` is integrable on `Ω`, and its integral over `Ω` is at most the area of `u` outside
-the disc of radius `T`. -/
+/-- *The area near infinity in the chart at infinity.* Let {lean}`u` be differentiable and
+{lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, for a
+structure {lean}`J₀` tamed by {lean}`ω`, with integrable area density
+$`\omega(\partial_s u, \partial_t u)` on that exterior. Let {lean}`w` agree with
+$`y \mapsto u(y^{-1})` on an open set {lean}`Ω` of the disc $`\|y\| < T^{-1}`, except possibly at
+$`0`. Then the area density of {lean}`w` is integrable on {lean}`Ω`, and its integral over {lean}`Ω`
+is at most the area of {lean}`u` outside the disc of radius {lean}`T`. -/
 theorem integrableOn_and_setIntegral_le_of_eq_comp_inv (ω : SymplecticForm V) (hJ₀ : ω.Tames J₀)
     (hΩ : IsOpen Ω) (hΩT : Ω ⊆ equivRealProdCLM.symm ⁻¹' ball 0 T⁻¹)
     (hu : ∀ z ∈ equivRealProdCLM.symm ⁻¹' (closedBall 0 T)ᶜ, DifferentiableAt ℝ u z)
@@ -194,16 +204,18 @@ theorem integrableOn_and_setIntegral_le_of_eq_comp_inv (ω : SymplecticForm V) (
     hso.measurableSet hinj (fun y hy ↦ (hasFDerivAt_realChart (hder y hy)).differentiableAt) hdens]
   exact setIntegral_mono_set hint hnn (Eventually.of_forall hmaps.image_subset)
 
-/-- **Compactness at infinity.** Let `J₀` be tamed by `ω` and `K ⊆ V` be compact. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be differentiable and `J₀`-holomorphic at
-every point `z` with `‖z‖ > T`, in complex coordinates, with integrable area density
-`ω(∂ₛuₖ, ∂ₜuₖ)` on that exterior and area there at most `E`. Let `wₖ` be `C³` maps on an open set
-`Ω` of the disc `‖y‖ < T⁻¹` of the chart at infinity, with `wₖ(y) = uₖ(y⁻¹)` for `y ≠ 0` and
-`wₖ(Ω) ⊆ K`. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a
-continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries
-area of `wₖ` at least `δ`, the differentials of the `wₖ` are uniformly bounded on every compact
-subset of `Ω \ Z`, and `w_{φ n} → v` locally uniformly on `Ω \ Z`. The point `0` of `Ω`, the
-point at infinity, is treated like any other. -/
+/-- *Compactness at infinity.* Let {lean}`J₀` be tamed by {lean}`ω` and $`K \subseteq V` be compact.
+There is a threshold $`\delta > 0` with the following property. Let $`u_k` be differentiable and
+{lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, with
+integrable area density $`\omega(\partial_s u_k, \partial_t u_k)` on that exterior and area there at
+most $`E`. Let $`w_k` be $`C^3` maps on an open set $`\Omega` of the disc $`\|y\| < T^{-1}` of the
+chart at infinity, with $`w_k(y) = u_k(y^{-1})` for $`y \ne 0` and $`w_k(\Omega) \subseteq K`. Then
+there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E`, and a continuous $`v : \Omega \setminus Z \to K` such that along
+$`\varphi` every disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`,
+the differentials of the $`w_k` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and $`w_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. The
+point $`0` of $`\Omega`, the point at infinity, is treated like any other. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_inv (ω : SymplecticForm V)
     (hJ₀ : ω.Tames J₀) (T : ℝ) {K : Set V} (hK : IsCompact K) :
     ∃ δ > 0, ∀ ⦃Ω : Set (ℝ × ℝ)⦄ ⦃u w : ℕ → ℝ × ℝ → V⦄ ⦃E : ℝ⦄, IsOpen Ω →
@@ -248,17 +260,19 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_inv (ω : 
   refine ⟨φ, Z, v, hφ, hZΩ, hcard, fun z hz ε hε ↦ ?_, hbd, hvc, hvK, hlim⟩
   simpa only [floerEnergyDensity_zero] using hconc z hz ε hε
 
-/-- **Compactness at infinity with the singularity removed.** Let the inner product of `V` be the
-metric `⟪v, w⟫ = ω(v, J₀ w)` of `J₀`, and let `K ⊆ V` be compact. There is a threshold `δ > 0`
-with the following property. Let `uₖ` be `C¹` and `J₀`-holomorphic on the exterior `‖z‖ > T` of
-a disc, in complex coordinates, with values in `K` there, integrable area density `ω(∂ₛuₖ, ∂ₜuₖ)`
-on that exterior and area there at most `E`. Then each `uₖ` has a limit `qₖ ∈ K` at infinity, and
-its expression `wₖ(y) = uₖ(y⁻¹)` in the chart at infinity, filled with `qₖ` at `0`, is smooth on
-the disc `‖y‖ < T⁻¹`. For every open set `Ω` of that disc there are a subsequence `φ`, a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc about a
-point of `Z` eventually carries area of `wₖ` at least `δ`, the differentials of the `wₖ` are
-uniformly bounded on every compact subset of `Ω \ Z`, and `w_{φ n} → v` locally uniformly on
-`Ω \ Z`. -/
+/-- *Compactness at infinity with the singularity removed.* Let the inner product of {lean}`V` be
+the metric $`\langle v, w \rangle = \omega(v, J_0 w)` of {lean}`J₀`, and let $`K \subseteq V` be
+compact. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^1` and
+{lean}`J₀`-holomorphic on the exterior $`\|z\| > T` of a disc, in complex coordinates, with values
+in {lean}`K` there, integrable area density $`\omega(\partial_s u_k, \partial_t u_k)` on that
+exterior and area there at most $`E`. Then each $`u_k` has a limit $`q_k \in K` at infinity, and its
+expression $`w_k(y) = u_k(y^{-1})` in the chart at infinity, filled with $`q_k` at $`0`, is smooth
+on the disc $`\|y\| < T^{-1}`. For every open set $`\Omega` of that disc there are a subsequence
+$`\varphi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries area of $`w_k` at least $`\delta`, the differentials of the $`w_k` are uniformly
+bounded on every compact subset of $`\Omega \setminus Z`, and $`w_{\varphi n} \to v` locally
+uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_update_inv
     (ω : SymplecticForm V) (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (T : ℝ) {K : Set V}
     (hK : IsCompact K) :
@@ -312,11 +326,12 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
   {u w : ℝ × ℝ → M} {Ω : Set (ℝ × ℝ)} {T : ℝ}
 
-/-- **Holomorphy extends across a point.** Let `w` be `C¹` on an open set `Ω` of `ℝ × ℝ`, with
-values in a manifold `M`, and holomorphic for a smooth almost complex structure `J₀` on `M` at
-every point of `Ω` except possibly `y₀ ∈ Ω`, in the form of the Floer equation with zero
-perturbation. Then `w` is `J₀`-holomorphic at `y₀` as well: in the chart at `w y₀`, both sides of
-the equation `∂ₜv = J₀(v) ∂ₛv` for `v = φ ∘ w` are continuous. -/
+/-- *Holomorphy extends across a point.* Let {lean}`w` be $`C^1` on an open set {lean}`Ω` of
+$`\mathbb{R} \times \mathbb{R}`, with values in a manifold {lean}`M`, and holomorphic for a smooth
+almost complex structure {lean}`J₀` on {lean}`M` at every point of {lean}`Ω` except possibly
+$`y_0 \in \Omega`, in the form of the Floer equation with zero perturbation. Then {lean}`w` is
+{lean}`J₀`-holomorphic at {lean}`y₀` as well: in the chart at {lean}`w y₀`, both sides of the
+equation $`\partial_t v = J_0(v) \, \partial_s v` for $`v = \varphi \circ w` are continuous. -/
 theorem isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne
     (ω : SmoothTwoForm I M) (J₀ : SmoothAlmostComplexStructure I M) (hΩ : IsOpen Ω)
     (hw : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 w Ω) {y₀ : ℝ × ℝ} (hy₀ : y₀ ∈ Ω)
@@ -362,11 +377,12 @@ theorem isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne
   exact (hiff y₀ hy₀U).2 (tendsto_nhds_unique (hcont₁.tendsto.mono_left nhdsWithin_le_nhds)
     ((hcont₂.tendsto.mono_left nhdsWithin_le_nhds).congr' hev.symm))
 
-/-- **Holomorphy at the point at infinity, in a manifold.** Let `u` be differentiable and
-`J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates, for a smooth almost
-complex structure `J₀` on `M`, in the form of the Floer equation with zero perturbation. Let `w` be
-`C¹` on an open set `Ω` of the disc `‖y‖ < T⁻¹`, with `w y = u (y⁻¹)` for `y ≠ 0`. Then `w` is
-`J₀`-holomorphic on all of `Ω`, including at `0`, the point at infinity. -/
+/-- *Holomorphy at the point at infinity, in a manifold.* Let {lean}`u` be differentiable and
+{lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, for a smooth
+almost complex structure {lean}`J₀` on {lean}`M`, in the form of the Floer equation with zero
+perturbation. Let {lean}`w` be $`C^1` on an open set {lean}`Ω` of the disc $`\|y\| < T^{-1}`, with
+{lean}`w y = u (y⁻¹)` for $`y \ne 0`. Then {lean}`w` is {lean}`J₀`-holomorphic on all of {lean}`Ω`,
+including at $`0`, the point at infinity. -/
 theorem isComplexLinearMap_perturbedMFDeriv_zero_of_eq_comp_inv
     (ω : SmoothTwoForm I M) (J₀ : SmoothAlmostComplexStructure I M) (hΩ : IsOpen Ω)
     (hΩT : Ω ⊆ equivRealProdCLM.symm ⁻¹' ball 0 T⁻¹)
@@ -403,13 +419,14 @@ theorem isComplexLinearMap_perturbedMFDeriv_zero_of_eq_comp_inv
   · exact hoff y hy hy0
 
 omit [FiniteDimensional ℝ E] in
-/-- **The area near infinity in the chart at infinity, in a manifold.** Let `ω` be a
-nondegenerate two-form on `M` taming a smooth almost complex structure `J₀`. Let `u` be
-differentiable and `J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates,
-with integrable area density `ω(∂ₛu, ∂ₜu)` on that exterior. Let `w` agree with `y ↦ u(y⁻¹)` on an
-open set `Ω` of the disc `‖y‖ < T⁻¹`, except possibly at `0`. Then the area density of `w` is
-integrable on `Ω`, and its integral over `Ω` is at most the area of `u` outside the disc of radius
-`T`. -/
+/-- *The area near infinity in the chart at infinity, in a manifold.* Let {lean}`ω` be a
+nondegenerate two-form on {lean}`M` taming a smooth almost complex structure {lean}`J₀`. Let
+{lean}`u` be differentiable and {lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in
+complex coordinates, with integrable area density $`\omega(\partial_s u, \partial_t u)` on that
+exterior. Let {lean}`w` agree with $`y \mapsto u(y^{-1})` on an open set {lean}`Ω` of the disc
+$`\|y\| < T^{-1}`, except possibly at $`0`. Then the area density of {lean}`w` is integrable on
+{lean}`Ω`, and its integral over {lean}`Ω` is at most the area of {lean}`u` outside the disc of
+radius {lean}`T`. -/
 theorem IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv (hω : ω.IsNondegenerate)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) (hΩ : IsOpen Ω)
     (hΩT : Ω ⊆ equivRealProdCLM.symm ⁻¹' ball 0 T⁻¹)
@@ -474,17 +491,19 @@ theorem IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv (hω : ω
   exact setIntegral_mono_set hint hnn (Eventually.of_forall hmaps.image_subset)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Bubbling data in the chart at `∞`, read in the plane chart.** Let `r > 0`, let
-`ι = realChart (·⁻¹)` be the inversion, which exchanges the exterior `U = {|z| > r}` and the
-punctured disc `Ω = {0 < |y| < r⁻¹}`, and let `uₖ` be maps of the plane chart, `C¹` on `U`, with
-expressions `uₖ ∘ ι` in the chart at `∞`. Let `gₖ` be densities, nonnegative and integrable on
-`U`, which on `U` are the symplectic area densities of the `uₖ`. Suppose that along the sequence
-the area of the `uₖ ∘ ι` concentrates, at least `δ`, at each point of a finite set `Z ⊆ Ω`, that
-their area densities are bounded on every compact subset of `Ω \ Z`, and that the `uₖ ∘ ι`, read
-through `e`, converge locally uniformly on `Ω \ Z` to `f`. Then the `gₖ` concentrate, at least `δ`
-within `U`, at each point of `ι '' Z`, they are eventually bounded near every point of
-`U \ ι '' Z`, and the `uₖ`, read through `e`, converge locally uniformly on `U \ ι '' Z` to
-`f ∘ ι`. -/
+/-- *Bubbling data in the chart at $`\infty`, read in the plane chart.* Let $`r > 0`, let
+{forward_lean}`ι = realChart (·⁻¹)` be the inversion, which exchanges the exterior
+$`U = \{|z| > r\}` and the punctured disc $`\Omega = \{0 < |y| < r^{-1}\}`, and let $`u_k` be maps
+of the plane chart, $`C^1` on $`U`, with expressions $`u_k \circ \iota` in the chart at $`\infty`.
+Let $`g_k` be densities, nonnegative and integrable on $`U`, which on $`U` are the symplectic area
+densities of the $`u_k`. Suppose that along the sequence the area of the $`u_k \circ \iota`
+concentrates, at least {lean}`δ`, at each point of a finite set $`Z \subseteq \Omega`, that their
+area densities are bounded on every compact subset of $`\Omega \setminus Z`, and that the
+$`u_k \circ \iota`, read through {lean}`e`, converge locally uniformly on $`\Omega \setminus Z` to
+{lean}`f`. Then the $`g_k` concentrate, at least {lean}`δ` within $`U`, at each point of
+$`\iota '' Z`, they are eventually bounded near every point of {forward_lean}`U \ ι '' Z`, and the
+$`u_k`, read through {lean}`e`, converge locally uniformly on {forward_lean}`U \ ι '' Z` to
+$`f \circ \iota`. -/
 theorem concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_realChart_inv
     [UniformSpace F] {e : M → F} {r δ : ℝ} (hr : 0 < r) {u : ℕ → ℝ × ℝ → M}
     (hu : ∀ k, ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 (u k)
@@ -564,12 +583,12 @@ theorem concentration_and_tendstoLocallyUniformlyOn_compl_closedBall_of_comp_rea
     simpa only [comp_assoc, hιι, comp_id] using
       hconv.comp ι hmaps fun z hz ↦ (hι (hU0 _ hz.1)).continuousAt.continuousWithinAt
 
-/-- **A finite-energy holomorphic map in the chart at infinity.** Let `u` be `Cⁿ`, `1 ≤ n`, and
-`J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates, with integrable area
-density on that exterior, for a structure `J₀` tamed by a nondegenerate `ω`. Then `u` is
-differentiable there, and its expression `w(y) = u(y⁻¹)` in the chart at infinity is `Cⁿ` and
-`J₀`-holomorphic on the punctured disc `0 < ‖y‖ < T⁻¹`, with energy density integrable on every
-open subset of the disc `‖y‖ < T⁻¹`. -/
+/-- *A finite-energy holomorphic map in the chart at infinity.* Let {lean}`u` be $`C^n`, $`1 \le n`,
+and {lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, with
+integrable area density on that exterior, for a structure {lean}`J₀` tamed by a nondegenerate
+{lean}`ω`. Then {lean}`u` is differentiable there, and its expression $`w(y) = u(y^{-1})` in the
+chart at infinity is $`C^n` and {lean}`J₀`-holomorphic on the punctured disc $`0 < \|y\| < T^{-1}`,
+with energy density integrable on every open subset of the disc $`\|y\| < T^{-1}`. -/
 private theorem IsNondegenerate.contMDiffOn_comp_inv_and_integrableOn (hω : ω.IsNondegenerate)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {n : WithTop ℕ∞}
     (hn : 1 ≤ n)
@@ -617,19 +636,22 @@ section Closed
 
 variable [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Compactness at infinity in a closed manifold.** Let `ω` be a nondegenerate two-form on a
-closed manifold `M` taming a smooth almost complex structure `J₀`, let `e : M → F` be injective and
-differentiable, such as the Whitney embedding of `M`, with `J₀` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J₀ v)` with `c > 0`, and let `T` be real. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be differentiable and `J₀`-holomorphic at every point `z` with
-`‖z‖ > T`, in complex coordinates, with integrable area density `ω(∂ₛuₖ, ∂ₜuₖ)` on that exterior
-and area there at most `E`. Let `wₖ` be `C³` maps on an open set `Ω` of the disc `‖y‖ < T⁻¹` of the
-chart at infinity, with `wₖ(y) = uₖ(y⁻¹)` for `y ≠ 0`. Then there are a subsequence `φ` and a finite
-set `Z ⊆ Ω` with `#Z * δ ≤ E` such that, along `φ`, every disc about a point of `Z` eventually
-carries area of `wₖ` at least `δ`, the area densities of the `wₖ` are uniformly bounded on every
-compact subset of `Ω \ Z`, and the `wₖ` converge on `Ω \ Z` to a continuous map `v`, locally
-uniformly after applying `e` and pointwise in `M`. The point `0` of `Ω`, the point at infinity, is
-treated like any other, and no condition is put on where the maps take their values. -/
+/-- *Compactness at infinity in a closed manifold.* Let {lean}`ω` be a nondegenerate two-form on a
+closed manifold {lean}`M` taming a smooth almost complex structure {lean}`J₀`, let $`e : M \to F` be
+injective and differentiable, such as the Whitney embedding of {lean}`M`, with {lean}`J₀` uniformly
+tame with respect to {lean}`e`, $`c \, \|d e(v)\|^2 \le \omega(v, J_0 v)` with $`c > 0`, and let
+{lean}`T` be real. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+differentiable and {lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex
+coordinates, with integrable area density $`\omega(\partial_s u_k, \partial_t u_k)` on that exterior
+and area there at most {lean}`E`. Let $`w_k` be $`C^3` maps on an open set $`\Omega` of the disc
+$`\|y\| < T^{-1}` of the chart at infinity, with $`w_k(y) = u_k(y^{-1})` for $`y \ne 0`. Then there
+are a subsequence $`\varphi` and a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`
+such that, along $`\varphi`, every disc about a point of $`Z` eventually carries area of $`w_k` at
+least $`\delta`, the area densities of the $`w_k` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`, and the $`w_k` converge on $`\Omega \setminus Z` to a continuous map $`v`,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. The point $`0` of $`\Omega`,
+the point at infinity, is treated like any other, and no condition is put on where the maps take
+their values. -/
 theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_inv
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -687,14 +709,14 @@ theorem IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_
     (fun k ↦ by simpa only [← floerEnergyDensity_zero] using (hwE k).2.trans (hE k))
 
 open Classical in
-/-- **A finite-energy plane in a closed manifold extends across infinity.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M` taming a smooth almost complex structure `J₀`,
-uniformly tame with respect to an injective differentiable map `e : M → F`. Let `u` be `C¹` and
-`J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates, with integrable area
-density `ω(∂ₛu, ∂ₜu)` on that exterior. Then `u` has a limit `q ∈ M` at infinity, and its
-expression `y ↦ u(y⁻¹)` in the chart at infinity, filled with `q` at `0`, is smooth and
-`J₀`-holomorphic on the disc `‖y‖ < T⁻¹`, the point at infinity included. For
-`T ≤ 0` the disc is empty. -/
+/-- *A finite-energy plane in a closed manifold extends across infinity.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M` taming a smooth almost complex structure
+{lean}`J₀`, uniformly tame with respect to an injective differentiable map $`e : M \to F`. Let
+{lean}`u` be $`C^1` and {lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex
+coordinates, with integrable area density $`\omega(\partial_s u, \partial_t u)` on that exterior.
+Then {lean}`u` has a limit $`q \in M` at infinity, and its expression $`y \mapsto u(y^{-1})` in the
+chart at infinity, filled with $`q` at $`0`, is smooth and {lean}`J₀`-holomorphic on the disc
+$`\|y\| < T^{-1}`, the point at infinity included. For $`T \le 0` the disc is empty. -/
 theorem IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -758,19 +780,21 @@ theorem IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv
   rw [huw]
   exact hq.comp TauCeti.Complex.tendsto_realChart_inv_cocompact
 
-/-- **Compactness at infinity in a closed manifold with the singularity removed.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M` taming a smooth almost complex structure `J₀`,
-let `e : M → F` be injective and differentiable, such as the Whitney embedding of `M`, with `J₀`
-uniformly tame with respect to `e`, and let `T` be real. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C¹` and `J₀`-holomorphic at every point `z` with `‖z‖ > T`, in
-complex coordinates, with integrable area density `ω(∂ₛuₖ, ∂ₜuₖ)` on that exterior and area there
-at most `E`. Then each `uₖ` has a limit `qₖ ∈ M` at infinity, and its expression
-`wₖ(y) = uₖ(y⁻¹)` in the chart at infinity, filled with `qₖ` at `0`, is `C³` on the disc
-`‖y‖ < T⁻¹`. For every open set `Ω` of that disc there are a subsequence `φ` and a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ E` such that, along `φ`, every disc about a point of `Z` eventually carries
-area of `wₖ` at least `δ`, the area densities of the `wₖ` are uniformly bounded on every compact
-subset of `Ω \ Z`, and the `wₖ` converge on `Ω \ Z` to a continuous map `v`, locally uniformly
-after applying `e` and pointwise in `M`. -/
+/-- *Compactness at infinity in a closed manifold with the singularity removed.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M` taming a smooth almost complex structure
+{lean}`J₀`, let $`e : M \to F` be injective and differentiable, such as the Whitney embedding of
+{lean}`M`, with {lean}`J₀` uniformly tame with respect to {lean}`e`, and let {lean}`T` be real.
+There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^1` and
+{lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, with
+integrable area density $`\omega(\partial_s u_k, \partial_t u_k)` on that exterior and area there at
+most {lean}`E`. Then each $`u_k` has a limit $`q_k \in M` at infinity, and its expression
+$`w_k(y) = u_k(y^{-1})` in the chart at infinity, filled with $`q_k` at $`0`, is $`C^3` on the disc
+$`\|y\| < T^{-1}`. For every open set $`\Omega` of that disc there are a subsequence $`\varphi` and
+a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E` such that, along $`\varphi`, every
+disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`, the area densities
+of the $`w_k` are uniformly bounded on every compact subset of $`\Omega \setminus Z`, and the $`w_k`
+converge on $`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying
+{lean}`e` and pointwise in {lean}`M`. -/
 theorem
     IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)

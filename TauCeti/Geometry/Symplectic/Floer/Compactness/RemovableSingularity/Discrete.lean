@@ -11,39 +11,43 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Germ
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Regularity
 import TauCeti.Topology.Codiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of a discrete set of finite-energy punctures in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, taming a smooth almost complex structure `J₀`, and let `u` be a `C¹`,
-`J₀`-holomorphic map on `U \ Z` for an open set `U` of `ℝ × ℝ` and a set `Z` without accumulation
-points in `U` (`Zᶜ ∈ Filter.codiscreteWithin U`), for instance a finite set. If the energy density
-of `u` is integrable on `U`, then `u` extends across the points of `Z` in `U` to a smooth map on
-`U` which is `J₀`-holomorphic on all of `U`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_eqOn_and_contMDiffOn_of_finite_energy`). For a
-finite set `Z ⊆ U`, the extension also has the area of `u` over `U`, and over small discs about the
-points of `Z` it has the area of `u` over the punctured discs
-(`SmoothTwoForm.IsNondegenerate.exists_eventuallyEq_and_contMDiffOn_of_finite_energy_of_finite`).
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, taming a smooth almost complex structure $`J_0`, and let $`u` be a $`C^1`,
+$`J_0`-holomorphic map on $`U \setminus Z` for an open set $`U` of $`\mathbb{R} \times \mathbb{R}`
+and a set $`Z` without accumulation points in $`U` ($`Z^c` belongs to the filter
+{name}`Filter.codiscreteWithin` of $`U`), for instance a finite set. If the energy density of $`u`
+is integrable on $`U`, then $`u` extends across the points of $`Z` in $`U` to a smooth map on $`U`
+which is $`J_0`-holomorphic on all of $`U`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_eqOn_and_contMDiffOn_of_finite_energy`). For
+a finite set $`Z \subseteq U`, the extension also has the area of $`u` over $`U`, and over small
+discs about the points of $`Z` it has the area of $`u` over the punctured discs
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_eventuallyEq_and_contMDiffOn_of_finite_energy_of_finite)}`SmoothTwoForm.IsNondegenerate.exists_eventuallyEq_and_contMDiffOn_of_finite_energy_of_finite`).
 
 This is the form in which the removal of singularities is applied to the limits of Gromov–Floer
 compactness, which converge off the finitely many bubbling points: the limit of rescaled Floer
 solutions at a bubbling point is holomorphic for the structure frozen there off its own bubbling
 points, and extends across them.
 
-Each point `z` of `Z` in `U` has a punctured disc `B_R(z) \ {z}` in `U \ Z`, across which the
-removal of one puncture
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`) fills `u`
-smoothly with its limit at `z`. Doing this at every such point gives a map which near each point of
-`U` agrees either with `u`, smooth off `Z` by elliptic regularity, or with one of these fillings.
-It is holomorphic off `Z` because the Floer equation only depends on the germ of the map
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_eventuallyEq`), and at the points
-of `Z` by continuity
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne`).
+Each point $`z` of $`Z` in $`U` has a punctured disc $`B_R(z) \setminus \{z\}` in $`U \setminus Z`,
+across which the removal of one puncture
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`) fills
+$`u` smoothly with its limit at $`z`. Doing this at every such point gives a map which near each
+point of $`U` agrees either with $`u`, smooth off $`Z` by elliptic regularity, or with one of these
+fillings. It is holomorphic off $`Z` because the Floer equation only depends on the germ of the map
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_of_eventuallyEq`), and at the
+points of $`Z` by continuity
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.5
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.5
   (removal of singularities).
 -/
 
@@ -60,13 +64,15 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M}
 
 open Classical in
-/-- **Smooth removal of a discrete set of finite-energy punctures in a closed manifold.** Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M` taming a smooth almost complex
-structure `J₀`, uniformly tame with respect to an injective differentiable map `e : M → F` with
-constant `c > 0`. Let `U` be an open set of `ℝ × ℝ` and `Z` a set without accumulation points in
-`U`, such as a finite set. Let `u` be `C¹` and `J₀`-holomorphic on `U \ Z`, with integrable energy
-density `ω(∂ₛu, ∂ₜu)` on `U`. Then there is a map `v`, equal to `u` on `U \ Z`, which is smooth and
-`J₀`-holomorphic on `U`. -/
+/-- *Smooth removal of a discrete set of finite-energy punctures in a closed manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M` taming a smooth
+almost complex structure {lean}`J₀`, uniformly tame with respect to an injective differentiable map
+$`e : M \to F` with constant $`c > 0`. Let {lean}`U` be an open set of
+$`\mathbb{R} \times \mathbb{R}` and {lean}`Z` a set without accumulation points in {lean}`U`, such
+as a finite set. Let {lean}`u` be $`C^1` and {lean}`J₀`-holomorphic on {lean}`U \ Z`, with
+integrable energy density $`\omega(\partial_s u, \partial_t u)` on {lean}`U`. Then there is a map
+$`v`, equal to {lean}`u` on {lean}`U \ Z`, which is smooth and {lean}`J₀`-holomorphic on {lean}`U`.
+-/
 theorem IsNondegenerate.exists_eqOn_and_contMDiffOn_of_finite_energy
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -132,14 +138,15 @@ theorem IsNondegenerate.exists_eqOn_and_contMDiffOn_of_finite_energy
       fun y' hy' hne ↦ hholv y' ⟨hRU y hyUZ hy', hRZ y hyUZ y' hy' hne⟩
   · exact hholv y ⟨hy, hyZ⟩
 
-/-- **Smooth removal of finitely many finite-energy punctures, with areas.** This is the form of
-`IsNondegenerate.exists_eqOn_and_contMDiffOn_of_finite_energy` for a finite set of punctures,
-keeping track of the areas. Let `v` be `C¹` and holomorphic for a smooth structure `J₀`, tamed by
-`ω`, with integrable area density on `U \ Z` for an open set `U` of `ℝ × ℝ` and a finite set
-`Z ⊆ U`. Then `v` has the germ, off `Z`, of a map `w` which is smooth and `J₀`-holomorphic on `U`.
-The area density of `w` is integrable on `U`, its area there is that of `v` on `U \ Z`, and for
-small `r > 0` its area over `B_r(z)`, `z ∈ Z`, is nonnegative and is that of `v` over the
-punctured disc `B_r(z) \ {z}`. -/
+/-- *Smooth removal of finitely many finite-energy punctures, with areas.* This is the form of
+{name}`IsNondegenerate.exists_eqOn_and_contMDiffOn_of_finite_energy` for a finite set of punctures,
+keeping track of the areas. Let {lean}`v` be $`C^1` and holomorphic for a smooth structure
+{lean}`J₀`, tamed by {lean}`ω`, with integrable area density on {lean}`U \ Z` for an open set
+{lean}`U` of $`\mathbb{R} \times \mathbb{R}` and a finite set $`Z \subseteq U`. Then {lean}`v` has
+the germ, off {lean}`Z`, of a map $`w` which is smooth and {lean}`J₀`-holomorphic on {lean}`U`. The
+area density of $`w` is integrable on {lean}`U`, its area there is that of {lean}`v` on
+{lean}`U \ Z`, and for small $`r > 0` its area over $`B_r(z)`, $`z \in Z`, is nonnegative and is
+that of {lean}`v` over the punctured disc $`B_r(z) \setminus \{z\}`. -/
 theorem IsNondegenerate.exists_eventuallyEq_and_contMDiffOn_of_finite_energy_of_finite
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}

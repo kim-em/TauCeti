@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Transversality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian variations along the associativity family detect the cokernel
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-moving input ends, with centers `c_τ = TauCeti.Floer.associativityCenter` and scales
-`TauCeti.Floer.associativityScale` of plumbing factor `e^{-2πL} / 4`: the datum `Σ_τ` of the moving
-input ends, plus the neck data of the two compositions switched on for `τ < 0` and for `τ > 1`. The
-moduli spaces of this family are made regular by varying the perturbation on the core of the
-sphere, where it is free.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{\tau}` =
+{name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`\mathit{Hout}`, $`G`, $`G'`, $`L`
+and $`\tau`, $`\tau \in \mathbb{R}`, on spheres with three moving input ends, with centers
+$`c_{\tau}` = {name}`TauCeti.Floer.associativityCenter` and scales
+{name}`TauCeti.Floer.associativityScale` of plumbing factor $`e^{-2\pi L} / 4`: the datum
+$`\Sigma_{\tau}` of the moving input ends, plus the neck data of the two compositions switched on
+for $`\tau < 0` and for $`\tau > 1`. The moduli spaces of this family are made regular by varying
+the perturbation on the core of the sphere, where it is free.
 
 This file proves that these variations detect the whole cokernel of the linearized operator
-`D_u : W^{1,2}_0 → L²` of `K_τ` at every member `τ` of the family and every neck length `L > 4`:
-for any nonempty open set `O` of the sphere minus the centers and any neighbourhood `W` of the graph
-of `u` over `O`, the range of `D_u` and the Hamiltonian variations supported in `W`
-(`TauCeti.SymplecticForm.hamiltonianVariationsOn`) span a dense subspace of `L²`
-(`topologicalClosure_range_sup_span_hamiltonianVariationsOn_associativityPerturbation_eq_top`, in
-the namespace `TauCeti.SymplecticForm`). No hypothesis is placed on `u` over `O`, which may be
-constant there, or may meet the necks.
+$`D_u : W^{1,2}_0 \to L^2` of $`K_{\tau}` at every member $`\tau` of the family and every neck
+length $`L > 4`: for any nonempty open set $`O` of the sphere minus the centers and any
+neighbourhood $`W` of the graph of $`u` over $`O`, the range of $`D_u` and the Hamiltonian
+variations supported in $`W` ({name}`TauCeti.SymplecticForm.hamiltonianVariationsOn`) span a dense
+subspace of $`L^2`
+({forward (full := TauCeti.SymplecticForm.topologicalClosure_range_sup_span_hamiltonianVariationsOn_associativityPerturbation_eq_top)}`topologicalClosure_range_sup_span_hamiltonianVariationsOn_associativityPerturbation_eq_top`,
+in the namespace {name}`TauCeti.SymplecticForm`). No hypothesis is placed on $`u` over $`O`, which
+may be constant there, or may meet the necks.
 
-On the part `s > 0` of every input end and the part `s ≥ 1` of the output end `K_τ` is `Σ_τ`
-(`TauCeti.Floer.associativityPerturbation_realChart_eq`,
-`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_eq`), and `K_τ` is smooth off the
-centers (`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`). So this is the case for
-Floer data equal to `Σ_τ` on the ends of the theorem on spheres with moving input ends,
-`topologicalClosure_range_sup_span_hamiltonianVariationsOn_eq_top_of_movingEnds` in the namespace
-`TauCeti.SymplecticForm`.
+On the part $`s > 0` of every input end and the part $`s \ge 1` of the output end $`K_{\tau}` is
+$`\Sigma_{\tau}` ({name}`TauCeti.Floer.associativityPerturbation_realChart_eq`,
+{name}`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_eq`), and $`K_{\tau}` is smooth
+off the centers ({name}`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`). So this is the
+case for Floer data equal to $`\Sigma_{\tau}` on the ends of the theorem on spheres with moving
+input ends,
+{name (full := TauCeti.SymplecticForm.topologicalClosure_range_sup_span_hamiltonianVariationsOn_eq_top_of_movingEnds)}`topologicalClosure_range_sup_span_hamiltonianVariationsOn_eq_top_of_movingEnds`
+in the namespace {name}`TauCeti.SymplecticForm`.
 
-When the ends of `u` converge to nondegenerate orbits, `D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_associativityPerturbation`), and
-its closed range of finite codimension turns density into surjectivity: finitely many Hamiltonian
-variations `y₁, …, y_N` supported in `W` make the universal operator
-`(ξ, a) ↦ D_u ξ + ∑ aᵢ yᵢ` onto
-(`exists_surjective_floerConformalSobolevOperator_coprod_associativityPerturbation`, in the
-namespace `TauCeti.SymplecticForm`), the case for Floer data equal to `Σ_τ` on the ends of
-`exists_surjective_floerConformalSobolevOperator_coprod_of_movingEnds`. If `yᵢ` is the class of
-`-X_{δKᵢ}(u)`, this operator is the linearization at `(u, 0)` of the Floer operator of the
-perturbations `K_τ + ∑ aᵢ δKᵢ`.
+When the ends of $`u` converge to nondegenerate orbits, $`D_u` is Fredholm
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_associativityPerturbation`),
+and its closed range of finite codimension turns density into surjectivity: finitely many
+Hamiltonian variations $`y_1, \ldots, y_N` supported in $`W` make the universal operator
+$`(\xi, a) \mapsto D_u \xi + \sum a_i y_i` onto
+({forward (full := TauCeti.SymplecticForm.exists_surjective_floerConformalSobolevOperator_coprod_associativityPerturbation)}`exists_surjective_floerConformalSobolevOperator_coprod_associativityPerturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`), the case for Floer data equal to $`\Sigma_{\tau}`
+on the ends of
+{name (full := TauCeti.SymplecticForm.exists_surjective_floerConformalSobolevOperator_coprod_of_movingEnds)}`exists_surjective_floerConformalSobolevOperator_coprod_of_movingEnds`.
+If $`y_i` is the class of $`-X_{\delta K_i}(u)`, this operator is the linearization at $`(u, 0)` of
+the Floer operator of the perturbations $`K_{\tau} + \sum a_i \delta K_i`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 and Section 8.1.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the transversality of the moduli spaces of the pair-of-pants product and
   the associativity of the product through families of four-punctured spheres.
 -/
@@ -70,19 +77,22 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Hamiltonian variations make the linearized operator along the associativity family dense.**
-Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C³` of period one, let `L > 4`, and
-let `K_τ` be the associativity family `TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at
-a parameter `τ`, a datum on the sphere with the input ends of centers `c i` and scales `a i` of the
-associativity path of plumbing factor `e^{-2πL} / 4` at `τ`. Let `J` be a `C¹` family `J_e i (t)`
-beyond `s = 2` in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of each input end and
-`J_out (t)` beyond `s = 2` in the positive end chart `φ'_∞` of the output end, let `u` and `J`
-along `u` be `C²` on the sphere minus the centers, and let `u` solve the Floer equation of `K_τ`
-beyond `s = 2` on each end, with loops converging uniformly to loops continuous on `[0, 1]` and
-slice defects tending uniformly to zero. Then for every nonempty open set `O` of the sphere minus
-the centers and every neighbourhood `W` of the graph of `u` over `O`, the range of the linearized
-operator `D_u : W^{1,2}_0 → L²` of `K_τ` for the weight `TauCeti.Floer.movingEndsWeight c` and the
-Hamiltonian variations supported in `W` span a dense subspace of `L²`. -/
+/-- *Hamiltonian variations make the linearized operator along the associativity family dense.* Let
+the Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^3` of period one,
+let $`L > 4`, and let $`K_{\tau}` be the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter {lean}`τ`, a datum on
+the sphere with the input ends of centers $`c(i)` and scales $`a(i)` of the associativity path of
+plumbing factor $`e^{-2\pi L} / 4` at {lean}`τ`. Let {lean}`J` be a $`C^1` family $`J_e i (t)`
+beyond $`s = 2` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of each input end and
+$`J_{\mathrm{out}}(t)` beyond $`s = 2` in the positive end chart $`\varphi'_{\infty}` of the output
+end, let {lean}`u` and {lean}`J` along {lean}`u` be $`C^2` on the sphere minus the centers, and let
+{lean}`u` solve the Floer equation of $`K_{\tau}` beyond $`s = 2` on each end, with loops converging
+uniformly to loops continuous on $`[0, 1]` and slice defects tending uniformly to zero. Then for
+every nonempty open set {lean}`O` of the sphere minus the centers and every neighbourhood {lean}`W`
+of the graph of {lean}`u` over {lean}`O`, the range of the linearized operator
+$`D_u : W^{1,2}_0 \to L^2` of $`K_{\tau}` for the weight {name}`TauCeti.Floer.movingEndsWeight` of
+$`c` and the Hamiltonian variations supported in {lean}`W` span a dense subspace of $`L^2`. -/
 theorem topologicalClosure_range_sup_span_hamiltonianVariationsOn_associativityPerturbation_eq_top
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 3 (uncurry (H i)))
@@ -171,25 +181,30 @@ theorem topologicalClosure_range_sup_span_hamiltonianVariationsOn_associativityP
       hL hz (u z) Complex.I) hu hF hFout hux hδ huxout hδout hO hOne hOS hW
 
 
-/-- **The universal linearized operator along the associativity family is onto.** Let the
-Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C⁴` of period one, let `L > 4`, and let `K_τ`
-be the associativity family `TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a
-parameter `τ`, a datum on the sphere with the input ends of centers `c i` and scales `a i` of the
-associativity path of plumbing factor `e^{-2πL} / 4` at `τ`. For each input end `i`, let `x i` be
-an orbit of `H i` starting at a nondegenerate fixed point of its time-one map and let `J_e i` be a
-`C²` family of almost complex structures compatible along `x i`; for the output end, let `x_out`
-and `J_out` be the same data for the Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read
-in its positive end chart. Let `J` be `J_e i (t)` beyond `s = 2` in the chart
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))` of each input end and `J_out (t)` beyond `s = 2` in the
-positive end chart `φ'_∞` of the output end. Let `u` and `J` along `u` be `C³` on the sphere minus
-the centers `c i`, with `J` compatible along `u` there, let `u` solve the Floer equation of `K_τ`
-beyond `s = 2` on each end, and let its loops in the end charts converge uniformly to the orbits
-while the slice defects tend uniformly to zero.
+/-- *The universal linearized operator along the associativity family is onto.* Let the Hamiltonians
+$`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^4` of period one, let $`L > 4`, and
+let $`K_{\tau}` be the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter {lean}`τ`, a datum on
+the sphere with the input ends of centers $`c(i)` and scales $`a(i)` of the associativity path of
+plumbing factor $`e^{-2\pi L} / 4` at {lean}`τ`. For each input end $`i`, let $`x(i)` be an orbit of
+$`H(i)` starting at a nondegenerate fixed point of its time-one map and let $`J_e i` be a $`C^2`
+family of almost complex structures compatible along $`x(i)`; for the output end, let
+$`x_{\mathrm{out}}` and $`J_{\mathrm{out}}` be the same data for the Hamiltonian
+$`H'(t, y) = -\operatorname{Hout}(-t, y)` of the output end read in its positive end chart. Let
+{lean}`J` be $`J_e i (t)` beyond $`s = 2` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of each input end and
+$`J_{\mathrm{out}}(t)` beyond $`s = 2` in the positive end chart $`\varphi'_{\infty}` of the output
+end. Let {lean}`u` and {lean}`J` along {lean}`u` be $`C^3` on the sphere minus the centers $`c(i)`,
+with {lean}`J` compatible along {lean}`u` there, let {lean}`u` solve the Floer equation of
+$`K_{\tau}` beyond $`s = 2` on each end, and let its loops in the end charts converge uniformly to
+the orbits while the slice defects tend uniformly to zero.
 
-Then for every nonempty open set `O` of the sphere minus the centers and every neighbourhood `W` of
-the graph of `u` over `O`, there are finitely many Hamiltonian variations `y₁, …, y_N` supported in
-`W` such that the operator `(ξ, a) ↦ D_u ξ + ∑ aᵢ yᵢ` from `W^{1,2}_0 × ℝᴺ` to `L²` is onto, where
-`D_u` is the linearized operator of `K_τ` for the weight `TauCeti.Floer.movingEndsWeight c`. -/
+Then for every nonempty open set {lean}`O` of the sphere minus the centers and every neighbourhood
+{lean}`W` of the graph of {lean}`u` over {lean}`O`, there are finitely many Hamiltonian variations
+$`y_1, \ldots, y_N` supported in {lean}`W` such that the operator
+$`(\xi, a) \mapsto D_u \xi + \sum a_i y_i` from $`W^{1,2}_0 \times \mathbb{R}^N` to $`L^2` is onto,
+where $`D_u` is the linearized operator of $`K_{\tau}` for the weight
+{name}`TauCeti.Floer.movingEndsWeight` of $`c`. -/
 theorem exists_surjective_floerConformalSobolevOperator_coprod_associativityPerturbation
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))

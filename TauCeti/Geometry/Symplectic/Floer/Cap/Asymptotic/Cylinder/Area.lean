@@ -10,40 +10,47 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Asymptotic.Cylinder.Basic
 import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder.Reflection
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a cap class lifted along a cylinder
 
-Let `u : ℝ × ℝ → M` be a smooth map of period one in its second coordinate into a closed manifold,
-whose loops `t ↦ u(s, t)` converge to loops `γ₀` as `s → -∞` and `γ₁` as `s → ∞`, in `C¹` through
-charts as the loops of a finite-energy Floer cylinder converge at nondegenerate orbits. Its loops
-sweep out a free homotopy of loops from `γ₁` to `γ₀` (`TauCeti.cylinderLoopHomotopy`), along which
-cap classes `κ₁` of `γ₁` lift to cap classes `κ₁ ⊔_u` of `γ₀`
-(`TauCeti.Floer.SphericalCapClass.transportAlong`). This file computes the area of the lifted cap
-class, the whole-cylinder counterpart of the area of a cap lifted along one convergent end
-(`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`).
+Let $`u : \mathbb{R} \times \mathbb{R} \to M` be a smooth map of period one in its second coordinate
+into a closed manifold, whose loops $`t \mapsto u(s, t)` converge to loops $`\gamma_0` as
+$`s \to -\infty` and $`\gamma_1` as $`s \to \infty`, in $`C^1` through charts as the loops of a
+finite-energy Floer cylinder converge at nondegenerate orbits. Its loops sweep out a free homotopy
+of loops from $`\gamma_1` to $`\gamma_0` ({name}`TauCeti.cylinderLoopHomotopy`), along which cap
+classes $`\kappa_1` of $`\gamma_1` lift to cap classes $`\kappa_1 \sqcup_u` of $`\gamma_0`
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong`). This file computes the area of the lifted
+cap class, the whole-cylinder counterpart of the area of a cap lifted along one convergent end
+({name}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`).
 
-* For a closed `C¹` two-form `σ` and a homomorphism `ω` on `H₂(M; ℤ)` agreeing with the integral
-  of `σ` on spheres, the integrals of `u^* σ` over the rectangles `[-T, T] × [0, 1]` converge to
-  `area (κ₁ ⊔_u) - area κ₁`
-  (`TauCeti.Floer.SphericalCapClass.tendsto_rectangleIntegral_area_transportAlong_sub_area`).
-* If `u^* σ` is integrable over the cylinder, then `area (κ₁ ⊔_u) = area κ₁ + ∫ u^* σ`
-  (`TauCeti.Floer.SphericalCapClass.area_transportAlong_cylinderLoopHomotopy_eq_add_setIntegral`):
+* For a closed $`C^1` two-form $`\sigma` and a homomorphism $`\omega` on $`H_2(M; \mathbb{Z})`
+  agreeing with the integral of $`\sigma` on spheres, the integrals of $`u^* \sigma` over the
+  rectangles $`[-T, T] \times [0, 1]` converge to
+  $`\operatorname{area}(\kappa_1 \sqcup_u) - \operatorname{area}(\kappa_1)`
+  ({forward}`TauCeti.Floer.SphericalCapClass.tendsto_rectangleIntegral_area_transportAlong_sub_area`).
+* If $`u^* \sigma` is integrable over the cylinder, then
+  $`\operatorname{area}(\kappa_1 \sqcup_u) = \operatorname{area}(\kappa_1) + \int u^* \sigma`
+  ({forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_cylinderLoopHomotopy_eq_add_setIntegral`):
   gluing the cylinder to a cap adds its symplectic area.
 
-**The proof.** Cut `u` at the height `0`, whose loop is `γ`: lifting along `u` is lifting along its
-upper half and then along its lower half
-(`TauCeti.Floer.SphericalCapClass.transportAlong_cylinderLoopHomotopy_min_transportAlong_max`).
-Reversed, the upper half is the free homotopy traced by `u` along `[0, ∞)`, and the lower half is
-the one traced by the reflected cylinder `(s, t) ↦ u(-s, t)` along `[0, ∞)`. For each, the integrals
-of `σ` over the rectangles `[0, T] × [0, 1]` converge to the change of area of a lifted cap
-(`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`), and reflecting
-the cylinder reverses the orientation of the rectangles
-(`TauCeti.rectangleIntegral_comp_prodMap_neg_id`).
+*The proof.* Cut $`u` at the height $`0`, whose loop is $`\gamma`: lifting along $`u` is lifting
+along its upper half and then along its lower half
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong_cylinderLoopHomotopy_min_transportAlong_max`).
+Reversed, the upper half is the free homotopy traced by $`u` along $`[0, \infty)`, and the lower
+half is the one traced by the reflected cylinder $`(s, t) \mapsto u(-s, t)` along $`[0, \infty)`.
+For each, the integrals of $`\sigma` over the rectangles $`[0, T] \times [0, 1]` converge to the
+change of area of a lifted cap
+({name}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`), and
+reflecting the cylinder reverses the orientation of the rectangles
+({name}`TauCeti.rectangleIntegral_comp_prodMap_neg_id`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on capped orbits and the energy of Floer
   cylinders.
 -/
@@ -73,11 +80,12 @@ variable {E H V₀ V₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Top
   {Φ₁ : PartialDiffeomorph I 𝓘(ℝ, V₁) M V₁ ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ₁ : ℝ → V₁}
   {x₀ x₁ y : M} {γ₀ : Path x₀ x₀} {γ₁ : Path x₁ x₁} {γ : Path y y}
 
-/-- **The area of a cap lifted along a cylinder, from two half-cylinders.** Let `F₁` be a free
-homotopy of loops from `γ₁` to the loop `γ` of `u` at height `0` whose reverse is traced by `u`
-along `[0, ∞)`, and `F₀` one from `γ` to `γ₀` traced by the reflected cylinder `(s, t) ↦ u(-s, t)`
-along `[0, ∞)`. Then the integrals of `σ` over `u` on `[-T, T] × [0, 1]` converge to the area of a
-raw cap of `γ₁` lifted along `F₁` and then `F₀`, minus its own area. -/
+/-- *The area of a cap lifted along a cylinder, from two half-cylinders.* Let {lean}`F₁` be a free
+homotopy of loops from {lean}`γ₁` to the loop {lean}`γ` of {lean}`u` at height $`0` whose reverse is
+traced by {lean}`u` along $`[0, \infty)`, and {lean}`F₀` one from {lean}`γ` to {lean}`γ₀` traced by
+the reflected cylinder $`(s, t) \mapsto u(-s, t)` along $`[0, \infty)`. Then the integrals of
+{lean}`σ` over {lean}`u` on $`[-T, T] \times [0, 1]` converge to the area of a raw cap of {lean}`γ₁`
+lifted along {lean}`F₁` and then {lean}`F₀`, minus its own area. -/
 private theorem tendsto_rectangleIntegral_area_transportAlong_transportAlong_sub
     (hσ : IsSmoothForm I 1 σ) (hdσ : mextDeriv σ = 0)
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u)
@@ -129,16 +137,18 @@ private theorem tendsto_rectangleIntegral_area_transportAlong_transportAlong_sub
   rw [hrefl, ← hadd, rectangleIntegral_symm_fst σ u (-T) 0 0 1]
   abel
 
-/-- **The area of a cap class lifted along a cylinder, as a limit.** Let `u` be a smooth map of
+/-- *The area of a cap class lifted along a cylinder, as a limit.* Let {lean}`u` be a smooth map of
 the plane of period one in its second coordinate into a compact manifold, whose loops converge in
-`C(I, M)` to `γ₀` as `s → -∞` and `γ₁` as `s → ∞`, and in `C¹` through charts: beyond some height
-`Φ₁ ∘ u` converges to the stationary cylinder of the loop `ξ₁` with its first derivative, and so
-does the reflected cylinder `(s, t) ↦ Φ₀ (u(-s, t))` to that of `ξ₀`, as for a Floer cylinder at
-nondegenerate orbits. Let `σ` be a closed `C¹` two-form and `ω` a homomorphism on `H₂(M; ℤ)`
-which is the integral of `σ` on spherical classes based at the base points of `γ₀` and `γ₁`. If
-`γ₀` and `γ₁` have smooth based caps, then for every cap class
-`q` of `γ₁` the integrals of `σ` over `u` on `[-T, T] × [0, 1]` converge to the area of the cap
-class of `γ₀` lifted from `q` along `u` minus the area of `q`. -/
+$`C(I, M)` to {lean}`γ₀` as $`s \to -\infty` and {lean}`γ₁` as $`s \to \infty`, and in $`C^1`
+through charts: beyond some height $`\Phi_1 \circ u` converges to the stationary cylinder of the
+loop {lean}`ξ₁` with its first derivative, and so does the reflected cylinder
+$`(s, t) \mapsto \Phi_0 (u(-s, t))` to that of {lean}`ξ₀`, as for a Floer cylinder at nondegenerate
+orbits. Let {lean}`σ` be a closed $`C^1` two-form and {lean}`ω` a homomorphism on
+$`H_2(M; \mathbb{Z})` which is the integral of {lean}`σ` on spherical classes based at the base
+points of {lean}`γ₀` and {lean}`γ₁`. If {lean}`γ₀` and {lean}`γ₁` have smooth based caps, then for
+every cap class {lean}`q` of {lean}`γ₁` the integrals of {lean}`σ` over {lean}`u` on
+$`[-T, T] \times [0, 1]` converge to the area of the cap class of {lean}`γ₀` lifted from {lean}`q`
+along {lean}`u` minus the area of {lean}`q`. -/
 theorem tendsto_rectangleIntegral_area_transportAlong_sub_area
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z)
@@ -183,11 +193,11 @@ theorem tendsto_rectangleIntegral_area_transportAlong_sub_area
     rw [cylinderLoopHomotopy_apply_symm_sigmoid]
     simp only [← min_neg_neg, neg_zero]
 
-/-- **The area of a cap class lifted along a cylinder.** Under the hypotheses of
-`TauCeti.Floer.SphericalCapClass.tendsto_rectangleIntegral_area_transportAlong_sub_area`, if
-the pullback `u^* σ` is integrable over the cylinder `ℝ × [0, 1]`, then lifting a cap class `q` of
-`γ₁` along `u` adds the integral of `σ` over the cylinder to its area: gluing the cylinder to a
-cap adds its symplectic area. -/
+/-- *The area of a cap class lifted along a cylinder.* Under the hypotheses of
+{name}`TauCeti.Floer.SphericalCapClass.tendsto_rectangleIntegral_area_transportAlong_sub_area`, if
+the pullback $`u^* \sigma` is integrable over the cylinder $`\mathbb{R} \times [0, 1]`, then lifting
+a cap class {lean}`q` of {lean}`γ₁` along {lean}`u` adds the integral of {lean}`σ` over the cylinder
+to its area: gluing the cylinder to a cap adds its symplectic area. -/
 theorem area_transportAlong_cylinderLoopHomotopy_eq_add_setIntegral
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u)
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z)

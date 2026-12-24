@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Map
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of class-indexed counts does not depend on the auxiliary data
 
 The pair-of-pants product counts solutions of a Floer equation on the pair of pants, which depends
-on auxiliary data: the Hamiltonian perturbation and the domain-dependent almost complex structure
-on the compact core, which agree with the Floer data of the three complexes on the cylindrical
-ends. Two choices of these data with the same ends are joined by a path of data with fixed ends.
-The rigid members of the one-parameter family of pairs of pants along such a path are counted, for
-reference capped orbits `i`, `j`, `l` of the two inputs and the output, by generating series
-`K i j l` in a class group `G` mapping to the period group by an area-preserving homomorphism `q`,
-as in `TauCeti.Geometry.Symplectic.Floer.Cap.Product`. If `Q` and `Q'` count the rigid pairs of
+on auxiliary data: the Hamiltonian perturbation and the domain-dependent almost complex structure on
+the compact core, which agree with the Floer data of the three complexes on the cylindrical ends.
+Two choices of these data with the same ends are joined by a path of data with fixed ends. The rigid
+members of the one-parameter family of pairs of pants along such a path are counted, for reference
+capped orbits $`i`, $`j`, $`l` of the two inputs and the output, by generating series $`K(i, j, l)`
+in a class group $`G` mapping to the period group by an area-preserving homomorphism $`q`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product`. If $`Q` and $`Q'` count the rigid pairs of
 pants for the two choices, the ends of the one-dimensional moduli spaces of the family give, class
 by class, the identity
 
-`Qᵢⱼₗ - Q'ᵢⱼₗ = ∑ₘ Kᵢⱼₘ D₀ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₗ + (-1)^(n - μ₁(r₁ i)) ∑ₘ D₂ⱼₘ Kᵢₘₗ`,
+$`Q_{ijl} - Q'_{ijl} = \sum_m K_{ijm} D_{0,ml} + \sum_m D_{1,im} K_{mjl} + (-1)^{n - \mu_1(r_1(i))} \sum_m D_{2,jm} K_{iml}`,
 
-where `D₁`, `D₂`, `D₀` count the rigid Floer cylinders of the three ends: the left side counts the
-two ends of the parameter interval, the right side the breaking of a Floer cylinder at one of the
-three ends. This is the
-identity of the continuation family of pairs of pants
-(`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`) for the identity
-continuation maps, since the ends of the path do not move. This file proves:
+where $`D_1`, $`D_2`, $`D_0` count the rigid Floer cylinders of the three ends: the left side counts
+the two ends of the parameter interval, the right side the breaking of a Floer cylinder at one of
+the three ends. This is the identity of the continuation family of pairs of pants
+({name (full := TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add)}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`)
+for the identity continuation maps, since the ends of the path do not move. This file proves:
 
-* **The homotopy of products.** Under this identity the two products satisfy
-  `a ⋆ b - a ⋆' b = d₀ K(a, b) + K(d₁ a, b) + (-1)^e K(a, d₂ b)` for `a` of cochain degree `e`
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_eq_add`). If the classes counted
-  by `K` satisfy the index condition of rigid members of a one-parameter family, then for cocycles
-  `a` and `b` the difference is the coboundary of `K(a, b)`
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries`), so the two
-  products induce the same product on cohomology
-  (`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_eq`).
+* *The homotopy of products.* Under this identity the two products satisfy
+  $`a \star b - a \star' b = d_0 K(a, b) + K(d_1 a, b) + (-1)^e K(a, d_2 b)` for $`a` of cochain
+  degree $`e` ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_eq_add`). If
+  the classes counted by $`K` satisfy the index condition of rigid members of a one-parameter
+  family, then for cocycles $`a` and $`b` the difference is the coboundary of $`K(a, b)`
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries`), so
+  the two products induce the same product on cohomology
+  ({forward}`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_eq`).
 
 On a single complex, these give that the unit class and the graded cohomology ring of
-`TauCeti.Floer.cohomologyGRingOfCounts` do not depend on the auxiliary data:
-`TauCeti.Floer.coordinates_symm_coefficientComparison_sub_mem_coboundaries_zero` (the unit, from
-`[e] = [e] ⋆' [e'] = [e] ⋆ [e'] = [e']`) and `TauCeti.Floer.cohomologyGRingOfCounts_eq_of_homotopy`
-(the ring), both in `TauCeti.Geometry.Symplectic.Floer.Cap.Ring`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Ring")}`TauCeti.Floer.cohomologyGRingOfCounts`
+do not depend on the auxiliary data:
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Ring")}`TauCeti.Floer.coordinates_symm_coefficientComparison_sub_mem_coboundaries_zero`
+(the unit, from $`[e] = [e] \star' [e'] = [e] \star [e'] = [e']`) and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Ring")}`TauCeti.Floer.cohomologyGRingOfCounts_eq_of_homotopy`
+(the ring), both in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Ring`.
 
 The count identity, index conditions and potential bounds are the hypotheses the compactified
 moduli spaces of the family are to supply; no moduli space, orientation or count is constructed
@@ -53,8 +57,8 @@ here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on the pair-of-pants product.
 -/
 
@@ -85,8 +89,9 @@ variable {ι₁ ι₂ ι₀ : Type*} {P₁ : ι₁ → Type*} {P₂ : ι₂ → 
   (Q Q' K : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (D₁ : ι₁ → ι₁ → NovikovSeries R G ωG)
   (D₂ : ι₂ → ι₂ → NovikovSeries R G ωG) (D₀ : ι₀ → ι₀ → NovikovSeries R G ωG) (n : ℤ)
 
-/-- For identity continuation matrices, the left side `∑ₖ Qᵢⱼₖ Φ₀ₖₗ - ∑ₛ ∑ₜ Φ₁ᵢₛ Φ₂ⱼₜ Q'ₛₜₗ` of
-the continuation identity is `Qᵢⱼₗ - Q'ᵢⱼₗ`. -/
+/-- For identity continuation matrices, the left side
+$`\sum_k Q_{ijk} \Phi_{0,kl} - \sum_s \sum_t \Phi_{1,is} \Phi_{2,jt} Q'_{stl}` of the continuation
+identity is $`Q_{ijl} - Q'_{ijl}`. -/
 private theorem sum_mul_one_sub_sum_sum_one_mul_one_mul [DecidableEq ι₁] [DecidableEq ι₂]
     [DecidableEq ι₀] (i : ι₁) (j : ι₂) (l : ι₀) :
     ∑ k, Q i j k * (1 : Matrix ι₀ ι₀ (NovikovSeries R G ωG)) k l -
@@ -98,18 +103,20 @@ private theorem sum_mul_one_sub_sum_sum_one_mul_one_mul [DecidableEq ι₁] [Dec
 
 include hμ₁
 
-/-- **The homotopy of products along a path of auxiliary data.** Let `Q` and `Q'` be the
+/-- *The homotopy of products along a path of auxiliary data.* Let {lean}`Q` and {lean}`Q'` be the
 generating series of rigid pairs of pants between reference capped orbits for two choices of
-auxiliary data with the same ends, `K` those of the rigid members of the family of pairs of pants
-along a path between them, and `D₁`, `D₂`, `D₀` those of rigid Floer cylinders of the two inputs
-and the output, all indexed by a common class group `G`. Suppose the series obey the identity
+auxiliary data with the same ends, {lean}`K` those of the rigid members of the family of pairs of
+pants along a path between them, and {lean}`D₁`, {lean}`D₂`, {lean}`D₀` those of rigid Floer
+cylinders of the two inputs and the output, all indexed by a common class group {lean}`G`. Suppose
+the series obey the identity
 
-`Qᵢⱼₗ - Q'ᵢⱼₗ = ∑ₘ Kᵢⱼₘ D₀ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₗ + (-1)^(n - μ₁(r₁ i)) ∑ₘ D₂ⱼₘ Kᵢₘₗ`
+$`Q_{ijl} - Q'_{ijl} = \sum_m K_{ijm} D_{0,ml} + \sum_m D_{1,im} K_{mjl} + (-1)^{n - \mu_1(r_1(i))} \sum_m D_{2,jm} K_{iml}`
 
 given by the ends of the one-dimensional moduli spaces of the family. Then on the completed capped
-modules, with the first input graded by the cochain degree `n - μ₁`, the operation of `K` is a
-homotopy between the two products:
-`a ⋆ b - a ⋆' b = d₀ K(a, b) + K(d₁ a, b) + (-1)^e K(a, d₂ b)` for `a` of degree `e`. -/
+modules, with the first input graded by the cochain degree $`n - \mu_1`, the operation of {lean}`K`
+is a homotopy between the two products:
+$`a \star b - a \star' b = d_0 K(a, b) + K(d_1 a, b) + (-1)^e K(a, d_2 b)` for {lean}`a` of degree
+{lean}`e`. -/
 theorem novikovProductOfMatrix_coefficientComparison_sub_eq_add
     (hpath : ∀ i j l, Q i j l - Q' i j l =
       ∑ m, K i j m * D₀ m l + ∑ m, D₁ i m * K m j l +
@@ -139,13 +146,14 @@ theorem novikovProductOfMatrix_coefficientComparison_sub_eq_add
     ha b
   simpa only [novikovMapOfMatrix_coefficientComparison_one_apply] using h
 
-/-- **Products along a path of auxiliary data agree on cocycles.** Under the identity of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_eq_add`, suppose that every class
-counted by `K` satisfies the index condition `μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + μ₂(r₂) - n + 1` of
-rigid members of a one-parameter family, whose Fredholm index at a fixed parameter is `-1`, so
-that `K` lowers the cochain degree by one. Then for cocycles `a` and `b` of the cylinder
-differentials, of cochain degrees `e` and `f`, the difference `a ⋆ b - a ⋆' b` is the coboundary of
-`K(a, b)` in cochain degree `e + f`. The differentials are the ground-ring linear maps of the
+/-- *Products along a path of auxiliary data agree on cocycles.* Under the identity of
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_eq_add`, suppose that every
+class counted by {lean}`K` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + \mu_2(r_2) - n + 1` of rigid members of a one-parameter
+family, whose Fredholm index at a fixed parameter is $`-1`, so that {lean}`K` lowers the cochain
+degree by one. Then for cocycles {lean}`a` and {lean}`b` of the cylinder differentials, of cochain
+degrees {lean}`e` and {lean}`f`, the difference $`a \star b - a \star' b` is the coboundary of
+$`K(a, b)` in cochain degree $`e + f`. The differentials are the ground-ring linear maps of the
 cylinder counts, for any potential bounds of their kernels. -/
 theorem novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries
     {μ₂ : (Σ j, P₂ j) → ℤ} (hμ₂ : ∀ j γ (D : P₂ j), μ₂ ⟨j, γ +ᵥ D⟩ = degree ω c γ + μ₂ ⟨j, D⟩)
@@ -229,13 +237,13 @@ variable {μ₂ : (Σ j, P₂ j) → ℤ} {μ₀ : (Σ k, P₀ k) → ℤ} {C₁
         negOnePowCast R i • kernelProduct hnQ' (kernelOfMatrix_mem hF₀ r₁ r₂ r₀ _) a
           (kernelMap hδ₂ (mapKernelOfMatrix_mem hF₂ r₂ r₂ _) b)}
 
-/-- **Products along a path of auxiliary data agree on cohomology.** Let the products `⋆` and
-`⋆'` of the class-indexed counts `Q` and `Q'`, as ground-ring bilinear maps for any potential
-bounds of their kernels, induce products on the cohomology of the cylinder differentials, graded by
-the cochain degrees `n - μ`. The degree shift `ε` of `⋆` must be zero, as the shift of the product
-of rigid counts is. Under the identity and the index condition of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries`, the two induced
-products on cohomology are equal. -/
+/-- *Products along a path of auxiliary data agree on cohomology.* Let the products $`\star` and
+$`\star'` of the class-indexed counts {lean}`Q` and {lean}`Q'`, as ground-ring bilinear maps for any
+potential bounds of their kernels, induce products on the cohomology of the cylinder differentials,
+graded by the cochain degrees $`n - \mu`. The degree shift {lean}`ε` of $`\star` must be zero, as
+the shift of the product of rigid counts is. Under the identity and the index condition of
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_mem_coboundaries`, the two
+induced products on cohomology are equal. -/
 theorem cohomologyProduct_kernelProduct_coefficientComparison_eq
     (hμ₂ : ∀ j γ (D : P₂ j), μ₂ ⟨j, γ +ᵥ D⟩ = degree ω c γ + μ₂ ⟨j, D⟩)
     (hμ₀ : ∀ k γ (D : P₀ k), μ₀ ⟨k, γ +ᵥ D⟩ = degree ω c γ + μ₀ ⟨k, D⟩)

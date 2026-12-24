@@ -14,61 +14,71 @@ import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Germ
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian perturbations on a Riemann surface
 
-Let `S` be a Riemann surface, a complex manifold modelled on `ℂ`, and let `(M, ω)` be a manifold
-with a two-form. A Hamiltonian perturbation on `S` with values in functions on `M` is a one-form
-`K` on `S` whose value at each point of `S` is a function on `M`: at `z ∈ S` and `x ∈ M`, a real
-linear form `K(z, x)` on the tangent space `T_z S`. As for any manifold in Mathlib, `T_z S` is `ℂ`,
-in the coordinates of the preferred chart at `z`, so `K : S → M → ℂ →L[ℝ] ℝ`. Such data arise on
-the punctured spheres of Floer theory, whose perturbations equal `H(t) dt` in the cylindrical
-coordinates of the ends; there no single coordinate covers the whole domain.
+Let $`S` be a Riemann surface, a complex manifold modelled on $`\mathbb{C}`, and let $`(M, \omega)`
+be a manifold with a two-form. A Hamiltonian perturbation on $`S` with values in functions on $`M`
+is a one-form $`K` on $`S` whose value at each point of $`S` is a function on $`M`: at $`z \in S`
+and $`x \in M`, a real linear form $`K(z, x)` on the tangent space $`T_z S`. As for any manifold in
+Mathlib, $`T_z S` is $`\mathbb{C}`, in the coordinates of the preferred chart at $`z`, so $`K`
+assigns to each $`z \in S` and $`x \in M` a continuous $`\mathbb{R}`-linear map from $`\mathbb{C}`
+to $`\mathbb{R}`. Such data arise on the punctured spheres of Floer theory, whose perturbations
+equal $`H(t)\,dt` in the cylindrical coordinates of the ends; there no single coordinate covers the
+whole domain.
 
-The Floer equation `(du - X_K)^{0,1} = 0` and the curvature
-`R_K = ∂ₛK_t - ∂ₜK_s - {K_s, K_t}` are defined in local coordinates `z = s + i t`. This file reads
-them in every holomorphic chart `e` of `S` and shows that the readings fit together, so that the
-equation is a condition on `u : S → M` and `R_K ds ∧ dt` is a two-form on `S` with values in
-functions on `M`.
+The Floer equation $`(du - X_K)^{0,1} = 0` and the curvature
+$`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}` are defined in local coordinates
+$`z = s + i t`. This file reads them in every holomorphic chart $`e` of $`S` and shows that the
+readings fit together, so that the equation is a condition on $`u : S \to M` and $`R_K ds \land dt`
+is a two-form on $`S` with values in functions on $`M`.
 
-* **The perturbation in a chart.** In a holomorphic chart `e`, the perturbation reads as the datum
-  `ζ ↦ K(e⁻¹ ζ) ∘ d(e⁻¹)_ζ` on `ℂ` (`TauCeti.Floer.perturbationInChart`), with components
-  `K_s` and `K_t` its values on `1` and `i`. In the preferred chart at `z`, read at `z`, it is
-  `K z` itself (`TauCeti.Floer.perturbationInChart_chartAt_self`). If `τ = e' ∘ e⁻¹` is the
-  transition to a second holomorphic chart `e'`, the reading in `e` is the reading in `e'` at `τ ζ`
-  precomposed with multiplication by `τ'(ζ)`
-  (`TauCeti.Floer.perturbationInChart_apply_eq_apply_deriv_mul`): it is the pullback of the reading
-  in `e'` along `τ` (`TauCeti.Floer.perturbationPullback`).
-* **The curvature is a two-form.** Where the perturbation read in `e'` is `C¹`, the curvature read
-  in `e` (`TauCeti.SmoothTwoForm.hamiltonianCurvatureInChart`) is `|τ'(ζ)|²` times the curvature
-  read in `e'` at `τ ζ` (`TauCeti.SmoothTwoForm.hamiltonianCurvatureInChart_eq_normSq_mul`), and
-  `|τ'|²` is the Jacobian determinant of `τ`. Equivalently, the two-forms `R_K^e ds ∧ dt` agree on
-  overlaps where the perturbation read in the chart is `C¹`. So `R_K` is a two-form on `S`
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvatureForm`), the curvature read in the preferred chart of
-  each point times the area form `(v, w) ↦ Im (conj v * w)` of its tangent space, and in every
-  holomorphic chart `e` in which the perturbation read in `e` is `C¹` at the point, it is
-  `R_K^e ds ∧ dt` (`TauCeti.SmoothTwoForm.hamiltonianCurvatureForm_mfderiv_symm_apply`).
-* **The equation is independent of the chart.** A map `u : S → M` differentiable at `z`, for a
-  perturbation `K z` differentiable at `u z`, solves the Floer equation for domain-dependent almost
-  complex structures `J(z, x)` at `z` in the chart `e` (`TauCeti.SmoothTwoForm.IsFloerAtInChart`)
-  exactly when it solves it in any other holomorphic chart at `z`
-  (`TauCeti.SmoothTwoForm.isFloerAtInChart_iff_isFloerAtInChart`). This is the naturality of the
-  perturbed derivative under the holomorphic change of coordinates `τ`. So, under the same
-  differentiability conditions, the Floer equation on `S` (`TauCeti.SmoothTwoForm.IsFloerAt`), the
-  equation in the preferred chart, may be read in any holomorphic chart
-  (`TauCeti.SmoothTwoForm.isFloerAt_iff_isFloerAtInChart`).
+* *The perturbation in a chart.* In a holomorphic chart $`e`, the perturbation reads as the datum
+  $`\zeta \mapsto K(e^{-1} \zeta) \circ d(e^{-1})_{\zeta}` on $`\mathbb{C}`
+  ({forward}`TauCeti.Floer.perturbationInChart`), with components $`K_s` and $`K_t` its values on
+  $`1` and $`i`. In the preferred chart at $`z`, read at $`z`, it is $`K(z)` itself
+  ({forward}`TauCeti.Floer.perturbationInChart_chartAt_self`). If $`\tau = e' \circ e^{-1}` is the
+  transition to a second holomorphic chart $`e'`, the reading in $`e` is the reading in $`e'` at
+  $`\tau \zeta` precomposed with multiplication by $`\tau'(\zeta)`
+  ({forward}`TauCeti.Floer.perturbationInChart_apply_eq_apply_deriv_mul`): it is the pullback of the
+  reading in $`e'` along $`\tau` ({name}`TauCeti.Floer.perturbationPullback`).
+* *The curvature is a two-form.* Where the perturbation read in $`e'` is $`C^1`, the curvature read
+  in $`e` ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvatureInChart`) is $`|\tau'(\zeta)|^2`
+  times the curvature read in $`e'` at $`\tau \zeta`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvatureInChart_eq_normSq_mul`), and $`|\tau'|^2` is
+  the Jacobian determinant of $`\tau`. Equivalently, the two-forms $`R_K^e ds \land dt` agree on
+  overlaps where the perturbation read in the chart is $`C^1`. So $`R_K` is a two-form on $`S`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvatureForm`), the curvature read in the preferred
+  chart of each point times the area form
+  $`(v, w) \mapsto \operatorname{Im}(\operatorname{conj}(v) \cdot w)` of its tangent space, and in
+  every holomorphic chart $`e` in which the perturbation read in $`e` is $`C^1` at the point, it is
+  $`R_K^e ds \land dt`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvatureForm_mfderiv_symm_apply`).
+* *The equation is independent of the chart.* A map $`u : S \to M` differentiable at $`z`, for a
+  perturbation $`K(z)` differentiable at $`u(z)`, solves the Floer equation for domain-dependent
+  almost complex structures $`J(z, x)` at $`z` in the chart $`e`
+  ({forward}`TauCeti.SmoothTwoForm.IsFloerAtInChart`) exactly when it solves it in any other
+  holomorphic chart at $`z`
+  ({forward}`TauCeti.SmoothTwoForm.isFloerAtInChart_iff_isFloerAtInChart`). This is the naturality
+  of the perturbed derivative under the holomorphic change of coordinates $`\tau`. So, under the
+  same differentiability conditions, the Floer equation on $`S`
+  ({forward}`TauCeti.SmoothTwoForm.IsFloerAt`), the equation in the preferred chart, may be read in
+  any holomorphic chart ({forward}`TauCeti.SmoothTwoForm.isFloerAt_iff_isFloerAtInChart`).
 
-The coordinate-change laws on `ℂ` that these globalize are
-`TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback` and
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_perturbationPullback`.
+The coordinate-change laws on $`\mathbb{C}` that these globalize are
+{name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback` and
+{name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_perturbationPullback`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Section 8.1, on Hamiltonian perturbations on Riemann surfaces, their curvature and the
   inhomogeneous Cauchy–Riemann equation.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8e, on perturbation one-forms
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8e, on perturbation one-forms
   with values in Hamiltonian functions and their curvature.
 -/
 
@@ -88,9 +98,10 @@ namespace Floer
 
 variable {M : Type*}
 
-/-- A Hamiltonian perturbation `K` on a Riemann surface `S`, read in a chart `e`: at `ζ` in the
-chart target and `x ∈ M`, the form `K(e⁻¹ ζ, x) ∘ d(e⁻¹)_ζ` on `ℂ`. Its values on `1` and `i` are
-the components `K_s` and `K_t` of `K = K_s ds + K_t dt` in the coordinate `ζ = s + i t`. -/
+/-- A Hamiltonian perturbation {lean}`K` on a Riemann surface {lean}`S`, read in a chart {lean}`e`:
+at {lean}`ζ` in the chart target and $`x \in M`, the form
+$`K(e^{-1} \zeta, x) \circ d(e^{-1})_{\zeta}` on $`\mathbb{C}`. Its values on $`1` and $`i` are the
+components $`K_s` and $`K_t` of $`K = K_s ds + K_t dt` in the coordinate $`\zeta = s + i t`. -/
 def perturbationInChart (K : S → M → ℂ →L[ℝ] ℝ) (e : OpenPartialHomeomorph S ℂ) (ζ : ℂ)
     (x : M) : ℂ →L[ℝ] ℝ :=
   (K (e.symm ζ) x).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e.symm ζ)
@@ -101,8 +112,8 @@ theorem perturbationInChart_apply (K : S → M → ℂ →L[ℝ] ℝ) (e : OpenP
     perturbationInChart K e ζ x v = K (e.symm ζ) x (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e.symm ζ v) :=
   (rfl)
 
-/-- In the preferred chart at `z`, read at `z` itself, the perturbation is `K z`: the tangent
-coordinates of `T_z S` are those of the preferred chart at `z`. -/
+/-- In the preferred chart at {lean}`z`, read at {lean}`z` itself, the perturbation is {lean}`K z`:
+the tangent coordinates of $`T_z S` are those of the preferred chart at {lean}`z`. -/
 @[simp]
 theorem perturbationInChart_chartAt_self (K : S → M → ℂ →L[ℝ] ℝ) (z : S) (x : M) :
     perturbationInChart K (chartAt ℂ z) (chartAt ℂ z z) x = K z x := by
@@ -112,9 +123,10 @@ theorem perturbationInChart_chartAt_self (K : S → M → ℂ →L[ℝ] ℝ) (z 
 
 variable {K : S → M → ℂ →L[ℝ] ℝ} {e e' : OpenPartialHomeomorph S ℂ}
 
-/-- **Changing the chart.** If `ζ` lies in the source of the transition `τ = e' ∘ e⁻¹` between
-holomorphic charts, the perturbation read in `e` at `ζ` is the perturbation read in `e'` at `τ ζ`
-precomposed with multiplication by `τ'(ζ)`. -/
+/-- *Changing the chart.* If {lean}`ζ` lies in the source of the transition
+$`\tau = e' \circ e^{-1}` between holomorphic charts, the perturbation read in {lean}`e` at
+{lean}`ζ` is the perturbation read in {lean}`e'` at $`\tau \zeta` precomposed with multiplication by
+$`\tau'(\zeta)`. -/
 theorem perturbationInChart_apply_eq_apply_deriv_mul (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) {ζ : ℂ}
     (hζ : ζ ∈ (e.symm.trans e').source) (x : M) (v : ℂ) :
@@ -124,9 +136,10 @@ theorem perturbationInChart_apply_eq_apply_deriv_mul (he : e ∈ IsManifold.maxi
   rw [perturbationInChart_apply, perturbationInChart_apply,
     mfderiv_symm_apply_eq_mfderiv_symm_apply_deriv_mul he he' hζ, e'.left_inv hζ'.2]
 
-/-- The components of the perturbation read in `e`, in the real coordinates `ℝ × ℝ` of `ℂ`, are
-the pullbacks along the transition `τ = e' ∘ e⁻¹` of the components of the perturbation read in
-`e'`, at every point of the source of `τ`. -/
+/-- The components of the perturbation read in {lean}`e`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R}` of $`\mathbb{C}`, are the pullbacks along the transition
+$`\tau = e' \circ e^{-1}` of the components of the perturbation read in {lean}`e'`, at every point
+of the source of $`\tau`. -/
 theorem perturbationInChart_eq_perturbationPullback
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     {w : ℝ × ℝ} (hw : Complex.equivRealProdCLM.symm w ∈ (e.symm.trans e').source) (v : ℝ × ℝ)
@@ -141,8 +154,9 @@ theorem perturbationInChart_eq_perturbationPullback
     (hasDerivAt_symm_trans he he' hw), perturbationInChart_apply_eq_apply_deriv_mul he he' hw,
     comp_apply]
 
-/-- Near every point of the source of the transition `τ = e' ∘ e⁻¹`, the components of the
-perturbation read in `e` are the pullbacks along `τ` of the components read in `e'`. -/
+/-- Near every point of the source of the transition $`\tau = e' \circ e^{-1}`, the components of
+the perturbation read in {lean}`e` are the pullbacks along $`\tau` of the components read in
+{lean}`e'`. -/
 theorem perturbationInChart_eventuallyEq_perturbationPullback
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     {w : ℝ × ℝ} (hw : Complex.equivRealProdCLM.symm w ∈ (e.symm.trans e').source) (v : ℝ × ℝ) :
@@ -157,8 +171,8 @@ theorem perturbationInChart_eventuallyEq_perturbationPullback
   funext y
   exact perturbationInChart_eq_perturbationPullback he he' hz v y
 
-/-- The two components of `perturbationInChart_eventuallyEq_perturbationPullback`, on the vectors
-`1` and `i`. -/
+/-- The two components of {name}`perturbationInChart_eventuallyEq_perturbationPullback`, on the
+vectors $`1` and $`i`. -/
 private theorem components_eventuallyEq_perturbationPullback
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     {w : ℝ × ℝ} (hw : Complex.equivRealProdCLM.symm w ∈ (e.symm.trans e').source) :
@@ -189,9 +203,10 @@ open Floer
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
 
-/-- The curvature `R_K = ∂ₛK_t - ∂ₜK_s - {K_s, K_t}` of a Hamiltonian perturbation `K` on a Riemann
-surface, read in the chart `e` at the coordinate `ζ = s + i t`: the curvature
-`TauCeti.SmoothTwoForm.hamiltonianCurvature` of the components of the perturbation read in `e`. -/
+/-- The curvature $`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}` of a Hamiltonian
+perturbation {lean}`K` on a Riemann surface, read in the chart {lean}`e` at the coordinate
+$`\zeta = s + i t`: the curvature {name}`TauCeti.SmoothTwoForm.hamiltonianCurvature` of the
+components of the perturbation read in {lean}`e`. -/
 def hamiltonianCurvatureInChart (ω : SmoothTwoForm I M) (K : S → M → ℂ →L[ℝ] ℝ)
     (e : OpenPartialHomeomorph S ℂ) (ζ : ℂ) (x : M) : ℝ :=
   ω.hamiltonianCurvature
@@ -210,11 +225,12 @@ theorem hamiltonianCurvatureInChart_def (ω : SmoothTwoForm I M) (K : S → M �
 
 variable {K : S → M → ℂ →L[ℝ] ℝ} {e e' : OpenPartialHomeomorph S ℂ} {z : S}
 
-/-- **The curvature transforms as a two-form.** If `ζ` lies in the source of the transition
-`τ = e' ∘ e⁻¹` between holomorphic charts, and the perturbation read in `e'` is `C¹` jointly in the
-domain and target points at `(τ ζ, x)`, then the curvature read in `e` at `ζ` is `|τ'(ζ)|²` times
-the curvature read in `e'` at `τ ζ`. Since `|τ'(ζ)|²` is the Jacobian determinant of `τ`, the
-two-forms `R_K ds ∧ dt` read in the two charts agree. -/
+/-- *The curvature transforms as a two-form.* If {lean}`ζ` lies in the source of the transition
+$`\tau = e' \circ e^{-1}` between holomorphic charts, and the perturbation read in {lean}`e'` is
+$`C^1` jointly in the domain and target points at $`(\tau \zeta, x)`, then the curvature read in
+{lean}`e` at {lean}`ζ` is $`|\tau'(\zeta)|^2` times the curvature read in {lean}`e'` at
+$`\tau \zeta`. Since $`|\tau'(\zeta)|^2` is the Jacobian determinant of $`\tau`, the two-forms
+$`R_K ds \land dt` read in the two charts agree. -/
 theorem hamiltonianCurvatureInChart_eq_normSq_mul (ω : SmoothTwoForm I M)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     {ζ : ℂ} (hζ : ζ ∈ (e.symm.trans e').source) {x : M}
@@ -257,12 +273,12 @@ theorem hamiltonianCurvatureInChart_eq_normSq_mul (ω : SmoothTwoForm I M)
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- The curvature two-form `R_K ds ∧ dt` of a Hamiltonian perturbation `K` on a Riemann surface, at
-`z ∈ S` and `x ∈ M`: on tangent vectors `v, w ∈ T_z S = ℂ`, given in the coordinates of the
-preferred chart `c` at `z`, the curvature read in `c` at `c z` times the area form
-`Im (conj v * w)` (`Complex.areaForm`). It reads as `R_K ds ∧ dt` in every holomorphic chart in
-which the perturbation is `C¹` at the point
-(`TauCeti.SmoothTwoForm.hamiltonianCurvatureForm_mfderiv_symm_apply`). -/
+/-- The curvature two-form $`R_K ds \land dt` of a Hamiltonian perturbation {lean}`K` on a Riemann
+surface, at $`z \in S` and $`x \in M`: on tangent vectors $`v, w \in T_z S = \mathbb{C}`, given in
+the coordinates of the preferred chart $`c` at {lean}`z`, the curvature read in $`c` at $`c(z)`
+times the area form $`\operatorname{Im}(\operatorname{conj}(v) \cdot w)` ({name}`Complex.areaForm`).
+It reads as $`R_K ds \land dt` in every holomorphic chart in which the perturbation is $`C^1` at the
+point ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvatureForm_mfderiv_symm_apply`). -/
 def hamiltonianCurvatureForm (ω : SmoothTwoForm I M) (K : S → M → ℂ →L[ℝ] ℝ) (z : S) (x : M) :
     ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] ℝ :=
   ω.hamiltonianCurvatureInChart K (chartAt ℂ z) (chartAt ℂ z z) x • Complex.orientation.areaForm
@@ -276,11 +292,11 @@ theorem hamiltonianCurvatureForm_apply (ω : SmoothTwoForm I M) (K : S → M →
   rw [hamiltonianCurvatureForm, LinearMap.smul_apply, LinearMap.smul_apply, Complex.areaForm,
     smul_eq_mul]
 
-/-- **The curvature two-form in a holomorphic chart.** Let `e` be a holomorphic chart at `z` in
-which the perturbation is `C¹` jointly in the domain and target points at `(e z, x)`. On the
-images under `d(e⁻¹)_{e z}` of tangent vectors `a, b` of the chart, the curvature two-form at `z`
-is the curvature read in `e` times the area `Im (ā b)`: the two-form reads as `R_K^e ds ∧ dt` in
-`e`. -/
+/-- *The curvature two-form in a holomorphic chart.* Let {lean}`e` be a holomorphic chart at
+{lean}`z` in which the perturbation is $`C^1` jointly in the domain and target points at
+{lean}`(e z, x)`. On the images under $`d(e^{-1})_{e z}` of tangent vectors $`a, b` of the chart,
+the curvature two-form at {lean}`z` is the curvature read in {lean}`e` times the area
+$`\operatorname{Im}(\bar{a} b)`: the two-form reads as $`R_K^e ds \land dt` in {lean}`e`. -/
 theorem hamiltonianCurvatureForm_mfderiv_symm_apply [IsManifold 𝓘(ℂ) 1 S]
     (ω : SmoothTwoForm I M) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (hz : z ∈ e.source)
     {x : M} (hK : ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) 1
@@ -315,10 +331,10 @@ theorem hamiltonianCurvatureForm_mfderiv_symm_apply [IsManifold 𝓘(ℂ) 1 S]
 
 /-! ### The Floer equation in holomorphic charts -/
 
-/-- The Floer equation `(du - X_K)^{0,1} = 0` for a map `u : S → M` at `z`, read in the chart `e`
-of `S`: the perturbed derivative `du - X_K` of the coordinate expression `u ∘ e⁻¹`, for the
-components of the perturbation read in `e`, is complex linear at `e z` for the structure
-`J(z, u z)`. -/
+/-- The Floer equation $`(du - X_K)^{0,1} = 0` for a map $`u : S \to M` at {lean}`z`, read in the
+chart {lean}`e` of {lean}`S`: the perturbed derivative $`du - X_K` of the coordinate expression
+$`u \circ e^{-1}`, for the components of the perturbation read in {lean}`e`, is complex linear at
+{lean}`e z` for the structure {lean}`J z (u z)`. -/
 def IsFloerAtInChart (ω : SmoothTwoForm I M) (K : S → M → ℂ →L[ℝ] ℝ)
     (J : S → (x : M) → AlmostComplexStructure (TangentSpace I x)) (u : S → M)
     (e : OpenPartialHomeomorph S ℂ) (z : S) : Prop :=
@@ -343,7 +359,7 @@ theorem isFloerAtInChart_def (ω : SmoothTwoForm I M) (K : S → M → ℂ →L[
 
 variable {J : S → (x : M) → AlmostComplexStructure (TangentSpace I x)} {u : S → M}
 
-/-- One direction of `TauCeti.SmoothTwoForm.isFloerAtInChart_iff_isFloerAtInChart`. -/
+/-- One direction of {forward}`TauCeti.SmoothTwoForm.isFloerAtInChart_iff_isFloerAtInChart`. -/
 private theorem IsFloerAtInChart.of_isFloerAtInChart (ω : SmoothTwoForm I M)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     (hz : z ∈ e.source) (hz' : z ∈ e'.source) (hu : MDifferentiableAt 𝓘(ℝ, ℂ) I u z)
@@ -390,10 +406,11 @@ private theorem IsFloerAtInChart.of_isFloerAtInChart (ω : SmoothTwoForm I M)
       (comp_symm_comp_equivRealProdCLM_symm_eventuallyEq_comp_realChart u hw)]
   exact key
 
-/-- **The Floer equation does not depend on the holomorphic chart.** At a point `z` in the
-sources of two holomorphic charts `e` and `e'`, a map `u`, differentiable at `z`, solves the Floer
-equation read in `e` exactly when it solves the equation read in `e'`, provided the perturbation at
-`z` is differentiable in the target point at `u z`. -/
+/-- *The Floer equation does not depend on the holomorphic chart.* At a point {lean}`z` in the
+sources of two holomorphic charts {lean}`e` and {lean}`e'`, a map {lean}`u`, differentiable at
+{lean}`z`, solves the Floer equation read in {lean}`e` exactly when it solves the equation read in
+{lean}`e'`, provided the perturbation at {lean}`z` is differentiable in the target point at
+{lean}`u z`. -/
 theorem isFloerAtInChart_iff_isFloerAtInChart (ω : SmoothTwoForm I M)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
     (hz : z ∈ e.source) (hz' : z ∈ e'.source) (hu : MDifferentiableAt 𝓘(ℝ, ℂ) I u z)
@@ -402,10 +419,11 @@ theorem isFloerAtInChart_iff_isFloerAtInChart (ω : SmoothTwoForm I M)
   ⟨IsFloerAtInChart.of_isFloerAtInChart ω he' he hz' hz hu hK,
     IsFloerAtInChart.of_isFloerAtInChart ω he he' hz hz' hu hK⟩
 
-/-- The Floer equation `(du - X_K)^{0,1} = 0` for a map `u : S → M` at a point `z` of a Riemann
-surface: the equation read in the preferred chart at `z`. By
-`TauCeti.SmoothTwoForm.isFloerAt_iff_isFloerAtInChart`, when `u` is differentiable at `z` and `K z`
-is differentiable at `u z`, it may be read in any holomorphic chart at `z`. -/
+/-- The Floer equation $`(du - X_K)^{0,1} = 0` for a map $`u : S \to M` at a point {lean}`z` of a
+Riemann surface: the equation read in the preferred chart at {lean}`z`. By
+{forward}`TauCeti.SmoothTwoForm.isFloerAt_iff_isFloerAtInChart`, when {lean}`u` is differentiable at
+{lean}`z` and {lean}`K z` is differentiable at {lean}`u z`, it may be read in any holomorphic chart
+at {lean}`z`. -/
 def IsFloerAt (ω : SmoothTwoForm I M) (K : S → M → ℂ →L[ℝ] ℝ)
     (J : S → (x : M) → AlmostComplexStructure (TangentSpace I x)) (u : S → M) (z : S) : Prop :=
   ω.IsFloerAtInChart K J u (chartAt ℂ z) z
@@ -415,8 +433,9 @@ theorem isFloerAt_def (ω : SmoothTwoForm I M) (K : S → M → ℂ →L[ℝ] �
     ω.IsFloerAt K J u z ↔ ω.IsFloerAtInChart K J u (chartAt ℂ z) z :=
   Iff.rfl
 
-/-- The Floer equation on a Riemann surface, for a map `u` differentiable at `z` and a perturbation
-`K z` differentiable at `u z`, may be read in any holomorphic chart at `z`. -/
+/-- The Floer equation on a Riemann surface, for a map {lean}`u` differentiable at {lean}`z` and a
+perturbation {lean}`K z` differentiable at {lean}`u z`, may be read in any holomorphic chart at
+{lean}`z`. -/
 theorem isFloerAt_iff_isFloerAtInChart [IsManifold 𝓘(ℂ) 1 S] (ω : SmoothTwoForm I M)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S) (hz : z ∈ e.source)
     (hu : MDifferentiableAt 𝓘(ℝ, ℂ) I u z)

@@ -10,110 +10,123 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.PairOfPants
 public import TauCeti.Geometry.Symplectic.Floer.Cap.RelativeChern.Basic
 import TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder.Collared
 import TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder.RelativeChern
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index invariant of capped cylinders and pairs of pants
 
-The Riemann–Roch formula computes the index of a real Cauchy–Riemann operator on a punctured
-Riemann surface, such as the linearized Floer operator along a Floer cylinder or pair of pants in a
-manifold, from frames of the tangent bundle along the asymptotic orbits: it is `n` times the Euler
-characteristic of the surface, plus twice the relative first Chern number `c₁^ρ` of the pulled-back
-tangent bundle relative to the frames `ρ`, plus the Conley–Zehnder indices of the inputs read in
-`ρ` minus those of the outputs. Each of these terms depends on `ρ`, but their combination does not
-(`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq`,
-`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`).
-Capped Hamiltonian Floer theory grades its generators instead by the Conley–Zehnder indices of
-the capped orbits, read in frames extending over the caps
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`), and indexes its counts by the class of a
-cylinder or pair of pants relative to the caps. This file identifies the frame-dependent
-combination of the Riemann–Roch formula with the corresponding combination of capped indices and
-the first Chern number of the class.
+The Riemann–Roch formula computes the index of a real Cauchy–Riemann operator on a punctured Riemann
+surface, such as the linearized Floer operator along a Floer cylinder or pair of pants in a
+manifold, from frames of the tangent bundle along the asymptotic orbits: it is $`n` times the Euler
+characteristic of the surface, plus twice the relative first Chern number $`c_1^{\rho}` of the
+pulled-back tangent bundle relative to the frames $`\rho`, plus the Conley–Zehnder indices of the
+inputs read in $`\rho` minus those of the outputs. Each of these terms depends on $`\rho`, but their
+combination does not
+({name}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq`,
+{name}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`).
+Capped Hamiltonian Floer theory grades its generators instead by the Conley–Zehnder indices of the
+capped orbits, read in frames extending over the caps
+({name}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`), and indexes its counts by the class of
+a cylinder or pair of pants relative to the caps. This file identifies the frame-dependent
+combination of the Riemann–Roch formula with the corresponding combination of capped indices and the
+first Chern number of the class.
 
-* **Cylinders.** For a smooth based homotopy `w` from `γ₁` to `γ₂` at `x` with smooth based caps
-  `u₁`, `u₂`, and continuous families `Φ₁`, `Φ₂` of linear maps along the loops preserving `σ`,
+* *Cylinders.* For a smooth based homotopy $`w` from $`\gamma_1` to $`\gamma_2` at $`x` with smooth
+  based caps $`u_1`, $`u_2`, and continuous families $`\Phi_1`, $`\Phi_2` of linear maps along the
+  loops preserving $`\sigma`,
 
-  `2 c₁((w ≫ u₂) -ᵥ u₁) + CZ(Φ₂; γ₂, u₂) - CZ(Φ₁; γ₁, u₁) = 2 c₁^ρ(w) + CZ^ρ(Φ₂) - CZ^ρ(Φ₁)`
+  $`2 c_1((w \gg u_2) -_v u_1) + \operatorname{CZ}(\Phi_2; \gamma_2, u_2) - \operatorname{CZ}(\Phi_1; \gamma_1, u_1) = 2 c_1^{\rho}(w) + \operatorname{CZ}^{\rho}(\Phi_2) - \operatorname{CZ}^{\rho}(\Phi_1)`
 
-  for all periodic unitary frames `ρ` along the two loops
-  (`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`).
-* **Pairs of pants.** For a smooth pair of pants `w` with output `γ₀` and inputs `γ₁`, `γ₂`, a
-  smooth based homotopy from `γ₀` to the collared concatenation of `γ₁` and `γ₂`, with smooth
-  based caps `u₀`, `u₁`, `u₂`,
+  for all periodic unitary frames $`\rho` along the two loops
+  ({forward}`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`).
+* *Pairs of pants.* For a smooth pair of pants $`w` with output $`\gamma_0` and inputs $`\gamma_1`,
+  $`\gamma_2`, a smooth based homotopy from $`\gamma_0` to the collared concatenation of $`\gamma_1`
+  and $`\gamma_2`, with smooth based caps $`u_0`, $`u_1`, $`u_2`,
 
-  `2 c₁(pantsGlue P D₁ D₂ -ᵥ D₀) + CZ(Φ₁; u₁) + CZ(Φ₂; u₂) - CZ(Φ₀; u₀)`
-  `= 2 c₁^ρ(w) + CZ^ρ(Φ₁) + CZ^ρ(Φ₂) - CZ^ρ(Φ₀)`
+  $`2 c_1(\operatorname{pantsGlue}(P, D_1, D_2) -_v D_0) + \operatorname{CZ}(\Phi_1; u_1) + \operatorname{CZ}(\Phi_2; u_2) - \operatorname{CZ}(\Phi_0; u_0)`
+  $`= 2 c_1^{\rho}(w) + \operatorname{CZ}^{\rho}(\Phi_1) + \operatorname{CZ}^{\rho}(\Phi_2) - \operatorname{CZ}^{\rho}(\Phi_0)`
 
-  for all periodic unitary frames `ρ₀`, `ρ₁`, `ρ₂` along the three loops, the input frames agreeing
-  at `x`, with `c₁^ρ(w)` taken relative to `ρ₀` and the frame along the collared concatenation
-  that runs through `ρ₁` and `ρ₂` (in the namespace `TauCeti.Floer`,
-  `IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`).
-  Here `Dᵢ` is the raw cap of `uᵢ` and `P` the class of the pair of pants.
-* **Raw caps and cap classes.** Recapping a raw cap by a sphere `a` lowers its Conley–Zehnder
-  index by `2 c₁(a)` (`TauCeti.Floer.RawCap.conleyZehnderIndex_vadd`) and changes the class of the
-  capped surface by `a` with the opposite sign, so the left-hand sides do not depend on the caps.
+  for all periodic unitary frames $`\rho_0`, $`\rho_1`, $`\rho_2` along the three loops, the input
+  frames agreeing at $`x`, with $`c_1^{\rho}(w)` taken relative to $`\rho_0` and the frame along the
+  collared concatenation that runs through $`\rho_1` and $`\rho_2` (in the namespace TauCeti.Floer,
+  {forward (full := TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq)}`IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`).
+  Here $`D_i` is the raw cap of $`u_i` and $`P` the class of the pair of pants.
+* *Raw caps and cap classes.* Recapping a raw cap by a sphere $`a` lowers its Conley–Zehnder index
+  by $`2 c_1(a)` ({name}`TauCeti.Floer.RawCap.conleyZehnderIndex_vadd`) and changes the class of the
+  capped surface by $`a` with the opposite sign, so the left-hand sides do not depend on the caps.
   Both identities therefore hold for all raw caps of loops which have smooth based caps
-  (`TauCeti.Floer.RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`,
-  `TauCeti.Floer.RawCap.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`), and
-  descend to the cap classes `TauCeti.Floer.SphericalCapClass ω c γ` of capped Floer theory, for
-  `c` the first Chern number on spherical classes, with the class `glue w q₂ -ᵥ q₁` of a capped
-  cylinder or `pantsGlue P q₁ q₂ -ᵥ q₀` of a capped pair of pants in the period group (in the
-  namespace `TauCeti.Floer.SphericalCapClass`, `two_mul_chern_glue_add_conleyZehnderIndex_sub_eq`
-  and `two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq`). For families starting at the
-  identity and ending at maps without the eigenvalue `1`, as the linearized flows along
-  nondegenerate orbits do, the indices are the gradings `μ` of the cap classes, and the left-hand
-  sides are the integers `2 c₁(A) + μ(q₂) - μ(q₁)` for `A = glue w q₂ -ᵥ q₁` and
-  `2 c₁(A) + μ(q₁) + μ(q₂) - μ(q₀)` for `A = pantsGlue P q₁ q₂ -ᵥ q₀`
-  (`two_mul_chern_glue_add_grading_sub_eq`, `two_mul_chern_pantsGlue_add_grading_add_sub_eq`, in
-  the same namespace). These classes `A` are minus the classes
-  `cylinderClass (SphericalCapClass.glue w) q₂ q₁ = q₁ -ᵥ glue w q₂` and
-  `productClass (SphericalCapClass.pantsGlue P) q₁ q₂ q₀ = q₀ -ᵥ pantsGlue P q₁ q₂` of
-  `TauCeti/Geometry/Symplectic/Floer/Cap/RelativeChern/CapClass.lean`.
+  ({forward}`TauCeti.Floer.RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`,
+  {forward}`TauCeti.Floer.RawCap.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`),
+  and descend to the cap classes $`\operatorname{SphericalCapClass}(\omega, c, \gamma)` of capped
+  Floer theory, for $`c` the first Chern number on spherical classes, with the class
+  $`\operatorname{glue}(w, q_2) -_v q_1` of a capped cylinder or
+  $`\operatorname{pantsGlue}(P, q_1, q_2) -_v q_0` of a capped pair of pants in the period group (in
+  the namespace {name}`TauCeti.Floer.SphericalCapClass`,
+  {forward (full := TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_conleyZehnderIndex_sub_eq)}`two_mul_chern_glue_add_conleyZehnderIndex_sub_eq`
+  and
+  {forward (full := TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq)}`two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq`).
+  For families starting at the identity and ending at maps without the eigenvalue $`1`, as the
+  linearized flows along nondegenerate orbits do, the indices are the gradings $`\mu` of the cap
+  classes, and the left-hand sides are the integers $`2 c_1(A) + \mu(q_2) - \mu(q_1)` for
+  $`A = \operatorname{glue}(w, q_2) -_v q_1` and $`2 c_1(A) + \mu(q_1) + \mu(q_2) - \mu(q_0)` for
+  $`A = \operatorname{pantsGlue}(P, q_1, q_2) -_v q_0`
+  ({forward (full := TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_grading_sub_eq)}`two_mul_chern_glue_add_grading_sub_eq`,
+  {forward (full := TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_grading_add_sub_eq)}`two_mul_chern_pantsGlue_add_grading_add_sub_eq`,
+  in the same namespace). These classes $`A` are minus the classes
+  $`\operatorname{cylinderClass}(\operatorname{glue}(w), q_2, q_1) = q_1 -_v \operatorname{glue}(w, q_2)`
+  and
+  $`\operatorname{productClass}(\operatorname{pantsGlue}(P), q_1, q_2, q_0) = q_0 -_v \operatorname{pantsGlue}(P, q_1, q_2)`
+  of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.RelativeChern.CapClass`.
 
-Both are proved by choosing, in the frame-independent combination, the frames which extend over
-the caps. Relative to them the relative first Chern number is the first Chern number of the class
-(`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber`,
-`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber`), and
-the indices are the indices of the capped loops
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`). For the pair of pants the inputs are the
-two halves `t ↦ t / 2` and `t ↦ (1 + t) / 2` of the input end, along which the collared
-concatenation runs through `γ₁` and `γ₂` reparametrized by `t ↦ β (3 t - 1)`, with
-`β = Real.smoothTransition`; reparametrizing a family and a frame together does not change the index
-(`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_reparam`).
+Both are proved by choosing, in the frame-independent combination, the frames which extend over the
+caps. Relative to them the relative first Chern number is the first Chern number of the class
+({name}`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber`,
+{name}`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber`),
+and the indices are the indices of the capped loops
+({name}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`). For the pair of pants the inputs are
+the two halves $`t \mapsto t / 2` and $`t \mapsto (1 + t) / 2` of the input end, along which the
+collared concatenation runs through $`\gamma_1` and $`\gamma_2` reparametrized by
+$`t \mapsto \beta (3 t - 1)`, with {forward_lean}`β = Real.smoothTransition`; reparametrizing a
+family and a frame together does not change the index
+({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_reparam`).
 
-In the sign convention of `TauCeti.SymplecticForm.conleyZehnderIndex` the index of a capped
-nondegenerate orbit is its grading `μ` (`TauCeti.Floer.SphericalCapClass.grading`), and the class
-`A` of a pair of pants relative to orbit cap classes is the glued cap minus the output cap, since
-orbit cap classes glue spheres with the opposite orientation
-(`TauCeti.Floer.OrbitCapClass.productClass_pantsGlue`). For linearized flows along nondegenerate
-orbits the left-hand side for the pair of pants is therefore `μ₁ + μ₂ - μ₀ + 2 c₁(A)`, which is `n`
-more than the expected index of the pair of pants.
+In the sign convention of {name}`TauCeti.SymplecticForm.conleyZehnderIndex` the index of a capped
+nondegenerate orbit is its grading $`\mu` ({name}`TauCeti.Floer.SphericalCapClass.grading`), and the
+class $`A` of a pair of pants relative to orbit cap classes is the glued cap minus the output cap,
+since orbit cap classes glue spheres with the opposite orientation
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.PantsGlue")}`TauCeti.Floer.OrbitCapClass.productClass_pantsGlue`).
+For linearized flows along nondegenerate orbits the left-hand side for the pair of pants is
+therefore $`\mu_1 + \mu_2 - \mu_0 + 2 c_1(A)`, which is $`n` more than the expected index of the
+pair of pants.
 
 ## Main results
 
-* `TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`:
+* {forward}`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`:
   the index invariant of a capped cylinder in frames along its ends.
-* `IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq` (in the
-  namespace `TauCeti.Floer`): the index invariant of a capped pair of pants in frames along its
-  three boundary loops.
-* `TauCeti.Floer.RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`,
-  `TauCeti.Floer.RawCap.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`: the
-  same identities at arbitrary raw caps.
-* `TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_conleyZehnderIndex_sub_eq`,
-  `TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq`: the
-  same identities at cap classes, with the class of the capped surface in the period group.
-* `TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_grading_sub_eq`,
-  `TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_grading_add_sub_eq`: at
+* {forward (full := TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq)}`IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`
+  (in the namespace TauCeti.Floer): the index invariant of a capped pair of pants in frames along
+  its three boundary loops.
+* {forward}`TauCeti.Floer.RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`,
+  {forward}`TauCeti.Floer.RawCap.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`:
+  the same identities at arbitrary raw caps.
+* {forward}`TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_conleyZehnderIndex_sub_eq`,
+  {forward}`TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq`:
+  the same identities at cap classes, with the class of the capped surface in the period group.
+* {forward}`TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_grading_sub_eq`,
+  {forward}`TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_grading_add_sub_eq`: at
   nondegenerate loops, in terms of the gradings of the cap classes.
 
 ## References
 
-* C. Wendl, *Lectures on Symplectic Field Theory*, arXiv:1612.01009 (the Riemann–Roch formula for
+* C. Wendl, _Lectures on Symplectic Field Theory_, arXiv:1612.01009 (the Riemann–Roch formula for
   punctured surfaces in terms of asymptotic trivializations, and the relative first Chern number
-  `c₁^τ`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+  $`c_1^{\tau}`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the relative first Chern number by clutching) and Section 12.1 (the grading of
   capped periodic orbits).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis, ETH Zürich
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis, ETH Zürich
   (1995), on the index of the pair of pants in terms of capped orbits.
 -/
 
@@ -137,8 +150,8 @@ variable [T2Space M] [SigmaCompactSpace M] {x : M} {γ₀ γ₁ γ₂ : Ω M x} 
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The ends of the cylinder `c` of a smooth based homotopy from `γ` to `γ'` are `γ` and `γ'`, and
-its loops close up. -/
+/-- The ends of the cylinder {lean}`c` of a smooth based homotopy from {lean}`γ` to {lean}`γ'` are
+{lean}`γ` and {lean}`γ'`, and its loops close up. -/
 private theorem IsSmoothBasedHomotopy.cylinder_ends {γ γ' : Ω M x}
     (hw : IsSmoothBasedHomotopy I γ γ' w) {c : C(Fin 2 → unitInterval, M)}
     (hc : ∀ y, c y = w (y 0, y 1)) :
@@ -153,9 +166,10 @@ private theorem IsSmoothBasedHomotopy.cylinder_ends {γ γ' : Ω M x}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)]
   [T2Space M] [SigmaCompactSpace M] in
-/-- The restriction of a unitary frame over a smooth based cap of `γ`, complex linear for `J` and
-constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square, is a periodic unitary
-frame, complex linear for `J`, along every map with the values of `γ`. -/
+/-- The restriction of a unitary frame over a smooth based cap of {lean}`γ`, complex linear for
+{lean}`J` and constant on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the unit square, is a
+periodic unitary frame, complex linear for {lean}`J`, along every map with the values of {lean}`γ`.
+-/
 private theorem IsSmoothBasedCap.frame_end {γ : Ω M x} {u : ℝ × ℝ → M}
     (hu : IsSmoothBasedCap I γ u) {χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)}
     (hχ : IsSymplecticFrame σ (imInnerSymplecticForm G) u χ)
@@ -170,8 +184,8 @@ private theorem IsSmoothBasedCap.frame_end {γ : Ω M x} {u : ℝ × ℝ → M}
     apply_zero_eq_apply_one_of_eq_on_edges hχ₀⟩
 
 omit [Fact (finrank ℝ E = 2 * finrank ℂ G)] in
-/-- The Conley–Zehnder index of a family along a loop reparametrized by `r`, read in the frame over
-a cap of the loop reparametrized by `r`, is the index of the capped loop. -/
+/-- The Conley–Zehnder index of a family along a loop reparametrized by {lean}`r`, read in the frame
+over a cap of the loop reparametrized by {lean}`r`, is the index of the capped loop. -/
 private theorem IsSmoothBasedCap.frameConleyZehnderIndex_eq {γ : Ω M x} {u : ℝ × ℝ → M}
     (h : σ.IsNondegenerate) (hu : IsSmoothBasedCap I γ u) {χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)}
     (hχ : IsSymplecticFrame σ (imInnerSymplecticForm G) u χ)
@@ -194,18 +208,20 @@ private theorem IsSmoothBasedCap.frameConleyZehnderIndex_eq {γ : Ω M x} {u : �
   (frameConleyZehnderIndex_reparam (hu.isSymplecticFrame_apply_zero_of_isSymplecticFrame hχ) hΦ
     hΦσ hr hr₀ hr₁ hψ hΨ hΨσ hψχ hΨΦ).trans (hu.conleyZehnderIndex_eq h hχ hχ₀ hΦ hΦσ).symm
 
-/-- **The index invariant of a capped cylinder.** Let `w` be a smooth based homotopy from a loop
-`γ₁` to a loop `γ₂` at `x`, a cylinder whose seam stays at `x`, with smooth based caps `u₁` of
-`γ₁` and `u₂` of `γ₂`, in a manifold with a fiberwise nondegenerate two-form `σ` compatible with
-an almost complex structure `J`. Let `Φ₁` and `Φ₂` be continuous families of linear maps along
-`γ₁` and `γ₂` preserving `σ`, such as the linearized flows along periodic orbits. Then for all
-periodic unitary frames `ρ₁` along `γ₁` and `ρ₂` along `γ₂`, complex linear for `J`, twice the
-first Chern number of the class of the capped cylinder, plus the Conley–Zehnder index of `Φ₂`
-along the capped loop `(γ₂, u₂)` minus that of `Φ₁` along `(γ₁, u₁)`, is twice the relative first
-Chern number of `(TM, J)` along the cylinder `c` of `w` relative to `ρ₁` and `ρ₂`, plus the index
-of `Φ₂` read in `ρ₂` minus that of `Φ₁` read in `ρ₁`. The right-hand side is the frame-dependent
-form of the index in the Riemann–Roch formula for the cylinder; the left-hand side involves no
-frame along the loops. -/
+/-- *The index invariant of a capped cylinder.* Let {lean}`w` be a smooth based homotopy from a loop
+{lean}`γ₁` to a loop {lean}`γ₂` at {lean}`x`, a cylinder whose seam stays at {lean}`x`, with smooth
+based caps {lean}`u₁` of {lean}`γ₁` and {lean}`u₂` of {lean}`γ₂`, in a manifold with a fiberwise
+nondegenerate two-form {lean}`σ` compatible with an almost complex structure {lean}`J`. Let
+{lean}`Φ₁` and {lean}`Φ₂` be continuous families of linear maps along {lean}`γ₁` and {lean}`γ₂`
+preserving {lean}`σ`, such as the linearized flows along periodic orbits. Then for all periodic
+unitary frames {lean}`ρ₁` along {lean}`γ₁` and {lean}`ρ₂` along {lean}`γ₂`, complex linear for
+{lean}`J`, twice the first Chern number of the class of the capped cylinder, plus the Conley–Zehnder
+index of {lean}`Φ₂` along the capped loop $`(\gamma_2, u_2)` minus that of {lean}`Φ₁` along
+$`(\gamma_1, u_1)`, is twice the relative first Chern number of $`(TM, J)` along the cylinder
+{lean}`c` of {lean}`w` relative to {lean}`ρ₁` and {lean}`ρ₂`, plus the index of {lean}`Φ₂` read in
+{lean}`ρ₂` minus that of {lean}`Φ₁` read in {lean}`ρ₁`. The right-hand side is the frame-dependent
+form of the index in the Riemann–Roch formula for the cylinder; the left-hand side involves no frame
+along the loops. -/
 theorem IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq
     (h : σ.IsNondegenerate) (hJ : σ.Compatible J) (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w)
     (hu₁ : IsSmoothBasedCap I γ₁ u₁) (hu₂ : IsSmoothBasedCap I γ₂ u₂)
@@ -271,9 +287,9 @@ theorem IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The halves `t ↦ t / 2` and `t ↦ (1 + t) / 2` of the unit interval, and the reparametrization
-`t ↦ β (3 t - 1)`, `β = Real.smoothTransition`, along which the collared concatenation runs through
-its two paths on them. -/
+/-- The halves $`t \mapsto t / 2` and $`t \mapsto (1 + t) / 2` of the unit interval, and the
+reparametrization $`t \mapsto \beta (3 t - 1)`, {forward_lean}`β = Real.smoothTransition`, along
+which the collared concatenation runs through its two paths on them. -/
 private theorem exists_halves : ∃ a b : unitInterval → unitInterval,
     Continuous a ∧ Continuous b ∧ a 0 = 0 ∧ a 1 = b 0 ∧ b 1 = 1 ∧
       (∀ t, (a t : ℝ) = t / 2) ∧ (∀ t, (b t : ℝ) = (1 + t) / 2) ∧
@@ -309,10 +325,10 @@ private theorem apply_zero_eq_of_eq_on_edges {χ₁ : ∀ z, G ≃L[ℝ] Tangent
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The output end of the cylinder `c` of a smooth based homotopy from `γ₀` to the collared
-concatenation of `γ₁` and `γ₂` is `γ₀`, and its loops close up. Its input end runs through `γ₁` and
-`γ₂` as the collared concatenation does, and through them along `t ↦ β (3 t - 1)` on the halves
-`a` and `b` of the unit interval. -/
+/-- The output end of the cylinder {lean}`c` of a smooth based homotopy from {lean}`γ₀` to the
+collared concatenation of {lean}`γ₁` and {lean}`γ₂` is {lean}`γ₀`, and its loops close up. Its input
+end runs through {lean}`γ₁` and {lean}`γ₂` as the collared concatenation does, and through them
+along $`t \mapsto \beta (3 t - 1)` on the halves {lean}`a` and {lean}`b` of the unit interval. -/
 private theorem IsSmoothBasedHomotopy.pants_ends
     (hw : IsSmoothBasedHomotopy I γ₀ (γ₁.collaredTrans γ₂) w) {c : C(Fin 2 → unitInterval, M)}
     (hc : ∀ y, c y = w (y 0, y 1)) {a b : unitInterval → unitInterval}
@@ -331,9 +347,9 @@ private theorem IsSmoothBasedHomotopy.pants_ends
     fun t ↦ (hc₁ (b t)).trans (γ₁.collaredTrans_apply_half_right γ₂ (hb t))⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- For `σ` compatible with `J`, there are unitary frames over smooth based caps of two loops at
-`x`, complex linear for `J` and constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit
-square, with the same value there. -/
+/-- For {lean}`σ` compatible with {lean}`J`, there are unitary frames over smooth based caps of two
+loops at {lean}`x`, complex linear for {lean}`J` and constant on the three edges $`s = 1`, $`t = 0`,
+$`t = 1` of the unit square, with the same value there. -/
 private theorem exists_unitary_frames (hJ : σ.Compatible J) (hu₁ : IsSmoothBasedCap I γ₁ u₁)
     (hu₂ : IsSmoothBasedCap I γ₂ u₂) :
     ∃ (χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)) (χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)),
@@ -369,10 +385,11 @@ private theorem exists_unitary_frames (hJ : σ.Compatible J) (hu₁ : IsSmoothBa
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)]
   [T2Space M] [SigmaCompactSpace M] in
-/-- **The frame over the input caps along the input end.** Along a map `f` running through `γ₁`
-and `γ₂` as their collared concatenation does, the loopwise concatenation of frames `χ₁`, `χ₂`
-over smooth based caps of the two loops, read along the edge `s = 0`, is a unitary frame, complex
-linear for `J`, which runs through the restrictions of `χ₁` and `χ₂` to the two loops. -/
+/-- *The frame over the input caps along the input end.* Along a map {lean}`f` running through
+{lean}`γ₁` and {lean}`γ₂` as their collared concatenation does, the loopwise concatenation of frames
+{lean}`χ₁`, {lean}`χ₂` over smooth based caps of the two loops, read along the edge $`s = 0`, is a
+unitary frame, complex linear for {lean}`J`, which runs through the restrictions of {lean}`χ₁` and
+{lean}`χ₂` to the two loops. -/
 private theorem exists_capFrame (hu₁ : IsSmoothBasedCap I γ₁ u₁) (hu₂ : IsSmoothBasedCap I γ₂ u₂)
     {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)} {χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)}
     (hχ₁ : IsSymplecticFrame σ (imInnerSymplecticForm G) u₁ χ₁)
@@ -436,25 +453,28 @@ private theorem exists_capFrame (hu₁ : IsSmoothBasedCap I γ₁ u₁) (hu₂ :
       (fun t v ↦ J.apply_I_smul_of_eq (hu₂.apply_zero t).symm (hχ₂J (0, t)) v)
       hψ₁ hψ₂, hψ₁, hψ₂⟩
 
-/-- **The index invariant of a capped pair of pants.** Let `w` be a smooth pair of pants with output
-`γ₀` and inputs `γ₁`, `γ₂` at `x`: a smooth based homotopy from `γ₀` to the collared concatenation
-of `γ₁` and `γ₂`, whose class as a pair of pants is
-`w.homotopyClass ≫ inv (Path.collaredTransHom γ₁ γ₂)`. Let `u₀`, `u₁`, `u₂` be smooth based caps of
-the three loops, in a manifold with a fiberwise nondegenerate two-form `σ` compatible with an
-almost complex structure `J`. Let `Φ₀`, `Φ₁`, `Φ₂` be continuous families of linear maps along
-the three loops preserving `σ`.
+/-- *The index invariant of a capped pair of pants.* Let {lean}`w` be a smooth pair of pants with
+output {lean}`γ₀` and inputs {lean}`γ₁`, {lean}`γ₂` at {lean}`x`: a smooth based homotopy from
+{lean}`γ₀` to the collared concatenation of {lean}`γ₁` and {lean}`γ₂`, whose class as a pair of
+pants is $`[w] \gg \operatorname{collaredTransHom}(\gamma_1, \gamma_2)^{-1}`. Let {lean}`u₀`,
+{lean}`u₁`, {lean}`u₂` be smooth based caps of the three loops, in a manifold with a fiberwise
+nondegenerate two-form {lean}`σ` compatible with an almost complex structure {lean}`J`. Let
+{lean}`Φ₀`, {lean}`Φ₁`, {lean}`Φ₂` be continuous families of linear maps along the three loops
+preserving {lean}`σ`.
 
-Let `ρ₀`, `ρ₁`, `ρ₂` be periodic unitary frames along `γ₀`, `γ₁`, `γ₂`, the last two agreeing at
-`x`, and `ρ` the frame along the input end of the cylinder `c` of `w` which runs through `ρ₁` and
-`ρ₂` as the collared concatenation runs through `γ₁` and `γ₂`. Like `ρ₁` and `ρ₂`, the frame `ρ`
-is symplectic (`TauCeti.SmoothTwoForm.IsSymplecticFrame.collared`) and complex linear for `J`
-(`TauCeti.SmoothAlmostComplexStructure.apply_I_smul_of_collared`), which is the hypothesis `hρJ`.
-Then twice the first Chern number of the sphere by which the raw cap glued from the input caps
-along the pair of pants differs from `u₀`, plus the Conley–Zehnder indices of `Φ₁` and `Φ₂` along
-the capped inputs minus that of `Φ₀` along the capped output, is twice the relative first Chern
-number of `(TM, J)` along `c` relative to `ρ₀` and `ρ`, plus the indices of `Φ₁` and `Φ₂` read in
-`ρ₁` and `ρ₂` minus that of `Φ₀` read in `ρ₀`. The right-hand side is the combination of the
-Riemann–Roch formula for the pair of pants that involves the frames along its three boundary
+Let {lean}`ρ₀`, {lean}`ρ₁`, {lean}`ρ₂` be periodic unitary frames along {lean}`γ₀`, {lean}`γ₁`,
+{lean}`γ₂`, the last two agreeing at {lean}`x`, and {lean}`ρ` the frame along the input end of the
+cylinder {lean}`c` of {lean}`w` which runs through {lean}`ρ₁` and {lean}`ρ₂` as the collared
+concatenation runs through {lean}`γ₁` and {lean}`γ₂`. Like {lean}`ρ₁` and {lean}`ρ₂`, the frame
+{lean}`ρ` is symplectic ({name}`TauCeti.SmoothTwoForm.IsSymplecticFrame.collared`) and complex
+linear for {lean}`J` ({name}`TauCeti.SmoothAlmostComplexStructure.apply_I_smul_of_collared`), which
+is the hypothesis {lean}`hρJ`. Then twice the first Chern number of the sphere by which the raw cap
+glued from the input caps along the pair of pants differs from {lean}`u₀`, plus the Conley–Zehnder
+indices of {lean}`Φ₁` and {lean}`Φ₂` along the capped inputs minus that of {lean}`Φ₀` along the
+capped output, is twice the relative first Chern number of $`(TM, J)` along {lean}`c` relative to
+{lean}`ρ₀` and {lean}`ρ`, plus the indices of {lean}`Φ₁` and {lean}`Φ₂` read in {lean}`ρ₁` and
+{lean}`ρ₂` minus that of {lean}`Φ₀` read in {lean}`ρ₀`. The right-hand side is the combination of
+the Riemann–Roch formula for the pair of pants that involves the frames along its three boundary
 loops. -/
 theorem IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq
     (h : σ.IsNondegenerate) (hJ : σ.Compatible J)
@@ -558,18 +578,20 @@ theorem IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderI
 /-! ### Raw caps
 
 The two identities above hold for the raw caps of smooth based caps. Their left-hand sides do not
-change when a raw cap is recapped by a sphere `a`: the Conley–Zehnder index of the cap drops by
-`2 c₁(a)` (`TauCeti.Floer.RawCap.conleyZehnderIndex_vadd`), and the sphere by which the glued cap
-differs from the output cap changes by `a` with the opposite sign. So they hold for all raw caps
-of loops with smooth based caps, read through `TauCeti.Floer.RawCap.conleyZehnderIndex`. -/
+change when a raw cap is recapped by a sphere $`a`: the Conley–Zehnder index of the cap drops by
+$`2 c_1(a)` ({name}`TauCeti.Floer.RawCap.conleyZehnderIndex_vadd`), and the sphere by which the
+glued cap differs from the output cap changes by $`a` with the opposite sign. So they hold for all
+raw caps of loops with smooth based caps, read through
+{name}`TauCeti.Floer.RawCap.conleyZehnderIndex`. -/
 
-/-- **The index invariant of a cylinder at raw caps.** Under the hypotheses of
-`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`,
-for any raw caps `D₁` of `γ₁` and `D₂` of `γ₂`, loops which have smooth based caps, twice the
-first Chern number of the sphere by which the raw cap glued from `D₂` along `w` differs from `D₁`,
-plus the Conley–Zehnder index of `Φ₂` at `D₂` minus that of `Φ₁` at `D₁`, is twice the relative
-first Chern number of `(TM, J)` along the cylinder `c` of `w` relative to `ρ₁` and `ρ₂`, plus the
-index of `Φ₂` read in `ρ₂` minus that of `Φ₁` read in `ρ₁`. -/
+/-- *The index invariant of a cylinder at raw caps.* Under the hypotheses of
+{name}`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq`,
+for any raw caps {lean}`D₁` of {lean}`γ₁` and {lean}`D₂` of {lean}`γ₂`, loops which have smooth
+based caps, twice the first Chern number of the sphere by which the raw cap glued from {lean}`D₂`
+along {lean}`w` differs from {lean}`D₁`, plus the Conley–Zehnder index of {lean}`Φ₂` at {lean}`D₂`
+minus that of {lean}`Φ₁` at {lean}`D₁`, is twice the relative first Chern number of $`(TM, J)` along
+the cylinder {lean}`c` of {lean}`w` relative to {lean}`ρ₁` and {lean}`ρ₂`, plus the index of
+{lean}`Φ₂` read in {lean}`ρ₂` minus that of {lean}`Φ₁` read in {lean}`ρ₁`. -/
 theorem RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq
     (h : σ.IsNondegenerate) (hJ : σ.Compatible J) (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w)
     (hcap₁ : ∃ u, IsSmoothBasedCap I γ₁ u) (hcap₂ : ∃ u, IsSmoothBasedCap I γ₂ u)
@@ -615,14 +637,15 @@ theorem RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq
   push_cast
   ring
 
-/-- **The index invariant of a pair of pants at raw caps.** Under the hypotheses of
-`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`,
-for any raw caps `D₀`, `D₁`, `D₂` of `γ₀`, `γ₁`, `γ₂`, loops which have smooth based caps, twice
-the first Chern number of the sphere by which the raw cap glued from `D₁` and `D₂` along the pair
-of pants differs from `D₀`, plus the Conley–Zehnder indices of `Φ₁` at `D₁` and of `Φ₂` at `D₂`
-minus that of `Φ₀` at `D₀`, is twice the relative first Chern number of `(TM, J)` along the
-cylinder `c` of `w` relative to `ρ₀` and `ρ`, plus the indices of `Φ₁` and `Φ₂` read in `ρ₁` and
-`ρ₂` minus that of `Φ₀` read in `ρ₀`. -/
+/-- *The index invariant of a pair of pants at raw caps.* Under the hypotheses of
+{name}`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`,
+for any raw caps {lean}`D₀`, {lean}`D₁`, {lean}`D₂` of {lean}`γ₀`, {lean}`γ₁`, {lean}`γ₂`, loops
+which have smooth based caps, twice the first Chern number of the sphere by which the raw cap glued
+from {lean}`D₁` and {lean}`D₂` along the pair of pants differs from {lean}`D₀`, plus the
+Conley–Zehnder indices of {lean}`Φ₁` at {lean}`D₁` and of {lean}`Φ₂` at {lean}`D₂` minus that of
+{lean}`Φ₀` at {lean}`D₀`, is twice the relative first Chern number of $`(TM, J)` along the cylinder
+{lean}`c` of {lean}`w` relative to {lean}`ρ₀` and {lean}`ρ`, plus the indices of {lean}`Φ₁` and
+{lean}`Φ₂` read in {lean}`ρ₁` and {lean}`ρ₂` minus that of {lean}`Φ₀` read in {lean}`ρ₀`. -/
 theorem RawCap.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq
     (h : σ.IsNondegenerate) (hJ : σ.Compatible J)
     (hw : IsSmoothBasedHomotopy I γ₀ (γ₁.collaredTrans γ₂) w)
@@ -694,20 +717,21 @@ end TauCeti.Floer
 
 /-! ### Cap classes
 
-Let `ω` and `c` be homomorphisms on `H₂(M; ℤ)`, `c` the first Chern number of `σ` on the Hurewicz
-classes of spheres, defining the period group `Γ` and the cap classes
-`TauCeti.Floer.SphericalCapClass ω c γ` of capped Hamiltonian Floer theory. A capped cylinder or
-pair of pants then has a class in `Γ` relative to cap classes of its loops: the class by which the
-cap class glued along it from the input cap classes differs from the output cap class. It is minus
-the class `TauCeti.Floer.productClass (SphericalCapClass.pantsGlue P) q₁ q₂ q₀`, or
-`TauCeti.Floer.cylinderClass (SphericalCapClass.glue w) q₂ q₁` for a cylinder, of
-`TauCeti.Geometry.Symplectic.Floer.Cap.RelativeChern.CapClass`, the difference taken in the order
-of the raw identities above, which needs no torsor structure on the cap classes. Its first Chern
-number is the first Chern number of the sphere by which representatives differ, so the
-identities for raw caps descend to cap classes, read through
-`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`. At nondegenerate loops the index of a cap
-class is its grading (`TauCeti.Floer.SphericalCapClass.grading_eq`), which gives the identities in
-terms of gradings. -/
+Let $`\omega` and $`c` be homomorphisms on $`H_2(M; \mathbb{Z})`, $`c` the first Chern number of
+$`\sigma` on the Hurewicz classes of spheres, defining the period group $`\Gamma` and the cap
+classes $`\operatorname{SphericalCapClass}(\omega, c, \gamma)` of capped Hamiltonian Floer theory. A
+capped cylinder or pair of pants then has a class in $`\Gamma` relative to cap classes of its loops:
+the class by which the cap class glued along it from the input cap classes differs from the output
+cap class. It is minus the class
+$`\operatorname{productClass}(\operatorname{pantsGlue}(P), q_1, q_2, q_0)`, or
+$`\operatorname{cylinderClass}(\operatorname{glue}(w), q_2, q_1)` for a cylinder, of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.RelativeChern.CapClass`, the difference
+taken in the order of the raw identities above, which needs no torsor structure on the cap classes.
+Its first Chern number is the first Chern number of the sphere by which representatives differ, so
+the identities for raw caps descend to cap classes, read through
+{name}`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex`. At nondegenerate loops the index of a
+cap class is its grading ({name}`TauCeti.Floer.SphericalCapClass.grading_eq`), which gives the
+identities in terms of gradings. -/
 
 namespace TauCeti.Floer.SphericalCapClass
 
@@ -727,16 +751,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **The index invariant of a cylinder at cap classes.** Let `w` be a smooth based homotopy from
-`γ₁` to `γ₂`, loops which have smooth based caps, with cylinder `κ`, in a manifold with a
-fiberwise nondegenerate two-form `σ` compatible with an almost complex structure `J`, and let `c`
-be the first Chern number of `σ` on spherical classes. Let `Φ₁`, `Φ₂` be continuous families of
-linear maps along the loops preserving `σ`, and `ρ₁`, `ρ₂` periodic unitary frames along them,
-complex linear for `J`. For cap classes `q₁` of `γ₁` and `q₂` of `γ₂`, twice the first Chern
-number of the class `glue w q₂ -ᵥ q₁` of the capped cylinder, plus the Conley–Zehnder index of
-`Φ₂` at `q₂` minus that of `Φ₁` at `q₁`, is twice the relative first Chern number of `(TM, J)`
-along `κ` relative to `ρ₁` and `ρ₂`, plus the index of `Φ₂` read in `ρ₂` minus that of `Φ₁`
-read in `ρ₁`. -/
+/-- *The index invariant of a cylinder at cap classes.* Let {lean}`w` be a smooth based homotopy
+from {lean}`γ₁` to {lean}`γ₂`, loops which have smooth based caps, with cylinder {lean}`κ`, in a
+manifold with a fiberwise nondegenerate two-form {lean}`σ` compatible with an almost complex
+structure {lean}`J`, and let {lean}`c` be the first Chern number of {lean}`σ` on spherical classes.
+Let {lean}`Φ₁`, {lean}`Φ₂` be continuous families of linear maps along the loops preserving
+{lean}`σ`, and {lean}`ρ₁`, {lean}`ρ₂` periodic unitary frames along them, complex linear for
+{lean}`J`. For cap classes {lean}`q₁` of {lean}`γ₁` and {lean}`q₂` of {lean}`γ₂`, twice the first
+Chern number of the class $`\operatorname{glue}(w, q_2) -_v q_1` of the capped cylinder, plus the
+Conley–Zehnder index of {lean}`Φ₂` at {lean}`q₂` minus that of {lean}`Φ₁` at {lean}`q₁`, is twice
+the relative first Chern number of $`(TM, J)` along {lean}`κ` relative to {lean}`ρ₁` and {lean}`ρ₂`,
+plus the index of {lean}`Φ₂` read in {lean}`ρ₂` minus that of {lean}`Φ₁` read in {lean}`ρ₁`. -/
 theorem two_mul_chern_glue_add_conleyZehnderIndex_sub_eq
     (h : σ.IsNondegenerate) (hc : ∀ a, c (hurewiczIntHom M x 1 a) = h.firstChernHom x a)
     (hJ : σ.Compatible J) (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w)
@@ -773,19 +798,20 @@ theorem two_mul_chern_glue_add_conleyZehnderIndex_sub_eq
   exact RawCap.two_mul_firstChernHom_comp_add_conleyZehnderIndex_sub_eq h hJ hw hcap₁ hcap₂ hκ
     hρ₁ hρ₂ hρ₁J hρ₂J hρ₁p hρ₂p hΦ₁ hΦ₁σ hΦ₂ hΦ₂σ D₁ D₂
 
-/-- **The index invariant of a pair of pants at cap classes.** Let `w` be a smooth pair of pants
-with output `γ₀` and inputs `γ₁`, `γ₂`, loops which have smooth based caps: a smooth based
-homotopy from `γ₀` to the collared concatenation of `γ₁` and `γ₂`, with cylinder `κ`, in a
-manifold with a fiberwise nondegenerate two-form `σ` compatible with an almost complex structure
-`J`, and let `c` be the first Chern number of `σ` on spherical classes. Let `Φ₀`, `Φ₁`, `Φ₂` be
-continuous families of linear maps along the loops preserving `σ`, and `ρ₀`, `ρ₁`, `ρ₂`, `ρ`
-frames as in
-`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`.
-For cap classes `q₀`, `q₁`, `q₂` of the three loops, twice the first Chern number of the class
-`pantsGlue P q₁ q₂ -ᵥ q₀` of the capped pair of pants, plus the Conley–Zehnder indices of `Φ₁` at
-`q₁` and of `Φ₂` at `q₂` minus that of `Φ₀` at `q₀`, is twice the relative first Chern number of
-`(TM, J)` along `κ` relative to `ρ₀` and `ρ`, plus the indices of `Φ₁` and `Φ₂` read in `ρ₁` and
-`ρ₂` minus that of `Φ₀` read in `ρ₀`. -/
+/-- *The index invariant of a pair of pants at cap classes.* Let {lean}`w` be a smooth pair of pants
+with output {lean}`γ₀` and inputs {lean}`γ₁`, {lean}`γ₂`, loops which have smooth based caps: a
+smooth based homotopy from {lean}`γ₀` to the collared concatenation of {lean}`γ₁` and {lean}`γ₂`,
+with cylinder {lean}`κ`, in a manifold with a fiberwise nondegenerate two-form {lean}`σ` compatible
+with an almost complex structure {lean}`J`, and let {lean}`c` be the first Chern number of {lean}`σ`
+on spherical classes. Let {lean}`Φ₀`, {lean}`Φ₁`, {lean}`Φ₂` be continuous families of linear maps
+along the loops preserving {lean}`σ`, and {lean}`ρ₀`, {lean}`ρ₁`, {lean}`ρ₂`, {lean}`ρ` frames as in
+{name}`TauCeti.Floer.IsSmoothBasedHomotopy.two_mul_firstChernHom_pantsGlue_add_conleyZehnderIndex_add_sub_eq`.
+For cap classes {lean}`q₀`, {lean}`q₁`, {lean}`q₂` of the three loops, twice the first Chern number
+of the class $`\operatorname{pantsGlue}(P, q_1, q_2) -_v q_0` of the capped pair of pants, plus the
+Conley–Zehnder indices of {lean}`Φ₁` at {lean}`q₁` and of {lean}`Φ₂` at {lean}`q₂` minus that of
+{lean}`Φ₀` at {lean}`q₀`, is twice the relative first Chern number of $`(TM, J)` along {lean}`κ`
+relative to {lean}`ρ₀` and {lean}`ρ`, plus the indices of {lean}`Φ₁` and {lean}`Φ₂` read in
+{lean}`ρ₁` and {lean}`ρ₂` minus that of {lean}`Φ₀` read in {lean}`ρ₀`. -/
 theorem two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq
     (h : σ.IsNondegenerate) (hc : ∀ a, c (hurewiczIntHom M x 1 a) = h.firstChernHom x a)
     (hJ : σ.Compatible J) (hw : IsSmoothBasedHomotopy I γ₀ (γ₁.collaredTrans γ₂) w)
@@ -840,13 +866,16 @@ theorem two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq
     hcap₁ hcap₂ hκ hρ₀ hρ₁ hρ₂ hρ₀J hρJ hρ₀p hρ₁p hρ₂p hρ₁₂ hρρ₁ hρρ₂ hΦ₀ hΦ₀σ hΦ₁ hΦ₁σ hΦ₂ hΦ₂σ
     D₀ D₁ D₂
 
-/-- **The index invariant of a cylinder between nondegenerate loops, in gradings.** Under the
-hypotheses of `TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_conleyZehnderIndex_sub_eq`,
-if `Φ₁` and `Φ₂` start at the identity and end at maps fixing no nonzero vector, as the linearized
-flows along nondegenerate periodic orbits do, then `2 c₁(A) + μ(q₂) - μ(q₁)`, for
-`A = glue w q₂ -ᵥ q₁` (minus `cylinderClass (SphericalCapClass.glue w) q₂ q₁`) and the gradings
-`μ` of the cap classes, is twice the relative first Chern number of `(TM, J)` along `κ` relative to
-`ρ₁` and `ρ₂`, plus the index of `Φ₂` read in `ρ₂` minus that of `Φ₁` read in `ρ₁`. -/
+/-- *The index invariant of a cylinder between nondegenerate loops, in gradings.* Under the
+hypotheses of
+{name}`TauCeti.Floer.SphericalCapClass.two_mul_chern_glue_add_conleyZehnderIndex_sub_eq`, if
+{lean}`Φ₁` and {lean}`Φ₂` start at the identity and end at maps fixing no nonzero vector, as the
+linearized flows along nondegenerate periodic orbits do, then $`2 c_1(A) + \mu(q_2) - \mu(q_1)`, for
+$`A = \operatorname{glue}(w, q_2) -_v q_1` (minus
+$`\operatorname{cylinderClass}(\operatorname{glue}(w), q_2, q_1)`) and the gradings $`\mu` of the
+cap classes, is twice the relative first Chern number of $`(TM, J)` along {lean}`κ` relative to
+{lean}`ρ₁` and {lean}`ρ₂`, plus the index of {lean}`Φ₂` read in {lean}`ρ₂` minus that of {lean}`Φ₁`
+read in {lean}`ρ₁`. -/
 theorem two_mul_chern_glue_add_grading_sub_eq
     (h : σ.IsNondegenerate) (hc : ∀ a, c (hurewiczIntHom M x 1 a) = h.firstChernHom x a)
     (hJ : σ.Compatible J) (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w)
@@ -883,15 +912,17 @@ theorem two_mul_chern_glue_add_grading_sub_eq
   exact two_mul_chern_glue_add_conleyZehnderIndex_sub_eq h hc hJ hw hcap₁ hcap₂ hκ hρ₁ hρ₂ hρ₁J
     hρ₂J hρ₁p hρ₂p hΦ₁ hΦ₁σ hΦ₂ hΦ₂σ q₁ q₂
 
-/-- **The index invariant of a pair of pants with nondegenerate loops, in gradings.** Under the
+/-- *The index invariant of a pair of pants with nondegenerate loops, in gradings.* Under the
 hypotheses of
-`TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq`, if
-`Φ₀`, `Φ₁` and `Φ₂` start at the identity and end at maps fixing no nonzero vector, as the
-linearized flows along nondegenerate periodic orbits do, then `2 c₁(A) + μ(q₁) + μ(q₂) - μ(q₀)`,
-for `A = pantsGlue P q₁ q₂ -ᵥ q₀` (minus `productClass (SphericalCapClass.pantsGlue P) q₁ q₂ q₀`)
-and the gradings `μ` of the cap classes, is twice the relative first Chern number of `(TM, J)`
-along `κ` relative to `ρ₀` and `ρ`, plus the indices of `Φ₁` and `Φ₂` read in `ρ₁` and `ρ₂` minus
-that of `Φ₀` read in `ρ₀`. -/
+{name}`TauCeti.Floer.SphericalCapClass.two_mul_chern_pantsGlue_add_conleyZehnderIndex_add_sub_eq`,
+if {lean}`Φ₀`, {lean}`Φ₁` and {lean}`Φ₂` start at the identity and end at maps fixing no nonzero
+vector, as the linearized flows along nondegenerate periodic orbits do, then
+$`2 c_1(A) + \mu(q_1) + \mu(q_2) - \mu(q_0)`, for
+$`A = \operatorname{pantsGlue}(P, q_1, q_2) -_v q_0` (minus
+$`\operatorname{productClass}(\operatorname{pantsGlue}(P), q_1, q_2, q_0)`) and the gradings $`\mu`
+of the cap classes, is twice the relative first Chern number of $`(TM, J)` along {lean}`κ` relative
+to {lean}`ρ₀` and {lean}`ρ`, plus the indices of {lean}`Φ₁` and {lean}`Φ₂` read in {lean}`ρ₁` and
+{lean}`ρ₂` minus that of {lean}`Φ₀` read in {lean}`ρ₀`. -/
 theorem two_mul_chern_pantsGlue_add_grading_add_sub_eq
     (h : σ.IsNondegenerate) (hc : ∀ a, c (hurewiczIntHom M x 1 a) = h.firstChernHom x a)
     (hJ : σ.Compatible J) (hw : IsSmoothBasedHomotopy I γ₀ (γ₁.collaredTrans γ₂) w)

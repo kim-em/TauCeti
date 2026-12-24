@@ -9,74 +9,83 @@ public import TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy
 public import TauCeti.Geometry.Symplectic.Floer.CylinderAction.WeaklyExact
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation cylinders in a weakly exact symplectic manifold
 
-Let `ω` be a nondegenerate two-form on a Hausdorff boundaryless manifold `M` modelled on a
+Let $`\omega` be a nondegenerate two-form on a Hausdorff boundaryless manifold $`M` modelled on a
 finite-dimensional space, weakly exact in the sense that its integral over every sphere vanishes
-(`TauCeti.IsWeaklyExact`, the area half of symplectic asphericity). The action of a contractible
-loop `γ` for a time-dependent Hamiltonian `H` is
+({name}`TauCeti.IsWeaklyExact`, the area half of symplectic asphericity). The action of a
+contractible loop $`\gamma` for a time-dependent Hamiltonian $`H` is
 
-`A_H(γ) = ∫ v^* ω - ∫₀¹ H(t, γ(t)) dt`
+$`A_H(\gamma) = \int v^* \omega - \int_0^1 H(t, \gamma(t)) \, dt`
 
-for any cap `v` of `γ` (`TauCeti.contractibleLoopAction`). This file proves the energy identity
-and the action estimates of continuation cylinders over the whole cylinder in the contractible
-sector, as `TauCeti.Geometry.Symplectic.Floer.Continuation.Exact` does for an exact form.
+for any cap $`v` of $`\gamma` ({name}`TauCeti.contractibleLoopAction`). This file proves the energy
+identity and the action estimates of continuation cylinders over the whole cylinder in the
+contractible sector, as {module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Exact` does
+for an exact form.
 
-A homotopy from `H₀` to `H₁` is a `C¹` family `G_z`, `z = (s, t)`, with `G(s, ·) = H₀` for
-`s ≤ a` and `G(s, ·) = H₁` for `s ≥ b`. A continuation cylinder for `G` is a map `u : ℝ × ℝ → M`,
-`1`-periodic in `t`, solving `∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` for almost complex structures
-tamed by `ω`. If its loops converge in `C¹` to a loop `x₀` as `s → -∞` and to a loop `x₁` with a
-cap as `s → ∞`, then every loop of `u` has a cap, and the actions of its loops converge to those
-of `x₀` and `x₁` (`TauCeti.SmoothTwoForm.forall_exists_isCap_and_tendsto_contractibleLoopAction`).
-Exhausting the strip by the rectangles `[-n, n] × [0, 1]`, on which the energy identity is
-`IsNondegenerate.integral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral` in
-`TauCeti.SmoothTwoForm`, gives the **energy identity of continuation cylinders**
+A homotopy from $`H_0` to $`H_1` is a $`C^1` family $`G_z`, $`z = (s, t)`, with $`G(s, \cdot) = H_0`
+for $`s \le a` and $`G(s, \cdot) = H_1` for $`s \ge b`. A continuation cylinder for $`G` is a map
+$`u : \mathbb{R} \times \mathbb{R} \to M`, $`1`-periodic in $`t`, solving
+$`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` for almost complex structures tamed by
+$`\omega`. If its loops converge in $`C^1` to a loop $`x_0` as $`s \to -\infty` and to a loop $`x_1`
+with a cap as $`s \to \infty`, then every loop of $`u` has a cap, and the actions of its loops
+converge to those of $`x_0` and $`x_1`
+({name}`TauCeti.SmoothTwoForm.forall_exists_isCap_and_tendsto_contractibleLoopAction`). Exhausting
+the strip by the rectangles $`[-n, n] \times [0, 1]`, on which the energy identity is
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral)}`IsNondegenerate.integral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral`
+in {name}`TauCeti.SmoothTwoForm`, gives the *energy identity of continuation cylinders*
 
-`E(u) = A_{H₀}(x₀) - A_{H₁}(x₁) - ∫∫_{[a, b] × [0, 1]} (∂_s G)(s, t, u(s, t))`,
+$`E(u) = A_{H_0}(x_0) - A_{H_1}(x_1) - \iint_{[a, b] \times [0, 1]} (\partial_s G)(s, t, u(s, t))`,
 
-and, since the energy is nonnegative, `A_{H₁}(x₁) ≤ A_{H₀}(x₀) - ∫∫ ∂_s G`. So the continuation
-map of `G` raises the action filtration by at most `δ`, for any of the following bounds `δ` of
-`-∫∫ ∂_s G`:
+and, since the energy is nonnegative, $`A_{H_1}(x_1) \le A_{H_0}(x_0) - \iint \partial_s G`. So the
+continuation map of $`G` raises the action filtration by at most $`\delta`, for any of the following
+bounds $`\delta` of $`-\iint \partial_s G`:
 
-* `δ = 0` for a homotopy monotone in `s`;
-* `δ = ∫_a^b c` if `-∂_s G(s, t, u(s, t)) ≤ c(s)`, for instance `c(s) = max (-∂_s G)(s, ·, ·)` on a
-  compact manifold;
-* `δ = ∫₀¹ k` for `G(s, t) = K(β(s), t)`, with `β` monotone from `0` to `1` and
-  `-∂_ϑ K(ϑ, t, x) ≤ k(t)`;
-* `δ = ∫₀¹ h + ε` for such a path with `∂_ϑ K ≥ K(1, ·) - K(0, ·) - ε` and `K(0, ·) - K(1, ·) ≤ h`,
-  which holds with `ε = 0` for the linear path.
+* $`\delta = 0` for a homotopy monotone in $`s`;
+* $`\delta = \int_a^b c` if $`-\partial_s G(s, t, u(s, t)) \le c(s)`, for instance
+  $`c(s) = \max (-\partial_s G)(s, \cdot, \cdot)` on a compact manifold;
+* $`\delta = \int_0^1 k` for $`G(s, t) = K(\beta(s), t)`, with $`\beta` monotone from $`0` to $`1`
+  and $`-\partial_\vartheta K(\vartheta, t, x) \le k(t)`;
+* $`\delta = \int_0^1 h + \varepsilon` for such a path with
+  $`\partial_\vartheta K \ge K(1, \cdot) - K(0, \cdot) - \varepsilon` and
+  $`K(0, \cdot) - K(1, \cdot) \le h`, which holds with $`\varepsilon = 0` for the linear path.
 
 These are the action estimates for the continuation maps of the Floer complex of a symplectically
 aspherical manifold in the contractible sector. Over a rectangle they are in
-`TauCeti.Geometry.Symplectic.Floer.CylinderAction` and
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy`; for an `s`-independent Hamiltonian over
-the whole cylinder they are in `TauCeti.Geometry.Symplectic.Floer.CylinderAction.WeaklyExact`.
+{module}`TauCeti.Geometry.Symplectic.Floer.CylinderAction` and
+{module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Homotopy`; for an $`s`-independent
+Hamiltonian over the whole cylinder they are in
+{module}`TauCeti.Geometry.Symplectic.Floer.CylinderAction.WeaklyExact`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
 * The energy of a continuation cylinder is the drop between the limits of the action at its two
-  ends, minus the integral of `∂_s G` along it:
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_contractibleLoopAction`
-* `IsNondegenerate.le_sub_integral_of_tendsto_contractibleLoopAction`: the limit of the action at
-  `s = ∞` is at most that at `s = -∞` minus the integral of `∂_s G`.
-* `IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral`: the
-  energy identity of a continuation cylinder between asymptotic loops.
-* `IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto`: the action estimate between
-  the asymptotic loops.
-* `IsNondegenerate.contractibleLoopAction_le_of_monotone_of_tendsto`,
-  `IsNondegenerate.contractibleLoopAction_le_add_integral_of_tendsto`,
-  `IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto`,
-  `IsNondegenerate.contractibleLoopAction_le_add_integral_add_of_reparam_of_tendsto`: the action
-  shift of monotone homotopies, of arbitrary homotopies, of reparametrized paths and of paths close
-  to the linear one.
+  ends, minus the integral of $`\partial_s G` along it:
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_contractibleLoopAction)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_contractibleLoopAction`
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.le_sub_integral_of_tendsto_contractibleLoopAction)}`IsNondegenerate.le_sub_integral_of_tendsto_contractibleLoopAction`:
+  the limit of the action at $`s = \infty` is at most that at $`s = -\infty` minus the integral of
+  $`\partial_s G`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral`:
+  the energy identity of a continuation cylinder between asymptotic loops.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto)}`IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto`:
+  the action estimate between the asymptotic loops.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_of_monotone_of_tendsto)}`IsNondegenerate.contractibleLoopAction_le_of_monotone_of_tendsto`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_add_integral_of_tendsto)}`IsNondegenerate.contractibleLoopAction_le_add_integral_of_tendsto`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto)}`IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_add_integral_add_of_reparam_of_tendsto)}`IsNondegenerate.contractibleLoopAction_le_add_integral_add_of_reparam_of_tendsto`:
+  the action shift of monotone homotopies, of arbitrary homotopies, of reparametrized paths and of
+  paths close to the linear one.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps and their energy identity.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 3.22 and Corollaries 3.24
@@ -100,13 +109,15 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 /-! ### From the limits of the action -/
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The energy of a continuation cylinder, from the limits of the action.** Let `ω` be a
-nondegenerate weakly exact two-form on a finite-dimensional manifold, `G_z` a `C¹` family of
-Hamiltonians, and `u` a `C²` map, `1`-periodic in its second coordinate, solving the Floer equation
-`∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J z` tamed by
-`ω`, one loop of which has a cap. Suppose that `∂_s G` is integrable along `u` over the strip and
-that the actions `A_{G(s, ·)}(u(s, ·))` tend to `L₀` as `s → -∞` and to `L₁` as `s → ∞`. Then the
-energy of `u` is `L₀ - L₁` minus the integral of `∂_s G` along `u`. -/
+/-- *The energy of a continuation cylinder, from the limits of the action.* Let {lean}`ω` be a
+nondegenerate weakly exact two-form on a finite-dimensional manifold, $`G_z` a $`C^1` family of
+Hamiltonians, and {lean}`u` a $`C^2` map, $`1`-periodic in its second coordinate, solving the Floer
+equation $`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for
+almost complex structures $`J(z)` tamed by {lean}`ω`, one loop of which has a cap. Suppose that
+$`\partial_s G` is integrable along {lean}`u` over the strip and that the actions
+$`A_{G(s, \cdot)}(u(s, \cdot))` tend to {lean}`L₀` as $`s \to -\infty` and to {lean}`L₁` as
+$`s \to \infty`. Then the energy of {lean}`u` is $`L_0 - L_1` minus the integral of $`\partial_s G`
+along {lean}`u`. -/
 theorem
 IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_contractibleLoopAction
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
@@ -152,11 +163,11 @@ IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_cont
   ring
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The action estimate along a continuation cylinder, from the limits of the action.** Under
-the hypotheses of the energy identity
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_contractibleLoopAction`
-the limit `L₁` of the actions `A_{G(s, ·)}(u(s, ·))` as `s → ∞` is at most their limit `L₀` as
-`s → -∞` minus the integral of `∂_s G` along `u`. -/
+/-- *The action estimate along a continuation cylinder, from the limits of the action.* Under the
+hypotheses of the energy identity
+{name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_sub_integral_of_tendsto_contractibleLoopAction`
+the limit {lean}`L₁` of the actions $`A_{G(s, \cdot)}(u(s, \cdot))` as $`s \to \infty` is at most
+their limit {lean}`L₀` as $`s \to -\infty` minus the integral of $`\partial_s G` along {lean}`u`. -/
 theorem IsNondegenerate.le_sub_integral_of_tendsto_contractibleLoopAction
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -188,11 +199,12 @@ theorem IsNondegenerate.le_sub_integral_of_tendsto_contractibleLoopAction
 
 /-! ### Between asymptotic loops -/
 
-/-- Let `u` be a `C²` map, `1`-periodic in its second coordinate, whose loops converge in `C¹` to a
-`C²`, `1`-periodic loop `x₀` as `s → -∞` and to a loop `x₁` with a cap as `s → ∞`, and let `G` be a
-continuous family of Hamiltonians with `G(s, ·) = H₀` for `s ≤ a` and `G(s, ·) = H₁` for `s ≥ b`.
-Then every loop of `u` has a cap, and the actions `A_{G(s, ·)}(u(s, ·))` tend to `A_{H₀}(x₀)` as
-`s → -∞` and to `A_{H₁}(x₁)` as `s → ∞`. -/
+/-- Let {lean}`u` be a $`C^2` map, $`1`-periodic in its second coordinate, whose loops converge in
+$`C^1` to a $`C^2`, $`1`-periodic loop {lean}`x₀` as $`s \to -\infty` and to a loop {lean}`x₁` with
+a cap as $`s \to \infty`, and let {lean}`G` be a continuous family of Hamiltonians with
+$`G(s, \cdot) = H_0` for $`s \le a` and $`G(s, \cdot) = H_1` for $`s \ge b`. Then every loop of
+{lean}`u` has a cap, and the actions $`A_{G(s, \cdot)}(u(s, \cdot))` tend to $`A_{H_0}(x_0)` as
+$`s \to -\infty` and to $`A_{H_1}(x_1)` as $`s \to \infty`. -/
 private theorem forall_exists_isCap_and_tendsto_contractibleLoopAction_of_eq
     (hωe : IsWeaklyExact ω.val) (hG : Continuous (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
     (hG₀ : ∀ s ≤ a, ∀ t, G (s, t) = H₀ t) (hG₁ : ∀ s ≥ b, ∀ t, G (s, t) = H₁ t)
@@ -218,18 +230,20 @@ private theorem forall_exists_isCap_and_tendsto_contractibleLoopAction_of_eq
   exact ⟨hcap, hbot.congr' ((eventually_le_atBot a).mono fun s hs ↦ by simp only [hG₀ s hs]),
     htop.congr' ((eventually_ge_atTop b).mono fun s hs ↦ by simp only [hG₁ s hs])⟩
 
-/-- **The energy identity of a continuation cylinder for a weakly exact form.** Let `ω` be a
+/-- *The energy identity of a continuation cylinder for a weakly exact form.* Let {lean}`ω` be a
 nondegenerate weakly exact two-form on a Hausdorff boundaryless manifold modelled on a
-finite-dimensional space, and `G_z`, `z = (s, t)`, a `C¹` homotopy from `H₀` to `H₁`, constant
-outside `[a, b]`: `G(s, ·) = H₀` for `s ≤ a` and `G(s, ·) = H₁` for `s ≥ b`. Let `u` be a `C²` map,
-`1`-periodic in its second coordinate, solving the Floer equation
-`∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J z` tamed by
-`ω`. Suppose that the loops `u(s, ·)` converge in `C¹` to a `C²`, `1`-periodic loop `x₀` as
-`s → -∞` and to a loop `x₁` with a cap as `s → ∞`, in the sense of
-`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_of_tendsto`. Then, for the
-contractible action `A_H(γ) = ∫ v^* ω - ∫₀¹ H(t, γ(t)) dt`,
+finite-dimensional space, and $`G_z`, $`z = (s, t)`, a $`C^1` homotopy from {lean}`H₀` to
+{lean}`H₁`, constant outside $`[a, b]`: $`G(s, \cdot) = H_0` for $`s \le a` and $`G(s, \cdot) = H_1`
+for $`s \ge b`. Let {lean}`u` be a $`C^2` map, $`1`-periodic in its second coordinate, solving the
+Floer equation $`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` on $`\mathbb{R} \times [0, 1]`
+for almost complex structures $`J(z)` tamed by {lean}`ω`. Suppose that the loops $`u(s, \cdot)`
+converge in $`C^1` to a $`C^2`, $`1`-periodic loop {lean}`x₀` as $`s \to -\infty` and to a loop
+{lean}`x₁` with a cap as $`s \to \infty`, in the sense of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_le_of_tendsto`. Then, for the
+contractible action $`A_H(\gamma) = \int v^* \omega - \int_0^1 H(t, \gamma(t)) \, dt`,
 
-`E(u) = A_{H₀}(x₀) - A_{H₁}(x₁) - ∫∫_{[a, b] × [0, 1]} (∂_s G)(s, t, u(s, t))`. -/
+$`E(u) = A_{H_0}(x_0) - A_{H_1}(x_1) - \iint_{[a, b] \times [0, 1]} (\partial_s G)(s, t, u(s, t))`.
+-/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -259,11 +273,11 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_s
     hG hu hper J hJ hfloer (integrableOn_univ_prod_fderiv hG (hu.of_le one_le_two) hG₀ hG₁)
     ⟨0, hcap 0⟩ hbot htop
 
-/-- **The action estimate along a continuation cylinder for a weakly exact form.** Under the
+/-- *The action estimate along a continuation cylinder for a weakly exact form.* Under the
 hypotheses of
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral`, the
-action `A_{H₁}(x₁)` of the asymptotic loop at `s = ∞` is at most the action `A_{H₀}(x₀)` of the
-asymptotic loop at `s = -∞` minus the integral of `∂_s G` along `u`. -/
+{name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_contractibleLoopAction_sub_sub_integral`, the
+action $`A_{H_1}(x_1)` of the asymptotic loop at $`s = \infty` is at most the action $`A_{H_0}(x_0)`
+of the asymptotic loop at $`s = -\infty` minus the integral of $`\partial_s G` along {lean}`u`. -/
 theorem IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -290,10 +304,10 @@ theorem IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto
   exact hω.le_sub_integral_of_tendsto_contractibleLoopAction hωe hG hu hper J hJ hfloer
     (integrableOn_univ_prod_fderiv hG (hu.of_le one_le_two) hG₀ hG₁) ⟨0, hcap 0⟩ hbot htop
 
-/-- **Monotone homotopies do not increase the action.** Under the hypotheses of
-`IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto`, if every
-`s ↦ G_{(s, t)}(x)` is monotone, then `A_{H₁}(x₁) ≤ A_{H₀}(x₀)`. So continuation maps along
-monotone homotopies preserve the action filtration. -/
+/-- *Monotone homotopies do not increase the action.* Under the hypotheses of
+{name}`IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto`, if every
+$`s \mapsto G_{(s, t)}(x)` is monotone, then $`A_{H_1}(x_1) \le A_{H_0}(x_0)`. So continuation maps
+along monotone homotopies preserve the action filtration. -/
 theorem IsNondegenerate.contractibleLoopAction_le_of_monotone_of_tendsto
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G))
@@ -321,11 +335,11 @@ theorem IsNondegenerate.contractibleLoopAction_le_of_monotone_of_tendsto
   simp only [integral_zero] at hc
   linarith
 
-/-- **The action shift of an arbitrary homotopy.** Under the hypotheses of
-`IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto`, if
-`-∂_s G(s, t, u(s, t)) ≤ c(s)` on `[a, b] × [0, 1]` for a function `c` integrable on `[a, b]`,
-then `A_{H₁}(x₁) ≤ A_{H₀}(x₀) + ∫_a^b c`. On a compact manifold one may take
-`c(s) = max_{t, x} (-∂_s G)(s, t, x)`. -/
+/-- *The action shift of an arbitrary homotopy.* Under the hypotheses of
+{name}`IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto`, if
+$`-\partial_s G(s, t, u(s, t)) \le c(s)` on $`[a, b] \times [0, 1]` for a function {lean}`c`
+integrable on $`[a, b]`, then $`A_{H_1}(x_1) \le A_{H_0}(x_0) + \int_a^b c`. On a compact manifold
+one may take $`c(s) = \max_{t, x} (-\partial_s G)(s, t, x)`. -/
 theorem IsNondegenerate.contractibleLoopAction_le_add_integral_of_tendsto
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) {H₀ H₁ : ℝ → M → ℝ} {a b : ℝ}
@@ -352,13 +366,16 @@ theorem IsNondegenerate.contractibleLoopAction_le_add_integral_of_tendsto
     hx₀ hx₀p hv hlim₀ hlim₁
   linarith [neg_setIntegral_fderiv_le_setIntegral hG (hu.of_le one_le_two) hc hGc]
 
-/-- **The action shift of a reparametrized path.** Let `K_w`, `w = (ϑ, t)`, be a `C¹` family of
-Hamiltonians and `β` a monotone `C¹` reparametrization with `β = 0` on `(-∞, a]` and `β = 1` on
-`[b, ∞)`, so that `G(s, t) = K(β(s), t)` is a homotopy from `K(0, ·)` to `K(1, ·)`. Under the
-hypotheses of `IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto` for `G`, if
-`-∂_ϑ K(β(s), t, u(s, t)) ≤ k(t)` on `[a, b] × [0, 1]` for a function `k` integrable on `[0, 1]`,
-then `A_{K(1, ·)}(x₁) ≤ A_{K(0, ·)}(x₀) + ∫₀¹ k`, whatever the profile `β`. On a compact manifold
-one may take `k(t) = max_{ϑ, x} (-∂_ϑ K)(ϑ, t, x)`. -/
+/-- *The action shift of a reparametrized path.* Let $`K_w`, $`w = (\vartheta, t)`, be a $`C^1`
+family of Hamiltonians and {lean}`β` a monotone $`C^1` reparametrization with $`\beta = 0` on
+$`(-\infty, a]` and $`\beta = 1` on $`[b, \infty)`, so that $`G(s, t) = K(\beta(s), t)` is a
+homotopy from $`K(0, \cdot)` to $`K(1, \cdot)`. Under the hypotheses of
+{name}`IsNondegenerate.contractibleLoopAction_le_sub_integral_of_tendsto` for $`G`, if
+$`-\partial_\vartheta K(\beta(s), t, u(s, t)) \le k(t)` on $`[a, b] \times [0, 1]` for a function
+{lean}`k` integrable on $`[0, 1]`, then
+$`A_{K(1, \cdot)}(x_1) \le A_{K(0, \cdot)}(x_0) + \int_0^1 k`, whatever the profile {lean}`β`. On a
+compact manifold one may take
+$`k(t) = \max_{\vartheta, x} (-\partial_\vartheta K)(\vartheta, t, x)`. -/
 theorem IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val) {K : ℝ × ℝ → M → ℝ}
     (hK : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry K)) {β : ℝ → ℝ} (hβ : ContDiff ℝ 1 β)
@@ -388,13 +405,14 @@ theorem IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto
   rw [hβ₀ a le_rfl, hβ₁ b le_rfl, sub_zero, one_mul] at hc
   linarith
 
-/-- **The action shift of a path close to the linear one.** Under the hypotheses of
-`IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto`, suppose that
-`∂_ϑ K ≥ K(1, ·) - K(0, ·) - ε` at `(β(s), t, u(s, t))` and that
-`K(0, t, u(s, t)) - K(1, t, u(s, t)) ≤ h(t)`, on `[a, b] × [0, 1]`, for a function `h` integrable
-on `[0, 1]`. Then `A_{K(1, ·)}(x₁) ≤ A_{K(0, ·)}(x₀) + ∫₀¹ h + ε`. A path `ε`-close in `C¹` to the
-linear path from `K(0, ·)` to `K(1, ·)` satisfies the first hypothesis, and the linear path itself
-with `ε = 0`. -/
+/-- *The action shift of a path close to the linear one.* Under the hypotheses of
+{name}`IsNondegenerate.contractibleLoopAction_le_add_of_reparam_of_tendsto`, suppose that
+$`\partial_\vartheta K \ge K(1, \cdot) - K(0, \cdot) - \varepsilon` at $`(\beta(s), t, u(s, t))` and
+that $`K(0, t, u(s, t)) - K(1, t, u(s, t)) \le h(t)`, on $`[a, b] \times [0, 1]`, for a function
+{lean}`h` integrable on $`[0, 1]`. Then
+$`A_{K(1, \cdot)}(x_1) \le A_{K(0, \cdot)}(x_0) + \int_0^1 h + \varepsilon`. A path {lean}`ε`-close
+in $`C^1` to the linear path from $`K(0, \cdot)` to $`K(1, \cdot)` satisfies the first hypothesis,
+and the linear path itself with $`\varepsilon = 0`. -/
 theorem IsNondegenerate.contractibleLoopAction_le_add_integral_add_of_reparam_of_tendsto
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val) {K : ℝ × ℝ → M → ℝ}
     (hK : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry K)) {β : ℝ → ℝ} (hβ : ContDiff ℝ 1 β)

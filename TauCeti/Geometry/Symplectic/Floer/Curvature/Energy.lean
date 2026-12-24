@@ -7,48 +7,52 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a perturbation supported in the zero region of a one-form
 
 Transversality for Floer problems on punctured surfaces perturbs a given Hamiltonian one-form
-`K = K_s ds + K_t dt` by a jointly `C¹` one-form `δ = δ_s ds + δ_t dt` supported in a compact set
-`D` of the domain, inside an open set `U` on which `K` vanishes, such as the core of a pair of
-pants or of a sphere with moving input ends. This file computes how such a perturbation changes
-the energy of a map `u` which is `C¹` on `U`:
+$`K = K_s ds + K_t dt` by a jointly $`C^1` one-form $`\delta = \delta_s ds + \delta_t dt` supported
+in a compact set $`D` of the domain, inside an open set $`U` on which $`K` vanishes, such as the
+core of a pair of pants or of a sphere with moving input ends. This file computes how such a
+perturbation changes the energy of a map $`u` which is $`C^1` on $`U`:
 
-`∫_S E_{K + δ}(u) = ∫_S E_K(u) - ∫ R_δ(u)`
+$`\int_S E_{K + \delta}(u) = \int_S E_K(u) - \int R_\delta(u)`
 
-for every set `S ⊇ D` over which the energy density for `K` is integrable
-(`TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on`), where
-`E` is the Floer energy density and `R_δ` the curvature of `δ`. The energy density for `K + δ` is
-integrable over `S` exactly when the one for `K` is
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_add_iff_of_eq_zero_on`).
+for every set $`S \supseteq D` over which the energy density for $`K` is integrable
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on`),
+where $`E` is the Floer energy density and $`R_{\delta}` the curvature of $`\delta`. The energy
+density for $`K + \delta` is integrable over $`S` exactly when the one for $`K` is
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_add_iff_of_eq_zero_on`).
 
-Off `D` the two densities agree, since the energy density at a point only depends on the values of
-the one-form there. Over `U` the one-form `K` is zero and `K + δ` is `δ`, so both are `C¹` there,
-and since they agree near the boundary of `D`, the energy plus the integrated curvature over `D` is
-the same for both
-(`IsNondegenerate.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`, in the
-namespace `TauCeti.SmoothTwoForm`). The curvature of `K` vanishes on `U`, and the curvature of
-`K + δ` is the sum of the curvatures of `K` and `δ`
-(`TauCeti.SmoothTwoForm.hamiltonianCurvature_add_of_eq_zero_on`), so the energy over `D` changes by
-minus the integrated curvature of `δ`. So the energy identity of `K` passes to `K + δ` with the
-curvature of `K + δ` in place of that of `K`. The uniform curvature bound of compactly supported
-families (`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`, in the
-namespace `TauCeti.SmoothTwoForm`) then makes the energy bounds of `K` uniform over a compact family
-of such perturbations.
+Off $`D` the two densities agree, since the energy density at a point only depends on the values of
+the one-form there. Over $`U` the one-form $`K` is zero and $`K + \delta` is $`\delta`, so both are
+$`C^1` there, and since they agree near the boundary of $`D`, the energy plus the integrated
+curvature over $`D` is the same for both
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn)}`IsNondegenerate.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). The curvature of $`K` vanishes on $`U`, and the
+curvature of $`K + \delta` is the sum of the curvatures of $`K` and $`\delta`
+({name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_add_of_eq_zero_on`), so the energy over $`D`
+changes by minus the integrated curvature of $`\delta`. So the energy identity of $`K` passes to
+$`K + \delta` with the curvature of $`K + \delta` in place of that of $`K`. The uniform curvature
+bound of compactly supported families
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`,
+in the namespace {name}`TauCeti.SmoothTwoForm`) then makes the energy bounds of $`K` uniform over a
+compact family of such perturbations.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_add_iff_of_eq_zero_on`:
-  the energy density for `K + δ` is integrable over a set exactly when the one for `K` is.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on`: the
-  energy for `K + δ` is the energy for `K` minus the integrated curvature of `δ`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_add_iff_of_eq_zero_on`:
+  the energy density for $`K + \delta` is integrable over a set exactly when the one for $`K` is.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on`:
+  the energy for $`K + \delta` is the energy for $`K` minus the integrated curvature of $`\delta`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -64,12 +68,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M}
   {Ks Kt δs δt : ℝ × ℝ → M → ℝ} {D U : Set (ℝ × ℝ)} {u : ℝ × ℝ → M}
 
-/-- The change `E_{K + δ}(u) - E_K(u)` of the energy density, for `δ` supported in a compact set
-`D` inside an open set `U` on which `K` vanishes and `u` is `C¹`, vanishes off `D`, is integrable,
-and has integral `-∫ R_δ(u)`. Over `D` both data are `C¹`, and the comparison of energies of data
-agreeing near the boundary of `D`
-(`IsNondegenerate.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`) turns the
-change of energy into the change of curvature, which is the curvature of `δ`. -/
+/-- The change $`E_{K + \delta}(u) - E_K(u)` of the energy density, for $`\delta` supported in a
+compact set {lean}`D` inside an open set {lean}`U` on which $`K` vanishes and {lean}`u` is $`C^1`,
+vanishes off {lean}`D`, is integrable, and has integral $`-\int R_\delta(u)`. Over {lean}`D` both
+data are $`C^1`, and the comparison of energies of data agreeing near the boundary of {lean}`D`
+({name}`IsNondegenerate.setIntegral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`) turns
+the change of energy into the change of curvature, which is the curvature of $`\delta`. -/
 private theorem IsNondegenerate.integrable_floerEnergyDensity_add_sub_of_eq_zero_on
     (hω : ω.IsNondegenerate) (hδs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δs))
     (hδt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δt)) (hD : IsCompact D) (hU : IsOpen U)
@@ -135,12 +139,12 @@ private theorem IsNondegenerate.integrable_floerEnergyDensity_add_sub_of_eq_zero
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hoff, integral_sub hEKδD hEKD]
   linarith
 
-/-- **A perturbation supported in the zero region of a one-form preserves finite energy.** For a
-nondegenerate two-form on a finite-dimensional manifold, let `δ = δ_s ds + δ_t dt` be a jointly
-`C¹` Hamiltonian one-form supported in a compact set `D`, inside an open set `U` on which the
-one-form `K = K_s ds + K_t dt` vanishes, and let `u` be `C¹` on `U`. Then the Floer energy density
-of `u` for `K + δ` is integrable over a set `S` exactly when the one for `K` is: the two differ by
-an integrable function. -/
+/-- *A perturbation supported in the zero region of a one-form preserves finite energy.* For a
+nondegenerate two-form on a finite-dimensional manifold, let $`\delta = \delta_s ds + \delta_t dt`
+be a jointly $`C^1` Hamiltonian one-form supported in a compact set {lean}`D`, inside an open set
+{lean}`U` on which the one-form $`K = K_s ds + K_t dt` vanishes, and let {lean}`u` be $`C^1` on
+{lean}`U`. Then the Floer energy density of {lean}`u` for $`K + \delta` is integrable over a set
+{lean}`S` exactly when the one for $`K` is: the two differ by an integrable function. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_add_iff_of_eq_zero_on
     (hω : ω.IsNondegenerate) (hδs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δs))
     (hδt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δt)) (hD : IsCompact D) (hU : IsOpen U)
@@ -156,16 +160,17 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_add_iff_of_eq_zero_on
     fun h ↦ (h.add hd).congr (ae_of_all _ fun z ↦ ?_)⟩ <;>
   simp only [Pi.sub_apply, Pi.add_apply] <;> ring
 
-/-- **A perturbation supported in the zero region of a one-form changes the energy by minus its
-integrated curvature.** For a nondegenerate two-form on a finite-dimensional manifold, let
-`δ = δ_s ds + δ_t dt` be a jointly `C¹` Hamiltonian one-form supported in a compact set `D`,
-inside an open set `U` on which the one-form `K = K_s ds + K_t dt` vanishes, and let `u` be `C¹`
-on `U`. For a set `S ⊇ D` over which the Floer energy density of `u` for `K` is integrable,
+/-- *A perturbation supported in the zero region of a one-form changes the energy by minus its
+integrated curvature.* For a nondegenerate two-form on a finite-dimensional manifold, let
+$`\delta = \delta_s ds + \delta_t dt` be a jointly $`C^1` Hamiltonian one-form supported in a
+compact set {lean}`D`, inside an open set {lean}`U` on which the one-form $`K = K_s ds + K_t dt`
+vanishes, and let {lean}`u` be $`C^1` on {lean}`U`. For a set $`S \supseteq D` over which the Floer
+energy density of {lean}`u` for $`K` is integrable,
 
-`∫_S E_{K + δ}(u) = ∫_S E_K(u) - ∫ R_δ(u)`.
+$`\int_S E_{K + \delta}(u) = \int_S E_K(u) - \int R_\delta(u)`.
 
-So any energy identity for `K` over `S` holds for `K + δ`, with the curvature of `δ` added to the
-curvature term. -/
+So any energy identity for $`K` over {lean}`S` holds for $`K + \delta`, with the curvature of
+$`\delta` added to the curvature term. -/
 theorem IsNondegenerate.setIntegral_floerEnergyDensity_add_of_eq_zero_on
     (hω : ω.IsNondegenerate) (hδs : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δs))
     (hδt : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry δt)) (hD : IsCompact D) (hU : IsOpen U)

@@ -9,92 +9,103 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Sobole
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.InputEnd
 import TauCeti.Analysis.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The glued members of the associativity family are transversal and locally unique
 
 Associativity of the pair-of-pants product counts the members of the associativity family
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, which live on spheres with three
-input ends at the moving punctures `c_i = associativityCenter f τ i`, of complex scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`, on the plane `U` minus the centers (`TauCeti.Floer.associativityDomain L τ`) with the
-cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c` (`TauCeti.Floer.associativityWeight L τ`).
-Its one-dimensional moduli spaces break off Floer cylinders at the four ends. Let `u` solve the
-Floer equation of `K_τ` on `U`, converging along an end to an orbit `x`, and let `v` be a Floer
-cylinder breaking off there. Suppose that for every large gluing
-parameter `R` the linearized operator `D_{w_R} : W^{1,p}_0(U) → Lᵖ(U, ρ ds dt)`, `2 < p < ∞`, along
-the pre-glued map `w_R` has a right inverse of norm at most `C₁`, where `w_R` is
-`preglueEnd ∞ x u v R` at the output end (`TauCeti.Floer.preglueEnd`) and
-`preglueAffineEnd c_i a_i 0 x u v R` at the input end `i` (`TauCeti.Floer.preglueAffineEnd`). The
-Newton iteration then corrects `w_R` to a solution `w_R + ξ` of the Floer equation of `K_τ` in jet
-form, with `‖ξ‖ ≤ C' e^{-κ R}`, in the namespace `TauCeti.SymplecticForm`, at the output end
-(`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity`) and at the
-input ends
-(`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`).
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)`
+({name}`TauCeti.Floer.associativityPerturbation`), which live on spheres with three input ends at
+the moving punctures $`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of complex scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`, on the plane $`U` minus the centers
+({forward_lean}`TauCeti.Floer.associativityDomain L τ`) with the cylindrical weight
+$`\rho = \operatorname{movingEndsWeight}(c)` ({name}`TauCeti.Floer.movingEndsWeight`)
+({forward_lean}`TauCeti.Floer.associativityWeight L τ`). Its one-dimensional moduli spaces break off
+Floer cylinders at the four ends. Let $`u` solve the Floer equation of $`K_{\tau}` on $`U`,
+converging along an end to an orbit $`x`, and let $`v` be a Floer cylinder breaking off there.
+Suppose that for every large gluing parameter $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(U) \to L^p(U, \rho ds dt)`, $`2 < p < \infty`, along the pre-glued map $`w_R`
+has a right inverse of norm at most $`C_1`, where $`w_R` is
+$`\operatorname{preglueEnd}(\infty, x, u, v, R)` at the output end
+({name}`TauCeti.Floer.preglueEnd`) and $`\operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)`
+at the input end $`i` ({name}`TauCeti.Floer.preglueAffineEnd`). The Newton iteration then corrects
+$`w_R` to a solution $`w_R + \xi` of the Floer equation of $`K_{\tau}` in jet form, with
+$`\|\xi\| \le C' e^{-\kappa R}`, in the namespace {name}`TauCeti.SymplecticForm`, at the output end
+({name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity`)
+and at the input ends
+({name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`).
 
 This file proves that these glued solutions are transversal and that they are the only solutions
-near `w_R`, up to the kernel of `D_{w_R}`, each uniformly in `R`, at the output end and at each
-input end, in the namespace `TauCeti.SymplecticForm`:
+near $`w_R`, up to the kernel of $`D_{w_R}`, each uniformly in $`R`, at the output end and at each
+input end, in the namespace {name}`TauCeti.SymplecticForm`:
 
-* **Transversality.** There is `r > 0`, independent of `R`, such that the derivative of the
-  conformal Floer section of `K_τ` around `w_R` (`TauCeti.SymplecticForm.floerConformalSection`)
-  has a right inverse of norm at most `2 C₁` at every `y` with `‖y‖ ≤ r`, and the glued correction
-  `ξ` lies in that ball
-  (`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity`,
-  `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity`).
-  So the glued solution is a transversal zero, and so is every zero within `r` of `w_R`.
-* **Local surjectivity.** There is `r > 0`, independent of `R`, such that for every large `R` some
-  right inverse `Q` of `D_{w_R}` of norm at most `C₁` parametrizes the solutions `w_R + ξ` of the
-  Floer equation of `K_τ` with `‖ξ‖ ≤ r` by their kernel components
-  `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`: two of them satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, and every `k ∈ ker D_{w_R}` with
-  `‖k‖ ≤ r / 2` is the kernel component of one of them
-  (`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity`
-  and its counterpart for `preglueAffineEnd` at the input ends).
+* *Transversality.* There is $`r > 0`, independent of $`R`, such that the derivative of the
+  conformal Floer section of $`K_{\tau}` around $`w_R`
+  ({name}`TauCeti.SymplecticForm.floerConformalSection`) has a right inverse of norm at most
+  $`2 C_1` at every $`y` with $`\|y\| \le r`, and the glued correction $`\xi` lies in that ball
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity`).
+  So the glued solution is a transversal zero, and so is every zero within $`r` of $`w_R`.
+* *Local surjectivity.* There is $`r > 0`, independent of $`R`, such that for every large $`R` some
+  right inverse $`Q` of $`D_{w_R}` of norm at most $`C_1` parametrizes the solutions $`w_R + \xi` of
+  the Floer equation of $`K_{\tau}` with $`\|\xi\| \le r` by their kernel components
+  $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`: two of them satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, and every
+  $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of one of them
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity)}`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity`
+  and its counterpart for {name (full := TauCeti.Floer.preglueAffineEnd)}`preglueAffineEnd` at the
+  input ends).
 
 All four are the statements for families of approximate solutions, in the namespace
-`TauCeti.SymplecticForm`,
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection` and
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`, applied on `U`,
-which has finite complement and a weight of bounded geometry, to the maps `w_R`. Their
-`t`-derivatives in the cylindrical metric are bounded uniformly in `R` (in the namespace
-`TauCeti.Floer`,
-`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_movingEnds` and
-`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds`),
-and their defects for `K_τ` are `O(e^{-κ R})` in `Lᵖ(U, ρ ds dt)` (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_associativity`
-and its counterpart for `preglueAffineEnd` at the input ends). With the continuity of `w_R`, these
-inputs are bundled, as for the Newton step, by
-`TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueEnd_of_associativity` and
-`TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity`.
-The four theorems are the counterparts for the associativity family of the statements at a fixed
-end of the pair of pants in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution`
-and at the recentred output end of the input-exchange family in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.GluedSolution`.
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection`
+and
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`,
+applied on $`U`, which has finite complement and a weight of bounded geometry, to the maps $`w_R`.
+Their $`t`-derivatives in the cylindrical metric are bounded uniformly in $`R` (by
+{name (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_movingEnds)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_movingEnds`
+and
+{name (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueAffineEnd_apply_le_of_movingEnds`),
+and their defects for $`K_{\tau}` are $`O(e^{-\kappa R})` in $`L^p(U, \rho ds dt)` (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_associativity)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_associativity`
+and its counterpart for {name (full := TauCeti.Floer.preglueAffineEnd)}`preglueAffineEnd` at the
+input ends). With the continuity of $`w_R`, these inputs are bundled, as for the Newton step, by
+{name}`TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueEnd_of_associativity` and
+{name}`TauCeti.SymplecticForm.eventually_continuousOn_and_exists_le_preglueAffineEnd_of_associativity`.
+The four theorems are the counterparts for the associativity family of the statements at a fixed end
+of the pair of pants in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution` and at the
+recentred output end of the input-exchange family in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.GluedSolution`.
 
 The target is a symplectic vector space, and the uniformly bounded right inverses on
-`W^{1,p}_0(U)`, `p > 2`, are a hypothesis, as in the Newton step.
+$`W^{1,p}_0(U)`, $`p > 2`, are a hypothesis, as in the Newton step.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity` and
-  `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity`:
-  the glued members of the associativity family are transversal, uniformly in `R`, at the output
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity`:
+  the glued members of the associativity family are transversal, uniformly in $`R`, at the output
   end and at each input end.
-* `exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity` and
-  its counterpart for `preglueAffineEnd`:
-  near `w_R` the solutions of `K_τ` form a graph over a ball in `ker D_{w_R}`, uniformly in `R`,
-  at the output end and at each input end.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity)}`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity`
+  and its counterpart for {name (full := TauCeti.Floer.preglueAffineEnd)}`preglueAffineEnd`: near
+  $`w_R` the solutions of $`K_{\tau}` form a graph over a ball in $`\ker D_{w_R}`, uniformly in
+  $`R`, at the output end and at each input end.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -118,21 +129,21 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The output end -/
 
-/-- **The glued members of the associativity family are transversal at its output end.** Under the
+/-- *The glued members of the associativity family are transversal at its output end.* Under the
 hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity`,
-there are `C'` and `r > 0` such that for every large gluing parameter `R` the following hold, for
-the conformal Floer section `S_R` of the member `τ` of the associativity family around the map
-`w_R = preglueEnd ∞ x u v R` pre-glued at the output end
-(`TauCeti.SymplecticForm.floerConformalSection`):
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity`, there
+are $`C'` and $`r > 0` such that for every large gluing parameter $`R` the following hold, for the
+conformal Floer section $`S_R` of the member {lean}`τ` of the associativity family around the map
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` pre-glued at the output end
+({name}`TauCeti.SymplecticForm.floerConformalSection`):
 
-* at every `y ∈ W^{1,p}_0(U)` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right
-  inverse of norm at most `2 C₁`, so it is onto;
-* some `ξ ∈ W^{1,p}_0(U)` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a solution of the
-  Floer equation of the member `τ` in jet form.
+* at every $`y \in W^{1,p}_0(U)` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear
+  right inverse of norm at most $`2 C_1`, so it is onto;
+* some $`\xi \in W^{1,p}_0(U)` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a solution of the Floer equation of the member {lean}`τ` in jet form.
 
-So the glued solution is a transversal zero, and so is every zero within `r` of `0`; the radius
-`r` and the bound on the right inverses do not depend on `R`. -/
+So the glued solution is a transversal zero, and so is every zero within $`r` of $`0`; the radius
+$`r` and the bound on the right inverses do not depend on $`R`. -/
 theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (hHout : Periodic Hout 1)
     (hHouts : ContDiff ℝ 2 (uncurry Hout))
@@ -226,22 +237,23 @@ theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_o
     hJ'c (fun _ ↦ hG'c) hJC hJ hJ'K hJ'L (fun _ ↦ hG) (fun _ ↦ hG'K) (fun _ ↦ hG'L) (fun _ ↦ hKs)
     (fun _ ↦ hKt) hQ
 
-/-- **Near the map pre-glued at the output end of the associativity family, the solutions form a
-graph over the kernel.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity`,
-there is `r > 0` such that for every large gluing parameter `R` the linearized operator `D_{w_R}`
-of the member `τ` of the associativity family along the map `w_R = preglueEnd ∞ x u v R` pre-glued
-at the output end has a right inverse `Q` of norm at most `C₁` for which the solutions `w_R + ξ` of
-the Floer equation of the member `τ` in jet form with `‖ξ‖ ≤ r` are parametrized by their kernel
-components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`:
+/-- *Near the map pre-glued at the output end of the associativity family, the solutions form a
+graph over the kernel.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add_of_associativity`, there is
+$`r > 0` such that for every large gluing parameter $`R` the linearized operator $`D_{w_R}` of the
+member {lean}`τ` of the associativity family along the map
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` pre-glued at the output end has a right
+inverse $`Q` of norm at most {lean}`C₁` for which the solutions $`w_R + \xi` of the Floer equation
+of the member {lean}`τ` in jet form with $`\|\xi\| \le r` are parametrized by their kernel
+components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`:
 
-* two such solutions `w_R + ξ` and `w_R + η` satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, so a solution is determined by its
-  kernel component;
-* every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component of such a solution.
+* two such solutions $`w_R + \xi` and $`w_R + \eta` satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, so a solution is
+  determined by its kernel component;
+* every $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of such a solution.
 
-The radius `r` does not depend on `R`. This is the local form of the surjectivity of the gluing map
-at the output end. -/
+The radius $`r` does not depend on $`R`. This is the local form of the surjectivity of the gluing
+map at the output end. -/
 theorem exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (hHout : Periodic Hout 1)
     (hHouts : ContDiff ℝ 2 (uncurry Hout))
@@ -384,21 +396,21 @@ theorem exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq
 
 /-! ### The input ends -/
 
-/-- **The glued members of the associativity family are transversal at its input ends.** Under the
+/-- *The glued members of the associativity family are transversal at its input ends.* Under the
 hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`,
-there are `C'` and `r > 0` such that for every large gluing parameter `R` the following hold, for
-the conformal Floer section `S_R` of the member `τ` of the associativity family around the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i`
-(`TauCeti.SymplecticForm.floerConformalSection`):
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`,
+there are $`C'` and $`r > 0` such that for every large gluing parameter $`R` the following hold, for
+the conformal Floer section $`S_R` of the member {lean}`τ` of the associativity family around the
+map $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+{lean}`i` ({name}`TauCeti.SymplecticForm.floerConformalSection`):
 
-* at every `y ∈ W^{1,p}_0(U)` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right
-  inverse of norm at most `2 C₁`, so it is onto;
-* some `ξ ∈ W^{1,p}_0(U)` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a solution of the
-  Floer equation of the member `τ` in jet form.
+* at every $`y \in W^{1,p}_0(U)` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear
+  right inverse of norm at most $`2 C_1`, so it is onto;
+* some $`\xi \in W^{1,p}_0(U)` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a solution of the Floer equation of the member {lean}`τ` in jet form.
 
-So the glued solution is a transversal zero, and so is every zero within `r` of `0`; the radius
-`r` and the bound on the right inverses do not depend on `R`. -/
+So the glued solution is a transversal zero, and so is every zero within $`r` of $`0`; the radius
+$`r` and the bound on the right inverses do not depend on $`R`. -/
 theorem
 exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (i : Fin 3) (hH : Periodic (H i) 1)
@@ -509,23 +521,23 @@ exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueAffineEnd_of_
     hJ'c (fun _ ↦ hG'c) hJC hJ hJ'K hJ'L (fun _ ↦ hG) (fun _ ↦ hG'K) (fun _ ↦ hG'L) (fun _ ↦ hKs)
     (fun _ ↦ hKt) hQ
 
-/-- **Near the map pre-glued at an input end of the associativity family, the solutions form a
-graph over the kernel.** Under the hypotheses of
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`,
-there is `r > 0` such that for every large gluing parameter `R` the linearized operator `D_{w_R}`
-of the member `τ` of the associativity family along the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end `i` has a right inverse `Q`
-of norm at most `C₁` for which the solutions `w_R + ξ` of the Floer equation of the member `τ` in
-jet form with `‖ξ‖ ≤ r` are parametrized by their kernel components
-`ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`:
+/-- *Near the map pre-glued at an input end of the associativity family, the solutions form a graph
+over the kernel.* Under the hypotheses of
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_associativity`,
+there is $`r > 0` such that for every large gluing parameter $`R` the linearized operator $`D_{w_R}`
+of the member {lean}`τ` of the associativity family along the map
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end
+{lean}`i` has a right inverse $`Q` of norm at most {lean}`C₁` for which the solutions $`w_R + \xi`
+of the Floer equation of the member {lean}`τ` in jet form with $`\|\xi\| \le r` are parametrized by
+their kernel components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`:
 
-* two such solutions `w_R + ξ` and `w_R + η` satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, so a solution is determined by its
-  kernel component;
-* every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component of such a solution.
+* two such solutions $`w_R + \xi` and $`w_R + \eta` satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, so a solution is
+  determined by its kernel component;
+* every $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of such a solution.
 
-The radius `r` does not depend on `R`. This is the local form of the surjectivity of the gluing map
-at the input end `i`. -/
+The radius $`r` does not depend on $`R`. This is the local form of the surjectivity of the gluing
+map at the input end {lean}`i`. -/
 theorem
 exists_pos_eventually_exists_rightInverse_ae_preglueAffineEnd_add_sub_apply_eq_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (i : Fin 3) (hH : Periodic (H i) 1)

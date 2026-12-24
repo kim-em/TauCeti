@@ -15,17 +15,20 @@ set_option doc.verso true
 
 On a symplectically aspherical target whose first Chern class vanishes on spheres, for instance on
 any aspherical manifold such as a torus
-({name (scope := "TauCeti.Geometry.Symplectic.Floer.SphericalPeriodGroup")}`TauCeti.Floer.SphericalPeriodGroup.subsingleton_of_isAspherical`), the period group
-$`\Gamma = \operatorname{PeriodGroup}(\omega, c)` of capped Hamiltonian Floer theory is trivial. This file computes what the
-capped constructions of {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product` become in that case;
-it is the classical setting of the pair-of-pants product before Novikov coefficients were
-introduced.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.SphericalPeriodGroup")}`TauCeti.Floer.SphericalPeriodGroup.subsingleton_of_isAspherical`),
+the period group $`\Gamma = \operatorname{PeriodGroup}(\omega, c)` of capped Hamiltonian Floer
+theory is trivial. This file computes what the capped constructions of
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product` become in that case; it is the classical
+setting of the pair-of-pants product before Novikov coefficients were introduced.
 
-* The Floer Novikov ring $`\operatorname{NovikovSeries}(R, \Gamma, -\operatorname{area}(\omega, c))` is the coefficient ring $`R` itself,
-  through the coefficient at $`0` ({name}`TauCeti.NovikovSeries.coeffZeroRingEquiv`).
+* The Floer Novikov ring $`\operatorname{NovikovSeries}(R, \Gamma, -\operatorname{area}(\omega, c))`
+  is the coefficient ring $`R` itself, through the coefficient at $`0`
+  ({name}`TauCeti.NovikovSeries.coeffZeroRingEquiv`).
 * Every orbit has exactly one capped generator: each fibre of the capped generators is a torsor
-  under the trivial group. For actual caps of contractible loops this is the uniqueness of their
-  cap classes ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Loop")}`TauCeti.Floer.SphericalCapClass` is a subsingleton when $`\Gamma` is).
+  under the trivial group. For actual caps of contractible loops this is the uniqueness of their cap
+  classes
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Loop")}`TauCeti.Floer.SphericalCapClass`
+  is a subsingleton when $`\Gamma` is).
 * A class $`A` of any common class group $`G` mapping to $`\Gamma` by an area-preserving
   homomorphism has zero area, so a generating series $`Q = \sum_A N_A q^A` of counts has only
   finitely many nonzero counts ({name}`TauCeti.NovikovSeries.finite_support_iff_bddAbove_image`),
@@ -37,8 +40,8 @@ introduced.
 * The kernel of the counts on capped generators is the total count, whatever the caps
   ({forward}`TauCeti.Floer.kernelOfMatrix_coefficientComparison_apply_of_subsingleton`), and the
   product of completed combinations $`a` and $`b` is the finite matrix product
-  $`(a \star b)(x_0) = \sum_i \sum_j a(x_i) b(x_j) \sum_A N_A(i, j, k)` over the orbits, with the coefficients of the
-  unique capped generators
+  $`(a \star b)(x_0) = \sum_i \sum_j a(x_i) b(x_j) \sum_A N_A(i, j, k)` over the orbits, with the
+  coefficients of the unique capped generators
   ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_apply_val_of_subsingleton`).
 
 So on such targets no completion is needed, and the capped product is the $`R`-bilinear product of
@@ -92,7 +95,8 @@ variable [CommSemiring R] [Fintype ι₁] [Fintype ι₂] [Finite ι₀] {F₁ :
 
 /-- *On a trivial period group the capped product is the matrix product of total counts.* Each orbit
 has a single capped generator, the reference one, and the coefficient of the product of {lean}`a`
-and {lean}`b` at a capped generator of the orbit {lean}`k` is $`\sum_i \sum_j a(r_i) b(r_j) \sum_A N_A(i, j, k)`.
+and {lean}`b` at a capped generator of the orbit {lean}`k` is
+$`\sum_i \sum_j a(r_i) b(r_j) \sum_A N_A(i, j, k)`.
 -/
 theorem novikovProductOfMatrix_coefficientComparison_apply_val_of_subsingleton
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R G ωG) (a : NovikovModule R F₁) (b : NovikovModule R F₂)

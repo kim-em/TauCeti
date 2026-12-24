@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder
 public import TauCeti.Geometry.Symplectic.Floer.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The semi-Fredholm estimate of the linearized operator of the pair of pants capped at `1`
+# The semi-Fredholm estimate of the linearized operator of the pair of pants capped at $`1`
 
-Plumbing the negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of
-pants `ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞` gives a Floer datum on a cylinder whose
-two ends are the remaining input at `0` and the output at `∞`. On the standard cylinder its
-perturbation one-form has the components `TauCeti.Floer.cappedCylinderComponent Hb L 1` and
-`TauCeti.Floer.cappedCylinderComponent Hb L Complex.I`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`); it is `H_0(t) dt` for `s ≥ 2`
-and `H_∞(t) dt` for `s ≤ -3`, and arbitrary in between. Its solutions are the cylinders counted in
-the unit property of the pair-of-pants product, which compares them with continuation cylinders
-between `H_∞` and `H_0`, and, like those, they are not divided by translations.
+Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}` gives a Floer
+datum on a cylinder whose two ends are the remaining input at $`0` and the output at $`\infty`. On
+the standard cylinder its perturbation one-form has the components
+{name}`TauCeti.Floer.cappedCylinderComponent` of the Hamiltonians at neck length $`L` along the
+tangent vectors $`1` and $`i`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`); it is $`H_0(t) dt` for
+$`s \ge 2` and $`H_{\infty}(t) dt` for $`s \le -3`, and arbitrary in between. Its solutions are the
+cylinders counted in the unit property of the pair-of-pants product, which compares them with
+continuation cylinders between $`H_{\infty}` and $`H_0`, and, like those, they are not divided by
+translations.
 
-This file proves the estimate behind the Fredholm property of the linearized operator `D_u` of
-this datum, for any almost complex structures `J(z)` that are cylindrical on the two ends and
-compatible along `u`: when the loops of `u` converge to a nondegenerate orbit of `H_0` as
-`s → ∞` and to a nondegenerate orbit of `H_∞` as `s → -∞`, there are `C ≥ 0` and `T` such that
+This file proves the estimate behind the Fredholm property of the linearized operator $`D_u` of this
+datum, for any almost complex structures $`J(z)` that are cylindrical on the two ends and compatible
+along $`u`: when the loops of $`u` converge to a nondegenerate orbit of $`H_0` as $`s \to \infty`
+and to a nondegenerate orbit of $`H_{\infty}` as $`s \to -\infty`, there are $`C \ge 0` and $`T`
+such that
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-for every `C²` section `ξ` of period one in `t` vanishing outside a strip `(a, b) × ℝ`, with the
-integrals over `[a, b] × [0, 1]`
-(`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_cappedCylinderComponent_add`, in
-the namespace `TauCeti.SymplecticForm`). The estimate holds at every neck length `L > 4`, where the
-capped datum is smooth. It is the estimate for data that are cylindrical on the ends,
-`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`, since the
-capped datum is cylindrical near the ends with radius `max R 3`
-(`TauCeti.Floer.isCylindricalNearEnds_cappedCylinderComponent`).
+for every $`C^2` section $`\xi` of period one in $`t` vanishing outside a strip
+$`(a, b) \times \mathbb{R}`, with the integrals over $`[a, b] \times [0, 1]`
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_cappedCylinderComponent_add)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_cappedCylinderComponent_add`,
+in the namespace {name}`TauCeti.SymplecticForm`). The estimate holds at every neck length $`L > 4`,
+where the capped datum is smooth. It is the estimate for data that are cylindrical on the ends,
+{name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_cylindrical`,
+since the capped datum is cylindrical near the ends with radius {forward_lean}`max R 3`
+({forward}`TauCeti.Floer.isCylindricalNearEnds_cappedCylinderComponent`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J ∂t + S(s, t)`.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of
+  $`\partial s + J \partial t + S(s, t)`.
 -/
 
 public section
@@ -56,13 +63,14 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The datum of the pair of pants capped at `1` is cylindrical near the ends.** Let `Hb r` be
-jointly `C²` Hamiltonians of period one in `t` and let `L > 4`. Let `J(z)` be almost complex
-structures on the cylinder, `C¹` along the graph of a map `u`, equal to `Jp_t` for `s ≥ R` and to
-`Jm_t` for `s ≤ -R`. Then the Floer datum `(J, K_s, K_t)` with the components
-`cappedCylinderComponent Hb L 1` and `cappedCylinderComponent Hb L Complex.I` of the capped
-perturbation is cylindrical near the ends along `u`, with radius `max R 3`, end data `(Jm, Hb ∞)`
-at `-∞` and `(Jp, Hb 0)` at `+∞`. -/
+/-- *The datum of the pair of pants capped at $`1` is cylindrical near the ends.* Let {lean}`Hb`
+$`r` be jointly $`C^2` Hamiltonians of period one in $`t` and let $`L > 4`. Let $`J(z)` be almost
+complex structures on the cylinder, $`C^1` along the graph of a map {lean}`u`, equal to
+$`\mathit{Jp}_t` for $`s \ge R` and to $`\mathit{Jm}_t` for $`s \le -R`. Then the Floer datum
+$`(J, K_s, K_t)` with the components {lean}`cappedCylinderComponent Hb L 1` and
+{lean}`cappedCylinderComponent Hb L Complex.I` of the capped perturbation is cylindrical near the
+ends along {lean}`u`, with radius {lean}`max R 3`, end data {lean}`(Jm, Hb inf)` at $`-\infty` and
+{lean}`(Jp, Hb zero)` at $`+\infty`. -/
 theorem isCylindricalNearEnds_cappedCylinderComponent {Hb : Puncture → ℝ → V → ℝ}
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r))) {L : ℝ}
     (hL : 4 < L) {Jm Jp : ℝ → V → AlmostComplexStructure V}
@@ -102,21 +110,25 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The semi-Fredholm estimate along the pair of pants capped at `1`.** Let `Hb r` be jointly
-`C²` Hamiltonians of period one in `t`, with the suspended vector fields of `Hb 0` and `Hb ∞`
-globally Lipschitz, and let `L > 4`. Let `J(z)` be almost complex structures on the cylinder, `C¹`
-along `u`, equal to a `C¹` family `Jp_t` for `s ≥ R` and to a `C¹` family `Jm_t` for `s ≤ -R`.
-Let `u : ℝ × ℝ → V` be a `C¹` map along which `J` is `ω`-compatible, whose loops converge
-uniformly to an orbit `xp` of `Hb 0` at `+∞` and to an orbit `xm` of `Hb ∞` at `-∞`, starting at
-nondegenerate fixed points of the time-one maps, with `Jp_t`, `Jm_t` compatible along them, while
-the slice defects `∂t u - X_{Hb 0}(u)` and `∂t u - X_{Hb ∞}(u)` tend uniformly to zero at the
-respective ends. Then there are `C ≥ 0` and `T` such that every `C²` map `ξ` of period one in `t`
-that vanishes for `s ∉ (a, b)` satisfies
+/-- *The semi-Fredholm estimate along the pair of pants capped at $`1`.* Let {lean}`Hb` $`r` be
+jointly $`C^2` Hamiltonians of period one in $`t`, with the suspended vector fields of
+{lean}`Hb zero` and {lean}`Hb inf` globally Lipschitz, and let $`L > 4`. Let $`J(z)` be almost
+complex structures on the cylinder, $`C^1` along {lean}`u`, equal to a $`C^1` family
+$`\mathit{Jp}_t` for $`s \ge R` and to a $`C^1` family $`\mathit{Jm}_t` for $`s \le -R`. Let
+$`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map along which {lean}`J` is
+{lean}`ω`-compatible, whose loops converge uniformly to an orbit {lean}`xp` of {lean}`Hb zero` at
+$`+\infty` and to an orbit {lean}`xm` of {lean}`Hb inf` at $`-\infty`, starting at nondegenerate
+fixed points of the time-one maps, with $`\mathit{Jp}_t`, $`\mathit{Jm}_t` compatible along them,
+while the slice defects $`\partial_t u - X_{\mathit{Hb}(0)}(u)` and
+$`\partial_t u - X_{\mathit{Hb}(\infty)}(u)` tend uniformly to zero at the respective ends. Then
+there are $`C \ge 0` and $`T` such that every $`C^2` map $`\xi` of period one in $`t` that vanishes
+for $`s \notin (a, b)` satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of `J` and of the datum of the
-pair of pants with Hamiltonians `Hb` capped at `1` along a neck of length `L`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of {lean}`J` and of the datum
+of the pair of pants with Hamiltonians {lean}`Hb` capped at $`1` along a neck of length {lean}`L`.
+-/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_cappedCylinderComponent_add
     (ω : SymplecticForm V) {Hb : Puncture → ℝ → V → ℝ} (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 2 (uncurry (Hb r))) {L : ℝ} (hL : 4 < L) {Km Kp : ℝ≥0}

@@ -18,161 +18,179 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.CauchySchwarz
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay and exponential convergence at a nondegenerate end
 
-Let `(V, ω)` be a symplectic vector space and `H : ℝ → V → ℝ` a `C²` Hamiltonian, and let `x` be a
-`1`-periodic orbit of its Hamiltonian vector field `X_{H_t}` which is *nondegenerate*: the
-linearized return map `Ψ(1)`, where `Ψ = TauCeti.dysonSeriesLeft S` is the propagator of
-`ζ' = S_t ζ` for `S_t = dX_{H_t}(x(t))`, has no nonzero fixed vector. Equivalently, `x(0)` is a
-nondegenerate fixed point of the time-one map
-(`TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`), and the
-asymptotic operator of `x` has no nonzero one-periodic kernel element
-(`TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`).
+Let $`(V, \omega)` be a symplectic vector space and $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^2`
+Hamiltonian, and let $`x` be a $`1`-periodic orbit of its Hamiltonian vector field $`X_{H_t}` which
+is _nondegenerate_: the linearized return map $`\Psi(1)`, where $`\Psi`, given by
+{name}`TauCeti.dysonSeriesLeft` applied to $`S`, is the propagator of $`\zeta' = S_t \zeta` for
+$`S_t = dX_{H_t}(x(t))`, has no nonzero fixed vector. Equivalently, $`x(0)` is a nondegenerate fixed
+point of the time-one map
+({name}`TauCeti.SymplecticForm.fderiv_timeDependentHamiltonianFlow_eq_dysonSeriesLeft`), and the
+asymptotic operator of $`x` has no nonzero one-periodic kernel element
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator")}`TauCeti.SymplecticForm.isNondegenerateFixedPt_iff_forall_eq_zero_of_asymptoticOperator_eq_zero`).
 
-**The action near a nondegenerate orbit.** A nondegenerate orbit is a critical point of the action
-functional `A_H` at which the gradient `γ ↦ γ' - X_{H_t}(γ)` is nondegenerate. Accordingly, there
-are `δ > 0` and `C ≥ 0` such that every `C¹` loop `γ` which is `δ`-close to `x` satisfies
+*The action near a nondegenerate orbit.* A nondegenerate orbit is a critical point of the action
+functional $`A_H` at which the gradient $`\gamma \mapsto \gamma' - X_{H_t}(\gamma)` is
+nondegenerate. Accordingly, there are $`\delta > 0` and $`C \ge 0` such that every $`C^1` loop
+$`\gamma` which is $`\delta`-close to $`x` satisfies
 
-`|A_H(γ) - A_H(x)| ≤ C ∫₀¹ ‖γ' - X_{H_t}(γ)‖² dt`
+$`|A_H(\gamma) - A_H(x)| \le C \int_0^1 \|\gamma' - X_{H_t}(\gamma)\|^2 \, dt`
 
-(`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`). Write
-`γ = x + ξ`. Since `x` is a critical point, the action difference is `½ ∫₀¹ ω(ξ, ξ') + ∫₀¹ R`,
-with `R` the second-order Taylor remainder of `H_t` at `x(t)`
-(`TauCeti.SymplecticForm.hamiltonianAction_sub_hamiltonianAction_eq_integral`), so it is quadratic
-in `ξ` and the defect `η = γ' - X_{H_t}(γ)`. The loop `ξ` solves `ξ' = S_t ξ + η + r` with `r` of
-size `o(‖ξ‖)`, and by nondegeneracy the a priori estimate for periodic solutions
-(`TauCeti.exists_forall_norm_le_mul_integral_norm`) bounds `sup ‖ξ‖` by `∫₀¹ ‖η‖`
-(`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_nondegenerate`).
+({forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`). Write
+$`\gamma = x + \xi`. Since $`x` is a critical point, the action difference is
+$`\frac{1}{2} \int_0^1 \omega(\xi, \xi') + \int_0^1 R`, with $`R` the second-order Taylor remainder
+of $`H_t` at $`x(t)`
+({name}`TauCeti.SymplecticForm.hamiltonianAction_sub_hamiltonianAction_eq_integral`), so it is
+quadratic in $`\xi` and the defect $`\eta = \gamma' - X_{H_t}(\gamma)`. The loop $`\xi` solves
+$`\xi' = S_t \xi + \eta + r` with $`r` of size $`o(\|\xi\|)`, and by nondegeneracy the a priori
+estimate for periodic solutions ({name}`TauCeti.exists_forall_norm_le_mul_integral_norm`) bounds
+$`\sup \|\xi\|` by $`\int_0^1 \|\eta\|`
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_nondegenerate`).
 
-**Exponential decay.** Let `u` be a finite-energy solution of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the half-cylinder `s > a`, for uniformly tame almost complex
-structures, whose loops `u(s, ·)` converge uniformly to the nondegenerate orbit `x` as `s → ∞`.
-Then the energy of `u` over `[s, ∞) × [0, 1]` decays exponentially in `s`
-(`TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`). This
-energy is `E(s) = A_H(x) - A_H(u(s, ·))`. By the estimate above and the coercivity of the energy
-density, `E(s)` is at most a constant `K` times the energy `∫₀¹ e(s, t) dt` of the slice at `s`
-(`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`),
-which is `-E'(s)`. Integrating over steps of length `K` halves `E`, and
-`TauCeti.le_div_mul_exp_of_antitoneOn` turns this into exponential decay at the rate `log 2 / K`.
-The limit of the actions need not be identified in advance: an excess `A_H(u(s, ·)) - A_H(x) > 0`
-would double over every step (`TauCeti.le_of_forall_two_mul_sub_le_sub`), against the bound on the
-actions given by the finite energy.
+*Exponential decay.* Let $`u` be a finite-energy solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s > a`, for uniformly
+tame almost complex structures, whose loops $`u(s, \cdot)` converge uniformly to the nondegenerate
+orbit $`x` as $`s \to \infty`. Then the energy of $`u` over $`[s, \infty) \times [0, 1]` decays
+exponentially in $`s`
+({forward}`TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`).
+This energy is $`E(s) = A_H(x) - A_H(u(s, \cdot))`. By the estimate above and the coercivity of the
+energy density, $`E(s)` is at most a constant $`K` times the energy $`\int_0^1 e(s, t) \, dt` of the
+slice at $`s`
+({forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`),
+which is $`-E'(s)`. Integrating over steps of length $`K` halves $`E`, and
+{name}`TauCeti.le_div_mul_exp_of_antitoneOn` turns this into exponential decay at the rate
+$`\log 2 / K`. The limit of the actions need not be identified in advance: an excess
+$`A_H(u(s, \cdot)) - A_H(x) > 0` would double over every step
+({name}`TauCeti.le_of_forall_two_mul_sub_le_sub`), against the bound on the actions given by the
+finite energy.
 
-**Exponential convergence.** If moreover `∂_s u` is bounded on the half-cylinder, the loops
-converge to `x` exponentially fast: eventually `‖u(s, t) - x(t)‖ ≤ C exp (-κ s)` for all `t`
-(`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp`). A loop `u(σ, ·)` near `x` is
-uniformly within a constant times the square root of the energy of its slice
-(`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity`), by
-the estimate for loops near a nondegenerate orbit and the Cauchy–Schwarz inequality. Over
-`[s, s + h] × [0, 1]` the energy `W` is at most `C exp (-κ s)`, so some slice `σ ∈ [s, s + h]` has
-energy at most `W / h`
-(`TauCeti.SymplecticForm.exists_mem_Icc_mul_setIntegral_floerEnergyDensity_le`), and the bound on
-`∂_s u` moves the estimate from `σ` back to `s` at a cost of `L h`
-(`SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity`).
-The step `h = exp (-κ s / 3)` balances the two terms and gives the rate `κ / 3`.
+*Exponential convergence.* If moreover $`\partial_s u` is bounded on the half-cylinder, the loops
+converge to $`x` exponentially fast: eventually $`\|u(s, t) - x(t)\| \le C \exp (-\kappa s)` for all
+$`t` ({forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp`). A loop
+$`u(\sigma, \cdot)` near $`x` is uniformly within a constant times the square root of the energy of
+its slice
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity`),
+by the estimate for loops near a nondegenerate orbit and the Cauchy–Schwarz inequality. Over
+$`[s, s + h] \times [0, 1]` the energy $`W` is at most $`C \exp(-\kappa s)`, so some slice
+$`\sigma \in [s, s + h]` has energy at most $`W / h`
+({name}`TauCeti.SymplecticForm.exists_mem_Icc_mul_setIntegral_floerEnergyDensity_le`), and the bound
+on $`\partial_s u` moves the estimate from $`\sigma` back to $`s` at a cost of $`L h`
+({forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity)}`SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity`).
+The step $`h = \exp(-\kappa(s) / 3)` balances the two terms and gives the rate $`\kappa / 3`.
 
-The constants in these slice estimates depend only on `ω`, `H`, `x` and the tameness constants, not
-on the solution, and the estimates hold for solutions on any open set containing the relevant
-lines, so they also apply on finite necks
-(`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck`).
+The constants in these slice estimates depend only on $`\omega`, $`H`, $`x` and the tameness
+constants, not on the solution, and the estimates hold for solutions on any open set containing the
+relevant lines, so they also apply on finite necks
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck`).
 
-**Exponential decay of the derivatives.** For a `C³` Hamiltonian and a `C²` family `J_t(x)` tamed
-on a compact set containing the image of `u`, `∂ₛu` decays exponentially too: eventually
-`‖∂ₛu(s, t)‖ ≤ C exp (-κ s)` for every `t`
-(`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp`). On a
-cylindrical end, `‖∂ₛu(s, t)‖²` is at most a constant times the energy of `u` over
-`(s - 1, ∞) × [0, 1]`
-(`SymplecticForm.exists_forall_ofReal_norm_fderiv_sq_le_mul_setLIntegral_floerEnergyDensity`),
+*Exponential decay of the derivatives.* For a $`C^3` Hamiltonian and a $`C^2` family $`J_t(x)` tamed
+on a compact set containing the image of $`u`, $`\partial_s u` decays exponentially too: eventually
+$`\|\partial_s u(s, t)\| \le C \exp(-\kappa s)` for every $`t`
+({forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp`). On a
+cylindrical end, $`\|\partial_s u(s, t)\|^2` is at most a constant times the energy of $`u` over
+$`(s - 1, \infty) \times [0, 1]`
+({name (full := TauCeti.SymplecticForm.exists_forall_ofReal_norm_fderiv_sq_le_mul_setLIntegral_floerEnergyDensity)}`SymplecticForm.exists_forall_ofReal_norm_fderiv_sq_le_mul_setLIntegral_floerEnergyDensity`),
 so this follows from the exponential decay of the energy. With the equation
-`∂ₜu - X_{H_t}(u) = J_t(u) ∂ₛu`, the Lipschitz bound of `X_{H_t}` near the orbit and the
-exponential convergence of the loops, the full derivative of `u` then converges exponentially to
-the derivative `(σ, τ) ↦ τ X_{H_t}(x(t))` of the stationary cylinder over `x`
-(`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp`): at each point the
-equation bounds the distance between the two derivatives by `‖∂ₛu‖` and `‖u - x‖`
-(`TauCeti.SymplecticForm.norm_fderiv_sub_smulRight_le_of_isComplexLinearMap`).
+$`\partial_t u - X_{H_t}(u) = J_t(u) \partial_s u`, the Lipschitz bound of $`X_{H_t}` near the orbit
+and the exponential convergence of the loops, the full derivative of $`u` then converges
+exponentially to the derivative $`(\sigma, \tau) \mapsto \tau X_{H_t}(x(t))` of the stationary
+cylinder over $`x`
+({forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp`): at each
+point the equation bounds the distance between the two derivatives by $`\|\partial_s u\|` and
+$`\|u - x\|` ({forward}`TauCeti.SymplecticForm.norm_fderiv_sub_smulRight_le_of_isComplexLinearMap`).
 
-**Convergence at isolated nondegenerate orbits.** Each of these results assumes that the loops
-converge. The assumption can be dropped: if the derivative of `u` is bounded and the `1`-periodic
-orbits in a compact set containing the image of `u` are isolated, the loops converge to a single
-orbit
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`), and on a cylindrical end the
-derivative is bounded (`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_floer`). So a
-finite-energy cylindrical end all of whose orbits in that compact set are isolated and nondegenerate
-converges exponentially in `C¹` to the stationary cylinder over one of them
-(`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`).
+*Convergence at isolated nondegenerate orbits.* Each of these results assumes that the loops
+converge. The assumption can be dropped: if the derivative of $`u` is bounded and the $`1`-periodic
+orbits in a compact set containing the image of $`u` are isolated, the loops converge to a single
+orbit ({name}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`), and on a cylindrical end
+the derivative is bounded ({name}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_floer`). So
+a finite-energy cylindrical end all of whose orbits in that compact set are isolated and
+nondegenerate converges exponentially in $`C^1` to the stationary cylinder over one of them
+({forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`).
 Isolation is stated separately so that the result applies to a Hamiltonian, such as the time
 reversal of another one, whose evolution is not given as a flow.
 
-Exponential convergence of a Floer solution to its asymptotic orbit, in `C¹`, is what places the
+Exponential convergence of a Floer solution to its asymptotic orbit, in $`C^1`, is what places the
 moduli spaces of Floer cylinders and pairs of pants in weighted Sobolev spaces. The optimal rate
 given by the spectral gap of the asymptotic operator, and the decay of higher derivatives, are
 not treated here.
 
 Both estimates near an orbit hold for any linear boundary condition on paths for which the
 linearized equation has an a priori estimate, and under which the endpoint terms of the action
-expansion cancel (`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`,
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`). Periodicity is one
-such condition; boundary values in two isotropic subspaces, for strips, is another
-(`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Strip`). So are the slice estimates, stated
-with the suffix `_of_forall_norm_le` and specialized to loops here, the exponential decay of the
-action and of the energy for solutions whose horizontal sides contribute equally to the area
-(`SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`), and the
-passage from exponential decay of the energy to exponential convergence
-(`TauCeti.SymplecticForm.exists_eventually_norm_sub_le_exp_of_forall_norm_le`).
+expansion cancel
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`,
+{forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`).
+Periodicity is one such condition; boundary values in two isotropic subspaces, for strips, is
+another ({module -checked}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Strip`). So are the
+slice estimates, stated with the suffix {lit}`_of_forall_norm_le` and specialized to loops here, the
+exponential decay of the action and of the energy for solutions whose horizontal sides contribute
+equally to the area
+({forward (full := TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le)}`SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`),
+and the passage from exponential decay of the energy to exponential convergence
+({forward}`TauCeti.SymplecticForm.exists_eventually_norm_sub_le_exp_of_forall_norm_le`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le` and
-  `TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`: the two estimates
-  below, for a boundary condition with an a priori estimate for the linearized equation.
-* `exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_forall_norm_le`,
-  `exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le` and
-  `exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le`:
+* {forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le` and
+  {forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`: the two
+  estimates below, for a boundary condition with an a priori estimate for the linearized equation.
+* {forward (full := TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_forall_norm_le)}`exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_forall_norm_le`,
+  {forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le)}`exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le)}`exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le`:
   the slice estimates below, for such a boundary condition.
-* `exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le` and
-  `exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le`: the actions
-  of a finite-energy Floer solution converge exponentially and its energy decays exponentially, for
-  such a boundary condition and horizontal sides contributing equally to the area.
-* `TauCeti.SymplecticForm.exists_eventually_norm_sub_le_exp_of_forall_norm_le`: exponential decay
-  of the energy gives exponential convergence of the paths, for such a boundary condition.
-* `TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_nondegenerate`: a loop near a
-  nondegenerate orbit is uniformly within a constant times the `L¹` norm of its defect.
-* `TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`: the action
-  difference near a nondegenerate orbit is bounded by the squared `L²` norm of the defect.
-* `TauCeti.SymplecticForm.integral_norm_sq_sub_le_mul_setIntegral_floerEnergyDensity`: the squared
-  `L²` norm of the defect of a slice of a Floer solution is bounded by the energy of the slice.
-* `TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`:
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le)}`exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le)}`exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le`:
+  the actions of a finite-energy Floer solution converge exponentially and its energy decays
+  exponentially, for such a boundary condition and horizontal sides contributing equally to the
+  area.
+* {forward}`TauCeti.SymplecticForm.exists_eventually_norm_sub_le_exp_of_forall_norm_le`: exponential
+  decay of the energy gives exponential convergence of the paths, for such a boundary condition.
+* {forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_nondegenerate`: a loop
+  near a nondegenerate orbit is uniformly within a constant times the $`L^1` norm of its defect.
+* {forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`: the action
+  difference near a nondegenerate orbit is bounded by the squared $`L^2` norm of the defect.
+* {forward}`TauCeti.SymplecticForm.integral_norm_sq_sub_le_mul_setIntegral_floerEnergyDensity`: the
+  squared $`L^2` norm of the defect of a slice of a Floer solution is bounded by the energy of the
+  slice.
+* {forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`:
   the action defect of a loop of a Floer solution near a nondegenerate orbit is bounded by the
   energy of its slice, with constants independent of the solution.
-* `SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity`: a
-  loop of a Floer solution near a nondegenerate orbit is close to it in terms of the energy of a
-  window `[s, s + h]` and a bound on `∂_s u`.
-* `TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`: the
-  energy of a finite-energy Floer half-cylinder asymptotic to a nondegenerate orbit decays
+* {forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity)}`SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity`:
+  a loop of a Floer solution near a nondegenerate orbit is close to it in terms of the energy of a
+  window $`[s, s + h]` and a bound on $`\partial_s u`.
+* {forward}`TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`:
+  the energy of a finite-energy Floer half-cylinder asymptotic to a nondegenerate orbit decays
   exponentially.
-* `TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity`: a
-  loop of a Floer solution near a nondegenerate orbit is uniformly within a constant times the
+* {forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity`:
+  a loop of a Floer solution near a nondegenerate orbit is uniformly within a constant times the
   square root of the energy of its slice.
-* `TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp`: a finite-energy Floer
-  half-cylinder with bounded `∂_s u` converges exponentially to its nondegenerate asymptotic orbit.
-* `TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp`: `∂_s u`
-  decays exponentially at a nondegenerate end.
-* `TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp`: the derivative
-  of `u` converges exponentially to the derivative of the stationary cylinder.
-* `TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`: a
-  finite-energy cylindrical end whose orbits are isolated and nondegenerate converges
-  exponentially in `C¹` to the stationary cylinder over one of them.
+* {forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp`: a finite-energy Floer
+  half-cylinder with bounded $`\partial_s u` converges exponentially to its nondegenerate asymptotic
+  orbit.
+* {forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp`:
+  $`\partial_s u` decays exponentially at a nondegenerate end.
+* {forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp`: the
+  derivative of $`u` converges exponentially to the derivative of the stationary cylinder.
+* {forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`:
+  a finite-energy cylindrical end whose orbits are isolated and nondegenerate converges
+  exponentially in $`C^1` to the stationary cylinder over one of them.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on the exponential decay of finite-energy Floer trajectories
   at nondegenerate orbits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.3,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.3,
   on the mean-value inequality behind the pointwise derivative bounds.
-* J. Robbin and D. Salamon, *Asymptotic behaviour of holomorphic strips*, Ann. Inst. H. Poincaré
+* J. Robbin and D. Salamon, _Asymptotic behaviour of holomorphic strips_, Ann. Inst. H. Poincaré
   Anal. Non Linéaire 18 (2001), 573–612.
 -/
 
@@ -186,13 +204,14 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {x : ℝ → V}
 
-/-- **Paths near an orbit, from a linear estimate.** Let `H` be a `C²` Hamiltonian, let `x` be an
-orbit of its Hamiltonian vector field, and let `P` be a boundary condition on paths, such as
-periodicity or boundary values in two subspaces, for which the linearized equation
-`ξ' = S_t ξ + f`, `S_t = dX_{H_t}(x(t))`, satisfies the estimate `‖ξ t‖ ≤ C₀ ∫₀¹ ‖f‖` on
-`[0, 1]`. Then there are `δ > 0` and `C ≥ 0` such that every path `γ` with continuous derivative
-`γ'`, with `γ - x` satisfying `P` and `‖γ t - x t‖ ≤ δ` on `[0, 1]`, satisfies
-`‖γ t - x t‖ ≤ C ∫₀¹ ‖γ' - X_{H_s}(γ)‖ ds` on `[0, 1]`. -/
+/-- *Paths near an orbit, from a linear estimate.* Let {lean}`H` be a $`C^2` Hamiltonian, let
+{lean}`x` be an orbit of its Hamiltonian vector field, and let {lean}`P` be a boundary condition on
+paths, such as periodicity or boundary values in two subspaces, for which the linearized equation
+$`\xi' = S_t \xi + f`, $`S_t = dX_{H_t}(x(t))`, satisfies the estimate
+$`\|\xi(t)\| \le C_0 \int_0^1 \|f\|` on $`[0, 1]`. Then there are $`\delta > 0` and $`C \ge 0` such
+that every path $`\gamma` with continuous derivative $`\gamma'`, with $`\gamma - x` satisfying
+{lean}`P` and $`\|\gamma t - x t\| \le \delta` on $`[0, 1]`, satisfies
+$`\|\gamma(t) - x(t)\| \le C \int_0^1 \|\gamma' - X_{H_s}(\gamma)\| \, ds` on $`[0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_integral_of_forall_norm_le {P : (ℝ → V) → Prop} {C₀ : ℝ}
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -251,9 +270,9 @@ theorem exists_forall_norm_sub_le_mul_integral_of_forall_norm_le {P : (ℝ → V
     nlinarith
   exact fun t ht ↦ (hmax ht).trans hm
 
-/-- At an orbit `x` of `X_{H_t}` which is nondegenerate as a `1`-periodic orbit, the linearized
-equation `ξ' = S_t ξ + f`, `S_t = dX_{H_t}(x(t))`, satisfies `‖ξ t‖ ≤ C₀ ∫₀¹ ‖f‖` on `[0, 1]` for
-its solutions with `ξ 1 = ξ 0`. -/
+/-- At an orbit {lean}`x` of $`X_{H_t}` which is nondegenerate as a $`1`-periodic orbit, the
+linearized equation $`\xi' = S_t \xi + f`, $`S_t = dX_{H_t}(x(t))`, satisfies
+$`\|\xi(t)\| \le C_0 \int_0^1 \|f\|` on $`[0, 1]` for its solutions with $`\xi 1 = \xi 0`. -/
 private theorem exists_forall_norm_le_mul_integral_norm_of_nondegenerate
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -270,13 +289,13 @@ private theorem exists_forall_norm_le_mul_integral_norm_of_nondegenerate
     (ω.continuous_fderiv_hamiltonianVectorField_comp hH hxc) zero_le_one hunit
   exact ⟨C₀, hC₀, fun w f hf hw hw1 ↦ hA hf hw (by rw [one_smul, hw1])⟩
 
-/-- **Loops near a nondegenerate orbit.** Let `H` be a `C²` Hamiltonian and let `x` be an orbit of
-its Hamiltonian vector field with `x 1 = x 0`, nondegenerate in the sense that the propagator `Ψ`
-of the linearized equation `ζ' = dX_{H_t}(x(t)) ζ` has no nonzero fixed vector at time `1`. Then
-there are `δ > 0` and `C ≥ 0` such that every loop `γ` with continuous derivative `γ'`,
-`γ 1 = γ 0` and `‖γ t - x t‖ ≤ δ` on `[0, 1]` satisfies
-`‖γ t - x t‖ ≤ C ∫₀¹ ‖γ' - X_{H_s}(γ)‖ ds` on `[0, 1]`. In particular `x` is the only orbit in this
-neighbourhood. -/
+/-- *Loops near a nondegenerate orbit.* Let {lean}`H` be a $`C^2` Hamiltonian and let {lean}`x` be
+an orbit of its Hamiltonian vector field with {lean}`x 1 = x 0`, nondegenerate in the sense that the
+propagator $`\Psi` of the linearized equation $`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero fixed
+vector at time $`1`. Then there are $`\delta > 0` and $`C \ge 0` such that every loop $`\gamma` with
+continuous derivative $`\gamma'`, $`\gamma 1 = \gamma 0` and $`\|\gamma t - x t\| \le \delta` on
+$`[0, 1]` satisfies $`\|\gamma(t) - x(t)\| \le C \int_0^1 \|\gamma' - X_{H_s}(\gamma)\| \, ds` on
+$`[0, 1]`. In particular {lean}`x` is the only orbit in this neighbourhood. -/
 theorem exists_forall_norm_sub_le_mul_integral_of_nondegenerate (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
     (hnd : ∀ v, dysonSeriesLeft (fun t ↦ fderiv ℝ (ω.hamiltonianVectorField (H t)) (x t)) 1 v = v →
@@ -288,9 +307,10 @@ theorem exists_forall_norm_sub_le_mul_integral_of_nondegenerate (hH : ContDiff �
   obtain ⟨δ, hδ, C, hC, h⟩ := exists_forall_norm_sub_le_mul_integral_of_forall_norm_le hH hx hC₀ hA
   exact ⟨δ, hδ, C, hC, fun hγ' hγ hγ1 ↦ h hγ' hγ (by simp only [hγ1, hx1])⟩
 
-/-- Near an orbit `x` of `X_{H_t}`, the integrand of the action expansion
-`TauCeti.SymplecticForm.hamiltonianAction_sub_hamiltonianAction_eq_integral_of_apply_eq`, at a
-point `y` within `m` of `x t` and a velocity `v`, is at most `D (m ‖v - X_{H_t}(y)‖ + m²)`. -/
+/-- Near an orbit {lean}`x` of $`X_{H_t}`, the integrand of the action expansion
+{name}`TauCeti.SymplecticForm.hamiltonianAction_sub_hamiltonianAction_eq_integral_of_apply_eq`, at a
+point $`y` within $`m` of $`x(t)` and a velocity $`v`, is at most $`D (m \|v - X_{H_t}(y)\| + m^2)`.
+-/
 private theorem exists_abs_half_mul_apply_add_sub_sub_fderiv_le (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) :
     ∃ δ > 0, ∃ D, 0 ≤ D ∧ ∀ t ∈ Icc (0 : ℝ) 1, ∀ (y v : V) (m : ℝ), ‖y - x t‖ ≤ m → m ≤ δ →
@@ -333,13 +353,14 @@ private theorem exists_abs_half_mul_apply_add_sub_sub_fderiv_le (hH : ContDiff �
         add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num)) hR
     _ ≤ _ := by nlinarith
 
-/-- **The action near an orbit, from a linear estimate.** Let `H` be a `C²` Hamiltonian, let `x` be
-an orbit of its Hamiltonian vector field, and let `P` be a boundary condition on paths for which the
-linearized equation `ξ' = S_t ξ + f`, `S_t = dX_{H_t}(x(t))`, satisfies the estimate
-`‖ξ t‖ ≤ C₀ ∫₀¹ ‖f‖` on `[0, 1]`, and under which the endpoint terms `ω(x, ξ)` at `t = 0` and
-`t = 1` agree. Then there are `δ > 0` and `C ≥ 0` such that every path `γ` with continuous
-derivative `γ'`, with `γ - x` satisfying `P` and `‖γ t - x t‖ ≤ δ` on `[0, 1]`, satisfies
-`|A_H(γ) - A_H(x)| ≤ C ∫₀¹ ‖γ' - X_{H_t}(γ)‖² dt`. -/
+/-- *The action near an orbit, from a linear estimate.* Let {lean}`H` be a $`C^2` Hamiltonian, let
+{lean}`x` be an orbit of its Hamiltonian vector field, and let {lean}`P` be a boundary condition on
+paths for which the linearized equation $`\xi' = S_t \xi + f`, $`S_t = dX_{H_t}(x(t))`, satisfies
+the estimate $`\|\xi(t)\| \le C_0 \int_0^1 \|f\|` on $`[0, 1]`, and under which the endpoint terms
+$`\omega(x, \xi)` at $`t = 0` and $`t = 1` agree. Then there are $`\delta > 0` and $`C \ge 0` such
+that every path $`\gamma` with continuous derivative $`\gamma'`, with $`\gamma - x` satisfying
+{lean}`P` and $`\|\gamma t - x t\| \le \delta` on $`[0, 1]`, satisfies
+$`|A_H(\gamma) - A_H(x)| \le C \int_0^1 \|\gamma' - X_{H_t}(\gamma)\|^2 \, dt`. -/
 theorem exists_abs_hamiltonianAction_sub_le_of_forall_norm_le {P : (ℝ → V) → Prop} {C₀ : ℝ}
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -401,12 +422,13 @@ theorem exists_abs_hamiltonianAction_sub_le_of_forall_norm_le {P : (ℝ → V) �
     _ = (D * C₁ + D * C₁ ^ 2) * N ^ 2 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hN2 (by positivity)
 
-/-- **The action near a nondegenerate orbit.** Let `H` be a `C²` Hamiltonian and let `x` be an
-orbit of its Hamiltonian vector field with `x 1 = x 0`, nondegenerate in the sense that the
-propagator `Ψ` of the linearized equation `ζ' = dX_{H_t}(x(t)) ζ` has no nonzero fixed vector at
-time `1`. Then there are `δ > 0` and `C ≥ 0` such that every loop `γ` with continuous derivative
-`γ'`, `γ 1 = γ 0` and `‖γ t - x t‖ ≤ δ` on `[0, 1]` satisfies
-`|A_H(γ) - A_H(x)| ≤ C ∫₀¹ ‖γ' - X_{H_t}(γ)‖² dt`. -/
+/-- *The action near a nondegenerate orbit.* Let {lean}`H` be a $`C^2` Hamiltonian and let {lean}`x`
+be an orbit of its Hamiltonian vector field with {lean}`x 1 = x 0`, nondegenerate in the sense that
+the propagator $`\Psi` of the linearized equation $`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero
+fixed vector at time $`1`. Then there are $`\delta > 0` and $`C \ge 0` such that every loop
+$`\gamma` with continuous derivative $`\gamma'`, $`\gamma 1 = \gamma 0` and
+$`\|\gamma t - x t\| \le \delta` on $`[0, 1]` satisfies
+$`|A_H(\gamma) - A_H(x)| \le C \int_0^1 \|\gamma' - X_{H_t}(\gamma)\|^2 \, dt`. -/
 theorem exists_abs_hamiltonianAction_sub_le_of_nondegenerate (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
     (hnd : ∀ v, dysonSeriesLeft (fun t ↦ fderiv ℝ (ω.hamiltonianVectorField (H t)) (x t)) 1 v = v →
@@ -422,9 +444,10 @@ theorem exists_abs_hamiltonianAction_sub_le_of_nondegenerate (hH : ContDiff ℝ 
 
 variable {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} {U : Set (ℝ × ℝ)} {a c M s : ℝ}
 
-/-- On the slice at `s` of a `C¹` Floer solution with uniformly tame `J`, defined on an open set
-containing the line `{s} × ℝ`, the squared `L²` norm of the defect `∂_t u - X_{H_t}(u)` is at most
-`(1 + M²) / c` times the energy of the slice. No boundary condition is imposed on the slice. -/
+/-- On the slice at {lean}`s` of a $`C^1` Floer solution with uniformly tame {lean}`J`, defined on
+an open set containing the line $`\{s\} \times \mathbb{R}`, the squared $`L^2` norm of the defect
+$`\partial_t u - X_{H_t}(u)` is at most $`(1 + M^2) / c` times the energy of the slice. No boundary
+condition is imposed on the slice. -/
 theorem integral_norm_sq_sub_le_mul_setIntegral_floerEnergyDensity
     (hH : ContDiff ℝ 2 (uncurry H)) (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U)
     (hsU : ∀ t, (s, t) ∈ U) (hc : 0 < c)
@@ -460,8 +483,8 @@ theorem integral_norm_sq_sub_le_mul_setIntegral_floerEnergyDensity
     ((continuous_const.mul hslicec).intervalIntegrable _ _) hdef
 
 omit [FiniteDimensional ℝ V] in
-/-- The slice `t ↦ u (s, t)` of a `C¹` map on an open set containing the line `{s} × ℝ` has the
-continuous derivative `t ↦ ∂_t u (s, t)`. -/
+/-- The slice $`t \mapsto u (s, t)` of a $`C^1` map on an open set containing the line
+$`\{s\} \times \mathbb{R}` has the continuous derivative $`t \mapsto \partial_t u(s, t)`. -/
 private theorem continuous_and_hasDerivAt_slice (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U)
     (hsU : ∀ t, (s, t) ∈ U) :
     (Continuous fun t ↦ fderiv ℝ u (s, t) (0, 1)) ∧
@@ -471,16 +494,18 @@ private theorem continuous_and_hasDerivAt_slice (hU : IsOpen U) (hu : ContDiffOn
     fun t ↦ hasDerivAt_slice_right ((hu.differentiableOn one_ne_zero).differentiableAt
       (hU.mem_nhds (hsU t)))⟩
 
-/-- **The action defect of a Floer slice, from a linear estimate.** Let `H` be a `C²`
-Hamiltonian, `x` an orbit of its Hamiltonian vector field, and `P` a boundary condition on paths
-with the linear estimate and the matching endpoint terms of
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`, and let `c > 0` and
-`M` be tameness constants. Then there are `δ > 0` and `K > 0` with the following property. Let
-`u` be `C¹` on an open set containing the line `{s} × ℝ`, with `u(s, ·) - x` satisfying `P`,
-solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` along the slice at `s` for almost
-complex structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there. If the path
-`u(s, ·)` is `δ`-close to `x` on `[0, 1]`, its action is within `K` times the energy of its slice:
-`|A_H(u(s, ·)) - A_H(x)| ≤ K ∫₀¹ e(s, t) dt`. The constants do not depend on `u`, `J` or `s`. -/
+/-- *The action defect of a Floer slice, from a linear estimate.* Let {lean}`H` be a $`C^2`
+Hamiltonian, {lean}`x` an orbit of its Hamiltonian vector field, and {lean}`P` a boundary condition
+on paths with the linear estimate and the matching endpoint terms of
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`, and let
+$`c > 0` and {lean}`M` be tameness constants. Then there are $`\delta > 0` and $`K > 0` with the
+following property. Let $`u` be $`C^1` on an open set containing the line
+$`\{s\} \times \mathbb{R}`, with $`u(s, \cdot) - x` satisfying {lean}`P`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` along the slice at $`s` for almost complex
+structures satisfying $`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` there. If the
+path $`u(s, \cdot)` is $`\delta`-close to {lean}`x` on $`[0, 1]`, its action is within $`K` times
+the energy of its slice: $`|A_H(u(s, \cdot)) - A_H(x)| \le K \int_0^1 e(s, t) \, dt`. The constants
+do not depend on $`u`, $`J` or $`s`. -/
 theorem exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_forall_norm_le
     {P : (ℝ → V) → Prop} {C₀ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -515,16 +540,18 @@ theorem exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_o
         rw [← mul_assoc, add_mul, one_mul]
         exact le_add_of_nonneg_right hg0
 
-/-- **The action defect of a Floer slice near a nondegenerate orbit.** Let `H` be a `C²`
-Hamiltonian and let `x` be a nondegenerate orbit as in
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`, and let `c > 0` and
-`M` be tameness constants. Then there are `δ > 0` and `K > 0` with the following property. Let
-`u` be `C¹` on an open set containing the line `{s} × ℝ`, with `u(s, 1) = u(s, 0)`, solving the
-Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` along the loop at `s` for almost complex
-structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there. If the loop `u(s, ·)` is
-`δ`-close to `x` on `[0, 1]`, its action is within `K` times the energy of its slice:
-`|A_H(u(s, ·)) - A_H(x)| ≤ K ∫₀¹ e(s, t) dt`. The constants depend only on `ω`, `H`, `x`, `c` and
-`M`, not on `u`, `J` or `s`. -/
+/-- *The action defect of a Floer slice near a nondegenerate orbit.* Let {lean}`H` be a $`C^2`
+Hamiltonian and let {lean}`x` be a nondegenerate orbit as in
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`, and let
+$`c > 0` and {lean}`M` be tameness constants. Then there are $`\delta > 0` and $`K > 0` with the
+following property. Let $`u` be $`C^1` on an open set containing the line
+$`\{s\} \times \mathbb{R}`, with $`u(s, 1) = u(s, 0)`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` along the loop at $`s` for almost complex
+structures satisfying $`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` there. If the
+loop $`u(s, \cdot)` is $`\delta`-close to {lean}`x` on $`[0, 1]`, its action is within $`K` times
+the energy of its slice: $`|A_H(u(s, \cdot)) - A_H(x)| \le K \int_0^1 e(s, t) \, dt`. The constants
+depend only on {lean}`ω`, {lean}`H`, {lean}`x`, {lean}`c` and {lean}`M`, not on $`u`, $`J` or $`s`.
+-/
 theorem exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
@@ -545,13 +572,15 @@ theorem exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity
       hC₀ hA (fun w (hw : w 1 = w 0) ↦ by rw [hw, hx1]) c M hc
   exact ⟨δ, hδ, K, hK, fun hU hu hsU hu1 ↦ h hU hu hsU (by simp only [hu1, hx1])⟩
 
-/-- **A Floer slice near an orbit, from a linear estimate.** Let `H` be a `C²` Hamiltonian, `x` an
-orbit of its Hamiltonian vector field, and `P` a boundary condition on paths with the linear
-estimate of `TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`, and
-let `c > 0` and `M` be tameness constants. There are `δ > 0` and `K ≥ 0`, not depending on the
-solution, such that every path `u(s, ·)` of a Floer solution with `u(s, ·) - x` satisfying `P`
-which is `δ`-close to `x` on `[0, 1]` is uniformly within `K` times the square root of the energy
-of its slice: `‖u(s, t) - x(t)‖ ≤ K √(∫₀¹ e(s, t) dt)` for `t ∈ [0, 1]`. -/
+/-- *A Floer slice near an orbit, from a linear estimate.* Let {lean}`H` be a $`C^2` Hamiltonian,
+{lean}`x` an orbit of its Hamiltonian vector field, and {lean}`P` a boundary condition on paths with
+the linear estimate of
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`, and let
+$`c > 0` and {lean}`M` be tameness constants. There are $`\delta > 0` and $`K \ge 0`, not depending
+on the solution, such that every path $`u(s, \cdot)` of a Floer solution with $`u(s, \cdot) - x`
+satisfying {lean}`P` which is $`\delta`-close to {lean}`x` on $`[0, 1]` is uniformly within $`K`
+times the square root of the energy of its slice:
+$`\|u(s, t) - x(t)\| \le K \sqrt{\int_0^1 e(s, t) \, dt}` for $`t \in [0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le
     {P : (ℝ → V) → Prop} {C₀ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -590,12 +619,12 @@ theorem exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_for
     _ = _ := by
         rw [Real.sqrt_mul (by positivity), mul_assoc]
 
-/-- **A Floer slice near a nondegenerate orbit.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`,
-there are `δ > 0` and `K ≥ 0`, depending only on `ω`, `H`, `x`, `c` and `M`, such that every loop
-`u(s, ·)` of a Floer solution which is `δ`-close to `x` on `[0, 1]` is uniformly within `K` times
-the square root of the energy of its slice: `‖u(s, t) - x(t)‖ ≤ K √(∫₀¹ e(s, t) dt)` for
-`t ∈ [0, 1]`. -/
+/-- *A Floer slice near a nondegenerate orbit.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`,
+there are $`\delta > 0` and $`K \ge 0`, depending only on {lean}`ω`, {lean}`H`, {lean}`x`, {lean}`c`
+and {lean}`M`, such that every loop $`u(s, \cdot)` of a Floer solution which is $`\delta`-close to
+{lean}`x` on $`[0, 1]` is uniformly within $`K` times the square root of the energy of its slice:
+$`\|u(s, t) - x(t)\| \le K \sqrt{\int_0^1 e(s, t) \, dt}` for $`t \in [0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
@@ -616,17 +645,19 @@ theorem exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity
       hA c M hc
   exact ⟨δ, hδ, K, hK, fun hU hu hsU hu1 ↦ h hU hu hsU (by simp only [hu1, hx1])⟩
 
-/-- **A path near an orbit from the energy of a window, from a linear estimate.** Let `H` be a
-`C²` Hamiltonian, `x` an orbit of its Hamiltonian vector field, and `P` a boundary condition on
-paths with the linear estimate of
-`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`, and let `c > 0`
-and `M` be tameness constants. There are `δ > 0` and `K ≥ 0`, not depending on the solution, with
-the following property. Let `u` be `C¹` on an open set containing `[s, s + h] × ℝ`, `h > 0`, with
-`u(r, ·) - x` satisfying `P` for `r ∈ [s, s + h]`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `[s, s + h] × [0, 1]` for almost complex structures
-satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there, `δ`-close to `x` there, and with
-`‖∂_s u‖ ≤ L` there. Then for `t ∈ [0, 1]`, `‖u(s, t) - x(t)‖ ≤ L h + K √(W / h)`, where `W` is the
-energy of `u` over `[s, s + h] × [0, 1]`. -/
+/-- *A path near an orbit from the energy of a window, from a linear estimate.* Let {lean}`H` be a
+$`C^2` Hamiltonian, {lean}`x` an orbit of its Hamiltonian vector field, and {lean}`P` a boundary
+condition on paths with the linear estimate of
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`, and let
+$`c > 0` and {lean}`M` be tameness constants. There are $`\delta > 0` and $`K \ge 0`, not depending
+on the solution, with the following property. Let $`u` be $`C^1` on an open set containing
+$`[s, s + h] \times \mathbb{R}`, $`h > 0`, with $`u(r, \cdot) - x` satisfying {lean}`P` for
+$`r \in [s, s + h]`, solving the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`
+on $`[s, s + h] \times [0, 1]` for almost complex structures satisfying
+$`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` there, $`\delta`-close to {lean}`x`
+there, and with $`\|\partial_s u\| \le L` there. Then for $`t \in [0, 1]`,
+$`\|u(s, t) - x(t)\| \le L h + K \sqrt{W / h}`, where $`W` is the energy of $`u` over
+$`[s, s + h] \times [0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le
     {P : (ℝ → V) → Prop} {C₀ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -676,16 +707,18 @@ theorem exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensit
         add_le_add (by rwa [norm_sub_rev]) (hσx.trans (mul_le_mul_of_nonneg_left
           (Real.sqrt_le_sqrt ((le_div_iff₀' hh).2 hσle)) hK))
 
-/-- **A loop near a nondegenerate orbit from the energy of a window.** Let `H` be a `C²`
-Hamiltonian, `x` a nondegenerate orbit as in
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`, and `c > 0` and `M`
-tameness constants. There are `δ > 0` and `K ≥ 0`, depending only on `ω`, `H`, `x`, `c` and `M`,
-with the following property. Let `u` be `C¹` on an open set containing `[s, s + h] × ℝ`, `h > 0`,
-with `u(r, 1) = u(r, 0)` for `r ∈ [s, s + h]`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `[s, s + h] × [0, 1]` for almost complex structures
-satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there, `δ`-close to `x` there, and with
-`‖∂_s u‖ ≤ L` there. Then for `t ∈ [0, 1]`, `‖u(s, t) - x(t)‖ ≤ L h + K √(W / h)`, where `W` is the
-energy of `u` over `[s, s + h] × [0, 1]`. -/
+/-- *A loop near a nondegenerate orbit from the energy of a window.* Let {lean}`H` be a $`C^2`
+Hamiltonian, {lean}`x` a nondegenerate orbit as in
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_nondegenerate`, and $`c > 0`
+and {lean}`M` tameness constants. There are $`\delta > 0` and $`K \ge 0`, depending only on
+{lean}`ω`, {lean}`H`, {lean}`x`, {lean}`c` and {lean}`M`, with the following property. Let $`u` be
+$`C^1` on an open set containing $`[s, s + h] \times \mathbb{R}`, $`h > 0`, with
+$`u(r, 1) = u(r, 0)` for $`r \in [s, s + h]`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`[s, s + h] \times [0, 1]` for almost
+complex structures satisfying $`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` there,
+$`\delta`-close to {lean}`x` there, and with $`\|\partial_s u\| \le L` there. Then for
+$`t \in [0, 1]`, $`\|u(s, t) - x(t)\| \le L h + K \sqrt{W / h}`, where $`W` is the energy of $`u`
+over $`[s, s + h] \times [0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
@@ -710,9 +743,9 @@ theorem exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensit
     hwin hU hu hR hh fun r hr ↦ by simp only [hper r hr, hx1]⟩
 
 /-- Under the hypotheses of
-`TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`,
-there are `s₀ > a` and `K > 0` such that beyond `s₀` the distance of the action `A_H(u(s, ·))` to
-`A_H(x)` is at most `K` times the energy of the slice at `s`. -/
+{forward}`TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`,
+there are $`s_0 > a` and $`K > 0` such that beyond $`s_0` the distance of the action
+$`A_H(u(s, \cdot))` to $`A_H(x)` is at most $`K` times the energy of the slice at $`s`. -/
 private theorem exists_forall_abs_hamiltonianAction_sub_le_mul_setIntegral_of_forall_norm_le
     {P : (ℝ → V) → Prop} {C₀ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -743,9 +776,9 @@ private theorem exists_forall_abs_hamiltonianAction_sub_le_mul_setIntegral_of_fo
   rw [dist_comm, dist_eq_norm] at h
   exact h.le
 
-/-- Along a Floer solution of finite energy on `(a, ∞) × [0, 1]` whose horizontal sides contribute
-equally to the area, the action of the paths beyond `s₀ > a` exceeds that at `s₀` by at most the
-energy of the half-strip. -/
+/-- Along a Floer solution of finite energy on $`(a, \infty) \times [0, 1]` whose horizontal sides
+contribute equally to the area, the action of the paths beyond $`s_0 > a` exceeds that at {lean}`s₀`
+by at most the energy of the half-strip. -/
 private theorem hamiltonianAction_le_add_toReal_of_integral_eq (hH : ContDiff ℝ 1 (uncurry H))
     (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ))
     (hside : ∀ s₁ s₂, a < s₁ → s₁ ≤ s₂ →
@@ -769,17 +802,18 @@ private theorem hamiltonianAction_le_add_toReal_of_integral_eq (hH : ContDiff �
   have h' := (ENNReal.ofReal_le_iff_le_toReal hE).1 (h.symm.trans_le (lintegral_mono_set hsub))
   linarith
 
-/-- **Exponential convergence of the action, from a linear estimate.** Let `H` be a `C²`
-Hamiltonian, `x` an orbit of its Hamiltonian vector field, and `P` a boundary condition on paths
-with the linear estimate and the matching endpoint terms of
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`. Let `u` be a `C²`
-solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(a, ∞) × [0, 1]`, with
-`u(s, ·) - x` satisfying `P` for `s > a`, such that over every interval `[s₁, s₂] ⊆ (a, ∞)` the
-integrals of the primitive `ω(γ, γ')` along the two horizontal sides agree, for almost complex
-structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` with `c > 0`, and with finite
-energy. If the paths `u(s, ·)` converge uniformly on `[0, 1]` to `x`, their actions converge
-exponentially fast to the action of `x`: eventually `|A_H(x) - A_H(u(s, ·))| ≤ C exp (-κ s)`, for
-some `κ > 0`. -/
+/-- *Exponential convergence of the action, from a linear estimate.* Let {lean}`H` be a $`C^2`
+Hamiltonian, {lean}`x` an orbit of its Hamiltonian vector field, and {lean}`P` a boundary condition
+on paths with the linear estimate and the matching endpoint terms of
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le`. Let {lean}`u`
+be a $`C^2` solution of the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on
+$`(a, \infty) \times [0, 1]`, with $`u(s, \cdot) - x` satisfying {lean}`P` for $`s > a`, such that
+over every interval $`[s_1, s_2] \subseteq (a, \infty)` the integrals of the primitive
+$`\omega(\gamma, \gamma')` along the two horizontal sides agree, for almost complex structures
+satisfying $`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` with $`c > 0`, and with
+finite energy. If the paths $`u(s, \cdot)` converge uniformly on $`[0, 1]` to {lean}`x`, their
+actions converge exponentially fast to the action of {lean}`x`: eventually
+$`|A_H(x) - A_H(u(s, \cdot))| \le C \exp (-\kappa s)`, for some $`\kappa > 0`. -/
 theorem exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le
     {P : (ℝ → V) → Prop} {C₀ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -846,10 +880,10 @@ theorem exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le
   rw [hexp, Real.exp_add]
   ring
 
-/-- **Exponential decay of the energy, from a linear estimate.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`,
-the energy of `u` over `[s, ∞) × [0, 1]`, which is `A_H(x) - A_H(u(s, ·))`, is eventually at most
-`C exp (-κ s)`, for some `κ > 0`. -/
+/-- *Exponential decay of the energy, from a linear estimate.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`,
+the energy of {lean}`u` over $`[s, \infty) \times [0, 1]`, which is $`A_H(x) - A_H(u(s, \cdot))`, is
+eventually at most $`C \exp(-\kappa s)`, for some $`\kappa > 0`. -/
 theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le
     {P : (ℝ → V) → Prop} {C₀ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -889,13 +923,15 @@ theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_fora
     hs.2 hlim]
   exact ENNReal.ofReal_le_ofReal ((le_abs_self _).trans hs.1)
 
-/-- **Exponential decay of the energy at a nondegenerate end.** Let `H` be a `C²` Hamiltonian,
-and let `u` be a `C²` solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the
-half-cylinder `s > a`, with `1`-periodic loops, almost complex structures satisfying
-`c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` with `c > 0`, and finite energy. Suppose that the loops
-`u(s, ·)` converge uniformly as `s → ∞` to a `1`-periodic orbit `x` which is nondegenerate: the
-propagator of `ζ' = dX_{H_t}(x(t)) ζ` has no nonzero fixed vector at time `1`. Then the energy of
-`u` over `[s, ∞) × [0, 1]` is eventually at most `C exp (-κ s)`, for some `κ > 0`. -/
+/-- *Exponential decay of the energy at a nondegenerate end.* Let {lean}`H` be a $`C^2` Hamiltonian,
+and let {lean}`u` be a $`C^2` solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s > a`, with
+$`1`-periodic loops, almost complex structures satisfying $`c \|v\|^2 \le \omega(v, J z v)` and
+$`\|J z v\| \le M \|v\|` with $`c > 0`, and finite energy. Suppose that the loops $`u(s, \cdot)`
+converge uniformly as $`s \to \infty` to a $`1`-periodic orbit {lean}`x` which is nondegenerate: the
+propagator of $`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero fixed vector at time $`1`. Then the
+energy of {lean}`u` over $`[s, \infty) \times [0, 1]` is eventually at most $`C \exp(-\kappa s)`,
+for some $`\kappa > 0`. -/
 theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp
     (hH : ContDiff ℝ 2 (uncurry H))
     (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ)) (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
@@ -922,9 +958,9 @@ theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp
       simpa using hper s (hs₁.trans_le hs.1) 0)
     hc hJc hJM hfloer hE hux.tendstoUniformlyOn
 
-/-- On a half-strip `(a, ∞) × [0, 1]` on which `u` solves the Floer equation for tame almost complex
-structures, the energy over a window `[s, s + h] × [0, 1]`, `s > a`, is at most the energy over
-`[s, ∞) × [0, 1]`. -/
+/-- On a half-strip $`(a, \infty) \times [0, 1]` on which {lean}`u` solves the Floer equation for
+tame almost complex structures, the energy over a window $`[s, s + h] \times [0, 1]`, $`s > a`, is
+at most the energy over $`[s, \infty) \times [0, 1]`. -/
 private theorem ofReal_setIntegral_floerEnergyDensity_le (hH : ContDiff ℝ 2 (uncurry H))
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hc : 0 < c)
     (hJc : ∀ z ∈ Ioi a ×ˢ Icc 0 1, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J z v))
@@ -946,15 +982,18 @@ private theorem ofReal_setIntegral_floerEnergyDensity_le (hH : ContDiff ℝ 2 (u
         (hfloer z (hmem z hz))))]
   exact lintegral_mono_set (prod_mono Icc_subset_Ici_self le_rfl)
 
-/-- **Exponential convergence from exponential decay of the energy, from a linear estimate.** Let
-`H` be a `C²` Hamiltonian, `x` an orbit of its Hamiltonian vector field, and `P` a boundary
-condition on paths with the linear estimate of
-`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`. Let `u` be a
-`C¹` solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(a, ∞) × [0, 1]`, with
-`u(s, ·) - x` satisfying `P` for `s > a`, almost complex structures satisfying
-`c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` with `c > 0`, and `‖∂_s u‖ ≤ L`, whose paths `u(s, ·)`
-converge uniformly on `[0, 1]` to `x`. If the energy of `u` over `[s, ∞) × [0, 1]` is eventually at
-most `C exp (-κ s)`, then eventually `‖u(s, t) - x(t)‖ ≤ C' exp (-κ s / 3)` for `t ∈ [0, 1]`. -/
+/-- *Exponential convergence from exponential decay of the energy, from a linear estimate.* Let
+{lean}`H` be a $`C^2` Hamiltonian, {lean}`x` an orbit of its Hamiltonian vector field, and {lean}`P`
+a boundary condition on paths with the linear estimate of
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le`. Let
+{lean}`u` be a $`C^1` solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`(a, \infty) \times [0, 1]`, with
+$`u(s, \cdot) - x` satisfying {lean}`P` for $`s > a`, almost complex structures satisfying
+$`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` with $`c > 0`, and
+$`\|\partial_s u\| \le L`, whose paths $`u(s, \cdot)` converge uniformly on $`[0, 1]` to {lean}`x`.
+If the energy of {lean}`u` over $`[s, \infty) \times [0, 1]` is eventually at most
+$`C \exp(-\kappa s)`, then eventually $`\|u(s, t) - x(t)\| \le C' \exp (-\kappa s / 3)` for
+$`t \in [0, 1]`. -/
 theorem exists_eventually_norm_sub_le_exp_of_forall_norm_le {P : (ℝ → V) → Prop} {C₀ κ C L : ℝ}
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hC₀ : 0 ≤ C₀)
@@ -1015,11 +1054,11 @@ theorem exists_eventually_norm_sub_le_exp_of_forall_norm_le {P : (ℝ → V) →
         rw [Real.sqrt_mul (le_max_right _ _), Real.sqrt_sq hh.le]
         ring
 
-/-- **Exponential convergence at a nondegenerate end.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`, suppose
-moreover that `∂_s u` is bounded by `L` on the half-cylinder. Then the loops `u(s, ·)` converge to
-the nondegenerate orbit `x` exponentially fast: for some `κ > 0` and `C`, eventually
-`‖u(s, t) - x(t)‖ ≤ C exp (-κ s)` for every `t`. -/
+/-- *Exponential convergence at a nondegenerate end.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`,
+suppose moreover that $`\partial_s u` is bounded by {lean}`L` on the half-cylinder. Then the loops
+$`u(s, \cdot)` converge to the nondegenerate orbit {lean}`x` exponentially fast: for some
+$`\kappa > 0` and $`C`, eventually $`\|u(s, t) - x(t)\| \le C \exp (-\kappa s)` for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_le_exp {L : ℝ}
     (hH : ContDiff ℝ 2 (uncurry H))
     (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ)) (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
@@ -1050,12 +1089,12 @@ theorem exists_pos_eventually_norm_sub_le_exp {L : ℝ}
   rw [heq]
   exact hs.1 t' (Ico_subset_Icc_self ht')
 
-/-- **The Floer equation bounds the distance of `du` from a stationary cylinder.** Let `u` solve
-the Floer equation `∂ₛu + j (∂ₜu - X_{H_t}(u)) = 0` at `z = (s, t)` for an almost complex
-structure `j` with `‖j v‖ ≤ m ‖v‖`, and let `X_{H_t}` be `L`-Lipschitz on a set containing `u(z)`
-and a point `y`. Then the derivative of `u` at `z` is within
-`(1 + m) ‖∂ₛu(z)‖ + L ‖u(z) - y‖` of the derivative `(σ, τ) ↦ τ X_{H_t}(y)` of the stationary
-cylinder through `y`. -/
+/-- *The Floer equation bounds the distance of $`du` from a stationary cylinder.* Let {lean}`u`
+solve the Floer equation $`\partial_s u + j (\partial_t u - X_{H_t}(u)) = 0` at $`z = (s, t)` for an
+almost complex structure {lean}`j` with $`\|j v\| \le m \|v\|`, and let $`X_{H_t}` be
+{lean}`L`-Lipschitz on a set containing $`u(z)` and a point {lean}`y`. Then the derivative of
+{lean}`u` at {lean}`z` is within $`(1 + m) \|\partial_s u(z)\| + L \|u(z) - y\|` of the derivative
+$`(\sigma, \tau) \mapsto \tau X_{H_t}(y)` of the stationary cylinder through {lean}`y`. -/
 theorem norm_fderiv_sub_smulRight_le_of_isComplexLinearMap {u : ℝ × ℝ → V} {z : ℝ × ℝ}
     {j : AlmostComplexStructure V} {m : ℝ} {L : NNReal} {A : Set V} {y : V}
     (hfloer : IsComplexLinearMap (AlmostComplexStructure.product ℝ) j
@@ -1093,14 +1132,16 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V} {u : ℝ × ℝ → V} {a : ℝ} {x : ℝ → V}
 
-/-- **Exponential decay of `∂ₛu` at a nondegenerate end.** Let `H` be a `C³`, `1`-periodic
-Hamiltonian and `J_t(x)` a `1`-periodic family of almost complex structures, `C²` on an open set
-`W ⊆ ℝ × V` containing `ℝ × K` for a compact `K ⊆ V`, and tamed by `ω` on `ℝ × K`. Let `u` be a
-`C³` solution of the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on the half-cylinder
-`s > a`, with `1`-periodic loops in `K` and finite energy, whose loops `u(s, ·)` converge uniformly
-to a `1`-periodic orbit `x` that is nondegenerate: the propagator of `ζ' = dX_{H_t}(x(t)) ζ` has no
-nonzero fixed vector at time `1`. Then `∂ₛu` decays exponentially: for some `κ > 0` and `C`,
-eventually `‖∂ₛu(s, t)‖ ≤ C exp (-κ s)` for every `t`. -/
+/-- *Exponential decay of $`\partial_s u` at a nondegenerate end.* Let {lean}`H` be a $`C^3`,
+$`1`-periodic Hamiltonian and $`J_t(x)` a $`1`-periodic family of almost complex structures, $`C^2`
+on an open set $`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times K` for a compact
+$`K \subseteq V`, and tamed by {lean}`ω` on $`\mathbb{R} \times K`. Let {lean}`u` be a $`C^3`
+solution of the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on the
+half-cylinder $`s > a`, with $`1`-periodic loops in {lean}`K` and finite energy, whose loops
+$`u(s, \cdot)` converge uniformly to a $`1`-periodic orbit {lean}`x` that is nondegenerate: the
+propagator of $`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero fixed vector at time $`1`. Then
+$`\partial_s u` decays exponentially: for some $`\kappa > 0` and $`C`, eventually
+$`\|\partial_s u(s, t)\| \le C \exp(-\kappa s)` for every $`t`. -/
 theorem exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp (hH : ContDiff ℝ 3 (uncurry H))
     (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -1153,16 +1194,17 @@ theorem exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp (hH : ContDiff �
     (hsq.trans_eq hexp.symm)
 
 
-/-- **Exponential `C¹` convergence at a nondegenerate end.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp`, the derivative of
-`u` converges exponentially to the derivative `(σ, τ) ↦ τ X_{H_t}(x(t))` of the stationary cylinder
-`(s, t) ↦ x(t)`: for some `κ > 0` and `C`, eventually
+/-- *Exponential $`C^1` convergence at a nondegenerate end.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_norm_fderiv_apply_one_zero_le_exp`, the
+derivative of {lean}`u` converges exponentially to the derivative
+$`(\sigma, \tau) \mapsto \tau X_{H_t}(x(t))` of the stationary cylinder $`(s, t) \mapsto x(t)`: for
+some $`\kappa > 0` and $`C`, eventually
 
-`‖du(s, t) - dt ⊗ X_{H_t}(x(t))‖ ≤ C exp (-κ s)` for every `t`.
+$`\|du(s, t) - dt \otimes X_{H_t}(x(t))\| \le C \exp (-\kappa s)` for every $`t`.
 
 Together with the exponential convergence of the loops
-(`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp`), `u` converges to `x` in `C¹`
-at an exponential rate along the end. -/
+({name}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp`), {lean}`u` converges to
+{lean}`x` in $`C^1` at an exponential rate along the end. -/
 theorem exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp (hH : ContDiff ℝ 3 (uncurry H))
     (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -1236,17 +1278,20 @@ theorem exists_pos_eventually_norm_fderiv_sub_smulRight_le_exp (hH : ContDiff �
         Lx * (max C₂ 0 * Real.exp (-(min κ₁ κ₂ * s))) := by gcongr
     _ = _ := by ring
 
-/-- **Exponential `C¹` convergence at isolated nondegenerate orbits.** Let `H` be a `C³`,
-`1`-periodic Hamiltonian and `J_t(x)` a `1`-periodic family of almost complex structures, `C²` on an
-open set `W ⊆ ℝ × V` containing `ℝ × K` for a compact `K ⊆ V`, and tamed by `ω` on `ℝ × K`. Let `u`
-be a `C³` solution of the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on the
-half-cylinder `s > a`, with `1`-periodic loops in `K` and finite energy. Suppose that every
-`1`-periodic orbit `x` of the Hamiltonian vector field in `K` is isolated, that is, it is the only
-`1`-periodic orbit `y` with `y(0)` close to `x(0)`, and nondegenerate: the propagator of
-`ζ' = dX_{H_t}(x(t)) ζ` has no nonzero fixed vector at time `1`. Then the loops `u(s, ·)` converge
-to a `1`-periodic orbit `x`, exponentially fast in `C¹`: for some `κ > 0` and `C`, eventually
+/-- *Exponential $`C^1` convergence at isolated nondegenerate orbits.* Let {lean}`H` be a $`C^3`,
+$`1`-periodic Hamiltonian and $`J_t(x)` a $`1`-periodic family of almost complex structures, $`C^2`
+on an open set $`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times K` for a compact
+$`K \subseteq V`, and tamed by {lean}`ω` on $`\mathbb{R} \times K`. Let {lean}`u` be a $`C^3`
+solution of the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on the
+half-cylinder $`s > a`, with $`1`-periodic loops in {lean}`K` and finite energy. Suppose that every
+$`1`-periodic orbit $`x` of the Hamiltonian vector field in {lean}`K` is isolated, that is, it is
+the only $`1`-periodic orbit $`y` with $`y(0)` close to $`x(0)`, and nondegenerate: the propagator
+of $`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero fixed vector at time $`1`. Then the loops
+$`u(s, \cdot)` converge to a $`1`-periodic orbit $`x`, exponentially fast in $`C^1`: for some
+$`\kappa > 0` and $`C`, eventually
 
-`‖u(s, t) - x(t)‖ + ‖du(s, t) - dt ⊗ X_{H_t}(x(t))‖ ≤ C exp (-κ s)` for every `t`. -/
+$`\|u(s, t) - x(t)\| + \|du(s, t) - dt \otimes X_{H_t}(x(t))\| \le C \exp (-\kappa s)` for every
+$`t`. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)

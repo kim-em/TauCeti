@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Homotopy
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Symplectic.TameMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No disc or sphere bubbles in exact and weakly exact symplectic manifolds
@@ -21,63 +24,65 @@ import TauCeti.Geometry.Symplectic.TameMetric
 A pseudoholomorphic disc or sphere has nonnegative symplectic area, and zero area only if it is
 constant. So such curves cannot exist, other than constant ones, where the topology forces their
 area to vanish. This file proves the two instances used in Floer theory: discs with boundary on an
-exact Lagrangian in an exact symplectic manifold `(M, ω = dα)`, such as a Liouville domain or its
-completion, and spheres in a **weakly exact** manifold, one where `ω` integrates to zero over every
-sphere (`TauCeti.IsWeaklyExact`). Closed symplectically aspherical manifolds such as tori and
-surfaces of positive genus are weakly exact but never exact. Discs and spheres are the bubbles that
-can split off in the compactness theory of Floer strips between exact Lagrangians and of Floer
-cylinders and pairs of pants; here they are presented by maps of the plane, and on such targets
-they are constant.
+exact Lagrangian in an exact symplectic manifold $`(M, \omega = d\alpha)`, such as a Liouville
+domain or its completion, and spheres in a *weakly exact* manifold, one where $`\omega` integrates
+to zero over every sphere ({name}`TauCeti.IsWeaklyExact`). Closed symplectically aspherical
+manifolds such as tori and surfaces of positive genus are weakly exact but never exact. Discs and
+spheres are the bubbles that can split off in the compactness theory of Floer strips between exact
+Lagrangians and of Floer cylinders and pairs of pants; here they are presented by maps of the plane,
+and on such targets they are constant.
 
-Discs are maps `u : ℝ × ℝ → M` of the plane, considered on the closed unit disc
-`{z | z.1 ^ 2 + z.2 ^ 2 ≤ 1}`, which solve the Cauchy–Riemann equation `∂_t u = J ∂_s u` on the
-open unit disc for almost complex structures `J z` on `T_{u z} M` tamed by `ω`. Their boundary loop
-is `t ↦ u (cos 2πt, sin 2πt)`.
+Discs are maps $`u : \mathbb{R} \times \mathbb{R} \to M` of the plane, considered on the closed unit
+disc $`\{z \mid z_1^2 + z_2^2 \le 1\}`, which solve the Cauchy–Riemann equation
+$`\partial_t u = J \partial_s u` on the open unit disc for almost complex structures $`J(z)` on
+$`T_{u z} M` tamed by $`\omega`. Their boundary loop is $`t \mapsto u(\cos 2\pi t, \sin 2\pi t)`.
 
-* **Positivity of area.** Every `C²` map `u` of the plane gives a cap of its boundary loop by
-  polar coordinates, `(s, t) ↦ u ((1 - s) cos 2πt, (1 - s) sin 2πt)`
-  (`TauCeti.isLoopCylinder_comp_polar`), which runs from the boundary loop to the centre. In polar
-  coordinates the area density of a pseudoholomorphic disc is `r ω(∂_r u, J ∂_r u)`, which is
-  nonnegative by tameness, so the integral of `ω` over the polar cap, which is minus the symplectic
-  area of the disc, is nonpositive
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.rectangleIntegral_comp_polar_nonpos`). It vanishes
-  exactly when the disc is constant
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.rectangleIntegral_comp_polar_eq_zero_iff`). Only `C¹`
-  regularity of the disc is used here.
-* **Exact forms.** For `ω = dα` Stokes' formula turns the area into the line integral of `α` along
-  the boundary loop, which is therefore nonnegative
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.pathIntegral_disc_boundary_nonneg`), and vanishes only if
-  the disc is constant
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_apply_zero_of_pathIntegral_eq_zero`).
-* **Discs on exact Lagrangians.** If the boundary loop is `i ∘ c` for a closed `C¹` curve `c` in a
-  manifold `N` and a map `i : N → M` with `i^* α = df`, for instance an exact Lagrangian map, the
-  line integral of `α` along the boundary is `f (c 1) - f (c 0) = 0`. Hence the disc is constant
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_apply_zero_of_boundary_exact`). The lift `c`
-  must be closed: discs on an immersed exact Lagrangian whose boundary switches branches at a
+* *Positivity of area.* Every $`C^2` map $`u` of the plane gives a cap of its boundary loop by polar
+  coordinates, $`(s, t) \mapsto u((1 - s) \cos 2\pi t, (1 - s) \sin 2\pi t)`
+  ({name}`TauCeti.isLoopCylinder_comp_polar`), which runs from the boundary loop to the centre. In
+  polar coordinates the area density of a pseudoholomorphic disc is
+  $`r \, \omega(\partial_r u, J \partial_r u)`, which is nonnegative by tameness, so the integral of
+  $`\omega` over the polar cap, which is minus the symplectic area of the disc, is nonpositive
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.rectangleIntegral_comp_polar_nonpos`). It
+  vanishes exactly when the disc is constant
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.rectangleIntegral_comp_polar_eq_zero_iff`). Only
+  $`C^1` regularity of the disc is used here.
+* *Exact forms.* For $`\omega = d\alpha` Stokes' formula turns the area into the line integral of
+  $`\alpha` along the boundary loop, which is therefore nonnegative
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.pathIntegral_disc_boundary_nonneg`), and vanishes
+  only if the disc is constant
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_apply_zero_of_pathIntegral_eq_zero`).
+* *Discs on exact Lagrangians.* If the boundary loop is $`i \circ c` for a closed $`C^1` curve $`c`
+  in a manifold $`N` and a map $`i : N \to M` with $`i^* \alpha = df`, for instance an exact
+  Lagrangian map, the line integral of $`\alpha` along the boundary is $`f(c(1)) - f(c(0)) = 0`.
+  Hence the disc is constant
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_apply_zero_of_boundary_exact`). The lift
+  $`c` must be closed: discs on an immersed exact Lagrangian whose boundary switches branches at a
   self-intersection need not be constant.
-* **Spheres in a weakly exact manifold.** A pseudoholomorphic sphere is presented by two
-  pseudoholomorphic discs `u₁` and `u₂`, its restrictions to the two hemispheres in the charts `z`
-  and `1 / z`, whose boundary loops agree with opposite orientations:
-  `u₂ (cos 2πt, sin 2πt) = u₁ (cos 2πt, -sin 2πt)`. Reversing the angle of the polar cap of `u₂`
-  gives a second cap of the boundary loop of `u₁`
-  (`TauCeti.IsLoopCylinder.comp_prodMap_id_one_sub`), with the opposite integral
-  (`TauCeti.rectangleIntegral_comp_prodMap_id_one_sub`). Two caps of a loop have the same integral
-  of a weakly exact form (`TauCeti.IsWeaklyExact.rectangleIntegral_eq_of_isCap`), so the areas of
-  the two hemispheres are opposite. Both are nonnegative, so both vanish, and both discs are
-  constant with the same value
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_eq_of_disc_pair`). Exact forms are weakly
-  exact (`TauCeti.isWeaklyExact_mextDeriv`), so this covers exact symplectic manifolds too.
+* *Spheres in a weakly exact manifold.* A pseudoholomorphic sphere is presented by two
+  pseudoholomorphic discs $`u_1` and $`u_2`, its restrictions to the two hemispheres in the charts
+  $`z` and $`1 / z`, whose boundary loops agree with opposite orientations:
+  $`u_2(\cos 2\pi t, \sin 2\pi t) = u_1(\cos 2\pi t, -\sin 2\pi t)`. Reversing the angle of the
+  polar cap of $`u_2` gives a second cap of the boundary loop of $`u_1`
+  ({name}`TauCeti.IsLoopCylinder.comp_prodMap_id_one_sub`), with the opposite integral
+  ({name}`TauCeti.rectangleIntegral_comp_prodMap_id_one_sub`). Two caps of a loop have the same
+  integral of a weakly exact form ({name}`TauCeti.IsWeaklyExact.rectangleIntegral_eq_of_isCap`), so
+  the areas of the two hemispheres are opposite. Both are nonnegative, so both vanish, and both
+  discs are constant with the same value
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_eq_of_disc_pair`). Exact forms are
+  weakly exact ({name}`TauCeti.isWeaklyExact_mextDeriv`), so this covers exact symplectic manifolds
+  too.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547 (the exclusion of disc and sphere bubbles by the vanishing of symplectic area).
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles
   occur).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Lemma 2.2.1 (energy and area of `J`-holomorphic curves).
-* D. Auroux, *A beginner's introduction to Fukaya categories*, arXiv:1301.7056, §1.2 (exact
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Lemma 2.2.1 (energy and area of $`J`-holomorphic curves).
+* D. Auroux, _A beginner's introduction to Fukaya categories_, arXiv:1301.7056, §1.2 (exact
   Lagrangians in exact symplectic manifolds bound no nonconstant discs).
 -/
 
@@ -93,8 +98,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The polar cap of a disc -/
 
-/-- The polar parametrization of the closed unit disc by the unit square: `(s, t)` goes to the point
-of radius `1 - s` and angle `2πt`. -/
+/-- The polar parametrization of the closed unit disc by the unit square: $`(s, t)` goes to the
+point of radius $`1 - s` and angle $`2\pi t`. -/
 private def polarCap (z : ℝ × ℝ) : ℝ × ℝ :=
   polarCoord.symm (1 - z.1, 2 * π * z.2)
 
@@ -103,7 +108,7 @@ private theorem polarCap_apply (z : ℝ × ℝ) :
   polarCoord_symm_apply _
 
 /-- The polar parametrization is the polar cap of the identity map of the plane; its smoothness and
-periodicity are read off from `TauCeti.isLoopCylinder_comp_polar`. -/
+periodicity are read off from {name}`TauCeti.isLoopCylinder_comp_polar`. -/
 private theorem isLoopCylinder_polarCap :
     IsLoopCylinder 𝓘(ℝ, ℝ × ℝ) polarCap (fun t ↦ (cos (2 * π * t), sin (2 * π * t)))
       fun _ ↦ 0 := by
@@ -114,20 +119,20 @@ private theorem contDiff_polarCap : ContDiff ℝ 2 polarCap :=
   contMDiff_iff_contDiff.1 isLoopCylinder_polarCap.contMDiff
 
 /-- The derivative of the polar parametrization: the inverse polar map after the affine map
-`(s, t) ↦ (1 - s, 2πt)`. -/
+$`(s, t) \mapsto (1 - s, 2\pi t)`. -/
 private theorem hasFDerivAt_polarCap (z : ℝ × ℝ) :
     HasFDerivAt polarCap ((fderivPolarCoordSymm (1 - z.1, 2 * π * z.2)).comp
       ((-ContinuousLinearMap.fst ℝ ℝ ℝ).prod ((2 * π) • ContinuousLinearMap.snd ℝ ℝ ℝ))) z :=
   (hasFDerivAt_polarCoord_symm _).comp z
     ((hasFDerivAt_fst.const_sub 1).prodMk (hasFDerivAt_snd.const_mul (2 * π)))
 
-/-- The `s`-direction goes to the inward radial vector. -/
+/-- The $`s`-direction goes to the inward radial vector. -/
 private theorem fderiv_polarCap_apply_fst (z : ℝ × ℝ) :
     fderiv ℝ polarCap z (1, 0) = -(cos (2 * π * z.2), sin (2 * π * z.2)) := by
   rw [(hasFDerivAt_polarCap z).fderiv]
   simp [fderivPolarCoordSymm]
 
-/-- The `t`-direction goes to `2π (1 - s)` times the counterclockwise tangent vector. -/
+/-- The $`t`-direction goes to $`2\pi (1 - s)` times the counterclockwise tangent vector. -/
 private theorem fderiv_polarCap_apply_snd (z : ℝ × ℝ) :
     fderiv ℝ polarCap z (0, 1) =
       (2 * π * (1 - z.1)) • (-sin (2 * π * z.2), cos (2 * π * z.2)) := by
@@ -152,9 +157,9 @@ private theorem mfderiv_comp_polarCap_apply {u : ℝ × ℝ → M} {z : ℝ × �
   -- The identifications of the tangent spaces of `ℝ × ℝ` with `ℝ × ℝ` are the identity.
   rfl
 
-/-- The partial derivatives of the polar cap of a pseudoholomorphic disc at `(s, t)`: the
-`s`-derivative is `-v` and the `t`-derivative `2π (1 - s) J v`, for the image `v` of the radial
-vector `(cos 2πt, sin 2πt)`. -/
+/-- The partial derivatives of the polar cap of a pseudoholomorphic disc at $`(s, t)`: the
+$`s`-derivative is $`-v` and the $`t`-derivative $`2\pi (1 - s) J v`, for the image $`v` of the
+radial vector $`(\cos 2\pi t, \sin 2\pi t)`. -/
 private theorem mfderiv_comp_polarCap_apply_fst_snd {u : ℝ × ℝ → M} {z : ℝ × ℝ}
     {J : AlmostComplexStructure (TangentSpace I (u (polarCap z)))}
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (polarCap z))
@@ -182,7 +187,7 @@ private theorem polarCap_mem_disc {z : ℝ × ℝ} (hz : z ∈ Ioo (0 : ℝ) 1 �
   nlinarith [hz.1.1, hz.1.2]
 
 /-- Every point of the closed unit disc is the image under polar coordinates of a point
-`(s, t)` with `s ∈ [0, 1]`. -/
+$`(s, t)` with $`s \in [0, 1]`. -/
 private theorem exists_polarCap_eq {z : ℝ × ℝ} (hz : z.1 ^ 2 + z.2 ^ 2 ≤ 1) :
     ∃ p : ℝ × ℝ, p.1 ∈ Icc (0 : ℝ) 1 ∧ polarCap p = z := by
   set c : ℂ := Complex.equivRealProd.symm z
@@ -205,7 +210,7 @@ namespace SmoothTwoForm
 variable [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1}
   {u : ℝ × ℝ → M}
 
-/-- The area density of the polar cap of a disc, as a function of `(s, t)`. -/
+/-- The area density of the polar cap of a disc, as a function of $`(s, t)`. -/
 private abbrev polarDensity (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M) (z : ℝ × ℝ) : ℝ :=
   ω.val ((u ∘ polarCap) z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I (u ∘ polarCap) z (1, 0),
     mfderiv 𝓘(ℝ, ℝ × ℝ) I (u ∘ polarCap) z (0, 1)]
@@ -217,9 +222,9 @@ private theorem continuous_polarDensity (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 
 
 variable {J : ∀ z, AlmostComplexStructure (TangentSpace I (u z))}
 
-/-- **The area density of a disc in polar coordinates.** Where the disc solves the Cauchy–Riemann
-equation, the area density of its polar cap at `(s, t)` is `-2π (1 - s) ω(v, J v)`, for the image
-`v` of the radial vector `(cos 2πt, sin 2πt)`. -/
+/-- *The area density of a disc in polar coordinates.* Where the disc solves the Cauchy–Riemann
+equation, the area density of its polar cap at $`(s, t)` is $`-2\pi (1 - s) \omega(v, J v)`, for the
+image $`v` of the radial vector $`(\cos 2\pi t, \sin 2\pi t)`. -/
 private theorem polarDensity_eq {z : ℝ × ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (polarCap z))
     (hhol : mfderiv 𝓘(ℝ, ℝ × ℝ) I u (polarCap z) stdComplexLineImag =
@@ -233,9 +238,9 @@ private theorem polarDensity_eq {z : ℝ × ℝ}
     SmoothBundleForm.eval₂_neg_left, SmoothBundleForm.eval₂_smul_right, smul_eq_mul]
   ring
 
-/-- The integral of the area density of the polar cap of a `C¹` disc over the unit square is the
-integral of `ω` over the polar cap, written out in the polar coordinates of
-`TauCeti.isLoopCylinder_comp_polar`. -/
+/-- The integral of the area density of the polar cap of a $`C^1` disc over the unit square is the
+integral of {lean}`ω` over the polar cap, written out in the polar coordinates of
+{name}`TauCeti.isLoopCylinder_comp_polar`. -/
 private theorem setIntegral_polarDensity (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u) :
     ∫ z in Icc (0, 0) (1, 1), polarDensity ω u z =
       rectangleIntegral ω.val (fun z ↦ u ((1 - z.1) * cos (2 * π * z.2),
@@ -274,12 +279,14 @@ private theorem polarDensity_nonpos_of_mem_Icc (hω : ω.IsNondegenerate)
   exact (isClosed_le (continuous_polarDensity hu) continuous_const).closure_subset_iff.2
     (fun _ hz ↦ polarDensity_nonpos_of_mem_Ioo hω hu hJ hhol hz) (hsub hz)
 
-/-- **A pseudoholomorphic disc has nonnegative symplectic area.** Let `ω` be a nondegenerate
-two-form and `u` a `C¹` map of the plane solving the Cauchy–Riemann equation `∂_t u = J ∂_s u` on
-the open unit disc, for almost complex structures `J z` on `T_{u z} M` tamed by `ω`. Its polar cap
-`(s, t) ↦ u ((1 - s) cos 2πt, (1 - s) sin 2πt)` (`TauCeti.isLoopCylinder_comp_polar`) runs from
-the boundary loop to the centre, against the complex orientation of the disc, so the integral of
-`ω` over it is minus the symplectic area of the disc. It is nonpositive. -/
+/-- *A pseudoholomorphic disc has nonnegative symplectic area.* Let {lean}`ω` be a nondegenerate
+two-form and {lean}`u` a $`C^1` map of the plane solving the Cauchy–Riemann equation
+$`\partial_t u = J \partial_s u` on the open unit disc, for almost complex structures $`J(z)` on
+$`T_{u z} M` tamed by {lean}`ω`. Its polar cap
+$`(s, t) \mapsto u((1 - s) \cos 2\pi t, (1 - s) \sin 2\pi t)`
+({name}`TauCeti.isLoopCylinder_comp_polar`) runs from the boundary loop to the centre, against the
+complex orientation of the disc, so the integral of {lean}`ω` over it is minus the symplectic area
+of the disc. It is nonpositive. -/
 theorem IsNondegenerate.rectangleIntegral_comp_polar_nonpos (hω : ω.IsNondegenerate)
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (J : ∀ z, AlmostComplexStructure (TangentSpace I (u z)))
@@ -314,8 +321,8 @@ private theorem mfderiv_comp_polarCap_eq_zero (hω : ω.IsNondegenerate)
   exact ContinuousLinearMap.prod_ext (ContinuousLinearMap.ext_ring h₁)
     (ContinuousLinearMap.ext_ring h₂)
 
-/-- If the integral of `ω` over the polar cap of a pseudoholomorphic disc vanishes, the disc is
-constant on the closed unit disc. -/
+/-- If the integral of {lean}`ω` over the polar cap of a pseudoholomorphic disc vanishes, the disc
+is constant on the closed unit disc. -/
 private theorem IsNondegenerate.apply_eq_apply_zero_of_rectangleIntegral_comp_polar_eq_zero
     (hω : ω.IsNondegenerate) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (J : ∀ z, AlmostComplexStructure (TangentSpace I (u z)))
@@ -370,9 +377,9 @@ private theorem IsNondegenerate.apply_eq_apply_zero_of_rectangleIntegral_comp_po
         (hconst' (1, 0) ⟨⟨zero_le_one, le_rfl⟩, le_rfl, zero_le_one⟩).symm
     _ = u 0 := hcentre
 
-/-- **A pseudoholomorphic disc of zero area is constant.** Under the hypotheses of
-`IsNondegenerate.rectangleIntegral_comp_polar_nonpos`, the integral of `ω` over the polar cap of
-`u` vanishes exactly when `u` is constant on the closed unit disc. -/
+/-- *A pseudoholomorphic disc of zero area is constant.* Under the hypotheses of
+{name}`IsNondegenerate.rectangleIntegral_comp_polar_nonpos`, the integral of {lean}`ω` over the
+polar cap of {lean}`u` vanishes exactly when {lean}`u` is constant on the closed unit disc. -/
 theorem IsNondegenerate.rectangleIntegral_comp_polar_eq_zero_iff (hω : ω.IsNondegenerate)
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (J : ∀ z, AlmostComplexStructure (TangentSpace I (u z)))
@@ -396,8 +403,9 @@ theorem IsNondegenerate.rectangleIntegral_comp_polar_eq_zero_iff (hω : ω.IsNon
 
 /-! ### Exact forms -/
 
-/-- **The area of a disc is the line integral along its boundary.** For `ω = dα`, the integral of
-`ω` over the polar cap of a `C²` disc is minus the line integral of `α` along the boundary loop. -/
+/-- *The area of a disc is the line integral along its boundary.* For $`\omega = d\alpha`, the
+integral of {lean}`ω` over the polar cap of a $`C^2` disc is minus the line integral of {lean}`α`
+along the boundary loop. -/
 private theorem rectangleIntegral_comp_polar_eq_neg_pathIntegral (hα : mextDeriv α.val = ω.val)
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u) :
     rectangleIntegral ω.val (fun z ↦ u ((1 - z.1) * cos (2 * π * z.2),
@@ -406,11 +414,12 @@ private theorem rectangleIntegral_comp_polar_eq_neg_pathIntegral (hα : mextDeri
   rw [← hα, (isLoopCylinder_comp_polar hu).rectangleIntegral_mextDeriv
     (α.isSmoothForm.of_le (by simp)), pathIntegral_const_curve, zero_sub]
 
-/-- **The boundary integral of a pseudoholomorphic disc is nonnegative.** Let `ω = dα` be a
-nondegenerate exact two-form and `u` a `C²` map of the plane solving the Cauchy–Riemann equation
-`∂_t u = J ∂_s u` on the open unit disc, for almost complex structures `J z` on `T_{u z} M` tamed
-by `ω`. Then the line integral of `α` along the boundary loop `t ↦ u (cos 2πt, sin 2πt)`, which is
-the symplectic area of the disc, is nonnegative. -/
+/-- *The boundary integral of a pseudoholomorphic disc is nonnegative.* Let $`\omega = d\alpha` be a
+nondegenerate exact two-form and {lean}`u` a $`C^2` map of the plane solving the Cauchy–Riemann
+equation $`\partial_t u = J \partial_s u` on the open unit disc, for almost complex structures
+$`J(z)` on $`T_{u z} M` tamed by {lean}`ω`. Then the line integral of {lean}`α` along the boundary
+loop $`t \mapsto u(\cos 2\pi t, \sin 2\pi t)`, which is the symplectic area of the disc, is
+nonnegative. -/
 theorem IsNondegenerate.pathIntegral_disc_boundary_nonneg (hω : ω.IsNondegenerate)
     (hα : mextDeriv α.val = ω.val) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
     (J : ∀ z, AlmostComplexStructure (TangentSpace I (u z)))
@@ -422,10 +431,10 @@ theorem IsNondegenerate.pathIntegral_disc_boundary_nonneg (hω : ω.IsNondegener
   rw [rectangleIntegral_comp_polar_eq_neg_pathIntegral hα hu] at h
   linarith
 
-/-- **A pseudoholomorphic disc with vanishing boundary integral is constant.** Under the hypotheses
-of `IsNondegenerate.pathIntegral_disc_boundary_nonneg`, if the line integral of `α` along the
-boundary loop `t ↦ u (cos 2πt, sin 2πt)` vanishes, then `u` is constant on the closed unit
-disc. -/
+/-- *A pseudoholomorphic disc with vanishing boundary integral is constant.* Under the hypotheses of
+{name}`IsNondegenerate.pathIntegral_disc_boundary_nonneg`, if the line integral of {lean}`α` along
+the boundary loop $`t \mapsto u(\cos 2\pi t, \sin 2\pi t)` vanishes, then {lean}`u` is constant on
+the closed unit disc. -/
 theorem IsNondegenerate.apply_eq_apply_zero_of_pathIntegral_eq_zero (hω : ω.IsNondegenerate)
     (hα : mextDeriv α.val = ω.val) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
     (J : ∀ z, AlmostComplexStructure (TangentSpace I (u z)))
@@ -437,12 +446,13 @@ theorem IsNondegenerate.apply_eq_apply_zero_of_pathIntegral_eq_zero (hω : ω.Is
   refine (hω.rectangleIntegral_comp_polar_eq_zero_iff (hu.of_le one_le_two) J hJ hhol).1 ?_ z hz
   rw [rectangleIntegral_comp_polar_eq_neg_pathIntegral hα hu, h0, neg_zero]
 
-/-- **No disc bubbles on exact Lagrangians.** Let `ω = dα` be a nondegenerate exact two-form and
-`i : N → M` a map with `i^* α = df`, for instance an exact Lagrangian map with primitive `f`. A
-`C²` map `u` of the plane solving the Cauchy–Riemann equation `∂_t u = J ∂_s u` on the open unit
-disc, for almost complex structures `J z` tamed by `ω`, whose boundary loop
-`t ↦ u (cos 2πt, sin 2πt)` is `i ∘ c` on `[0, 1]` for a `C¹` curve `c` with `c 0 = c 1`, is
-constant on the closed unit disc. -/
+/-- *No disc bubbles on exact Lagrangians.* Let $`\omega = d\alpha` be a nondegenerate exact
+two-form and $`i : N \to M` a map with $`i^* \alpha = df`, for instance an exact Lagrangian map with
+primitive {lean}`f`. A $`C^2` map {lean}`u` of the plane solving the Cauchy–Riemann equation
+$`\partial_t u = J \partial_s u` on the open unit disc, for almost complex structures {lean}`J z`
+tamed by {lean}`ω`, whose boundary loop $`t \mapsto u(\cos 2\pi t, \sin 2\pi t)` is $`i \circ c` on
+$`[0, 1]` for a $`C^1` curve {lean}`c` with {lean}`c 0 = c 1`, is constant on the closed unit disc.
+-/
 theorem IsNondegenerate.apply_eq_apply_zero_of_boundary_exact {E₀ H₀ N : Type*}
     [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀}
     [TopologicalSpace N] [ChartedSpace H₀ N] {i : N → M} {f : N → ℝ} {c : ℝ → N}
@@ -463,14 +473,15 @@ theorem IsNondegenerate.apply_eq_apply_zero_of_boundary_exact {E₀ H₀ N : Typ
 
 /-! ### Sphere bubbles in a weakly exact manifold -/
 
-/-- **No sphere bubbles in a weakly exact symplectic manifold.** Let `ω` be a nondegenerate
-two-form that is weakly exact, its integral over every sphere vanishing (`TauCeti.IsWeaklyExact`),
-as for the symplectic form of a symplectically aspherical closed manifold, or for an exact form
-(`TauCeti.isWeaklyExact_mextDeriv`). A pseudoholomorphic sphere is presented by its two hemispheres
-`u₁` and `u₂`, read in the charts `z` and `1 / z`: `C²` maps of the plane solving the
-Cauchy–Riemann equation on the open unit disc for almost complex structures tamed by `ω`, whose
-boundary loops agree with opposite orientations, `u₂ (cos 2πt, sin 2πt) = u₁ (cos 2πt, -sin 2πt)`.
-Then both are constant on the closed unit disc, with the same value. -/
+/-- *No sphere bubbles in a weakly exact symplectic manifold.* Let {lean}`ω` be a nondegenerate
+two-form that is weakly exact, its integral over every sphere vanishing
+({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of a symplectically aspherical closed
+manifold, or for an exact form ({name}`TauCeti.isWeaklyExact_mextDeriv`). A pseudoholomorphic sphere
+is presented by its two hemispheres {lean}`u₁` and {lean}`u₂`, read in the charts $`z` and $`1 / z`:
+$`C^2` maps of the plane solving the Cauchy–Riemann equation on the open unit disc for almost
+complex structures tamed by {lean}`ω`, whose boundary loops agree with opposite orientations,
+$`u_2(\cos 2\pi t, \sin 2\pi t) = u_1(\cos 2\pi t, -\sin 2\pi t)`. Then both are constant on the
+closed unit disc, with the same value. -/
 theorem IsNondegenerate.exists_forall_eq_of_disc_pair (hω : ω.IsNondegenerate)
     (hW : IsWeaklyExact ω.val) {u₁ u₂ : ℝ × ℝ → M} (hu₁ : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u₁)
     (hu₂ : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u₂)

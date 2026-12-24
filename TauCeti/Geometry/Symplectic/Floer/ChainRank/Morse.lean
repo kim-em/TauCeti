@@ -7,45 +7,49 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedMatrix
 public import TauCeti.Geometry.Symplectic.Floer.ChainRank.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary Morse comparison complex of the PSS comparisons
 
 The chain-rank bound and the cyclic and completed PSS comparisons of the modules
-`TauCeti.Geometry.Symplectic.Floer.ChainRank` and
-`TauCeti.Geometry.Symplectic.Floer.ChainRank.Monotone` compare the Floer counts with a Morse
-complex given abstractly, by a matrix `M` on finitely many critical points with cochain degrees `e`.
-This file supplies that complex from an auxiliary
-Morse–Smale pair, chosen independently of the Hamiltonian: a Morse function `f` on a closed
-manifold of dimension `2n` with a Morse–Smale adapted pseudo-gradient `X` and orientations `𝔬` of
-the unstable manifolds.
+{module}`TauCeti.Geometry.Symplectic.Floer.ChainRank` and
+{module}`TauCeti.Geometry.Symplectic.Floer.ChainRank.Monotone` compare the Floer counts with a Morse
+complex given abstractly, by a matrix $`M` on finitely many critical points with cochain degrees
+$`e`. This file supplies that complex from an auxiliary Morse–Smale pair, chosen independently of
+the Hamiltonian: a Morse function $`f` on a closed manifold of dimension $`2n` with a Morse–Smale
+adapted pseudo-gradient $`X` and orientations $`\mathfrak{o}` of the unstable manifolds.
 
-The auxiliary Morse comparison complex is the integral Morse complex `MC_*(f, X; R)` shifted by `n`,
-`M_i = MC_{i+n}`, with the integral Morse differential: a critical point `p` of Morse index `j` has
-the Floer degree `j - n`, the degree `μ = ind - n` of the constant orbit at `p` of a `C²`-small
-multiple of `f`
-(`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`). In the
-cochain degrees `n - μ` of the PSS comparisons, `p` therefore sits in degree `2n - ind p`, and the
-matrix is the signed Morse matrix `TauCeti.IsAdaptedPseudoGradient.signedMorseMatrix`. The
-results below hold for any degree `d - ind p`, so `d = 2n` gives the comparison complex. The
-complex of the signed Morse matrix in these degrees is the integral Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.gradedMatrixHomologyIsoSignedMorseHomology`), so the
-statements of the comparisons, read on this complex, are about integral Morse homology:
+The auxiliary Morse comparison complex is the integral Morse complex $`MC_*(f, X; R)` shifted by
+$`n`, $`M_i = MC_{i+n}`, with the integral Morse differential: a critical point $`p` of Morse index
+$`j` has the Floer degree $`j - n`, the degree $`\mu = \operatorname{ind} - n` of the constant orbit
+at $`p` of a $`C^2`-small multiple of $`f`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.ConstantOrbit")}`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`).
+In the cochain degrees $`n - \mu` of the PSS comparisons, $`p` therefore sits in degree
+$`2n - \operatorname{ind}(p)`, and the matrix is the signed Morse matrix
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseMatrix`. The results below hold for any degree
+$`d - \operatorname{ind}(p)`, so $`d = 2n` gives the comparison complex. The complex of the signed
+Morse matrix in these degrees is the integral Morse complex
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.gradedMatrixHomologyIsoSignedMorseHomology`),
+so the statements of the comparisons, read on this complex, are about integral Morse homology:
 
-* **The chain-rank bounds.** If the class-indexed counts of Floer cylinders, of PSS maps and of
-  their homotopies satisfy the index conditions and the identities of their moduli spaces against
-  the signed Morse matrix over a field `𝕜`, the number of orbits is at least the total dimension
-  of the Morse homology `∑ⱼ dim HMⱼ(f; 𝕜)`, on a spherically `c₁`-zero target
-  (`TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_chern_eq_zero`) and on a
-  target with `ker c₁ ≤ ker ω`, such as a positively monotone one
-  (`TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_ker_le`).
-* **The cyclic PSS isomorphism.** On a target with `ker c₁ ≤ ker ω` and for `n'` dividing every
-  degree `2 c₁(γ)`, the cyclic Floer homology in residue `r` modulo `n'` is
-  `HF^cyc_r ≅ ⨁_{d - j ≡ r} HMⱼ(f; R)` over any commutative ring `R`
-  (`TauCeti.Floer.homologyCyclicFloerComplexIsoSignedMorseHomology`).
-* **The completed PSS isomorphism.** In the same setting the completed Floer homology is
-  `HF_r ≅ ⨁_{d - j ≡ r} HMⱼ(f; Λ_R)`, the Morse homology with coefficients in the Floer Novikov
-  ring (`TauCeti.Floer.homologyNovikovFloerComplexIsoSignedMorseHomology`).
+* *The chain-rank bounds.* If the class-indexed counts of Floer cylinders, of PSS maps and of their
+  homotopies satisfy the index conditions and the identities of their moduli spaces against the
+  signed Morse matrix over a field $`\mathbb{k}`, the number of orbits is at least the total
+  dimension of the Morse homology $`\sum_j \dim HM_j(f; \mathbb{k})`, on a spherically $`c_1`-zero
+  target ({forward}`TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_chern_eq_zero`)
+  and on a target with $`\ker c_1 \le \ker \omega`, such as a positively monotone one
+  ({forward}`TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_ker_le`).
+* *The cyclic PSS isomorphism.* On a target with $`\ker c_1 \le \ker \omega` and for $`n'` dividing
+  every degree $`2 c_1(\gamma)`, the cyclic Floer homology in residue $`r` modulo $`n'` is
+  $`HF^{cyc}_r \cong \bigoplus_{d - j \equiv r} HM_j(f; R)` over any commutative ring $`R`
+  ({forward}`TauCeti.Floer.homologyCyclicFloerComplexIsoSignedMorseHomology`).
+* *The completed PSS isomorphism.* In the same setting the completed Floer homology is
+  $`HF_r \cong \bigoplus_{d - j \equiv r} HM_j(f; \Lambda_R)`, the Morse homology with coefficients
+  in the Floer Novikov ring
+  ({forward}`TauCeti.Floer.homologyNovikovFloerComplexIsoSignedMorseHomology`).
 
 The counts and their identities remain hypotheses, as in the abstract comparisons; no moduli space
 is constructed here. The identification of Morse homology with the singular homology of the
@@ -53,22 +57,22 @@ manifold is a separate comparison.
 
 ## Main definitions
 
-* `TauCeti.Floer.homologyCyclicFloerComplexIsoSignedMorseHomology`: the cyclic PSS isomorphism with
-  integral Morse homology.
-* `TauCeti.Floer.homologyNovikovFloerComplexIsoSignedMorseHomology`: the completed PSS isomorphism
-  with integral Morse homology over the Floer Novikov ring.
+* {forward}`TauCeti.Floer.homologyCyclicFloerComplexIsoSignedMorseHomology`: the cyclic PSS
+  isomorphism with integral Morse homology.
+* {forward}`TauCeti.Floer.homologyNovikovFloerComplexIsoSignedMorseHomology`: the completed PSS
+  isomorphism with integral Morse homology over the Floer Novikov ring.
 
 ## Main results
 
-* `TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_chern_eq_zero`,
-  `TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_ker_le`: the number of orbits
-  is at least the total dimension of the Morse homology.
+* {forward}`TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_chern_eq_zero`,
+  {forward}`TauCeti.Floer.sum_finrank_homology_signedMorseComplex_le_card_of_ker_le`: the number of
+  orbits is at least the total dimension of the Morse homology.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_,
   IAS/Park City Math. Ser. 7 (1999), 143–229.
 -/
 
@@ -98,7 +102,7 @@ variable {S : Type*} [AddCommGroup S] {ω : S →+ ℝ} {c : S →+ ℤ}
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ((⊤ : ℕ∞) : WithTop ℕ∞) M] [CompactSpace M]
   [T2Space M] [Fintype (criticalPoints 𝓘(ℝ, E) f)] [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] in
-/-- The degrees `d - ind` of the critical points lie in `[d - dim M, d]`. -/
+/-- The degrees $`d - \operatorname{ind}` of the critical points lie in $`[d - \dim M, d]`. -/
 private theorem degree_mem_Icc (p : criticalPoints 𝓘(ℝ, E) f) :
     d - Module.finrank ℝ E ≤ d - manifoldMorseIndex 𝓘(ℝ, E) f p ∧
       d - (manifoldMorseIndex 𝓘(ℝ, E) f p : ℤ) ≤ d := by
@@ -114,13 +118,14 @@ variable {𝕜 : Type*} [Field 𝕜] {D : Matrix ι₁ ι₁ (NovikovSeries 𝕜
   {K' : Matrix ι₁ ι₁ (NovikovSeries 𝕜 G ωG)}
 
 include hq h hf in
-/-- **The chain-rank bound with Morse homology on a spherically `c₁`-zero target.** Let the
-class-indexed counts `D` of Floer cylinders on finitely many orbits, with reference caps of cochain
-degrees `e₁`, `Φ` and `Ψ` of PSS maps to and from the critical points of a Morse–Smale pair, placed
-in the cochain degrees `d - ind`, and `K` and `K'` of the homotopies between their composites and
-the identities satisfy the index conditions and the identities of their moduli spaces, with the
-signed Morse matrix as the Morse differential. Then there are at least as many orbits as the total
-dimension of the integral Morse homology over the field `𝕜`. -/
+/-- *The chain-rank bound with Morse homology on a spherically $`c_1`-zero target.* Let the
+class-indexed counts {lean}`D` of Floer cylinders on finitely many orbits, with reference caps of
+cochain degrees {lean}`e₁`, {lean}`Φ` and {lean}`Ψ` of PSS maps to and from the critical points of a
+Morse–Smale pair, placed in the cochain degrees $`d - \operatorname{ind}`, and {lean}`K` and
+{lean}`K'` of the homotopies between their composites and the identities satisfy the index
+conditions and the identities of their moduli spaces, with the signed Morse matrix as the Morse
+differential. Then there are at least as many orbits as the total dimension of the integral Morse
+homology over the field {lean}`𝕜`. -/
 theorem sum_finrank_homology_signedMorseComplex_le_card_of_chern_eq_zero (hc : ∀ s, c s = 0)
     (hD : ∀ i k, ∀ A ∈ (D i k).support, e₁ k + degree ω c (q A) = e₁ i + 1)
     (hΦ : ∀ p k, ∀ A ∈ (Φ p k).support,
@@ -142,13 +147,13 @@ theorem sum_finrank_homology_signedMorseComplex_le_card_of_chern_eq_zero (hc : �
     (h.signedMorseMatrix_mul_self 𝔬 hf 𝕜) hc hD hΦ hΨ hK hK' hDD hΦD hΨD hΦΨ hΨΦ _
 
 include hq h hf in
-/-- **The chain-rank bound with Morse homology on a positively monotone target.** On a target with
-`ker c₁ ≤ ker ω`, if the class-indexed counts `D`, `Φ`, `Ψ`, `K` and `K'` satisfy the index
-conditions and the identities of their moduli spaces against the signed Morse matrix, with the
-critical points in the cochain degrees `d - ind`, then there are at least as many orbits as the
-total dimension of the integral Morse homology over the field `𝕜`. This is the Morse-homology form
-of the nondegenerate Arnold bound, which it becomes once Morse homology is identified with singular
-homology. -/
+/-- *The chain-rank bound with Morse homology on a positively monotone target.* On a target with
+$`\ker c_1 \le \ker \omega`, if the class-indexed counts {lean}`D`, {lean}`Φ`, {lean}`Ψ`, {lean}`K`
+and {lean}`K'` satisfy the index conditions and the identities of their moduli spaces against the
+signed Morse matrix, with the critical points in the cochain degrees $`d - \operatorname{ind}`, then
+there are at least as many orbits as the total dimension of the integral Morse homology over the
+field {lean}`𝕜`. This is the Morse-homology form of the nondegenerate Arnold bound, which it becomes
+once Morse homology is identified with singular homology. -/
 theorem sum_finrank_homology_signedMorseComplex_le_card_of_ker_le (hker : c.ker ≤ ω.ker)
     (hD : ∀ i k, ∀ A ∈ (D i k).support, e₁ k + degree ω c (q A) = e₁ i + 1)
     (hΦ : ∀ p k, ∀ A ∈ (Φ p k).support,
@@ -194,13 +199,14 @@ variable {R : Type u} [CommRing R] {n : ℕ} (hn : ∀ γ, (n : ℤ) ∣ degree 
   (hΨΦ : Ψ * Φ - 1 = D * K' + K' * D)
 
 include h hf hΦ hΨ hK hK' hΦD hΨD hΦΨ hΨΦ in
-/-- **The cyclic PSS isomorphism with Morse homology.** On a target with `ker c₁ ≤ ker ω`, let the
-class-indexed counts `D`, `Φ`, `Ψ`, `K` and `K'` satisfy the index conditions and the identities of
-their moduli spaces against the signed Morse matrix of a Morse–Smale pair, with the critical points
-in the cochain degrees `d - ind`. Then for every `n` dividing all degrees `2 c₁(γ)`, such as
-`n = 2 N_C`, the cyclic Floer homology in residue `r` modulo `n` is the direct sum of the integral
-Morse homology with coefficients in `R` in the degrees `j` with `d - j ≡ r`:
-`HF^cyc_r ≅ ⨁_{d - j ≡ r} HMⱼ(f; R)`. -/
+/-- *The cyclic PSS isomorphism with Morse homology.* On a target with $`\ker c_1 \le \ker \omega`,
+let the class-indexed counts {lean}`D`, {lean}`Φ`, {lean}`Ψ`, {lean}`K` and {lean}`K'` satisfy the
+index conditions and the identities of their moduli spaces against the signed Morse matrix of a
+Morse–Smale pair, with the critical points in the cochain degrees $`d - \operatorname{ind}`. Then
+for every {lean}`n` dividing all degrees $`2 c_1(\gamma)`, such as $`n = 2 N_C`, the cyclic Floer
+homology in residue {lean}`r` modulo {lean}`n` is the direct sum of the integral Morse homology with
+coefficients in {lean}`R` in the degrees $`j` with $`d - j \equiv r`:
+$`HF^{cyc}_r \cong \bigoplus_{d - j \equiv r} HM_j(f; R)`. -/
 def homologyCyclicFloerComplexIsoSignedMorseHomology (r : ZMod n) :
     (cyclicFloerComplex q hq hn hker hD hDD).homology r ≅
       ⨁ fun j : ({j ∈ Finset.range (Module.finrank ℝ E + 1) |
@@ -218,8 +224,8 @@ def homologyCyclicFloerComplexIsoSignedMorseHomology (r : ZMod n) :
 variable {F₁ : (Σ _ : ι₁, PeriodGroup ω c) → ℝ}
   (hF₁ : ∀ i γ (p : PeriodGroup ω c), F₁ ⟨i, γ +ᵥ p⟩ = F₁ ⟨i, p⟩ - (-area ω c) γ)
 
-/-- The signed Morse matrix over `R`, read in the Floer Novikov ring, is the signed Morse matrix
-over the Floer Novikov ring, so the two have the same complex. -/
+/-- The signed Morse matrix over {lean}`R`, read in the Floer Novikov ring, is the signed Morse
+matrix over the Floer Novikov ring, so the two have the same complex. -/
 private def gradedMatrixComplexMapSignedMorseMatrixIso :
     gradedMatrixComplex (fun p : criticalPoints 𝓘(ℝ, E) f ↦ d - manifoldMorseIndex 𝓘(ℝ, E) f p)
         ((hX.signedMorseMatrix 𝔬 R).map (algebraMap R (NovikovRing R ω c)))
@@ -231,11 +237,12 @@ private def gradedMatrixComplexMapSignedMorseMatrixIso :
   eqToIso (by congr 1; simp [map_signedMorseMatrix])
 
 include h hf hΦ hΨ hK hK' hΦD hΨD hΦΨ hΨΦ in
-/-- **The completed PSS isomorphism with Morse homology.** Under the hypotheses of
-`TauCeti.Floer.homologyCyclicFloerComplexIsoSignedMorseHomology`, the completed Floer homology in
-residue `r` modulo `n` is the direct sum of the integral Morse homology with coefficients in the
-Floer Novikov ring `Λ_R` in the degrees `j` with `d - j ≡ r`: `HF_r ≅ ⨁_{d - j ≡ r} HMⱼ(f; Λ_R)`.
-No base change of homology from `R` to `Λ_R` is asserted. -/
+/-- *The completed PSS isomorphism with Morse homology.* Under the hypotheses of
+{name}`TauCeti.Floer.homologyCyclicFloerComplexIsoSignedMorseHomology`, the completed Floer homology
+in residue {lean}`r` modulo {lean}`n` is the direct sum of the integral Morse homology with
+coefficients in the Floer Novikov ring $`\Lambda_R` in the degrees $`j` with $`d - j \equiv r`:
+$`HF_r \cong \bigoplus_{d - j \equiv r} HM_j(f; \Lambda_R)`. No base change of homology from
+{lean}`R` to $`\Lambda_R` is asserted. -/
 def homologyNovikovFloerComplexIsoSignedMorseHomology (r : ZMod n) :
     (novikovFloerComplex q hq hn hker hD hDD hF₁).homology r ≅
       ⨁ fun j : ({j ∈ Finset.range (Module.finrank ℝ E + 1) |

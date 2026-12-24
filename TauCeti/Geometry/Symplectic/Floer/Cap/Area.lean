@@ -23,8 +23,8 @@ set_option doc.verso true
 
 Let $`M` be a compact boundaryless manifold, $`\varphi` a closed $`C^1` two-form on $`M`, for
 instance the symplectic form of a closed symplectic manifold, and $`\gamma` a loop in $`M` based at
-$`x`. The raw caps of $`\gamma` (`TauCeti.Floer.RawCap γ`) are homotopy classes of continuous discs
-bounding $`\gamma`, and they form a torsor under $`\pi_2(M, x)`
+$`x`. The raw caps of $`\gamma` ($`\operatorname{RawCap}(\gamma)`) are homotopy classes of
+continuous discs bounding $`\gamma`, and they form a torsor under $`\pi_2(M, x)`
 ({name}`TauCeti.Floer.RawCap.instAddTorsor`). The integral of $`\varphi` over the classes of
 $`\pi_2(M, x)` is the homomorphism {name}`TauCeti.sphereIntegralHom`. This file defines the integral
 of $`\varphi` over a raw cap and proves that it obeys the recapping law for this homomorphism, and
@@ -41,20 +41,25 @@ raw cap of a smooth based cap $`u` is its homotopy class
 the class of the path $`s \mapsto u (s, \cdot)` in the loop space.
 
 * *Two smooth caps differ by the sphere they bound.* For two smooth based caps $`u` and $`u'` of
-  $`\gamma`, the sphere `u'.homotopyClass -ᵥ u.homotopyClass` is represented by the concatenation of
-  $`u` run backwards and $`u'`
+  $`\gamma`, the sphere
+  $`\operatorname{homotopyClass}(u') \mathbin{-_{\mathrm{v}}} \operatorname{homotopyClass}(u)` is
+  represented by the concatenation of $`u` run backwards and $`u'`
   ({forward}`TauCeti.Floer.IsSmoothBasedCap.homotopyClass_vsub_homotopyClass_toMul`), which is
   smooth after the reparametrization of {name}`TauCeti.rectangleTrans`
   ({forward}`TauCeti.Floer.IsSmoothBasedCap.contMDiff_rectangleTrans`). So the integral of
-  $`\varphi` over this sphere is `∫ u'^* φ - ∫ u^* φ`, the integrals being over the unit square
+  $`\varphi` over this sphere is $`\int u'^* \varphi - \int u^* \varphi`, the integrals being over
+  the unit square
   ({forward}`TauCeti.Floer.IsSmoothBasedCap.sphereIntegral_homotopyClass_vsub_homotopyClass`), by
   {name}`TauCeti.sphereIntegral_mk_of_contMDiff`.
 * *The area of a raw cap.* If $`\gamma` has a smooth based cap $`u_0` (witnessing $`h`), the area of
-  a raw cap $`D` is `RawCap.area φ h D = ∫ u₀^* φ + ∫_{D -ᵥ u₀.homotopyClass} φ`. The area is only
-  defined for loops with a smooth based cap. It does not depend on $`u_0`: the area of the raw cap
-  of every smooth based cap $`u` is `∫ u^* φ` ({forward}`TauCeti.Floer.RawCap.area_homotopyClass`).
+  a raw cap $`D` is
+  $`\operatorname{RawCap.area}(\varphi, h, D) = \int u_0^* \varphi + \int_{D -_v u_0.\operatorname{homotopyClass}} \varphi`.
+  The area is only defined for loops with a smooth based cap. It does not depend on $`u_0`: the
+  area of the raw cap of every smooth based cap $`u` is $`\int u^* \varphi`
+  ({forward}`TauCeti.Floer.RawCap.area_homotopyClass`).
 * *The recapping law.* Gluing a sphere $`a \in \pi_2(M, x)` to a raw cap adds the integral of
-  $`\varphi` over $`a` to its area, `area (a +ᵥ D) = ∫_a φ + area D`
+  $`\varphi` over $`a` to its area,
+  $`\operatorname{area}(a \mathbin{+_{\mathrm{v}}} D) = \int_a \varphi + \operatorname{area}(D)`
   ({forward}`TauCeti.Floer.RawCap.area_vadd`), and the areas of two raw caps differ by the integral
   over the sphere by which they differ ({forward}`TauCeti.Floer.RawCap.area_sub_area`).
 * *The gluing law.* A *smooth based homotopy* from a loop $`\gamma_1` to a loop $`\gamma_2`
@@ -67,46 +72,52 @@ the class of the path $`s \mapsto u (s, \cdot)` in the loop space.
   composite of theirs ({forward}`TauCeti.Floer.IsSmoothBasedHomotopy.homotopyClass_rectangleTrans`).
   The homotopy class
   {forward (full := TauCeti.Floer.IsSmoothBasedHomotopy.homotopyClass)}`IsSmoothBasedHomotopy.homotopyClass`
-  glues to raw caps $`D` of $`\gamma_2`, giving the raw caps `w.homotopyClass ≫ D` of $`\gamma_1`.
-  On smooth caps $`u` of $`\gamma_2` this is the class of the concatenation
+  glues to raw caps $`D` of $`\gamma_2`, giving the raw caps
+  $`\operatorname{homotopyClass}(w) \gg D` of $`\gamma_1`. On smooth caps $`u` of $`\gamma_2` this
+  is the class of the concatenation
   {forward_lean (ns := TauCeti.Floer.IsSmoothBasedCap)}`rectangleTrans w u`, a smooth based cap of
   $`\gamma_1`, so gluing a cylinder to a cap adds its integral to the area,
-  `area (w ≫ D) = ∫ w^* φ + area D` ({forward}`TauCeti.Floer.RawCap.area_homotopyClass_comp`), and
-  cutting it off subtracts it ({forward}`TauCeti.Floer.RawCap.area_inv_homotopyClass_comp`). The
-  energy identity of a Floer cylinder has the area `∫ w^* ω` as its topological term; when the
-  cylinder is a smooth based homotopy, this law rewrites that term as the difference
-  `area (w ≫ D) - area D` of the areas of raw caps of its two ends, the form in which actions of
-  capped orbits enter capped Floer theory.
+  $`\operatorname{area}(w \gg D) = \int w^* \varphi + \operatorname{area}(D)`
+  ({forward}`TauCeti.Floer.RawCap.area_homotopyClass_comp`), and cutting it off subtracts it
+  ({forward}`TauCeti.Floer.RawCap.area_inv_homotopyClass_comp`). The energy identity of a Floer
+  cylinder has the area $`\int w^* \omega` as its topological term; when the cylinder is a smooth
+  based homotopy, this law rewrites that term as the difference
+  $`\operatorname{area}(w \gg D) - \operatorname{area}(D)` of the areas of raw caps of its two ends,
+  the form in which actions of capped orbits enter capped Floer theory.
 * *The gluing law for pairs of pants.* The concatenation $`\gamma_1 \cdot \gamma_2` of two loops is
   not smooth where they meet, so a smooth pair of pants with inputs $`\gamma_1`, $`\gamma_2` and
   output $`\gamma_0` is taken to be a smooth based homotopy $`w` from $`\gamma_0` to their collared
-  concatenation `γ₁.collaredTrans γ₂` ({name}`Path.collaredTrans`, in
+  concatenation $`\operatorname{collaredTrans}(\gamma_1, \gamma_2)` ({name}`Path.collaredTrans`, in
   {module}`TauCeti.Topology.PathSpace.CollaredTrans`), the concatenation reparametrized to rest near
   its ends and its junction. Its class as a pair of pants
-  $`\gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` is `w.homotopyClass` followed by the inverse
-  of the reparametrization class `Path.collaredTransHom γ₁ γ₂`. Smooth based caps $`u_1`, $`u_2` of
-  $`\gamma_1`, $`\gamma_2` placed side by side ({name}`TauCeti.loopwiseTrans`) form a smooth based
-  cap of `γ₁.collaredTrans γ₂` ({forward}`TauCeti.Floer.IsSmoothBasedCap.loopwiseTrans`), whose raw
-  cap is the product of the raw caps of $`u_1` and $`u_2` in the H-space $`\Omega M x`, conjugated
-  by {name}`Path.collaredTransHom`
+  $`\gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` is
+  {forward}`TauCeti.Floer.IsSmoothBasedHomotopy.homotopyClass` of $`w` followed by the inverse of
+  the reparametrization class $`\operatorname{collaredTransHom}(\gamma_1, \gamma_2)`. Smooth based
+  caps $`u_1`, $`u_2` of $`\gamma_1`, $`\gamma_2` placed side by side
+  ({name}`TauCeti.loopwiseTrans`) form a smooth based cap of
+  $`\operatorname{collaredTrans}(\gamma_1, \gamma_2)`
+  ({forward}`TauCeti.Floer.IsSmoothBasedCap.loopwiseTrans`), whose raw cap is the product of the raw
+  caps of $`u_1` and $`u_2` in the H-space $`\Omega M x`, conjugated by
+  {name}`Path.collaredTransHom`
   ({forward}`TauCeti.Floer.IsSmoothBasedCap.homotopyClass_loopwiseTrans`), and whose integral is the
   sum of theirs ({forward}`TauCeti.Floer.IsSmoothBasedHomotopy.rectangleIntegral_loopwiseTrans`). So
   raw caps placed side by side along the reparametrization class add their areas
   ({forward}`TauCeti.Floer.RawCap.area_pantsGlue_inv_collaredTransHom`), and gluing raw caps $`D_1`,
   $`D_2` to the pair of pants with {name}`TauCeti.Floer.RawCap.pantsGlue` adds the integral of
   $`\varphi` over $`w` to the sum of their areas,
-  `area (pantsGlue P D₁ D₂) = ∫ w^* φ + area D₁ + area D₂`
+  $`\operatorname{area}(\operatorname{pantsGlue}(P, D_1, D_2)) = \int w^* \varphi + \operatorname{area}(D_1) + \operatorname{area}(D_2)`
   ({forward}`TauCeti.Floer.RawCap.area_pantsGlue`). For a smooth based pair of pants, this is the
-  form the area term `∫ w^* ω` takes in terms of the areas of caps of its three ends.
+  form the area term $`\int w^* \omega` takes in terms of the areas of caps of its three ends.
 * *The reflected cap.* The raw cap of the reflected smooth cap $`(s, t) \mapsto u (s, -t)` of the
   reversed loop is the reflected raw cap
   ({forward}`TauCeti.Floer.IsSmoothBasedCap.homotopyClass_comp_prodMap_neg`), and reflection negates
   the area of raw caps ({forward}`TauCeti.Floer.RawCap.area_reflect`), since it reverses the
   orientation of the disc.
-* *The area of a cap class.* Let $`\omega` and $`c` be homomorphisms on `H₂(M; ℤ)` defining the
-  period group `Γ = SphericalPeriodGroup ω c`, and suppose that $`\omega` of the Hurewicz class of
-  every sphere $`a` is $`\int_a \sigma`, for a closed $`C^1` real two-form $`\sigma`. Then the area
-  of raw caps descends to the cap classes `TauCeti.Floer.SphericalCapClass ω c γ`
+* *The area of a cap class.* Let $`\omega` and $`c` be homomorphisms on $`H_2(M; \mathbb{Z})`
+  defining the period group $`\Gamma = \operatorname{SphericalPeriodGroup}(\omega, c)`, and suppose
+  that $`\omega` of the Hurewicz class of every sphere $`a` is $`\int_a \sigma`, for a closed $`C^1`
+  real two-form $`\sigma`. Then the area of raw caps descends to the cap classes
+  $`\operatorname{SphericalCapClass}(\omega, c, \gamma)`
   ({forward}`TauCeti.Floer.SphericalCapClass.area`). Recapping by $`B \in \Gamma` adds the area of
   $`B` ({forward}`TauCeti.Floer.SphericalCapClass.area_vadd`), and gluing a smooth cylinder or a
   smooth pair of pants to cap classes adds its integral
@@ -118,19 +129,19 @@ The recapping law is the hypothesis of {name}`TauCeti.Floer.CapClass.lift`, with
 homomorphism {name}`TauCeti.sphereIntegralHom` on the group $`\pi_2(M, x)` of spheres. The area is
 measured with the cap oriented from $`\gamma` to its centre, as for {name}`TauCeti.capArea`; the
 capped action {name}`TauCeti.cappedLoopAction` uses the disc oriented from its centre to $`\gamma`,
-so for a smooth based cap `hu : IsSmoothBasedCap I γ u` its area term is
-`-RawCap.area φ ⟨u, hu⟩ hu.homotopyClass`
+so for a smooth based cap $`hu : \operatorname{IsSmoothBasedCap}(I, \gamma, u)` its area term is
+$`-\operatorname{RawCap.area}(\varphi, \langle u, hu \rangle, hu.\operatorname{homotopyClass})`
 ({forward}`TauCeti.Floer.IsSmoothBasedCap.cappedLoopAction_comp_prodMap_one_sub`).
 
 ## Main definitions
 
-* `TauCeti.Floer.IsSmoothBasedCap I γ u`: $`u` is a smooth based cap of $`\gamma`.
-* `TauCeti.Floer.IsSmoothBasedHomotopy I γ₁ γ₂ w`: $`w` is a smooth based homotopy of loops from
-  $`\gamma_1` to $`\gamma_2`.
+* $`\operatorname{IsSmoothBasedCap}(I, \gamma, u)`: $`u` is a smooth based cap of $`\gamma`.
+* $`\operatorname{IsSmoothBasedHomotopy}(I, \gamma_1, \gamma_2, w)`: $`w` is a smooth based homotopy
+  of loops from $`\gamma_1` to $`\gamma_2`.
 * {forward}`TauCeti.Floer.IsSmoothBasedHomotopy.homotopyClass`: its class in the fundamental
   groupoid of the loop space; for a smooth based cap, its raw cap.
-* `TauCeti.Floer.RawCap.area φ h D`: the integral of $`\varphi` over a raw cap $`D` of a loop with a
-  smooth based cap ($`h`).
+* {forward}`TauCeti.Floer.RawCap.area` $`(\varphi, h, D)`: the integral of $`\varphi` over a raw
+  cap $`D` of a loop with a smooth based cap ($`h`).
 * {forward}`TauCeti.Floer.SphericalCapClass.area`: the area of a loop with a cap class.
 
 ## Main results
@@ -255,7 +266,7 @@ theorem toPath_apply (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w) (s t : unitInt
 
 /-- The homotopy class of a smooth based homotopy: the class of its path in the loop space, a
 morphism from {lean}`γ₁` to {lean}`γ₂` in the fundamental groupoid of {lean}`Ω M x`. It glues to raw
-caps of {lean}`γ₂` to give raw caps `hw.homotopyClass ≫ D` of {lean}`γ₁`. -/
+caps of {lean}`γ₂` to give raw caps {lean}`hw.homotopyClass` followed by $`D` of {lean}`γ₁`. -/
 def homotopyClass (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w) :
     (⟨γ₁⟩ : FundamentalGroupoid (Ω M x)) ⟶ ⟨γ₂⟩ :=
   Path.Homotopic.Quotient.mk hw.toPath
@@ -431,8 +442,8 @@ theorem comp_prodMap_neg (hu : IsSmoothBasedCap I γ u) :
   simpa only [Path.refl_symm] using IsSmoothBasedHomotopy.comp_prodMap_neg hu
 
 /-- *The collared cap.* For a smooth based cap {lean}`u` of {lean}`γ`, the map
-`(s, t) ↦ u (collaredSmoothTransition s, t)`, which rests at {lean}`γ` for $`s \le 1/4` and at the
-centre for $`s \ge 3/4`, is a smooth based cap of {lean}`γ`
+{lean}`fun (s, t) ↦ u (collaredSmoothTransition s, t)`, which rests at {lean}`γ` for $`s \le 1/4`
+and at the centre for $`s \ge 3/4`, is a smooth based cap of {lean}`γ`
 ({name}`TauCeti.collaredSmoothTransition`). -/
 theorem comp_prodMap_collaredSmoothTransition (hu : IsSmoothBasedCap I γ u) :
     IsSmoothBasedCap I γ (u ∘ Prod.map collaredSmoothTransition id) where
@@ -771,10 +782,11 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [Compac
 
 /-- The *area* of a raw cap {lean}`D` of a loop {lean}`γ` with a smooth based cap $`u_0`, for a
 two-form {lean}`φ`: the integral of {lean}`φ` over $`u_0` plus its integral over the sphere
-`D -ᵥ u₀.homotopyClass` by which {lean}`D` differs from the raw cap of $`u_0`. It is defined only
-for loops that have a smooth based cap. For a closed $`C^1` form it is the integral over the raw cap
-of any smooth based cap ({forward}`TauCeti.Floer.RawCap.area_homotopyClass`), so it does not depend
-on $`u_0`. The cap is oriented from {lean}`γ` to its centre. -/
+$`D \mathbin{-_{\mathrm{v}}} \operatorname{homotopyClass}(u_0)` by which {lean}`D` differs from the
+raw cap of $`u_0`. It is defined only for loops that have a smooth based cap. For a closed $`C^1`
+form it is the integral over the raw cap of any smooth based cap
+({forward}`TauCeti.Floer.RawCap.area_homotopyClass`), so it does not depend on $`u_0`. The cap is
+oriented from {lean}`γ` to its centre. -/
 def RawCap.area (φ : RoughForm I M F 2) (h : ∃ u, IsSmoothBasedCap I γ u) (D : RawCap γ) : F :=
   rectangleIntegral φ h.choose (0, 0) (1, 1) +
     sphereIntegral φ x (D -ᵥ h.choose_spec.homotopyClass).toMul
@@ -928,11 +940,11 @@ theorem RawCap.area_pantsGlue_inv_collaredTransHom (hφ : IsSmoothForm I 1 φ)
 {lean}`γ₀` to the collared concatenation of {lean}`γ₁` and {lean}`γ₂`: a smooth pair of pants with
 output {lean}`γ₀` and inputs {lean}`γ₁`, {lean}`γ₂`, whose seam $`t = 0` stays at the base point.
 Its class as a pair of pants $`\gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` is
-`w.homotopyClass ≫ inv (Path.collaredTransHom γ₁ γ₂)`. If {lean}`γ₀`, {lean}`γ₁` and {lean}`γ₂` have
-smooth based caps, then gluing raw caps {lean}`D₁` of {lean}`γ₁` and {lean}`D₂` of {lean}`γ₂` to
-this pair of pants gives a raw cap of {lean}`γ₀` whose area, for a closed $`C^1` two-form, is the
-integral of the form over {lean}`w` plus the areas of {lean}`D₁` and {lean}`D₂`. The first cap
-({lean}`h₀`) exists whenever the other two do. -/
+$`\operatorname{homotopyClass}(w) \gg \operatorname{collaredTransHom}(\gamma_1, \gamma_2)^{-1}`. If
+{lean}`γ₀`, {lean}`γ₁` and {lean}`γ₂` have smooth based caps, then gluing raw caps {lean}`D₁` of
+{lean}`γ₁` and {lean}`D₂` of {lean}`γ₂` to this pair of pants gives a raw cap of {lean}`γ₀` whose
+area, for a closed $`C^1` two-form, is the integral of the form over {lean}`w` plus the areas of
+{lean}`D₁` and {lean}`D₂`. The first cap ({lean}`h₀`) exists whenever the other two do. -/
 theorem RawCap.area_pantsGlue (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0)
     {γ₀ γ₁ γ₂ : Ω M x} {w : ℝ × ℝ → M} (hw : IsSmoothBasedHomotopy I γ₀ (γ₁.collaredTrans γ₂) w)
     (h₀ : ∃ u, IsSmoothBasedCap I γ₀ u) (h₁ : ∃ u, IsSmoothBasedCap I γ₁ u)
@@ -967,10 +979,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
     (TopCat.of M) →+ ℤ}
 
 /-- The *area* of a loop {lean}`γ` with a cap class, for a closed $`C^1` two-form {lean}`σ` and a
-homomorphism {lean}`ω` on `H₂(M; ℤ)` that agrees with the integral of {lean}`σ` on the Hurewicz
-classes of spheres ({lean}`hω`): the area {name}`TauCeti.Floer.RawCap.area` of any raw cap in the
-class. It is well defined because raw caps in the same class differ by a sphere whose Hurewicz class
-has zero {lean}`ω`, hence zero integral. The cap is oriented from {lean}`γ` to its centre. -/
+homomorphism {lean}`ω` on $`H_2(M; \mathbb{Z})` that agrees with the integral of {lean}`σ` on the
+Hurewicz classes of spheres ({lean}`hω`): the area {name}`TauCeti.Floer.RawCap.area` of any raw cap
+in the class. It is well defined because raw caps in the same class differ by a sphere whose
+Hurewicz class has zero {lean}`ω`, hence zero integral. The cap is oriented from {lean}`γ` to its
+centre. -/
 def area (hσ : IsSmoothForm I 1 σ) (hdσ : mextDeriv σ = 0)
     (hω : ∀ a, ω (hurewiczIntHom M x 1 a) = sphereIntegralHom x hσ hdσ a)
     (h : ∃ u, IsSmoothBasedCap I γ u) : SphericalCapClass ω c γ → ℝ :=

@@ -8,57 +8,68 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Adjoint
 import TauCeti.Analysis.Complex.ThricePuncturedSphere.MovingEnds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-gluing a Floer cylinder at the ends of the associativity family
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. The input end `i` is the end `0` of the pair of pants moved by the affine map
-`w ↦ c_i + a_i w`, read in the chart `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))`, and the output end
-is the end `∞` itself, read in the positive end chart `φ'_∞`. A Floer cylinder breaking off one of
-these ends is pre-glued there by `TauCeti.Floer.preglueAffineEnd` (in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine`), which at the output end is
-the pre-glued pair of pants `TauCeti.Floer.preglueEnd inf`. This file supplies the two estimates
-that the gluing of these broken configurations starts from, at every end of the family.
+The associativity family
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)`
+({name}`TauCeti.Floer.associativityPerturbation`) lives on spheres with three input ends at the
+moving punctures $`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. The input end $`i` is the end $`0` of the
+pair of pants moved by the affine map $`w \mapsto c_i + a_i w`, read in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c_i + a_i \varphi_0(z))`, and the output end is the
+end $`\infty` itself, read in the positive end chart $`\varphi'_{\infty}`. A Floer cylinder breaking
+off one of these ends is pre-glued there by {name}`TauCeti.Floer.preglueAffineEnd` (in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine`), which at the output
+end is the pre-glued pair of pants $`\operatorname{preglueEnd}(\infty)`. This file supplies the two
+estimates that the gluing of these broken configurations starts from, at every end of the family.
 
-* **The end data.** The estimates at a moved end take the end data in angular form. For `L > 2`
-  and every `τ`, beyond the height `2` of the input end `i` the datum
-  `w ↦ K_τ(c_i + a_i w) ∘ (a_i ·)` is `H_i(t)` times the angular form of the end `0`
-  (`TauCeti.Floer.associativityPerturbation_add_mul_comp_mul_eq_smul_endAngularForm`), and beyond
-  the height `2` of the output end `K_τ` is `Hout(t)` times the angular form of the end `∞`
-  (`TauCeti.Floer.associativityPerturbation_zero_add_one_mul_comp_mul_eq_smul_endAngularForm_inf`).
-* **The pre-gluing error is exponentially small.** When a solution `u` of the Floer equation of
-  `K_τ` converges to an orbit `x` in `C¹` at an exponential rate on an end, and a Floer cylinder
-  `v` of the end data converges to `x` as `s → -∞`, the Floer operator of the pre-glued map, read
-  in the chart of the end, is at most `C' e^{-κR}` for large `R`
-  (`exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_associativity` at an input
-  end, `exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_associativity` at the output
-  end, in the namespace `TauCeti.SymplecticForm`).
-* **The far-end estimate of the formal adjoint.** If moreover the formal adjoint of the
-  linearized operator along `v` satisfies an injectivity estimate with constant `Cv`, then for
-  `L > 4` and every large `R` the formal adjoint `D^*_{w_R}` of the linearized operator of `K_τ`
-  along the pre-glued map `w_R` satisfies the injectivity estimate with constant `64 π² Cv` on
-  covector fields supported in the part `s > R / 2` of the end, with weight `|z - c_i|²` at the
-  input end `i` and `|z|²` at the output end. These are, in the same namespace,
-  `eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd`
-  and `eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd`.
-  The constant does not depend on `R`; the bound `L > 4` is the one under which `K_τ` is smooth
-  off the input punctures.
+* *The end data.* The estimates at a moved end take the end data in angular form. For $`L > 2` and
+  every $`\tau`, beyond the height $`2` of the input end $`i` the datum
+  $`w \mapsto K_{\tau}(c_i + a_i w) \circ (a_i \cdot)` is $`H_i(t)` times the angular form of the
+  end $`0`
+  ({name}`TauCeti.Floer.associativityPerturbation_add_mul_comp_mul_eq_smul_endAngularForm`), and
+  beyond the height $`2` of the output end $`K_{\tau}` is $`\mathrm{Hout}(t)` times the angular form
+  of the end $`\infty`
+  ({name}`TauCeti.Floer.associativityPerturbation_zero_add_one_mul_comp_mul_eq_smul_endAngularForm_inf`).
+* *The pre-gluing error is exponentially small.* When a solution $`u` of the Floer equation of
+  $`K_{\tau}` converges to an orbit $`x` in $`C^1` at an exponential rate on an end, and a Floer
+  cylinder $`v` of the end data converges to $`x` as $`s \to -\infty`, the Floer operator of the
+  pre-glued map, read in the chart of the end, is at most $`C' e^{-\kappa R}` for large $`R`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_associativity)}`exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_associativity`
+  at an input end,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_associativity)}`exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_associativity`
+  at the output end, in the namespace {name}`TauCeti.SymplecticForm`).
+* *The far-end estimate of the formal adjoint.* If moreover the formal adjoint of the linearized
+  operator along $`v` satisfies an injectivity estimate with constant $`C_v`, then for $`L > 4` and
+  every large $`R` the formal adjoint $`D^*_{w_R}` of the linearized operator of $`K_{\tau}` along
+  the pre-glued map $`w_R` satisfies the injectivity estimate with constant $`64 \pi^2 C_v` on
+  covector fields supported in the part $`s > R / 2` of the end, with weight $`|z - c_i|^2` at the
+  input end $`i` and $`|z|^2` at the output end. These are, in the same namespace,
+  {forward (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd`
+  and
+  {forward (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd`.
+  The constant does not depend on $`R`; the bound $`L > 4` is the one under which $`K_{\tau}` is
+  smooth off the input punctures.
 
-These are the cases of the end `0` moved by `w ↦ c_i + a_i w` and of the end `∞` of the estimates
-at a moved end, in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Adjoint`. The target is a symplectic
-vector space. The estimate of the formal adjoint on the rest of the sphere, where `w_R` is `u`,
-its patching with the far-end estimate, and the Newton iteration are not treated here.
+These are the cases of the end $`0` moved by $`w \mapsto c_i + a_i w` and of the end $`\infty` of
+the estimates at a moved end, in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine` and
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Adjoint`. The target is a
+symplectic vector space. The estimate of the formal adjoint on the rest of the sphere, where $`w_R`
+is $`u`, its patching with the far-end estimate, and the Newton iteration are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction, its error estimate and the uniformly bounded right inverses of
   glued Cauchy–Riemann operators.
 -/
@@ -78,15 +89,17 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
-/-- **The pre-gluing error at an input end of the associativity family.** Let `L > 2`, let `ψ_i`
-be the chart `realChart (z ↦ c_i + a_i φ₀(z))` of the input end `i` of the configuration at `τ`,
-and let `H_i` be a one-periodic `C²` Hamiltonian. Let `u` solve the Floer equation of the
-associativity family `TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at the points
-`ψ_i(ζ)` beyond the height `2`, for an almost complex structure which is `J_i(t)` there, with `J_i`
-continuous. Let `x` be a one-periodic orbit of `H_i`, and `v` a Floer cylinder for `J_i`, `H_i`,
-of period one in `t`. If `u ∘ ψ_i` converges to `x` in `C¹` at the exponential rate `κ > 0` as
-`s → ∞`, and `v` as `s → -∞`, then for every large `R` the Floer operator of the map pre-glued at
-the input end, read in `ψ_i`, is at most `C' e^{-κR}` on `(2, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error at an input end of the associativity family.* Let $`L > 2`, let $`\psi_i`
+be the chart $`\operatorname{realChart}(z \mapsto c_i + a_i \varphi_0(z))` of the input end
+{lean}`i` of the configuration at {lean}`τ`, and let $`H_i` be a one-periodic $`C^2` Hamiltonian.
+Let {lean}`u` solve the Floer equation of the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at the points $`\psi_i(\zeta)`
+beyond the height $`2`, for an almost complex structure which is $`J_i(t)` there, with $`J_i`
+continuous. Let {lean}`x` be a one-periodic orbit of $`H_i`, and {lean}`v` a Floer cylinder for
+$`J_i`, $`H_i`, of period one in $`t`. If $`u \circ \psi_i` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, then for every
+large $`R` the Floer operator of the map pre-glued at the input end, read in $`\psi_i`, is at most
+$`C' e^{-\kappa R}` on $`(2, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) {i : Fin 3} (hH : Periodic (H i) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H i))) {x : ℝ → V} {u v : ℝ × ℝ → V}
@@ -156,16 +169,17 @@ theorem exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_associa
     (by simpa only [hHe] using hvF)
   simpa only [hHe, realChart_add_mul_comp_positiveEndChart_zero] using h
 
-/-- **The pre-gluing error at the output end of the associativity family.** Let `L > 2` and let
-`Hout` be a one-periodic `C²` Hamiltonian, whose end Hamiltonian in the positive end chart `φ'_∞`
-is `H'(t, y) = -Hout(-t, y)`. Let `u` solve the Floer equation of the associativity family
-`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at the points `φ'_∞(ζ)` beyond the height
-`2`, for an almost complex structure which is `J_∞(t)` there, with `J_∞` continuous. Let `x` be a
-one-periodic orbit of `H'`, and `v` a Floer cylinder for `J_∞`, `H'`, of period one in `t`. If
-`u ∘ φ'_∞` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as
-`s → -∞`, then for every large `R` the Floer operator of the pre-glued pair of pants
-`TauCeti.Floer.preglueEnd inf x u v R`, read in `φ'_∞`, is at most `C' e^{-κR}` on
-`(2, ∞) × [0, 1]`. -/
+/-- *The pre-gluing error at the output end of the associativity family.* Let $`L > 2` and let
+{lean}`Hout` be a one-periodic $`C^2` Hamiltonian, whose end Hamiltonian in the positive end chart
+$`\varphi'_{\infty}` is $`H'(t, y) = -\mathrm{Hout}(-t, y)`. Let {lean}`u` solve the Floer equation
+of the associativity family {lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at the
+points $`\varphi'_{\infty}(\zeta)` beyond the height $`2`, for an almost complex structure which is
+$`J_{\infty}(t)` there, with $`J_{\infty}` continuous. Let {lean}`x` be a one-periodic orbit of
+$`H'`, and {lean}`v` a Floer cylinder for $`J_{\infty}`, $`H'`, of period one in $`t`. If
+$`u \circ \varphi'_{\infty}` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0`
+as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, then for every large $`R` the Floer operator
+of the pre-glued pair of pants {lean}`TauCeti.Floer.preglueEnd inf x u v` at $`R`, read in
+$`\varphi'_{\infty}`, is at most $`C' e^{-\kappa R}` on $`(2, \infty) \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_associativity
     (ω : SymplecticForm V) (hL : 2 < L) (τ : ℝ) (hHout : Periodic Hout 1)
     (hHouts : ContDiff ℝ 2 (uncurry Hout)) {x : ℝ → V} {u v : ℝ × ℝ → V}
@@ -219,25 +233,28 @@ theorem exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_associativity
   simpa only [hHe, preglueAffineEnd_zero_one, comp_def, realChart_zero_add_one_mul]
     using h
 
-/-- **The far-end estimate of the formal adjoint at an input end of the associativity family.**
-Let `L > 4`, let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period one, and let
-`ψ_i` be the chart `realChart (z ↦ c_i + a_i φ₀(z))` of the input end `i` of the configuration at
-`τ`. Let `J(z, y)` be structures which are `J_e(t)` at the points `ψ_i(ζ)` beyond the height `2`,
-for a `C²` family `J_e`, with `J` `C¹` there. Let `x` be a one-periodic orbit of `H_i`, let `u` be
-`C²` and solve the Floer equation of the associativity family
-`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at those points, and let `v` be a `C²`
-Floer cylinder for `J_e(t)` and `H_i(t) dt`, of period one in `t`. Suppose that `u ∘ ψ_i`
-converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
-the formal adjoint `D^*_v` satisfies the injectivity estimate
-`‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector fields of period one in `t` vanishing
-outside a strip. Then for every large gluing parameter `R`, every `C²` covector field `η` with
-compact support in the part `s > R / 2` of the input end satisfies
+/-- *The far-end estimate of the formal adjoint at an input end of the associativity family.* Let
+$`L > 4`, let the Hamiltonians {lean}`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2`
+of period one, and let $`\psi_i` be the chart
+$`\operatorname{realChart}(z \mapsto c_i + a_i \varphi_0(z))` of the input end {lean}`i` of the
+configuration at {lean}`τ`. Let $`J(z, y)` be structures which are $`J_e(t)` at the points
+$`\psi_i(\zeta)` beyond the height $`2`, for a $`C^2` family $`J_e`, with {lean}`J` $`C^1` there.
+Let {lean}`x` be a one-periodic orbit of $`H_i`, let {lean}`u` be $`C^2` and solve the Floer
+equation of the associativity family {lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ`
+at those points, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H_i(t) dt`, of
+period one in $`t`. Suppose that $`u \circ \psi_i` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the
+formal adjoint $`D^*_v` satisfies the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on $`C^2` covector fields of period one in
+$`t` vanishing outside a strip. Then for every large gluing parameter $`R`, every $`C^2` covector
+field $`\eta` with compact support in the part $`s > R / 2` of the input end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z - c_i|² ‖D^*_{w_R} η (z)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 64 \pi^2 C_v \int |z - c_i|^2 \|D^*_{w_R} \eta(z)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of the family along the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at the input end, where `η'` is `η` read in
-`ψ_i` as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`). -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of the family along the map
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at the input end, where
+$`\eta'` is $`\eta` read in $`\psi_i` as a $`(0, 1)`-form ({name}`TauCeti.Floer.covectorPullback`).
+-/
 theorem
 eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
@@ -349,25 +366,28 @@ eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_p
   simpa only [realChart_add_mul_comp_positiveEndChart_zero, endCenter_zero, mul_zero, add_zero]
     using h
 
-/-- **The far-end estimate of the formal adjoint at the output end of the associativity family.**
-Let `L > 4` and let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period one;
-the end Hamiltonian of the output end in its positive end chart `φ'_∞` is
-`H'(t, y) = -Hout(-t, y)`. Let `J(z, y)` be structures which are `J_e(t)` at the points `φ'_∞(ζ)`
-beyond the height `2`, for a `C²` family `J_e`, with `J` `C¹` there. Let `x` be a one-periodic orbit
-of `H'`, let `u` be `C²` and solve the Floer equation of the associativity family
-`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at those points, and let `v` be a `C²`
-Floer cylinder for `J_e(t)` and `H'(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_∞`
-converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
-the formal adjoint `D^*_v` satisfies the injectivity estimate
-`‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector fields of period one in `t` vanishing
-outside a strip. Then for every large gluing parameter `R`, every `C²` covector field `η` with
-compact support in the part `s > R / 2` of the output end satisfies
+/-- *The far-end estimate of the formal adjoint at the output end of the associativity family.* Let
+$`L > 4` and let the Hamiltonians {lean}`H` (at each $`i`), {lean}`Hout`, {lean}`G` and {lean}`G'`
+be jointly $`C^2` of period one; the end Hamiltonian of the output end in its positive end chart
+$`\varphi'_{\infty}` is $`H'(t, y) = -\mathrm{Hout}(-t, y)`. Let $`J(z, y)` be structures which are
+$`J_e(t)` at the points $`\varphi'_{\infty}(\zeta)` beyond the height $`2`, for a $`C^2` family
+$`J_e`, with {lean}`J` $`C^1` there. Let {lean}`x` be a one-periodic orbit of $`H'`, let {lean}`u`
+be $`C^2` and solve the Floer equation of the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at those points, and let {lean}`v`
+be a $`C^2` Floer cylinder for $`J_e(t)` and $`H'(t)\,dt`, of period one in $`t`. Suppose that
+$`u \circ \varphi'_{\infty}` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0`
+as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the formal adjoint $`D^*_v`
+satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on $`C^2`
+covector fields of period one in $`t` vanishing outside a strip. Then for every large gluing
+parameter $`R`, every $`C^2` covector field $`\eta` with compact support in the part $`s > R / 2` of
+the output end satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ |z|² ‖D^*_{w_R} η (z)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 64 \pi^2 C_v \int |z|^2 \|D^*_{w_R} \eta(z)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of the family along the
-pre-glued pair of pants `w_R = TauCeti.Floer.preglueEnd inf x u v R`, where `η'` is `η` read in
-`φ'_∞` as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`). -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of the family along the
+pre-glued pair of pants $`w_R` = {lean}`TauCeti.Floer.preglueEnd inf x u v` at $`R`, where $`\eta'`
+is $`\eta` read in $`\varphi'_{\infty}` as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`). -/
 theorem eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

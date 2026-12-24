@@ -27,24 +27,26 @@ $`1`-periodic in the angular coordinate, whose loops converge to periodic orbits
 
 * *Discs.* A free homotopy of loops $`F` from the constant loop at a point $`y` to a loop $`\gamma`
   sweeps out a disc bounding $`\gamma` with centre $`y`, whose cap class is
-  `TauCeti.Floer.SphericalCapClass.ofDisc F`
+  {name}`TauCeti.Floer.SphericalCapClass.ofDisc` applied to $`F`
   (in {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Transport`).
 * *PSS planes.* Let $`v` be a continuous map of the plane
   $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`, read on the cylindrical end of a PSS plane $`p`
   through the end lift {name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`: its loop at height $`s` is
-  `t ↦ v(φ(εs + it))`, $`t \in [0, 1]`, with $`\varepsilon` the sign of the end
-  ({name}`TauCeti.Floer.PSSPlane.endLoops`, in
+  $`t \mapsto v(\varphi(\varepsilon s + it))`, $`t \in [0, 1]`, with $`\varepsilon` the sign of the
+  end ({name}`TauCeti.Floer.PSSPlane.endLoops`, in
   {module}`TauCeti.Geometry.Symplectic.Floer.Plane.End.Loops`). As $`s \to -\infty` these loops
-  shrink to the constant loop at the pole `v 0`
+  shrink to the constant loop at the pole $`v(0)`
   ({name}`TauCeti.Floer.PSSPlane.tendsto_endLoops_atBot`). If they converge to a loop $`\gamma` as
   $`s \to \infty`, as the loops of a finite-energy PSS plane converge to its asymptotic orbit, they
   sweep out a disc bounding $`\gamma`, whose cap class is the cap class of the plane
   ({forward}`TauCeti.Floer.PSSPlane.capClassOfTendsto`, and
   {forward}`TauCeti.Floer.PSSPlane.orbitCapClassOfTendsto` for an orbit). These take the convergence
   of the loops in $`C(I, M)`; the same cap classes under joint convergence of the end loops are
-  `TauCeti.Floer.PSSPlane.capClass` and `TauCeti.Floer.PSSPlane.orbitCapClass` (in
-  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Plane`). A constant plane has the trivial
-  cap class ({forward}`TauCeti.Floer.PSSPlane.capClassOfTendsto_const`).
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Plane")}`TauCeti.Floer.PSSPlane.capClass`
+  and
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Plane")}`TauCeti.Floer.PSSPlane.orbitCapClass`
+  (in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Plane`). A constant plane has the
+  trivial cap class ({forward}`TauCeti.Floer.PSSPlane.capClassOfTendsto_const`).
 * *Cylinders.* The loops $`t \mapsto u(s, t)` of a continuous map $`u` of
   $`\mathbb{R} \times \mathbb{R}` with $`u(s, 0) = u(s, 1)` which converge to loops $`\gamma_0` as
   $`s \to -\infty` and $`\gamma_1` as $`s \to \infty` sweep out a free homotopy of loops from
@@ -161,7 +163,7 @@ variable (ω c) in
 of a contractible periodic orbit {lean}`x`, the cap class of the plane
 ({name}`TauCeti.Floer.PSSPlane.capClassOfTendsto`) is a cap class of {lean}`x`, with the orientation
 of discs. A plane counted at {lean}`x` relative to a reference cap class $`r` is counted in the
-class `r -ᵥ p.orbitCapClassOfTendsto ω c v hv x hx`. -/
+class {lean}`fun r => r -ᵥ p.orbitCapClassOfTendsto ω c v hv x hx`. -/
 def orbitCapClassOfTendsto (p : PSSPlane) (v : ℝ × ℝ → M) (hv : Continuous v)
     (x : contractiblePeriodicSolutions X 1)
     (hx : Tendsto (p.endLoops v hv) atTop (𝓝 (orbitLoop x).toContinuousMap)) :

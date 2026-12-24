@@ -3893,3 +3893,5 @@
 2026-12-24 19:07:08 chunk 151: 500 files from TauCeti/Geometry/RealAlgebraic/SignDetermination/Moments.lean to TauCeti/Geometry/Symplectic/Coadjoint/Map.lean
 2026-12-24 19:30:15 chunk 151 done in 1387s: 500 files, chunk cost $18.36, escalated 38, errors 0; total 43051 files, $2726.01
 2026-12-24 19:30:17 chunk 152: 500 files from TauCeti/Geometry/Symplectic/Coadjoint/Nil.lean to TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Surjective.lean
+2026-12-24 20:17:02 chunk 152 done in 2805s: 500 files, chunk cost $46.03, escalated 73, errors 0; total 43551 files, $2772.04
+2026-12-24 20:17:04 chunk 153: 500 files from TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Surjectivity.lean to TauCeti/Geometry/Symplectic/Floer/Plane/Pregluing/APriori.lean

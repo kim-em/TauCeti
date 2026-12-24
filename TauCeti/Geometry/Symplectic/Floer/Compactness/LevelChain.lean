@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Symplectic.Floer.Manifold
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Floer solutions and chains of levels
@@ -16,26 +19,27 @@ import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 Gromov–Floer compactness describes the limit of a sequence of Floer solutions of bounded energy as
 a configuration of pieces: on each domain, a Floer solution off finitely many bubbling points, and
 along each cylindrical end or neck, a chain of Floer cylinders breaking off at heights drifting
-apart. This file names the two kinds of pieces, in a manifold `M` whose points are measured through
-a map `e : M → F` into a uniform space, such as a Whitney embedding into a normed space.
+apart. This file names the two kinds of pieces, in a manifold $`M` whose points are measured through
+a map $`e : M \to F` into a uniform space, such as a Whitney embedding into a normed space.
 
-* **A limit on an open set** (`TauCeti.SmoothTwoForm.IsFloerLimitOn`). The maps `wₙ` converge on
-  `U` to a `C¹` solution `v` of the Floer equation of the datum `K = K_s ds + K_t dt` and the
-  structures `J(z)`, locally uniformly after applying `e` and pointwise in `M`, and the energy
-  density of `v` is integrable over `U`.
-* **A chain of levels** (`TauCeti.SmoothTwoForm.IsLevelChain`). Read along an end, at heights
-  `σ i n`, the maps `wₙ` converge to Floer cylinders of a cylindrical datum `H(t) dt` and
-  structures `J_t`, the levels, joined at loops `γ 0, …, γ m`. The heights drift apart and escape
-  along the end, and the energy concentrates at every height.
+* *A limit on an open set* ({forward}`TauCeti.SmoothTwoForm.IsFloerLimitOn`). The maps $`w_n`
+  converge on $`U` to a $`C^1` solution $`v` of the Floer equation of the datum
+  $`K = K_s ds + K_t dt` and the structures $`J(z)`, locally uniformly after applying $`e` and
+  pointwise in $`M`, and the energy density of $`v` is integrable over $`U`.
+* *A chain of levels* ({forward}`TauCeti.SmoothTwoForm.IsLevelChain`). Read along an end, at heights
+  $`\sigma i n`, the maps $`w_n` converge to Floer cylinders of a cylindrical datum $`H(t)\, dt` and
+  structures $`J_t`, the levels, joined at loops $`\gamma 0, \ldots, \gamma m`. The heights drift
+  apart and escape along the end, and the energy concentrates at every height.
 
 The compactness theorem for plumbed four-punctured spheres at the long-neck end
-(`exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.BrokenLimit`) states its limit
-configuration through these two predicates. Both persist along every reindexing tending to
-infinity, in particular along every subsequence
-(`TauCeti.SmoothTwoForm.IsFloerLimitOn.comp_tendsto`,
-`TauCeti.SmoothTwoForm.IsLevelChain.comp_tendsto`), which is how the pieces found along successive
-subsequences are assembled into one limit configuration.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.BrokenLimit")}`TauCeti.SmoothTwoForm.exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck`,
+in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.BrokenLimit`)
+states its limit configuration through these two predicates. Both persist along every reindexing
+tending to infinity, in particular along every subsequence
+({forward}`TauCeti.SmoothTwoForm.IsFloerLimitOn.comp_tendsto`,
+{forward}`TauCeti.SmoothTwoForm.IsLevelChain.comp_tendsto`), which is how the pieces found along
+successive subsequences are assembled into one limit configuration.
 -/
 
 public section
@@ -49,27 +53,27 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   [UniformSpace F]
 
-/-- **A limit of Floer solutions on an open set.** The maps `wₙ` converge on `U` to `v`, a `C¹`
-solution there of the Floer equation of the datum `K = K_s ds + K_t dt` and the structures
-`J(z)`: locally uniformly after applying `e : M → F`, and pointwise in `M`. The energy density of
-`v` is integrable over `U`. -/
+/-- *A limit of Floer solutions on an open set.* The maps $`w_n` converge on {lean}`U` to {lean}`v`,
+a $`C^1` solution there of the Floer equation of the datum $`K = K_s ds + K_t dt` and the structures
+$`J(z)`: locally uniformly after applying $`e : M \to F`, and pointwise in {lean}`M`. The energy
+density of {lean}`v` is integrable over {lean}`U`. -/
 structure IsFloerLimitOn (ω : SmoothTwoForm I M) (Ks Kt : ℝ × ℝ → M → ℝ)
     (J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)) (e : M → F)
     (w : ℕ → ℝ × ℝ → M) (U : Set (ℝ × ℝ)) (v : ℝ × ℝ → M) : Prop where
-  /-- The limit is `C¹` on `U`. -/
+  /-- The limit is $`C^1` on {lean}`U`. -/
   contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 v U
-  /-- The maps converge to the limit locally uniformly on `U` after applying `e`. -/
+  /-- The maps converge to the limit locally uniformly on {lean}`U` after applying {lean}`e`. -/
   tendstoLocallyUniformlyOn : TendstoLocallyUniformlyOn (fun n ↦ e ∘ w n) (e ∘ v) atTop U
-  /-- The maps converge to the limit pointwise on `U`. -/
+  /-- The maps converge to the limit pointwise on {lean}`U`. -/
   tendsto : ∀ y ∈ U, Tendsto (fun n ↦ w n y) atTop (𝓝 (v y))
-  /-- The limit solves the Floer equation on `U`. -/
+  /-- The limit solves the Floer equation on {lean}`U`. -/
   isComplexLinearMap : ∀ y ∈ U, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
     (J y (v y)) (ω.perturbedMFDeriv Ks Kt v y).toLinearMap
-  /-- The energy density of the limit is integrable over `U`. -/
+  /-- The energy density of the limit is integrable over {lean}`U`. -/
   integrableOn : IntegrableOn (ω.floerEnergyDensity Ks Kt v) U
 
-/-- A limit along a sequence is a limit along every reindexing `ψ` tending to infinity, such as a
-subsequence. -/
+/-- A limit along a sequence is a limit along every reindexing {lean}`ψ` tending to infinity, such
+as a subsequence. -/
 theorem IsFloerLimitOn.comp_tendsto {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ}
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
     {w : ℕ → ℝ × ℝ → M} {U : Set (ℝ × ℝ)} {v : ℝ × ℝ → M} (h : IsFloerLimitOn ω Ks Kt J e w U v)
@@ -80,21 +84,26 @@ theorem IsFloerLimitOn.comp_tendsto {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ
   isComplexLinearMap := h.isComplexLinearMap
   integrableOn := h.integrableOn
 
-/-- **A chain of levels.** Let `wₙ` be maps of the cylinder `ℝ × ℝ`, such as the readings of an end
-of Floer solutions in a positive end chart. They converge to a chain of levels of the cylindrical
-datum `H(t) dt` and the structures `J_t` at the heights `σ i n`, `i < m`, joined at the loops
-`γ 0, …, γ m`, with the energy threshold `δ` on windows of length `ℓ`, the energy bound `E₀`, and
-the parameter `κ` bounding the number of exceptional points by `#(Z i) * κ ≤ E₀`, when:
+/-- *A chain of levels.* Let $`w_n` be maps of the cylinder $`\mathbb{R} \times \mathbb{R}`, such as
+the readings of an end of Floer solutions in a positive end chart. They converge to a chain of
+levels of the cylindrical datum $`H(t)\, dt` and the structures $`J_t` at the heights $`\sigma i n`,
+$`i < m`, joined at the loops $`\gamma 0, \ldots, \gamma m`, with the energy threshold {lean}`δ` on
+windows of length {lean}`ℓ`, the energy bound {lean}`E₀`, and the parameter {lean}`κ` bounding the
+number of exceptional points by $`\#(Z_i) \cdot \kappa \le E_0`, when:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape, `σ i n → ∞`;
-* every window `(σ i n, σ i n + ℓ) × [0, 1]` carries energy at least `δ` for the datum `H(t) dt`;
-* there are finite sets `Z i` of the strip `ℝ × [0, 1)`, with `#(Z i) * κ ≤ E₀`, and levels
-  `v i` of period one in `t`, such that, writing `G i` for the complement of the translates
-  `Z i + (0, n)`, the level `v i` is `C¹` on `G i` and solves there the Floer equation of
-  `H(t) dt` and `J_t`, the readings `z ↦ wₙ(z + (σ i n, 0))` at the heights converge to `v i` on
-  `G i`, locally uniformly after applying `e`, the energy density of `v i` is integrable over the
-  strip with energy at most `E₀`, and the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞`
-  and to `γ (i + 1)` as `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape,
+  $`\sigma i n \to \infty`;
+* every window $`(\sigma i n, \sigma i n + \mathcal{l}) \times [0, 1]` carries energy at least
+  {lean}`δ` for the datum $`H(t)\, dt`;
+* there are finite sets $`Z_i` of the strip $`\mathbb{R} \times [0, 1)`, with
+  $`\#(Z_i) \cdot \kappa \le E_0`, and levels $`v_i` of period one in $`t`, such that, writing
+  $`G_i` for the complement of the translates $`Z_i + (0, n)`, the level $`v_i` is $`C^1` on $`G_i`
+  and solves there the Floer equation of $`H(t)\, dt` and $`J_t`, the readings
+  $`z \mapsto w_n(z + (\sigma i n, 0))` at the heights converge to $`v_i` on $`G_i`, locally
+  uniformly after applying {lean}`e`, the energy density of $`v_i` is integrable over the strip with
+  energy at most {lean}`E₀`, and the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as
+  $`s \to -\infty` and to $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly
+  after applying {lean}`e`.
 
 A level may be stationary: nothing here requires a level to be a nonconstant cylinder. -/
 structure IsLevelChain (ω : SmoothTwoForm I M) (H : ℝ → M → ℝ)
@@ -107,7 +116,7 @@ structure IsLevelChain (ω : SmoothTwoForm I M) (H : ℝ → M → ℝ)
   /-- The energy concentrates at every height. -/
   le_lintegral : ∀ i n, ENNReal.ofReal δ ≤ ∫⁻ z in Ioo (σ i n) (σ i n + ℓ) ×ˢ Icc 0 1,
     ENNReal.ofReal (ω.floerEnergyDensity (fun _ _ ↦ 0) (fun p ↦ H p.2) (w n) z)
-  /-- The readings at the heights converge to levels joined at the loops `γ`. -/
+  /-- The readings at the heights converge to levels joined at the loops {lean}`γ`. -/
   exists_levels : ∃ (Z : Fin m → Finset (ℝ × ℝ)) (v : Fin m → ℝ × ℝ → M), ∀ i,
     (Z i : Set (ℝ × ℝ)) ⊆ univ ×ˢ Ico 0 1 ∧ (Z i).card * κ ≤ E₀ ∧
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 (v i) {y : ℝ × ℝ | (y.1, Int.fract y.2) ∉ Z i} ∧
@@ -124,8 +133,8 @@ structure IsLevelChain (ω : SmoothTwoForm I M) (H : ℝ → M → ℝ)
     TendstoUniformly (fun s t ↦ e (v i (s, t))) (e ∘ γ i.succ) atTop ∧
     ∀ t, Tendsto (fun s ↦ v i (s, t)) atTop (𝓝 (γ i.succ t))
 
-/-- A chain of levels along a sequence is a chain of levels along every reindexing `ψ` tending to
-infinity, such as a subsequence, at the heights read along it. -/
+/-- A chain of levels along a sequence is a chain of levels along every reindexing {lean}`ψ` tending
+to infinity, such as a subsequence, at the heights read along it. -/
 theorem IsLevelChain.comp_tendsto {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
     {Jt : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F} {δ ℓ κ E₀ : ℝ}
     {w : ℕ → ℝ × ℝ → M} {m : ℕ} {σ : Fin m → ℕ → ℝ} {γ : Fin (m + 1) → ℝ → M}

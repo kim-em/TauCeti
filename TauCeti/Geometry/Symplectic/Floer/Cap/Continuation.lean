@@ -6,40 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps of class-indexed counts are algebra isomorphisms
 
-Let two capped complexes be given as in `TauCeti.Geometry.Symplectic.Floer.Cap.Ring`, for
-instance those of two nondegenerate Hamiltonians `H` and `H'` on the same closed symplectic
+Let two capped complexes be given as in {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Ring`, for
+instance those of two nondegenerate Hamiltonians $`H` and $`H'` on the same closed symplectic
 manifold: finitely many orbits with capped generators, reference caps, actions and gradings obeying
-the recapping laws, and for each the counts `D`, `Q`, `E` of rigid Floer cylinders, pairs of pants
-and PSS planes satisfying the identities under which `TauCeti.Floer.cohomologyGRingOfCounts` makes
-the degree-wise cohomology `⨁ k, H^k` a graded algebra over the ground ring, with product induced
-by the pair-of-pants product and unit the class of the PSS cycle.
+the recapping laws, and for each the counts $`D`, $`Q`, $`E` of rigid Floer cylinders, pairs of
+pants and PSS planes satisfying the identities under which
+{name}`TauCeti.Floer.cohomologyGRingOfCounts` makes the degree-wise cohomology $`\bigoplus k, H^k` a
+graded algebra over the ground ring, with product induced by the pair-of-pants product and unit the
+class of the PSS cycle.
 
-Continuation cylinders from the orbits of `H` to those of `H'` are counted by generating series
-`Φ`, and those in the opposite direction by `Ψ`, all in a common class group `G` mapping to the
-period group by an area-preserving homomorphism `q`. The identities given by the ends of the
+Continuation cylinders from the orbits of $`H` to those of $`H'` are counted by generating series
+$`\Phi`, and those in the opposite direction by $`\Psi`, all in a common class group $`G` mapping to
+the period group by an area-preserving homomorphism $`q`. The identities given by the ends of the
 relevant one-dimensional moduli spaces are:
 
-* `Φ` and `Ψ` are chain maps: `∑ₖ Φᵢₖ D'ₖₗ = ∑ₖ Dᵢₖ Φₖₗ`, and likewise for `Ψ`;
-* `Ψ ∘ Φ` and `Φ ∘ Ψ` are homotopic to the identity through counts `Y` and `Y'` of the
-  concatenation families, `∑ₖ Φᵢₖ Ψₖₗ - [i = l] = ∑ₘ Yᵢₘ Dₘₗ + ∑ₘ Dᵢₘ Yₘₗ` and its primed form;
-* the continuation family of pairs of pants, with counts `K`, gives the homotopy
-  `Φ (a ⋆ b) - Φ a ⋆' Φ b = d' K(a, b) + K(d a, b) + (-1)^e K(a, d b)` of
-  `novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`.
+* $`\Phi` and $`\Psi` are chain maps: $`\sum_k \Phi_{ik} D'_{kl} = \sum_k D_{ik} \Phi_{kl}`, and
+  likewise for $`\Psi`;
+* $`\Psi \circ \Phi` and $`\Phi \circ \Psi` are homotopic to the identity through counts $`Y` and
+  $`Y'` of the concatenation families,
+  $`\sum_k \Phi_{ik} \Psi_{kl} - [i = l] = \sum_m Y_{im} D_{ml} + \sum_m D_{im} Y_{ml}` and its
+  primed form;
+* the continuation family of pairs of pants, with counts $`K`, gives the homotopy
+  $`\Phi(a \star b) - \Phi(a) \star' \Phi(b) = d'(K(a, b)) + K(d(a), b) + (-1)^e K(a, d(b))` of
+  {name (full := TauCeti.Floer.novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add)}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`.
 
-Under these identities and the index conditions of the rigid counts, the maps induced by `Φ` on
+Under these identities and the index conditions of the rigid counts, the maps induced by $`\Phi` on
 cohomology form an isomorphism of algebras over the ground ring
-(`TauCeti.Floer.continuationAlgEquivOfCounts`), sending the class of a cocycle `a` to the class of
-`Φ a` (`TauCeti.Floer.continuationAlgEquivOfCounts_of_mk`), with inverse induced by `Ψ`
-(`TauCeti.Floer.continuationAlgEquivOfCounts_symm_of_mk`). It is the isomorphism
-`TauCeti.Floer.algEquivOfCounts` of homotopy-inverse multiplicative counts, with the
-multiplicativity on cocycles supplied by the continuation family of pairs of pants. No identity
+({forward}`TauCeti.Floer.continuationAlgEquivOfCounts`), sending the class of a cocycle $`a` to the
+class of $`\Phi a` ({forward}`TauCeti.Floer.continuationAlgEquivOfCounts_of_mk`), with inverse
+induced by $`\Psi` ({forward}`TauCeti.Floer.continuationAlgEquivOfCounts_symm_of_mk`). It is the
+isomorphism {name}`TauCeti.Floer.algEquivOfCounts` of homotopy-inverse multiplicative counts, with
+the multiplicativity on cocycles supplied by the continuation family of pairs of pants. No identity
 relating the units is assumed: a multiplicative map onto degree-zero cohomology sends the unit to
-the unit (`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`), so continuation sends the
-class of the PSS cycle of `H` to that of `H'`.
+the unit ({name}`LinearMap.sub_mem_coboundaries_of_surjective_cohomologyMap`), so continuation sends
+the class of the PSS cycle of $`H` to that of $`H'`.
 
 The count identities, index conditions and potential bounds are the hypotheses that the
 compactified moduli spaces are to supply; no moduli space, orientation or count is constructed
@@ -48,8 +55,8 @@ here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on the pair-of-pants product and its
   compatibility with continuation maps.
 -/
@@ -93,11 +100,13 @@ variable
       F' p₀ ≤ F' p₁ + F' p₂ + CQ')
 
 include hμ hμ' in
-/-- **Continuation maps of class-indexed counts are multiplicative on cocycles.** If the
-continuation family of pairs of pants, with counts `K` lowering the cochain degree by one, gives
-the identity of `novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add`
-between the products `Q` and `Q'` of two complexes and the continuation counts `Φ` on all three
-ends, then `Φ (a ⋆ b) - Φ a ⋆' Φ b` is a coboundary for all cocycles `a` and `b`. -/
+/-- *Continuation maps of class-indexed counts are multiplicative on cocycles.* If the continuation
+family of pairs of pants, with counts $`K` lowering the cochain degree by one, gives the identity of
+{name}`novikovMapOfMatrix_novikovProductOfMatrix_coefficientComparison_sub_eq_add` between the
+products {lean}`Q` and {lean}`Q'` of two complexes and the continuation counts {lean}`Φ` on all
+three ends, then $`\Phi(a \star b) - \Phi(a) \star' \Phi(b)` is a coboundary for all cocycles
+{lean}`a` and {lean}`b`.
+-/
 private theorem countMap_kernelProduct_sub_mem_coboundaries
     (hcont : ∃ K : ι → ι → ι' → NovikovSeries R G ωG,
       (∀ i j l, ∀ A ∈ (K i j l).support,
@@ -186,18 +195,19 @@ variable
     ∀ i l, ∑ k, Ψ i k * Φ k l - (if i = l then 1 else 0) =
       ∑ m, Y' i m * D' m l + ∑ m, D' i m * Y' m l)
 
-/-- **Continuation maps of class-indexed counts are algebra isomorphisms.** Let two complexes
-of class-indexed counts, for instance those of two Hamiltonians, satisfy the hypotheses of
-`TauCeti.Floer.cohomologyGRingOfCounts`, so that their degree-wise cohomologies are algebras over
-the ground ring. Let `Φ` and `Ψ` count rigid continuation cylinders in the two directions,
-preserving the index (`hΦ`, `hΨ`), and suppose that the ends of the one-dimensional moduli spaces
-give the identities saying that `Φ` and `Ψ` are chain maps (`hΦD`, `hΨD`), that `Ψ ∘ Φ` and
-`Φ ∘ Ψ` are homotopic to the identities (`hΨΦ`, `hΦΨ`), and that the continuation family of pairs
-of pants is a homotopy between `Φ (a ⋆ b)` and `Φ a ⋆' Φ b` (`hcont`), each homotopy counting
-configurations which lower the cochain degree by one. Then the maps induced by `Φ` on cohomology
-form an isomorphism of algebras over the ground ring. In particular continuation sends the unit,
-the class of the PSS cycle, to the unit, although no identity relating the two PSS cycles is
-assumed. -/
+/-- *Continuation maps of class-indexed counts are algebra isomorphisms.* Let two complexes of
+class-indexed counts, for instance those of two Hamiltonians, satisfy the hypotheses of
+{name}`TauCeti.Floer.cohomologyGRingOfCounts`, so that their degree-wise cohomologies are algebras
+over the ground ring. Let {lean}`Φ` and {lean}`Ψ` count rigid continuation cylinders in the two
+directions, preserving the index ({lean}`hΦ`, {lean}`hΨ`), and suppose that the ends of the
+one-dimensional moduli spaces give the identities saying that {lean}`Φ` and {lean}`Ψ` are chain maps
+({lean}`hΦD`, {lean}`hΨD`), that $`\Psi \circ \Phi` and $`\Phi \circ \Psi` are homotopic to the
+identities ({lean}`hΨΦ`, {lean}`hΦΨ`), and that the continuation family of pairs of pants is a
+homotopy between $`\Phi(a \star b)` and $`\Phi(a) \star' \Phi(b)` ({lean}`hcont`), each homotopy
+counting configurations which lower the cochain degree by one. Then the maps induced by {lean}`Φ` on
+cohomology form an isomorphism of algebras over the ground ring. In particular continuation sends
+the unit, the class of the PSS cycle, to the unit, although no identity relating the two PSS cycles
+is assumed. -/
 def continuationAlgEquivOfCounts :
     letI := cohomologyGRingOfCounts q hq r hF hμ n D hδ Q hnQ hQ hL E hE hED hone_mul hmul_one
       hassoc
@@ -217,8 +227,8 @@ def continuationAlgEquivOfCounts :
       Φ Q Q' hnQ hnQ' hcont ha hb)
     hΨΦ hΦΨ
 
-/-- The continuation isomorphism sends the class of a cocycle `a` to the class of its image `Φ a`
-under the map of the continuation counts. -/
+/-- The continuation isomorphism sends the class of a cocycle {lean}`a` to the class of its image
+$`\Phi a` under the map of the continuation counts. -/
 theorem continuationAlgEquivOfCounts_of_mk {k : ℤ}
     (a : (kernelMap hδ (mapKernelOfMatrix_mem hF r r _)).cocycles
       (gradeBy R F fun p => n - μ p) k)
@@ -234,8 +244,8 @@ theorem continuationAlgEquivOfCounts_of_mk {k : ℤ}
     hE' hED hED' hone_mul hone_mul' hmul_one hmul_one' hassoc hassoc' Φ Ψ hΦ hΨ hΦD hΨD _ hΨΦ hΦΨ a
     b hab
 
-/-- The inverse of the continuation isomorphism is induced by the continuation counts `Ψ` in the
-opposite direction: it sends the class of a cocycle `b` to the class of `Ψ b`. -/
+/-- The inverse of the continuation isomorphism is induced by the continuation counts {lean}`Ψ` in
+the opposite direction: it sends the class of a cocycle {lean}`b` to the class of $`\Psi b`. -/
 theorem continuationAlgEquivOfCounts_symm_of_mk {k : ℤ}
     (b : (kernelMap hδ' (mapKernelOfMatrix_mem hF' r' r' _)).cocycles
       (gradeBy R F' fun p => n - μ' p) k)

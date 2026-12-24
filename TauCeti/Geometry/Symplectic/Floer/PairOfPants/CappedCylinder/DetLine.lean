@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.DetLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The glued orientation at the ends of the pair of pants capped at `1`
+# The glued orientation at the ends of the pair of pants capped at $`1`
 
-Plumbing the negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of
-pants `ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L ≥ 2`, gives a
-Floer datum on the standard cylinder with components
-`K_s = TauCeti.Floer.cappedCylinderComponent Hb L 1` and
-`K_t = TauCeti.Floer.cappedCylinderComponent Hb L Complex.I`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`), which is `H_0(t) dt` for `s ≥ 2`
-and `H_∞(t) dt` for `s ≤ -3`. These are the data of the capping family behind the unit property
-of the pair-of-pants product. Counting the boundary of its one-dimensional moduli spaces with signs
-needs the orientation of the solutions glued near a configuration broken at an end to be the
-product of the orientations of the pieces, through the gluing isomorphism of determinant lines
+Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L \ge 2`, gives a Floer datum on the standard cylinder with components
+$`K_s = \operatorname{cappedCylinderComponent}(Hb, L, 1)` and
+$`K_t = \operatorname{cappedCylinderComponent}(Hb, L, i)`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`), which is $`H_0(t) dt` for
+$`s \ge 2` and $`H_{\infty}(t) dt` for $`s \le -3`. These are the data of the capping family behind
+the unit property of the pair-of-pants product. Counting the boundary of its one-dimensional moduli
+spaces with signs needs the orientation of the solutions glued near a configuration broken at an end
+to be the product of the orientations of the pieces, through the gluing isomorphism of determinant
+lines
 
-`det D_u ⊗ det D_v ≃ det D_{w_R}`
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}`
 
-of cylinders glued at a neck (`TauCeti.SymplecticForm.preglueDetLineEquiv`), along the pre-glued
-map `w_R = TauCeti.Floer.preglue x u v R` with the capped data translated to its side of the neck.
+of cylinders glued at a neck ({name}`TauCeti.SymplecticForm.preglueDetLineEquiv`), along the
+pre-glued map $`w_R` given by {name}`TauCeti.Floer.preglue` applied to $`x`, $`u`, $`v` and $`R`
+with the capped data translated to its side of the neck.
 
-This file proves, in the namespace `TauCeti.SymplecticForm`, that at both ends this glued
+This file proves, in the namespace {name}`TauCeti.SymplecticForm`, that at both ends this glued
 orientation is well defined for long necks: for finite-dimensional stabilizers supported away from
-the neck that make the linearized operators of the pieces onto, every bound `C` and every large
-`R`, the gluing maps of the kernels along right inverses of norm at most `C` are bijective, and
+the neck that make the linearized operators of the pieces onto, every bound $`C` and every large
+$`R`, the gluing maps of the kernels along right inverses of norm at most $`C` are bijective, and
 the isomorphisms built from any two pairs of such right inverses differ by a positive factor.
 
-* **The output end**
-  (`eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent`). A
-  Floer cylinder `u` of `H_∞` breaks off at `-∞` from a solution `v` of the capped data; along
-  `w_R` the data are the capped data translated by `-R`.
-* **The input end**
-  `eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent_comp_add`.
-  A Floer cylinder `v` of `H_0` breaks off at `+∞` from a solution `u` of the capped data; along
-  `w_R` the data are the capped data translated by `R`.
+* *The output end*
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent)}`eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent`).
+  A Floer cylinder $`u` of $`H_{\infty}` breaks off at $`-\infty` from a solution $`v` of the capped
+  data; along $`w_R` the data are the capped data translated by $`-R`.
+* *The input end*
+  {forward (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent_comp_add)}`eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent_comp_add`.
+  A Floer cylinder $`v` of $`H_0` breaks off at $`+\infty` from a solution $`u` of the capped data;
+  along $`w_R` the data are the capped data translated by $`R`.
 
 Both are instances of the statement for domain-dependent data,
-`eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_of_eventually_eq` in the namespace
-`TauCeti.SymplecticForm`, since the capped data are cylindrical near the two ends
-(`TauCeti.Floer.eventually_cappedCylinderComponent_eq`,
-`TauCeti.Floer.eventually_atTop_cappedCylinderComponent_eq`). The target is a symplectic vector
-space.
+{name (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_of_eventually_eq)}`eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_of_eventually_eq`
+in the namespace {name}`TauCeti.SymplecticForm`, since the capped data are cylindrical near the two
+ends ({name}`TauCeti.Floer.eventually_cappedCylinderComponent_eq`,
+{name}`TauCeti.Floer.eventually_atTop_cappedCylinderComponent_eq`). The target is a symplectic
+vector space.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
@@ -76,20 +81,21 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   [NormedSpace ℝ S₂] [FiniteDimensional ℝ S₁] [FiniteDimensional ℝ S₂]
   {ι₁ : S₁ →L[ℝ] Lp V q stripMeasure} {ι₂ : S₂ →L[ℝ] Lp V q stripMeasure}
 
-/-- **For long necks the glued orientation at the output end of the capped pair of pants does not
-depend on the right inverses.** Let `u` be a `C¹` map of the cylinder converging in `C¹` to a
-one-periodic orbit `x` of `H_∞` at `+∞`, with the datum `H_∞(t) dt` and endomorphisms `J_∞(t)`,
-and `v` a `C¹` map converging to `x` at `-∞`, with the capped data and endomorphisms `J(s, t)`
-equal to `J_∞(t)` for large `-s`, along which the coefficients of the linearized operators are
-essentially bounded. For a finite exponent `1 ≤ q`, let the realizations `D_u` and `D_v` have
-finite-dimensional kernels, and stabilize them by finite-dimensional maps `ιᵢ` whose sections
-vanish for `s > T` and for `s < -T` respectively, so that the stabilized operators have bounded
-right inverses. Fix a bound `C`. Then for every large `R`, and any two pairs `(Q, Q')` and
-`(P, P')` of right inverses of norm at most `C` of the stabilized operator of the glued coefficient
-field and of the stabilized operator along `w_R = preglue x u v R` for the capped data translated
-by `-R`, the gluing maps of the kernels along both pairs are bijective, and the isomorphisms
-`det D_u ⊗ det D_v ≃ det D_{w_R}` they induce (`TauCeti.SymplecticForm.preglueDetLineEquiv`)
-differ by a positive factor. -/
+/-- *For long necks the glued orientation at the output end of the capped pair of pants does not
+depend on the right inverses.* Let {lean}`u` be a $`C^1` map of the cylinder converging in $`C^1` to
+a one-periodic orbit {lean}`x` of $`H_{\infty}` at $`+\infty`, with the datum $`H_{\infty}(t) dt`
+and endomorphisms $`J_{\infty}(t)`, and {lean}`v` a $`C^1` map converging to {lean}`x` at
+$`-\infty`, with the capped data and endomorphisms $`J(s, t)` equal to $`J_{\infty}(t)` for large
+$`-s`, along which the coefficients of the linearized operators are essentially bounded. For a
+finite exponent $`1 \le q`, let the realizations $`D_u` and $`D_v` have finite-dimensional kernels,
+and stabilize them by finite-dimensional maps $`\iota_i` whose sections vanish for $`s > T` and for
+$`s < -T` respectively, so that the stabilized operators have bounded right inverses. Fix a bound
+{lean}`C`. Then for every large $`R`, and any two pairs $`(Q, Q')` and $`(P, P')` of right inverses
+of norm at most {lean}`C` of the stabilized operator of the glued coefficient field and of the
+stabilized operator along $`w_R = \operatorname{preglue}(x, u, v, R)` for the capped data translated
+by $`-R`, the gluing maps of the kernels along both pairs are bijective, and the isomorphisms
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}` they induce
+({name}`TauCeti.SymplecticForm.preglueDetLineEquiv`) differ by a positive factor. -/
 theorem eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent
     (ω : SymplecticForm V) (hq : q ≠ ∞) (hHb : Periodic (Hb inf) 1)
     (hHs : ContDiff ℝ 2 (uncurry (Hb inf))) (hL : 2 ≤ L) (hJs : ContDiff ℝ 1 (uncurry Jm))
@@ -155,20 +161,21 @@ theorem eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCyl
     (eventually_forall_lt_zero_comp_sub_eq (eventually_cappedCylinderComponent_eq hHb hL hJm))
     (.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) hMu hMv hι₁ hι₂ hQ₁ hQ₂ C
 
-/-- **For long necks the glued orientation at the input end of the capped pair of pants does not
-depend on the right inverses.** Let `u` be a `C¹` map of the cylinder converging in `C¹` to a
-one-periodic orbit `x` of `H_0` at `+∞`, with the capped data and endomorphisms `J(s, t)` equal to
-`J_0(t)` for large `s`, and `v` a `C¹` map converging to `x` at `-∞`, with the datum `H_0(t) dt`
-and endomorphisms `J_0(t)`, along which the coefficients of the linearized operators are
-essentially bounded. For a finite exponent `1 ≤ q`, let the realizations `D_u` and `D_v` have
-finite-dimensional kernels, and stabilize them by finite-dimensional maps `ιᵢ` whose sections
-vanish for `s > T` and for `s < -T` respectively, so that the stabilized operators have bounded
-right inverses. Fix a bound `C`. Then for every large `R`, and any two pairs `(Q, Q')` and
-`(P, P')` of right inverses of norm at most `C` of the stabilized operator of the glued coefficient
-field and of the stabilized operator along `w_R = preglue x u v R` for the capped data translated
-by `R`, the gluing maps of the kernels along both pairs are bijective, and the isomorphisms
-`det D_u ⊗ det D_v ≃ det D_{w_R}` they induce (`TauCeti.SymplecticForm.preglueDetLineEquiv`)
-differ by a positive factor. -/
+/-- *For long necks the glued orientation at the input end of the capped pair of pants does not
+depend on the right inverses.* Let {lean}`u` be a $`C^1` map of the cylinder converging in $`C^1` to
+a one-periodic orbit {lean}`x` of $`H_0` at $`+\infty`, with the capped data and endomorphisms
+$`J(s, t)` equal to $`J_0(t)` for large $`s`, and {lean}`v` a $`C^1` map converging to {lean}`x` at
+$`-\infty`, with the datum $`H_0(t) dt` and endomorphisms $`J_0(t)`, along which the coefficients of
+the linearized operators are essentially bounded. For a finite exponent $`1 \le q`, let the
+realizations $`D_u` and $`D_v` have finite-dimensional kernels, and stabilize them by
+finite-dimensional maps $`\iota_i` whose sections vanish for $`s > T` and for $`s < -T`
+respectively, so that the stabilized operators have bounded right inverses. Fix a bound {lean}`C`.
+Then for every large $`R`, and any two pairs $`(Q, Q')` and $`(P, P')` of right inverses of norm at
+most {lean}`C` of the stabilized operator of the glued coefficient field and of the stabilized
+operator along $`w_R = \operatorname{preglue}(x, u, v, R)` for the capped data translated by $`R`,
+the gluing maps of the kernels along both pairs are bijective, and the isomorphisms
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}` they induce
+({name}`TauCeti.SymplecticForm.preglueDetLineEquiv`) differ by a positive factor. -/
 theorem
     eventually_forall_exists_pos_preglueDetLineEquiv_apply_eq_smul_cappedCylinderComponent_comp_add
     (ω : SymplecticForm V) (hq : q ≠ ∞) (hHb : Periodic (Hb zero) 1)

@@ -11,73 +11,84 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Geometry.Symplectic.Floer.Splicing
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local uniqueness of regular Floer solutions
 
-Let `D_u` be the linearized Floer operator (`TauCeti.SymplecticForm.floerLinearization`) along a
-solution `u` of the Floer equation `F(u) = 0` on the cylinder `ℝ × S¹`, for a symplectic vector
-space target `(V, ω)`. The solution is *regular* in the sense of this file when `D_u` satisfies the
-injectivity estimate
+Let $`D_u` be the linearized Floer operator ({name}`TauCeti.SymplecticForm.floerLinearization`)
+along a solution $`u` of the Floer equation $`F(u) = 0` on the cylinder $`\mathbb{R} \times S^1`,
+for a symplectic vector space target $`(V, \omega)`. The solution is _regular_ in the sense of this
+file when $`D_u` satisfies the injectivity estimate
 
-`‖ξ‖²_{W^{1,2}} ≤ C ‖D_u ξ‖²_{L²}`
+$`\|\xi\|^2_{W^{1,2}} \le C \|D_u \xi\|^2_{L^2}`
 
-on `C²` sections of period one in `t` with compact support in `s`, the estimate stated in
-`TauCeti.Geometry.Symplectic.Floer.Splicing`. On the Sobolev completion it says that `D_u` is
-injective with closed range; for an operator of index zero it is the transversality of `u`. This
+on $`C^2` sections of period one in $`t` with compact support in $`s`, the estimate stated in
+{module}`TauCeti.Geometry.Symplectic.Floer.Splicing`. On the Sobolev completion it says that $`D_u`
+is injective with closed range; for an operator of index zero it is the transversality of $`u`. This
 file shows that such a solution is isolated among solutions of the same equation, uniformly: there
-is `ε > 0`, depending only on `C`, on a bound `B` for the slice defect `∂t u - X_{Kt}(u)` and on the
-data near the graph of `u`, such that every solution `u + ξ` with `ξ` square integrable on the
-cylinder and `‖ξ‖ ≤ ε` everywhere is `u` itself
-(`TauCeti.SymplecticForm.exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero`). This is the
-local input for the discreteness of rigid moduli spaces of regular solutions, which, together with
-compactness and the convergence of the ends, makes their counts finite sums.
+is $`\varepsilon > 0`, depending only on $`C`, on a bound $`B` for the slice defect
+$`\partial t u - X_{Kt}(u)` and on the data near the graph of $`u`, such that every solution
+$`u + \xi` with $`\xi` square integrable on the cylinder and $`\|\xi\| \le \varepsilon` everywhere
+is $`u` itself
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero`). This is
+the local input for the discreteness of rigid moduli spaces of regular solutions, which, together
+with compactness and the convergence of the ends, makes their counts finite sums.
 
-For data that do not depend on `s`, such as those of the Floer differential, the translates of a
-solution are solutions too, and `∂s u` lies in the kernel of `D_u`: the estimate then holds only
-transversally to the translation direction, and the statement here applies as it stands to the
-stationary cylinders. It applies to data that depend on `s`, such as continuation data, whenever
-`D_u` is injective.
+For data that do not depend on $`s`, such as those of the Floer differential, the translates of a
+solution are solutions too, and $`\partial s u` lies in the kernel of $`D_u`: the estimate then
+holds only transversally to the translation direction, and the statement here applies as it stands
+to the stationary cylinders. It applies to data that depend on $`s`, such as continuation data,
+whenever $`D_u` is injective.
 
 The proof has an abstract and a Floer-specific half.
 
-* **No small square-integrable approximate kernel.** Let `P` be an operator on sections of the
-  cylinder obeying the Leibniz rule `P (β ξ) = β P ξ + β' σ ξ` for cutoffs `β(s)`, and satisfying
-  the injectivity estimate with a constant `C`. If a `C²` section `ξ` of period one in `t`, square
-  integrable on the cylinder, satisfies `‖P ξ‖ ≤ ε (‖∂t ξ‖ + ‖ξ‖)` pointwise with `16 C ε² ≤ 1`,
-  then `ξ = 0` (`TauCeti.Floer.eq_zero_of_forall_norm_le_of_integrableOn`). The estimate is only
-  assumed for sections of compact support, and `ξ` need not have one: cut it off by `β_R(s) =
-  β(s / R)` for a fixed bump `β` equal to `1` on `[-1, 1]` and vanishing off `(-2, 2)`. The
-  estimate for `β_R ξ`, the smallness of `P ξ` and the Leibniz rule bound the `W^{1,2}` energy of
-  `ξ` on `[-R, R] × [0, 1]` by a constant times `R⁻² ‖ξ‖²_{L²}`, since the derivative of `β_R` is of
-  size `R⁻¹`. Letting `R → ∞`, the `W^{1,2}` energy of `ξ` on every compact piece of the cylinder
-  vanishes. For `ε = 0` this says that a square-integrable `C²` solution of `P ξ = 0` vanishes.
-* **The quadratic estimate.** If `F(u) = 0` and `F(u + ξ) = 0`, then
-  `D_u ξ = -(F(u + ξ) - F(u) - D_u ξ)`, which the quadratic estimate of the namespace
-  `TauCeti.SymplecticForm`,
-  (`exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le`),
-  bounds by `C' (‖ξ‖² (1 + B) + ‖ξ‖ ‖∂t ξ‖) ≤ C' (1 + B) ε (‖∂t ξ‖ + ‖ξ‖)` when `‖ξ‖ ≤ ε`. For
-  small `ε` the first half applies to `P = D_u`.
+* *No small square-integrable approximate kernel.* Let $`P` be an operator on sections of the
+  cylinder obeying the Leibniz rule $`P(\beta \xi) = \beta P \xi + \beta' \sigma \xi` for cutoffs
+  $`\beta(s)`, and satisfying the injectivity estimate with a constant $`C`. If a $`C^2` section
+  $`\xi` of period one in $`t`, square integrable on the cylinder, satisfies
+  $`\|P \xi\| \le \varepsilon (\|\partial t \xi\| + \|\xi\|)` pointwise with
+  $`16 C \varepsilon^2 \le 1`, then $`\xi = 0`
+  ({forward}`TauCeti.Floer.eq_zero_of_forall_norm_le_of_integrableOn`). The estimate is only assumed
+  for sections of compact support, and $`\xi` need not have one: cut it off by
+  $`\beta_R(s) = \beta(s / R)` for a fixed bump $`\beta` equal to $`1` on $`[-1, 1]` and vanishing
+  off $`(-2, 2)`. The estimate for $`\beta_R \xi`, the smallness of $`P \xi` and the Leibniz rule
+  bound the $`W^{1,2}` energy of $`\xi` on $`[-R, R] \times [0, 1]` by a constant times
+  $`R^{-2} \|\xi\|^2_{L^2}`, since the derivative of $`\beta_R` is of size $`R^{-1}`. Letting
+  $`R \to \infty`, the $`W^{1,2}` energy of $`\xi` on every compact piece of the cylinder vanishes.
+  For $`\varepsilon = 0` this says that a square-integrable $`C^2` solution of $`P \xi = 0`
+  vanishes.
+* *The quadratic estimate.* If $`F(u) = 0` and $`F(u + \xi) = 0`, then
+  $`D_u \xi = -(F(u + \xi) - F(u) - D_u \xi)`, which the quadratic estimate of the namespace
+  {name}`TauCeti.SymplecticForm`,
+  ({name (full := TauCeti.SymplecticForm.exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le)}`exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le`),
+  bounds by
+  $`C' (\|\xi\|^2 (1 + B) + \|\xi\| \|\partial t \xi\|) \le C' (1 + B) \varepsilon (\|\partial t \xi\| + \|\xi\|)`
+  when $`\|\xi\| \le \varepsilon`. For small $`\varepsilon` the first half applies to $`P = D_u`.
 
-The data are pulled back along an arbitrary parameter map `φ : ℝ × ℝ → P`, as in the quadratic
-estimate: `φ z = z.2` gives `t`-dependent data with constants uniform over the cylinder, and data
-that also depend on `s` through a compact set of parameters, such as continuation data, are covered
-in the same way. The threshold `ε` does not depend on `φ`, `u` or `ξ`.
+The data are pulled back along an arbitrary parameter map
+$`\varphi : \mathbb{R} \times \mathbb{R} \to P`, as in the quadratic estimate: $`\varphi(z) = z_2`
+gives $`t`-dependent data with constants uniform over the cylinder, and data that also depend on
+$`s` through a compact set of parameters, such as continuation data, are covered in the same way.
+The threshold $`\varepsilon` does not depend on $`\varphi`, $`u` or $`\xi`.
 
 ## Main results
 
-* `TauCeti.Floer.eq_zero_of_forall_norm_le_of_integrableOn`: an operator satisfying the injectivity
-  estimate on compactly supported sections has no small square-integrable approximate kernel.
-* `TauCeti.SymplecticForm.exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero`: a regular Floer
-  solution is isolated, uniformly, among the solutions that are `C⁰`-close to it with
-  square-integrable difference.
+* {forward}`TauCeti.Floer.eq_zero_of_forall_norm_le_of_integrableOn`: an operator satisfying the
+  injectivity estimate on compactly supported sections has no small square-integrable approximate
+  kernel.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero`: a
+  regular Floer solution is isolated, uniformly, among the solutions that are $`C^0`-close to it
+  with square-integrable difference.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 3,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 3,
   on the implicit function theorem and the local structure of moduli spaces near regular
   solutions.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on the Fredholm theory and transversality of Floer trajectories.
 -/
 
@@ -92,8 +103,9 @@ namespace Floer
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **The weighted energy of a cut-off section.** For `η = β ξ`, the `W^{1,2}` energy density of
-`ξ` weighted by `β²` is at most `2` times that of `η` plus `2 m² ‖ξ‖²`, where `|β'| ≤ m`. -/
+/-- *The weighted energy of a cut-off section.* For $`\eta = \beta \xi`, the $`W^{1,2}` energy
+density of {lean}`ξ` weighted by $`\beta^2` is at most $`2` times that of $`\eta` plus
+$`2 m^2 \|\xi\|^2`, where $`|\beta'| \le m`. -/
 private theorem sq_mul_sobolev_le_smul_fst {ξ : ℝ × ℝ → E} {β β' : ℝ → ℝ} {z : ℝ × ℝ}
     (hβ : HasDerivAt β (β' z.1) z.1) (hξ : DifferentiableAt ℝ ξ z) {m : ℝ} (hm : |β' z.1| ≤ m) :
     β z.1 ^ 2 * (‖fderiv ℝ ξ z stdComplexLineReal‖ ^ 2 + ‖fderiv ℝ ξ z stdComplexLineImag‖ ^ 2 +
@@ -126,9 +138,10 @@ private theorem sq_mul_sobolev_le_smul_fst {ξ : ℝ × ℝ → E} {β β' : ℝ
   nlinarith [mul_le_mul_of_nonneg_right hb'2 (sq_nonneg x),
     sq_nonneg (b * ‖fderiv ℝ ξ z stdComplexLineImag‖), sq_nonneg (b * x)]
 
-/-- **The operator on a cut-off section.** If `P (β ξ) = β P ξ + β' σ ξ` at `z`, with `|β'| ≤ m`
-and `‖P ξ‖ ≤ ε (‖∂t ξ‖ + ‖ξ‖)`, then `‖P (β ξ)‖²` is at most `4 ε² β²` times the `W^{1,2}` energy
-density of `ξ` plus `2 (m ‖σ‖)² ‖ξ‖²`. -/
+/-- *The operator on a cut-off section.* If $`P(\beta \xi) = \beta P \xi + \beta' \sigma \xi` at
+{lean}`z`, with $`|\beta'| \le m` and $`\|P \xi\| \le \varepsilon (\|\partial t \xi\| + \|\xi\|)`,
+then $`\|P(\beta \xi)\|^2` is at most $`4 \varepsilon^2 \beta^2` times the $`W^{1,2}` energy density
+of {lean}`ξ` plus $`2 (m \|\sigma\|)^2 \|\xi\|^2`. -/
 private theorem norm_sq_apply_smul_fst_le {P : (ℝ × ℝ → E) → ℝ × ℝ → F} (σ : E →L[ℝ] F)
     {ξ : ℝ × ℝ → E} {β β' : ℝ → ℝ} {z : ℝ × ℝ} {m ε : ℝ} (hm : |β' z.1| ≤ m)
     (hPη : P (fun w ↦ β w.1 • ξ w) z = β z.1 • P ξ z + β' z.1 • σ (ξ z))
@@ -154,10 +167,12 @@ private theorem norm_sq_apply_smul_fst_le {P : (ℝ × ℝ → E) → ℝ × ℝ
     mul_nonneg (mul_nonneg (sq_nonneg ε) (sq_nonneg b))
       (sq_nonneg ‖fderiv ℝ ξ z stdComplexLineReal‖)]
 
-/-- **The cutoff estimate.** Let `β` be a `C²` cutoff with `|β'| ≤ m` such that `β ξ` vanishes
-outside the strip `(a, b) × ℝ`. If `P` satisfies the injectivity estimate with a constant
-`C ≥ 0` and `‖P ξ‖ ≤ ε (‖∂t ξ‖ + ‖ξ‖)` with `16 C ε² ≤ 1`, then the `W^{1,2}` energy of `ξ`
-weighted by `β²` on `[a, b] × [0, 1]` is at most `(8 C ‖σ‖² + 4) m²` times its `L²` norm there. -/
+/-- *The cutoff estimate.* Let {lean}`β` be a $`C^2` cutoff with $`|\beta'| \le m` such that
+$`\beta \xi` vanishes outside the strip $`(a, b) \times \mathbb{R}`. If {lean}`P` satisfies the
+injectivity estimate with a constant $`C \ge 0` and
+$`\|P \xi\| \le \varepsilon (\|\partial t \xi\| + \|\xi\|)` with $`16 C \varepsilon^2 \le 1`, then
+the $`W^{1,2}` energy of {lean}`ξ` weighted by $`\beta^2` on $`[a, b] \times [0, 1]` is at most
+$`(8 C \|\sigma\|^2 + 4) m^2` times its $`L^2` norm there. -/
 private theorem setIntegral_sq_mul_sobolev_le {P : (ℝ × ℝ → E) → ℝ × ℝ → F} (σ : E →L[ℝ] F)
     (hP : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → ∀ ⦃β β' : ℝ → ℝ⦄, (∀ s, HasDerivAt β (β' s) s) →
       ∀ z, P (fun w ↦ β w.1 • ξ w) z = β z.1 • P ξ z + β' z.1 • σ (ξ z))
@@ -215,10 +230,11 @@ private theorem setIntegral_sq_mul_sobolev_le {P : (ℝ × ℝ → E) → ℝ ×
   nlinarith [mul_nonneg hC (sq_nonneg (m * ‖σ‖)), mul_nonneg (mul_nonneg hC (sq_nonneg m))
     (sq_nonneg ‖σ‖), (setIntegral_nonneg hrect fun z _ ↦ by positivity : 0 ≤ L)]
 
-/-- **The `L²` norm on a rectangle against the cutoff scale.** Let `β` be a `C²` bump equal to `1`
-on `[-1, 1]` and to `0` outside `(-2, 2)`, with `|β'| ≤ M`, and cut `ξ` off by `β(s / R)`. Under the
-hypotheses of `setIntegral_sq_mul_sobolev_le`, for `0 < R₀ ≤ R` the `L²` norm of `ξ` on
-`[-R₀, R₀] × [0, 1]` is at most `(8 C ‖σ‖² + 4) (M / R)²` times its `L²` norm on the cylinder. -/
+/-- *The $`L^2` norm on a rectangle against the cutoff scale.* Let {lean}`β` be a $`C^2` bump equal
+to $`1` on $`[-1, 1]` and to $`0` outside $`(-2, 2)`, with $`|\beta'| \le M`, and cut {lean}`ξ` off
+by $`\beta(s / R)`. Under the hypotheses of {name}`setIntegral_sq_mul_sobolev_le`, for
+$`0 < R_0 \le R` the $`L^2` norm of {lean}`ξ` on $`[-R_0, R_0] \times [0, 1]` is at most
+$`(8 C \|\sigma\|^2 + 4) (M / R)^2` times its $`L^2` norm on the cylinder. -/
 private theorem setIntegral_norm_sq_le_div_sq {P : (ℝ × ℝ → E) → ℝ × ℝ → F} (σ : E →L[ℝ] F)
     (hP : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → ∀ ⦃β β' : ℝ → ℝ⦄, (∀ s, HasDerivAt β (β' s) s) →
       ∀ z, P (fun w ↦ β w.1 • ξ w) z = β z.1 • P ξ z + β' z.1 • σ (ξ z))
@@ -286,12 +302,13 @@ private theorem setIntegral_norm_sq_le_div_sq {P : (ℝ × ℝ → E) → ℝ ×
           (Eventually.of_forall fun z ↦ by positivity)
           (prod_mono (subset_univ _) subset_rfl).eventuallySubset) (by positivity)
 
-/-- **No small square-integrable approximate kernel.** Let `P` be an operator on sections of the
-cylinder obeying the Leibniz rule `P (β ξ) = β P ξ + β' σ ξ` for cutoffs `β(s)`, and satisfying the
-injectivity estimate `‖ξ‖²_{W^{1,2}} ≤ C ‖P ξ‖²_{L²}` on `C²` sections of period one in `t`
-vanishing outside a strip. If a `C²` section `ξ` of period one in `t`, square integrable on the
-cylinder `ℝ × [0, 1]`, satisfies `‖P ξ‖ ≤ ε (‖∂t ξ‖ + ‖ξ‖)` pointwise with `16 C ε² ≤ 1`, then
-`ξ = 0`. -/
+/-- *No small square-integrable approximate kernel.* Let {lean}`P` be an operator on sections of the
+cylinder obeying the Leibniz rule $`P(\beta \xi) = \beta P \xi + \beta' \sigma \xi` for cutoffs
+$`\beta(s)`, and satisfying the injectivity estimate $`\|\xi\|^2_{W^{1,2}} \le C \|P \xi\|^2_{L^2}`
+on $`C^2` sections of period one in $`t` vanishing outside a strip. If a $`C^2` section {lean}`ξ` of
+period one in $`t`, square integrable on the cylinder $`\mathbb{R} \times [0, 1]`, satisfies
+$`\|P \xi\| \le \varepsilon (\|\partial t \xi\| + \|\xi\|)` pointwise with
+$`16 C \varepsilon^2 \le 1`, then $`\xi = 0`. -/
 theorem eq_zero_of_forall_norm_le_of_integrableOn {P : (ℝ × ℝ → E) → ℝ × ℝ → F}
     (σ : E →L[ℝ] F)
     (hP : ∀ ⦃ξ : ℝ × ℝ → E⦄, ContDiff ℝ 2 ξ → ∀ ⦃β β' : ℝ → ℝ⦄, (∀ s, HasDerivAt β (β' s) s) →
@@ -344,8 +361,9 @@ variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
   [NormedAddCommGroup P] [NormedSpace ℝ P] (ω : SymplecticForm V)
   {J : P → V → V →L[ℝ] V} {Ks Kt : P → V → ℝ} {K : Set (P × V)}
 
-/-- The arithmetic of the quadratic estimate: if `N ≤ c (x² (1 + d) + x y)` with `d ≤ B`,
-`0 ≤ x ≤ ε` and `0 ≤ y`, then `N ≤ (max c 0 (1 + max B 0) + 1) ε (y + x)`. -/
+/-- The arithmetic of the quadratic estimate: if $`N \le c (x^2 (1 + d) + x y)` with $`d \le B`,
+$`0 \le x \le \varepsilon` and $`0 \le y`, then
+$`N \le (\max c 0 (1 + \max B 0) + 1) \varepsilon (y + x)`. -/
 private theorem norm_le_of_le_quadratic {N c x d y B ε : ℝ} (hN : N ≤ c * (x ^ 2 * (1 + d) + x * y))
     (hd : d ≤ B) (hx : 0 ≤ x) (hxε : x ≤ ε) (hy : 0 ≤ y) (hd0 : 0 ≤ d) :
     N ≤ (max c 0 * (1 + max B 0) + 1) * ε * (y + x) := by
@@ -364,9 +382,9 @@ private theorem norm_le_of_le_quadratic {N c x d y B ε : ℝ} (hN : N ≤ c * (
         nlinarith [mul_nonneg (mul_nonneg hc0 hε) hy, mul_nonneg hε hy, mul_nonneg hε hx,
           mul_nonneg (mul_nonneg (mul_nonneg hc0 hB0) hε) hy, mul_nonneg (mul_nonneg hc0 hε) hx]
 
-/-- The smallness condition of `Floer.eq_zero_of_forall_norm_le_of_integrableOn` for the threshold
-chosen in `exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero`: if `A > 0` and
-`0 ≤ ε ≤ 1 / (4 A (max C 0 + 1))`, then `16 C (A ε)² ≤ 1`. -/
+/-- The smallness condition of {name}`Floer.eq_zero_of_forall_norm_le_of_integrableOn` for the
+threshold chosen in {forward}`exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero`: if $`A > 0`
+and $`0 \le \varepsilon \le 1 / (4 A (\max(C, 0) + 1))`, then $`16 C (A \varepsilon)^2 \le 1`. -/
 private theorem sixteen_mul_sq_le_one {A C ε : ℝ} (hA : 0 < A) (hε0 : 0 ≤ ε)
     (hε : ε ≤ 1 / (4 * A * (max C 0 + 1))) : 16 * C * (A * ε) ^ 2 ≤ 1 := by
   set C' := max C 0
@@ -382,15 +400,16 @@ private theorem sixteen_mul_sq_le_one {A C ε : ℝ} (hA : 0 < A) (hε0 : 0 ≤ 
   nlinarith [mul_le_mul_of_nonneg_left hsq (by positivity : (0 : ℝ) ≤ 16 * C'),
     mul_le_mul_of_nonneg_right hC' (by positivity : (0 : ℝ) ≤ 16 * (A * ε) ^ 2)]
 
-/-- **Local uniqueness of regular Floer solutions.** Let `K` be a compact set of pairs `(p, y)` of
-a parameter and a target point at which `J` is jointly `C²` and `Ks`, `Kt` are jointly `C³`, and
-let `C` and `B` be constants. There is `ε > 0` with the following property. Let `u` be a solution
-of the Floer equation with data pulled back along a parameter map `φ`, whose graph `(φ z, u z)`
-stays in `K`, whose slice defect `∂t u - X_{Kt}(u)` is bounded by `B`, and whose linearized operator
-`D_u` satisfies the injectivity estimate `‖ξ‖²_{W^{1,2}} ≤ C ‖D_u ξ‖²_{L²}` on `C²` maps of period
-one in `t` vanishing outside a strip. If `ξ` is a `C²` map of period one in `t`, square integrable
-on `ℝ × [0, 1]`, with `‖ξ‖ ≤ ε` everywhere, and `u + ξ` solves the same Floer equation, then
-`ξ = 0`. -/
+/-- *Local uniqueness of regular Floer solutions.* Let {lean}`K` be a compact set of pairs $`(p, y)`
+of a parameter and a target point at which {lean}`J` is jointly $`C^2` and {lean}`Ks`, {lean}`Kt`
+are jointly $`C^3`, and let {lean}`C` and {lean}`B` be constants. There is $`\varepsilon > 0` with
+the following property. Let $`u` be a solution of the Floer equation with data pulled back along a
+parameter map $`\varphi`, whose graph $`(\varphi z, u z)` stays in {lean}`K`, whose slice defect
+$`\partial t u - X_{Kt}(u)` is bounded by {lean}`B`, and whose linearized operator $`D_u` satisfies
+the injectivity estimate $`\|\xi\|^2_{W^{1,2}} \le C \|D_u \xi\|^2_{L^2}` on $`C^2` maps of period
+one in $`t` vanishing outside a strip. If $`\xi` is a $`C^2` map of period one in $`t`, square
+integrable on $`\mathbb{R} \times [0, 1]`, with $`\|\xi\| \le \varepsilon` everywhere, and
+$`u + \xi` solves the same Floer equation, then $`\xi = 0`. -/
 theorem exists_pos_forall_eq_zero_of_floerOperator_add_eq_zero (hK : IsCompact K)
     (hJ : ∀ q ∈ K, ContDiffAt ℝ 2 (Function.uncurry J) q)
     (hKs : ∀ q ∈ K, ContDiffAt ℝ 3 (Function.uncurry Ks) q)

@@ -10,78 +10,87 @@ public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Level
 import TauCeti.Geometry.Manifold.ContMDiff.HalfCylinder
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Germ
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No energy is lost along the end of Floer half-cylinders in a weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold, let `H` be a Hamiltonian and `J_t` almost complex structures
-tamed by `ω`. Let `u_k : ℝ × ℝ → M` be maps of period one in `t`, `C²` on the half-cylinder
-`s > a`, which solve the Floer equation `∂ₛu + J_t(u) (∂ₜu - X_{H_t}(u)) = 0` beyond a height `b`.
-These are the ends of the Floer domains of Hamiltonian Floer theory read in end coordinates, such as
-the readings `u ∘ φ'_q` of a Floer pair of pants in the positive end chart of its end `q`
-(`TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold, let $`H` be a Hamiltonian and $`J_t` almost complex
+structures tamed by $`\omega`. Let $`u_k : \mathbb{R} \times \mathbb{R} \to M` be maps of period one
+in $`t`, $`C^2` on the half-cylinder $`s > a`, which solve the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` beyond a height $`b`. These are the ends of
+the Floer domains of Hamiltonian Floer theory read in end coordinates, such as the readings
+$`u \circ \varphi'_q` of a Floer pair of pants in the positive end chart of its end $`q`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback")}`TauCeti.SmoothTwoForm.contMDiffOn_and_periodic_and_isComplexLinearMap_comp_positiveEndChart`).
 
-Along a subsequence such ends converge, on the half-cylinder, to a limit `v`, and at heights
-`R_k → ∞` their translates converge to a level `g`, a Floer cylinder. The matching conditions that
-join the limit and the levels at orbits
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`) take as hypotheses that
-no energy is lost along the necks between them and beyond the last level. This file derives these
-energy statements from the action `A_H` of contractible loops (`TauCeti.contractibleLoopAction`),
-as `TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.EnergyCount` does for Floer cylinders.
-All results are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+Along a subsequence such ends converge, on the half-cylinder, to a limit $`v`, and at heights
+$`R_k \to \infty` their translates converge to a level $`g`, a Floer cylinder. The matching
+conditions that join the limit and the levels at orbits
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`) take as
+hypotheses that no energy is lost along the necks between them and beyond the last level. This file
+derives these energy statements from the action $`A_H` of contractible loops
+({name}`TauCeti.contractibleLoopAction`), as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.EnergyCount` does for
+Floer cylinders. All results are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **The energy of an end is the drop of the action.** Over a rectangle `[c, d] × [0, 1]` beyond
-  the height `b`, the energy of `u` is `A_H(u(c, ·)) - A_H(u(d, ·))`
-  (`setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_of_contMDiffOn`), and
-  over `[c, ∞) × [0, 1]` it is `A_H(u(c, ·)) - L` when the actions tend to `L` along the end
-  (`setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_contractibleLoopAction_of_contMDiffOn`).
+* *The energy of an end is the drop of the action.* Over a rectangle $`[c, d] \times [0, 1]` beyond
+  the height $`b`, the energy of $`u` is $`A_H(u(c, \cdot)) - A_H(u(d, \cdot))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_of_contMDiffOn)}`setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_of_contMDiffOn`),
+  and over $`[c, \infty) \times [0, 1]` it is $`A_H(u(c, \cdot)) - L` when the actions tend to $`L`
+  along the end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_contractibleLoopAction_of_contMDiffOn)}`setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_contractibleLoopAction_of_contMDiffOn`).
   The first is the identity for Floer cylinders
-  (`IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub` in
-  `TauCeti.SmoothTwoForm`), applied to the reparametrization `u(θ(s), t)` by a smooth `θ` with
-  values in `(a, ∞)` which is the identity beyond a level below `c`: a map on the whole cylinder
-  which agrees with `u` near the rectangle
-  (`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioi_prod`). The second follows from the
-  first on the rectangles `[c, c + n] × [0, 1]`, which exhaust the half-strip.
-* **Actions of converging loops.** If maps converge in `C¹` on an open set containing the loops at
-  a height `s`, in the form given by the compactness theorems, the actions of their loops at `s`
-  converge (`exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformlyOn`, in the
-  namespace `TauCeti.SmoothTwoForm`). Applied to the limit `v` on the half-cylinder and to the
-  translates at the heights of a level
-  (`exists_isCap_and_tendsto_contractibleLoopAction_add_of_contMDiffOn`, in the same namespace),
-  this controls the actions at both ends of a neck.
-* **No energy is lost along a neck whose action gap closes.** Let the `u_k` converge to `v` on the
-  half-cylinder and their translates at heights `R_k → ∞` to a level `g`. If the actions of the
-  loops of `v` tend to `a'` along the end, those of `g` tend to `a''` as `s → -∞`, and
-  `a' ≤ a''`, then for every `δ > 0` there is `ρ` such that the energy of `u_k` over
-  `(ρ, R_k - ρ) × [0, 1]` is eventually less than `δ`
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn`):
-  it is `A_H(u_k(ρ, ·)) - A_H(u_k(R_k - ρ, ·))`, which tends to `A_H(v(ρ, ·)) - A_H(g(-ρ, ·))` and
-  then to `a' - a'' ≤ 0`. The same holds between two levels at heights `σ_k` and `σ'_k` with
-  `σ'_k - σ_k → ∞` (`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn`).
-* **No energy is lost beyond a level, or along the whole end, whose action reaches that of the
-  ends.** If the actions of every `u_k` tend to `a₁` along the end, and those of the level `g` tend
-  to at most `a₁` as `s → ∞`, no energy is lost over `(R_k + ρ, ∞) × [0, 1]`
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn`); if those of
-  the limit `v` tend to at most `a₁` along the end, none is lost over `(ρ, ∞) × [0, 1]`
-  (`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendstoLocallyUniformlyOn`).
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub)}`IsNondegenerate.setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub`
+  in {name}`TauCeti.SmoothTwoForm`), applied to the reparametrization $`u(\theta(s), t)` by a smooth
+  $`\theta` with values in $`(a, \infty)` which is the identity beyond a level below $`c`: a map on
+  the whole cylinder which agrees with $`u` near the rectangle
+  ({name}`TauCeti.exists_contMDiff_periodic_eq_of_contMDiffOn_Ioi_prod`). The second follows from
+  the first on the rectangles $`[c, c + n] \times [0, 1]`, which exhaust the half-strip.
+* *Actions of converging loops.* If maps converge in $`C^1` on an open set containing the loops at a
+  height $`s`, in the form given by the compactness theorems, the actions of their loops at $`s`
+  converge
+  ({name (full := TauCeti.SmoothTwoForm.exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformlyOn)}`exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformlyOn`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`). Applied to the limit $`v` on the half-cylinder
+  and to the translates at the heights of a level
+  ({name (full := TauCeti.SmoothTwoForm.exists_isCap_and_tendsto_contractibleLoopAction_add_of_contMDiffOn)}`exists_isCap_and_tendsto_contractibleLoopAction_add_of_contMDiffOn`,
+  in the same namespace), this controls the actions at both ends of a neck.
+* *No energy is lost along a neck whose action gap closes.* Let the $`u_k` converge to $`v` on the
+  half-cylinder and their translates at heights $`R_k \to \infty` to a level $`g`. If the actions of
+  the loops of $`v` tend to $`a'` along the end, those of $`g` tend to $`a''` as $`s \to -\infty`,
+  and $`a' \le a''`, then for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k`
+  over $`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn)}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn`):
+  it is $`A_H(u_k(\rho, \cdot)) - A_H(u_k(R_k - \rho, \cdot))`, which tends to
+  $`A_H(v(\rho, \cdot)) - A_H(g(-\rho, \cdot))` and then to $`a' - a'' \le 0`. The same holds
+  between two levels at heights $`\sigma_k` and $`\sigma'_k` with $`\sigma'_k - \sigma_k \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn)}`forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn`).
+* *No energy is lost beyond a level, or along the whole end, whose action reaches that of the ends.*
+  If the actions of every $`u_k` tend to $`a_1` along the end, and those of the level $`g` tend to
+  at most $`a_1` as $`s \to \infty`, no energy is lost over $`(R_k + \rho, \infty) \times [0, 1]`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn)}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn`);
+  if those of the limit $`v` tend to at most $`a_1` along the end, none is lost over
+  $`(\rho, \infty) \times [0, 1]`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendstoLocallyUniformlyOn)}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendstoLocallyUniformlyOn`).
 
-For the readings `u_k ∘ φ'_q` of Floer pairs of pants, with the end Hamiltonian
-`TauCeti.Floer.positiveEndHamiltonian H q`, the conclusions of the neck, beyond-the-level and
-whole-end statements are the energy hypotheses of the matching conditions at the end `q`, and that
+For the readings $`u_k \circ \varphi'_q` of Floer pairs of pants, with the end Hamiltonian
+$`\operatorname{positiveEndHamiltonian}(H, q)`, the conclusions of the neck, beyond-the-level and
+whole-end statements are the energy hypotheses of the matching conditions at the end $`q`, and that
 of the statement between two levels is the energy hypothesis of the matching of consecutive levels
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`). The choice of the heights at
-which the actions satisfy the inequalities, and the assembly of the levels into a broken limit, are
-not treated here.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`). The choice
+of the heights at which the actions satisfy the inequalities, and the assembly of the levels into a
+broken limit, are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the energy identity and the energy of the necks.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compactness of the moduli spaces of pairs of pants up to breaking at
   the ends.
 -/
@@ -101,12 +110,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-! ### The energy of an end -/
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The energy of a Floer half-cylinder over a rectangle is the drop of the action.** Let `ω` be
-a nondegenerate weakly exact two-form on a finite-dimensional manifold, `H` a `C¹` Hamiltonian and
-`J_t` almost complex structures tamed by `ω`. Let `u` be a map of period one in `t`, `C²` on the
-half-cylinder `s > a`, one loop of which beyond `a` has a cap, solving the Floer equation of
-`H_t dt` and `J_t` on `[c, d] × [0, 1]` for `a < c ≤ d`. Then the energy of `u` over
-`[c, d] × [0, 1]` is `A_H(u(c, ·)) - A_H(u(d, ·))`. -/
+/-- *The energy of a Floer half-cylinder over a rectangle is the drop of the action.* Let {lean}`ω`
+be a nondegenerate weakly exact two-form on a finite-dimensional manifold, {lean}`H` a $`C^1`
+Hamiltonian and $`J_t` almost complex structures tamed by {lean}`ω`. Let {lean}`u` be a map of
+period one in $`t`, $`C^2` on the half-cylinder $`s > a`, one loop of which beyond {lean}`a` has a
+cap, solving the Floer equation of $`H_t dt` and $`J_t` on $`[c, d] \times [0, 1]` for
+$`a < c \le d`. Then the energy of {lean}`u` over $`[c, d] \times [0, 1]` is
+$`A_H(u(c, \cdot)) - A_H(u(d, \cdot))`. -/
 theorem setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_of_contMDiffOn
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -138,11 +148,12 @@ theorem setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_o
     rw [ω.floerEnergyDensity_congr_of_eventuallyEq _ _ (hgerm hz.1.1)]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **The energy of a Floer half-cylinder beyond a height is the drop of the action.** Under the
+/-- *The energy of a Floer half-cylinder beyond a height is the drop of the action.* Under the
 hypotheses of
-`setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_of_contMDiffOn`, with the
-Floer equation on `[c, ∞) × [0, 1]`, if the actions of the loops `u(s, ·)` tend to `L` as `s → ∞`,
-then the energy of `u` over `[c, ∞) × [0, 1]` is `A_H(u(c, ·)) - L`. -/
+{name}`setLIntegral_Icc_prod_floerEnergyDensity_eq_contractibleLoopAction_sub_of_contMDiffOn`, with
+the Floer equation on $`[c, \infty) \times [0, 1]`, if the actions of the loops $`u(s, \cdot)` tend
+to {lean}`L` as $`s \to \infty`, then the energy of {lean}`u` over $`[c, \infty) \times [0, 1]` is
+$`A_H(u(c, \cdot)) - L`. -/
 theorem setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_contractibleLoopAction_of_contMDiffOn
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -168,8 +179,9 @@ theorem setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_contractibleLoopAction
   rw [setLIntegral_Ici_prod_eq_ofReal_of_tendsto hE hL.neg, sub_neg_eq_add, neg_add_eq_sub]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The energy of a Floer half-cylinder over a window `(c, d) × [0, 1]` beyond the heights `a` and
-`b` is less than `δ` when the action drops by less than `δ` across it. -/
+/-- The energy of a Floer half-cylinder over a window $`(c, d) \times [0, 1]` beyond the heights
+{lean}`a` and {lean}`b` is less than {lean}`δ` when the action drops by less than {lean}`δ` across
+it. -/
 private theorem lintegral_floerEnergyDensity_Ioo_lt_of_contractibleLoopAction_sub_lt
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -193,8 +205,9 @@ private theorem lintegral_floerEnergyDensity_Ioo_lt_of_contractibleLoopAction_su
     _ < ENNReal.ofReal δ := (ENNReal.ofReal_lt_ofReal_iff hδ).2 h
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The energy of a Floer half-cylinder over `(c, ∞) × [0, 1]` beyond the heights `a` and `b` is
-less than `δ` when the action drops by less than `δ` from `c` to its limit `L` as `s → ∞`. -/
+/-- The energy of a Floer half-cylinder over $`(c, \infty) \times [0, 1]` beyond the heights
+{lean}`a` and {lean}`b` is less than {lean}`δ` when the action drops by less than {lean}`δ` from
+{lean}`c` to its limit {lean}`L` as $`s \to \infty`. -/
 private theorem lintegral_floerEnergyDensity_Ioi_lt_of_contractibleLoopAction_sub_lt
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -223,11 +236,11 @@ section Actions
 
 variable [CompactSpace M] {F : Type*} [UniformSpace F] [T2Space F] {e : M → F}
 
-/-- **Actions of loops of converging half-cylinders.** Let maps `u_k`, `C²` on the half-cylinder
-`s > a` and of period one in `t`, with a capped loop beyond `a`, converge on the half-cylinder to a
-map `v`, `C²` there and of period one in `t`, in the form of
-`exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformlyOn`. Then for every
-`r > a` the actions of the loops `u_k(r, ·)` tend to the action of the loop `v(r, ·)`. -/
+/-- *Actions of loops of converging half-cylinders.* Let maps $`u_k`, $`C^2` on the half-cylinder
+$`s > a` and of period one in $`t`, with a capped loop beyond {lean}`a`, converge on the
+half-cylinder to a map {lean}`v`, $`C^2` there and of period one in $`t`, in the form of
+{name}`exists_isCap_and_tendsto_contractibleLoopAction_of_tendstoLocallyUniformlyOn`. Then for every
+$`r > a` the actions of the loops $`u_k(r, \cdot)` tend to the action of the loop $`v(r, \cdot)`. -/
 private theorem tendsto_contractibleLoopAction_of_contMDiffOn (hωe : IsWeaklyExact ω.val)
     (hH : Continuous (uncurry H)) (he : Continuous e) (he_inj : Injective e)
     {u : ℕ → ℝ × ℝ → M} {a : ℝ} (hu : ∀ k, ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 2 (u k) (Ioi a ×ˢ univ))
@@ -247,18 +260,20 @@ private theorem tendsto_contractibleLoopAction_of_contMDiffOn (hωe : IsWeaklyEx
 
 /-! ### No energy is lost along the end -/
 
-/-- **No energy is lost along the neck between the limit of the ends and a level.** Let `ω` be a
-nondegenerate weakly exact two-form on a closed manifold `M`, `H` a `C¹` Hamiltonian and `J_t`
-almost complex structures tamed by `ω`. Let `u_k` be maps of period one in `t`, `C²` on the
-half-cylinder `s > a`, with a capped loop beyond `a`, solving the Floer equation of `H_t dt` and
-`J_t` beyond the height `b`. Suppose that the `u_k` converge on the half-cylinder to a map `v`,
-`C²` there and of period one in `t`, and that their translates `u_k(· + R_k, ·)`, for heights
-`R_k → ∞`, converge on the whole cylinder to a `C²` map `g` of period one in `t`, both in the form
-given by the compactness theorems: locally uniformly after an injective continuous map `e` into a
-Hausdorff uniform space, with their derivatives converging locally uniformly in every extended
-chart. If the actions of the loops of `v` tend to `a'` as `s → ∞`, those of `g` tend to `a''` as
-`s → -∞`, and `a' ≤ a''`, then no energy is lost along the neck: for every `δ > 0` there is `ρ`
-such that the energy of `u_k` over `(ρ, R_k - ρ) × [0, 1]` is less than `δ` for all large `k`. -/
+/-- *No energy is lost along the neck between the limit of the ends and a level.* Let {lean}`ω` be a
+nondegenerate weakly exact two-form on a closed manifold {lean}`M`, {lean}`H` a $`C^1` Hamiltonian
+and $`J_t` almost complex structures tamed by {lean}`ω`. Let $`u_k` be maps of period one in $`t`,
+$`C^2` on the half-cylinder $`s > a`, with a capped loop beyond {lean}`a`, solving the Floer
+equation of $`H_t dt` and $`J_t` beyond the height {lean}`b`. Suppose that the $`u_k` converge on
+the half-cylinder to a map {lean}`v`, $`C^2` there and of period one in $`t`, and that their
+translates $`u_k(\cdot + R_k, \cdot)`, for heights $`R_k \to \infty`, converge on the whole cylinder
+to a $`C^2` map {lean}`g` of period one in $`t`, both in the form given by the compactness theorems:
+locally uniformly after an injective continuous map {lean}`e` into a Hausdorff uniform space, with
+their derivatives converging locally uniformly in every extended chart. If the actions of the loops
+of {lean}`v` tend to {lean}`a'` as $`s \to \infty`, those of {lean}`g` tend to {lean}`a''` as
+$`s \to -\infty`, and $`a' \le a''`, then no energy is lost along the neck: for every $`\delta > 0`
+there is $`\rho` such that the energy of $`u_k` over $`(\rho, R_k - \rho) \times [0, 1]` is less
+than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -312,14 +327,15 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoL
   exact lintegral_floerEnergyDensity_Ioo_lt_of_contractibleLoopAction_sub_lt hω hωe hH hJt (hu k)
     (hper k) (hfl k) (hcap k) hρa hρb (by linarith) hδ hk
 
-/-- **No energy is lost along the neck between two levels of the ends.** Under the hypotheses of
-`forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn` on the
-maps `u_k`, let `σ_k → ∞` and `σ'_k - σ_k → ∞`, and suppose that the translates `u_k(· + σ_k, ·)`
-and `u_k(· + σ'_k, ·)` converge to `C²` maps `g` and `g'` of period one in `t`, in the form given by
-the compactness theorems. If the actions of the loops of `g` tend to `a'` as `s → ∞`, those of `g'`
-tend to `a''` as `s → -∞`, and `a' ≤ a''`, then no energy is lost along the neck: for every
-`δ > 0` there is `ρ` such that the energy of `u_k` over `(σ_k + ρ, σ'_k - ρ) × [0, 1]` is less than
-`δ` for all large `k`. -/
+/-- *No energy is lost along the neck between two levels of the ends.* Under the hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn` on
+the maps $`u_k`, let $`\sigma_k \to \infty` and $`\sigma'_k - \sigma_k \to \infty`, and suppose that
+the translates $`u_k(\cdot + \sigma_k, \cdot)` and $`u_k(\cdot + \sigma'_k, \cdot)` converge to
+$`C^2` maps {lean}`g` and {lean}`g'` of period one in $`t`, in the form given by the compactness
+theorems. If the actions of the loops of {lean}`g` tend to {lean}`a'` as $`s \to \infty`, those of
+{lean}`g'` tend to {lean}`a''` as $`s \to -\infty`, and $`a' \le a''`, then no energy is lost along
+the neck: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` over
+$`(\sigma_k + \rho, \sigma'_k - \rho) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -375,14 +391,15 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_lt_of_contMDiffOn
     (hper k) (hfl k) (hcap k) ((le_max_left _ _).trans_lt hab)
     ((le_max_right _ _).trans hab.le) (by linarith) hδ hk
 
-/-- **No energy is lost beyond a level whose end action is that of the ends.** Under the hypotheses
-of `forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn` on
-the maps `u_k`, suppose that the actions of the loops of every `u_k` tend to `a₁` as `s → ∞`, and
-that the translates `u_k(· + R_k, ·)`, for heights `R_k → ∞`, converge to a `C²` map `g` of period
-one in `t` in the form given by the compactness theorems. If the actions of the loops of `g` tend to
-`a'` as `s → ∞` and `a' ≤ a₁`, then no energy is lost beyond the level: for every `δ > 0` there is
-`ρ` such that the energy of `u_k` over `(R_k + ρ, ∞) × [0, 1]` is less than `δ` for all large
-`k`. -/
+/-- *No energy is lost beyond a level whose end action is that of the ends.* Under the hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn` on
+the maps $`u_k`, suppose that the actions of the loops of every $`u_k` tend to {lean}`a₁` as
+$`s \to \infty`, and that the translates $`u_k(\cdot + R_k, \cdot)`, for heights $`R_k \to \infty`,
+converge to a $`C^2` map {lean}`g` of period one in $`t` in the form given by the compactness
+theorems. If the actions of the loops of {lean}`g` tend to {lean}`a'` as $`s \to \infty` and
+$`a' \le a_1`, then no energy is lost beyond the level: for every $`\delta > 0` there is $`\rho`
+such that the energy of $`u_k` over $`(R_k + \rho, \infty) \times [0, 1]` is less than {lean}`δ` for
+all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_contMDiffOn
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
@@ -420,12 +437,13 @@ theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_add_lt_of_cont
     (hper k) (hfl k) (hcap k) (hu₁ k) ((le_max_left _ _).trans_lt hab)
     ((le_max_right _ _).trans hab.le) hδ (by linarith)
 
-/-- **No energy is lost along the end when the limit keeps the end action.** Under the hypotheses
-of `forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn` on
-the maps `u_k` and their limit `v` on the half-cylinder, suppose that the actions of the loops of
-every `u_k` tend to `a₁` as `s → ∞`. If the actions of the loops of `v` tend to `a'` as `s → ∞` and
-`a' ≤ a₁`, then no energy is lost along the end: for every `δ > 0` there is `ρ` such that the
-energy of `u_k` over `(ρ, ∞) × [0, 1]` is less than `δ` for all large `k`. -/
+/-- *No energy is lost along the end when the limit keeps the end action.* Under the hypotheses of
+{name}`forall_exists_eventually_lintegral_floerEnergyDensity_Ioo_lt_of_tendstoLocallyUniformlyOn` on
+the maps $`u_k` and their limit {lean}`v` on the half-cylinder, suppose that the actions of the
+loops of every $`u_k` tend to {lean}`a₁` as $`s \to \infty`. If the actions of the loops of
+{lean}`v` tend to {lean}`a'` as $`s \to \infty` and $`a' \le a_1`, then no energy is lost along the
+end: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` over
+$`(\rho, \infty) \times [0, 1]` is less than {lean}`δ` for all large $`k`. -/
 theorem forall_exists_eventually_lintegral_floerEnergyDensity_Ioi_lt_of_tendstoLocallyUniformlyOn
     (hω : ω.IsNondegenerate) (hωe : IsWeaklyExact ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))

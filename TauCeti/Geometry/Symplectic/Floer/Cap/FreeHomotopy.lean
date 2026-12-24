@@ -12,66 +12,74 @@ import TauCeti.Analysis.SpecialFunctions.Complex.UnitCircleLoop
 import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a cap lifted along a smooth free homotopy of loops
 
-A Floer cylinder, the end of a pair of pants or the core of a pair of pants is a homotopy of
-loops whose base point moves: a free homotopy of loops `F` from a loop `γ₀` at `x` to a loop `γ₁`
-at `y`. Caps of `γ₀` lift along it to caps of `γ₁`
-(`TauCeti.Floer.RawCap.transportAlong`, `TauCeti.Floer.SphericalCapClass.transportAlong`): the cap
-is transported along the seam `s ↦ F (s, 0)` and then glued to the conjugated based homotopy. The
-energy identity of a Floer solution has the area `∫ F^* ω` of the cylinder as its topological term,
-and capped Floer theory needs this term as a difference of areas of caps of the two ends. This
-file computes the area of a lifted cap when `F` is smooth.
+A Floer cylinder, the end of a pair of pants or the core of a pair of pants is a homotopy of loops
+whose base point moves: a free homotopy of loops $`F` from a loop $`\gamma_0` at $`x` to a loop
+$`\gamma_1` at $`y`. Caps of $`\gamma_0` lift along it to caps of $`\gamma_1`
+({name}`TauCeti.Floer.RawCap.transportAlong`,
+{name}`TauCeti.Floer.SphericalCapClass.transportAlong`): the cap is transported along the seam
+$`s \mapsto F (s, 0)` and then glued to the conjugated based homotopy. The energy identity of a
+Floer solution has the area $`\int F^* \omega` of the cylinder as its topological term, and capped
+Floer theory needs this term as a difference of areas of caps of the two ends. This file computes
+the area of a lifted cap when $`F` is smooth.
 
-Let `F` be given on `[0, 1] × [0, 1]` by a smooth map `f : ℝ × ℝ → M` of period one in the second
-coordinate, into a compact manifold `M`, and let `φ` be a closed `C¹` two-form. Then for every raw
-cap `D` of `γ₀`, when both loops have smooth based caps,
+Let $`F` be given on $`[0, 1] \times [0, 1]` by a smooth map
+$`f : \mathbb{R} \times \mathbb{R} \to M` of period one in the second coordinate, into a compact
+manifold $`M`, and let $`\varphi` be a closed $`C^1` two-form. Then for every raw cap $`D` of
+$`\gamma_0`, when both loops have smooth based caps,
 
-`area (transportAlong F D) = area D - ∫_{[0, 1]²} f^* φ`
+$`\operatorname{area}(\operatorname{transportAlong}(F, D)) = \operatorname{area}(D) - \int_{[0, 1]^2} f^* \varphi`
 
-(`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`), and the same holds for cap
-classes (`TauCeti.Floer.SphericalCapClass.area_transportAlong_of_forall_apply_eq`). The area is
-measured with the cap oriented from its loop to its centre, as in `TauCeti.Floer.RawCap.area`; the
-lifted cap runs backwards through the cylinder from `γ₁` to `γ₀` and then through `D`, which
-accounts for the sign. When the seam of `F` stays at the base point this is the gluing law
-`TauCeti.Floer.RawCap.area_homotopyClass_comp`; the point here is that the seam may move.
+({forward}`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`), and the same holds for cap
+classes ({forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_of_forall_apply_eq`). The
+area is measured with the cap oriented from its loop to its centre, as in
+{name}`TauCeti.Floer.RawCap.area`; the lifted cap runs backwards through the cylinder from
+$`\gamma_1` to $`\gamma_0` and then through $`D`, which accounts for the sign. When the seam of $`F`
+stays at the base point this is the gluing law {name}`TauCeti.Floer.RawCap.area_homotopyClass_comp`;
+the point here is that the seam may move.
 
 The proof reduces to the disc swept out by the image of a smooth map of the plane, whose area is
-computed in `TauCeti.Geometry.Symplectic.Floer.Cap.Disc`.
+computed in {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Disc`.
 
-* Both sides change by the same integral over a sphere when `D` changes
-  (`TauCeti.Floer.RawCap.transportAlong_vadd`, `TauCeti.Floer.RawCap.area_vadd`, and the
+* Both sides change by the same integral over a sphere when $`D` changes
+  ({name}`TauCeti.Floer.RawCap.transportAlong_vadd`, {name}`TauCeti.Floer.RawCap.area_vadd`, and the
   invariance of the integral over spheres under change of base point,
-  `TauCeti.sphereIntegral_homotopyGroupTransport`), so it suffices to take for `D` the raw cap of a
-  smooth based cap `u` of `γ₀`, reparametrized to rest near the ends of its parameter interval.
+  {name}`TauCeti.sphereIntegral_homotopyGroupTransport`), so it suffices to take for $`D` the raw
+  cap of a smooth based cap $`u` of $`\gamma_0`, reparametrized to rest near the ends of its
+  parameter interval.
 * That raw cap is the trivial cap of the constant loop lifted along the free homotopy swept out by
-  `u` run backwards, and lifting along the concatenation of that homotopy with `F` is lifting along
-  each in turn (`TauCeti.Floer.RawCap.transportAlong_trans`). After a reparametrization of the time
-  of `F`, which does not change the lift (`TauCeti.Floer.RawCap.transportAlong_reparamTime`), this
-  concatenation is the image of the radial homotopy `(s, t) ↦ s e^{2π i t}` of the plane
-  (`TauCeti.unitCircleRadialHomotopy`) under the smooth map `v` that sends `ρ e^{2π i t}` to the
-  disc `u` for `ρ ≤ 1/2` and to the cylinder `f` for `ρ ≥ 1/2`, read in polar coordinates. It is
-  smooth across the circle `ρ = 1/2` because both pieces rest there, and at the origin because `u`
-  rests at its centre.
-* The area of the resulting cap is the integral of `φ` over the cone
-  `(s, t) ↦ v((1 - s) e^{2π i t})`
-  (`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`), which splits into the
-  integral over `u` minus the integral over `f`.
+  $`u` run backwards, and lifting along the concatenation of that homotopy with $`F` is lifting
+  along each in turn ({name}`TauCeti.Floer.RawCap.transportAlong_trans`). After a reparametrization
+  of the time of $`F`, which does not change the lift
+  ({name}`TauCeti.Floer.RawCap.transportAlong_reparamTime`), this concatenation is the image of the
+  radial homotopy $`(s, t) \mapsto s e^{2\pi i t}` of the plane
+  ({name}`TauCeti.unitCircleRadialHomotopy`) under the smooth map $`v` that sends
+  $`\rho e^{2\pi i t}` to the disc $`u` for $`\rho \le 1/2` and to the cylinder $`f` for
+  $`\rho \ge 1/2`, read in polar coordinates. It is smooth across the circle $`\rho = 1/2` because
+  both pieces rest there, and at the origin because $`u` rests at its centre.
+* The area of the resulting cap is the integral of $`\varphi` over the cone
+  $`(s, t) \mapsto v((1 - s) e^{2\pi i t})`
+  ({name}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`), which splits into the
+  integral over $`u` minus the integral over $`f`.
 
 ## Main results
 
-* `TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`: the area of a raw cap lifted
-  along a smooth free homotopy of loops.
-* `TauCeti.Floer.SphericalCapClass.area_transportAlong_of_forall_apply_eq`: the same for cap
-  classes.
+* {forward}`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`: the area of a raw cap
+  lifted along a smooth free homotopy of loops.
+* {forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_of_forall_apply_eq`: the same for
+  cap classes.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.1, on the action of paths on higher homotopy groups
-  and the loop-space description of `π₂`.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* A. Hatcher, _Algebraic Topology_, Section 4.1, on the action of paths on higher homotopy groups
+  and the loop-space description of $`\pi_2`.
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524, Section 3, on capped orbits and the energy of cylinders.
 -/
 
@@ -99,10 +107,11 @@ variable {x y : M} {γ₀ : Ω M x} {γ₁ : Ω M y} {u : ℝ × ℝ → M}
 
 variable {f : ℝ × ℝ → M}
 
-/-- The map `(ρ, t) ↦ u (κ (1 - 2ρ), t)` for `ρ ≤ 1/2` and `f (κ (2ρ - 1), t)` for `ρ > 1/2`,
-where `κ` is the collared smooth transition `TauCeti.collaredSmoothTransition`, read in polar
-coordinates `ρ e^{2π i t}` of the plane: the cap `u` on the disc of radius `1/2`, with its centre at
-the origin, and the cylinder `f` on the annulus `1/2 ≤ ρ ≤ 1`. -/
+/-- The map $`(\rho, t) \mapsto u (\kappa (1 - 2\rho), t)` for $`\rho \le 1/2` and
+$`f (\kappa (2\rho - 1), t)` for $`\rho > 1/2`, where $`\kappa` is the collared smooth transition
+{name}`TauCeti.collaredSmoothTransition`, read in polar coordinates $`\rho e^{2\pi i t}` of the
+plane: the cap {lean}`u` on the disc of radius $`1/2`, with its centre at the origin, and the
+cylinder {lean}`f` on the annulus $`1/2 \le \rho \le 1`. -/
 private def discMap (u f : ℝ × ℝ → M) (z : ℝ × ℝ) : M :=
   if z.1 ≤ 1 / 2 then u (collaredSmoothTransition (1 - 2 * z.1), z.2)
   else f (collaredSmoothTransition (2 * z.1 - 1), z.2)
@@ -111,7 +120,7 @@ variable (hu : IsSmoothBasedCap I γ₀ u) (hfp : ∀ z : ℝ × ℝ, f (z.1, z.
   (hγ₀ : ∀ t : unitInterval, f (0, t) = γ₀ t)
 include hu hfp hγ₀
 
-/-- The cap and the cylinder start at the same loop on the whole line `s = 0`. -/
+/-- The cap and the cylinder start at the same loop on the whole line $`s = 0`. -/
 private theorem apply_zero_eq (t : ℝ) : u (0, t) = f (0, t) :=
   congrFun (Function.Periodic.eq_of_eqOn_Ico (f := fun t ↦ u (0, t)) (g := fun t ↦ f (0, t))
     (fun t ↦ hu.apply_add_one (0, t)) (fun t ↦ hfp (0, t)) one_pos 0 <| by
@@ -119,7 +128,7 @@ private theorem apply_zero_eq (t : ℝ) : u (0, t) = f (0, t) :=
       exact fun t ht ↦
         (hu.apply_zero ⟨t, ht.1, ht.2.le⟩).trans (hγ₀ ⟨t, ht.1, ht.2.le⟩).symm) t
 
-/-- Below `ρ = 5/8` the glued map is the reparametrized cap. -/
+/-- Below $`\rho = 5/8` the glued map is the reparametrized cap. -/
 private theorem discMap_of_lt {z : ℝ × ℝ} (hz : z.1 < 5 / 8) :
     discMap u f z = u (collaredSmoothTransition (1 - 2 * z.1), z.2) := by
   rw [discMap]
@@ -128,7 +137,7 @@ private theorem discMap_of_lt {z : ℝ × ℝ} (hz : z.1 < 5 / 8) :
   · rw [collaredSmoothTransition_eq_zero_of_le (by linarith),
       collaredSmoothTransition_eq_zero_of_le (by linarith), apply_zero_eq hu hfp hγ₀]
 
-/-- Above `ρ = 3/8` the glued map is the reparametrized cylinder. -/
+/-- Above $`\rho = 3/8` the glued map is the reparametrized cylinder. -/
 private theorem discMap_of_gt {z : ℝ × ℝ} (hz : 3 / 8 < z.1) :
     discMap u f z = f (collaredSmoothTransition (2 * z.1 - 1), z.2) := by
   rw [discMap]
@@ -169,9 +178,9 @@ private theorem contMDiff_discMap (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ f)
 
 omit hγ₀ hu hfp
 
-/-- The glued map read in polar coordinates of the plane: the point `w` goes to the value at its
-modulus `‖w‖` and its angle `arg w / (2π)`, written through the angular coordinate of the end at
-`0` of the thrice-punctured sphere, which is `-arg w / (2π)`. -/
+/-- The glued map read in polar coordinates of the plane: the point {lean}`w` goes to the value at
+its modulus $`\|w\|` and its angle $`\arg w / (2\pi)`, written through the angular coordinate of the
+end at $`0` of the thrice-punctured sphere, which is $`-\arg w / (2\pi)`. -/
 private def planeMap (u f : ℝ × ℝ → M) (w : ℂ) : M :=
   discMap u f (‖w‖, -(Puncture.zero.endCoord w).im)
 
@@ -208,8 +217,8 @@ private theorem contMDiff_planeMap (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ f
     exact ContMDiffAt.comp (g := fun p : ℂ × ℝ ↦ g (Puncture.zero.endCoord p.1).im p.2) w h
       hpolar
 
-/-- On the ray through `e^{2π i t}`, the glued map in polar coordinates is the glued map at the
-modulus and the angle `t`. -/
+/-- On the ray through $`e^{2\pi i t}`, the glued map in polar coordinates is the glued map at the
+modulus and the angle {lean}`t`. -/
 private theorem planeMap_smul_unitCircle {s : ℝ} (hs : 0 ≤ s) (t : ℝ) :
     planeMap u f (s • unitCircle t) = discMap u f (s, t) := by
   have hnorm : ‖s • unitCircle t‖ = s := by
@@ -242,7 +251,7 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [Compac
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
 include hu hfp hγ₀ in
-/-- The integral over the cone `(s, t) ↦ v((1 - s) e^{2π i t})` of the glued map in polar
+/-- The integral over the cone $`(s, t) \mapsto v((1 - s) e^{2\pi i t})` of the glued map in polar
 coordinates is the integral over the collared cap minus the integral over the cylinder. -/
 private theorem rectangleIntegral_planeMap_cone (hφ₀ : IsSmoothForm I 0 φ)
     (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ f) :
@@ -294,8 +303,8 @@ private theorem rectangleIntegral_planeMap_cone (hφ₀ : IsSmoothForm I 0 φ)
         abel
 
 include hu hfp in
-/-- **The area of the lift of the collared cap.** Lifting the raw cap of the collared cap `u`
-along `F` gives a cap of area `∫ u - ∫ f`. -/
+/-- *The area of the lift of the collared cap.* Lifting the raw cap of the collared cap {lean}`u`
+along {lean}`F` gives a cap of area $`\int u - \int f`. -/
 private theorem area_transportAlong_homotopyClass_comp_collar (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0)
     (F : HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1)
@@ -335,12 +344,12 @@ private theorem area_transportAlong_homotopyClass_comp_collar (hφ : IsSmoothFor
       unitCircleLoop_apply unitCircleRadialHomotopy _ hcat h₁ 0,
     rectangleIntegral_planeMap_cone hu hfp hγ₀ (hφ.of_le (by simp)) hf]
 
-/-- **The area of a raw cap lifted along a smooth free homotopy of loops.** Let `F` be a free
-homotopy of loops from a loop `γ₀` at `x` to a loop `γ₁` at `y` in a compact manifold, given on
-`[0, 1] × [0, 1]` by a smooth map `f` of the plane of period one in its second coordinate, and let
-`φ` be a closed `C¹` two-form. If both loops have smooth based caps, lifting a raw cap `D` of `γ₀`
-along `F` subtracts the integral of `φ` over `f` from its area. The seam `s ↦ F (s, 0)` may
-move. -/
+/-- *The area of a raw cap lifted along a smooth free homotopy of loops.* Let {lean}`F` be a free
+homotopy of loops from a loop {lean}`γ₀` at {lean}`x` to a loop {lean}`γ₁` at {lean}`y` in a compact
+manifold, given on $`[0, 1] \times [0, 1]` by a smooth map {lean}`f` of the plane of period one in
+its second coordinate, and let {lean}`φ` be a closed $`C^1` two-form. If both loops have smooth
+based caps, lifting a raw cap {lean}`D` of {lean}`γ₀` along {lean}`F` subtracts the integral of
+{lean}`φ` over {lean}`f` from its area. The seam $`s \mapsto F (s, 0)` may move. -/
 theorem RawCap.area_transportAlong_of_forall_apply_eq (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0)
     (F : HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1)
@@ -379,9 +388,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **The area of a cap class lifted along a smooth free homotopy of loops.** Under the hypotheses
-of `TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`, lifting a cap class of `γ₀`
-along `F` subtracts the integral of `σ` over `f` from its area. -/
+/-- *The area of a cap class lifted along a smooth free homotopy of loops.* Under the hypotheses of
+{name}`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`, lifting a cap class of
+{lean}`γ₀` along {lean}`F` subtracts the integral of {lean}`σ` over {lean}`f` from its area. -/
 theorem area_transportAlong_of_forall_apply_eq {x y : M} {γ₀ : Ω M x} {γ₁ : Ω M y}
     (F : HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1)
     {f : ℝ × ℝ → M} (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) f)

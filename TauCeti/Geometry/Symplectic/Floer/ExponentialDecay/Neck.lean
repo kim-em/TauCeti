@@ -9,103 +9,111 @@ public import TauCeti.Geometry.Symplectic.Floer.ExponentialDecay
 import TauCeti.Analysis.SpecificLimits.ShiftDoubling
 import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay along a long Floer neck near a nondegenerate orbit
 
-Let `(V, ω)` be a symplectic vector space, `H : ℝ → V → ℝ` a `C²` Hamiltonian and `x` a
-`1`-periodic orbit of its Hamiltonian vector field which is nondegenerate: the propagator of the
-linearized equation `ζ' = dX_{H_t}(x(t)) ζ` has no nonzero fixed vector at time `1`. A *neck* is a
-finite cylinder `[a, b] × [0, 1]` on which a solution `u` of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0`, for uniformly tame almost complex structures, stays close to
-`x`. Necks appear between the levels of a breaking sequence of Floer trajectories, along the ends of
-a pair of pants that is about to break, and in the glued solutions near a broken one.
+Let $`(V, \omega)` be a symplectic vector space, $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^2`
+Hamiltonian and $`x` a $`1`-periodic orbit of its Hamiltonian vector field which is nondegenerate:
+the propagator of the linearized equation $`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero fixed
+vector at time $`1`. A _neck_ is a finite cylinder $`[a, b] \times [0, 1]` on which a solution $`u`
+of the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`, for uniformly tame almost
+complex structures, stays close to $`x`. Necks appear between the levels of a breaking sequence of
+Floer trajectories, along the ends of a pair of pants that is about to break, and in the glued
+solutions near a broken one.
 
-This file shows that on a neck the energy concentrates exponentially at its two ends, with
-constants that depend only on `ω`, `H`, `x` and the tameness constants `c`, `M`, not on the
-solution or on the length of the neck. There are `δ > 0` and `κ > 0` such that if the loops of `u`
-are `δ`-close to `x` on `[a, b] × [0, 1]`, then for `a ≤ s₁ ≤ s₂ ≤ b`
+This file shows that on a neck the energy concentrates exponentially at its two ends, with constants
+that depend only on $`\omega`, $`H`, $`x` and the tameness constants $`c`, $`M`, not on the solution
+or on the length of the neck. There are $`\delta > 0` and $`\kappa > 0` such that if the loops of
+$`u` are $`\delta`-close to $`x` on $`[a, b] \times [0, 1]`, then for $`a \le s_1 \le s_2 \le b`
 
-`E([s₁, s₂]) ≤ 4 E([a, b]) (exp (-κ (b - s₂)) + exp (-κ (s₁ - a)))`,
+$`E([s_1, s_2]) \le 4 E([a, b]) (\exp (-\kappa (b - s_2)) + \exp (-\kappa (s_1 - a)))`,
 
-where `E(I)` is the energy of `u` over `I × [0, 1]`
-(`TauCeti.SymplecticForm.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`).
-If moreover `‖∂_s u‖ ≤ L` on the neck, its loops converge to `x` exponentially fast towards the
-middle of the neck: for some `κ' > 0` and `C` depending only on the same data,
+where $`E(I)` is the energy of $`u` over $`I \times [0, 1]`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`).
+If moreover $`\|\partial_s u\| \le L` on the neck, its loops converge to $`x` exponentially fast
+towards the middle of the neck: for some $`\kappa' > 0` and $`C` depending only on the same data,
 
-`‖u(s, t) - x(t)‖ ≤ (C (1 + √E([a, b])) + L) exp (-κ' min (s - a, b - s))`
+$`\|u(s, t) - x(t)\| \le (C (1 + \sqrt{E}([a, b])) + L) \exp (-\kappa' \min (s - a, b - s))`
 
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`). Such estimates control the
-middle of the long necks that appear in the compactness and gluing theory of Floer trajectories and
-pairs of pants: no energy is lost there, and the loops there are uniformly close to the orbit.
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`). Such estimates
+control the middle of the long necks that appear in the compactness and gluing theory of Floer
+trajectories and pairs of pants: no energy is lost there, and the loops there are uniformly close to
+the orbit.
 
-**The proof.** Write `g(s) = A_H(u(s, ·)) - A_H(x)` for the action of the loop at `s` relative to
-the orbit. By the energy identity
-`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub`, `g` is
-nondecreasing and the energy over `[s₁, s₂] × [0, 1]` is `g(s₂) - g(s₁)`. Near the nondegenerate
-orbit, `|g(s)|` is at most `K` times the energy of the slice at `s`
-(`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`),
-with `K` independent of `u`. Integrating this over a step `[s, s + K]` shows that the positive part
-of `g` doubles forwards and its negative part doubles backwards, `2 g(s) ≤ g(s + K)` and
-`g(s) ≤ 2 g(s + K)` (`TauCeti.two_mul_sub_le_and_sub_le_two_mul_of_abs_sub_le_mul`), and
-`TauCeti.sub_le_mul_exp_add_exp_of_two_mul_le` turns this into the
-two-sided decay at the rate `κ = log 2 / K`. For the `C⁰` estimate, a slice of small energy in a
-short window `[s, s + h]` is uniformly close to `x` by
-`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity`, and the
-bound on `∂_s u` carries this to the loop at `s`. The window length `h = exp (-κ' d)`, with
-`d = min (s - a, b - s)` and `κ' = κ / 3`, balances the two errors.
+*The proof.* Write $`g(s) = A_H(u(s, \cdot)) - A_H(x)` for the action of the loop at $`s` relative
+to the orbit. By the energy identity
+{name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub`, $`g` is
+nondecreasing and the energy over $`[s_1, s_2] \times [0, 1]` is $`g(s_2) - g(s_1)`. Near the
+nondegenerate orbit, $`|g(s)|` is at most $`K` times the energy of the slice at $`s`
+({name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity`),
+with $`K` independent of $`u`. Integrating this over a step $`[s, s + K]` shows that the positive
+part of $`g` doubles forwards and its negative part doubles backwards, $`2 g(s) \le g(s + K)` and
+$`g(s) \le 2 g(s + K)` ({name}`TauCeti.two_mul_sub_le_and_sub_le_two_mul_of_abs_sub_le_mul`), and
+{name}`TauCeti.sub_le_mul_exp_add_exp_of_two_mul_le` turns this into the two-sided decay at the rate
+$`\kappa = \log 2 / K`. For the $`C^0` estimate, a slice of small energy in a short window
+$`[s, s + h]` is uniformly close to $`x` by
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity`,
+and the bound on $`\partial_s u` carries this to the loop at $`s`. The window length
+$`h = \exp (-\kappa' d)`, with $`d = \min (s - a, b - s)` and $`\kappa' = \kappa / 3`, balances the
+two errors.
 
-**Necks of small energy converge in `C¹`.** For a `C³` Hamiltonian, `1`-periodic in time, and a
-`1`-periodic family `J_t(x)` of almost complex structures, `C²` and tamed by `ω` on a compact set
-`K` containing the image of `u`, a neck whose energy `E` is small decays in `C¹`, with no bound on
-`∂ₛu` assumed. Away from the ends, at distance at least a fixed `ρ`,
+*Necks of small energy converge in $`C^1`.* For a $`C^3` Hamiltonian, $`1`-periodic in time, and a
+$`1`-periodic family $`J_t(x)` of almost complex structures, $`C^2` and tamed by $`\omega` on a
+compact set $`K` containing the image of $`u`, a neck whose energy $`E` is small decays in $`C^1`,
+with no bound on $`\partial_s u` assumed. Away from the ends, at distance at least a fixed $`\rho`,
 
-`‖∂ₛu(s, t)‖ ≤ C √E exp (-κ min (s - a, b - s))`
+$`\|\partial_s u(s, t)\| \le C \sqrt{E} \exp (-\kappa \min (s - a, b - s))`
 
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`).
-On a band `[s - r, s + r]` of small energy, `‖∂ₛu(s, t)‖²` is at most a constant times the energy
-of the band, by the mean-value inequality
-(`exists_pos_forall_ofReal_norm_fderiv_sq_le_mul_setLIntegral_floerEnergyDensity_of_le` in
-`TauCeti.Geometry.Symplectic.Floer.CylindricalEnd`), and the energy of the band decays
-exponentially towards the middle of the neck by the first theorem above. The bound on `∂ₛu` in the
-middle of the neck then gives the exponential convergence of the loops there
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`), and the
-equation `∂ₜu - X_{H_t}(u) = J_t(u) ∂ₛu`
-(`TauCeti.SymplecticForm.norm_fderiv_sub_smulRight_le_of_isComplexLinearMap`) gives the
-exponential convergence of the whole derivative to that of the stationary cylinder over `x`:
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`).
+On a band $`[s - r, s + r]` of small energy, $`\|\partial_s u(s, t)\|^2` is at most a constant times
+the energy of the band, by the mean-value inequality
+({name (full := TauCeti.SymplecticForm.exists_pos_forall_ofReal_norm_fderiv_sq_le_mul_setLIntegral_floerEnergyDensity_of_le)}`exists_pos_forall_ofReal_norm_fderiv_sq_le_mul_setLIntegral_floerEnergyDensity_of_le`
+in {module}`TauCeti.Geometry.Symplectic.Floer.CylindricalEnd`), and the energy of the band decays
+exponentially towards the middle of the neck by the first theorem above. The bound on
+$`\partial_s u` in the middle of the neck then gives the exponential convergence of the loops there
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`), and
+the equation $`\partial_t u - X_{H_t}(u) = J_t(u) \partial_s u`
+({name}`TauCeti.SymplecticForm.norm_fderiv_sub_smulRight_le_of_isComplexLinearMap`) gives the
+exponential convergence of the whole derivative to that of the stationary cylinder over $`x`:
 
-`‖u(s, t) - x(t)‖ + ‖du(s, t) - dt ⊗ X_{H_t}(x(t))‖ ≤ C exp (-κ min (s - a, b - s))`
+$`\|u(s, t) - x(t)\| + \|du(s, t) - dt \otimes X_{H_t}(x(t))\| \le C \exp (-\kappa \min (s - a, b - s))`
 
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`).
-All constants depend only on `ω`, `H`, `J`, `K` and `x`, not on the solution or the length of the
-neck. This is the counterpart along a neck of
-`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp` at a
-cylindrical end: it bounds the distance in `C¹` between a Floer cylinder that is about to break and
-the stationary cylinder over the breaking orbit on the neck away from collars of fixed width `ρ` at
-its ends, an estimate used in comparing solutions near a broken trajectory with pre-glued maps.
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`).
+All constants depend only on $`\omega`, $`H`, $`J`, $`K` and $`x`, not on the solution or the length
+of the neck. This is the counterpart along a neck of
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`
+at a cylindrical end: it bounds the distance in $`C^1` between a Floer cylinder that is about to
+break and the stationary cylinder over the breaking orbit on the neck away from collars of fixed
+width $`\rho` at its ends, an estimate used in comparing solutions near a broken trajectory with
+pre-glued maps.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`:
-  the energy in the middle of a neck near a nondegenerate orbit is exponentially small, uniformly
-  in the solution and in the length of the neck.
-* `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`: the loops in the middle of
-  such a neck converge to the orbit exponentially fast, given a bound on `∂_s u`.
-* `TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`:
-  on a neck of small energy `E`, `∂ₛu` decays like `√E` times an exponential towards the middle.
-* `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`: the loops
-  of a neck of small energy converge to the orbit exponentially fast, with no bound on `∂ₛu`
-  assumed.
-* `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`:
-  a neck of small energy converges to the stationary cylinder over the orbit exponentially fast
-  in `C¹`.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`:
+  the energy in the middle of a neck near a nondegenerate orbit is exponentially small, uniformly in
+  the solution and in the length of the neck.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`: the loops in the
+  middle of such a neck converge to the orbit exponentially fast, given a bound on $`\partial_s u`.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`:
+  on a neck of small energy $`E`, $`\partial_s u` decays like $`\sqrt{E}` times an exponential
+  towards the middle.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`: the
+  loops of a neck of small energy converge to the orbit exponentially fast, with no bound on
+  $`\partial_s u` assumed.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`:
+  a neck of small energy converges to the stationary cylinder over the orbit exponentially fast in
+  $`C^1`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on exponential decay at nondegenerate orbits and the
   compactness and gluing of Floer trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 4,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 4,
   on long cylinders of small energy in the bubbling analysis.
 -/
 
@@ -118,15 +126,18 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {x : ℝ → V}
 
-/-- **The energy on a neck near a nondegenerate orbit concentrates at its ends.** Let `H` be a `C²`
-Hamiltonian, `x` a nondegenerate orbit of its Hamiltonian vector field with `x 1 = x 0`, and `c > 0`
-and `M` tameness constants. Then there are `δ > 0` and `κ > 0`, depending only on `ω`, `H`, `x`,
-`c` and `M`, with the following property. Let `u` be `C²` on an open set containing
-`[a, b] × ℝ`, with `u(s, 1) = u(s, 0)` for `s ∈ [a, b]`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `[a, b] × [0, 1]` for almost complex structures
-satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there, and `δ`-close to `x` there:
-`‖u(s, t) - x(t)‖ ≤ δ`. Then for `a ≤ s₁ ≤ s₂ ≤ b` the energy over `[s₁, s₂] × [0, 1]` is at most
-`4 E (exp (-κ (b - s₂)) + exp (-κ (s₁ - a)))`, where `E` is the energy over `[a, b] × [0, 1]`. -/
+/-- *The energy on a neck near a nondegenerate orbit concentrates at its ends.* Let {lean}`H` be a
+$`C^2` Hamiltonian, {lean}`x` a nondegenerate orbit of its Hamiltonian vector field with
+{lean}`x 1 = x 0`, and $`c > 0` and {lean}`M` tameness constants. Then there are $`\delta > 0` and
+$`\kappa > 0`, depending only on {lean}`ω`, {lean}`H`, {lean}`x`, {lean}`c` and {lean}`M`, with the
+following property. Let $`u` be $`C^2` on an open set containing $`[a, b] \times \mathbb{R}`, with
+$`u(s, 1) = u(s, 0)` for $`s \in [a, b]`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`[a, b] \times [0, 1]` for almost complex
+structures satisfying $`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` there, and
+$`\delta`-close to {lean}`x` there: $`\|u(s, t) - x(t)\| \le \delta`. Then for
+$`a \le s_1 \le s_2 \le b` the energy over $`[s_1, s_2] \times [0, 1]` is at most
+$`4 E (\exp (-\kappa (b - s_2)) + \exp (-\kappa (s_1 - a)))`, where $`E` is the energy over
+$`[a, b] \times [0, 1]`. -/
 theorem exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
@@ -186,8 +197,9 @@ theorem exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp
   rw [henergy h₁ h₁₂ h₂, henergy le_rfl hab' le_rfl]
   exact sub_le_mul_exp_add_exp_of_two_mul_le hmono hstep h₁ h₁₂ h₂
 
-/-- The bound of `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min` at distance
-`d < 1` from an end follows from the closeness `δ` alone, once `C ≥ δ exp κ`. -/
+/-- The bound of {forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min` at
+distance $`d < 1` from an end follows from the closeness {lean}`δ` alone, once
+$`C \ge \delta \exp \kappa`. -/
 private theorem le_mul_exp_neg_of_lt_one {δ κ d C E L : ℝ} (hδ : 0 ≤ δ) (hκ : 0 < κ) (hd1 : d < 1)
     (hC : δ * Real.exp κ ≤ C) (hL : 0 ≤ L) :
     δ ≤ (C * (1 + √E) + L) * Real.exp (-(κ * d)) := by
@@ -201,9 +213,9 @@ private theorem le_mul_exp_neg_of_lt_one {δ κ d C E L : ℝ} (hδ : 0 ≤ δ) 
     _ ≤ (C * (1 + √E) + L) * Real.exp (-(κ * d)) :=
         mul_le_mul_of_nonneg_right (by nlinarith [Real.sqrt_nonneg E]) (Real.exp_pos _).le
 
-/-- In the proof of `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`: the energy
-bound of a window `[s, s + h] ⊆ [a, b]` with `h = exp (-κ₀ d / 3) ≤ 1`, where `d ≤ s - a` and
-`d ≤ b - s`, gives `W / h ≤ 4 (exp κ₀ + 1) E h²`. -/
+/-- In the proof of {forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`: the
+energy bound of a window $`[s, s + h] \subseteq [a, b]` with $`h = \exp(-\kappa_0(d) / 3) \le 1`,
+where $`d \le s - a` and $`d \le b - s`, gives $`W / h \le 4 (\exp \kappa_0 + 1) E h^2`. -/
 private theorem div_le_mul_sq_of_le_mul_exp_add_exp {W E κ₀ a b s d h : ℝ} (hκ₀ : 0 < κ₀)
     (hE : 0 ≤ E) (hda : d ≤ s - a) (hdb : d ≤ b - s) (hh : h = Real.exp (-(κ₀ / 3 * d)))
     (hh1 : h ≤ 1)
@@ -225,17 +237,18 @@ private theorem div_le_mul_sq_of_le_mul_exp_add_exp {W E κ₀ a b s d h : ℝ} 
   refine hW.trans ?_
   nlinarith
 
-/-- **The loops on a neck near a nondegenerate orbit converge to it exponentially.** Let `H`, `x`,
-`c` and `M` be as in
-`TauCeti.SymplecticForm.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`. Then
-there are `δ > 0`, `κ > 0` and `C`, depending only on `ω`, `H`, `x`, `c` and `M`, with the
-following property. Let `u` be a `C²` solution of the Floer equation on `[a, b] × [0, 1]` which is
-`δ`-close to `x` there, under the hypotheses of that theorem, and suppose that `‖∂_s u‖ ≤ L` there.
-Then for `s ∈ [a, b]` and `t ∈ [0, 1]`
+/-- *The loops on a neck near a nondegenerate orbit converge to it exponentially.* Let {lean}`H`,
+{lean}`x`, {lean}`c` and {lean}`M` be as in
+{name}`TauCeti.SymplecticForm.exists_pos_forall_setIntegral_floerEnergyDensity_le_mul_exp_add_exp`.
+Then there are $`\delta > 0`, $`\kappa > 0` and $`C`, depending only on {lean}`ω`, {lean}`H`,
+{lean}`x`, {lean}`c` and {lean}`M`, with the following property. Let $`u` be a $`C^2` solution of
+the Floer equation on $`[a, b] \times [0, 1]` which is $`\delta`-close to {lean}`x` there, under the
+hypotheses of that theorem, and suppose that $`\|\partial_s u\| \le L` there. Then for
+$`s \in [a, b]` and $`t \in [0, 1]`
 
-`‖u(s, t) - x(t)‖ ≤ (C (1 + √E) + L) exp (-κ min (s - a, b - s))`,
+$`\|u(s, t) - x(t)\| \le (C (1 + \sqrt{E}) + L) \exp (-\kappa \min (s - a, b - s))`,
 
-where `E` is the energy of `u` over `[a, b] × [0, 1]`. -/
+where $`E` is the energy of $`u` over $`[a, b] \times [0, 1]`. -/
 theorem exists_pos_forall_norm_sub_le_mul_exp_min
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx1 : x 1 = x 0)
@@ -311,9 +324,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {W : Set (ℝ × V)} {K : Set V} {x : ℝ → V}
 
 /-- In the proof of
-`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`: the
-energy bound of a band `[s - r, s + r] ⊆ [a, b]`, in terms of the distance `d` from `s` to the ends,
-`W ≤ 8 exp (κ r) E exp (-κ d)`. -/
+{forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`:
+the energy bound of a band $`[s - r, s + r] \subseteq [a, b]`, in terms of the distance $`d` from
+{lean}`s` to the ends, $`W \le 8 \exp (\kappa r) E \exp (-\kappa d)`. -/
 private theorem le_mul_exp_min_of_le_mul_exp_add_exp {W E κ a b s r : ℝ} (hκ : 0 ≤ κ)
     (hE : 0 ≤ E)
     (hW : W ≤ 4 * E * (Real.exp (-(κ * (b - (s + r)))) + Real.exp (-(κ * (s - r - a))))) :
@@ -328,7 +341,8 @@ private theorem le_mul_exp_min_of_le_mul_exp_add_exp {W E κ a b s r : ℝ} (hκ
     nlinarith [min_le_left (s - a) (b - s)]
   nlinarith [mul_le_mul_of_nonneg_left h₁ hE, mul_le_mul_of_nonneg_left h₂ hE]
 
-/-- If `y ≥ 0` and `y² ≤ C E exp (-κ d)` with `C, E ≥ 0`, then `y ≤ √C √E exp (-(κ / 2) d)`. -/
+/-- If $`y \ge 0` and $`y^2 \le C E \exp (-\kappa d)` with $`C, E \ge 0`, then
+$`y \le \sqrt{C} \sqrt{E} \exp (-(\kappa / 2) d)`. -/
 private theorem le_sqrt_mul_sqrt_mul_exp_of_sq_le {y C E κ d : ℝ} (hy : 0 ≤ y) (hC : 0 ≤ C)
     (hE : 0 ≤ E) (h : y ^ 2 ≤ C * E * Real.exp (-(κ * d))) :
     y ≤ √C * √E * Real.exp (-(κ / 2 * d)) := by
@@ -339,18 +353,20 @@ private theorem le_sqrt_mul_sqrt_mul_exp_of_sq_le {y C E κ d : ℝ} (hy : 0 ≤
     ring
   exact (pow_le_pow_iff_left₀ hy (by positivity) two_ne_zero).1 (h.trans_eq hexp.symm)
 
-/-- **`∂ₛu` decays exponentially towards the middle of a neck.** Let `H` be a `C³`, `1`-periodic
-Hamiltonian and `J_t(x)` a `1`-periodic family of almost complex structures, `C²` on an open set
-`W ⊆ ℝ × V` containing `ℝ × K` for a compact `K ⊆ V`, and tamed by `ω` on `ℝ × K`, and let `x` be
-an orbit of the Hamiltonian vector field with `x 1 = x 0` which is nondegenerate: the propagator of
-`ζ' = dX_{H_t}(x(t)) ζ` has no nonzero fixed vector at time `1`. Then there are `δ > 0`, `ρ > 0`,
-`κ > 0` and `C`, depending only on these data, with the following property. Let `u` be `C³` on an
-open set containing `[a, b] × ℝ`, with `1`-periodic loops `t ↦ u(s, t)` in `K` for `s ∈ [a, b]`,
-solving the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on `[a, b] × [0, 1]`,
-`δ`-close to `x` there, and of energy `E ≤ δ` over `[a, b] × [0, 1]`. Then for `s ∈ [a + ρ, b - ρ]`
-and every `t`
+/-- *$`\partial_s u` decays exponentially towards the middle of a neck.* Let {lean}`H` be a $`C^3`,
+$`1`-periodic Hamiltonian and $`J_t(x)` a $`1`-periodic family of almost complex structures, $`C^2`
+on an open set $`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times K` for a compact
+$`K \subseteq V`, and tamed by {lean}`ω` on $`\mathbb{R} \times K`, and let {lean}`x` be an orbit of
+the Hamiltonian vector field with {lean}`x 1 = x 0` which is nondegenerate: the propagator of
+$`\zeta' = dX_{H_t}(x(t)) \zeta` has no nonzero fixed vector at time $`1`. Then there are
+$`\delta > 0`, $`\rho > 0`, $`\kappa > 0` and $`C`, depending only on these data, with the following
+property. Let $`u` be $`C^3` on an open set containing $`[a, b] \times \mathbb{R}`, with
+$`1`-periodic loops $`t \mapsto u(s, t)` in {lean}`K` for $`s \in [a, b]`, solving the Floer
+equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on $`[a, b] \times [0, 1]`,
+$`\delta`-close to {lean}`x` there, and of energy $`E \le \delta` over $`[a, b] \times [0, 1]`. Then
+for $`s \in [a + \rho, b - \rho]` and every $`t`
 
-`‖∂ₛu(s, t)‖ ≤ C √E exp (-κ min (s - a, b - s))`. -/
+$`\|\partial_s u(s, t)\| \le C \sqrt{E} \exp (-\kappa \min (s - a, b - s))`. -/
 theorem exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -438,10 +454,10 @@ theorem exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min
     _ = C₂ * E * Real.exp (-(κ * d)) := by ring
 
 /-- In the proof of
-`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`: a bound in
-terms of the distance from `s` to the ends of `[a + ρ, b - ρ]` gives one in terms of the distance
-to the ends of `[a, b]`, at the cost of the factor `exp (κ ρ)`, and `C (1 + √E)` is at most
-`max C 0 (1 + √δ)` when `E ≤ δ`. -/
+{forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le`: a
+bound in terms of the distance from {lean}`s` to the ends of $`[a + \rho, b - \rho]` gives one in
+terms of the distance to the ends of $`[a, b]`, at the cost of the factor $`\exp(\kappa(\rho))`, and
+$`C (1 + \sqrt{E})` is at most $`\max C 0 (1 + \sqrt{\delta})` when $`E \le \delta`. -/
 private theorem add_mul_exp_min_sub_le_mul_exp_mul_exp_min {C E δ L κ ρ a b s : ℝ}
     (hEδ : E ≤ δ) :
     (C * (1 + √E) + L) * Real.exp (-(κ * min (s - (a + ρ)) (b - ρ - s))) ≤
@@ -458,18 +474,19 @@ private theorem add_mul_exp_min_sub_le_mul_exp_mul_exp_min {C E δ L κ ρ a b s
       (mul_le_mul_of_nonneg_left (by gcongr) (le_max_right _ _))
   linarith
 
-/-- **On a neck of small energy the loops converge to the orbit exponentially.** Under the
-hypotheses of
-`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`,
-there are `δ > 0`, `ρ > 0`, `κ > 0` and `C`, depending only on `ω`, `H`, `J`, `K` and `x`, with
-the following property. Let `u` be a `C³` solution of the Floer equation on `[a, b] × [0, 1]`, with
-`1`-periodic loops in `K`, which is `δ`-close to `x` there and has energy at most `δ` over
-`[a, b] × [0, 1]`. Then for `s ∈ [a + ρ, b - ρ]` and `t ∈ [0, 1]`
+/-- *On a neck of small energy the loops converge to the orbit exponentially.* Under the hypotheses
+of
+{name}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`,
+there are $`\delta > 0`, $`\rho > 0`, $`\kappa > 0` and $`C`, depending only on {lean}`ω`,
+{lean}`H`, {lean}`J`, {lean}`K` and {lean}`x`, with the following property. Let $`u` be a $`C^3`
+solution of the Floer equation on $`[a, b] \times [0, 1]`, with $`1`-periodic loops in {lean}`K`,
+which is $`\delta`-close to {lean}`x` there and has energy at most $`\delta` over
+$`[a, b] \times [0, 1]`. Then for $`s \in [a + \rho, b - \rho]` and $`t \in [0, 1]`
 
-`‖u(s, t) - x(t)‖ ≤ C exp (-κ min (s - a, b - s))`.
+$`\|u(s, t) - x(t)\| \le C \exp (-\kappa \min (s - a, b - s))`.
 
-Unlike `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`, no bound on `∂ₛu` is
-assumed: the small energy of the neck supplies one away from its ends. -/
+Unlike {name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_mul_exp_min`, no bound on
+$`\partial_s u` is assumed: the small energy of the neck supplies one away from its ends. -/
 theorem exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -534,20 +551,22 @@ theorem exists_pos_forall_norm_sub_le_mul_exp_min_of_setIntegral_le
   -- Pass from the distance to the ends of the middle to the distance to the ends of the neck.
   exact add_mul_exp_min_sub_le_mul_exp_mul_exp_min hE'
 
-/-- **A neck near a nondegenerate orbit converges to it exponentially in `C¹`.** Under the
+/-- *A neck near a nondegenerate orbit converges to it exponentially in $`C^1`.* Under the
 hypotheses of
-`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`,
-there are `δ > 0`, `ρ > 0`, `κ > 0` and `C`, depending only on `ω`, `H`, `J`, `K` and `x`, with
-the following property. Let `u` be a `C³` solution of the Floer equation on `[a, b] × [0, 1]`, with
-`1`-periodic loops in `K`, which is `δ`-close to `x` there and has energy at most `δ` over
-`[a, b] × [0, 1]`. Then for `s ∈ [a + ρ, b - ρ]` and `t ∈ [0, 1]`
+{name}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_apply_one_zero_le_mul_sqrt_mul_exp_min`,
+there are $`\delta > 0`, $`\rho > 0`, $`\kappa > 0` and $`C`, depending only on {lean}`ω`,
+{lean}`H`, {lean}`J`, {lean}`K` and {lean}`x`, with the following property. Let $`u` be a $`C^3`
+solution of the Floer equation on $`[a, b] \times [0, 1]`, with $`1`-periodic loops in {lean}`K`,
+which is $`\delta`-close to {lean}`x` there and has energy at most $`\delta` over
+$`[a, b] \times [0, 1]`. Then for $`s \in [a + \rho, b - \rho]` and $`t \in [0, 1]`
 
-`‖u(s, t) - x(t)‖ + ‖du(s, t) - dt ⊗ X_{H_t}(x(t))‖ ≤ C exp (-κ min (s - a, b - s))`,
+$`\|u(s, t) - x(t)\| + \|du(s, t) - dt \otimes X_{H_t}(x(t))\| \le C \exp (-\kappa \min (s - a, b - s))`,
 
-where `dt ⊗ X_{H_t}(x(t))`, the map `(σ, τ) ↦ τ X_{H_t}(x(t))`, is the derivative of the stationary
-cylinder `(s, t) ↦ x(t)`. This is the neck counterpart of
-`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp` at a
-cylindrical end, with constants that do not depend on the solution or the length of the neck. -/
+where $`dt \otimes X_{H_t}(x(t))`, the map $`(\sigma, \tau) \mapsto \tau X_{H_t}(x(t))`, is the
+derivative of the stationary cylinder $`(s, t) \mapsto x(t)`. This is the neck counterpart of
+{name}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`
+at a cylindrical end, with constants that do not depend on the solution or the length of the neck.
+-/
 theorem exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)

@@ -10,77 +10,88 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Stationary
 public import TauCeti.Geometry.Symplectic.FrameTrivialization
 public import TauCeti.Geometry.Symplectic.QuasiPeriodicFrame
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator at a periodic orbit of a manifold, in a unitary frame
 
-Let `x` be a `1`-periodic orbit of a time-dependent Hamiltonian `G` on a manifold `M`, through the
-point `x` at time `s₀`, and let `u(s, t) = φ_{s₀, t}(x)` be the stationary cylinder over it, where
-`φ` is the time-dependent Hamiltonian flow. The intrinsic linearized Floer operator `D_u` at `u`
-(`TauCeti.SmoothTwoForm.floerLinearization`, for the cylindrical perturbation `Ks = 0`, `Kt = G_t`)
-is the model of the linearized operator at an end of a Floer cylinder or pair of pants converging
-to `x`. This file reads it in a frame along the orbit and identifies it with the stationary
-cylinder operator `∂s + i (∂t - S_t)` of a loop `S` on a complex inner product space `F`, which is
-invertible on `W^{1,p}` when `x` is nondegenerate.
+Let $`x` be a $`1`-periodic orbit of a time-dependent Hamiltonian $`G` on a manifold $`M`, through
+the point $`x` at time $`s_0`, and let $`u(s, t) = \varphi_{s_0, t}(x)` be the stationary cylinder
+over it, where $`\varphi` is the time-dependent Hamiltonian flow. The intrinsic linearized Floer
+operator $`D_u` at $`u` ({name}`TauCeti.SmoothTwoForm.floerLinearization`, for the cylindrical
+perturbation $`K_s = 0`, $`K_t = G_t`) is the model of the linearized operator at an end of a Floer
+cylinder or pair of pants converging to $`x`. This file reads it in a frame along the orbit and
+identifies it with the stationary cylinder operator $`\partial s + i (\partial t - S_t)` of a loop
+$`S` on a complex inner product space $`F`, which is invertible on $`W^{1,p}` when $`x` is
+nondegenerate.
 
-Every frame `Φ_t : F → T_{x(t)} M` along the orbit is written relative to the linearized flow,
-`Φ_t = dφ_{s₀, t}(x) ∘ Ψ_t` with `Ψ_t : F → T_x M`, since `dφ_{s₀, t}(x)` is invertible. In the
-frame of the linearized flow itself the operator has no zeroth-order term
-(`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_apply`). So in the frame `Φ`,
+Every frame $`\Phi_t : F \to T_{x(t)} M` along the orbit is written relative to the linearized flow,
+$`\Phi_t = d\varphi_{s_0, t}(x) \circ \Psi_t` with $`\Psi_t : F \to T_x M`, since
+$`d\varphi_{s_0, t}(x)` is invertible. In the frame of the linearized flow itself the operator has
+no zeroth-order term
+({name}`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_apply`). So in the
+frame $`\Phi`,
 
-`D_u (Φ ζ) = Φ (∂_s ζ) + J Φ (∂_t ζ) + J dφ_{s₀, t}(x) (Ψ'_t ζ)`
+$`D_u(\Phi \zeta) = \Phi(\partial_s \zeta) + J \Phi(\partial_t \zeta) + J \, d\varphi_{s_0, t}(x)(\Psi'_t \zeta)`
 
-(`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply`). When `Φ` is
-a unitary frame, carrying `i` to `J`, and `Ψ_t` is invertible, this is `Φ` applied to the
-stationary cylinder operator `∂s + i (∂t - S_t)` of the loop `S_t = -Ψ_t⁻¹ Ψ'_t`, the trivialized
-coefficient `TauCeti.trivializedCoeff Ψ 0` of the zero equation in the frame `Ψ`
-(`floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff`).
+({forward}`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply`). When
+$`\Phi` is a unitary frame, carrying $`i` to $`J`, and $`\Psi_t` is invertible, this is $`\Phi`
+applied to the stationary cylinder operator $`\partial s + i (\partial t - S_t)` of the loop
+$`S_t = -\Psi_t^{-1} \Psi'_t`, the trivialized coefficient
+$`\operatorname{trivializedCoeff}(\Psi, 0)` of the zero equation in the frame $`\Psi`
+({forward (full := TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff)}`floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff`).
 
-The loop `S` is the asymptotic operator of `x` read in the frame. Its propagator is
-`t ↦ Ψ_t⁻¹ Ψ_0`. If the frame `Φ` is `1`-periodic, then `P ∘ Ψ_{t + 1} = Ψ_t` for the derivative
-`P = dφ_{s₀, s₀ + 1}(x)` of the return map, by the chain rule along the periodic orbit
-(`TauCeti.mfderiv_timeDependentFlowOf_add_period_apply_of_isFixedPt`). So `S` is `1`-periodic and
-its return map `Ψ_1⁻¹ Ψ_0` is conjugate to `P`, which has no eigenvalue `1` exactly when `x` is a
-nondegenerate fixed point of the return map. If moreover the `Ψ_t` carry `Im ⟪·, ·⟫` to a
-symplectic form on `T_x M`, as they do for a unitary frame `Φ` and the symplectic linearized
-Hamiltonian flow, then `S` is infinitesimally symplectic. The stationary cylinder operator of such
-a loop is an isomorphism `W^{1,p}(ℝ × S¹, F) ≃ Lᵖ(ℝ × S¹, F)` for every `2 ≤ p < ∞`
-(`TauCeti.Floer.exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`,
-stated for any periodic vector field). This is the invertible end model on which the Fredholm
-theory of the linearized operator along Floer cylinders and pairs of pants in a closed manifold
-rests, the manifold counterpart of
-`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`.
+The loop $`S` is the asymptotic operator of $`x` read in the frame. Its propagator is
+$`t \mapsto \Psi_t^{-1} \Psi_0`. If the frame $`\Phi` is $`1`-periodic, then
+$`P \circ \Psi_{t + 1} = \Psi_t` for the derivative $`P = d\varphi_{s_0, s_0 + 1}(x)` of the return
+map, by the chain rule along the periodic orbit
+({name}`TauCeti.mfderiv_timeDependentFlowOf_add_period_apply_of_isFixedPt`). So $`S` is
+$`1`-periodic and its return map $`\Psi_1^{-1} \Psi_0` is conjugate to $`P`, which has no eigenvalue
+$`1` exactly when $`x` is a nondegenerate fixed point of the return map. If moreover the $`\Psi_t`
+carry $`\operatorname{Im} \langle \cdot, \cdot \rangle` to a symplectic form on $`T_x M`, as they do
+for a unitary frame $`\Phi` and the symplectic linearized Hamiltonian flow, then $`S` is
+infinitesimally symplectic. The stationary cylinder operator of such a loop is an isomorphism
+$`W^{1,p}(\mathbb{R} \times S^1, F) \simeq L^p(\mathbb{R} \times S^1, F)` for every
+$`2 \le p < \infty`
+({forward}`TauCeti.Floer.exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`,
+stated for any periodic vector field). This is the invertible end model on which the Fredholm theory
+of the linearized operator along Floer cylinders and pairs of pants in a closed manifold rests, the
+manifold counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame")}`TauCeti.SymplecticForm.isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_frame`.
 
-Such a periodic frame always exists when `P` preserves a symplectic form on `T_x M`: a smooth
-family `Ψ_t` carrying `Im ⟪·, ·⟫` to that form with `P ∘ Ψ_{t + 1} = Ψ_t` is
-`TauCeti.SymplecticForm.exists_contDiff_frame_comp_add_one` applied to `P`, constructed in
-`TauCeti.Geometry.Symplectic.QuasiPeriodicFrame` following the trivializations along periodic
-orbits of Salamon's Lecture 2 cited below. So the stationary cylinder operator at every such
-nondegenerate orbit is invertible with no frame hypothesis
-(`exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`, in
-the namespace `TauCeti.Floer`).
+Such a periodic frame always exists when $`P` preserves a symplectic form on $`T_x M`: a smooth
+family $`\Psi_t` carrying $`\operatorname{Im} \langle \cdot, \cdot \rangle` to that form with
+$`P \circ \Psi_{t + 1} = \Psi_t` is
+{name}`TauCeti.SymplecticForm.exists_contDiff_frame_comp_add_one` applied to $`P`, constructed in
+{module}`TauCeti.Geometry.Symplectic.QuasiPeriodicFrame` following the trivializations along
+periodic orbits of Salamon's Lecture 2 cited below. So the stationary cylinder operator at every
+such nondegenerate orbit is invertible with no frame hypothesis
+({forward (full := TauCeti.Floer.exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt)}`exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`,
+in the namespace TauCeti.Floer).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply`: the
+* {forward}`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply`: the
   linearization at a stationary cylinder in a frame written relative to the linearized flow.
-* `floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff` (in the
-  namespace `TauCeti.SmoothTwoForm`): in a unitary frame, it is the stationary cylinder operator
-  `∂s + i (∂t - S_t)`.
-* `TauCeti.Floer.exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`:
-  at a nondegenerate orbit and for a periodic frame, `S` is a loop on the circle and the
-  stationary cylinder operator is invertible on `W^{1,p}` for every `2 ≤ p < ∞`.
-* `exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt` (in
-  the namespace `TauCeti.Floer`): at a nondegenerate orbit whose return map preserves a symplectic
-  form on `T_x M`, a periodic frame exists, and in it the stationary cylinder operator is
-  invertible on `W^{1,p}` for every `2 ≤ p < ∞`.
+* {forward (full := TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff)}`floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff`
+  (in the namespace {name}`TauCeti.SmoothTwoForm`): in a unitary frame, it is the stationary
+  cylinder operator $`\partial s + i (\partial t - S_t)`.
+* {forward}`TauCeti.Floer.exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`:
+  at a nondegenerate orbit and for a periodic frame, $`S` is a loop on the circle and the stationary
+  cylinder operator is invertible on $`W^{1,p}` for every $`2 \le p < \infty`.
+* {forward (full := TauCeti.Floer.exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt)}`exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`
+  (in the namespace TauCeti.Floer): at a nondegenerate orbit whose return map preserves a symplectic
+  form on $`T_x M`, a periodic frame exists, and in it the stationary cylinder operator is
+  invertible on $`W^{1,p}` for every $`2 \le p < \infty`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (the linearized operator at a nondegenerate orbit in a unitary
   trivialization).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (unitary trivializations of real Cauchy–Riemann operators).
 -/
 
@@ -101,17 +112,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [T2Space M]
   [BoundarylessManifold I M]
 
-/-- **The linearization at a stationary cylinder in a frame.** Let `G` be a time-dependent
-Hamiltonian whose vector field `X_{G_t}` is jointly `C²`, with time-dependent flow `φ`, and let
-`u(s, t) = φ_{s₀, t}(x)` be the stationary cylinder over the trajectory of `x` from time `s₀`, with
-the cylindrical perturbation `Ks = 0`, `Kt = G_t`. Let `Ψ_t : F → T_x M` be linear maps, so that
-`Φ_t = dφ_{s₀, t}(x) ∘ Ψ_t` is a frame along `u` written relative to the linearized flow. For every
-family `J`, every torsion-free connection and every map `ζ` into `F`, with `Ψ` differentiable at
-`t` and `ζ` differentiable along the two coordinate curves through `z = (s, t)`,
+/-- *The linearization at a stationary cylinder in a frame.* Let {lean}`G` be a time-dependent
+Hamiltonian whose vector field $`X_{G_t}` is jointly $`C^2`, with time-dependent flow $`\varphi`,
+and let $`u(s, t) = \varphi_{s_0, t}(x)` be the stationary cylinder over the trajectory of {lean}`x`
+from time {lean}`s₀`, with the cylindrical perturbation $`K_s = 0`, $`K_t = G_t`. Let
+$`\Psi_t : F \to T_x M` be linear maps, so that $`\Phi_t = d\varphi_{s_0, t}(x) \circ \Psi_t` is a
+frame along $`u` written relative to the linearized flow. For every family {lean}`J`, every
+torsion-free connection and every map {lean}`ζ` into {lean}`F`, with {lean}`Ψ` differentiable at
+$`t` and {lean}`ζ` differentiable along the two coordinate curves through $`z = (s, t)`,
 
-`D_u (Φ ζ) = Φ (∂_s ζ) + J dφ_{s₀, t}(x) (Ψ_t (∂_t ζ) + Ψ'_t ζ)`
+$`D_u(\Phi \zeta) = \Phi(\partial_s \zeta) + J \, d\varphi_{s_0, t}(x)(\Psi_t(\partial_t \zeta) + \Psi'_t \zeta)`
 
-at every point `z` where the trajectory is defined. -/
+at every point {lean}`z` where the trajectory is defined. -/
 theorem floerLinearization_mfderiv_timeDependentFlowOf_comp_apply {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
@@ -146,15 +158,16 @@ theorem floerLinearization_mfderiv_timeDependentFlowOf_comp_apply {F : Type*}
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The linearization at a stationary cylinder in a unitary frame.** In the setting of
-`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply`, let `F` be a
-finite-dimensional complex normed space and suppose that `Ψ_t` is invertible and that the frame
-`Φ_t = dφ_{s₀, t}(x) ∘ Ψ_t` carries `i` to `J` at `z = (s, t)`. Then the linearized Floer operator
-read in the frame is the stationary cylinder operator `∂s + i (∂t - S_t)`
-(`TauCeti.Floer.stationaryJetCoeff`), for the loop `S_t = -Ψ_t⁻¹ Ψ'_t`, the trivialized coefficient
-`TauCeti.trivializedCoeff Ψ 0` of the zero equation:
+/-- *The linearization at a stationary cylinder in a unitary frame.* In the setting of
+{name}`TauCeti.SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply`, let
+{lean}`F` be a finite-dimensional complex normed space and suppose that $`\Psi_t` is invertible and
+that the frame $`\Phi_t = d\varphi_{s_0, t}(x) \circ \Psi_t` carries $`i` to {lean}`J` at
+$`z = (s, t)`. Then the linearized Floer operator read in the frame is the stationary cylinder
+operator $`\partial s + i (\partial t - S_t)` ({name}`TauCeti.Floer.stationaryJetCoeff`), for the
+loop $`S_t = -\Psi_t^{-1} \Psi'_t`, the trivialized coefficient {lean}`TauCeti.trivializedCoeff Ψ 0`
+of the zero equation:
 
-`D_u (Φ ζ) = Φ (∂_s ζ + i (∂_t ζ - S_t ζ))`. -/
+$`D_u(\Phi \zeta) = \Phi(\partial_s \zeta + i (\partial_t \zeta - S_t \zeta))`. -/
 theorem floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff
     (ω : SmoothTwoForm I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.IsTorsionFree)
@@ -210,23 +223,26 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [BoundarylessManifold I M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The end operator of a nondegenerate orbit of a manifold in a periodic frame.** Let `X` be a
-`1`-periodic, jointly `C¹` time-dependent vector field, such as the Hamiltonian vector field
-`X_{G_t}` of a `1`-periodic Hamiltonian, with time-dependent flow `φ`, and let `x` be a
-nondegenerate fixed point of the return map `φ_{s₀, s₀ + 1}`, with the flow from `(s₀, x)` defined
-at time `s₀ + 1`. Let `Ψ_t : F → T_x M` be a `C²` family of invertible maps from a
-finite-dimensional complex inner product space carrying `Im ⟪·, ·⟫` to a symplectic form `σ` on
-`T_x M`, such that the frame `Φ_t = dφ_{s₀, t}(x) ∘ Ψ_t` along the orbit is `1`-periodic. Then the
-coefficient `S_t = -Ψ_t⁻¹ Ψ'_t` (`TauCeti.trivializedCoeff Ψ 0`) is a loop on the circle, and the
-stationary cylinder operator `∂s + i (∂t - S_t)` is an isomorphism
-`W^{1,p}(ℝ × S¹, F) ≃ Lᵖ(ℝ × S¹, F)` for every `2 ≤ p < ∞`.
+/-- *The end operator of a nondegenerate orbit of a manifold in a periodic frame.* Let {lean}`X` be
+a $`1`-periodic, jointly $`C^1` time-dependent vector field, such as the Hamiltonian vector field
+$`X_{G_t}` of a $`1`-periodic Hamiltonian, with time-dependent flow $`\varphi`, and let {lean}`x` be
+a nondegenerate fixed point of the return map $`\varphi_{s_0, s_0 + 1}`, with the flow from
+$`(s_0, x)` defined at time $`s_0 + 1`. Let $`\Psi_t : F \to T_x M` be a $`C^2` family of invertible
+maps from a finite-dimensional complex inner product space carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to a symplectic form {lean}`σ` on $`T_x M`, such
+that the frame $`\Phi_t = d\varphi_{s_0, t}(x) \circ \Psi_t` along the orbit is $`1`-periodic. Then
+the coefficient $`S_t = -\Psi_t^{-1} \Psi'_t` ({lean}`TauCeti.trivializedCoeff Ψ 0`) is a loop on
+the circle, and the stationary cylinder operator $`\partial s + i (\partial t - S_t)` is an
+isomorphism $`W^{1,p}(\mathbb{R} \times S^1, F) \simeq L^p(\mathbb{R} \times S^1, F)` for every
+$`2 \le p < \infty`.
 
-For the Hamiltonian vector field of a symplectic form `ω` the linearized flow carries `ω_x` to
-`ω_{x(t)}`, so `Ψ` satisfies the hypothesis with `σ = ω_x` as soon as the frame `Φ` carries
-`Im ⟪·, ·⟫` to `ω`. When `Φ` also carries `i` to `J`, the theorem
-`SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff`
-identifies the linearized Floer operator at the stationary cylinder over `x`, read in `Φ`, with
-this operator. -/
+For the Hamiltonian vector field of a symplectic form $`\omega` the linearized flow carries
+$`\omega_x` to $`\omega_{x(t)}`, so {lean}`Ψ` satisfies the hypothesis with $`\sigma = \omega_x` as
+soon as the frame $`\Phi` carries $`\operatorname{Im} \langle \cdot, \cdot \rangle` to $`\omega`.
+When $`\Phi` also carries $`i` to $`J`, the theorem
+{name}`SmoothTwoForm.floerLinearization_mfderiv_timeDependentFlowOf_comp_apply_eq_stationaryJetCoeff`
+identifies the linearized Floer operator at the stationary cylinder over {lean}`x`, read in $`\Phi`,
+with this operator. -/
 theorem exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt
     {X : ℝ → (x : M) → TangentSpace I x} (hper : Periodic X 1)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
@@ -272,17 +288,20 @@ theorem exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenera
   exact ⟨T, hT, fun p _ hp hpt ↦
     isInvertible_jetOperator_stationaryJetCoeff_comp_subtypeL hT₁ hTω hTdet hp hpt⟩
 
-/-- **The end operator of a nondegenerate orbit of a manifold is invertible in a periodic frame.**
-Let `X` be a `1`-periodic, jointly `C¹` time-dependent vector field with time-dependent flow `φ`,
-and `x` a nondegenerate fixed point of the return map `φ_{s₀, s₀ + 1}`, with the flow from
-`(s₀, x)` defined at time `s₀ + 1`. Let `σ` be a symplectic form on `T_x M` preserved by the
-derivative of the return map at `x`, as `ω_x` is for the Hamiltonian vector field of a symplectic
-form `ω`, and let `F` be a finite-dimensional complex inner product space of the real dimension
-of `M`. Then there is a smooth family `Ψ_t : F → T_x M` of invertible maps carrying `Im ⟪·, ·⟫`
-to `σ` for which the frame `dφ_{s₀, t}(x) ∘ Ψ_t` along the orbit is `1`-periodic, and in this
-frame the coefficient `S_t = -Ψ_t⁻¹ Ψ'_t` is a loop on the circle whose stationary cylinder
-operator `∂s + i (∂t - S_t)` is an isomorphism `W^{1,p}(ℝ × S¹, F) ≃ Lᵖ(ℝ × S¹, F)` for every
-`2 ≤ p < ∞`. -/
+/-- *The end operator of a nondegenerate orbit of a manifold is invertible in a periodic frame.* Let
+{lean}`X` be a $`1`-periodic, jointly $`C^1` time-dependent vector field with time-dependent flow
+$`\varphi`, and {lean}`x` a nondegenerate fixed point of the return map $`\varphi_{s_0, s_0 + 1}`,
+with the flow from $`(s_0, x)` defined at time $`s_0 + 1`. Let {lean}`σ` be a symplectic form on
+$`T_x M` preserved by the derivative of the return map at {lean}`x`, as $`\omega_x` is for the
+Hamiltonian vector field of a symplectic form $`\omega`, and let {lean}`F` be a finite-dimensional
+complex inner product space of the real dimension of {lean}`M`. Then there is a smooth family
+$`\Psi_t : F \to T_x M` of invertible maps carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`σ` for which the frame
+$`d\varphi_{s_0, t}(x) \circ \Psi_t` along the orbit is $`1`-periodic, and in this frame the
+coefficient $`S_t = -\Psi_t^{-1} \Psi'_t` is a loop on the circle whose stationary cylinder operator
+$`\partial s + i (\partial t - S_t)` is an isomorphism
+$`W^{1,p}(\mathbb{R} \times S^1, F) \simeq L^p(\mathbb{R} \times S^1, F)` for every
+$`2 \le p < \infty`. -/
 theorem exists_frame_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt
     {X : ℝ → (x : M) → TangentSpace I x} (hper : Periodic X 1)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1

@@ -10,67 +10,76 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy
 import TauCeti.MeasureTheory.Integral.Lebesgue.ReProdIm
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The energy of the pair of pants capped at `1` in terms of Hamiltonian actions
+# The energy of the pair of pants capped at $`1` in terms of Hamiltonian actions
 
-Plumbing the negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of
-pants `ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L`, gives the
-capping datum `K = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_1) H 1 L` on the capped plane
-`ℂ ∖ {0}`. Pulling `K` back along the end lift `φ_0` of the end at `0` puts it on the standard
-cylinder `ℝ × ℝ/ℤ`, with components `TauCeti.Floer.cappedCylinderComponent H L v`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). This file proves the curvature
-bound, the energy identity in terms of Hamiltonian actions, the action bounds and the uniform
-energy bounds on the cylinder and on compact windows of the capped plane, for a symplectic vector
-space target `(V, ω)`. The manifold counterpart is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy`.
+Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L`, gives the capping datum $`K` = {name}`TauCeti.Floer.plumbedPerturbation` applied to
+{name}`Pi.single` at $`\infty` of $`H_1`, then $`H`, $`1` and $`L` on the capped plane
+$`\mathbb{C} \setminus \{0\}`. Pulling $`K` back along the end lift $`\varphi_0` of the end at $`0`
+puts it on the standard cylinder $`\mathbb{R} \times \mathbb{R}/\mathbb{Z}`, with components
+{forward_lean}`TauCeti.Floer.cappedCylinderComponent H L v`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`). This file proves the
+curvature bound, the energy identity in terms of Hamiltonian actions, the action bounds and the
+uniform energy bounds on the cylinder and on compact windows of the capped plane, for a symplectic
+vector space target $`(V, \omega)`. The manifold counterpart is in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy`.
 
-For bounds `|H_r| ≤ B_r` and neck length `L > 4`, the integrated curvature `∫ |R_K(u)|` over one
-period `ℝ × [t₀, t₀ + 1)` of the cylinder is at most `B_1 + (B_0 + B_1 + B_∞)` along every map `u`,
-uniformly in `L`
-(`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le`), deduced
-from the manifold bound via `TauCeti.SymplecticForm.constSmooth`. For a `C²` map `u` with
-`u(s, 1) = u(s, 0)`, and `a ≤ -3`, `2 ≤ b`, the Floer energy over `[a, b] × [0, 1]` is
+For bounds $`|H_r| \le B_r` and neck length $`L > 4`, the integrated curvature $`\int |R_K(u)|` over
+one period $`\mathbb{R} \times [t_0, t_0 + 1)` of the cylinder is at most
+$`B_1 + (B_0 + B_1 + B_{\infty})` along every map $`u`, uniformly in $`L`
+({forward}`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le`),
+deduced from the manifold bound via {name}`TauCeti.SymplecticForm.constSmooth`. For a $`C^2` map
+$`u` with $`u(s, 1) = u(s, 0)`, and $`a \le -3`, $`2 \le b`, the Floer energy over
+$`[a, b] \times [0, 1]` is
 
-`∫ E = A_{H_0}(u(b, ·)) - A_{H_∞}(u(a, ·)) - ∫ R_K(u)`
+$`\int E = A_{H_0}(u(b, \cdot)) - A_{H_{\infty}}(u(a, \cdot)) - \int R_K(u)`
 
-(`TauCeti.SymplecticForm.integral_floerEnergyDensity_cappedCylinderComponent`), within
-`B_1 + (B_0 + B_1 + B_∞)` of the change of action
-(`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le`). For a
-Floer solution with tame almost complex structures the energy is nonnegative, so the action of the
-output loop is at most the action of the input loop plus this constant
-(`TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sum_of_cappedCylinderComponent`), and the
-same holds for the limiting actions at the two ends
-(`TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_cappedCylinderComponent`).
-This is the action filtration shift of the capping family, the same at every neck length.
-Letting the rectangle grow, the energy over every rectangle is at most `a₀ - a_∞ + B_1 + (B_0 +
-B_1 + B_∞)` for the limiting actions `a₀` and `a_∞` of the loops at the two ends
-(`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_cappedCylinderComponent_le`), hence so is
-the energy over one period `ℝ × [0, 1]` of the cylinder
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_cappedCylinderComponent_le`); for `u` of
-period one in `t` the energy over `N` periods is at most `N` times this bound
-(`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_cappedCylinderComponent_le`). This is the
-energy bound for compactness of the family on the cylinder.
+({forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_cappedCylinderComponent`), within
+$`B_1 + (B_0 + B_1 + B_{\infty})` of the change of action
+({forward}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le`).
+For a Floer solution with tame almost complex structures the energy is nonnegative, so the action of
+the output loop is at most the action of the input loop plus this constant
+({forward}`TauCeti.SymplecticForm.hamiltonianAction_le_add_add_sum_of_cappedCylinderComponent`), and
+the same holds for the limiting actions at the two ends
+({forward}`TauCeti.SymplecticForm.le_add_add_sum_of_tendsto_hamiltonianAction_cappedCylinderComponent`).
+This is the action filtration shift of the capping family, the same at every neck length. Letting
+the rectangle grow, the energy over every rectangle is at most
+$`a_0 - a_{\infty} + B_1 + (B_0 + B_1 + B_{\infty})` for the limiting actions $`a_0` and
+$`a_{\infty}` of the loops at the two ends
+({forward}`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_cappedCylinderComponent_le`), hence
+so is the energy over one period $`\mathbb{R} \times [0, 1]` of the cylinder
+({forward}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_cappedCylinderComponent_le`); for
+$`u` of period one in $`t` the energy over $`N` periods is at most $`N` times this bound
+({forward}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_cappedCylinderComponent_le`). This
+is the energy bound for compactness of the family on the cylinder.
 
-On the capped plane `ℂ ∖ {0}` itself the end chart `φ_0` is holomorphic, so a solution `u` on the
-capped plane gives the solution `u ∘ φ_0` on the cylinder
-(`SymplecticForm.isComplexLinearMap_perturbedFDeriv_cappedCylinderComponent_comp_endChart`) with
-the same energy over corresponding regions
-(`SymplecticForm.integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation`). A compact
-subset `D` of the capped plane lies in the image of a finite band of the cylinder, so the energy of
-`u` over `D` is at most `a₀ - a_∞ + B_1 + (B_0 + B_1 + B_∞)`, whatever the neck length
-(`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`). This
-is the energy bound for compactness of the capping family. There the energy density is continuous
-(`TauCeti.SymplecticForm.continuousOn_floerEnergyDensity_plumbedPerturbation_single_inf`).
+On the capped plane $`\mathbb{C} \setminus \{0\}` itself the end chart $`\varphi_0` is holomorphic,
+so a solution $`u` on the capped plane gives the solution $`u \circ \varphi_0` on the cylinder
+({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_cappedCylinderComponent_comp_endChart)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_cappedCylinderComponent_comp_endChart`)
+with the same energy over corresponding regions
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation)}`SymplecticForm.integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation`).
+A compact subset $`D` of the capped plane lies in the image of a finite band of the cylinder, so the
+energy of $`u` over $`D` is at most $`a_0 - a_{\infty} + B_1 + (B_0 + B_1 + B_{\infty})`, whatever
+the neck length
+({forward}`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le`).
+This is the energy bound for compactness of the capping family. There the energy density is
+continuous
+({forward}`TauCeti.SymplecticForm.continuousOn_floerEnergyDensity_plumbedPerturbation_single_inf`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity of Hamiltonian perturbations.
 -/
 
@@ -86,8 +95,8 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {Hb : Puncture → ℝ → V → ℝ} {L : ℝ} {Bb : Puncture → ℝ}
 
-/-- The capped datum at `1` is differentiable in the target point at every point of the image of
-the end chart of `0`. -/
+/-- The capped datum at $`1` is differentiable in the target point at every point of the image of
+the end chart of $`0`. -/
 private theorem differentiableAt_plumbedPerturbation_endChart_zero
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (v : ℂ) (ζ : ℝ × ℝ) (x : V) :
@@ -100,10 +109,10 @@ private theorem differentiableAt_plumbedPerturbation_endChart_zero
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The integrated curvature of the capped cylinder is bounded uniformly in the neck length.**
-For period-one `C¹` Hamiltonians with `|Hb r| ≤ Bb r` and neck length `L > 4`, along every map `u`
-the integral of `|R_K(z, u(z))|` over one period `ℝ × [t₀, t₀ + 1)` of the cylinder is at most
-`Bb 1 + ∑ r, Bb r`. -/
+/-- *The integrated curvature of the capped cylinder is bounded uniformly in the neck length.* For
+period-one $`C^1` Hamiltonians with $`|Hb(r)| \le Bb(r)` and neck length $`L > 4`, along every map
+{lean}`u` the integral of $`|R_K(z, u(z))|` over one period $`\mathbb{R} \times [t_0, t_0 + 1)` of
+the cylinder is at most {lean}`Bb one + ∑ r, Bb r`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (hBb : ∀ r t x, |Hb r t x| ≤ Bb r) (t₀ : ℝ) (u : ℝ × ℝ → V) :
@@ -113,14 +122,14 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le (ω : Sy
   simpa using ω.constSmooth.lintegral_enorm_hamiltonianCurvature_cappedCylinderComponent_le hHb
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hL hBb t₀ u
 
-/-- **The energy identity of the capped cylinder.** Let `Hb` be period-one `C¹` Hamiltonians and
-`L > 4`, and let `u` be `C²` on an open neighbourhood `U` of `[a, b] × [0, 1]`, with
-`u(s, 1) = u(s, 0)` for `s ∈ [a, b]`. If `a ≤ -3` and `2 ≤ b`, then the Floer energy of `u` over
-the rectangle for the capped datum on the cylinder is the action of the input loop at `s = b` for
-`Hb 0`, minus the action of the output loop at `s = a` for `Hb ∞`, minus the integrated
-curvature:
+/-- *The energy identity of the capped cylinder.* Let {lean}`Hb` be period-one $`C^1` Hamiltonians
+and $`L > 4`, and let {lean}`u` be $`C^2` on an open neighbourhood {lean}`U` of
+$`[a, b] \times [0, 1]`, with $`u(s, 1) = u(s, 0)` for $`s \in [a, b]`. If $`a \le -3` and
+$`2 \le b`, then the Floer energy of {lean}`u` over the rectangle for the capped datum on the
+cylinder is the action of the input loop at $`s = b` for {lean}`Hb zero`, minus the action of the
+output loop at $`s = a` for {lean}`Hb inf`, minus the integrated curvature:
 
-`∫ E = A_{H_0}(u(b, ·)) - A_{H_∞}(u(a, ·)) - ∫ R_K(u)`. -/
+$`\int E = A_{H_0}(u(b, \cdot)) - A_{H_{\infty}}(u(a, \cdot)) - \int R_K(u)`. -/
 theorem integral_floerEnergyDensity_cappedCylinderComponent (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → V} (hu : ContDiffOn ℝ 2 u U) {a b : ℝ}
@@ -143,11 +152,11 @@ theorem integral_floerEnergyDensity_cappedCylinderComponent (ω : SymplecticForm
       rw [cappedCylinderComponent_of_two_le (hHb zero) (by linarith) hb]
       simp)
 
-/-- **The energy bound of the capped cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.integral_floerEnergyDensity_cappedCylinderComponent`, if `|Hb r| ≤ Bb r`,
-then the Floer energy over `[a, b] × [0, 1]` differs from the change of action
-`A_{H_0}(u(b, ·)) - A_{H_∞}(u(a, ·))` by at most `Bb 1 + ∑ r, Bb r`, uniformly in the neck length
-and in `a` and `b`. -/
+/-- *The energy bound of the capped cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_cappedCylinderComponent`, if
+$`|Hb(r)| \le Bb(r)`, then the Floer energy over $`[a, b] \times [0, 1]` differs from the change of
+action $`A_{H_0}(u(b, \cdot)) - A_{H_{\infty}}(u(a, \cdot))` by at most {lean}`Bb one + ∑ r, Bb r`,
+uniformly in the neck length and in {lean}`a` and {lean}`b`. -/
 theorem abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (hBb : ∀ r t x, |Hb r t x| ≤ Bb r) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → V}
@@ -164,11 +173,11 @@ theorem abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le (ω : Sym
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hL hBb u
     (s := Icc a b ×ˢ Icc 0 1) (prod_mono (subset_univ _) subset_rfl)
 
-/-- **The action bound of the capped cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le`, if `u`
-solves the Floer equation on the rectangle for almost complex structures tamed by `ω`, then the
-action of the output loop at `s = a` is at most the action of the input loop at `s = b` plus
-`Bb 1 + ∑ r, Bb r`. -/
+/-- *The action bound of the capped cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedCylinderComponent_sub_le`, if
+{lean}`u` solves the Floer equation on the rectangle for almost complex structures tamed by
+{lean}`ω`, then the action of the output loop at $`s = a` is at most the action of the input loop at
+$`s = b` plus {lean}`Bb one + ∑ r, Bb r`. -/
 theorem hamiltonianAction_le_add_add_sum_of_cappedCylinderComponent (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (hBb : ∀ r t x, |Hb r t x| ≤ Bb r) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → V}
@@ -187,11 +196,12 @@ theorem hamiltonianAction_le_add_add_sum_of_cappedCylinderComponent (ω : Symple
     hL hBb hU hu ha hb hRU hper)).2
   linarith
 
-/-- **The action bound of the capped cylinder at its ends.** Let `u` be `C²` on an open
-neighbourhood `U` of `ℝ × [0, 1]`, with `u(s, 1) = u(s, 0)`, solving the Floer equation there for
-the capped datum on the cylinder and almost complex structures tamed by `ω`. If the actions of the
-loops `t ↦ u(s, t)` for `Hb ∞` tend to `a_∞` as `s → -∞` and those for `Hb 0` tend to `a_0` as
-`s → ∞`, then `a_∞ ≤ a_0 + Bb 1 + ∑ r, Bb r`. -/
+/-- *The action bound of the capped cylinder at its ends.* Let {lean}`u` be $`C^2` on an open
+neighbourhood {lean}`U` of $`\mathbb{R} \times [0, 1]`, with $`u(s, 1) = u(s, 0)`, solving the Floer
+equation there for the capped datum on the cylinder and almost complex structures tamed by
+{lean}`ω`. If the actions of the loops $`t \mapsto u(s, t)` for {lean}`Hb inf` tend to $`a_{\infty}`
+as $`s \to -\infty` and those for {lean}`Hb zero` tend to $`a_0` as $`s \to \infty`, then
+$`a_{\infty} \le a_0 + Bb(1) + \sum_r Bb(r)`. -/
 theorem le_add_add_sum_of_tendsto_hamiltonianAction_cappedCylinderComponent
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L) (hBb : ∀ r t x, |Hb r t x| ≤ Bb r)
@@ -217,13 +227,14 @@ theorem le_add_add_sum_of_tendsto_hamiltonianAction_cappedCylinderComponent
   exact le_of_tendsto_of_tendsto (hinf.comp tendsto_neg_atTop_atBot)
     ((h₀.add_const _).add_const _) hbound
 
-/-- **The energy of the capped cylinder over finite rectangles.** Let `Hb` be period-one `C¹`
-Hamiltonians with `|Hb r| ≤ Bb r` and `L > 4`, and let `u` be `C²` on an open neighbourhood `U` of
-`ℝ × [0, 1]`, with `u(s, 1) = u(s, 0)`, solving the Floer equation there for the capped datum on the
-cylinder and almost complex structures tamed by `ω`. If the actions of the loops `t ↦ u(s, t)` for
-`Hb 0` tend to `a₀` as `s → ∞` and those for `Hb ∞` tend to `a_∞` as `s → -∞`, then the Floer
-energy of `u` over every rectangle `[a, b] × [0, 1]` is at most `a₀ - a_∞ + Bb 1 + ∑ r, Bb r`,
-whatever the neck length. -/
+/-- *The energy of the capped cylinder over finite rectangles.* Let {lean}`Hb` be period-one $`C^1`
+Hamiltonians with $`|Hb(r)| \le Bb(r)` and $`L > 4`, and let {lean}`u` be $`C^2` on an open
+neighbourhood {lean}`U` of $`\mathbb{R} \times [0, 1]`, with $`u(s, 1) = u(s, 0)`, solving the Floer
+equation there for the capped datum on the cylinder and almost complex structures tamed by
+{lean}`ω`. If the actions of the loops $`t \mapsto u(s, t)` for {lean}`Hb zero` tend to {lean}`a₀`
+as $`s \to \infty` and those for {lean}`Hb inf` tend to $`a_{\infty}` as $`s \to -\infty`, then the
+Floer energy of {lean}`u` over every rectangle $`[a, b] \times [0, 1]` is at most
+$`a_0 - a_{\infty} + Bb(1) + \sum_r Bb(r)`, whatever the neck length. -/
 theorem setIntegral_floerEnergyDensity_cappedCylinderComponent_le (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (hBb : ∀ r t x, |Hb r t x| ≤ Bb r) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → V}
@@ -266,10 +277,10 @@ theorem setIntegral_floerEnergyDensity_cappedCylinderComponent_le (ω : Symplect
     hL hBb hU hu (a := -n) (b := n) (by linarith) (by linarith) (hsub.trans hRU)
     fun s _ ↦ hper s)).2]
 
-/-- **The energy of the capped cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_cappedCylinderComponent_le`, the Floer energy
-of `u` over the strip `ℝ × [0, 1]`, one period of the cylinder, is at most
-`a₀ - a_∞ + Bb 1 + ∑ r, Bb r`, whatever the neck length `L > 4`. -/
+/-- *The energy of the capped cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_cappedCylinderComponent_le`, the Floer
+energy of {lean}`u` over the strip $`\mathbb{R} \times [0, 1]`, one period of the cylinder, is at
+most $`a_0 - a_{\infty} + Bb(1) + \sum_r Bb(r)`, whatever the neck length $`L > 4`. -/
 theorem lintegral_floerEnergyDensity_cappedCylinderComponent_le (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (hBb : ∀ r t x, |Hb r t x| ≤ Bb r) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → V}
@@ -302,10 +313,11 @@ theorem lintegral_floerEnergyDensity_cappedCylinderComponent_le (ω : Symplectic
   exact ENNReal.ofReal_le_ofReal (setIntegral_floerEnergyDensity_cappedCylinderComponent_le ω hHb
     hHbs hL hBb hU hu hRU hper hJ hfloer h₀ hinf (-n) n)
 
-/-- **The energy of the capped cylinder over several periods.** Under the hypotheses of
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_cappedCylinderComponent_le`, if `u` has period
-one in `t`, then its Floer energy over a set `Ω` lying in the `N` periods `ℝ × [m, m + N)` of the
-cylinder is at most `N (a₀ - a_∞ + Bb 1 + ∑ r, Bb r)`, whatever the neck length `L > 4`. -/
+/-- *The energy of the capped cylinder over several periods.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_cappedCylinderComponent_le`, if {lean}`u`
+has period one in $`t`, then its Floer energy over a set {lean}`Ω` lying in the {lean}`N` periods
+$`\mathbb{R} \times [m, m + N)` of the cylinder is at most
+$`N \cdot (a_0 - a_{\infty} + Bb(1) + \sum_r Bb(r))`, whatever the neck length $`L > 4`. -/
 theorem setLIntegral_floerEnergyDensity_cappedCylinderComponent_le
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L) (hBb : ∀ r t x, |Hb r t x| ≤ Bb r)
@@ -341,12 +353,13 @@ theorem setLIntegral_floerEnergyDensity_cappedCylinderComponent_le
             (fun s ↦ by simpa using hper s 0) hJ hfloer h₀ hinf)
     _ = _ := by rw [ENNReal.ofReal_mul (Nat.cast_nonneg N), ENNReal.ofReal_natCast]
 
-/-- **The energy of the capping family in the coordinates of the end at `0`.** For period-one `C¹`
-Hamiltonians `Hb` and `L > 4`, and a map `u` differentiable at the points of the image under the end
-chart of `0` of a measurable set `s` in a band `ℝ × [t₀, t₀ + 1)`, the Floer energy of `u` over this
-image for the datum obtained by plumbing the negative plane with Hamiltonian `Hb 1` into the input
-end at `1` of the pair of pants with Hamiltonians `Hb` is the Floer energy of `u ∘ φ_0` over `s` for
-the capped datum on the cylinder. -/
+/-- *The energy of the capping family in the coordinates of the end at $`0`.* For period-one $`C^1`
+Hamiltonians {lean}`Hb` and $`L > 4`, and a map {lean}`u` differentiable at the points of the image
+under the end chart of $`0` of a measurable set {lean}`s` in a band
+$`\mathbb{R} \times [t_0, t_0 + 1)`, the Floer energy of {lean}`u` over this image for the datum
+obtained by plumbing the negative plane with Hamiltonian {lean}`Hb one` into the input end at $`1`
+of the pair of pants with Hamiltonians {lean}`Hb` is the Floer energy of $`u \circ \varphi_0` over
+{lean}`s` for the capped datum on the cylinder. -/
 theorem integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) {t₀ : ℝ} (hst : s ⊆ univ ×ˢ Ico t₀ (t₀ + 1))
@@ -366,12 +379,12 @@ theorem integral_floerEnergyDensity_image_endChart_zero_plumbedPerturbation (ω 
     perturbationPullback_endChart_zero_plumbedPerturbation_stdComplexLineReal,
     perturbationPullback_endChart_zero_plumbedPerturbation_stdComplexLineImag]
 
-/-- **The capping family on the cylinder.** For period-one `C¹` Hamiltonians `Hb` and `L > 4`, if
-`u` is differentiable at `φ_0(ζ)` and solves the Floer equation there for an almost complex
-structure `J` and the datum obtained by plumbing the negative plane with Hamiltonian `Hb 1` into
-the input end at `1` of the pair of pants with Hamiltonians `Hb`, then `u ∘ φ_0` solves the Floer
-equation at `ζ` for `J` and the capped datum on the cylinder: the end chart `φ_0` of `0` is
-holomorphic. -/
+/-- *The capping family on the cylinder.* For period-one $`C^1` Hamiltonians {lean}`Hb` and
+$`L > 4`, if {lean}`u` is differentiable at $`\varphi_0(\zeta)` and solves the Floer equation there
+for an almost complex structure {lean}`J` and the datum obtained by plumbing the negative plane with
+Hamiltonian {lean}`Hb one` into the input end at $`1` of the pair of pants with Hamiltonians
+{lean}`Hb`, then $`u \circ \varphi_0` solves the Floer equation at {lean}`ζ` for {lean}`J` and the
+capped datum on the cylinder: the end chart $`\varphi_0` of $`0` is holomorphic. -/
 theorem isComplexLinearMap_perturbedFDeriv_cappedCylinderComponent_comp_endChart
     (ω : SymplecticForm V) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L) {u : ℝ × ℝ → V}
@@ -393,11 +406,11 @@ theorem isComplexLinearMap_perturbedFDeriv_cappedCylinderComponent_comp_endChart
     (differentiableAt_plumbedPerturbation_endChart_zero hHb hHbs hL Complex.I ζ _)
     (isComplexLinearMap_fderiv_endChart zero ζ) hfloer
 
-/-- **The energy density of the capping family is continuous on the capped plane.** For
-period-one `C¹` Hamiltonians `Hb`, neck length `L > 4` and a `C¹` map `u` on the capped plane
-`ℂ ∖ {0}`, in real coordinates, the Floer energy density of `u` for the datum obtained by plumbing
-the negative plane with Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with
-Hamiltonians `Hb` is continuous on the capped plane. -/
+/-- *The energy density of the capping family is continuous on the capped plane.* For period-one
+$`C^1` Hamiltonians {lean}`Hb`, neck length $`L > 4` and a $`C^1` map {lean}`u` on the capped plane
+$`\mathbb{C} \setminus \{0\}`, in real coordinates, the Floer energy density of {lean}`u` for the
+datum obtained by plumbing the negative plane with Hamiltonian {lean}`Hb one` into the input end at
+$`1` of the pair of pants with Hamiltonians {lean}`Hb` is continuous on the capped plane. -/
 theorem continuousOn_floerEnergyDensity_plumbedPerturbation_single_inf (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     {u : ℝ × ℝ → V} (hu : ContDiffOn ℝ 1 u {z | Complex.equivRealProdCLM.symm z ≠ 0}) :
@@ -417,16 +430,17 @@ theorem continuousOn_floerEnergyDensity_plumbedPerturbation_single_inf (ω : Sym
     (isOpen_ne_fun Complex.equivRealProdCLM.symm.continuous continuous_const) hu (hK 1)
     (hK Complex.I)
 
-/-- **The energy of the capping family on compact windows of the capped plane.** Let `Hb` be
-period-one `C¹` Hamiltonians with `|Hb r| ≤ Bb r` and `L > 4`. Let `u` be a `C²` map on the
-capped plane `ℂ ∖ {0}`, in real coordinates, solving the Floer equation there for almost complex
-structures `J z` tamed by `ω` and the datum obtained by plumbing the negative plane with
-Hamiltonian `Hb 1` into the input end at `1` of the pair of pants with Hamiltonians `Hb`, along a
-neck of length `L`. Read `u` in the coordinates `(s, t)` of the end at `0`, which cover the capped
-plane. If the actions for `Hb 0` of its loops `t ↦ u(s, t)` tend to `a₀` as `s → ∞`, and their
-actions for `Hb ∞` tend to `a_∞` as `s → -∞`, then the Floer energy of `u` over every compact
-subset `D` of the capped plane is at most `a₀ - a_∞ + Bb 1 + ∑ r, Bb r`, whatever the neck
-length. -/
+/-- *The energy of the capping family on compact windows of the capped plane.* Let {lean}`Hb` be
+period-one $`C^1` Hamiltonians with $`|Hb(r)| \le Bb(r)` and $`L > 4`. Let {lean}`u` be a $`C^2` map
+on the capped plane $`\mathbb{C} \setminus \{0\}`, in real coordinates, solving the Floer equation
+there for almost complex structures $`J(z)` tamed by {lean}`ω` and the datum obtained by plumbing
+the negative plane with Hamiltonian {lean}`Hb one` into the input end at $`1` of the pair of pants
+with Hamiltonians {lean}`Hb`, along a neck of length {lean}`L`. Read {lean}`u` in the coordinates
+$`(s, t)` of the end at $`0`, which cover the capped plane. If the actions for {lean}`Hb zero` of
+its loops $`t \mapsto u(s, t)` tend to {lean}`a₀` as $`s \to \infty`, and their actions for
+{lean}`Hb inf` tend to $`a_{\infty}` as $`s \to -\infty`, then the Floer energy of {lean}`u` over
+every compact subset {lean}`D` of the capped plane is at most
+$`a_0 - a_{\infty} + Bb(1) + \sum_r Bb(r)`, whatever the neck length. -/
 theorem setIntegral_floerEnergyDensity_plumbedPerturbation_single_inf_le (ω : SymplecticForm V)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r))) (hL : 4 < L)
     (hBb : ∀ r t x, |Hb r t x| ≤ Bb r) {u : ℝ × ℝ → V}

@@ -8,36 +8,42 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Index
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index along the associativity family with the quadratic model ends
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-moving input ends, with centers `c_τ = TauCeti.Floer.associativityCenter` and scales
-`TauCeti.Floer.associativityScale` of plumbing factor `e^{-2πL} / 4`. The index of the linearized
-Floer operator along a member of the family depends only on the end data
-(`index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movingEnds_data`, in the
-namespace `TauCeti.SymplecticForm`, like the results below). This file computes it for the
-quadratic model ends.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{\tau}`, given by
+{name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`H_{out}`, $`G`, $`G'`, $`L` and
+$`\tau`, $`\tau \in \mathbb{R}`, on spheres with three moving input ends, with centers $`c_{\tau}`,
+given by {name}`TauCeti.Floer.associativityCenter` and scales
+{name}`TauCeti.Floer.associativityScale` of plumbing factor $`e^{-2\pi L} / 4`. The index of the
+linearized Floer operator along a member of the family depends only on the end data
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Fredholm")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movingEnds_data`,
+in the namespace {name}`TauCeti.SymplecticForm`, like the results below). This file computes it for
+the quadratic model ends.
 
-Let `F` be a finite-dimensional complex inner product space with the symplectic form
-`ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`), and put on the input end `i` the Hamiltonian
-`(b_i / 2) ‖y‖²` and on the output end `(b_∞ / 2) ‖y‖²`, with every slope in `(-2π, 0)`. Beyond
-`s = 2` on every end `K_τ` is the datum `TauCeti.Floer.puncturedSpherePerturbation` of the moving
-input ends (`TauCeti.Floer.associativityPerturbation_realChart_apply_one_eq_and_apply_I_eq`,
-`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq`), and
-`K_τ` is `C²` off the centers, for `C²` neck Hamiltonians. So along a map `u` vanishing near the
-ends, with almost complex structures equal to `i` there, the realization `D_u : W^{1,2}_0 → L²` of
-the linearized operator of `K_τ` has index `0`, for every member `τ` and neck length `L > 4`
-(`index_floerConformalSobolevOperator_associativityPerturbation_eq_zero_of_div_two_mul_norm_sq`):
+Let $`F` be a finite-dimensional complex inner product space with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`),
+and put on the input end $`i` the Hamiltonian $`(b_i / 2) \|y\|^2` and on the output end
+$`(b_{\infty} / 2) \|y\|^2`, with every slope in $`(-2\pi, 0)`. Beyond $`s = 2` on every end
+$`K_{\tau}` is the datum {name}`TauCeti.Floer.puncturedSpherePerturbation` of the moving input ends
+({name}`TauCeti.Floer.associativityPerturbation_realChart_apply_one_eq_and_apply_I_eq`,
+{name}`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq`),
+and $`K_{\tau}` is $`C^2` off the centers, for $`C^2` neck Hamiltonians. So along a map $`u`
+vanishing near the ends, with almost complex structures equal to $`i` there, the realization
+$`D_u : W^{1,2}_0 \to L^2` of the linearized operator of $`K_{\tau}` has index $`0`, for every
+member $`\tau` and neck length $`L > 4`
+({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq_zero_of_div_two_mul_norm_sq)}`index_floerConformalSobolevOperator_associativityPerturbation_eq_zero_of_div_two_mul_norm_sq`):
 this is the index of the quadratic model on spheres with moving input ends
-(`index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq`).
+({name (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq)}`index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
 -/
@@ -58,16 +64,19 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The index along the associativity family with the quadratic model ends is zero.** Let `F` be
-a finite-dimensional complex inner product space with the symplectic form `ω = Im ⟪·, ·⟫`, and let
-the associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` have the
-input Hamiltonians `H i = (b_i / 2) ‖y‖²` and the output Hamiltonian `Hout = (b_∞ / 2) ‖y‖²`, with
-`-2π < b_i < 0` and `-2π < b_∞ < 0`, jointly `C²` period-one neck Hamiltonians `G`, `G'` and neck
-length `L > 4`. Let `J` be `ω`-tame almost complex structures on the plane, `C¹` along a map `u`
-and `ω`-compatible along it off the centers `c_τ`, equal to the complex structure `i` beyond `s = 2`
-on every end, and let `u` be `C¹` off the centers and vanish near every point beyond `s = 2` of
-every end. Then the realization `D_u : W^{1,2}_0 → L²` of the linearized Floer operator of `K_τ`
-with `J` along `u`, for the weight `TauCeti.Floer.movingEndsWeight c_τ`, has index `0`. -/
+/-- *The index along the associativity family with the quadratic model ends is zero.* Let {lean}`F`
+be a finite-dimensional complex inner product space with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let the associativity family
+$`K_{\tau}`, given by {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`H_{out}`,
+$`G`, $`G'`, $`L` and $`\tau` have the input Hamiltonians $`H(i) = (b_i / 2) \|y\|^2` and the output
+Hamiltonian $`H_{out} = (b_{\infty} / 2) \|y\|^2`, with $`-2\pi < b_i < 0` and
+$`-2\pi < b_{\infty} < 0`, jointly $`C^2` period-one neck Hamiltonians {lean}`G`, {lean}`G'` and
+neck length $`L > 4`. Let {lean}`J` be $`\omega`-tame almost complex structures on the plane, $`C^1`
+along a map {lean}`u` and $`\omega`-compatible along it off the centers $`c_{\tau}`, equal to the
+complex structure $`i` beyond $`s = 2` on every end, and let {lean}`u` be $`C^1` off the centers and
+vanish near every point beyond $`s = 2` of every end. Then the realization
+$`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` with {lean}`J` along
+{lean}`u`, for the weight $`\operatorname{movingEndsWeight}(c_{\tau})`, has index $`0`. -/
 theorem index_floerConformalSobolevOperator_associativityPerturbation_eq_zero_of_div_two_mul_norm_sq
     {b : Fin 3 → ℝ} {bout : ℝ} (hb₀ : ∀ i, -(2 * π) < b i) (hb : ∀ i, b i < 0)
     (hbout₀ : -(2 * π) < bout) (hbout : bout < 0) {G G' : ℝ → F → ℝ} (hG : Periodic G 1)

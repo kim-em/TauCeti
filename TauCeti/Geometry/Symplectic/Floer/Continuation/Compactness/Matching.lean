@@ -12,62 +12,69 @@ import TauCeti.Geometry.Symplectic.Floer.Continuation.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the ends of continuation cylinders with their end orbits
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, and let `uₖ` be continuation
-cylinders from `H₀` to `H₁`: maps `ℝ × ℝ → M` of period one in `t` solving the Floer equation
-`∂ₛu + J_z(u) (∂ₜu - X_{H_z}(u)) = 0` for the continuation homotopy
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` (`TauCeti.Floer.continuationHomotopy`), with almost
-complex structures `J_z` equal to `J(0, t)` for `s ≤ 0` and to `J(1, t)` for `s ≥ 1`. Along a
-subsequence, Gromov–Floer compactness gives a limit `v` of the `uₖ` on the whole cylinder
-(`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`), and, read at
-heights `Rₖ → ∞` or `Rₖ → -∞`, levels `g`, the limits of the translates `uₖ(s + Rₖ, t)`: Floer
-cylinders of `H₁` and `J(1, t)` along the positive end, and of `H₀` and `J(0, t)` along the
-negative end (`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Breaking`). For the
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, and let $`u_k` be continuation
+cylinders from $`H_0` to $`H_1`: maps $`\mathbb{R} \times \mathbb{R} \to M` of period one in $`t`
+solving the Floer equation $`\partial_s u + J_z(u) (\partial_t u - X_{H_z}(u)) = 0` for the
+continuation homotopy $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))`
+({name}`TauCeti.Floer.continuationHomotopy`), with almost complex structures $`J_z` equal to
+$`J(0, t)` for $`s \le 0` and to $`J(1, t)` for $`s \ge 1`. Along a subsequence, Gromov–Floer
+compactness gives a limit $`v` of the $`u_k` on the whole cylinder
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`), and,
+read at heights $`R_k \to \infty` or $`R_k \to -\infty`, levels $`g`, the limits of the translates
+$`u_k(s + R_k, t)`: Floer cylinders of $`H_1` and $`J(1, t)` along the positive end, and of $`H_0`
+and $`J(0, t)` along the negative end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Breaking`). For the
 limit configuration to be a broken continuation cylinder, these pieces must be joined at orbits.
-This file proves the matching conditions, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-assuming that every one-periodic orbit of the end Hamiltonian is nondegenerate.
+This file proves the matching conditions, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming that every one-periodic orbit of the end
+Hamiltonian is nondegenerate.
 
-* **Consecutive levels meet.** Along the positive end, for two levels read at heights `σₖ`,
-  eventually at least `1`, and `σ'ₖ` with `σ'ₖ - σₖ → ∞`, and no energy lost between them, the
-  lower level ends at a loop `x` exactly when the upper level starts at `x`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le`). The
-  same holds along the negative end, for heights `σ'ₖ` eventually at most `0`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos`).
-* **The limit meets the levels next to it.** If no energy is lost between the heights `ρ` and
-  `Rₖ - ρ`, with `Rₖ → ∞`, the limit `v` ends at a loop `x` exactly when the level at the heights
-  `Rₖ` starts at `x`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atTop`).
-  If no energy is lost between the heights `Rₖ + ρ` and `-ρ`, with `Rₖ → -∞`, the level at the
-  heights `Rₖ` ends at a loop `x` exactly when `v` starts at `x`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atBot`).
-* **The extreme levels reach the end orbits of the solutions.** If every `uₖ` converges as
-  `s → ∞` to the same orbit `x₁`, and no energy is lost beyond the heights `σ'ₖ`, eventually at
-  least `1`, then the level at these heights ends at `x₁`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_atTop_continuationHomotopy`). Likewise
-  at the negative end, for the common orbit `x₀` at `s → -∞` and heights eventually at most `0`
-  (`tendstoUniformlyOn_atBot_of_forall_tendstoUniformlyOn_atBot_continuationHomotopy`). With the
-  constant heights `0` this says that without breaking along the negative end the limit `v`
-  keeps the end orbit `x₀`; at the positive end, the constant heights `1` give the same for the
-  limit `v` read from the height `1`.
+* *Consecutive levels meet.* Along the positive end, for two levels read at heights $`\sigma_k`,
+  eventually at least $`1`, and $`\sigma'_k` with $`\sigma'_k - \sigma_k \to \infty`, and no energy
+  lost between them, the lower level ends at a loop $`x` exactly when the upper level starts at $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le`).
+  The same holds along the negative end, for heights $`\sigma'_k` eventually at most $`0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos`).
+* *The limit meets the levels next to it.* If no energy is lost between the heights $`\rho` and
+  $`R_k - \rho`, with $`R_k \to \infty`, the limit $`v` ends at a loop $`x` exactly when the level
+  at the heights $`R_k` starts at $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atTop)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atTop`).
+  If no energy is lost between the heights $`R_k + \rho` and $`-\rho`, with $`R_k \to -\infty`, the
+  level at the heights $`R_k` ends at a loop $`x` exactly when $`v` starts at $`x`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atBot)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atBot`).
+* *The extreme levels reach the end orbits of the solutions.* If every $`u_k` converges as
+  $`s \to \infty` to the same orbit $`x_1`, and no energy is lost beyond the heights $`\sigma'_k`,
+  eventually at least $`1`, then the level at these heights ends at $`x_1`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_atTop_continuationHomotopy)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_atTop_continuationHomotopy`).
+  Likewise at the negative end, for the common orbit $`x_0` at $`s \to -\infty` and heights
+  eventually at most $`0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_forall_tendstoUniformlyOn_atBot_continuationHomotopy)}`tendstoUniformlyOn_atBot_of_forall_tendstoUniformlyOn_atBot_continuationHomotopy`).
+  With the constant heights $`0` this says that without breaking along the negative end the limit
+  $`v` keeps the end orbit $`x_0`; at the positive end, the constant heights $`1` give the same for
+  the limit $`v` read from the height $`1`.
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to `v` and to the levels is only assumed pointwise at heights far enough out, as for the limits of
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+to $`v` and to the levels is only assumed pointwise at heights far enough out, as for the limits of
 Gromov–Floer compactness off their finitely many bubbling points. These are the matching conditions
-for Floer cylinders of `TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, applied
-to the parts `s ≥ 1` and `s ≤ 0` of the continuation cylinders, where they solve the Floer
-equations of `H₁` and of `H₀`. Only the end Hamiltonian and the end structures enter: nothing is
-assumed of `J` between the ends, and the results at one end assume nothing of the other.
+for Floer cylinders of {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`,
+applied to the parts $`s \ge 1` and $`s \le 0` of the continuation cylinders, where they solve the
+Floer equations of $`H_1` and of $`H_0`. Only the end Hamiltonian and the end structures enter:
+nothing is assumed of $`J` between the ends, and the results at one end assume nothing of the other.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and on compactness up to
   breaking.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
 -/
 
@@ -89,10 +96,10 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### The end data -/
 
 omit [FiniteDimensional ℝ F] in
-/-- The cylindrical data `H(t) dt` and `J_e(t)` of an end of a continuation cylinder satisfy the
-hypotheses of the matching conditions for Floer cylinders: the Hamiltonian is `C²`, its vector
-field read in the charts of `M` is `C²`, the structures are uniformly tame through `e`, and the
-one-periodic orbits of the Hamiltonian are isolated. -/
+/-- The cylindrical data $`H(t)\, dt` and $`J_e(t)` of an end of a continuation cylinder satisfy the
+hypotheses of the matching conditions for Floer cylinders: the Hamiltonian is $`C^2`, its vector
+field read in the charts of {lean}`M` is $`C^2`, the structures are uniformly tame through
+{lean}`e`, and the one-periodic orbits of the Hamiltonian are isolated. -/
 private theorem endData (hω : ω.IsNondegenerate) {H : ℝ → M → ℝ}
     {Je : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -122,19 +129,23 @@ private theorem endData (hω : ω.IsNondegenerate) {H : ℝ → M → ℝ}
 
 /-! ### The positive end -/
 
-/-- **Consecutive levels along the positive end of continuation cylinders meet.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `H₁` be `C³` and of period one, with every
-one-periodic orbit nondegenerate, and let the structures `J(s, t)` be equal to `J(1, t)` for
-`s ≥ 1`, with `J(1, t)` of period one, tamed by `ω` and `C²` in the charts of `M`. Let `e : M → F`
-be an injective `C¹` map with injective differential into a finite-dimensional normed space.
+/-- *Consecutive levels along the positive end of continuation cylinders meet.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`H₁` be $`C^3` and of period one,
+with every one-periodic orbit nondegenerate, and let the structures $`J(s, t)` be equal to
+$`J(1, t)` for $`s \ge 1`, with $`J(1, t)` of period one, tamed by {lean}`ω` and $`C^2` in the
+charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into
+a finite-dimensional normed space.
 
-Let `uₖ` be `C³` continuation cylinders from `H₀` to `H₁`, of period one in `t`, and read them at
-heights `σₖ`, eventually at least `1`, and `σ'ₖ` with `σ'ₖ - σₖ → ∞`, with no energy lost between
-them: for every `δ > 0` there is `ρ` such that the energy of `uₖ` for `H₁(t) dt` over
-`(σₖ + ρ, σ'ₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `e(uₖ(s + σₖ, t)) → e(g(s, t))` for
-all large `s`, and `e(uₖ(s + σ'ₖ, t)) → e(g'(s, t))` for all `s` close enough to `-∞`, for
-`t ∈ [0, 1]`. Then the loops of the lower level `g` converge uniformly to `e ∘ x` as `s → ∞` exactly
-when the loops of the upper level `g'` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`,
+and read them at heights $`\sigma_k`, eventually at least $`1`, and $`\sigma'_k` with
+$`\sigma'_k - \sigma_k \to \infty`, with no energy lost between them: for every $`\delta > 0` there
+is $`\rho` such that the energy of $`u_k` for $`H_1(t) dt` over
+$`(\sigma_k + \rho, \sigma'_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(s + \sigma_k, t)) \to e(g(s, t))` for all large $`s`, and
+$`e(u_k(s + \sigma'_k, t)) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. Then the loops of the lower level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty` exactly when the loops of the upper level {lean}`g'` converge uniformly to
+$`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le
     (hω : ω.IsNondegenerate) (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₁))
     (hH₁per : Periodic H₁ 1)
@@ -187,15 +198,17 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomoto
       (J := fun t ↦ J (1, t)) hJ₁s hX he he_inj hde hc hJc hiso (fun k ↦ (hu k).contMDiffOn)
       (fun k s _ t ↦ hper k s t) hfl₁ hσ₂ hE₂ hg₂ hg'⟩
 
-/-- **The limit of continuation cylinders ends where the first level along the positive end
-starts.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le`, let `uₖ`
-be `C³` continuation cylinders from `H₀` to `H₁`, of period one in `t`, let `Rₖ → ∞`, and suppose
-that no energy is lost between the heights `ρ` and `Rₖ - ρ`: for every `δ > 0` there is `ρ` such
-that the energy of `uₖ` for `H₁(t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let
-`e(uₖ(s, t)) → e(v(s, t))` for all large `s`, and `e(uₖ(s + Rₖ, t)) → e(g(s, t))` for all `s` close
-enough to `-∞`, for `t ∈ [0, 1]`. Then the loops of the limit `v` converge uniformly to `e ∘ x` as
-`s → ∞` exactly when the loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+/-- *The limit of continuation cylinders ends where the first level along the positive end starts.*
+Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le`, let
+$`u_k` be $`C^3` continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, let
+$`R_k \to \infty`, and suppose that no energy is lost between the heights $`\rho` and $`R_k - \rho`:
+for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` for $`H_1(t) dt` over
+$`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(s, t)) \to e(v(s, t))` for all large $`s`, and $`e(u_k(s + R_k, t)) \to e(g(s, t))` for all
+$`s` close enough to $`-\infty`, for $`t \in [0, 1]`. Then the loops of the limit {lean}`v` converge
+uniformly to $`e \circ x` as $`s \to \infty` exactly when the loops of the level {lean}`g` converge
+uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atTop
     (hω : ω.IsNondegenerate) (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₁))
     (hH₁per : Periodic H₁ 1)
@@ -240,15 +253,16 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomoto
   exact ⟨ρ, hρ.mono fun k hk ↦ (lintegral_mono_set (prod_mono
     (Ioo_subset_Ioo (by linarith) le_rfl) subset_rfl)).trans_lt hk⟩
 
-/-- **The last level along the positive end of continuation cylinders ends at their end orbit.**
-Under the hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le`, let `uₖ` be
-`C³` continuation cylinders from `H₀` to `H₁`, of period one in `t`, whose loops `t ↦ uₖ(s, t)` all
-converge uniformly to `e ∘ x₁` as `s → ∞`. Let `σ'ₖ` be heights, eventually at least `1`, and
-suppose that no energy is lost beyond them: for every `δ > 0` there is `ρ` such that the energy of
-`uₖ` for `H₁(t) dt` over `(σ'ₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(s + σ'ₖ, t)) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of the level `g`
-converge uniformly to `e ∘ x₁` as `s → ∞`. -/
+/-- *The last level along the positive end of continuation cylinders ends at their end orbit.* Under
+the hypotheses on the data of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_one_le`, let
+$`u_k` be $`C^3` continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, whose
+loops $`t \mapsto u_k(s, t)` all converge uniformly to $`e \circ x_1` as $`s \to \infty`. Let
+$`\sigma'_k` be heights, eventually at least $`1`, and suppose that no energy is lost beyond them:
+for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` for $`H_1(t) dt` over
+$`(\sigma'_k + \rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(s + \sigma'_k, t)) \to e(g(s, t))` for all large $`s` and $`t \in [0, 1]`, then the loops of
+the level {lean}`g` converge uniformly to $`e \circ x_1` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_atTop_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₁))
     (hH₁per : Periodic H₁ 1)
@@ -290,19 +304,23 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_atTop_continuation
 
 /-! ### The negative end -/
 
-/-- **Consecutive levels along the negative end of continuation cylinders meet.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `H₀` be `C³` and of period one, with every
-one-periodic orbit nondegenerate, and let the structures `J(s, t)` be equal to `J(0, t)` for
-`s ≤ 0`, with `J(0, t)` of period one, tamed by `ω` and `C²` in the charts of `M`. Let `e : M → F`
-be an injective `C¹` map with injective differential into a finite-dimensional normed space.
+/-- *Consecutive levels along the negative end of continuation cylinders meet.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`H₀` be $`C^3` and of period one,
+with every one-periodic orbit nondegenerate, and let the structures $`J(s, t)` be equal to
+$`J(0, t)` for $`s \le 0`, with $`J(0, t)` of period one, tamed by {lean}`ω` and $`C^2` in the
+charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into
+a finite-dimensional normed space.
 
-Let `uₖ` be `C³` continuation cylinders from `H₀` to `H₁`, of period one in `t`, and read them at
-heights `σₖ` and `σ'ₖ`, eventually at most `0`, with `σ'ₖ - σₖ → ∞`, with no energy lost between
-them: for every `δ > 0` there is `ρ` such that the energy of `uₖ` for `H₀(t) dt` over
-`(σₖ + ρ, σ'ₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `e(uₖ(s + σₖ, t)) → e(g(s, t))` for
-all large `s`, and `e(uₖ(s + σ'ₖ, t)) → e(g'(s, t))` for all `s` close enough to `-∞`, for
-`t ∈ [0, 1]`. Then the loops of the lower level `g` converge uniformly to `e ∘ x` as `s → ∞` exactly
-when the loops of the upper level `g'` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`,
+and read them at heights $`\sigma_k` and $`\sigma'_k`, eventually at most $`0`, with
+$`\sigma'_k - \sigma_k \to \infty`, with no energy lost between them: for every $`\delta > 0` there
+is $`\rho` such that the energy of $`u_k` for $`H_0(t) dt` over
+$`(\sigma_k + \rho, \sigma'_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(s + \sigma_k, t)) \to e(g(s, t))` for all large $`s`, and
+$`e(u_k(s + \sigma'_k, t)) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. Then the loops of the lower level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty` exactly when the loops of the upper level {lean}`g'` converge uniformly to
+$`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₀))
     (hH₀per : Periodic H₀ 1)
@@ -355,15 +373,17 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomoto
       (J := fun t ↦ J (0, t)) hJ₀s hX he he_inj hde hc hJc hiso (fun k ↦ (hu k).contMDiffOn)
       (fun k s _ t ↦ hper k s t) hfl₀ hσ₂ hE₂ hg hg'₂⟩
 
-/-- **The last level along the negative end of continuation cylinders ends where their limit
-starts.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos`, let `uₖ`
-be `C³` continuation cylinders from `H₀` to `H₁`, of period one in `t`, let `Rₖ → -∞`, and suppose
-that no energy is lost between the heights `Rₖ + ρ` and `-ρ`: for every `δ > 0` there is `ρ` such
-that the energy of `uₖ` for `H₀(t) dt` over `(Rₖ + ρ, -ρ) × [0, 1]` is eventually less than `δ`. Let
-`e(uₖ(s + Rₖ, t)) → e(g(s, t))` for all large `s`, and `e(uₖ(s, t)) → e(v(s, t))` for all `s` close
-enough to `-∞`, for `t ∈ [0, 1]`. Then the loops of the level `g` converge uniformly to `e ∘ x` as
-`s → ∞` exactly when the loops of the limit `v` converge uniformly to `e ∘ x` as `s → -∞`. -/
+/-- *The last level along the negative end of continuation cylinders ends where their limit starts.*
+Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos`, let
+$`u_k` be $`C^3` continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, let
+$`R_k \to -\infty`, and suppose that no energy is lost between the heights $`R_k + \rho` and
+$`-\rho`: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` for $`H_0(t) dt`
+over $`(R_k + \rho, -\rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(s + R_k, t)) \to e(g(s, t))` for all large $`s`, and $`e(u_k(s, t)) \to e(v(s, t))` for all
+$`s` close enough to $`-\infty`, for $`t \in [0, 1]`. Then the loops of the level {lean}`g` converge
+uniformly to $`e \circ x` as $`s \to \infty` exactly when the loops of the limit {lean}`v` converge
+uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_tendsto_atBot
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₀))
     (hH₀per : Periodic H₀ 1)
@@ -398,17 +418,18 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomoto
     (by simpa only [zero_sub, comp_def] using tendsto_neg_atBot_atTop.comp hR)
     (by simpa only [zero_sub] using hE) hg (by simpa only [add_zero] using hv)
 
-/-- **The first level along the negative end of continuation cylinders starts at their end orbit.**
+/-- *The first level along the negative end of continuation cylinders starts at their end orbit.*
 Under the hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos`, let `uₖ`
-be `C³` continuation cylinders from `H₀` to `H₁`, of period one in `t`, whose loops `t ↦ uₖ(s, t)`
-all converge uniformly to `e ∘ x₀` as `s → -∞`. Let `σₖ` be heights, eventually at most `0`, and
-suppose that no energy is lost below them: for every `δ > 0` there is `ρ` such that the energy of
-`uₖ` for `H₀(t) dt` over `(-∞, σₖ - ρ) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(s + σₖ, t)) → e(g(s, t))` for all `s` close enough to `-∞` and `t ∈ [0, 1]`, then the loops of
-the level `g` converge uniformly to `e ∘ x₀` as `s → -∞`. With the constant heights `0` and `g` the
-limit of the `uₖ`, this says that without breaking along the negative end the limit keeps the end
-orbit `x₀`. -/
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_continuationHomotopy_of_nonpos`, let
+$`u_k` be $`C^3` continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, whose
+loops $`t \mapsto u_k(s, t)` all converge uniformly to $`e \circ x_0` as $`s \to -\infty`. Let
+$`\sigma_k` be heights, eventually at most $`0`, and suppose that no energy is lost below them: for
+every $`\delta > 0` there is $`\rho` such that the energy of $`u_k` for $`H_0(t) dt` over
+$`(-\infty, \sigma_k - \rho) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(s + \sigma_k, t)) \to e(g(s, t))` for all $`s` close enough to $`-\infty` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x_0` as
+$`s \to -\infty`. With the constant heights $`0` and {lean}`g` the limit of the $`u_k`, this says
+that without breaking along the negative end the limit keeps the end orbit {lean}`x₀`. -/
 theorem tendstoUniformlyOn_atBot_of_forall_tendstoUniformlyOn_atBot_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₀))
     (hH₀per : Periodic H₀ 1)

@@ -22,124 +22,138 @@ import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.MeasureTheory.Integral.WithLp
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Floer solutions away from finitely many bubbling points
 
-In local coordinates `z = s + i t ∈ ℂ` on the domain and `x ∈ V` on the target, the
+In local coordinates $`z = s + i t \in \mathbb{C}` on the domain and $`x \in V` on the target, the
 inhomogeneous Cauchy–Riemann equation of Hamiltonian Floer theory reads
 
-`∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)`,
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))`,
 
-where `J(z, x)` is an almost complex structure on `V` depending on the domain point and
-`X(z, x) : ℂ →L[ℝ] V` is the Hamiltonian one-form. For a perturbation `K = K_s ds + K_t dt` it is
-`ξ ↦ (re ξ) X_{K_s} + (im ξ) X_{K_t}`, the coordinate form of
-`TauCeti.SymplecticForm.hamiltonianOneForm`. The equation says that the perturbed derivative
-`du - X(z, u)` is complex linear.
+where $`J(z, x)` is an almost complex structure on $`V` depending on the domain point and
+$`X(z, x)`, a continuous $`\mathbb{R}`-linear map from $`\mathbb{C}` to $`V`, is the Hamiltonian
+one-form. For a perturbation $`K = K_s ds + K_t dt` it is
+$`\xi \mapsto (re \xi) X_{K_s} + (im \xi) X_{K_t}`, the coordinate form of
+{name}`TauCeti.SymplecticForm.hamiltonianOneForm`. The equation says that the perturbed derivative
+$`du - X(z, u)` is complex linear.
 
-Gromov's graph construction (`TauCeti.Geometry.Symplectic.Floer.Graph.Basic`) turns solutions into
-pseudoholomorphic curves: the graph `U y = (y, u y)` solves the autonomous equation
-`∂ₜU = J'(U) ∂ₛU` for the structure
+Gromov's graph construction ({module}`TauCeti.Geometry.Symplectic.Floer.Graph.Basic`) turns
+solutions into pseudoholomorphic curves: the graph $`U(y) = (y, u(y))` solves the autonomous
+equation $`\partial_t U = J'(U) \partial_s U` for the structure
 
-`J'(z, x)(ξ, v) = (i ξ, J(z, x)(v - X(z, x) ξ) + X(z, x)(i ξ))`
+$`J'(z, x)(\xi, v) = (i \xi, J(z, x)(v - X(z, x) \xi) + X(z, x)(i \xi))`
 
-on `ℂ × V` (`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`). It is written as a
-continuous-linear-map-valued function on the Euclidean product `WithLp 2 (ℂ × V)`
-(`TauCeti.Floer.graphStructure`); for Floer data `ω`, `J`, `K_s`, `K_t` it is the structure
-`TauCeti.SymplecticForm.floerGraphAlmostComplex` of the graph construction read in complex
-coordinates (`TauCeti.Floer.graphStructure_toLp_eq_floerGraphAlmostComplex`). That is the form
-in which the local compactness theory of `TauCeti.Geometry.Symplectic.JHolomorphic.Energy`
-applies, which needs a `C²` structure on an inner product space: `J'² = -1` wherever `J² = -1`
-(`TauCeti.Floer.graphStructure_graphStructure`), and `J'` is as regular as `J` and `X`
-(`TauCeti.Floer.contDiffOn_graphStructure`). The graph has energy density
-`‖∂ₛU‖² = 1 + ‖∂ₛu‖²` (`TauCeti.norm_fderiv_toLp_prodMk_apply_sq`), so on a domain of finite area
-bounded energy of `u` gives bounded energy of its graph. The small-energy estimate for the graph
-becomes a mean-value inequality for `u`
-(`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy`):
-on a disc of radius `r` whose graph energy `π r² + ∫ ‖∂ₛu‖²` is below a threshold,
-`π r² ‖∂ₛu(z₀)‖² ≤ 7 π r² + 8 ∫ ‖∂ₛu‖²` at the centre.
+on $`\mathbb{C} \times V` ({name}`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`). It is
+written as a continuous-linear-map-valued function on the Euclidean product
+{forward_lean}`WithLp 2 (ℂ × V)` ({name}`TauCeti.Floer.graphStructure`); for Floer data $`\omega`,
+$`J`, $`K_s`, $`K_t` it is the structure {name}`TauCeti.SymplecticForm.floerGraphAlmostComplex` of
+the graph construction read in complex coordinates
+({name}`TauCeti.Floer.graphStructure_toLp_eq_floerGraphAlmostComplex`). That is the form in which
+the local compactness theory of {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy`
+applies, which needs a $`C^2` structure on an inner product space: $`J'^2 = -1` wherever $`J^2 = -1`
+({name}`TauCeti.Floer.graphStructure_graphStructure`), and $`J'` is as regular as $`J` and $`X`
+({name}`TauCeti.Floer.contDiffOn_graphStructure`). The graph has energy density
+$`\|\partial_s U\|^2 = 1 + \|\partial_s u\|^2` ({name}`TauCeti.norm_fderiv_toLp_prodMk_apply_sq`),
+so on a domain of finite area bounded energy of $`u` gives bounded energy of its graph. The
+small-energy estimate for the graph becomes a mean-value inequality for $`u`
+({forward}`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy`): on
+a disc of radius $`r` whose graph energy $`\pi r^2 + \int \|\partial_s u\|^2` is below a threshold,
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 7 \pi r^2 + 8 \int \|\partial_s u\|^2` at the centre.
 
 The main result transfers Gromov compactness off finitely many points to Floer solutions
-(`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`). Fix a compact
-window `D` of the domain and a compact set `K` of the target on which the data are `C²`. There is a
-threshold `δ > 0` such that every sequence of solutions on an open `Ω ⊆ D` with image in `K` and
-energy `∫_Ω ‖∂ₛu‖² ≤ E` has a subsequence converging locally uniformly off a finite set `Z` of
-bubbling points, with derivatives bounded on compact subsets of `Ω \ Z`, `#Z * δ ≤ E`, and energy
-at least `δ` concentrating at each point of `Z`. The threshold is half the graph threshold: the
-area of a small disc carries the rest of the graph energy.
+({forward}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`). Fix a
+compact window $`D` of the domain and a compact set $`K` of the target on which the data are $`C^2`.
+There is a threshold $`\delta > 0` such that every sequence of solutions on an open
+$`\Omega \subseteq D` with image in $`K` and energy $`\int_\Omega \|\partial_s u\|^2 \le E` has a
+subsequence converging locally uniformly off a finite set $`Z` of bubbling points, with derivatives
+bounded on compact subsets of $`\Omega \setminus Z`, $`\#Z \cdot \delta \le E`, and energy at least
+$`\delta` concentrating at each point of $`Z`. The threshold is half the graph threshold: the area
+of a small disc carries the rest of the graph energy.
 
-The same statement holds with the Floer energy `∫_Ω ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})` in place of
-`∫_Ω ‖∂ₛu‖²`, for the Floer equation `(du - X_K)^{0,1} = 0` of a `C³` perturbation
-`K = K_s ds + K_t dt` and a `C²` family `J(z, x)` of `ω`-tame structures on the domain `ℝ × ℝ`
-(`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`). Read in
-the complex coordinate `Complex.equivRealProdCLM`, these solutions solve the coordinate equation
-above. On a compact window the taming constant of `J` and the size of `X_{K_s}` are uniform, so
-the Floer energy density bounds `‖∂ₛu‖²` up to an additive constant
-(`TauCeti.SymplecticForm.norm_fderiv_stdComplexLineReal_sq_le`). Hence bounded Floer energy gives
-bounded energy `∫ ‖∂ₛu‖²`, and since small discs have small area, energy concentrating at a
-bubbling point is also Floer energy.
+The same statement holds with the Floer energy
+$`\int_\Omega \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` in place of
+$`\int_\Omega \|\partial_s u\|^2`, for the Floer equation $`(du - X_K)^{0,1} = 0` of a $`C^3`
+perturbation $`K = K_s ds + K_t dt` and a $`C^2` family $`J(z, x)` of $`\omega`-tame structures on
+the domain $`\mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`).
+Read in the complex coordinate {name}`Complex.equivRealProdCLM`, these solutions solve the
+coordinate equation above. On a compact window the taming constant of $`J` and the size of
+$`X_{K_s}` are uniform, so the Floer energy density bounds $`\|\partial_s u\|^2` up to an additive
+constant ({name}`TauCeti.SymplecticForm.norm_fderiv_stdComplexLineReal_sq_le`). Hence bounded Floer
+energy gives bounded energy $`\int \|\partial_s u\|^2`, and since small discs have small area,
+energy concentrating at a bubbling point is also Floer energy.
 
-More generally, any energy density `f ≥ 0` with `‖∂ₛu‖² ≤ A f + B` can replace `‖∂ₛu‖²` for
-solutions of the coordinate equation on `ℝ × ℝ`
-(`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le`).
-The Floer theorem above is the case of the Floer energy density. Moving the solutions to a
-Euclidean space along `toEuclidean` gives the same statement for a finite-dimensional normed target
-without an inner product (in the namespace `TauCeti.Floer`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional`),
+More generally, any energy density $`f \ge 0` with $`\|\partial_s u\|^2 \le A f + B` can replace
+$`\|\partial_s u\|^2` for solutions of the coordinate equation on $`\mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le`).
+The Floer theorem above is the case of the Floer energy density. Moving the solutions to a Euclidean
+space along {name}`toEuclidean` gives the same statement for a finite-dimensional normed target
+without an inner product (in the namespace TauCeti.Floer,
+{forward (full := TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional`),
 which gives compactness for solutions in a chart of a manifold target
-(`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`). The same move gives the mean-value
-inequality for such a target on a ball `B_r(z₀)` of `ℝ × ℝ`, a square for the sup norm containing
-the disc of `ℂ` of radius `r` read in the coordinate `Complex.equivRealProdCLM`:
-`r² ‖∂ₛu(z₀)‖² ≤ C (r² + ∫_{B_r(z₀)} ‖∂ₛu‖²)` once `r² + ∫_{B_r(z₀)} ‖∂ₛu‖²` is small (in the
-namespace `TauCeti.Floer`,
-`exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional`), and its form
-over a compact window of parameters in a finite-dimensional normed space, with a threshold and a
-constant uniform over the window
-(`exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric`),
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`). The same move gives the
+mean-value inequality for such a target on a ball $`B_r(z_0)` of $`\mathbb{R} \times \mathbb{R}`, a
+square for the sup norm containing the disc of $`\mathbb{C}` of radius $`r` read in the coordinate
+{name}`Complex.equivRealProdCLM`:
+$`r^2 \|\partial_s u(z_0)\|^2 \le C (r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2)` once
+$`r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2` is small (in the namespace TauCeti.Floer,
+{forward (full := TauCeti.Floer.exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional)}`exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional`),
+and its form over a compact window of parameters in a finite-dimensional normed space, with a
+threshold and a constant uniform over the window
+({forward (full := TauCeti.Floer.exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric)}`exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric`),
 which serves the mean-value inequality for families of data in a chart of a manifold.
 
 The same holds uniformly over a compact parameter window
-(`TauCeti.Floer.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`): if `J_p`
-and `X_p` depend jointly `C²` on a parameter `p` in a real inner product space and the parameters
-`pₖ` of the solutions lie in a compact set `C`, a single threshold works for all parameters in `C`,
-and the subsequence can be chosen so that its parameters also converge in `C`. This is the
-compactness statement needed for the one-parameter families of Floer data `J_p`, `X_p`
-(continuation, associativity, comparison) whose boundary counts give chain homotopies. It reduces
-to the unparametrized statement by adjoining the parameter to the target as a constant coordinate,
-which leaves the energy density unchanged. The same reduction gives the mean-value inequality with
-a threshold uniform over the window
-(`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy_parametric`).
+({forward}`TauCeti.Floer.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`): if
+$`J_p` and $`X_p` depend jointly $`C^2` on a parameter $`p` in a real inner product space and the
+parameters $`p_k` of the solutions lie in a compact set $`C`, a single threshold works for all
+parameters in $`C`, and the subsequence can be chosen so that its parameters also converge in $`C`.
+This is the compactness statement needed for the one-parameter families of Floer data $`J_p`, $`X_p`
+(continuation, associativity, comparison) whose boundary counts give chain homotopies. It reduces to
+the unparametrized statement by adjoining the parameter to the target as a constant coordinate,
+which leaves the energy density unchanged. The same reduction gives the mean-value inequality with a
+threshold uniform over the window
+({forward}`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy_parametric`).
 
-The energy-density form of the statement on `ℝ × ℝ` over a compact parameter window is
-`TauCeti.Floer.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le`.
-With the Floer energy, for families `K_p` of `C³` perturbations and `C²` families `J_p(z, x)` of
-`ω`-tame structures over a compact window `C`, the statement is
-`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`.
-The taming constants of `J_p` and the sizes of `X_{K_{s,p}}` are uniform over `C × D × K`
-(`TauCeti.SymplecticForm.exists_forall_norm_fderiv_stdComplexLineReal_sq_le`), so the
-comparison of the two energies holds with constants independent of `p`. The statement for a single
+The energy-density form of the statement on $`\mathbb{R} \times \mathbb{R}` over a compact parameter
+window is
+{forward}`TauCeti.Floer.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le`.
+With the Floer energy, for families $`K_p` of $`C^3` perturbations and $`C^2` families $`J_p(z, x)`
+of $`\omega`-tame structures over a compact window $`C`, the statement is
+{forward}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`.
+The taming constants of $`J_p` and the sizes of $`X_{K_{s,p}}` are uniform over
+$`C \times D \times K`
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_stdComplexLineReal_sq_le`), so the
+comparison of the two energies holds with constants independent of $`p`. The statement for a single
 datum is the case of a constant family over a one-point window.
 
-Energy bounds for Floer solutions are usually lower Lebesgue integrals over the whole domain `S`.
-`TauCeti.SymplecticForm.integrableOn_and_setIntegral_floerEnergyDensity_le` turns such a bound
-into the integrability and the bound on the Bochner integral over a window `Ω ⊆ S` that the
-theorems above take.
+Energy bounds for Floer solutions are usually lower Lebesgue integrals over the whole domain $`S`.
+{forward}`TauCeti.SymplecticForm.integrableOn_and_setIntegral_floerEnergyDensity_le` turns such a
+bound into the integrability and the bound on the Bochner integral over a window
+$`\Omega \subseteq S` that the theorems above take.
 
-For smooth solutions, the convergence off `Z` in the unparametrized coordinate statement is
-upgraded to convergence in `C¹` to a `C¹` solution in `TauCeti.Geometry.Symplectic.Floer.WeakLimit`
-(`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`), by
-`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`. For the Floer energy this upgrade is in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Limit`; the parametric versions are not upgraded.
-The rescaled bubbles at the points of `Z` (spheres for the structure `J(z, ·)` frozen at the
-bubbling point) and breaking along cylindrical ends are not treated in this file.
+For smooth solutions, the convergence off $`Z` in the unparametrized coordinate statement is
+upgraded to convergence in $`C^1` to a $`C^1` solution in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.WeakLimit`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.WeakLimit")}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`),
+by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.DerivativeConvergence")}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`.
+For the Floer energy this upgrade is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Limit`; the parametric versions are
+not upgraded. The rescaled bubbles at the points of $`Z` (spheres for the structure $`J(z, \cdot)`
+frozen at the bubbling point) and breaking along cylindrical ends are not treated in this file.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points, for sequences of almost complex structures converging in
-  `C^∞`) and Section 8.1 (the graph construction for the inhomogeneous equation).
+  $`C^{\infty}`) and Section 8.1 (the graph construction for the inhomogeneous equation).
 -/
 
 public section
@@ -150,13 +164,15 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **The mean-value inequality for Floer solutions.** Let `J` and `X` be `C²` on an open set
-`W ⊆ ℂ × V` containing `D × K` for compact `D ⊆ ℂ` and `K ⊆ V`, with `J(z, x)² = -1` on `D × K`.
-There is a threshold `δ > 0` with the following property. Let `u` be `C³` on an open disc
-`B_r(z₀) ⊆ D`, with `∂ₛu` continuous up to the boundary, and on the disc let it solve
-`∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` with image in `K`. If the energy
-`π r² + ∫_{B_r(z₀)} ‖∂ₛu‖²` of its graph over the disc is less than `δ`, then
-`π r² ‖∂ₛu(z₀)‖² ≤ 7 π r² + 8 ∫_{B_r(z₀)} ‖∂ₛu‖²`. -/
+/-- *The mean-value inequality for Floer solutions.* Let {lean}`J` and {lean}`X` be $`C^2` on an
+open set $`W \subseteq \mathbb{C} \times V` containing $`D \times K` for compact
+$`D \subseteq \mathbb{C}` and $`K \subseteq V`, with $`J(z, x)^2 = -1` on $`D \times K`. There is a
+threshold $`\delta > 0` with the following property. Let $`u` be $`C^3` on an open disc
+$`B_r(z_0) \subseteq D`, with $`\partial_s u` continuous up to the boundary, and on the disc let it
+solve $`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` with image in {lean}`K`. If
+the energy $`\pi r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2` of its graph over the disc is less than
+$`\delta`, then
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 7 \pi r^2 + 8 \int_{B_r(z_0)} \|\partial_s u\|^2`. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {D : Set ℂ} {K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W)
@@ -222,14 +238,17 @@ theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy
     π * ρ ^ 2 * ‖fderiv ℝ u z₀ 1‖ ^ 2).tendsto r).mono_left (nhdsWithin_le_nhds (s := Iio r))) ?_
   filter_upwards [Ioo_mem_nhdsLT hr] with ρ hρr using hsmall ρ hρr.1.le hρr.2
 
-/-- **Floer solutions converge off finitely many bubbling points.** Let `J` and `X` be `C²` on an
-open set `W ⊆ ℂ × V` containing `D × K` for compact `D ⊆ ℂ` and `K ⊆ V`, with `J(z, x)² = -1` on
-`D × K`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions of
-`∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` on an open set `Ω ⊆ D`, with image in `K` and
-energy `∫_Ω ‖∂ₛuₖ‖² ≤ E`. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ E`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z`
-eventually carries energy at least `δ`, the differentials are uniformly bounded on every compact
-subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer solutions converge off finitely many bubbling points.* Let {lean}`J` and {lean}`X` be
+$`C^2` on an open set $`W \subseteq \mathbb{C} \times V` containing $`D \times K` for compact
+$`D \subseteq \mathbb{C}` and $`K \subseteq V`, with $`J(z, x)^2 = -1` on $`D \times K`. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of
+$`\partial_t u - X(z, u)(i) = J(z, u)(\partial_s u - X(z, u)(1))` on an open set
+$`\Omega \subseteq D`, with image in {lean}`K` and energy $`\int_\Omega \|\partial_s u_k\|^2 \le E`.
+Then there are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E`, and a continuous $`v : \Omega \setminus Z \to K` such that along
+$`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta`, the
+differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`, and
+$`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset
     {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {W : Set (ℂ × V)} {D : Set ℂ} {K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W)
@@ -303,21 +322,22 @@ section Parameter
 
 /-! ### Compact parameter windows
 
-Let the data `J_p` and `X_p` depend on a parameter `p` of a real inner product space `P`. Adjoin the
-parameter to the target as a constant coordinate: a solution `u` for the parameter `p` is the
-second component of the map `z ↦ ((p, 0), u z)` into `(P × P) × V`, and this map solves the Floer
-equation for the structure `(a, b) ↦ (-b, a)` on the parameter block, the structure `J_p` on `V`,
-and the one-form `X_p` with values in `V`. The parameter block has zero derivative, so the energy
-density is unchanged. The parameter block is doubled only so that it carries a linear complex
-structure. -/
+Let the data $`J_p` and $`X_p` depend on a parameter $`p` of a real inner product space $`P`. Adjoin
+the parameter to the target as a constant coordinate: a solution $`u` for the parameter $`p` is the
+second component of the map $`z \mapsto ((p, 0), u z)` into $`(P \times P) \times V`, and this map
+solves the Floer equation for the structure $`(a, b) \mapsto (-b, a)` on the parameter block, the
+structure $`J_p` on $`V`, and the one-form $`X_p` with values in $`V`. The parameter block has zero
+derivative, so the energy density is unchanged. The parameter block is doubled only so that it
+carries a linear complex structure. -/
 
 open Function
 open scoped ContDiff
 
 variable {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
 
-/-- The standard complex structure `(a, b) ↦ (-b, a)` on `P × P`
-(`TauCeti.AlmostComplexStructure.product`), as a continuous linear map of the Euclidean product. -/
+/-- The standard complex structure $`(a, b) \mapsto (-b, a)` on $`P \times P`
+({name}`TauCeti.AlmostComplexStructure.product`), as a continuous linear map of the Euclidean
+product. -/
 private noncomputable def parameterStructure : WithLp 2 (P × P) →L[ℝ] WithLp 2 (P × P) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ P P).symm.toContinuousLinearMap ∘L
     ⟨(AlmostComplexStructure.product P).toLinearMap, continuous_snd.neg.prodMk continuous_fst⟩ ∘L
@@ -332,8 +352,9 @@ private theorem parameterStructure_parameterStructure (ζ : WithLp 2 (P × P)) :
   rw [parameterStructure_apply, parameterStructure_apply, WithLp.ofLp_toLp,
     AlmostComplexStructure.apply_apply, WithLp.toLp_neg, WithLp.toLp_ofLp]
 
-/-- The point of `P × (ℂ × V)` read off from a point of `ℂ × ((P × P) × V)`: the first parameter
-coordinate, the domain point and the target point. -/
+/-- The point of $`P \times (\mathbb{C} \times V)` read off from a point of
+$`\mathbb{C} \times ((P \times P) \times V)`: the first parameter coordinate, the domain point and
+the target point. -/
 private noncomputable def parameterPoint :
     ℂ × WithLp 2 (WithLp 2 (P × P) × V) →L[ℝ] P × (ℂ × V) :=
   (WithLp.fstL 2 ℝ P P ∘L WithLp.fstL 2 ℝ (WithLp 2 (P × P)) V ∘L snd ℝ ℂ _).prod
@@ -344,7 +365,7 @@ private theorem parameterPoint_apply (z : ℂ) (p q : P) (x : V) :
     parameterPoint (z, WithLp.toLp 2 (WithLp.toLp 2 (p, q), x)) = (p, (z, x)) := by
   simp [parameterPoint]
 
-/-- The almost complex structure on `(P × P) × V` adjoining the parameter. -/
+/-- The almost complex structure on $`(P \times P) \times V` adjoining the parameter. -/
 private noncomputable def parameterJ (J : P → ℂ × V → V →L[ℝ] V)
     (q : ℂ × WithLp 2 (WithLp 2 (P × P) × V)) :
     WithLp 2 (WithLp 2 (P × P) × V) →L[ℝ] WithLp 2 (WithLp 2 (P × P) × V) :=
@@ -360,7 +381,7 @@ private theorem parameterJ_apply (J : P → ℂ × V → V →L[ℝ] V)
       uncurry J (parameterPoint q) ζ.snd) := by
   simp [parameterJ, WithLp.ext_iff]
 
-/-- The Hamiltonian one-form on `(P × P) × V` adjoining the parameter. -/
+/-- The Hamiltonian one-form on $`(P \times P) \times V` adjoining the parameter. -/
 private noncomputable def parameterX (X : P → ℂ × V → ℂ →L[ℝ] V)
     (q : ℂ × WithLp 2 (WithLp 2 (P × P) × V)) : ℂ →L[ℝ] WithLp 2 (WithLp 2 (P × P) × V) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ (WithLp 2 (P × P)) V).symm.toContinuousLinearMap ∘L
@@ -389,13 +410,13 @@ private theorem contDiffOn_parameterX {X : P → ℂ × V → ℂ →L[ℝ] V} {
   unfold parameterX
   exact contDiffOn_const.clm_comp (contDiffOn_const.clm_comp hX')
 
-/-- The point `((p, 0), x)` of `(P × P) × V` adjoining the parameter `p` to the target point
-`x`. -/
+/-- The point $`((p, 0), x)` of $`(P \times P) \times V` adjoining the parameter $`p` to the target
+point $`x`. -/
 private noncomputable def parameterLift (a : P × V) : WithLp 2 (WithLp 2 (P × P) × V) :=
   WithLp.toLp 2 (WithLp.toLp 2 (a.1, 0), a.2)
 
 /-- The data adjoining the parameter satisfy the hypotheses of the theorems for a single datum,
-on `D` and the compact image of `C × K` under `parameterLift`. -/
+on {lean}`D` and the compact image of $`C \times K` under {name}`parameterLift`. -/
 private theorem parameterData {J : P → ℂ × V → V →L[ℝ] V} {X : P → ℂ × V → ℂ →L[ℝ] V}
     {W : Set (P × (ℂ × V))} {C : Set P} {D : Set ℂ} {K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 (uncurry J) W) (hX : ContDiffOn ℝ 2 (uncurry X) W)
@@ -415,14 +436,16 @@ private theorem parameterData {J : P → ℂ × V → V →L[ℝ] V} {X : P → 
     simp [parameterLift, WithLp.ext_iff, Prod.ext_iff, parameterStructure_parameterStructure,
       hJsq a ha z hz x hx]
 
-/-- **The mean-value inequality over a compact parameter window.** Let `J_p` and `X_p` depend on
-a parameter `p` in a real inner product space `P`, jointly `C²` on an open set
-`W ⊆ P × (ℂ × V)` containing `C × D × K` for compact `C ⊆ P`, `D ⊆ ℂ` and `K ⊆ V`, with
-`J_p(z, x)² = -1` on `C × D × K`. There is a threshold `δ > 0` with the following property, for
-every parameter `p ∈ C`. Let `u` be `C³` on an open disc `B_r(z₀) ⊆ D`, with `∂ₛu` continuous up
-to the boundary, and on the disc let it solve `∂ₜu - X_p(z, u) i = J_p(z, u)(∂ₛu - X_p(z, u) 1)`
-with image in `K`. If `π r² + ∫_{B_r(z₀)} ‖∂ₛu‖² < δ`, then
-`π r² ‖∂ₛu(z₀)‖² ≤ 7 π r² + 8 ∫_{B_r(z₀)} ‖∂ₛu‖²`. -/
+/-- *The mean-value inequality over a compact parameter window.* Let $`J_p` and $`X_p` depend on a
+parameter $`p` in a real inner product space {lean}`P`, jointly $`C^2` on an open set
+$`W \subseteq P \times (\mathbb{C} \times V)` containing $`C \times D \times K` for compact
+$`C \subseteq P`, $`D \subseteq \mathbb{C}` and $`K \subseteq V`, with $`J_p(z, x)^2 = -1` on
+$`C \times D \times K`. There is a threshold $`\delta > 0` with the following property, for every
+parameter $`p \in C`. Let $`u` be $`C^3` on an open disc $`B_r(z_0) \subseteq D`, with
+$`\partial_s u` continuous up to the boundary, and on the disc let it solve
+$`\partial_t u - X_p(z, u)(i) = J_p(z, u)(\partial_s u - X_p(z, u)(1))` with image in {lean}`K`. If
+$`\pi r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2 < \delta`, then
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 7 \pi r^2 + 8 \int_{B_r(z_0)} \|\partial_s u\|^2`. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy_parametric
     {J : P → ℂ × V → V →L[ℝ] V} {X : P → ℂ × V → ℂ →L[ℝ] V} {W : Set (P × (ℂ × V))}
     {C : Set P} {D : Set ℂ} {K : Set V}
@@ -457,17 +480,20 @@ theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy_pa
     (fun y hy ↦ ⟨(p, u y), ⟨hp, huK y hy⟩, rfl⟩) (by rwa [hint])
   rwa [hint, fderiv_toLp_const_prodMk_apply, WithLp.norm_toLp_snd] at h
 
-/-- **Floer solutions over a compact parameter window converge off finitely many bubbling
-points.** Let `J_p` and `X_p` depend on a parameter `p` in a real inner product space `P`, jointly
-`C²` on an open set `W ⊆ P × (ℂ × V)` containing `C × D × K` for compact `C ⊆ P`, `D ⊆ ℂ` and
-`K ⊆ V`, with `J_p(z, x)² = -1` on `C × D × K`. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` solutions of
-`∂ₜu - X_{pₖ}(z, u) i = J_{pₖ}(z, u)(∂ₛu - X_{pₖ}(z, u) 1)` on an open set `Ω ⊆ D`, for parameters
-`pₖ ∈ C`, with image in `K` and energy `∫_Ω ‖∂ₛuₖ‖² ≤ E`. Then there are a subsequence `φ`, a
-limit parameter `p₀ ∈ C` of `p_{φ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous
-`v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries energy at
-least `δ`, the differentials are uniformly bounded on every compact subset of `Ω \ Z`, and
-`u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer solutions over a compact parameter window converge off finitely many bubbling points.*
+Let $`J_p` and $`X_p` depend on a parameter $`p` in a real inner product space {lean}`P`, jointly
+$`C^2` on an open set $`W \subseteq P \times (\mathbb{C} \times V)` containing
+$`C \times D \times K` for compact $`C \subseteq P`, $`D \subseteq \mathbb{C}` and $`K \subseteq V`,
+with $`J_p(z, x)^2 = -1` on $`C \times D \times K`. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` solutions of
+$`\partial_t u - X_{p_k}(z, u)(i) = J_{p_k}(z, u)(\partial_s u - X_{p_k}(z, u)(1))` on an open set
+$`\Omega \subseteq D`, for parameters $`p_k \in C`, with image in {lean}`K` and energy
+$`\int_\Omega \|\partial_s u_k\|^2 \le E`. Then there are a subsequence $`\varphi`, a limit
+parameter $`p_0 \in C` of $`p_{\varphi n}`, a finite set $`Z \subseteq \Omega` with
+$`\#Z \cdot \delta \le E`, and a continuous $`v : \Omega \setminus Z \to K` such that along
+$`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta`, the
+differentials are uniformly bounded on every compact subset of $`\Omega \setminus Z`, and
+$`u_{\varphi n} \to v` locally uniformly on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset
     {J : P → ℂ × V → V →L[ℝ] V} {X : P → ℂ × V → ℂ →L[ℝ] V} {W : Set (P × (ℂ × V))}
     {C : Set P} {D : Set ℂ} {K : Set V}
@@ -529,11 +555,12 @@ end Parameter
 
 /-! ### Real coordinates on the domain
 
-The theorems above take the domain coordinate in `ℂ`. Floer data are written on `ℝ × ℝ`, with
-`∂ₛ` and `∂ₜ` the derivatives in the directions `stdComplexLineReal = (1, 0)` and
-`stdComplexLineImag = (0, 1)`. The following theorems read the compactness theorem over a compact
-parameter window through the coordinate `equivRealProdCLM` and replace the energy `∫ ‖∂ₛu‖²` by
-any energy density `f` which controls `‖∂ₛu‖²` up to an additive constant, such as the Floer
+The theorems above take the domain coordinate in $`\mathbb{C}`. Floer data are written on
+$`\mathbb{R} \times \mathbb{R}`, with $`\partial_s` and $`\partial_t` the derivatives in the
+directions {lean}`stdComplexLineReal = (1, 0)` and {lean}`stdComplexLineImag = (0, 1)`. The
+following theorems read the compactness theorem over a compact parameter window through the
+coordinate {name}`equivRealProdCLM` and replace the energy $`\int \|\partial_s u\|^2` by any energy
+density $`f` which controls $`\|\partial_s u\|^2` up to an additive constant, such as the Floer
 energy density of a tame structure. -/
 
 section RealCoordinates
@@ -542,9 +569,10 @@ open Function
 
 variable {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
 
-/-- In the complex coordinate `equivRealProdCLM` of the domain, the coordinate Floer equation for
-`J` and `X ∘L equivRealProdCLM` at `y`, with `∂ₛ` and `∂ₜ` the derivatives in the directions `1`
-and `I`, is the coordinate Floer equation for `J` and `X` on `ℝ × ℝ` at `equivRealProdCLM y`. -/
+/-- In the complex coordinate {name}`equivRealProdCLM` of the domain, the coordinate Floer equation
+for {lean}`J` and $`X \circ \operatorname{equivRealProdCLM}` at {lean}`y`, with $`\partial_s` and
+$`\partial_t` the derivatives in the directions $`1` and {name}`I`, is the coordinate Floer equation
+for {lean}`J` and {lean}`X` on $`\mathbb{R} \times \mathbb{R}` at {lean}`equivRealProdCLM y`. -/
 theorem fderiv_comp_equivRealProdCLM_I_sub_iff_fderiv_stdComplexLineImag_sub {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {J : (ℝ × ℝ) × F → F →L[ℝ] F}
     {X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F} {u : ℝ × ℝ → F} {y : ℂ} :
@@ -563,9 +591,10 @@ theorem fderiv_comp_equivRealProdCLM_I_sub_iff_fderiv_stdComplexLineImag_sub {F 
     ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, equivRealProdCLM_one,
     equivRealProdCLM_I]
 
-/-- `TauCeti.Floer.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset` for
-solutions of the coordinate Floer equations on the domain `ℝ × ℝ`, read through the complex
-coordinate `equivRealProdCLM`; the energy is `∫ ‖∂ₛu‖²`. -/
+/-- {name}`TauCeti.Floer.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset` for
+solutions of the coordinate Floer equations on the domain $`\mathbb{R} \times \mathbb{R}`, read
+through the complex coordinate {name}`equivRealProdCLM`; the energy is $`\int \|\partial_s u\|^2`.
+-/
 private theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm
     {J : P → (ℝ × ℝ) × V → V →L[ℝ] V} {X : P → (ℝ × ℝ) × V → ℝ × ℝ →L[ℝ] V}
     {W : Set (P × ((ℝ × ℝ) × V))} {C : Set P} {D : Set (ℝ × ℝ)} {K : Set V}
@@ -657,22 +686,25 @@ private theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_f
       (mul_le_mul_of_nonneg_right (hM' n _ (by simpa using hy)) (norm_nonneg _))
   · simpa only [hu_symm] using hlim'.comp e.symm hsymm e.symm.continuous.continuousOn
 
-/-- **Solutions over a compact parameter window with energy-controlled derivatives converge off
-finitely many bubbling points.** Let `J_p(z, x)` and `X_p(z, x)` depend on a parameter `p` in a
-real inner product space `P`, jointly `C²` on an open set `W ⊆ P × ((ℝ × ℝ) × V)` containing
-`C × D × K` for compact `C ⊆ P`, `D ⊆ ℝ × ℝ` and `K ⊆ V`, with `J_p(z, x)² = -1` on `C × D × K`,
-and let `A, B` be real numbers. There is a threshold `δ > 0` with the following property. Let
-`uₖ` be `C³` solutions of the coordinate Floer equation
-`∂ₜu - X_{pₖ}(z, u)(0, 1) = J_{pₖ}(z, u)(∂ₛu - X_{pₖ}(z, u)(1, 0))` on an open set `Ω ⊆ D`, for
-parameters `pₖ ∈ C`, with image in `K`, and let `fₖ ≥ 0` be integrable energy densities on `Ω`
-with `‖∂ₛuₖ‖² ≤ A fₖ + B` and `∫_Ω fₖ ≤ E`. Then there are a subsequence `φ`, a limit parameter
-`p₀ ∈ C` of `p_{φ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous `v : Ω \ Z → K`
-such that along `φ` every disc about a point of `Z` eventually carries energy `∫ f_{φ n}` at least
-`δ`, the differentials are uniformly bounded on every compact subset of `Ω \ Z`, and
-`u_{φ n} → v` locally uniformly on `Ω \ Z`.
+/-- *Solutions over a compact parameter window with energy-controlled derivatives converge off
+finitely many bubbling points.* Let $`J_p(z, x)` and $`X_p(z, x)` depend on a parameter $`p` in a
+real inner product space {lean}`P`, jointly $`C^2` on an open set
+$`W \subseteq P \times ((\mathbb{R} \times \mathbb{R}) \times V)` containing $`C \times D \times K`
+for compact $`C \subseteq P`, $`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`, with
+$`J_p(z, x)^2 = -1` on $`C \times D \times K`, and let $`A, B` be real numbers. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions of the coordinate Floer
+equation $`\partial_t u - X_{p_k}(z, u)(0, 1) = J_{p_k}(z, u)(\partial_s u - X_{p_k}(z, u)(1, 0))`
+on an open set $`\Omega \subseteq D`, for parameters $`p_k \in C`, with image in {lean}`K`, and let
+$`f_k \ge 0` be integrable energy densities on $`\Omega` with $`\|\partial_s u_k\|^2 \le A f_k + B`
+and $`\int_{\Omega} f_k \le E`. Then there are a subsequence $`\varphi`, a limit parameter
+$`p_0 \in C` of $`p_{\varphi n}`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`,
+and a continuous $`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point
+of $`Z` eventually carries energy $`\int f_{\varphi n}` at least $`\delta`, the differentials are
+uniformly bounded on every compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v`
+locally uniformly on $`\Omega \setminus Z`.
 
-For the Floer equations in a symplectic vector space, `fₖ` is the Floer energy density
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`).
+For the Floer equations in a symplectic vector space, $`f_k` is the Floer energy density
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`).
 -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le
     {J : P → (ℝ × ℝ) × V → V →L[ℝ] V} {X : P → (ℝ × ℝ) × V → ℝ × ℝ →L[ℝ] V}
@@ -745,20 +777,25 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset_of
     (fun n ↦ hf0 (φ n)) (fun n ↦ hint (φ n)) (fun n ↦ hE (φ n)) hconc, hconc, hbd, hvc, hvK,
     hlim⟩
 
-/-- **Solutions with energy-controlled derivatives converge off finitely many bubbling points.**
-Let `J(z, x)` and `X(z, x)` be `C²` on an open set `W ⊆ (ℝ × ℝ) × V` containing `D × K` for compact
-`D ⊆ ℝ × ℝ` and `K ⊆ V`, with `J(z, x)² = -1` on `D × K`, and let `A, B` be real numbers. There
-is a threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions of the coordinate
-Floer equation `∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` on an open set `Ω ⊆ D`, with
-image in `K`, and let `fₖ ≥ 0` be integrable energy densities on `Ω` with `‖∂ₛuₖ‖² ≤ A fₖ + B` and
-`∫_Ω fₖ ≤ E`. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a
-continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries
-energy `∫ f_{φ n}` at least `δ`, the differentials are uniformly bounded on every compact subset of
-`Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`.
+/-- *Solutions with energy-controlled derivatives converge off finitely many bubbling points.* Let
+$`J(z, x)` and $`X(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V` containing $`D \times K` for compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`, with $`J(z, x)^2 = -1` on
+$`D \times K`, and let $`A, B` be real numbers. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` solutions of the coordinate Floer equation
+$`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` on an open set
+$`\Omega \subseteq D`, with image in {lean}`K`, and let $`f_k \ge 0` be integrable energy densities
+on $`\Omega` with $`\|\partial_s u_k\|^2 \le A f_k + B` and $`\int_{\Omega} f_k \le E`. Then there
+are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and
+a continuous $`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of
+$`Z` eventually carries energy $`\int f_{\varphi n}` at least $`\delta`, the differentials are
+uniformly bounded on every compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v`
+locally uniformly on $`\Omega \setminus Z`.
 
-For solutions in a chart of a manifold, `fₖ` is the intrinsic Floer energy density (in the
-namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset`). -/
+For solutions in a chart of a manifold, $`f_k` is the intrinsic Floer energy density (in the
+namespace {name (scope := "TauCeti.Geometry.Manifold.TwoForm.Basic")}`TauCeti.SmoothTwoForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset`).
+-/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le
     {J : (ℝ × ℝ) × V → V →L[ℝ] V} {X : (ℝ × ℝ) × V → ℝ × ℝ →L[ℝ] V}
     {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)} {K : Set V}
@@ -792,9 +829,9 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq
     hconv (p := fun _ ↦ 0) hΩ hΩD (fun _ ↦ rfl) hu hfl huK hf0 hgle hint hE
   exact ⟨φ, Z, v, hφ, h⟩
 
-/-- `TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy` for
-solutions on a square `B_r(z₀)` of `ℝ × ℝ`, read through the complex coordinate `equivRealProdCLM`
-on the disc of the same radius, which lies in the square. -/
+/-- {name}`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy` for
+solutions on a square $`B_r(z_0)` of $`\mathbb{R} \times \mathbb{R}`, read through the complex
+coordinate {name}`equivRealProdCLM` on the disc of the same radius, which lies in the square. -/
 private theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_sq_le_of_small_energy_of_real
     {J : (ℝ × ℝ) × V → V →L[ℝ] V} {X : (ℝ × ℝ) × V → ℝ × ℝ →L[ℝ] V}
     {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)} {K : Set V}
@@ -842,27 +879,29 @@ open Function
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The point of `(ℝ × ℝ) × F` read off from Euclidean coordinates of the target, along
-`toEuclidean.symm`. -/
+/-- The point of $`(\mathbb{R} \times \mathbb{R}) \times F` read off from Euclidean coordinates of
+the target, along {lean}`(toEuclidean : F ≃L[ℝ] _).symm`. -/
 private noncomputable def euclideanPoint
     (p : (ℝ × ℝ) × EuclideanSpace ℝ (Fin (Module.finrank ℝ F))) : (ℝ × ℝ) × F :=
   (p.1, toEuclidean.symm p.2)
 
-/-- The structure `J` moved to Euclidean coordinates of the target along `toEuclidean`. -/
+/-- The structure {lean}`J` moved to Euclidean coordinates of the target along {name}`toEuclidean`.
+-/
 private noncomputable def euclideanJ (J : (ℝ × ℝ) × F → F →L[ℝ] F)
     (p : (ℝ × ℝ) × EuclideanSpace ℝ (Fin (Module.finrank ℝ F))) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ F)) →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ F)) :=
   (toEuclidean : F ≃L[ℝ] _).toContinuousLinearMap ∘L J (euclideanPoint p) ∘L
     (toEuclidean : F ≃L[ℝ] _).symm.toContinuousLinearMap
 
-/-- The one-form `X` moved to Euclidean coordinates of the target along `toEuclidean`. -/
+/-- The one-form {lean}`X` moved to Euclidean coordinates of the target along {name}`toEuclidean`.
+-/
 private noncomputable def euclideanX (X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F)
     (p : (ℝ × ℝ) × EuclideanSpace ℝ (Fin (Module.finrank ℝ F))) :
     ℝ × ℝ →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ F)) :=
   (toEuclidean : F ≃L[ℝ] _).toContinuousLinearMap ∘L X (euclideanPoint p)
 
 /-- The data moved to Euclidean coordinates satisfy the hypotheses of the theorems for an inner
-product space, on `D` and the compact image of `K` under `toEuclidean`. -/
+product space, on {lean}`D` and the compact image of {lean}`K` under {name}`toEuclidean`. -/
 private theorem euclideanData {J : (ℝ × ℝ) × F → F →L[ℝ] F} {X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F}
     {W : Set ((ℝ × ℝ) × F)} {D : Set (ℝ × ℝ)} {K : Set F}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W) (hDKW : D ×ˢ K ⊆ W)
@@ -882,9 +921,9 @@ private theorem euclideanData {J : (ℝ × ℝ) × F → F →L[ℝ] F} {X : (�
   · rintro z hz _ ⟨y, hy, rfl⟩ v
     simp [euclideanJ, euclideanPoint, hJsq z hz y hy]
 
-/-- A solution at `z` of the coordinate Floer equation for `J` and `X`, moved to Euclidean
-coordinates of the target along `toEuclidean`, solves it at `z` for `euclideanJ J` and
-`euclideanX X`. -/
+/-- A solution at {lean}`z` of the coordinate Floer equation for {lean}`J` and {lean}`X`, moved to
+Euclidean coordinates of the target along {name}`toEuclidean`, solves it at {lean}`z` for
+{lean}`euclideanJ J` and {lean}`euclideanX X`. -/
 private theorem fderiv_toEuclidean_comp_stdComplexLineImag_sub {J : (ℝ × ℝ) × F → F →L[ℝ] F}
     {X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F} {u : ℝ × ℝ → F} {z : ℝ × ℝ}
     (hfl : fderiv ℝ u z stdComplexLineImag - X (z, u z) stdComplexLineImag =
@@ -898,23 +937,28 @@ private theorem fderiv_toEuclidean_comp_stdComplexLineImag_sub {J : (ℝ × ℝ)
     ContinuousLinearEquiv.symm_apply_apply]
   rw [← map_sub, ← map_sub, ContinuousLinearEquiv.symm_apply_apply, hfl]
 
-/-- **Solutions with energy-controlled derivatives in a finite-dimensional normed space converge
-off finitely many bubbling points.** This is
-`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le` for a
-target `F` without an inner product, by moving the solutions to a Euclidean space along
-`toEuclidean`. Let `J(z, x)` and `X(z, x)` be `C²` on an open set `W ⊆ (ℝ × ℝ) × F` containing
-`D × K` for compact `D ⊆ ℝ × ℝ` and `K ⊆ F`, with `J(z, x)² = -1` on `D × K`, and let `A, B` be
-real numbers. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions
-of the coordinate Floer equation `∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` on an open set
-`Ω ⊆ D`, with image in `K`, and let `fₖ ≥ 0` be integrable energy densities on `Ω` with
-`‖∂ₛuₖ‖² ≤ A fₖ + B` and `∫_Ω fₖ ≤ E`. Then there are a subsequence `φ`, a finite set `Z ⊆ Ω` with
-`#Z * δ ≤ E`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc about a point of `Z`
-eventually carries energy `∫ f_{φ n}` at least `δ`, the differentials are uniformly bounded on
-every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`.
+/-- *Solutions with energy-controlled derivatives in a finite-dimensional normed space converge off
+finitely many bubbling points.* This is
+{name}`TauCeti.Floer.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le`
+for a target {lean}`F` without an inner product, by moving the solutions to a Euclidean space along
+{name}`toEuclidean`. Let $`J(z, x)` and $`X(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times F` containing $`D \times K` for compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq F`, with $`J(z, x)^2 = -1` on
+$`D \times K`, and let $`A, B` be real numbers. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` solutions of the coordinate Floer equation
+$`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` on an open set
+$`\Omega \subseteq D`, with image in {lean}`K`, and let $`f_k \ge 0` be integrable energy densities
+on $`\Omega` with $`\|\partial_s u_k\|^2 \le A f_k + B` and $`\int_{\Omega} f_k \le E`. Then there
+are a subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and
+a continuous $`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of
+$`Z` eventually carries energy $`\int f_{\varphi n}` at least $`\delta`, the differentials are
+uniformly bounded on every compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v`
+locally uniformly on $`\Omega \setminus Z`.
 
-For solutions in a chart of a manifold, `fₖ` is the intrinsic Floer energy density (in the
-namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset`). -/
+For solutions in a chart of a manifold, $`f_k` is the intrinsic Floer energy density (in the
+namespace {name (scope := "TauCeti.Geometry.Manifold.TwoForm.Basic")}`TauCeti.SmoothTwoForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_extChartAt_subseq_off_finset`).
+-/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_of_norm_sq_le_of_finiteDimensional
     {J : (ℝ × ℝ) × F → F →L[ℝ] F} {X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F}
@@ -970,9 +1014,10 @@ theorem
   · simpa only [ContinuousLinearEquiv.coe_coe, hback] using
       L.symm.toContinuousLinearMap.uniformContinuous.comp_tendstoLocallyUniformlyOn hlim
 
-/-- In Euclidean coordinates of the target along `toEuclidean` and in the complex coordinate
-`equivRealProdCLM`, the energy of `u` on the disc of `ℂ` of radius `r` is at most `‖toEuclidean‖²`
-times its energy on the square `B_r(z₀)` of `ℝ × ℝ`, which contains the disc. -/
+/-- In Euclidean coordinates of the target along {name}`toEuclidean` and in the complex coordinate
+{name}`equivRealProdCLM`, the energy of {lean}`u` on the disc of $`\mathbb{C}` of radius {lean}`r`
+is at most $`\|\operatorname{toEuclidean}\|^2` times its energy on the square $`B_r(z_0)` of
+$`\mathbb{R} \times \mathbb{R}`, which contains the disc. -/
 private theorem setIntegral_ball_norm_fderiv_toEuclidean_comp_sq_le {u : ℝ × ℝ → F}
     {z₀ : ℝ × ℝ} {r : ℝ}
     (hu' : ContinuousOn (fun y ↦ fderiv ℝ u y stdComplexLineReal) (closedBall z₀ r)) :
@@ -1001,9 +1046,9 @@ private theorem setIntegral_ball_norm_fderiv_toEuclidean_comp_sq_le {u : ℝ × 
   gcongr
   exact ContinuousLinearMap.le_opNorm _ _
 
-/-- The arithmetic closing the mean-value inequality in real coordinates: the centre value `a` is
-at most `N'² b` for the value `b` in Euclidean coordinates, where the mean-value inequality bounds
-`π r² b` by the energy `I_w ≤ N² I`. -/
+/-- The arithmetic closing the mean-value inequality in real coordinates: the centre value {lean}`a`
+is at most $`N'^2 b` for the value {lean}`b` in Euclidean coordinates, where the mean-value
+inequality bounds $`\pi r^2 b` by the energy $`I_w \le N^2 I`. -/
 private theorem sq_mul_le_of_pi_mul_sq_mul_le {a b r N N' I Iw : ℝ} (ha : a ≤ N' ^ 2 * b)
     (hmv : π * r ^ 2 * b ≤ 7 * π * r ^ 2 + 8 * Iw) (hIw : Iw ≤ N ^ 2 * I) (hI : 0 ≤ I) :
     r ^ 2 * a ≤ N' ^ 2 * (7 + 8 * N ^ 2 / π) * (r ^ 2 + I) := by
@@ -1024,16 +1069,20 @@ private theorem sq_mul_le_of_pi_mul_sq_mul_le {a b r N N' I Iw : ℝ} (ha : a �
         rw [← h7]
         ring
 
-/-- **The mean-value inequality for solutions in a finite-dimensional normed space, in real
-coordinates.** Let `J(z, x)` and `X(z, x)` be `C²` on an open set `W ⊆ (ℝ × ℝ) × F` containing
-`D × K` for compact `D ⊆ ℝ × ℝ` and `K ⊆ F`, with `J(z, x)² = -1` on `D × K`. There are a threshold
-`δ > 0` and a constant `C` such that every solution `u` of the coordinate Floer equation
-`∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` on a ball `B_r(z₀) ⊆ D` of `ℝ × ℝ`, with
-values in `K`, `C³` on the ball and with `∂ₛu` continuous on its closure, satisfies
+/-- *The mean-value inequality for solutions in a finite-dimensional normed space, in real
+coordinates.* Let $`J(z, x)` and $`X(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times F` containing $`D \times K` for compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq F`, with $`J(z, x)^2 = -1` on
+$`D \times K`. There are a threshold $`\delta > 0` and a constant $`C` such that every solution $`u`
+of the coordinate Floer equation
+$`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` on a ball
+$`B_r(z_0) \subseteq D` of $`\mathbb{R} \times \mathbb{R}`, with values in {lean}`K`, $`C^3` on the
+ball and with $`\partial_s u` continuous on its closure, satisfies
 
-`r² ‖∂ₛu(z₀)‖² ≤ C (r² + ∫_{B_r(z₀)} ‖∂ₛu‖²)`
+$`r^2 \|\partial_s u(z_0)\|^2 \le C (r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2)`
 
-as soon as `r² + ∫_{B_r(z₀)} ‖∂ₛu‖² < δ`. Balls of `ℝ × ℝ` are squares for its sup norm. -/
+as soon as $`r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2 < \delta`. Balls of
+$`\mathbb{R} \times \mathbb{R}` are squares for its sup norm. -/
 theorem exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional
     {J : (ℝ × ℝ) × F → F →L[ℝ] F} {X : (ℝ × ℝ) × F → ℝ × ℝ →L[ℝ] F}
     {W : Set ((ℝ × ℝ) × F)} {D : Set (ℝ × ℝ)} {K : Set F}
@@ -1080,32 +1129,37 @@ theorem exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDime
 
 /-! ### The mean-value inequality over a compact parameter window
 
-Let `J` and `X` depend on a parameter `p` of a finite-dimensional normed space `P` as well as on
-the domain point `z` and the target point `x`. Adjoin the parameter to the target as a constant
-coordinate: a solution `u` for the parameter `p` is the second component of the map
-`z ↦ ((p, 0), u z)` into `(P × P) × F`, which solves the coordinate Floer equation for the
-structure `(a, b) ↦ (-b, a)` on the parameter block, `J` at the parameter `a` on `F`, and the
-one-form `X` at the parameter `a` with values in `F`. The parameter block has zero derivative, so
-the energy density is unchanged. The same device gives the `C¹` convergence of solutions over
-converging parameters
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`). -/
+Let $`J` and $`X` depend on a parameter $`p` of a finite-dimensional normed space $`P` as well as on
+the domain point $`z` and the target point $`x`. Adjoin the parameter to the target as a constant
+coordinate: a solution $`u` for the parameter $`p` is the second component of the map
+$`z \mapsto ((p, 0), u z)` into $`(P \times P) \times F`, which solves the coordinate Floer equation
+for the structure $`(a, b) \mapsto (-b, a)` on the parameter block, $`J` at the parameter $`a` on
+$`F`, and the one-form $`X` at the parameter $`a` with values in $`F`. The parameter block has zero
+derivative, so the energy density is unchanged. The same device gives the $`C^1` convergence of
+solutions over converging parameters
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Limit")}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`).
+-/
 
 section Parameter
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The mean-value inequality over a compact parameter window, in a finite-dimensional normed
-space.** Let `J` and `X` depend on a parameter `p` of a finite-dimensional normed space `P`, on the
-domain point `z ∈ ℝ × ℝ` and on the target point `x ∈ F`, jointly `C²` on an open set
-`W ⊆ (P × (ℝ × ℝ)) × F` containing `(C × D) × K` for compact `C ⊆ P`, `D ⊆ ℝ × ℝ` and `K ⊆ F`, with
-`J((p, z), x)² = -1` there. There are a threshold `δ > 0` and a constant `C'`, the same for every
-parameter `p ∈ C`, such that every solution `u` of the coordinate Floer equation
-`∂ₜu - X((p, z), u)(0, 1) = J((p, z), u)(∂ₛu - X((p, z), u)(1, 0))` on a ball `B_r(z₀) ⊆ D` of
-`ℝ × ℝ`, with values in `K`, `C³` on the ball and with `∂ₛu` continuous on its closure, satisfies
+/-- *The mean-value inequality over a compact parameter window, in a finite-dimensional normed
+space.* Let {lean}`J` and {lean}`X` depend on a parameter $`p` of a finite-dimensional normed space
+{lean}`P`, on the domain point $`z \in \mathbb{R} \times \mathbb{R}` and on the target point
+$`x \in F`, jointly $`C^2` on an open set
+$`W \subseteq (P \times (\mathbb{R} \times \mathbb{R})) \times F` containing
+$`(C \times D) \times K` for compact $`C \subseteq P`, $`D \subseteq \mathbb{R} \times \mathbb{R}`
+and $`K \subseteq F`, with $`J((p, z), x)^2 = -1` there. There are a threshold $`\delta > 0` and a
+constant $`C'`, the same for every parameter $`p \in C`, such that every solution $`u` of the
+coordinate Floer equation
+$`\partial_t u - X((p, z), u)(0, 1) = J((p, z), u)(\partial_s u - X((p, z), u)(1, 0))` on a ball
+$`B_r(z_0) \subseteq D` of $`\mathbb{R} \times \mathbb{R}`, with values in {lean}`K`, $`C^3` on the
+ball and with $`\partial_s u` continuous on its closure, satisfies
 
-`r² ‖∂ₛu(z₀)‖² ≤ C' (r² + ∫_{B_r(z₀)} ‖∂ₛu‖²)`
+$`r^2 \|\partial_s u(z_0)\|^2 \le C' (r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2)`
 
-as soon as `r² + ∫_{B_r(z₀)} ‖∂ₛu‖² < δ`. -/
+as soon as $`r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2 < \delta`. -/
 theorem exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric
     {J : (P × (ℝ × ℝ)) × F → F →L[ℝ] F} {X : (P × (ℝ × ℝ)) × F → ℝ × ℝ →L[ℝ] F}
     {W : Set ((P × (ℝ × ℝ)) × F)} {C : Set P} {D : Set (ℝ × ℝ)} {K : Set F}
@@ -1159,10 +1213,11 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Ks Kt : ℝ × ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
 
-/-- In the complex coordinate `equivRealProdCLM`, the Floer equation `(du - X_K)^{0,1} = 0` at
-`equivRealProdCLM y` is equivalent to the coordinate equation
-`∂ₜu' - X(y, u') i = J(y, u')(∂ₛu' - X(y, u') 1)` for `u' = u ∘ equivRealProdCLM`, with
-`X(y, x) = X_K(equivRealProdCLM y, x) ∘ equivRealProdCLM`. -/
+/-- In the complex coordinate {name}`equivRealProdCLM`, the Floer equation $`(du - X_K)^{0,1} = 0`
+at {lean}`equivRealProdCLM y` is equivalent to the coordinate equation
+$`\partial_t u' - X(y, u')(i) = J(y, u')(\partial_s u' - X(y, u')(1))` for
+{forward_lean}`u' = u ∘ equivRealProdCLM`, with
+$`X(y, x) = X_K(\operatorname{equivRealProdCLM}(y), x) \circ \operatorname{equivRealProdCLM}`. -/
 theorem isComplexLinearMap_perturbedFDeriv_iff_fderiv_comp_equivRealProdCLM_I_sub
     (ω : SymplecticForm V) {u : ℝ × ℝ → V} {y : ℂ} :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -1181,8 +1236,9 @@ theorem isComplexLinearMap_perturbedFDeriv_iff_fderiv_comp_equivRealProdCLM_I_su
     ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, equivRealProdCLM_one,
     equivRealProdCLM_I]
 
-/-- The Floer equation `(du - X_K)^{0,1} = 0` at `z` is the coordinate equation
-`∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` for the Hamiltonian one-form `X = X_K`. -/
+/-- The Floer equation $`(du - X_K)^{0,1} = 0` at {lean}`z` is the coordinate equation
+$`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` for the Hamiltonian one-form
+$`X = X_K`. -/
 theorem isComplexLinearMap_perturbedFDeriv_iff_fderiv_stdComplexLineImag_sub
     (ω : SymplecticForm V) {u : ℝ × ℝ → V} {z : ℝ × ℝ} :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z (u z))
@@ -1193,12 +1249,14 @@ theorem isComplexLinearMap_perturbedFDeriv_iff_fderiv_stdComplexLineImag_sub
   rw [isComplexLinearMap_stdComplexLine_iff]
   simp only [perturbedFDeriv_eq_sub, sub_apply, ContinuousLinearMap.coe_coe]
 
-/-- **The energy density bounds the derivative uniformly over a compact parameter window.** Let
-`J_p(z, x)` be continuous and tamed by `ω`, and `X_{K_{s,p}}(z, x)` continuous, for `(p, z, x)` in
-`C × D × K` with compact `C ⊆ P`, `D ⊆ ℝ × ℝ` and `K ⊆ V`. There are constants `A, B ≥ 0` such
-that for every `p ∈ C`, every solution `u` of the Floer equation for `K_p` and `J_p(z, u)` at a
-point `z ∈ D` with `u(z) ∈ K` satisfies
-`‖∂ₛu(z)‖² ≤ A ω(∂ₛu - X_{K_{s,p}}, ∂ₜu - X_{K_{t,p}}) + B`. -/
+/-- *The energy density bounds the derivative uniformly over a compact parameter window.* Let
+$`J_p(z, x)` be continuous and tamed by {lean}`ω`, and $`X_{K_{s,p}}(z, x)` continuous, for
+$`(p, z, x)` in $`C \times D \times K` with compact $`C \subseteq P`,
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`. There are constants $`A, B \ge 0`
+such that for every $`p \in C`, every solution $`u` of the Floer equation for $`K_p` and
+$`J_p(z, u)` at a point $`z \in D` with $`u(z) \in K` satisfies
+$`\|\partial_s u(z)\|^2 \le A \omega(\partial_s u - X_{K_{s,p}}, \partial_t u - X_{K_{t,p}}) + B`.
+-/
 theorem exists_forall_norm_fderiv_stdComplexLineReal_sq_le (ω : SymplecticForm V)
     {P : Type*} [TopologicalSpace P] {Ks Kt : P → ℝ × ℝ → V → ℝ}
     {J : P → ℝ × ℝ → V → AlmostComplexStructure V} {C : Set P} {D : Set (ℝ × ℝ)} {K : Set V}
@@ -1231,18 +1289,22 @@ theorem exists_forall_norm_fderiv_stdComplexLineReal_sq_le (ω : SymplecticForm 
   have hXB : ‖ω.hamiltonianVectorField (Ks p z) (u z)‖ ≤ B := by simpa using hB _ hq
   gcongr
 
-/-- **Floer solutions over a compact parameter window converge off finitely many bubbling
-points.** Let `K_p = K_{s,p} ds + K_{t,p} dt` and `J_p(z, x)` depend on a parameter `p` in a real
-inner product space `P`, jointly `C³` and `C²` respectively on an open set
-`W ⊆ P × ((ℝ × ℝ) × V)` containing `C × D × K` for compact `C ⊆ P`, `D ⊆ ℝ × ℝ` and `K ⊆ V`, with
-`J_p(z, x)` tamed by `ω` on `C × D × K`. There is a threshold `δ > 0` with the following property.
-Let `uₖ` be `C³` solutions of the Floer equation `(du - X_{K_{pₖ}})^{0,1} = 0` for `J_{pₖ}(z, u)` on
-an open set `Ω ⊆ D`, for parameters `pₖ ∈ C`, with image in `K` and Floer energy
-`∫_Ω ω(∂ₛuₖ - X_{K_{s,pₖ}}, ∂ₜuₖ - X_{K_{t,pₖ}}) ≤ E`. Then there are a subsequence `φ`, a limit
-parameter `p₀ ∈ C` of `p_{φ n}`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous
-`v : Ω \ Z → K` such that along `φ` every disc about a point of `Z` eventually carries Floer energy
-at least `δ`, the differentials are uniformly bounded on every compact subset of `Ω \ Z`, and
-`u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer solutions over a compact parameter window converge off finitely many bubbling points.*
+Let $`K_p = K_{s,p} ds + K_{t,p} dt` and $`J_p(z, x)` depend on a parameter $`p` in a real inner
+product space {lean}`P`, jointly $`C^3` and $`C^2` respectively on an open set
+$`W \subseteq P \times ((\mathbb{R} \times \mathbb{R}) \times V)` containing $`C \times D \times K`
+for compact $`C \subseteq P`, $`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`, with
+$`J_p(z, x)` tamed by {lean}`ω` on $`C \times D \times K`. There is a threshold $`\delta > 0` with
+the following property. Let $`u_k` be $`C^3` solutions of the Floer equation
+$`(du - X_{K_{p_k}})^{0,1} = 0` for $`J_{p_k}(z, u)` on an open set $`\Omega \subseteq D`, for
+parameters $`p_k \in C`, with image in {lean}`K` and Floer energy
+$`\int_\Omega \omega(\partial_s u_k - X_{K_{s,p_k}}, \partial_t u_k - X_{K_{t,p_k}}) \le E`. Then
+there are a subsequence $`\varphi`, a limit parameter $`p_0 \in C` of $`p_{\varphi n}`, a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a continuous
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta`, the differentials are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset
     (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
     {Ks Kt : P → ℝ × ℝ → V → ℝ} {J : P → ℝ × ℝ → V → AlmostComplexStructure V}
@@ -1288,15 +1350,19 @@ theorem exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset
   simpa only [perturbedFDeriv_eq_sub, sub_apply, ContinuousLinearMap.coe_coe,
     LinearMap.coe_toContinuousLinearMap'] using h
 
-/-- **Floer solutions of bounded energy converge off finitely many bubbling points.** Let
-`K = K_s ds + K_t dt` be `C³` and `J(z, x)` be `C²` on an open set `W ⊆ (ℝ × ℝ) × V` containing
-`D × K` for compact `D ⊆ ℝ × ℝ` and `K ⊆ V`, with `J(z, x)` tamed by `ω` on `D × K`. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions of the Floer equation
-`(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `Ω ⊆ D`, with image in `K` and Floer energy
-`∫_Ω ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ E`. Then there are a subsequence `φ`, a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ E`, and a continuous `v : Ω \ Z → K` such that along `φ` every disc about
-a point of `Z` eventually carries Floer energy at least `δ`, the differentials are uniformly
-bounded on every compact subset of `Ω \ Z`, and `u_{φ n} → v` locally uniformly on `Ω \ Z`. -/
+/-- *Floer solutions of bounded energy converge off finitely many bubbling points.* Let
+$`K = K_s ds + K_t dt` be $`C^3` and $`J(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V` containing $`D \times K` for compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`, with $`J(z, x)` tamed by {lean}`ω`
+on $`D \times K`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+$`C^3` solutions of the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set
+$`\Omega \subseteq D`, with image in {lean}`K` and Floer energy
+$`\int_\Omega \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le E`. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a
+continuous $`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of
+$`Z` eventually carries Floer energy at least $`\delta`, the differentials are uniformly bounded on
+every compact subset of $`\Omega \setminus Z`, and $`u_{\varphi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset (ω : SymplecticForm V)
     {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)} {K : Set V}
     (hW : IsOpen W) (hKs : ContDiffOn ℝ 3 (Function.uncurry Ks) W)
@@ -1331,11 +1397,12 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset (ω : Symp
     hconv (p := fun _ ↦ 0) hΩ hΩD (fun _ ↦ rfl) hu hfl huK hint hE
   exact ⟨φ, Z, v, hφ, h⟩
 
-/-- **The Floer energy over a subdomain as a Bochner integral.** Let `u` be `C¹` and
-`K = K_s ds + K_t dt` be `C¹` on an open set `S ⊆ ℝ × ℝ`, and let `Ω ⊆ S` have Floer energy
-density nonnegative on `Ω`. If the energy of `u` over `S` is at most `E ≥ 0`, then the
-density is integrable on `Ω` and its integral over `Ω` is at most `E`. This is the form of an
-energy bound over `S` that the compactness theorems above take on a window `Ω` of `S`. -/
+/-- *The Floer energy over a subdomain as a Bochner integral.* Let {lean}`u` be $`C^1` and
+$`K = K_s ds + K_t dt` be $`C^1` on an open set $`S \subseteq \mathbb{R} \times \mathbb{R}`, and let
+$`\Omega \subseteq S` have Floer energy density nonnegative on {lean}`Ω`. If the energy of {lean}`u`
+over {lean}`S` is at most $`E \ge 0`, then the density is integrable on {lean}`Ω` and its integral
+over {lean}`Ω` is at most {lean}`E`. This is the form of an energy bound over {lean}`S` that the
+compactness theorems above take on a window {lean}`Ω` of {lean}`S`. -/
 theorem integrableOn_and_setIntegral_floerEnergyDensity_le (ω : SymplecticForm V)
     {u : ℝ × ℝ → V} {S Ω : Set (ℝ × ℝ)} (hS : IsOpen S) (hΩS : Ω ⊆ S)
     (hu : ContDiffOn ℝ 1 u S) (hKs : ContDiffOn ℝ 1 (Function.uncurry Ks) (S ×ˢ univ))

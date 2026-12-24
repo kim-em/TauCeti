@@ -8,72 +8,80 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Map
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Product
 public import TauCeti.RingTheory.NovikovModule.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit of the pair-of-pants product of class-indexed counts
 
 The unit of the pair-of-pants product is the image of the fundamental cycle under the PSS map: the
-count of the negative PSS planes whose constraint is the fundamental cycle, each plane `u`
-asymptotic at its output to an orbit `i`. Fix a reference cap `rᵢ` of each orbit. A plane is
-itself a cap of its orbit, so the planes are counted in each class `A = rᵢ - u`, by generating
-series `Eᵢ = ∑_A N_A q^A` indexed by a common class group `G` mapping to the period group `Γ` by an
-area-preserving homomorphism `q`. The completed capped combination of these counts is
-`(coordinates hF r).symm fun i => coefficientComparison q hq (E i)`; its coefficient at a capped
-generator `D` of the orbit `i` is the finite sum of the counts over the classes `A` with
-`q A = rᵢ - D`, that is, the count of the planes whose cap class is `D`
-(`TauCeti.Floer.coordinates_symm_coefficientComparison_apply`). This file proves:
+count of the negative PSS planes whose constraint is the fundamental cycle, each plane $`u`
+asymptotic at its output to an orbit $`i`. Fix a reference cap $`r_i` of each orbit. A plane is
+itself a cap of its orbit, so the planes are counted in each class $`A = r_i - u`, by generating
+series $`E_i = \sum_A N_A q^A` indexed by a common class group $`G` mapping to the period group
+$`\Gamma` by an area-preserving homomorphism $`q`. The completed capped combination of these counts
+is
+$`(\operatorname{coordinates}(hF, r))^{-1}(i \mapsto \operatorname{coefficientComparison}(q, hq, E_i))`;
+its coefficient at a capped generator $`D` of the orbit $`i` is the finite sum of the counts over
+the classes $`A` with $`q A = r_i - D`, that is, the count of the planes whose cap class is $`D`
+({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_apply`). This file proves:
 
-* **Change of reference caps.** Moving the reference caps to `q gᵢ # rᵢ` changes the class
-  `rᵢ - u` of each counted plane `u` by `gᵢ`. With the generating series multiplied by `q^(gᵢ)`
-  accordingly, the combination of the counts is unchanged
-  (`TauCeti.Floer.coordinates_symm_coefficientComparison_vadd`). This is the Floer form of
-  `TauCeti.NovikovModule.coordinates_symm_vadd_mul_single`, through `q^A ↦ e^(-q A)`.
-* **Degree from the index.** If every counted class satisfies the rigidity condition
-  `μ(rᵢ) - 2 c₁(A) = n - k`, the combination has cochain degree `k`
-  (`TauCeti.Floer.coordinates_symm_coefficientComparison_mem_cochain_gradeBy`). For the
-  fundamental cycle, of raw degree `n`, this is cochain degree `0`.
-* **The cocycle condition from the count identity.** The image of a combination of counts under
-  the map of cylinder counts `D` is the combination of the counts `∑ᵢ Eᵢ Dᵢₖ`
-  (`TauCeti.Floer.novikovMapOfMatrix_coordinates_symm_coefficientComparison`). The ends of the
-  one-dimensional moduli spaces of PSS planes are the planes broken at their output, since the
-  fundamental cycle is closed, so `∑ᵢ Eᵢ Dᵢₖ = 0` and the combination is a cocycle
-  (`TauCeti.Floer.coordinates_symm_coefficientComparison_mem_cocycles`).
-* **The unit homotopy from the count identity.** Gluing a PSS plane into the first input of a
-  pair of pants gives a one-parameter family whose other end is a Floer cylinder: a continuation
-  cylinder between the Hamiltonians of the second input and of the output, or the stationary
-  cylinder when they coincide. If the series obey the identity
-  `∑ᵢ Eᵢ Qᵢⱼₗ - Φⱼₗ = ∑ₘ Kⱼₘ D₀ₘₗ + ∑ₘ D₂ⱼₘ Kₘₗ` given by the ends of the one-dimensional moduli
-  spaces of the family, with `K` counting its rigid members and `Φ` the continuation cylinders,
-  then `e ⋆ b - Φ b = d₀ K(b) + K(d₂ b)` for the combination `e` of the plane counts
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right`), and
-  likewise for a plane glued into the second input
-  (`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left`). If
-  the classes counted by `K` satisfy the index condition of rigid members of the family, then on
+* *Change of reference caps.* Moving the reference caps to $`q(g_i) \mathbin{\#} r_i` changes the
+  class $`r_i - u` of each counted plane $`u` by $`g_i`. With the generating series multiplied by
+  $`q^{g_i}` accordingly, the combination of the counts is unchanged
+  ({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_vadd`). This is the Floer form of
+  {name}`TauCeti.NovikovModule.coordinates_symm_vadd_mul_single`, through $`q^A \mapsto e^{-q A}`.
+* *Degree from the index.* If every counted class satisfies the rigidity condition
+  $`\mu(r_i) - 2 c_1(A) = n - k`, the combination has cochain degree $`k`
+  ({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_mem_cochain_gradeBy`). For the
+  fundamental cycle, of raw degree $`n`, this is cochain degree $`0`.
+* *The cocycle condition from the count identity.* The image of a combination of counts under the
+  map of cylinder counts $`D` is the combination of the counts $`\sum_i E_i D_{ik}`
+  ({forward}`TauCeti.Floer.novikovMapOfMatrix_coordinates_symm_coefficientComparison`). The ends of
+  the one-dimensional moduli spaces of PSS planes are the planes broken at their output, since the
+  fundamental cycle is closed, so $`\sum_i E_i D_{ik} = 0` and the combination is a cocycle
+  ({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_mem_cocycles`).
+* *The unit homotopy from the count identity.* Gluing a PSS plane into the first input of a pair of
+  pants gives a one-parameter family whose other end is a Floer cylinder: a continuation cylinder
+  between the Hamiltonians of the second input and of the output, or the stationary cylinder when
+  they coincide. If the series obey the identity
+  $`\sum_i E_i Q_{ijl} - \Phi_{jl} = \sum_m K_{jm} D_{0,ml} + \sum_m D_{2,jm} K_{ml}` given by the
+  ends of the one-dimensional moduli spaces of the family, with $`K` counting its rigid members and
+  $`\Phi` the continuation cylinders, then $`e \star b - \Phi(b) = d_0(K(b)) + K(d_2(b))` for the
+  combination $`e` of the plane counts
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right`),
+  and likewise for a plane glued into the second input
+  ({forward}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left`).
+  If the classes counted by $`K` satisfy the index condition of rigid members of the family, then on
   cocycles the difference is a coboundary
-  (`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_right`
-  and its `_left` form).
-* **The unit on cohomology.** When the input without the plane and the output are the same
-  complex and `Φ` is the identity, `e ⋆ b - b` is a coboundary for every cocycle `b`
-  (`TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_right`, and its `_left`
-  form for `a ⋆ e - a`), so the class of the combination of plane counts is a left identity for
-  the product on the cohomology of the cylinder differentials
-  (`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_unit_mk`), and likewise a
-  right identity (`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_mk_unit`).
+  ({forward (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_right)}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_right`
+  and its left form
+  {forward (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_left)}`novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_left`).
+* *The unit on cohomology.* When the input without the plane and the output are the same complex and
+  $`\Phi` is the identity, $`e \star b - b` is a coboundary for every cocycle $`b`
+  ({forward}`TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_right`, and its
+  left form {forward}`TauCeti.Floer.kernelProduct_coordinates_symm_sub_mem_coboundaries_left` for
+  $`a \star e - a`), so the class of the combination of plane counts is a left
+  identity for the product on the cohomology of the cylinder differentials
+  ({forward}`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_unit_mk`), and
+  likewise a right identity
+  ({forward}`TauCeti.Floer.cohomologyProduct_kernelProduct_coefficientComparison_mk_unit`).
 
 The energy, compactness, index and boundary-count hypotheses are the ones the geometric moduli
 spaces are to supply; no moduli space, orientation or count is constructed here.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, for the independence from the choice of reference
   caps.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS map and the unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich, 1995.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on
   Floer homology and the pair-of-pants product.
 -/
 
@@ -101,9 +109,9 @@ section Combination
 
 variable [Semiring R] [Finite ι₁]
 
-/-- **The combination of class-indexed counts on capped generators.** Its coefficient at a capped
-generator `D` of the orbit `i` is the finite sum of the counts over all classes `A` with
-`q A = rᵢ - D`: the planes whose cap class is `D`. -/
+/-- *The combination of class-indexed counts on capped generators.* Its coefficient at a capped
+generator {lean}`D` of the orbit {lean}`i` is the finite sum of the counts over all classes $`A`
+with $`q A = r_i - D`: the planes whose cap class is {lean}`D`. -/
 theorem coordinates_symm_coefficientComparison_apply (E : ι₁ → NovikovSeries R G ωG) {i : ι₁}
     (D : P₁ i) :
     ((coordinates hF₁ r₁).symm fun i => coefficientComparison q hq (E i)).val ⟨i, D⟩ =
@@ -114,10 +122,10 @@ theorem coordinates_symm_coefficientComparison_apply (E : ι₁ → NovikovSerie
   simp only [Set.mem_preimage, Set.mem_singleton_iff, AddMonoidHom.neg_apply,
     neg_eq_iff_eq_neg, neg_vsub_eq_vsub_rev]
 
-/-- **The combination of plane counts does not depend on the reference caps.** Moving the
-reference caps to `q gᵢ # rᵢ` changes the class `rᵢ - u` of a counted plane `u` by `gᵢ`, so the
-generating series become `q^(gᵢ) Eᵢ`; the completed combination of the counts on capped generators
-is unchanged. -/
+/-- *The combination of plane counts does not depend on the reference caps.* Moving the reference
+caps to $`q(g_i) \mathbin{\#} r_i` changes the class $`r_i - u` of a counted plane $`u` by $`g_i`,
+so the generating series become $`q^{g_i} E_i`; the completed combination of the counts on capped
+generators is unchanged. -/
 theorem coordinates_symm_coefficientComparison_vadd (E : ι₁ → NovikovSeries R G ωG) (g : ι₁ → G) :
     (coordinates hF₁ fun i => q (g i) +ᵥ r₁ i).symm
         (fun i => coefficientComparison q hq (NovikovSeries.single (g i) 1 * E i)) =
@@ -132,10 +140,11 @@ variable {μ₁ : (Σ i, P₁ i) → ℤ}
   (hμ₁ : ∀ i γ (D : P₁ i), μ₁ ⟨i, γ +ᵥ D⟩ = degree ω c γ + μ₁ ⟨i, D⟩)
 
 include hμ₁ in
-/-- **Degree of the combination of counts from the index.** If the gradings obey the recapping law
-and every class with nonzero count satisfies `μ(rᵢ) - 2 c₁(A) = n - k` relative to the reference
-caps, then the combination of the counts has cochain degree `k` for the cochain grading `n - μ`.
-For the PSS planes of the fundamental cycle, of raw degree `n`, this is the degree `k = 0`. -/
+/-- *Degree of the combination of counts from the index.* If the gradings obey the recapping law and
+every class with nonzero count satisfies $`\mu(r_i) - 2 c_1(A) = n - k` relative to the reference
+caps, then the combination of the counts has cochain degree {lean}`k` for the cochain grading
+$`n - \mu`. For the PSS planes of the fundamental cycle, of raw degree {lean}`n`, this is the degree
+$`k = 0`. -/
 theorem coordinates_symm_coefficientComparison_mem_cochain_gradeBy {n k : ℤ}
     {E : ι₁ → NovikovSeries R G ωG}
     (hE : ∀ i, ∀ A ∈ (E i).support, μ₁ ⟨i, r₁ i⟩ - degree ω c (q A) = n - k) :
@@ -156,9 +165,9 @@ section Map
 
 variable [CommSemiring R] [Fintype ι₁] [Finite ι₀]
 
-/-- **The map of cylinder counts on a combination of counts.** The image of the combination of
-counts `E` under the map of the class-indexed counts `M` is the combination of the counts
-`∑ᵢ Eᵢ Mᵢₖ`: in Floer theory, the planes glued at their output to the cylinders. -/
+/-- *The map of cylinder counts on a combination of counts.* The image of the combination of counts
+{lean}`E` under the map of the class-indexed counts {lean}`M` is the combination of the counts
+$`\sum_i E_i M_{ik}`: in Floer theory, the planes glued at their output to the cylinders. -/
 theorem novikovMapOfMatrix_coordinates_symm_coefficientComparison
     (E : ι₁ → NovikovSeries R G ωG) (M : ι₁ → ι₀ → NovikovSeries R G ωG) :
     novikovMapOfMatrix hF₁ hF₀ r₁ r₀ (fun i k => coefficientComparison q hq (M i k))
@@ -176,12 +185,13 @@ variable [CommRing R] [Fintype ι₁] {μ₁ : (Σ i, P₁ i) → ℤ}
   (hμ₁ : ∀ i γ (D : P₁ i), μ₁ ⟨i, γ +ᵥ D⟩ = degree ω c γ + μ₁ ⟨i, D⟩)
 
 include hμ₁ in
-/-- **The combination of counts is a cocycle from the count identity.** Let `E` be the generating
-series of rigid PSS planes and `D₁` those of rigid Floer cylinders, all indexed by a common class
-group `G`. If the series obey the identity `∑ᵢ Eᵢ D₁ᵢₖ = 0` given by the ends of the
-one-dimensional moduli spaces of PSS planes, and the classes counted by `E` satisfy the index
-condition `μ(rᵢ) - 2 c₁(A) = n - k`, then the combination of the counts is a cocycle of cochain
-degree `k` of the cylinder differential, for any potential bound of its kernel. -/
+/-- *The combination of counts is a cocycle from the count identity.* Let {lean}`E` be the
+generating series of rigid PSS planes and {lean}`D₁` those of rigid Floer cylinders, all indexed by
+a common class group {lean}`G`. If the series obey the identity $`\sum_i E_i D_{1,ik} = 0` given by
+the ends of the one-dimensional moduli spaces of PSS planes, and the classes counted by {lean}`E`
+satisfy the index condition $`\mu(r_i) - 2 c_1(A) = n - k`, then the combination of the counts is a
+cocycle of cochain degree {lean}`k` of the cylinder differential, for any potential bound of its
+kernel. -/
 theorem coordinates_symm_coefficientComparison_mem_cocycles {n k : ℤ}
     {E : ι₁ → NovikovSeries R G ωG} {D₁ : ι₁ → ι₁ → NovikovSeries R G ωG}
     (hE : ∀ i, ∀ A ∈ (E i).support, μ₁ ⟨i, r₁ i⟩ - degree ω c (q A) = n - k)
@@ -215,20 +225,21 @@ variable (E : ι₁ → NovikovSeries R G ωG) (Φ K : ι₂ → ι₀ → Novik
 
 include hunit
 
-/-- **The unit homotopy for class-indexed counts, in the first input.** Let `E` be the generating
-series of rigid PSS planes with output in the orbits of the first input, `Q` those of rigid pairs
-of pants, `Φ` those of rigid continuation cylinders from the orbits of the second input to those
-of the output, `D₂`, `D₀` those of rigid Floer cylinders of the second input and of the output,
-and `K` those of the rigid members of the family obtained by gluing a PSS plane into the first
-input of a pair of pants, all indexed by a common class group `G`. Suppose the series obey the
-identity
+/-- *The unit homotopy for class-indexed counts, in the first input.* Let {lean}`E` be the
+generating series of rigid PSS planes with output in the orbits of the first input, {lean}`Q` those
+of rigid pairs of pants, {lean}`Φ` those of rigid continuation cylinders from the orbits of the
+second input to those of the output, {lean}`D₂`, {lean}`D₀` those of rigid Floer cylinders of the
+second input and of the output, and {lean}`K` those of the rigid members of the family obtained by
+gluing a PSS plane into the first input of a pair of pants, all indexed by a common class group
+{lean}`G`. Suppose the series obey the identity
 
-`∑ᵢ Eᵢ Qᵢⱼₗ - Φⱼₗ = ∑ₘ Kⱼₘ D₀ₘₗ + ∑ₘ D₂ⱼₘ Kₘₗ`
+$`\sum_i E_i Q_{ijl} - \Phi_{jl} = \sum_m K_{jm} D_{0,ml} + \sum_m D_{2,jm} K_{ml}`
 
-in `G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
-moduli spaces of the family between reference capped orbits. Then on the completed capped
-modules, for the combination `e` of the plane counts, the map of `K` is a homotopy between
-multiplication by `e` and the continuation map: `e ⋆ b - Φ b = d₀ K(b) + K(d₂ b)` for every `b`. -/
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
+moduli spaces of the family between reference capped orbits. Then on the completed capped modules,
+for the combination $`e` of the plane counts, the map of {lean}`K` is a homotopy between
+multiplication by $`e` and the continuation map: $`e \star b - \Phi(b) = d_0(K(b)) + K(d_2(b))` for
+every {lean}`b`. -/
 theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right
     (b : NovikovModule R F₂) :
     novikovProductOfMatrix hF₁ hF₂ hF₀ r₁ r₂ r₀
@@ -246,15 +257,15 @@ theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_righ
   simp only [map_sum, map_add, map_sub, _root_.map_mul] at h
   simpa only [LinearEquiv.apply_symm_apply] using h
 
-/-- **The unit homotopy for class-indexed counts on cocycles, in the first input.** Under the
-identity of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right`, suppose
-that every class counted by `K` satisfies the index condition
-`μ₀(r₀) - 2 c₁(A) = μ₂(r₂) + 1` of rigid members of the family, whose Fredholm index at a fixed
-parameter is `-1`, so that `K` lowers the cochain degree by one. Then for every cocycle `b` of
-the cylinder differential of cochain degree `f`, the difference `e ⋆ b - Φ b` is the coboundary of
-`K(b)` in cochain degree `f`. The differentials are the ground-ring linear maps of the cylinder
-counts, for any potential bounds of their kernels. -/
+/-- *The unit homotopy for class-indexed counts on cocycles, in the first input.* Under the identity
+of {name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right`,
+suppose that every class counted by {lean}`K` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_2(r_2) + 1` of rigid members of the family, whose Fredholm index at a
+fixed parameter is $`-1`, so that {lean}`K` lowers the cochain degree by one. Then for every cocycle
+{lean}`b` of the cylinder differential of cochain degree {lean}`f`, the difference
+$`e \star b - \Phi(b)` is the coboundary of $`K(b)` in cochain degree {lean}`f`. The differentials
+are the ground-ring linear maps of the cylinder counts, for any potential bounds of their kernels.
+-/
 theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_right
     {μ₂ : (Σ j, P₂ j) → ℤ} (hμ₂ : ∀ j γ (D : P₂ j), μ₂ ⟨j, γ +ᵥ D⟩ = degree ω c γ + μ₂ ⟨j, D⟩)
     {μ₀ : (Σ k, P₀ k) → ℤ} (hμ₀ : ∀ k γ (D : P₀ k), μ₀ ⟨k, γ +ᵥ D⟩ = degree ω c γ + μ₀ ⟨k, D⟩)
@@ -293,20 +304,21 @@ variable (E : ι₂ → NovikovSeries R G ωG) (Φ K : ι₁ → ι₀ → Novik
 
 include hunit
 
-/-- **The unit homotopy for class-indexed counts, in the second input.** Let `E` be the generating
-series of rigid PSS planes with output in the orbits of the second input, `Q` those of rigid pairs
-of pants, `Φ` those of rigid continuation cylinders from the orbits of the first input to those of
-the output, `D₁`, `D₀` those of rigid Floer cylinders of the first input and of the output, and
-`K` those of the rigid members of the family obtained by gluing a PSS plane into the second input
-of a pair of pants, all indexed by a common class group `G`. Suppose the series obey the identity
+/-- *The unit homotopy for class-indexed counts, in the second input.* Let {lean}`E` be the
+generating series of rigid PSS planes with output in the orbits of the second input, {lean}`Q` those
+of rigid pairs of pants, {lean}`Φ` those of rigid continuation cylinders from the orbits of the
+first input to those of the output, {lean}`D₁`, {lean}`D₀` those of rigid Floer cylinders of the
+first input and of the output, and {lean}`K` those of the rigid members of the family obtained by
+gluing a PSS plane into the second input of a pair of pants, all indexed by a common class group
+{lean}`G`. Suppose the series obey the identity
 
-`∑ⱼ Eⱼ Qᵢⱼₗ - Φᵢₗ = ∑ₘ Kᵢₘ D₀ₘₗ + ∑ₘ D₁ᵢₘ Kₘₗ`
+$`\sum_j E_j Q_{ijl} - \Phi_{il} = \sum_m K_{im} D_{0,ml} + \sum_m D_{1,im} K_{ml}`
 
-in `G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
+in {lean}`G`-indexed series, which is the count, class by class, of the ends of the one-dimensional
 moduli spaces of the family between reference capped orbits. Then on the completed capped
-modules, for the combination `e` of the plane counts, the map of `K` is a homotopy between
-multiplication by `e` on the right and the continuation map:
-`a ⋆ e - Φ a = d₀ K(a) + K(d₁ a)` for every `a`. -/
+modules, for the combination $`e` of the plane counts, the map of {lean}`K` is a homotopy between
+multiplication by $`e` on the right and the continuation map:
+$`a \star e - \Phi(a) = d_0(K(a)) + K(d_1(a))` for every {lean}`a`. -/
 theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left
     (a : NovikovModule R F₁) :
     novikovProductOfMatrix hF₁ hF₂ hF₀ r₁ r₂ r₀
@@ -324,14 +336,15 @@ theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left
   simp only [map_sum, map_add, map_sub, _root_.map_mul] at h
   simpa only [LinearEquiv.apply_symm_apply] using h
 
-/-- **The unit homotopy for class-indexed counts on cocycles, in the second input.** Under the
+/-- *The unit homotopy for class-indexed counts on cocycles, in the second input.* Under the
 identity of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left`, suppose
-that every class counted by `K` satisfies the index condition
-`μ₀(r₀) - 2 c₁(A) = μ₁(r₁) + 1` of rigid members of the family, so that `K` lowers the cochain
-degree by one. Then for every cocycle `a` of the cylinder differential of cochain degree `f`, the
-difference `a ⋆ e - Φ a` is the coboundary of `K(a)` in cochain degree `f`. The differentials are
-the ground-ring linear maps of the cylinder counts, for any potential bounds of their kernels. -/
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left`,
+suppose that every class counted by {lean}`K` satisfies the index condition
+$`\mu_0(r_0) - 2 c_1(A) = \mu_1(r_1) + 1` of rigid members of the family, so that {lean}`K` lowers
+the cochain degree by one. Then for every cocycle {lean}`a` of the cylinder differential of cochain
+degree {lean}`f`, the difference $`a \star e - \Phi(a)` is the coboundary of $`K(a)` in cochain
+degree {lean}`f`. The differentials are the ground-ring linear maps of the cylinder counts, for any
+potential bounds of their kernels. -/
 theorem novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_mem_coboundaries_left
     {μ₁ : (Σ i, P₁ i) → ℤ} (hμ₁ : ∀ i γ (D : P₁ i), μ₁ ⟨i, γ +ᵥ D⟩ = degree ω c γ + μ₁ ⟨i, D⟩)
     {μ₀ : (Σ k, P₀ k) → ℤ} (hμ₀ : ∀ k γ (D : P₀ k), μ₀ ⟨k, γ +ᵥ D⟩ = degree ω c γ + μ₀ ⟨k, D⟩)
@@ -378,13 +391,14 @@ variable [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι] {P : ι → Typ
   {n ε : ℤ} {CQ : ℝ}
 
 include hμ in
-/-- **The unit of class-indexed counts is a left unit on cocycles.** Let `⋆` be the ground-ring
-bilinear map of the counts `Q` of rigid pairs of pants, with a common complex as its second input
-and its output, for any potential bound of its kernel, and `e` the combination of the counts `E`
-of rigid PSS planes with output in the first input. If some family `K` of counts, which lowers the
-cochain degree by one, satisfies the unit identity
-`∑ᵢ Eᵢ Qᵢⱼₗ - [j = l] = ∑ₘ Kⱼₘ Dₘₗ + ∑ₘ Dⱼₘ Kₘₗ` of gluing a plane into the first input, then
-`e ⋆ b - b` is a coboundary of the cylinder differential for every cocycle `b`. -/
+/-- *The unit of class-indexed counts is a left unit on cocycles.* Let $`\star` be the ground-ring
+bilinear map of the counts {lean}`Q` of rigid pairs of pants, with a common complex as its second
+input and its output, for any potential bound of its kernel, and $`e` the combination of the counts
+{lean}`E` of rigid PSS planes with output in the first input. If some family $`K` of counts, which
+lowers the cochain degree by one, satisfies the unit identity
+$`\sum_i E_i Q_{ijl} - [j = l] = \sum_m K_{jm} D_{ml} + \sum_m D_{jm} K_{ml}` of gluing a plane into
+the first input, then $`e \star b - b` is a coboundary of the cylinder differential for every
+cocycle {lean}`b`. -/
 theorem kernelProduct_coordinates_symm_sub_mem_coboundaries_right [Fintype ι₁]
     (Q : ι₁ → ι → ι → NovikovSeries R G ωG)
     (hnQ : ∀ p₁ p₂ p₀,
@@ -413,13 +427,14 @@ theorem kernelProduct_coordinates_symm_sub_mem_coboundaries_right [Fintype ι₁
     novikovProductOfMatrix_eq_kernelProduct hF₁ hF hF r₁ r r _ hnQ] at h
 
 include hμ in
-/-- **The unit of class-indexed counts is a right unit on cocycles.** Let `⋆` be the ground-ring
-bilinear map of the counts `Q` of rigid pairs of pants, with a common complex as its first input
-and its output, for any potential bound of its kernel, and `e` the combination of the counts `E`
-of rigid PSS planes with output in the second input. If some family `K` of counts, which lowers
-the cochain degree by one, satisfies the unit identity
-`∑ⱼ Eⱼ Qᵢⱼₗ - [i = l] = ∑ₘ Kᵢₘ Dₘₗ + ∑ₘ Dᵢₘ Kₘₗ` of gluing a plane into the second input, then
-`a ⋆ e - a` is a coboundary of the cylinder differential for every cocycle `a`. -/
+/-- *The unit of class-indexed counts is a right unit on cocycles.* Let $`\star` be the ground-ring
+bilinear map of the counts {lean}`Q` of rigid pairs of pants, with a common complex as its first
+input and its output, for any potential bound of its kernel, and $`e` the combination of the counts
+{lean}`E` of rigid PSS planes with output in the second input. If some family $`K` of counts, which
+lowers the cochain degree by one, satisfies the unit identity
+$`\sum_j E_j Q_{ijl} - [i = l] = \sum_m K_{im} D_{ml} + \sum_m D_{im} K_{ml}` of gluing a plane into
+the second input, then $`a \star e - a` is a coboundary of the cylinder differential for every
+cocycle {lean}`a`. -/
 theorem kernelProduct_coordinates_symm_sub_mem_coboundaries_left [Fintype ι₂]
     (Q : ι → ι₂ → ι → NovikovSeries R G ωG)
     (hnQ : ∀ p₁ p₂ p₀,
@@ -449,17 +464,18 @@ theorem kernelProduct_coordinates_symm_sub_mem_coboundaries_left [Fintype ι₂]
 
 include hμ hK
 
-/-- **The unit of class-indexed counts on cohomology, on the left.** Let the product of
-class-indexed counts `Q`, with the first input graded by `n - μ₁` and a common complex as its
-second input and its output, as a ground-ring bilinear map for any potential bound of its kernel,
-induce a product on the cohomology of the cylinder differentials, with degree shift `ε`. Let `e`
-be a cocycle of the first input of degree `d₁` which is the combination of the counts `E` of PSS
-planes. Suppose the series obey the unit identity
-`∑ᵢ Eᵢ Qᵢⱼₗ - [j = l] = ∑ₘ Kⱼₘ Dₘₗ + ∑ₘ Dⱼₘ Kₘₗ` of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right` with
-the stationary cylinders as the continuation cylinders, and that `K` satisfies the index
-condition of rigid members of the family. Then the class of `e` is a left identity for the
-product on cohomology: `[e] ⋆ y = y` for every class `y` of degree `d`, where `d₁ + d + ε = d`. -/
+/-- *The unit of class-indexed counts on cohomology, on the left.* Let the product of class-indexed
+counts {lean}`Q`, with the first input graded by $`n - \mu_1` and a common complex as its second
+input and its output, as a ground-ring bilinear map for any potential bound of its kernel, induce a
+product on the cohomology of the cylinder differentials, with degree shift {lean}`ε`. Let {lean}`e`
+be a cocycle of the first input of degree {lean}`d₁` which is the combination of the counts
+{lean}`E` of PSS planes. Suppose the series obey the unit identity
+$`\sum_i E_i Q_{ijl} - [j = l] = \sum_m K_{jm} D_{ml} + \sum_m D_{jm} K_{ml}` of
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_right` with
+the stationary cylinders as the continuation cylinders, and that {lean}`K` satisfies the index
+condition of rigid members of the family. Then the class of {lean}`e` is a left identity for the
+product on cohomology: $`[e] \star y = y` for every class {lean}`y` of degree {lean}`d`, where
+$`d_1 + d + \varepsilon = d`. -/
 theorem cohomologyProduct_kernelProduct_coefficientComparison_unit_mk [Fintype ι₁]
     {μ₁ : (Σ i, P₁ i) → ℤ}
     (Q : ι₁ → ι → ι → NovikovSeries R G ωG) (E : ι₁ → NovikovSeries R G ωG)
@@ -500,17 +516,18 @@ theorem cohomologyProduct_kernelProduct_coefficientComparison_unit_mk [Fintype �
     rw [← he] at h
     exact h
 
-/-- **The unit of class-indexed counts on cohomology, on the right.** Let the product of
-class-indexed counts `Q`, with a common complex as its first input and its output and the second
-input graded by `n - μ₂`, as a ground-ring bilinear map for any potential bound of its kernel,
-induce a product on the cohomology of the cylinder differentials, with degree shift `ε`. Let `e`
-be a cocycle of the second input of degree `d₂` which is the combination of the counts `E` of PSS
-planes. Suppose the series obey the unit identity
-`∑ⱼ Eⱼ Qᵢⱼₗ - [i = l] = ∑ₘ Kᵢₘ Dₘₗ + ∑ₘ Dᵢₘ Kₘₗ` of
-`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left` with
-the stationary cylinders as the continuation cylinders, and that `K` satisfies the index
-condition of rigid members of the family. Then the class of `e` is a right identity for the
-product on cohomology: `x ⋆ [e] = x` for every class `x` of degree `d`, where `d + d₂ + ε = d`. -/
+/-- *The unit of class-indexed counts on cohomology, on the right.* Let the product of class-indexed
+counts {lean}`Q`, with a common complex as its first input and its output and the second input
+graded by $`n - \mu_2`, as a ground-ring bilinear map for any potential bound of its kernel, induce
+a product on the cohomology of the cylinder differentials, with degree shift {lean}`ε`. Let
+{lean}`e` be a cocycle of the second input of degree {lean}`d₂` which is the combination of the
+counts {lean}`E` of PSS planes. Suppose the series obey the unit identity
+$`\sum_j E_j Q_{ijl} - [i = l] = \sum_m K_{im} D_{ml} + \sum_m D_{im} K_{ml}` of
+{name}`TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_sub_novikovMapOfMatrix_left` with
+the stationary cylinders as the continuation cylinders, and that {lean}`K` satisfies the index
+condition of rigid members of the family. Then the class of {lean}`e` is a right identity for the
+product on cohomology: $`x \star [e] = x` for every class {lean}`x` of degree {lean}`d`, where
+$`d + d_2 + \varepsilon = d`. -/
 theorem cohomologyProduct_kernelProduct_coefficientComparison_mk_unit [Fintype ι₂]
     {μ₂ : (Σ j, P₂ j) → ℤ}
     (Q : ι → ι₂ → ι → NovikovSeries R G ωG) (E : ι₂ → NovikovSeries R G ωG)

@@ -11,72 +11,82 @@ import TauCeti.Geometry.Symplectic.PolarCompatible
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Topology.MetricSpace.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No energy is lost in the necks of Floer solutions in a chart of a manifold
 
-Let `ω` be a nondegenerate two-form on a manifold `M`, such as a closed symplectic manifold, and
-let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` for a perturbation `K = K_s ds + K_t dt` and
-almost complex structures `J(z, x)` on the tangent spaces of `M`, tamed by `ω`. In the bubbling
-analysis of Gromov–Floer compactness a sphere bubble is joined to the limit of a sequence of such
-solutions through necks, annuli `a ≤ |w - w₀| ≤ b` of the domain whose moduli `b / a` may tend to
-infinity, and the energy of the solutions must not get lost in them. For solutions of the Floer
-equation in local coordinates of the target this is
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus`. This file proves the same estimates for
-solutions in a manifold whose necks are mapped into one chart, with the intrinsic Floer energy
-density `e(u) = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})`.
+Let $`\omega` be a nondegenerate two-form on a manifold $`M`, such as a closed symplectic manifold,
+and let $`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` for a perturbation
+$`K = K_s ds + K_t dt` and almost complex structures $`J(z, x)` on the tangent spaces of $`M`, tamed
+by $`\omega`. In the bubbling analysis of Gromov–Floer compactness a sphere bubble is joined to the
+limit of a sequence of such solutions through necks, annuli $`a \le |w - w_0| \le b` of the domain
+whose moduli $`b / a` may tend to infinity, and the energy of the solutions must not get lost in
+them. For solutions of the Floer equation in local coordinates of the target this is
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus`. This file proves the same estimates
+for solutions in a manifold whose necks are mapped into one chart, with the intrinsic Floer energy
+density $`e(u) = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`.
 
-Annuli are read in the complex coordinate `w` of the domain `ℝ × ℝ` (`Complex.equivRealProdCLM`).
-Let `J` and the Hamiltonian vector fields of `K_s` and `K_t`, read in the chart at `α`, be `C²` on
-an open set `W` of pairs `(z, y)` of a domain point and a chart coordinate, on which `J` is tamed by
-`ω`, and let `(z₀, y₀) ∈ W`. There is a radius `r > 0` such that the following hold for solutions
-on annuli which lie within `r` of `z₀` and are mapped to chart coordinates within `r` of `y₀`. Each
-statement remains true for every smaller radius, so the four may be used with a common one.
+Annuli are read in the complex coordinate $`w` of the domain $`\mathbb{R} \times \mathbb{R}`
+({name}`Complex.equivRealProdCLM`). Let $`J` and the Hamiltonian vector fields of $`K_s` and $`K_t`,
+read in the chart at $`\alpha`, be $`C^2` on an open set $`W` of pairs $`(z, y)` of a domain point
+and a chart coordinate, on which $`J` is tamed by $`\omega`, and let $`(z_0, y_0) \in W`. There is a
+radius $`r > 0` such that the following hold for solutions on annuli which lie within $`r` of $`z_0`
+and are mapped to chart coordinates within $`r` of $`y_0`. Each statement remains true for every
+smaller radius, so the four may be used with a common one.
 
-* **Collar control**
-  (`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in the
-  namespace `TauCeti.SmoothTwoForm`). There are `δ > 0` and `C` such that, if the collars
-  `a / 2 ≤ |w - w₀| ≤ 3a / 2` and `b / 2 ≤ |w - w₀| ≤ 3b / 2` of the neck `a ≤ |w - w₀| ≤ b`
-  have energies `E_a`, `E_b` less than `δ`, and `b² < δ`, then the energy of the neck is
-  nonnegative and at most `C (E_a + E_b + b²)`, whatever the modulus `b / a`.
-* **No energy is lost in the necks**
-  (`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt`). Along a filter, if
-  the energies of the collars and the outer radii tend to `0`, so do the energies of the necks.
-* **The middles shrink**
-  (`IsNondegenerate.exists_pos_forall_eventually_norm_sub_lt_annulus_inChartAt`). Under the same
-  hypotheses, with `0 < a`, the images of the middles `2a ≤ |w - w₀| ≤ 2b / 3` of the necks have
-  chart coordinates at distances tending to `0`.
-* **Small image of the whole neck**
-  (`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`). For every
-  `ε > 0` there is `δ > 0` such that, on an annulus `a ≤ |w - w₀| ≤ b`, `0 < a`, of energy less than
-  `δ`, with `b < δ` and `|w - w₀|² e(u)(w) < δ`, any two points have chart coordinates within `ε`
-  of each other, up to the boundary circles of the annulus and whatever its modulus.
+* *Collar control*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt)}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`
+  in the namespace {name}`TauCeti.SmoothTwoForm`). There are $`\delta > 0` and $`C` such that, if
+  the collars $`a / 2 \le |w - w_0| \le 3a / 2` and $`b / 2 \le |w - w_0| \le 3b / 2` of the neck
+  $`a \le |w - w_0| \le b` have energies $`E_a`, $`E_b` less than $`\delta`, and $`b^2 < \delta`,
+  then the energy of the neck is nonnegative and at most $`C (E_a + E_b + b^2)`, whatever the
+  modulus $`b / a`.
+* *No energy is lost in the necks*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt)}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt`).
+  Along a filter, if the energies of the collars and the outer radii tend to $`0`, so do the
+  energies of the necks.
+* *The middles shrink*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_norm_sub_lt_annulus_inChartAt)}`IsNondegenerate.exists_pos_forall_eventually_norm_sub_lt_annulus_inChartAt`).
+  Under the same hypotheses, with $`0 < a`, the images of the middles $`2a \le |w - w_0| \le 2b / 3`
+  of the necks have chart coordinates at distances tending to $`0`.
+* *Small image of the whole neck*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt)}`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`).
+  For every $`\varepsilon > 0` there is $`\delta > 0` such that, on an annulus
+  $`a \le |w - w_0| \le b`, $`0 < a`, of energy less than $`\delta`, with $`b < \delta` and
+  $`|w - w_0|^2 e(u)(w) < \delta`, any two points have chart coordinates within $`\varepsilon` of
+  each other, up to the boundary circles of the annulus and whatever its modulus.
 
-The proof writes the chart coordinates in linear coordinates `T` on a Euclidean space in which
-`J(z₀, y₀)` is an orthogonal complex structure `J_c`. Near `(z₀, y₀)` the structure `J` read in
-these coordinates is tamed with constant `1 / 2` by the constant form `⟪J_c ·, ·⟫`
-(`TauCeti.AlmostComplexStructure.exists_eventually_half_mul_norm_sq_le_symplecticForm`), and
-the coordinate expression `T ∘ φ ∘ u` of a solution, for the chart `φ` at `α`, solves the
-coordinate Floer equation. So the neck estimates in coordinates
-(`TauCeti.Floer.exists_pos_exists_forall_integral_norm_fderiv_one_sq_annulus_le`,
-`TauCeti.Floer.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`,
-`TauCeti.Floer.eventually_forall_norm_sub_lt_annulus_of_tendsto`) apply to it. On a compact
-window of the chart the energy density `e(u)` and the coordinate density `‖∂ₛ(T ∘ φ ∘ u)‖²` bound
-each other up to an additive constant
-(`IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`,
-`exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq`), so the energies over a part
-of the annulus bound each other up to its area, which is at most a multiple of `b²`.
+The proof writes the chart coordinates in linear coordinates $`T` on a Euclidean space in which
+$`J(z_0, y_0)` is an orthogonal complex structure $`J_c`. Near $`(z_0, y_0)` the structure $`J` read
+in these coordinates is tamed with constant $`1 / 2` by the constant form
+$`\langle J_c \cdot, \cdot \rangle`
+({name}`TauCeti.AlmostComplexStructure.exists_eventually_half_mul_norm_sq_le_symplecticForm`), and
+the coordinate expression $`T \circ \varphi \circ u` of a solution, for the chart $`\varphi` at
+$`\alpha`, solves the coordinate Floer equation. So the neck estimates in coordinates
+({name}`TauCeti.Floer.exists_pos_exists_forall_integral_norm_fderiv_one_sq_annulus_le`,
+{name}`TauCeti.Floer.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`,
+{name}`TauCeti.Floer.eventually_forall_norm_sub_lt_annulus_of_tendsto`) apply to it. On a compact
+window of the chart the energy density $`e(u)` and the coordinate density
+$`\|\partial_s(T \circ \varphi \circ u)\|^2` bound each other up to an additive constant
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le)}`IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`,
+{name (full := TauCeti.SmoothTwoForm.exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq)}`exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq`),
+so the energies over a part of the annulus bound each other up to its area, which is at most a
+multiple of $`b^2`.
 
 The estimates concern necks mapped into one chart. For Floer solutions in a closed manifold,
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Closed` shows by an induction on the outer
-radius, through the small image of the whole neck, that a neck of small energy and small size is
-mapped into one chart, and then applies the collar control in that chart; for pseudoholomorphic
-maps the same is done in `TauCeti.Geometry.Symplectic.Floer.Compactness.Neck`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Closed` shows by an
+induction on the outer radius, through the small image of the whole neck, that a neck of small
+energy and small size is mapped into one chart, and then applies the collar control in that chart;
+for pseudoholomorphic maps the same is done in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Neck`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (long cylinders of small energy in the proof
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (long cylinders of small energy in the proof
   that bubbles connect) and Section 8.1 (the inhomogeneous Cauchy–Riemann equation).
 -/
 
@@ -94,8 +104,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- The thresholds of the neck estimate: if the energy `x` of a collar and the square `y` of the
-outer radius are below `δ' / (K (3π + 1) + 1)`, then `K (9π y / 4 + x) < δ'`. -/
+/-- The thresholds of the neck estimate: if the energy {lean}`x` of a collar and the square
+{lean}`y` of the outer radius are below $`\delta' / (K (3\pi + 1) + 1)`, then
+$`K (9\pi y / 4 + x) < \delta'`. -/
 private theorem mul_add_lt_of_lt_div {K δ' x y : ℝ} (hK : 0 ≤ K) (hδ' : 0 < δ')
     (hx : x < δ' / (K * (3 * π + 1) + 1)) (hy : y < δ' / (K * (3 * π + 1) + 1)) (hy0 : 0 ≤ y) :
     K * (9 / 4 * π * y + x) < δ' := by
@@ -109,8 +120,9 @@ private theorem mul_add_lt_of_lt_div {K δ' x y : ℝ} (hK : 0 ≤ K) (hδ' : 0 
     _ = δ' := hq
 
 /-- The arithmetic closing the collar control: from the coordinate neck estimate
-`E' ≤ C (E'_a + E'_b + b²)` and the comparisons `E ≤ K₂ (V + E')`, `E'_a ≤ K₁ (V_a + E_a)`,
-`E'_b ≤ K₁ (V_b + E_b)` of the energies over parts of area at most `9π b² / 4`. -/
+$`E' \le C (E'_a + E'_b + b^2)` and the comparisons $`E \le K_2 (V + E')`,
+$`E'_a \le K_1 (V_a + E_a)`, $`E'_b \le K_1 (V_b + E_b)` of the energies over parts of area at most
+$`9\pi b^2 / 4`. -/
 private theorem le_mul_add_add_of_le {K₁ K₂ C VN EN EN' Va Ea Ea' Vb Eb Eb' b : ℝ} (hK₁ : 0 ≤ K₁)
     (hK₂ : 0 ≤ K₂) (hC : 0 ≤ C) (hEa : 0 ≤ Ea) (hEb : 0 ≤ Eb) (hVN : VN ≤ 9 / 4 * π * b ^ 2)
     (hVa : Va ≤ 9 / 4 * π * b ^ 2) (hVb : Vb ≤ 9 / 4 * π * b ^ 2) (hN : EN ≤ K₂ * (VN + EN'))
@@ -135,13 +147,14 @@ private theorem le_mul_add_add_of_le {K₁ K₂ C VN EN EN' Va Ea Ea' Vb Eb Eb' 
         mul_nonneg pi_pos.le hb2]
     _ = K₂ * (C * (5 * π * K₁ + 1) + 3 * π) * (Ea + Eb + b ^ 2) := by ring
 
-/-- **Linear coordinates in which `J` is tamed by a constant form near a point.** Let `J`, read
-in the chart at `α`, be continuous on an open set `W` of pairs `(z, y)` of a domain point and a
-chart coordinate, and let `(z₀, y₀) ∈ W` with `y₀` in the chart target. There are linear
-coordinates `T` of the chart on a Euclidean space, in which `J(z₀, y₀)` is an orthogonal complex
-structure `J_c`, and a radius `r > 0` such that for `z` within `r` of `z₀` and `y` within `r` of
-`y₀` the pair `(z, y)` lies in `W`, `y` lies in the chart target, and `J(z, y)` written in the
-coordinates `T` is tamed with constant `1 / 2` by the constant form `⟪J_c ·, ·⟫`. -/
+/-- *Linear coordinates in which {lean}`J` is tamed by a constant form near a point.* Let {lean}`J`,
+read in the chart at {lean}`α`, be continuous on an open set {lean}`W` of pairs $`(z, y)` of a
+domain point and a chart coordinate, and let $`(z_0, y_0) \in W` with {lean}`y₀` in the chart
+target. There are linear coordinates $`T` of the chart on a Euclidean space, in which $`J(z_0, y_0)`
+is an orthogonal complex structure $`J_c`, and a radius $`r > 0` such that for $`z` within $`r` of
+{lean}`z₀` and $`y` within $`r` of {lean}`y₀` the pair $`(z, y)` lies in {lean}`W`, $`y` lies in the
+chart target, and $`J(z, y)` written in the coordinates $`T` is tamed with constant $`1 / 2` by the
+constant form $`\langle J_c \cdot, \cdot \rangle`. -/
 private theorem exists_pos_forall_half_mul_norm_sq_le_symplecticForm [I.Boundaryless] (α : M)
     {W : Set ((ℝ × ℝ) × E)} (hW : IsOpen W)
     (hJ : ContinuousOn (Floer.almostComplexInChartAt I α J) W) {z₀ : ℝ × ℝ} {y₀ : E}
@@ -165,13 +178,15 @@ private theorem exists_pos_forall_half_mul_norm_sq_le_symplecticForm [I.Boundary
   have h := hsub (mk_mem_prod hz hy)
   exact ⟨h.1.1, h.1.2.2⟩
 
-/-- **A Floer solution read in a chart and in linear coordinates.** Let `u` be `C³` and solve the
-Floer equation for `J(z, u)` on an open set `U`, and let `w ∈ ℂ` have real coordinates
-`z = equivRealProdCLM w` in `U`, with `u z` in the source of the chart `φ` at `α`. For linear
-coordinates `T` of the chart, the coordinate expression `v = T ∘ φ ∘ u ∘ equivRealProdCLM` is `C³`
-at `w`, its derivative in the direction `1` is `T ∂ₛ(φ ∘ u)(z)`, and it solves
-`∂ₜv - X(w, v) i = J(w, v) (∂ₛv - X(w, v) 1)` at `w`, for the structure and the Hamiltonian
-one-form read in the chart and written in the coordinates `T` and `w`. -/
+/-- *A Floer solution read in a chart and in linear coordinates.* Let {lean}`u` be $`C^3` and solve
+the Floer equation for $`J(z, u)` on an open set {lean}`U`, and let $`w \in \mathbb{C}` have real
+coordinates {forward_lean}`z = equivRealProdCLM w` in {lean}`U`, with $`u(z)` in the source of the
+chart $`\varphi` at {lean}`α`. For linear coordinates {lean}`T` of the chart, the coordinate
+expression {forward_lean}`v = T ∘ φ ∘ u ∘ equivRealProdCLM` is $`C^3` at {lean}`w`, its derivative
+in the direction $`1` is $`T \partial_s(\varphi \circ u)(z)`, and it solves
+$`\partial_t v - X(w, v)(i) = J(w, v)(\partial_s v - X(w, v)(1))` at {lean}`w`, for the structure
+and the Hamiltonian one-form read in the chart and written in the coordinates {lean}`T` and
+{lean}`w`. -/
 private theorem contDiffAt_and_fderiv_I_sub_eq_comp_extChartAt {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] (T : E ≃L[ℝ] V) {u : ℝ × ℝ → M} {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u U)
@@ -217,8 +232,9 @@ private theorem contDiffAt_and_fderiv_I_sub_eq_comp_extChartAt {V : Type*}
     exact congrArg T (hcfl _ hzU')
 
 omit [FiniteDimensional ℝ E] in
-/-- The pointwise comparison of the energy density `ρ` of a solution and the coordinate density
-`‖T g‖²`, from the comparison of `ρ` with `‖g‖²` and the norms of `T` and `T⁻¹`. -/
+/-- The pointwise comparison of the energy density {lean}`ρ` of a solution and the coordinate
+density $`\|T g\|^2`, from the comparison of {lean}`ρ` with $`\|g\|^2` and the norms of {lean}`T`
+and $`T^{-1}`. -/
 private theorem sq_norm_le_and_le_sq_norm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (T : E ≃L[ℝ] V) {g : E} {ρ A B A' B' : ℝ} (hρ : 0 ≤ ρ) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hA' : 0 ≤ A') (hB' : 0 ≤ B') (h₁ : ‖g‖ ^ 2 ≤ A * ρ + B) (h₂ : ρ ≤ A' * ‖g‖ ^ 2 + B') :
@@ -242,12 +258,13 @@ private theorem sq_norm_le_and_le_sq_norm {V : Type*} [NormedAddCommGroup V] [No
       _ ≤ (A' * nS ^ 2 + B') * ‖T g‖ ^ 2 + (A' * nS ^ 2 + B') := by
         nlinarith [mul_nonneg hB' (sq_nonneg ‖T g‖), mul_nonneg hA' (sq_nonneg nS)]
 
-/-- **The energy density and the chart derivative on a window.** If `J` and the Hamiltonian
-vector field of `K_s`, read in the chart at `α`, are continuous on the window
-`closedBall z₀ r × closedBall y₀ r` of chart coordinates, which lies in the chart target, and `J`
-is tamed by `ω` there, then a solution `u` at a point `z` of the window, with chart coordinate in
-the window, satisfies `‖∂ₛ(φ ∘ u)(z)‖² ≤ A e(u)(z) + B` and `e(u)(z) ≤ A' ‖∂ₛ(φ ∘ u)(z)‖² + B'`, for
-constants `A, B, A', B' ≥ 0` depending only on the window. -/
+/-- *The energy density and the chart derivative on a window.* If {lean}`J` and the Hamiltonian
+vector field of $`K_s`, read in the chart at {lean}`α`, are continuous on the window
+{lean}`closedBall z₀ r × closedBall y₀ r` of chart coordinates, which lies in the chart target, and
+{lean}`J` is tamed by {lean}`ω` there, then a solution $`u` at a point $`z` of the window, with
+chart coordinate in the window, satisfies $`\|\partial_s(\varphi \circ u)(z)\|^2 \le A e(u)(z) + B`
+and $`e(u)(z) \le A' \|\partial_s(\varphi \circ u)(z)\|^2 + B'`, for constants $`A, B, A', B' \ge 0`
+depending only on the window. -/
 private theorem IsNondegenerate.exists_forall_norm_fderiv_sq_le_and_le_closedBall
     (hω : ω.IsNondegenerate) (α : M) {z₀ : ℝ × ℝ} {y₀ : E} {r : ℝ}
     (hKα : closedBall y₀ r ⊆ (extChartAt I α).target)
@@ -281,16 +298,18 @@ private theorem IsNondegenerate.exists_forall_norm_fderiv_sq_le_and_le_closedBal
   exact ⟨A, hA, B, hB, A', hA', B', hB', fun u z hz hs hy hmd hfl ↦
     ⟨hpt (p := ()) (mem_univ _) hz hs hy hmd hfl, hrev (p := ()) (mem_univ _) hz hs hy hmd hfl⟩⟩
 
-/-- **Floer solutions in a chart, in coordinates tamed by a constant form.** Under the hypotheses
-of the neck estimates in a chart, there are a radius `r > 0`, linear coordinates `T` of the chart
-on a Euclidean space `V`, a constant symplectic form `ω₀` compatible with an orthogonal complex
-structure `J₀` on `V`, and coordinate data `J'`, `X'` on `ℂ × V`, `C²` on an open set `W'`
-containing `D' × K'` with `D'` the points `w` with `equivRealProdCLM w` within `r` of `z₀` and `K'`
-the image under `T` of the ball of radius `r` about `y₀`, such that `J'` squares to `-1` and is
-tamed by `ω₀` with constant `1 / 2` on `D' × K'`. Moreover, at every point `w` of `D'` where a
-solution `u` is defined and has chart coordinate within `r` of `y₀`, its coordinate expression
-`v = T ∘ φ ∘ u ∘ equivRealProdCLM` is `C³`, solves `∂ₜv - X'(w, v) i = J'(w, v) (∂ₛv - X'(w, v) 1)`,
-and the energy density `e(u)` and `‖∂ₛv‖²` bound each other up to constants. -/
+/-- *Floer solutions in a chart, in coordinates tamed by a constant form.* Under the hypotheses of
+the neck estimates in a chart, there are a radius $`r > 0`, linear coordinates $`T` of the chart on
+a Euclidean space $`V`, a constant symplectic form $`\omega_0` compatible with an orthogonal complex
+structure $`J_0` on $`V`, and coordinate data $`J'`, $`X'` on $`\mathbb{C} \times V`, $`C^2` on an
+open set $`W'` containing $`D' \times K'` with $`D'` the points $`w` with
+{forward_lean}`equivRealProdCLM w` within $`r` of {lean}`z₀` and $`K'` the image under $`T` of the
+ball of radius $`r` about {lean}`y₀`, such that $`J'` squares to $`-1` and is tamed by $`\omega_0`
+with constant $`1 / 2` on $`D' \times K'`. Moreover, at every point $`w` of $`D'` where a solution
+$`u` is defined and has chart coordinate within $`r` of {lean}`y₀`, its coordinate expression
+{forward_lean}`v = T ∘ φ ∘ u ∘ equivRealProdCLM` is $`C^3`, solves
+$`\partial_t v - X'(w, v)(i) = J'(w, v)(\partial_s v - X'(w, v)(1))`, and the energy density $`e(u)`
+and $`\|\partial_s v\|^2` bound each other up to constants. -/
 private theorem IsNondegenerate.exists_coordinates [I.Boundaryless] (hω : ω.IsNondegenerate) (α : M)
     {W : Set ((ℝ × ℝ) × E)} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J) W)
@@ -381,10 +400,11 @@ private theorem IsNondegenerate.exists_coordinates [I.Boundaryless] (hω : ω.Is
     rw [hdv]
     exact ⟨hvc, hdv ▸ hCR, hρ0, sq_norm_le_and_le_sq_norm T hρ0 hA hB hA' hB' h.1 h.2⟩
 
-/-- **Energy comparison on the parts of an annulus.** Let `v` be `C³` on the annulus
-`a / 2 ≤ |w - w₀| ≤ 3b / 2`, and let `ρ` be integrable and nonnegative there, with
-`‖∂ₛv‖² ≤ A₁ ρ + A₁` and `ρ ≤ A₂ ‖∂ₛv‖² + A₂`. Then over every part `r₁ ≤ |w - w₀| ≤ r₂` of the
-annulus the two energies are nonnegative and bound each other up to the area of the part. -/
+/-- *Energy comparison on the parts of an annulus.* Let {lean}`v` be $`C^3` on the annulus
+$`a / 2 \le |w - w_0| \le 3b / 2`, and let {lean}`ρ` be integrable and nonnegative there, with
+$`\|\partial_s v\|^2 \le A_1 \rho + A_1` and $`\rho \le A_2 \|\partial_s v\|^2 + A_2`. Then over
+every part $`r_1 \le |w - w_0| \le r_2` of the annulus the two energies are nonnegative and bound
+each other up to the area of the part. -/
 private theorem setIntegral_le_mul_add_setIntegral_annulus {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {v : ℂ → V} {ρ : ℂ → ℝ} {w₀ : ℂ} {a b A₁ A₂ : ℝ} (hA₁ : 0 ≤ A₁)
     (hA₂ : 0 ≤ A₂)
@@ -420,8 +440,8 @@ private theorem setIntegral_le_mul_add_setIntegral_annulus {V : Type*} [NormedAd
     setIntegral_le_mul_measureReal_add_setIntegral_of_le hK.isClosed.measurableSet
       hK.measure_lt_top.ne hA₂ hA₂ hρint hvint (fun _ _ ↦ sq_nonneg _) fun w hw ↦ h₂ w (hsub hw)⟩
 
-/-- Along a filter, quantities `f i` with `0 ≤ f i ≤ K (π (3 |b i| / 2)² + g i)` tend to `0` when
-`g i` and `b i` do. -/
+/-- Along a filter, quantities $`f(i)` with $`0 \le f i \le K (\pi (3 |b i| / 2)^2 + g i)` tend to
+$`0` when $`g(i)` and $`b(i)` do. -/
 private theorem tendsto_zero_of_le_mul_add {ι : Type*} {l : Filter ι} {f g b : ι → ℝ} {K : ℝ}
     (h0 : ∀ᶠ i in l, 0 ≤ f i) (hle : ∀ᶠ i in l, f i ≤ K * (π * (3 * |b i| / 2) ^ 2 + g i))
     (hg : Tendsto g l (𝓝 0)) (hb : Tendsto b l (𝓝 0)) : Tendsto f l (𝓝 0) := by
@@ -430,8 +450,8 @@ private theorem tendsto_zero_of_le_mul_add {ι : Type*} {l : Filter ι} {f g b :
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim h0 hle
 
 omit [FiniteDimensional ℝ E] in
-/-- Points whose images under a linear equivalence `T` are within `ε / (‖T⁻¹‖ + 1)` of each other
-are within `ε` of each other. -/
+/-- Points whose images under a linear equivalence {lean}`T` are within
+$`\varepsilon / (\|T^{-1}\| + 1)` of each other are within {lean}`ε` of each other. -/
 private theorem norm_sub_lt_of_norm_sub_lt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (T : E ≃L[ℝ] V) {x y : E} {ε : ℝ} (hε : 0 < ε)
     (h : ‖T x - T y‖ < ε / (‖(T.symm : V →L[ℝ] E)‖ + 1)) : ‖x - y‖ < ε := by
@@ -445,21 +465,22 @@ private theorem norm_sub_lt_of_norm_sub_lt {V : Type*} [NormedAddCommGroup V] [N
 
 variable [I.Boundaryless]
 
-/-- **The energy of a neck of a Floer solution in a chart is controlled by its collars.** Let `ω`
-be a nondegenerate two-form on `M`, and let the structures `J(z, x)` and the Hamiltonian vector
-fields of `K_s` and `K_t`, read in the chart at `α`, be `C²` on an open set `W` of pairs `(z, y)` of
-a domain point and a chart coordinate, with `J(z, x)` tamed by `ω` at the points of `W`. For every
-`(z₀, y₀) ∈ W` with `y₀` in the chart target there are `r > 0`, `δ > 0` and `C` with the following
-property. Let `u` be `C³` and solve the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on an
-open set `U`, which contains the annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2`, `a ≤ b`, read in the complex
-coordinate of `ℝ × ℝ`, within `r` of `z₀`. Let `u` map the annulus into the chart source, with chart
-coordinates within `r` of `y₀`, and let the energy density
-`e(u) = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})` be integrable on it. If the energies `E_a`, `E_b` of the
-collars `a / 2 ≤ |w - w₀| ≤ 3a / 2` and `b / 2 ≤ |w - w₀| ≤ 3b / 2` are less than `δ`, and
-`b² < δ`, then the energy of the neck `a ≤ |w - w₀| ≤ b` is nonnegative and at most
-`C (E_a + E_b + b²)`.
+/-- *The energy of a neck of a Floer solution in a chart is controlled by its collars.* Let
+{lean}`ω` be a nondegenerate two-form on {lean}`M`, and let the structures $`J(z, x)` and the
+Hamiltonian vector fields of $`K_s` and $`K_t`, read in the chart at {lean}`α`, be $`C^2` on an open
+set {lean}`W` of pairs $`(z, y)` of a domain point and a chart coordinate, with $`J(z, x)` tamed by
+{lean}`ω` at the points of {lean}`W`. For every $`(z_0, y_0) \in W` with {lean}`y₀` in the chart
+target there are $`r > 0`, $`\delta > 0` and $`C` with the following property. Let $`u` be $`C^3`
+and solve the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set $`U`, which
+contains the annulus $`a / 2 \le |w - w_0| \le 3b / 2`, $`a \le b`, read in the complex coordinate
+of $`\mathbb{R} \times \mathbb{R}`, within $`r` of {lean}`z₀`. Let $`u` map the annulus into the
+chart source, with chart coordinates within $`r` of {lean}`y₀`, and let the energy density
+$`e(u) = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` be integrable on it. If the
+energies $`E_a`, $`E_b` of the collars $`a / 2 \le |w - w_0| \le 3a / 2` and
+$`b / 2 \le |w - w_0| \le 3b / 2` are less than $`\delta`, and $`b^2 < \delta`, then the energy of
+the neck $`a \le |w - w_0| \le b` is nonnegative and at most $`C (E_a + E_b + b^2)`.
 
-No bound on the modulus `b / a` of the neck or on its own energy is assumed, and the statement
+No bound on the modulus $`b / a` of the neck or on its own energy is assumed, and the statement
 remains true for every smaller radius. -/
 theorem IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt
     (hω : ω.IsNondegenerate) (α : M) {W : Set ((ℝ × ℝ) × E)} (hW : IsOpen W)
@@ -539,16 +560,17 @@ theorem IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_
     hVb hEN (hneck'.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)) hEva hEvb⟩
   linarith [hEva0, hEvb0]
 
-/-- **No energy is lost in the necks of Floer solutions in a chart.** Under the hypotheses on `ω`,
-`J`, `K_s`, `K_t` and `(z₀, y₀) ∈ W` of
-`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in the
-namespace `TauCeti.SmoothTwoForm`, there is `r > 0` with the following property. Along a filter
-`l`, let `u i` be `C³` solutions of the Floer equation on open sets `U i` which contain the annuli
-`a i / 2 ≤ |w - w₀ i| ≤ 3 b i / 2`, `a i ≤ b i`, within `r` of `z₀`, and let `u i` map these annuli
-into the chart source with chart coordinates within `r` of `y₀`, with integrable energy densities.
-If the energies of the collars `a i / 2 ≤ |w - w₀ i| ≤ 3 a i / 2` and
-`b i / 2 ≤ |w - w₀ i| ≤ 3 b i / 2` tend to `0` and the outer radii `b i` tend to `0`, then the
-energies of the necks `a i ≤ |w - w₀ i| ≤ b i` tend to `0`, whatever their moduli.
+/-- *No energy is lost in the necks of Floer solutions in a chart.* Under the hypotheses on
+{lean}`ω`, {lean}`J`, $`K_s`, $`K_t` and $`(z_0, y_0) \in W` of
+{name}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in the
+namespace {name}`TauCeti.SmoothTwoForm`, there is $`r > 0` with the following property. Along a
+filter $`l`, let $`u(i)` be $`C^3` solutions of the Floer equation on open sets $`U(i)` which
+contain the annuli $`a i / 2 \le |w - w_0 i| \le 3 b i / 2`, $`a i \le b i`, within $`r` of
+{lean}`z₀`, and let $`u(i)` map these annuli into the chart source with chart coordinates within
+$`r` of {lean}`y₀`, with integrable energy densities. If the energies of the collars
+$`a i / 2 \le |w - w_0 i| \le 3 a i / 2` and $`b i / 2 \le |w - w_0 i| \le 3 b i / 2` tend to $`0`
+and the outer radii $`b(i)` tend to $`0`, then the energies of the necks
+$`a i \le |w - w_0 i| \le b i` tend to $`0`, whatever their moduli.
 
 The statement remains true for every smaller radius. -/
 theorem IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt
@@ -593,14 +615,15 @@ theorem IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt
   · exact (hneck hab hU hu hfl hAU hAK hint hEa hEb hb2).1
   · exact (hneck hab hU hu hfl hAU hAK hint hEa hEb hb2).2
 
-/-- **The middles of the necks of Floer solutions in a chart shrink to points.** Under the
-hypotheses on `ω`, `J`, `K_s`, `K_t` and `(z₀, y₀) ∈ W` of
-`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in the
-namespace `TauCeti.SmoothTwoForm`, there is `r > 0` with the following property. Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt` for this
-radius, with moreover `0 < a i`, the images of the middles `2 a i ≤ |w - w₀ i| ≤ 2 b i / 3` of the
-necks have chart coordinates at distances tending to `0`: for every `ε > 0`, eventually any two of
-their points have chart coordinates within `ε` of each other.
+/-- *The middles of the necks of Floer solutions in a chart shrink to points.* Under the hypotheses
+on {lean}`ω`, {lean}`J`, $`K_s`, $`K_t` and $`(z_0, y_0) \in W` of
+{name}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in the
+namespace {name}`TauCeti.SmoothTwoForm`, there is $`r > 0` with the following property. Under the
+hypotheses of {name}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_inChartAt` for
+this radius, with moreover $`0 < a(i)`, the images of the middles
+$`2 a i \le |w - w_0 i| \le 2 b i / 3` of the necks have chart coordinates at distances tending to
+$`0`: for every $`\varepsilon > 0`, eventually any two of their points have chart coordinates within
+$`\varepsilon` of each other.
 
 In the bubbling analysis of Gromov–Floer compactness this is the step showing that the bubble is
 attached to the limit map at the bubbling point. The statement remains true for every smaller
@@ -688,18 +711,20 @@ theorem IsNondegenerate.exists_pos_forall_eventually_norm_sub_lt_annulus_inChart
   filter_upwards [hmid] with i hmid w₁ hw₁ w₂ hw₂
   exact norm_sub_lt_of_norm_sub_lt T hε (hmid w₁ hw₁ w₂ hw₂)
 
-/-- **A neck of a Floer solution in a chart, of small energy and small scaled energy density, has
-small image.** Under the hypotheses on `ω`, `J`, `K_s`, `K_t` and `(z₀, y₀) ∈ W` of
-`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in the
-namespace `TauCeti.SmoothTwoForm`, there is `r > 0` such that for every `ε > 0` there is `δ > 0`
-with the following property. Let `u` be `C³` and solve the Floer equation on an open set `U` which
-contains the annulus `a ≤ |w - w₀| ≤ b`, `0 < a`, within `r` of `z₀`, and let `u` map the annulus
-into the chart source with chart coordinates within `r` of `y₀`, with integrable energy density
-`e(u)` there. If the energy of the annulus is less than `δ`, `b < δ`, and `|w - w₀|² e(u)(w) < δ`
-on the annulus, then any two points of the whole annulus have chart coordinates within `ε` of each
-other, whatever the modulus `b / a`.
+/-- *A neck of a Floer solution in a chart, of small energy and small scaled energy density, has
+small image.* Under the hypotheses on {lean}`ω`, {lean}`J`, $`K_s`, $`K_t` and $`(z_0, y_0) \in W`
+of {name}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt` in
+the namespace {name}`TauCeti.SmoothTwoForm`, there is $`r > 0` such that for every
+$`\varepsilon > 0` there is $`\delta > 0` with the following property. Let $`u` be $`C^3` and solve
+the Floer equation on an open set $`U` which contains the annulus $`a \le |w - w_0| \le b`,
+$`0 < a`, within $`r` of {lean}`z₀`, and let $`u` map the annulus into the chart source with chart
+coordinates within $`r` of {lean}`y₀`, with integrable energy density $`e(u)` there. If the energy
+of the annulus is less than $`\delta`, $`b < \delta`, and $`|w - w_0|^2 e(u)(w) < \delta` on the
+annulus, then any two points of the whole annulus have chart coordinates within $`\varepsilon` of
+each other, whatever the modulus $`b / a`.
 
-The radius does not depend on `ε`, and the statement remains true for every smaller radius. -/
+The radius does not depend on $`\varepsilon`, and the statement remains true for every smaller
+radius. -/
 theorem IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt
     (hω : ω.IsNondegenerate) (α : M) {W : Set ((ℝ × ℝ) × E)} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J) W)

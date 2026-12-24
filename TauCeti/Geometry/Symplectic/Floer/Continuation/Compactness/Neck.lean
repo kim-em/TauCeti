@@ -7,56 +7,63 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.CylinderAction
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Neck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation cylinder breaking off along a long continuation neck in a closed manifold
 
-Some necks of the families of Floer data used to compare pair-of-pants products carry a
-continuation homotopy: on the ends of the pair-of-pants continuation family
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation`), in the signed end coordinates `(σ, t)` of
-an end `q` the datum is the continuation homotopy `H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))`
-(`TauCeti.Floer.continuationHomotopy`) from the inner to the outer Hamiltonian of `q`, at
-`(σ - L_q, t)` for the neck position `L_q`. As the neck positions go to infinity, a solution of the
-family read from the neck position is a solution of the continuation homotopy on bands
-`σₖ ≤ s ≤ τₖ` with `σₖ → -∞` and `τₖ → ∞`.
+Some necks of the families of Floer data used to compare pair-of-pants products carry a continuation
+homotopy: on the ends of the pair-of-pants continuation family
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation")}`TauCeti.Floer.pairOfPantsContinuationPerturbation`),
+in the signed end coordinates $`(\sigma, t)` of an end $`q` the datum is the continuation homotopy
+$`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))` ({name}`TauCeti.Floer.continuationHomotopy`)
+from the inner to the outer Hamiltonian of $`q`, at $`(\sigma - L_q, t)` for the neck position
+$`L_q`. As the neck positions go to infinity, a solution of the family read from the neck position
+is a solution of the continuation homotopy on bands $`\sigma_k \le s \le \tau_k` with
+$`\sigma_k \to -\infty` and $`\tau_k \to \infty`.
 
-This file shows that such solutions break off a continuation cylinder between two orbits. Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H₀`, `H₁` be `C⁴`
-Hamiltonians of period one in time all of whose `1`-periodic orbits are nondegenerate, and let
-`J(z, x)` be almost complex structures tamed by `ω`, of period one in `t` and independent of `s`
-for `s ≤ 0` and for `s ≥ 1`. Let `uₖ` be smooth maps of period one in `t` solving the continuation
-equation `∂ₛu + J_z(u) (∂ₜu - X_{H_z}(u)) = 0` on the bands, with Floer energy at most `E₀` over the
-rectangles `[σₖ, τₖ] × [0, 1)`. A subsequence converges, locally uniformly after an injective
-immersion `e : M → F` into a finite-dimensional normed space such as a Whitney embedding, off the
-translates `Z + (0, n)` of a finite set `Z` of bubbling points, to a `C¹` continuation cylinder `v`
-from `H₀` to `H₁` on the whole cylinder off those translates, whose energy plus `#Z * δ` is at most
-`E₀`, for a threshold `δ > 0` depending only on the data. The loops `t ↦ v(s, t)` converge to a
-`1`-periodic orbit of `H₀` as `s → -∞` and to a `1`-periodic orbit of `H₁` as `s → ∞`. This is
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_continuationHomotopy`, in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+This file shows that such solutions break off a continuation cylinder between two orbits. Let
+$`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, let $`H_0`, $`H_1` be
+$`C^4` Hamiltonians of period one in time all of whose $`1`-periodic orbits are nondegenerate, and
+let $`J(z, x)` be almost complex structures tamed by $`\omega`, of period one in $`t` and
+independent of $`s` for $`s \le 0` and for $`s \ge 1`. Let $`u_k` be smooth maps of period one in
+$`t` solving the continuation equation $`\partial_s u + J_z(u) (\partial_t u - X_{H_z}(u)) = 0` on
+the bands, with Floer energy at most $`E_0` over the rectangles $`[\sigma_k, \tau_k] \times [0, 1)`.
+A subsequence converges, locally uniformly after an injective immersion $`e : M \to F` into a
+finite-dimensional normed space such as a Whitney embedding, off the translates $`Z + (0, n)` of a
+finite set $`Z` of bubbling points, to a $`C^1` continuation cylinder $`v` from $`H_0` to $`H_1` on
+the whole cylinder off those translates, whose energy plus $`\#Z \cdot \delta` is at most $`E_0`,
+for a threshold $`\delta > 0` depending only on the data. The loops $`t \mapsto v(s, t)` converge to
+a $`1`-periodic orbit of $`H_0` as $`s \to -\infty` and to a $`1`-periodic orbit of $`H_1` as
+$`s \to \infty`. This is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_continuationHomotopy)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_continuationHomotopy`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-It is the case `a = 0`, `b = 1` of the theorem for data cylindrical near the two ends,
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends`
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Neck`): the continuation homotopy of
-`C³` Hamiltonians is `C³` (`TauCeti.Floer.contMDiff_uncurry_continuationHomotopy`), of period one in
-`t` (`TauCeti.Floer.continuationHomotopy_add_one`), and equal to `H₀` for `s ≤ 0` and to `H₁` for
-`s ≥ 1` (`TauCeti.Floer.continuationHomotopy_of_nonpos`,
-`TauCeti.Floer.continuationHomotopy_of_one_le`).
-For solutions on the whole cylinder the convergence is
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`, and the orbits at the ends
-of the limit are `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.LimitOrbit`.
+It is the case $`a = 0`, $`b = 1` of the theorem for data cylindrical near the two ends,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_of_ends`
+({module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Neck`): the continuation homotopy
+of $`C^3` Hamiltonians is $`C^3` ({name}`TauCeti.Floer.contMDiff_uncurry_continuationHomotopy`), of
+period one in $`t` ({name}`TauCeti.Floer.continuationHomotopy_add_one`), and equal to $`H_0` for
+$`s \le 0` and to $`H_1` for $`s \ge 1` ({name}`TauCeti.Floer.continuationHomotopy_of_nonpos`,
+{name}`TauCeti.Floer.continuationHomotopy_of_one_le`). For solutions on the whole cylinder the
+convergence is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`, and the
+orbits at the ends of the limit are
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.LimitOrbit`.
 
 Matching the end orbits of the limit with those of the neighbouring levels, choosing the heights so
-that no energy is lost between the levels, and the bubbles at the points of `Z` are not treated
+that no energy is lost between the levels, and the bubbles at the points of $`Z` are not treated
 here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and Floer breaking.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the compatibility of the pair-of-pants product with continuation maps.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -76,28 +83,32 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {ω : SmoothTwoForm I M} {e : M → F} {H₀ H₁ : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Continuation solutions on long necks in a closed manifold break off a continuation cylinder
-between two orbits.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`,
-let `H₀` and `H₁` be `C⁴` Hamiltonians of period one in time, all of whose `1`-periodic orbits are
-nondegenerate, and let `J(z, x)` be almost complex structures on the tangent spaces of `M`, tamed by
-`ω`, `C²` in the charts of `M`, of period one in `t`, and independent of `s` for `s ≤ 0` and for
-`s ≥ 1`, whose end structures `J(0, t)` and `J(1, t)` are `C³` in the charts of `M`. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, such as a Whitney embedding. There is a threshold `δ > 0` with the following property. Let
-`σₖ → -∞` and `τₖ → ∞`, and let `uₖ : ℝ × ℝ → M` be smooth maps of period one in `t` which solve
-the Floer equation `∂ₛu + J_z(u) (∂ₜu - X_{H_z}(u)) = 0` of the continuation homotopy `H_z` from
-`H₀` to `H₁` on the bands `σₖ ≤ s ≤ τₖ`, with integrable Floer energy density over the rectangles
-`[σₖ, τₖ] × [0, 1)` and Floer energy over them at most `E₀`. Then there are a subsequence `φ`, a
-finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀` and a map `v` of period one in `t`
-such that, writing `G` for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *Continuation solutions on long necks in a closed manifold break off a continuation cylinder
+between two orbits.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, let {lean}`H₀` and {lean}`H₁` be $`C^4` Hamiltonians of period one in time, all of whose
+$`1`-periodic orbits are nondegenerate, and let $`J(z, x)` be almost complex structures on the
+tangent spaces of {lean}`M`, tamed by {lean}`ω`, $`C^2` in the charts of {lean}`M`, of period one in
+$`t`, and independent of $`s` for $`s \le 0` and for $`s \ge 1`, whose end structures $`J(0, t)` and
+$`J(1, t)` are $`C^3` in the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with
+injective differential into a finite-dimensional normed space, such as a Whitney embedding. There is
+a threshold $`\delta > 0` with the following property. Let $`\sigma_k \to -\infty` and
+$`\tau_k \to \infty`, and let $`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth maps of period
+one in $`t` which solve the Floer equation $`\partial_s u + J_z(u) (\partial_t u - X_{H_z}(u)) = 0`
+of the continuation homotopy $`H_z` from {lean}`H₀` to {lean}`H₁` on the bands
+$`\sigma_k \le s \le \tau_k`, with integrable Floer energy density over the rectangles
+$`[\sigma_k, \tau_k] \times [0, 1)` and Floer energy over them at most $`E_0`. Then there are a
+subsequence $`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0` and a map $`v` of period one in $`t` such that, writing {lean}`G` for
+the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G` and solves the Floer equation of the continuation homotopy there;
-* along `φ` the solutions converge to `v` on `G`, locally uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, and the energy of `v` over
-  the strip plus `#Z * δ` is at most `E₀`;
-* there are a `1`-periodic orbit `x₀` of `H₀` and a `1`-periodic orbit `x₁` of `H₁` such that the
-  loops `t ↦ v(s, t)` converge to `x₀` as `s → -∞` and to `x₁` as `s → ∞`, pointwise in `M` and
-  uniformly after applying `e`. -/
+* $`v` is $`C^1` on {lean}`G` and solves the Floer equation of the continuation homotopy there;
+* along $`\varphi` the solutions converge to $`v` on {lean}`G`, locally uniformly after applying
+  {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, and the
+  energy of $`v` over the strip plus $`\#Z \cdot \delta` is at most $`E_0`;
+* there are a $`1`-periodic orbit $`x_0` of {lean}`H₀` and a $`1`-periodic orbit $`x_1` of
+  {lean}`H₁` such that the loops $`t \mapsto v(s, t)` converge to $`x_0` as $`s \to -\infty` and to
+  $`x_1` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem
     exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))

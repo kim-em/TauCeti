@@ -10,105 +10,111 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Sphere.Basic
 import TauCeti.Analysis.Normed.Module.Ray
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.OutputSweep
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of a pair of pants with a cylinder along an end
 
-When a Floer cylinder is glued into an input end `q ∈ {0, 1}` of a pair of pants, or when a
+When a Floer cylinder is glued into an input end $`q \in \{0, 1\}` of a pair of pants, or when a
 sequence of pairs of pants breaks off a Floer cylinder along that end, the result is again a map
-`u` of the pair of pants `S = ℂ ∖ {0, 1}`, and it is counted in its class
-`A = D_∞ + u - D₀ - D₁` relative to caps of its asymptotic orbits
-(`TauCeti.Floer.pairOfPantsHom`). This file splits that class along the middle circle
-`s_q = L/2` of a neck in the end `q`, for any `L > 4`, into the classes of the two pieces of `u` it
-separates.
+$`u` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, and it is counted in its class
+$`A = D_{\infty} + u - D_0 - D_1` relative to caps of its asymptotic orbits
+({name}`TauCeti.Floer.pairOfPantsHom`). This file splits that class along the middle circle
+$`s_q = L/2` of a neck in the end $`q`, for any $`L > 4`, into the classes of the two pieces of $`u`
+it separates.
 
-* **The receiving half** `TauCeti.Floer.plumbedReceivingMap q L u`, the map `u` with the disc inside
-  the middle circle pushed onto that circle, is a map of the pair of pants whose loops along the end
-  `q` converge to the neck loop `t ↦ u(φ_q(L/2, t))` (`TauCeti.Floer.plumbedNeckLoop`). Its
-  seamed pair of pants is `TauCeti.Floer.plumbedReceivingHomLeft` for `q = 0` and
-  `TauCeti.Floer.plumbedReceivingHomRight` for `q = 1`.
-* **The end cylinder** is the part `s_q ≥ L/2` of the end `q` of `u`, a cylinder from the asymptotic
-  loop `γ_q` of that end to the neck loop. It traces the free homotopy of loops
-  `TauCeti.Floer.plumbedEndHomotopy`, along which cap classes of `γ_q` are lifted to cap classes of
-  the neck loop.
+* *The receiving half* {forward_lean}`TauCeti.Floer.plumbedReceivingMap q L u`, the map $`u` with
+  the disc inside the middle circle pushed onto that circle, is a map of the pair of pants whose
+  loops along the end $`q` converge to the neck loop $`t \mapsto u(\varphi_q(L/2, t))`
+  ({name}`TauCeti.Floer.plumbedNeckLoop`). Its seamed pair of pants is
+  {name}`TauCeti.Floer.plumbedReceivingHomLeft` for $`q = 0` and
+  {name}`TauCeti.Floer.plumbedReceivingHomRight` for $`q = 1`.
+* *The end cylinder* is the part $`s_q \ge L/2` of the end $`q` of $`u`, a cylinder from the
+  asymptotic loop $`\gamma_q` of that end to the neck loop. It traces the free homotopy of loops
+  {forward}`TauCeti.Floer.plumbedEndHomotopy`, along which cap classes of $`\gamma_q` are lifted to
+  cap classes of the neck loop.
 
-Gluing cap classes along the seamed pair of pants of `u` is lifting the cap class of `γ_q` along
-the end cylinder, moving it along the neck seam, and gluing it with the cap class of the other
+Gluing cap classes along the seamed pair of pants of $`u` is lifting the cap class of $`\gamma_q`
+along the end cylinder, moving it along the neck seam, and gluing it with the cap class of the other
 input along the seamed pair of pants of the receiving half
-(`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft`,
-`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight`, in the
-namespace `TauCeti.Floer`).
-Consequently the class of `u` relative to cap classes of its asymptotic loops is the class of the
-receiving half, relative to any cap class `r` of the neck loop, plus the class of the end cylinder
-relative to the cap class of `γ_q` and `r`
-(`SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left`,
-`SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right`).
-These are the class identities behind the ends of one-dimensional moduli spaces of pairs of pants
-at which a Floer cylinder breaks off along an input, and behind gluing a cylinder into an input:
-the class of the configuration is the sum of the classes of its pieces.
+({forward (full := TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft)}`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft`,
+{forward (full := TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight)}`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight`,
+in the namespace TauCeti.Floer). Consequently the class of $`u` relative to cap classes of its
+asymptotic loops is the class of the receiving half, relative to any cap class $`r` of the neck
+loop, plus the class of the end cylinder relative to the cap class of $`\gamma_q` and $`r`
+({forward (full := TauCeti.Floer.SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left)}`SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left`,
+{forward (full := TauCeti.Floer.SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right)}`SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right`).
+These are the class identities behind the ends of one-dimensional moduli spaces of pairs of pants at
+which a Floer cylinder breaks off along an input, and behind gluing a cylinder into an input: the
+class of the configuration is the sum of the classes of its pieces.
 
-Lifting cap classes along the input end `q` of `u` splits at the middle circle
-(`TauCeti.Floer.SphericalCapClass.transportAlong_eq_transportAlong_transportAlong_of_cut`): the part
-beyond the circle is the end cylinder, and the part inside it is deformed, along the rays from the
-puncture, into the input end of the receiving half, which does not change the lifted cap classes
-(`TauCeti.Floer.SphericalCapClass.transportAlong_eq_of_continuous`). The core, the output end and
-the other input end of `u` are those of the receiving half, since the radial clamp moves only
-points of the end `q` beyond the height `L/2 - 1`
-(`TauCeti.Floer.plumbedReceivingMap_eq_of_fst_positiveEndCoord_nonpos`).
+Lifting cap classes along the input end $`q` of $`u` splits at the middle circle
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong_eq_transportAlong_transportAlong_of_cut`):
+the part beyond the circle is the end cylinder, and the part inside it is deformed, along the rays
+from the puncture, into the input end of the receiving half, which does not change the lifted cap
+classes ({name}`TauCeti.Floer.SphericalCapClass.transportAlong_eq_of_continuous`). The core, the
+output end and the other input end of $`u` are those of the receiving half, since the radial clamp
+moves only points of the end $`q` beyond the height $`L/2 - 1`
+({name}`TauCeti.Floer.plumbedReceivingMap_eq_of_fst_positiveEndCoord_nonpos`).
 
-**The output end.** The same splitting holds along the circle `s_∞ = h ≤ -1` of the output end.
+*The output end.* The same splitting holds along the circle $`s_{\infty} = h \le -1` of the output
+end.
 
-* **The receiving half** `TauCeti.Floer.outputReceivingMap h u`, the map `u` with the outside of the
-  circle pushed onto it, is a map of the pair of pants whose loops along the output end converge to
-  the neck loop `t ↦ u(φ_∞(h, t))` (`TauCeti.Floer.outputNeckLoop`), with seamed pair of pants
-  `TauCeti.Floer.outputReceivingHom`.
-* **The end cylinder** is the part `s_∞ ≤ h` of the output end, a cylinder from the neck loop to the
-  asymptotic loop `γ` of the output. It traces the free homotopy of loops
-  `TauCeti.Floer.outputEndHomotopy`, along which cap classes of the neck loop are lifted to cap
-  classes of `γ`.
+* *The receiving half* {forward_lean}`TauCeti.Floer.outputReceivingMap h u`, the map $`u` with the
+  outside of the circle pushed onto it, is a map of the pair of pants whose loops along the output
+  end converge to the neck loop $`t \mapsto u(\varphi_{\infty}(h, t))`
+  ({name}`TauCeti.Floer.outputNeckLoop`), with seamed pair of pants
+  {name}`TauCeti.Floer.outputReceivingHom`.
+* *The end cylinder* is the part $`s_{\infty} \le h` of the output end, a cylinder from the neck
+  loop to the asymptotic loop $`\gamma` of the output. It traces the free homotopy of loops
+  {forward}`TauCeti.Floer.outputEndHomotopy`, along which cap classes of the neck loop are lifted to
+  cap classes of $`\gamma`.
 
-Gluing cap classes along the seamed pair of pants of `u` is gluing them along the seamed pair of
+Gluing cap classes along the seamed pair of pants of $`u` is gluing them along the seamed pair of
 pants of the receiving half and lifting the result along the end cylinder
-(`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom`), so
-the class of `u` is the class of the end cylinder, relative to any cap class `r` of the neck loop
-and the cap class of `γ`, plus the class of the receiving half relative to `r`
-(`SphericalCapClass.productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out`). This is
-the class identity behind the ends of one-dimensional moduli spaces of pairs of pants at which a
-Floer cylinder breaks off along the output, and behind gluing a cylinder into the output. Here
-lifting along the core and the output end of `u` is cut at the height of the circle in the output
-sweep (`TauCeti.Floer.pairOfPantsOutputSweep`): the part beyond the circle is the end cylinder,
-read with its height shifted, and the part inside it is deformed, along the rays from `0` beyond the
-height `2` of the sweep, into the core and output end of the receiving half.
+({forward (full := TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom)}`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom`),
+so the class of $`u` is the class of the end cylinder, relative to any cap class $`r` of the neck
+loop and the cap class of $`\gamma`, plus the class of the receiving half relative to $`r`
+({forward (full := TauCeti.Floer.SphericalCapClass.productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out)}`SphericalCapClass.productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out`).
+This is the class identity behind the ends of one-dimensional moduli spaces of pairs of pants at
+which a Floer cylinder breaks off along the output, and behind gluing a cylinder into the output.
+Here lifting along the core and the output end of $`u` is cut at the height of the circle in the
+output sweep ({name}`TauCeti.Floer.pairOfPantsOutputSweep`): the part beyond the circle is the end
+cylinder, read with its height shifted, and the part inside it is deformed, along the rays from $`0`
+beyond the height $`2` of the sweep, into the core and output end of the receiving half.
 
 ## Main definitions
 
-* `TauCeti.Floer.plumbedEndHomotopy`: the free homotopy of loops traced by the part of an input end
-  beyond the middle circle of the neck, from the asymptotic loop to the neck loop, with its loops
-  at the times in `(0, 1)` (`TauCeti.Floer.plumbedEndHomotopy_apply_of_mem_Ioo`).
-* `TauCeti.Floer.outputEndHomotopy`: the free homotopy of loops traced by the part of the output
-  end beyond the circle `s_∞ = h`, from the neck loop to the asymptotic loop, with its loops at the
-  times in `(0, 1)` (`TauCeti.Floer.outputEndHomotopy_apply_of_mem_Ioo`).
+* {forward}`TauCeti.Floer.plumbedEndHomotopy`: the free homotopy of loops traced by the part of an
+  input end beyond the middle circle of the neck, from the asymptotic loop to the neck loop, with
+  its loops at the times in $`(0, 1)`
+  ({forward}`TauCeti.Floer.plumbedEndHomotopy_apply_of_mem_Ioo`).
+* {forward}`TauCeti.Floer.outputEndHomotopy`: the free homotopy of loops traced by the part of the
+  output end beyond the circle $`s_{\infty} = h`, from the neck loop to the asymptotic loop, with
+  its loops at the times in $`(0, 1)` ({forward}`TauCeti.Floer.outputEndHomotopy_apply_of_mem_Ioo`).
 
 ## Main results
 
-* `SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft`,
-  `SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight`:
-  gluing caps along the seamed pair of pants of `u` is gluing them along the end cylinder and the
+* {forward (full := TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft)}`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft`,
+  {forward (full := TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight)}`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight`:
+  gluing caps along the seamed pair of pants of $`u` is gluing them along the end cylinder and the
   receiving half.
-* `SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left`,
-  `SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right`:
-  the class of `u` is the class of the receiving half plus the class of the end cylinder.
-* `SphericalCapClass.pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom`,
-  `SphericalCapClass.productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out`: the same
-  for a cylinder along the output end.
+* {forward (full := TauCeti.Floer.SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left)}`SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left`,
+  {forward (full := TauCeti.Floer.SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right)}`SphericalCapClass.productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right`:
+  the class of $`u` is the class of the receiving half plus the class of the end cylinder.
+* {forward (full := TauCeti.Floer.SphericalCapClass.pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom)}`SphericalCapClass.pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom`,
+  {forward (full := TauCeti.Floer.SphericalCapClass.productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out)}`SphericalCapClass.productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out`:
+  the same for a cylinder along the output end.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes of pairs of pants relative to caps of their asymptotic orbits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, the chapters on Floer homology, on the additivity of
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, the chapters on Floer homology, on the additivity of
   classes under breaking and gluing.
 -/
 
@@ -129,8 +135,9 @@ section EndCylinder
 
 variable {X : Type*} [TopologicalSpace X] {q : Puncture} {L : ℝ} {u : ℝ × ℝ → X}
 
-/-- The part of the input end `q` of `u` beyond the middle circle `s_q = L/2` of the neck, read
-backwards: its loop at `s` is the loop of `u` along the end at the height `max (-s) (L/2)`. -/
+/-- The part of the input end {lean}`q` of {lean}`u` beyond the middle circle $`s_q = L/2` of the
+neck, read backwards: its loop at $`s` is the loop of {lean}`u` along the end at the height
+{forward_lean}`max (-s) (L/2)`. -/
 private def endBeyondMap (u : ℝ × ℝ → X) (q : Puncture) (L : ℝ) (z : ℝ × ℝ) : X :=
   u (endChart q (max (-z.1) (L / 2), z.2))
 
@@ -145,7 +152,8 @@ private theorem endBeyondMap_mk_zero (u : ℝ × ℝ → X) (q : Puncture) (L s 
     endBeyondMap u q L (s, 0) = endBeyondMap u q L (s, 1) := by
   simpa [endBeyondMap] using congrArg u (endChart_add_one q (max (-s) (L / 2)) 0).symm
 
-/-- As `s → -∞`, the loops of the end cylinder converge to the asymptotic loop of the end. -/
+/-- As $`s \to -\infty`, the loops of the end cylinder converge to the asymptotic loop of the end.
+-/
 private theorem tendsto_endBeyondMap_atBot {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) (t : I) :
     Tendsto (endBeyondMap u q L) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)) := by
@@ -153,7 +161,7 @@ private theorem tendsto_endBeyondMap_atBot {y : X} {γ : Path y y}
   filter_upwards [(eventually_le_atBot (-(L / 2))).prod_inl (𝓝 (t : ℝ))] with z hz
   simp [endBeyondMap, Prod.map, max_eq_left (le_neg.2 hz)]
 
-/-- As `s → ∞`, the loops of the end cylinder are eventually the neck loop. -/
+/-- As $`s \to \infty`, the loops of the end cylinder are eventually the neck loop. -/
 private theorem tendsto_endBeyondMap_atTop (hu : ContinuousOn u thricePuncturedSphereReal)
     (hq : q ≠ inf) (hL : 0 < L) (t : I) :
     Tendsto (endBeyondMap u q L) (atTop ×ˢ 𝓝 (t : ℝ))
@@ -165,10 +173,11 @@ private theorem tendsto_endBeyondMap_atTop (hu : ContinuousOn u thricePuncturedS
   filter_upwards [(eventually_ge_atTop (-(L / 2))).prod_inl (𝓝 (t : ℝ))] with z hz
   simp [endBeyondMap, max_eq_right (neg_le.1 hz)]
 
-/-- **The end cylinder as a free homotopy of loops.** For a map `u` continuous on the pair of pants
-whose loops `t ↦ u(φ_q(s, t))` along the input end `q` converge to the loop `γ` as `s → ∞`, the
-part `s ≥ L/2` of the end, beyond the middle circle of the neck, traces a free homotopy of loops
-from `γ` to the neck loop `t ↦ u(φ_q(L/2, t))` (`TauCeti.asymptoticLoopHomotopy`). -/
+/-- *The end cylinder as a free homotopy of loops.* For a map {lean}`u` continuous on the pair of
+pants whose loops $`t \mapsto u(\varphi_q(s, t))` along the input end {lean}`q` converge to the loop
+{lean}`γ` as $`s \to \infty`, the part $`s \ge L/2` of the end, beyond the middle circle of the
+neck, traces a free homotopy of loops from {lean}`γ` to the neck loop
+$`t \mapsto u(\varphi_q(L/2, t))` ({name}`TauCeti.asymptoticLoopHomotopy`). -/
 def plumbedEndHomotopy (hu : ContinuousOn u thricePuncturedSphereReal) (hq : q ≠ inf)
     (hL : 0 < L) {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
@@ -178,8 +187,8 @@ def plumbedEndHomotopy (hu : ContinuousOn u thricePuncturedSphereReal) (hq : q �
   asymptoticLoopHomotopy (continuous_endBeyondMap hu hq hL) (endBeyondMap_mk_zero u q L)
     (tendsto_endBeyondMap_atBot hγ) (tendsto_endBeyondMap_atTop hu hq hL)
 
-/-- At a time `r ∈ (0, 1)`, the loop of the end cylinder is the loop of `u` along the end at the
-height `max (-log (r / (1 - r))) (L/2)`. -/
+/-- At a time $`r \in (0, 1)`, the loop of the end cylinder is the loop of {lean}`u` along the end
+at the height $`\max(-\log(r / (1 - r)), L/2)`. -/
 theorem plumbedEndHomotopy_apply_of_mem_Ioo (hu : ContinuousOn u thricePuncturedSphereReal)
     (hq : q ≠ inf) (hL : 0 < L) {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) {r : I}
@@ -197,29 +206,30 @@ section Deformation
 variable {X : Type*} [TopologicalSpace X] {q : Puncture} {L : ℝ} {u : ℝ × ℝ → X}
 
 omit [TopologicalSpace X] in
-/-- The receiving half of `u` is `u` composed with the receiving half of the identity, the radial
-clamp read in real coordinates. -/
+/-- The receiving half of {lean}`u` is {lean}`u` composed with the receiving half of the identity,
+the radial clamp read in real coordinates. -/
 private theorem plumbedReceivingMap_eq_apply_plumbedReceivingMap_id (z : ℝ × ℝ) :
     plumbedReceivingMap q L u z = u (plumbedReceivingMap q L id z) := by
   rw [plumbedReceivingMap_apply, plumbedReceivingMap_apply, id]
 
 omit [TopologicalSpace X] in
-/-- The receiving half of `u` at the input `q` agrees with `u` on the input loops at height `0`,
-the base point `u(1/2)` included. -/
+/-- The receiving half of {lean}`u` at the input {lean}`q` agrees with {lean}`u` on the input loops
+at height $`0`, the base point $`u(1/2)` included. -/
 private theorem plumbedReceivingMap_endChart_zero (hq : q ≠ inf) (hL : 2 ≤ L) (p : Puncture)
     (t : ℝ) : plumbedReceivingMap q L u (endChart p (0, t)) = u (endChart p (0, t)) :=
   plumbedReceivingMap_eq_of_fst_positiveEndCoord_nonpos hq hL
     (fst_positiveEndCoord_endChart_zero_nonpos q p t)
 
-/-- The receiving half of `u` at the input `q` has the input loops of `u` at height `0`. -/
+/-- The receiving half of {lean}`u` at the input {lean}`q` has the input loops of {lean}`u` at
+height $`0`. -/
 private theorem pairOfPantsInputLoop_plumbedReceivingMap_apply (hq : q ≠ inf) (hL : 2 ≤ L)
     (hu : ContinuousOn u thricePuncturedSphereReal)
     (hR : ContinuousOn (plumbedReceivingMap q L u) thricePuncturedSphereReal) ⦃p : Puncture⦄
     (hp : p ≠ inf) (t : I) : pairOfPantsInputLoop hR hp t = pairOfPantsInputLoop hu hp t := by
   simpa using plumbedReceivingMap_endChart_zero (u := u) hq hL p t
 
-/-- The receiving half of `u` at the input `q` traces the same loops as `u` along the core and the
-output end, at every time in `(0, 1)`. -/
+/-- The receiving half of {lean}`u` at the input {lean}`q` traces the same loops as {lean}`u` along
+the core and the output end, at every time in $`(0, 1)`. -/
 private theorem pairOfPantsOutputHomotopy_plumbedReceivingMap_apply (hq : q ≠ inf) (hL : 2 ≤ L)
     (hu : ContinuousOn u thricePuncturedSphereReal)
     (hR : ContinuousOn (plumbedReceivingMap q L u) thricePuncturedSphereReal) {y : X}
@@ -233,8 +243,8 @@ private theorem pairOfPantsOutputHomotopy_plumbedReceivingMap_apply (hq : q ≠ 
   exact plumbedReceivingMap_eq_of_fst_positiveEndCoord_nonpos hq hL
     (fst_positiveEndCoord_pairOfPantsOutputSweep_nonpos hq _)
 
-/-- The receiving half of `u` at the input `q` traces the same loops as `u` along the other input
-end `p`, at every time in `(0, 1)`. -/
+/-- The receiving half of {lean}`u` at the input {lean}`q` traces the same loops as {lean}`u` along
+the other input end {lean}`p`, at every time in $`(0, 1)`. -/
 private theorem pairOfPantsInputHomotopy_plumbedReceivingMap_apply (hq : q ≠ inf) (hL : 2 ≤ L)
     (hu : ContinuousOn u thricePuncturedSphereReal)
     (hR : ContinuousOn (plumbedReceivingMap q L u) thricePuncturedSphereReal) {p : Puncture}
@@ -251,16 +261,17 @@ private theorem pairOfPantsInputHomotopy_plumbedReceivingMap_apply (hq : q ≠ i
   rw [endSign_eq_one hp, one_mul]
   exact le_max_right _ _
 
-/-- The point of the end `q` at height `x` and angle `t`, moved towards the circle `s_q = L/2` of
-the neck: the point of the segment, with parameter `μ`, from the point at height `min x (L/2)` to
-the image of the point at height `x` under the radial clamp of the receiving half. Both ends of the
-segment lie on the ray from the puncture through the point at height `x`. -/
+/-- The point of the end {lean}`q` at height {lean}`x` and angle {lean}`t`, moved towards the circle
+$`s_q = L/2` of the neck: the point of the segment, with parameter {lean}`μ`, from the point at
+height {lean}`min x (L/2)` to the image of the point at height {lean}`x` under the radial clamp of
+the receiving half. Both ends of the segment lie on the ray from the puncture through the point at
+height {lean}`x`. -/
 private def neckPoint (q : Puncture) (L μ x t : ℝ) : ℝ × ℝ :=
   (1 - μ) • endChart q (min x (L / 2), t) + μ • plumbedReceivingMap q L id (endChart q (x, t))
 
-/-- About the center of the end, the point `neckPoint q L μ x t` is the combination, with the
-weights `1 - μ` and `μ`, of the point at height `min x (L/2)` and of the clamped point at height
-`x`. -/
+/-- About the center of the end, the point {lean}`neckPoint q L μ x t` is the combination, with the
+weights $`1 - \mu` and {lean}`μ`, of the point at height {lean}`min x (L/2)` and of the clamped
+point at height {lean}`x`. -/
 private theorem symm_neckPoint_sub_endCenter (q : Puncture) (L μ x t : ℝ) :
     Complex.equivRealProdCLM.symm (neckPoint q L μ x t) - q.endCenter =
       ((1 - μ : ℝ) : ℂ) * (q.cylindricalEndLift (min x (L / 2) + t * Complex.I) - q.endCenter) +
@@ -272,10 +283,10 @@ private theorem symm_neckPoint_sub_endCenter (q : Puncture) (L μ x t : ℝ) :
   push_cast
   ring
 
-/-- **The segment from the clamped point stays in the pair of pants.** Both of its ends lie on the
-ray from the center `c_q` of the end through the point at height `x ≥ 0`, at distance at most `1/2`
-from `c_q`, so every point of the segment does: it is neither `c_q` nor the other finite
-puncture. -/
+/-- *The segment from the clamped point stays in the pair of pants.* Both of its ends lie on the ray
+from the center $`c_q` of the end through the point at height $`x \ge 0`, at distance at most $`1/2`
+from $`c_q`, so every point of the segment does: it is neither $`c_q` nor the other finite puncture.
+-/
 private theorem neckPoint_mem (hq : q ≠ inf) (hL : 2 < L) {μ : ℝ} (hμ₀ : 0 ≤ μ) (hμ₁ : μ ≤ 1)
     {x : ℝ} (hx : 0 ≤ x) (t : ℝ) : neckPoint q L μ x t ∈ thricePuncturedSphereReal := by
   set a := q.endRadius (L / 2)
@@ -331,10 +342,10 @@ section Family
 
 variable {X : Type*} [TopologicalSpace X] {q : Puncture} {L : ℝ} {u : ℝ × ℝ → X}
 
-/-- The family of cylinders deforming the part of the input end `q` of `u` inside the middle
-circle of the neck, read backwards and with the part beyond the circle pushed onto it, into the
-input end of the receiving half: the member `μ` is `u` at the point `neckPoint q L μ` at the height
-`max (-s) 0`. -/
+/-- The family of cylinders deforming the part of the input end {lean}`q` of {lean}`u` inside the
+middle circle of the neck, read backwards and with the part beyond the circle pushed onto it, into
+the input end of the receiving half: the member {lean}`μ` is {lean}`u` at the point
+{lean}`neckPoint q L μ` at the height {forward_lean}`max (-s) 0`. -/
 private def neckFamily (u : ℝ × ℝ → X) (q : Puncture) (L : ℝ) (μ : I) (z : ℝ × ℝ) : X :=
   u (neckPoint q L μ (max (-z.1) 0) z.2)
 
@@ -363,8 +374,8 @@ private theorem neckFamily_mk_zero (u : ℝ × ℝ → X) (q : Puncture) (L : �
     simpa using endChart_add_one q y 0
   simp only [neckFamily, neckPoint, h]
 
-/-- As `s → -∞`, the members of the family are eventually the neck loop, locally uniformly in the
-member: beyond the middle circle both ends of the segment are the point of the circle. -/
+/-- As $`s \to -\infty`, the members of the family are eventually the neck loop, locally uniformly
+in the member: beyond the middle circle both ends of the segment are the point of the circle. -/
 private theorem tendsto_neckFamily_atBot (hu : ContinuousOn u thricePuncturedSphereReal)
     (hq : q ≠ inf) (hL : 0 < L) (μ : I) (t : I) :
     Tendsto (fun p : I × ℝ × ℝ ↦ neckFamily u q L p.1 p.2) (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 (t : ℝ)))
@@ -379,8 +390,8 @@ private theorem tendsto_neckFamily_atBot (hu : ContinuousOn u thricePuncturedSph
   simp only [Function.comp_apply, neckFamily, neckPoint, min_eq_right hx,
     plumbedReceivingMap_endChart_of_le hx, id, ← add_smul, sub_add_cancel, one_smul]
 
-/-- As `s → ∞`, the members of the family are eventually the input loop of `u` at height `0`:
-the radial clamp does not move the circle of radius `1/2`. -/
+/-- As $`s \to \infty`, the members of the family are eventually the input loop of {lean}`u` at
+height $`0`: the radial clamp does not move the circle of radius $`1/2`. -/
 private theorem tendsto_neckFamily_atTop (hu : ContinuousOn u thricePuncturedSphereReal)
     (hq : q ≠ inf) (hL : 2 ≤ L) (μ : I) (t : I) :
     Tendsto (fun p : I × ℝ × ℝ ↦ neckFamily u q L p.1 p.2) (𝓝 μ ×ˢ (atTop ×ˢ 𝓝 (t : ℝ)))
@@ -409,11 +420,11 @@ variable {X : Type} [TopologicalSpace X] {q : Puncture} {L : ℝ} {u : ℝ × �
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of X) →+ ℤ}
 
-/-- **Lifting cap classes along an input end, cut at the neck.** Lifting a cap class of the
-asymptotic loop of the input end `q` of `u` along that end is lifting it along the end cylinder
-beyond the middle circle of the neck (`TauCeti.Floer.plumbedEndHomotopy`), and then along a free
-homotopy of loops, from the neck loop to the input loop of `u` at height `0`, whose loops are those
-of the input end of the receiving half. -/
+/-- *Lifting cap classes along an input end, cut at the neck.* Lifting a cap class of the asymptotic
+loop of the input end {lean}`q` of {lean}`u` along that end is lifting it along the end cylinder
+beyond the middle circle of the neck ({name}`TauCeti.Floer.plumbedEndHomotopy`), and then along a
+free homotopy of loops, from the neck loop to the input loop of {lean}`u` at height $`0`, whose
+loops are those of the input end of the receiving half. -/
 private theorem exists_transportAlong_pairOfPantsInputHomotopy_eq
     (hu : ContinuousOn u thricePuncturedSphereReal) (hq : q ≠ inf) (hL : 4 < L) {y : X}
     {γ : Path y y} (hγ : ∀ t : I, Tendsto (u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
@@ -463,8 +474,8 @@ private theorem exists_transportAlong_pairOfPantsInputHomotopy_eq
     simp [neckFamily, neckPoint]
 
 
-/-- Two pairs of pants whose input loops at height `0`, input ends and cores with output ends trace
-the same loops, at every time in `(0, 1)`, glue cap classes alike. The base points of the input
+/-- Two pairs of pants whose input loops at height $`0`, input ends and cores with output ends trace
+the same loops, at every time in $`(0, 1)`, glue cap classes alike. The base points of the input
 loops are equal only propositionally, which is why the loops are compared value by value. -/
 private theorem transportAlong_pantsGlue_congr {z₀ z₁ y b b' : X} {δ₀ : Path z₀ z₀}
     {δ₁ : Path z₁ z₁} {γ : Path y y} {ℓ₀ ℓ₁ : Path b b} {ℓ₀' ℓ₁' : Path b' b'} (hb : b' = b)
@@ -500,11 +511,11 @@ variable {y₀ y₁ y : X} {γ₀ : Path y₀ y₀} {γ₁ : Path y₁ y₁} {γ
   (hγ₁ : ∀ t : I, Tendsto (u ∘ endChart one) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₁ t)))
   (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)))
 
-/-- **Gluing caps along a pair of pants with a cylinder along the input `0`.** For a map `u` of the
-pair of pants and the middle circle `s_0 = L/2` of a neck in its input end `0`, gluing cap classes
-`q₀` of `γ₀` and `q₁` of `γ₁` along the seamed pair of pants of `u` is lifting `q₀` along the end
-cylinder beyond the circle, moving it along the neck seam, and gluing it with `q₁` along the seamed
-pair of pants of the receiving half. -/
+/-- *Gluing caps along a pair of pants with a cylinder along the input $`0`.* For a map {lean}`u` of
+the pair of pants and the middle circle $`s_0 = L/2` of a neck in its input end $`0`, gluing cap
+classes {lean}`q₀` of {lean}`γ₀` and {lean}`q₁` of {lean}`γ₁` along the seamed pair of pants of
+{lean}`u` is lifting {lean}`q₀` along the end cylinder beyond the circle, moving it along the neck
+seam, and gluing it with {lean}`q₁` along the seamed pair of pants of the receiving half. -/
 theorem pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft
     (q₀ : SphericalCapClass ω c γ₀) (q₁ : SphericalCapClass ω c γ₁) :
     pantsGlue (pairOfPantsHom hu hγ₀ hγ₁ hγ) (transport (pairOfPantsSeam hu (by decide) hγ₀ hγ) q₀)
@@ -531,11 +542,11 @@ theorem pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomLeft
     (pairOfPantsInputHomotopy_plumbedReceivingMap_apply (by decide) (by linarith) hu hR
       (by decide) (by decide) _ _) _ _).symm
 
-/-- **The class of a pair of pants with a cylinder along the input `0` is the sum of the classes of
-its pieces.** Relative to cap classes `q₀` of `γ₀`, `q₁` of `γ₁` and `q` of `γ`, the class of the
-seamed pair of pants of `u` is the class of the receiving half, relative to a cap class `r` of the
-neck loop, `q₁` and `q`, plus the class of the end cylinder relative to `q₀` and `r`, whatever `r`
-is. -/
+/-- *The class of a pair of pants with a cylinder along the input $`0` is the sum of the classes of
+its pieces.* Relative to cap classes {lean}`q₀` of {lean}`γ₀`, {lean}`q₁` of {lean}`γ₁` and
+{lean}`q` of {lean}`γ`, the class of the seamed pair of pants of {lean}`u` is the class of the
+receiving half, relative to a cap class {lean}`r` of the neck loop, {lean}`q₁` and {lean}`q`, plus
+the class of the end cylinder relative to {lean}`q₀` and {lean}`r`, whatever {lean}`r` is. -/
 theorem productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_left
     [PathConnectedSpace X] [Nonempty (RawCap γ)]
     [Nonempty (RawCap (plumbedNeckLoop
@@ -575,11 +586,11 @@ variable {y₀ y₁ y : X} {γ₀ : Path y₀ y₀} {γ₁ : Path y₁ y₁} {γ
   (hγ₁ : ∀ t : I, Tendsto (u ∘ endChart one) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₁ t)))
   (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)))
 
-/-- **Gluing caps along a pair of pants with a cylinder along the input `1`.** For a map `u` of the
-pair of pants and the middle circle `s_1 = L/2` of a neck in its input end `1`, gluing cap classes
-`q₀` of `γ₀` and `q₁` of `γ₁` along the seamed pair of pants of `u` is lifting `q₁` along the end
-cylinder beyond the circle, moving it along the neck seam, and gluing `q₀` with it along the seamed
-pair of pants of the receiving half. -/
+/-- *Gluing caps along a pair of pants with a cylinder along the input $`1`.* For a map {lean}`u` of
+the pair of pants and the middle circle $`s_1 = L/2` of a neck in its input end $`1`, gluing cap
+classes {lean}`q₀` of {lean}`γ₀` and {lean}`q₁` of {lean}`γ₁` along the seamed pair of pants of
+{lean}`u` is lifting {lean}`q₁` along the end cylinder beyond the circle, moving it along the neck
+seam, and gluing {lean}`q₀` with it along the seamed pair of pants of the receiving half. -/
 theorem pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight
     (q₀ : SphericalCapClass ω c γ₀) (q₁ : SphericalCapClass ω c γ₁) :
     pantsGlue (pairOfPantsHom hu hγ₀ hγ₁ hγ) (transport (pairOfPantsSeam hu (by decide) hγ₀ hγ) q₀)
@@ -606,11 +617,11 @@ theorem pantsGlue_pairOfPantsHom_eq_pantsGlue_plumbedReceivingHomRight
       (by decide) (by decide) _ _)
     (fun r t hr ↦ by rw [pairOfPantsInputHomotopy_apply_of_mem_Ioo _ _ _ hr, hG r t hr]) _ _).symm
 
-/-- **The class of a pair of pants with a cylinder along the input `1` is the sum of the classes of
-its pieces.** Relative to cap classes `q₀` of `γ₀`, `q₁` of `γ₁` and `q` of `γ`, the class of the
-seamed pair of pants of `u` is the class of the receiving half, relative to `q₀`, a cap class `r`
-of the neck loop and `q`, plus the class of the end cylinder relative to `q₁` and `r`, whatever `r`
-is. -/
+/-- *The class of a pair of pants with a cylinder along the input $`1` is the sum of the classes of
+its pieces.* Relative to cap classes {lean}`q₀` of {lean}`γ₀`, {lean}`q₁` of {lean}`γ₁` and
+{lean}`q` of {lean}`γ`, the class of the seamed pair of pants of {lean}`u` is the class of the
+receiving half, relative to {lean}`q₀`, a cap class {lean}`r` of the neck loop and {lean}`q`, plus
+the class of the end cylinder relative to {lean}`q₁` and {lean}`r`, whatever {lean}`r` is. -/
 theorem productClass_pairOfPantsHom_eq_productClass_add_cylinderClass_right
     [PathConnectedSpace X] [Nonempty (RawCap γ)]
     [Nonempty (RawCap (plumbedNeckLoop
@@ -655,10 +666,10 @@ section OutputEndCylinder
 
 variable {X : Type*} [TopologicalSpace X] {h : ℝ} {u : ℝ × ℝ → X}
 
-/-- The part of the output end of `u` beyond the circle `s_∞ = h`, with its height shifted by
-`2μ`: its loop at `s` is the loop of `u` along the output end at the height `min (2μ - s) h`. The
-member `μ = 0` traces `TauCeti.Floer.outputEndHomotopy`; the member `μ = 1` is the part of the
-output sweep beyond the circle. -/
+/-- The part of the output end of {lean}`u` beyond the circle $`s_{\infty} = h`, with its height
+shifted by $`2\mu`: its loop at $`s` is the loop of {lean}`u` along the output end at the height
+$`\min (2\mu - s) h`. The member $`\mu = 0` traces {forward}`TauCeti.Floer.outputEndHomotopy`; the
+member $`\mu = 1` is the part of the output sweep beyond the circle. -/
 private def outputEndMap (u : ℝ × ℝ → X) (h : ℝ) (μ : I) (z : ℝ × ℝ) : X :=
   u (endChart inf (min (2 * μ - z.1) h, z.2))
 
@@ -672,8 +683,8 @@ private theorem outputEndMap_mk_zero (u : ℝ × ℝ → X) (h : ℝ) (μ : I) (
     outputEndMap u h μ (s, 0) = outputEndMap u h μ (s, 1) := by
   simpa [outputEndMap] using congrArg u (endChart_add_one inf (min (2 * (μ : ℝ) - s) h) 0).symm
 
-/-- As `s → -∞`, the loops of the shifted end cylinders are eventually the neck loop, locally
-uniformly in the member. -/
+/-- As $`s \to -\infty`, the loops of the shifted end cylinders are eventually the neck loop,
+locally uniformly in the member. -/
 private theorem tendsto_outputEndMap_atBot (hu : ContinuousOn u thricePuncturedSphereReal)
     (hh : h ≤ 0) (μ : I) (t : I) :
     Tendsto (fun q : I × ℝ × ℝ ↦ outputEndMap u h q.1 q.2) (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 (t : ℝ)))
@@ -686,8 +697,8 @@ private theorem tendsto_outputEndMap_atBot (hu : ContinuousOn u thricePuncturedS
   simp only [Function.comp_apply, outputEndMap,
     min_eq_right (by linarith : h ≤ 2 * (q.1 : ℝ) - q.2.1)]
 
-/-- As `s → ∞`, the loops of the shifted end cylinders converge to the asymptotic loop of the
-output end, locally uniformly in the member: their heights are at most `2 - s`. -/
+/-- As $`s \to \infty`, the loops of the shifted end cylinders converge to the asymptotic loop of
+the output end, locally uniformly in the member: their heights are at most $`2 - s`. -/
 private theorem tendsto_outputEndMap_atTop {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) (μ : I) (t : I) :
     Tendsto (fun q : I × ℝ × ℝ ↦ outputEndMap u h q.1 q.2) (𝓝 μ ×ˢ (atTop ×ˢ 𝓝 (t : ℝ)))
@@ -703,11 +714,12 @@ private theorem tendsto_outputEndMap_atTop {y : X} {γ : Path y y}
     exact (min_le_left _ _).trans (by linarith)
   exact (hγ t).comp (hs.prodMk (tendsto_snd.comp tendsto_snd))
 
-/-- **The end cylinder along the output end as a free homotopy of loops.** For a map `u`
-continuous on the pair of pants whose loops `t ↦ u(φ_∞(s, t))` along the output end converge to the
-loop `γ` as `s → -∞`, jointly with the angular coordinate, the part `s ≤ h` of the output end,
-beyond the circle `s_∞ = h ≤ 0`, traces a free homotopy of loops from the neck loop
-`t ↦ u(φ_∞(h, t))` (`TauCeti.Floer.outputNeckLoop`) to `γ` (`TauCeti.asymptoticLoopHomotopy`). -/
+/-- *The end cylinder along the output end as a free homotopy of loops.* For a map {lean}`u`
+continuous on the pair of pants whose loops $`t \mapsto u(\varphi_{\infty}(s, t))` along the output
+end converge to the loop {lean}`γ` as $`s \to -\infty`, jointly with the angular coordinate, the
+part $`s \le h` of the output end, beyond the circle $`s_{\infty} = h \le 0`, traces a free homotopy
+of loops from the neck loop $`t \mapsto u(\varphi_{\infty}(h, t))`
+({name}`TauCeti.Floer.outputNeckLoop`) to {lean}`γ` ({name}`TauCeti.asymptoticLoopHomotopy`). -/
 def outputEndHomotopy (hu : ContinuousOn u thricePuncturedSphereReal) (hh : h ≤ 0) {y : X}
     {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
@@ -717,8 +729,8 @@ def outputEndHomotopy (hu : ContinuousOn u thricePuncturedSphereReal) (hh : h �
     (fun t ↦ (tendsto_outputEndMap_atBot hu hh 0 t).comp (tendsto_prodMk_right_nhds 0))
     (fun t ↦ (tendsto_outputEndMap_atTop hγ 0 t).comp (tendsto_prodMk_right_nhds 0))
 
-/-- At a time `r ∈ (0, 1)`, the loop of the end cylinder along the output end is the loop of `u`
-along the output end at the height `min (-log (r / (1 - r))) h`. -/
+/-- At a time $`r \in (0, 1)`, the loop of the end cylinder along the output end is the loop of
+{lean}`u` along the output end at the height $`\min(-\log(r / (1 - r)), h)`. -/
 theorem outputEndHomotopy_apply_of_mem_Ioo (hu : ContinuousOn u thricePuncturedSphereReal)
     (hh : h ≤ 0) {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) {r : I}
@@ -735,19 +747,19 @@ section OutputDeformation
 variable {X : Type*} [TopologicalSpace X] {h : ℝ} {u : ℝ × ℝ → X}
 
 omit [TopologicalSpace X] in
-/-- The receiving half of `u` at the circle `s_∞ = h ≤ -1` is `u` along the output sweep up to
-the height `2`. -/
+/-- The receiving half of {lean}`u` at the circle $`s_{\infty} = h \le -1` is {lean}`u` along the
+output sweep up to the height $`2`. -/
 private theorem outputReceivingMap_pairOfPantsOutputSweep (hh : h ≤ -1) {s : ℝ} (hs : s ≤ 2)
     (t : ℝ) :
     outputReceivingMap h u (pairOfPantsOutputSweep (s, t)) = u (pairOfPantsOutputSweep (s, t)) :=
   outputReceivingMap_eq_of_le ((norm_symm_pairOfPantsOutputSweep_le hs t).trans
     (two_le_endRadius_inf (by linarith)))
 
-/-- The point of the output sweep at the height `σ`, moved towards the circle `s_∞ = h`: the point
-with parameter `μ` of the segment from the point of the sweep at the height `min σ (2 - h)` to the
-image of the point at the height `σ` under the radial clamp of the receiving half. Up to the height
-`2` both ends of the segment are the point of the sweep; beyond it both lie on the ray from `0`
-through it. -/
+/-- The point of the output sweep at the height $`\sigma`, moved towards the circle
+$`s_{\infty} = h`: the point with parameter {lean}`μ` of the segment from the point of the sweep at
+the height $`\min \sigma (2 - h)` to the image of the point at the height $`\sigma` under the radial
+clamp of the receiving half. Up to the height $`2` both ends of the segment are the point of the
+sweep; beyond it both lie on the ray from $`0` through it. -/
 private def outputNeckPoint (h μ : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   (1 - μ) • pairOfPantsOutputSweep (min z.1 (2 - h), z.2) +
     μ • outputReceivingMap h id (pairOfPantsOutputSweep z)
@@ -774,10 +786,10 @@ private theorem outputNeckPoint_mk_zero (h μ s : ℝ) :
     simpa using pairOfPantsOutputSweep_apply_add_one x 0
   simp only [outputNeckPoint, hp]
 
-/-- Beyond the height `2` of the output sweep, the segment of `TauCeti.Floer.outputNeckPoint` lies
-on the ray from `0` through the point `v` of the output end at the height `2 - σ`, at distance at
-least `2` from `0`: its ends are the positive multiples of `v` at the radii of the circle at the
-height `max (2 - σ) h ≤ 0` and of the clamped point, both at least `2`. -/
+/-- Beyond the height $`2` of the output sweep, the segment of {name}`TauCeti.Floer.outputNeckPoint`
+lies on the ray from $`0` through the point $`v` of the output end at the height $`2 - \sigma`, at
+distance at least $`2` from $`0`: its ends are the positive multiples of $`v` at the radii of the
+circle at the height $`\max (2 - \sigma) h \le 0` and of the clamped point, both at least $`2`. -/
 private theorem two_le_norm_symm_outputNeckPoint (hh : h ≤ -1) {μ : ℝ} (hμ₀ : 0 ≤ μ)
     (hμ₁ : μ ≤ 1) {s : ℝ} (hs : 2 < s) (t : ℝ) :
     2 ≤ ‖Complex.equivRealProdCLM.symm (outputNeckPoint h μ (s, t))‖ := by
@@ -845,8 +857,9 @@ private theorem continuous_outputNeckPoint (hh : h ≤ -1) :
   exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul hA).add
     ((continuous_subtypeVal.comp continuous_fst).smul hB)
 
-/-- As `s → -∞`, the members of the family `u ∘ outputNeckPoint` are eventually the output sweep
-of `u`, whose loops converge to the collared concatenation of the input loops of `u`. -/
+/-- As $`s \to -\infty`, the members of the family {lean}`fun μ ↦ u ∘ outputNeckPoint h μ` are
+eventually the output sweep of {lean}`u`, whose loops converge to the collared concatenation of the
+input loops of {lean}`u`. -/
 private theorem tendsto_outputNeckPoint_atBot (hu : ContinuousOn u thricePuncturedSphereReal)
     (hh : h ≤ -1) (μ : I) (t : I) :
     Tendsto (fun q : I × ℝ × ℝ ↦ u (outputNeckPoint h q.1 q.2)) (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 (t : ℝ)))
@@ -857,7 +870,8 @@ private theorem tendsto_outputNeckPoint_atBot (hu : ContinuousOn u thricePunctur
     with q hq
   rw [Function.comp_apply, Function.comp_apply, outputNeckPoint_of_le_two hh _ hq]
 
-/-- As `s → ∞`, the members of the family `u ∘ outputNeckPoint` are eventually the neck loop. -/
+/-- As $`s \to \infty`, the members of the family {lean}`fun μ ↦ u ∘ outputNeckPoint h μ` are
+eventually the neck loop. -/
 private theorem tendsto_outputNeckPoint_atTop (hu : ContinuousOn u thricePuncturedSphereReal)
     (hh : h ≤ -1) (μ : I) (t : I) :
     Tendsto (fun q : I × ℝ × ℝ ↦ u (outputNeckPoint h q.1 q.2)) (𝓝 μ ×ˢ (atTop ×ˢ 𝓝 (t : ℝ)))
@@ -881,11 +895,11 @@ variable {X : Type} [TopologicalSpace X] {h : ℝ} {u : ℝ × ℝ → X}
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of X) →+ ℤ}
 
-/-- **Lifting cap classes along the end cylinder of the output end, with its height shifted.**
-Lifting cap classes of the neck loop along `TauCeti.Floer.outputEndHomotopy` is lifting them along
-the free homotopy traced by the same cylinder with its height shifted by `2`, whose loop at the
-height `σ` is the loop of `u` at the height `min (2 - σ) h` of the output end: the part of the
-output sweep beyond the circle `s_∞ = h`. -/
+/-- *Lifting cap classes along the end cylinder of the output end, with its height shifted.* Lifting
+cap classes of the neck loop along {name}`TauCeti.Floer.outputEndHomotopy` is lifting them along the
+free homotopy traced by the same cylinder with its height shifted by $`2`, whose loop at the height
+$`\sigma` is the loop of {lean}`u` at the height $`\min (2 - \sigma) h` of the output end: the part
+of the output sweep beyond the circle $`s_{\infty} = h`. -/
 private theorem exists_transportAlong_outputEndHomotopy_eq
     (hu : ContinuousOn u thricePuncturedSphereReal) (hh : h ≤ 0) {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
@@ -912,11 +926,11 @@ private theorem exists_transportAlong_outputEndHomotopy_eq
   refine ⟨Ψ 1, fun r t hr ↦ ?_, fun κ ↦ transportAlong_eq_of_continuous Ψ hΨ κ⟩
   exact (asymptoticLoopHomotopy_apply_of_mem_Ioo _ _ _ _ hr t).trans (by simp [outputEndMap])
 
-/-- **Lifting cap classes along the core and the output end, cut at the circle `s_∞ = h`.**
-Lifting a cap class of the collared concatenation of the input loops of `u` along the core and the
-output end of `u` is lifting it along a free homotopy of loops, to the neck loop, whose loops are
-those of the core and output end of the receiving half, and then along the end cylinder
-(`TauCeti.Floer.outputEndHomotopy`). -/
+/-- *Lifting cap classes along the core and the output end, cut at the circle $`s_{\infty} = h`.*
+Lifting a cap class of the collared concatenation of the input loops of {lean}`u` along the core and
+the output end of {lean}`u` is lifting it along a free homotopy of loops, to the neck loop, whose
+loops are those of the core and output end of the receiving half, and then along the end cylinder
+({name}`TauCeti.Floer.outputEndHomotopy`). -/
 private theorem exists_transportAlong_pairOfPantsOutputHomotopy_eq
     (hu : ContinuousOn u thricePuncturedSphereReal) (hh : h ≤ -1) {y : X} {γ : Path y y}
     (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
@@ -983,11 +997,11 @@ variable {y₀ y₁ y : X} {γ₀ : Path y₀ y₀} {γ₁ : Path y₁ y₁} {γ
   (hγ : ∀ t : I, Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)))
 include hh hu
 
-/-- **Gluing caps along a pair of pants with a cylinder along the output end.** For a map `u` of
-the pair of pants and the circle `s_∞ = h ≤ -1` of its output end, gluing cap classes `q₀` of `γ₀`
-and `q₁` of `γ₁` along the seamed pair of pants of `u` is gluing them along the seamed pair of
-pants of the receiving half, into a cap class of the neck loop, and lifting the result along the
-end cylinder to a cap class of `γ`. -/
+/-- *Gluing caps along a pair of pants with a cylinder along the output end.* For a map {lean}`u` of
+the pair of pants and the circle $`s_{\infty} = h \le -1` of its output end, gluing cap classes
+{lean}`q₀` of {lean}`γ₀` and {lean}`q₁` of {lean}`γ₁` along the seamed pair of pants of {lean}`u` is
+gluing them along the seamed pair of pants of the receiving half, into a cap class of the neck loop,
+and lifting the result along the end cylinder to a cap class of {lean}`γ`. -/
 theorem pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom
     (q₀ : SphericalCapClass ω c γ₀) (q₁ : SphericalCapClass ω c γ₁) :
     pantsGlue (pairOfPantsHom hu hγ₀ hγ₁ hγ) (transport (pairOfPantsSeam hu (by decide) hγ₀ hγ) q₀)
@@ -1019,11 +1033,11 @@ theorem pantsGlue_pairOfPantsHom_eq_transportAlong_pantsGlue_outputReceivingHom
     (fun r t hr ↦ by rw [pairOfPantsOutputHomotopy_apply_of_mem_Ioo _ _ hr, hG r t hr])
     (hF zero (by decide) hγ₀) (hF one (by decide) hγ₁) q₀ q₁).symm
 
-/-- **The class of a pair of pants with a cylinder along the output end is the sum of the classes
-of its pieces.** Relative to cap classes `q₀` of `γ₀`, `q₁` of `γ₁` and `q` of `γ`, the class of
-the seamed pair of pants of `u` is the class of the end cylinder relative to a cap class `r` of the
-neck loop and `q`, plus the class of the receiving half relative to `q₀`, `q₁` and `r`, whatever
-`r` is. -/
+/-- *The class of a pair of pants with a cylinder along the output end is the sum of the classes of
+its pieces.* Relative to cap classes {lean}`q₀` of {lean}`γ₀`, {lean}`q₁` of {lean}`γ₁` and
+{lean}`q` of {lean}`γ`, the class of the seamed pair of pants of {lean}`u` is the class of the end
+cylinder relative to a cap class {lean}`r` of the neck loop and {lean}`q`, plus the class of the
+receiving half relative to {lean}`q₀`, {lean}`q₁` and {lean}`r`, whatever {lean}`r` is. -/
 theorem productClass_pairOfPantsHom_eq_cylinderClass_add_productClass_out
     [PathConnectedSpace X] [Nonempty (RawCap γ)]
     [Nonempty (RawCap (outputNeckLoop hu (by linarith : h ≤ 0)))]

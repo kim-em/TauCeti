@@ -13,62 +13,69 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Associativity
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of the associativity family converge to a broken configuration
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
 `x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-input ends at the moving punctures `c τ i = associativityCenter f τ i`, of scales
-`a τ i = associativityScale f τ i`, for the plumbing factor `f = e^{-2πL} / 4`, and output end at
-`∞`. Let `uₖ` be smooth solutions of the family in a closed manifold `M`, for a fixed neck length
-`L > 4`, parameters `τₖ` in a compact window `C` and structures `J_{τₖ}` which are cylindrical on
-the ends with end structures independent of the parameter, of bounded topological energy, whose
-loops along each input end `i` all converge to the same one-periodic orbit `x_i` of `H_i` and along
-the output end to the same one-periodic orbit `x_∞` of `Hout`. This file assembles the multi-level
-breaking limit of such solutions (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_strictMono_levels_and_tendsto_associativityPerturbation`). Along one
-subsequence:
+`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, $`\tau \in \mathbb{R}`, on spheres
+with three input ends at the moving punctures
+$`c(\tau, i) = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a(\tau, i) = \operatorname{associativityScale}(f, \tau, i)`, for the plumbing factor
+`f = e^{-2πL} / 4`, and output end at $`\infty`. Let $`u_k` be smooth solutions of the family in a
+closed manifold $`M`, for a fixed neck length $`L > 4`, parameters $`\tau_k` in a compact window
+$`C` and structures $`J_{\tau_k}` which are cylindrical on the ends with end structures independent
+of the parameter, of bounded topological energy, whose loops along each input end $`i` all converge
+to the same one-periodic orbit $`x_i` of $`H_i` and along the output end to the same one-periodic
+orbit $`x_{\infty}` of `Hout`. This file assembles the multi-level breaking limit of such solutions
+(in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_associativityPerturbation)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_associativityPerturbation`).
+Along one subsequence:
 
-* the parameters converge to some `τ₀ ∈ C`, and the solutions converge, off a finite set `Z` of
-  bubbling points of the plane minus the punctures of `τ₀`, to a `C¹` solution `v` of the Floer
-  equation of `K_{τ₀}` and `J_{τ₀}`, whose loops converge along each end to an orbit
-  (`exists_pos_forall_mem_periodicSolutions_tendstoUniformly_atTop_subseq_associativityPerturbation`
-  in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`);
+* the parameters converge to some $`\tau_0 \in C`, and the solutions converge, off a finite set $`Z`
+  of bubbling points of the plane minus the punctures of $`\tau_0`, to a $`C^1` solution $`v` of the
+  Floer equation of $`K_{\tau_0}` and $`J_{\tau_0}`, whose loops converge along each end to an orbit
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mem_periodicSolutions_tendstoUniformly_atTop_subseq_associativityPerturbation)}`exists_pos_forall_mem_periodicSolutions_tendstoUniformly_atTop_subseq_associativityPerturbation`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Associativity.LimitOrbit`);
 * along each of the four ends the solutions break into a chain of Floer cylinders of the end data,
-  from an orbit `γ 0` to the common end orbit of the solutions, sphere bubbles being allowed at the
-  bubbling points of the levels
-  (`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`);
-* each chain starts at the end orbit of `v`: the loops of `v` along the end converge to `γ 0`.
+  from an orbit $`\gamma 0` to the common end orbit of the solutions, sphere bubbles being allowed
+  at the bubbling points of the levels
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`);
+* each chain starts at the end orbit of $`v`: the loops of $`v` along the end converge to
+  $`\gamma 0`.
 
-The input end `i` is read through its end lift `z ↦ c τ i + a τ i φ₀(z)`, and the output end
-through `(s, t) ↦ φ_∞(-s, -t)`, in which `s → ∞` along the end; there the end data are the reversed
-Hamiltonian `-Hout(-t)` and the structures `J_∞(-t)`, and the orbit `x_∞` is read as
-`t ↦ x_∞(-t)`.
+The input end $`i` is read through its end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)`, and
+the output end through $`(s, t) \mapsto \varphi_{\infty}(-s, -t)`, in which $`s \to \infty` along
+the end; there the end data are the reversed Hamiltonian `-Hout(-t)` and the structures
+$`J_{\infty}(-t)`, and the orbit $`x_{\infty}` is read as $`t \mapsto x_{\infty}(-t)`.
 
 The chain theorem says that its first orbit is the end orbit of every limit of the solutions along
-the end. On the output end, `v` is such a limit, since the solutions converge to `v` pointwise off
-`Z` and the punctures of `τ₀`, and the end leaves the finite set `Z`. On an input end the end lift
-moves with the parameter: the points `c τₖ i + a τₖ i φ₀(s)` converge to `c τ₀ i + a τ₀ i φ₀(s)`,
-which for large `s` lies off `Z` and the punctures of `τ₀`, so the locally uniform convergence
-there and the continuity of `v` give the limit at these points.
+the end. On the output end, $`v` is such a limit, since the solutions converge to $`v` pointwise off
+$`Z` and the punctures of $`\tau_0`, and the end leaves the finite set $`Z`. On an input end the end
+lift moves with the parameter: the points $`c \tau_k i + a \tau_k i \varphi_0(s)` converge to
+$`c \tau_0 i + a \tau_0 i \varphi_0(s)`, which for large $`s` lies off $`Z` and the punctures of
+$`\tau_0`, so the locally uniform convergence there and the continuity of $`v` give the limit at
+these points.
 
-Nondegeneracy is assumed for the orbits of every `H_i` and of `Hout`, which the whole-end
+Nondegeneracy is assumed for the orbits of every $`H_i` and of `Hout`, which the whole-end
 convergence of the limit uses, and for those of `-Hout(-t)`, which the chain along the output end
 uses. The end structures are not assumed separately: their regularity, tameness and periodicity
 follow from those of the family along one circle of each end. The bubble trees at the bubbling
 points, the energy carried by the necks between the limit and its levels, and the long-neck ends
-`L → ∞` of the family are not treated here.
+$`L \to \infty` of the family are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -90,13 +97,14 @@ variable {E E' M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   {Hout G G' : ℝ → M → ℝ} {L : ℝ} {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- The end structures `J_i(t)` and `J_∞(t)` of a family `J_τ` of structures over a window `C` of
-parameters of the associativity family, equal beyond `T₀` to `J_i(t)` on the end lift
-`z ↦ c τ i + a τ i φ₀(z)` of every input end `i` and to `J_∞(t)` on the output end read through
-`(s, t) ↦ φ_∞(-s, t)`, are those of `J_{τ₁}`, for any `τ₁ ∈ C`, along one circle of each end. The
-circles far out on the output end are assumed to avoid the punctures of `τ₁`. So the end structures
-are `C³` in the charts of `M` when the family is `C³` jointly in `(τ, z)` near the parameters and
-the points off the punctures, they are tamed by `ω` when the family is off the punctures, and they
+/-- The end structures $`J_i(t)` and $`J_{\infty}(t)` of a family $`J_{\tau}` of structures over a
+window {lean}`C` of parameters of the associativity family, equal beyond {lean}`T₀` to $`J_i(t)` on
+the end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)` of every input end $`i` and to
+$`J_{\infty}(t)` on the output end read through $`(s, t) \mapsto \varphi_{\infty}(-s, t)`, are those
+of $`J_{\tau_1}`, for any $`\tau_1 \in C`, along one circle of each end. The circles far out on the
+output end are assumed to avoid the punctures of {lean}`τ₁`. So the end structures are $`C^3` in the
+charts of {lean}`M` when the family is $`C^3` jointly in $`(\tau, z)` near the parameters and the
+points off the punctures, they are tamed by {lean}`ω` when the family is off the punctures, and they
 have period one. -/
 private theorem contDiffOn_and_tames_and_periodic_associativity (hω : ω.IsNondegenerate)
     (hL : 0 ≤ L) {J : ℝ → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -162,16 +170,18 @@ private theorem contDiffOn_and_tames_and_periodic_associativity (hω : ω.IsNond
   exact ⟨fun i ↦ (hin i).1, fun i ↦ (hin i).2.1, fun i ↦ (hin i).2.2, hout⟩
 
 omit [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- **The energy of a member of the associativity family with converging end loops.** Let `u` be a
-`C¹` solution of the Floer equation of `K_τ`, `L > 4`, off the punctures of `τ`, for structures
-tamed by `ω`, with `|H_i| ≤ B_i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and `|G'| ≤ BG'`, whose loops
-converge pointwise along each input end `i` to a loop `x_i` and along the output end to a loop
-`x_∞`, whose symplectic area density is integrable, and whose topological energy
-`∫ u^*ω + ∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, x_∞(t)) dt` is at most `A`. Then its Floer energy
-is at most `A + ∑ i, B i + Bout + 2 (BG + BG')`, which is nonnegative, and its ends converge at
-`t = 0`, after applying a continuous `e`, in the form of the chain theorem
-`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`: to `x_i(0)` along
-the end lift of the input end `i`, and to `x_∞(0)` along `s ↦ φ_∞(-s, 0)`. -/
+/-- *The energy of a member of the associativity family with converging end loops.* Let {lean}`u` be
+a $`C^1` solution of the Floer equation of $`K_{\tau}`, $`L > 4`, off the punctures of {lean}`τ`,
+for structures tamed by {lean}`ω`, with $`|H_i| \le B_i`, `|Hout| ≤ Bout`, `|G| ≤ BG` and
+`|G'| ≤ BG'`, whose loops converge pointwise along each input end $`i` to a loop $`x_i` and along
+the output end to a loop $`x_{\infty}`, whose symplectic area density is integrable, and whose
+topological energy `∫ u^*ω + ∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, x_∞(t)) dt` is at most
+{lean}`A`. Then its Floer energy is at most `A + ∑ i, B i + Bout + 2 (BG + BG')`, which is
+nonnegative, and its ends converge at $`t = 0`, after applying a continuous {lean}`e`, in the form
+of the chain theorem
+{name}`exists_pos_forall_exists_strictMono_forall_levels_associativityPerturbation`: to $`x_i(0)`
+along the end lift of the input end $`i`, and to $`x_{\infty}(0)` along
+$`s \mapsto \varphi_{\infty}(-s, 0)`. -/
 private theorem zero_le_and_lintegral_le_and_tendsto_associativity (hω : ω.IsNondegenerate)
     (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -247,13 +257,14 @@ private theorem zero_le_and_lintegral_le_and_tendsto_associativity (hω : ω.IsN
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [IsManifold I (⊤ : ℕ∞) M]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- **The ends of the solutions at moving end lifts converge to the limit.** Let parameters `τₙ`
-converge to `τ₀`, and let maps `uₙ` converge to `v`, locally uniformly after applying `e`, on the
-plane minus the punctures of `τ₀` and a finite set `Z` of points off those punctures, with `v`
-continuous there. Then for every large `s` the points `uₙ(c τₙ i + a τₙ i φ₀(s))` of the input end
-`i` at the parameters `τₙ` converge, after applying `e`, to the point `v(c τ₀ i + a τ₀ i φ₀(s))` of
-the input end `i` at `τ₀`: those points of the end at `τ₀` lie off the punctures and off `Z`, and
-the points at `τₙ` converge to them. -/
+/-- *The ends of the solutions at moving end lifts converge to the limit.* Let parameters $`\tau_n`
+converge to {lean}`τ₀`, and let maps $`u_n` converge to {lean}`v`, locally uniformly after applying
+{lean}`e`, on the plane minus the punctures of {lean}`τ₀` and a finite set {lean}`Z` of points off
+those punctures, with {lean}`v` continuous there. Then for every large $`s` the points
+$`u_n(c \tau_n i + a \tau_n i \varphi_0(s))` of the input end {lean}`i` at the parameters $`\tau_n`
+converge, after applying {lean}`e`, to the point $`v(c \tau_0 i + a \tau_0 i \varphi_0(s))` of the
+input end {lean}`i` at {lean}`τ₀`: those points of the end at {lean}`τ₀` lie off the punctures and
+off {lean}`Z`, and the points at $`\tau_n` converge to them. -/
 private theorem eventually_tendsto_realChart_associativity (hL : 0 ≤ L) (he : Continuous e)
     {τ : ℕ → ℝ} {τ₀ : ℝ} (hτ : Tendsto τ atTop (𝓝 τ₀)) {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M}
     {Z : Finset (ℝ × ℝ)}
@@ -310,15 +321,17 @@ private theorem eventually_tendsto_realChart_associativity (hL : 0 ≤ L) (he : 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- **The chain along an input end starts at the end orbit of the limit.** Let parameters `τₙ`
-converge to `τ₀`, and let maps `uₙ` converge to `v`, locally uniformly after applying `e`, off the
-punctures of `τ₀` and a finite set `Z` of points off those punctures, with `v` continuous there.
-Let the loops `t ↦ v(c τ₀ i + a τ₀ i φ₀(s + i t))` converge to some one-periodic orbit of `H_i`,
-pointwise in `M` and uniformly after applying `e`. Let `γ₀` be equal to every one-periodic orbit of
-`H_i` that is the end orbit of a limit `g` of the `uₙ` at the points `c τₙ i + a τₙ i φ₀(s)` of the
-input end `i` at the parameters `τₙ`, measured through `e`, as the first orbit of the chain of
-levels along the input end `i` is. Then the loops of `v` along the input end `i` at `τ₀` converge
-to `γ₀`. -/
+/-- *The chain along an input end starts at the end orbit of the limit.* Let parameters $`\tau_n`
+converge to {lean}`τ₀`, and let maps $`u_n` converge to {lean}`v`, locally uniformly after applying
+{lean}`e`, off the punctures of {lean}`τ₀` and a finite set {lean}`Z` of points off those punctures,
+with {lean}`v` continuous there. Let the loops
+$`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(s + i t))` converge to some one-periodic orbit of
+$`H_i`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. Let {lean}`γ₀` be equal to
+every one-periodic orbit of $`H_i` that is the end orbit of a limit $`g` of the $`u_n` at the points
+$`c \tau_n i + a \tau_n i \varphi_0(s)` of the input end {lean}`i` at the parameters $`\tau_n`,
+measured through {lean}`e`, as the first orbit of the chain of levels along the input end {lean}`i`
+is. Then the loops of {lean}`v` along the input end {lean}`i` at {lean}`τ₀` converge to {lean}`γ₀`.
+-/
 private theorem tendstoUniformly_and_tendsto_realChart_of_forall_eq (hL : 0 ≤ L)
     (he : Continuous e) {τ : ℕ → ℝ} {τ₀ : ℝ} (hτ : Tendsto τ atTop (𝓝 τ₀))
     {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {Z : Finset (ℝ × ℝ)}
@@ -364,14 +377,15 @@ private theorem tendstoUniformly_and_tendsto_realChart_of_forall_eq (hL : 0 ≤ 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] in
-/-- **The chain along the output end starts at the end orbit of the limit, run backwards.** Let
-maps `uₙ` converge to `v` pointwise off the punctures of `τ₀` and a finite set `Z`, and let the
-points `φ_∞(-s, t)` far out on the output end lie off the punctures of `τ₀`. Let the loops
-`t ↦ v(φ_∞(-s, t))` converge to some one-periodic orbit `y` of `Hout`, pointwise in `M` and
-uniformly after applying `e`. Let `γ₀` be equal to every one-periodic orbit of `-Hout(-t)` that
-is the end orbit of a limit `g` of the `uₙ` at the points `φ_∞(-s, 0)`, measured through `e`, as
-the first orbit of the chain of levels along the output end is. Then the loops
-`t ↦ v(φ_∞(-s, -t))` converge to `γ₀`, which is `t ↦ y(-t)`. -/
+/-- *The chain along the output end starts at the end orbit of the limit, run backwards.* Let maps
+$`u_n` converge to {lean}`v` pointwise off the punctures of {lean}`τ₀` and a finite set {lean}`Z`,
+and let the points $`\varphi_{\infty}(-s, t)` far out on the output end lie off the punctures of
+{lean}`τ₀`. Let the loops $`t \mapsto v(\varphi_{\infty}(-s, t))` converge to some one-periodic
+orbit $`y` of {lean}`Hout`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. Let
+{lean}`γ₀` be equal to every one-periodic orbit of `-Hout(-t)` that is the end orbit of a limit $`g`
+of the $`u_n` at the points $`\varphi_{\infty}(-s, 0)`, measured through {lean}`e`, as the first
+orbit of the chain of levels along the output end is. Then the loops
+$`t \mapsto v(\varphi_{\infty}(-s, -t))` converge to {lean}`γ₀`, which is $`t \mapsto y(-t)`. -/
 private theorem tendstoUniformly_and_tendsto_endChart_inf_of_forall_eq (he : Continuous e)
     {τ₀ : ℝ} {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {Z : Finset (ℝ × ℝ)}
     (hpt : ∀ z ∈ {z : ℝ × ℝ | ∀ i, equivRealProdCLM.symm z ≠
@@ -411,10 +425,10 @@ private theorem tendstoUniformly_and_tendsto_endChart_inf_of_forall_eq (he : Con
     fun t ↦ by simpa only [Prod.neg_mk] using hyp (-t)⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [FiniteDimensional ℝ F] in
-/-- **At most `A / δ` bubbling points.** Let `v` solve the Floer equation of `K_τ` off the punctures
-of `τ` and a finite set `Z`, for structures tamed by `ω`, and let the points of `Z` carry masses
-`m z ≥ δ` whose sum with the energy of `v` there is at most `A`. Then `#Z * δ ≤ A`, since the energy
-of `v` is nonnegative. -/
+/-- *At most $`A / \delta` bubbling points.* Let {lean}`v` solve the Floer equation of $`K_{\tau}`
+off the punctures of {lean}`τ` and a finite set {lean}`Z`, for structures tamed by {lean}`ω`, and
+let the points of {lean}`Z` carry masses $`m z \ge \delta` whose sum with the energy of {lean}`v`
+there is at most {lean}`A`. Then `#Z * δ ≤ A`, since the energy of {lean}`v` is nonnegative. -/
 private theorem card_mul_le_of_setIntegral_floerEnergyDensity_add_sum_le_associativity
     (hω : ω.IsNondegenerate) {τ : ℝ}
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -489,48 +503,54 @@ variable (hω : ω.IsNondegenerate) (hH : ∀ i, Periodic (H i) 1)
 include hω hH hHs hHout hHouts hG hGs hG' hG's hB hBout hBG hBG' hL hC hW hCW hJ hJt hJc hJe hJe'
   he he_inj hde hnd hndout hndout'
 
-/-- **Solutions of the associativity family converge to a broken configuration.** Let `ω` be a
-nondegenerate two-form on a closed smooth manifold `M`, let the Hamiltonians `H_i` and `Hout` be
-`C⁴`, of period one and bounded by `B_i` and
-`Bout`, with every one-periodic orbit of every `H_i`, of `Hout` and of the reversed Hamiltonian
-`-Hout(-t)` nondegenerate, let the neck Hamiltonians `G` and `G'` be `C³`, of period one and
-bounded by `BG` and `BG'`, and let `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`
-be the associativity family for a neck length `L > 4`. Let `J_τ(z, x)` be structures on the tangent
-spaces of `M` for parameters `τ` in a compact window `C`, `C³` in the charts of `M` jointly in
-`(τ, z)` on an open set `W` containing the pairs of a parameter of `C` and a point off its
-punctures, tamed by `ω` off the punctures, uniformly with respect to `e` over compact sets of such
-pairs, and equal beyond `T₀` to structures independent of `τ`: to `J_i(t)` on the end lift
-`z ↦ c τ i + a τ i φ₀(z)` of every input end `i`, and to `J_∞(t)` on the output end read through
-`(s, t) ↦ φ_∞(-s, t)`. Let `e : M → F` be an injective `C¹` map with injective differential into a
-finite-dimensional normed space. Then there are a threshold `δ₀ > 0`, constants `δ_i, ℓ_i, κ_i > 0`
-for the input end `i` and `δ', ℓ', κ' > 0` for the output end with the following property.
+/-- *Solutions of the associativity family converge to a broken configuration.* Let {lean}`ω` be a
+nondegenerate two-form on a closed smooth manifold {lean}`M`, let the Hamiltonians $`H_i` and
+{lean}`Hout` be $`C^4`, of period one and bounded by $`B_i` and {lean}`Bout`, with every
+one-periodic orbit of every $`H_i`, of {lean}`Hout` and of the reversed Hamiltonian `-Hout(-t)`
+nondegenerate, let the neck Hamiltonians {lean}`G` and {lean}`G'` be $`C^3`, of period one and
+bounded by {lean}`BG` and {lean}`BG'`, and let
+`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` be the associativity family for a
+neck length $`L > 4`. Let $`J_{\tau}(z, x)` be structures on the tangent spaces of {lean}`M` for
+parameters $`\tau` in a compact window {lean}`C`, $`C^3` in the charts of {lean}`M` jointly in
+$`(\tau, z)` on an open set {lean}`W` containing the pairs of a parameter of {lean}`C` and a point
+off its punctures, tamed by {lean}`ω` off the punctures, uniformly with respect to {lean}`e` over
+compact sets of such pairs, and equal beyond {lean}`T₀` to structures independent of $`\tau`: to
+$`J_i(t)` on the end lift $`z \mapsto c \tau i + a \tau i \varphi_0(z)` of every input end $`i`, and
+to $`J_{\infty}(t)` on the output end read through $`(s, t) \mapsto \varphi_{\infty}(-s, t)`. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space. Then there are a threshold $`\delta_0 > 0`, constants
+$`\delta_i, \mathcal{l}_i, \kappa_i > 0` for the input end $`i` and
+$`\delta', \mathcal{l}', \kappa' > 0` for the output end with the following property.
 
-Let `uₖ` be smooth solutions of the Floer equation of `K_{τₖ}` for `J_{τₖ}` off the punctures of
-`τₖ ∈ C`, whose loops converge pointwise along each input end `i` to a one-periodic orbit `x_i` of
-`H_i` and along the output end to a one-periodic orbit `x_∞` of `Hout`, whose symplectic area
-densities are integrable off the punctures, and whose topological energy
-`∫ uₖ^*ω + ∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, x_∞(t)) dt` is at most `A`. Write
-`E₀ = A + ∑ i, B_i + Bout + 2 (BG + BG')`. Then along a subsequence `φ`:
+Let $`u_k` be smooth solutions of the Floer equation of $`K_{\tau_k}` for $`J_{\tau_k}` off the
+punctures of $`\tau_k \in C`, whose loops converge pointwise along each input end $`i` to a
+one-periodic orbit $`x_i` of $`H_i` and along the output end to a one-periodic orbit $`x_{\infty}`
+of {lean}`Hout`, whose symplectic area densities are integrable off the punctures, and whose
+topological energy `∫ uₖ^*ω + ∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, x_∞(t)) dt` is at most $`A`.
+Write `E₀ = A + ∑ i, B_i + Bout + 2 (BG + BG')`. Then along a subsequence $`\varphi`:
 
-* the parameters converge to some `τ₀ ∈ C`, and the solutions converge, locally uniformly after
-  applying `e` and pointwise in `M`, to a `C¹` solution `v` of the Floer equation of `K_{τ₀}` and
-  `J_{τ₀}` off the punctures of `τ₀` and a finite set `Z` of points off those punctures with
-  `#Z * δ₀ ≤ E₀`, of integrable energy density, every disc about a point of `Z` eventually carrying
-  energy at least `δ₀`;
-* along every input end `i`, read through the end lifts at the parameters `τ_(φ n)`, there are
-  heights `σ j n`, `j < m`, above `max T₀ 2 + 1`, escaping along the end and drifting apart, at
-  which the energy for the datum `H_i(t) dt` concentrates, with the window conditions of
-  `exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation` for the
-  constants `δ_i` and `ℓ_i`, and levels `w j`, Floer cylinders of `H_i(t) dt` and `J_i(t)` of energy
-  at most `E₀` off finite sets `Zq j` with `#(Zq j) * κ_i ≤ E₀`, to which the ends translated by
-  the heights converge, running between orbits `γ 0, …, γ m = x_i` of `H_i`; the chain starts at the
-  end orbit of the limit: the loops `t ↦ v(c τ₀ i + a τ₀ i φ₀(s + i t))` converge to `γ 0` as
-  `s → ∞`, pointwise in `M` and uniformly after applying `e`;
-* along the output end, read through `ζ ↦ φ_∞(-ζ)`, the same holds for the datum `-Hout(-t) dt`
-  and the structures `J_∞(-t)`, with the window conditions of
-  `exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation` for the
-  constants `δ'` and `ℓ'`, between orbits `γ 0, …, γ m` of `-Hout(-t)` with `γ m = x_∞(-t)`, and
-  the loops `t ↦ v(φ_∞(-s, -t))` of the limit converge to `γ 0`. -/
+* the parameters converge to some $`\tau_0 \in C`, and the solutions converge, locally uniformly
+  after applying {lean}`e` and pointwise in {lean}`M`, to a $`C^1` solution $`v` of the Floer
+  equation of $`K_{\tau_0}` and $`J_{\tau_0}` off the punctures of $`\tau_0` and a finite set $`Z`
+  of points off those punctures with `#Z * δ₀ ≤ E₀`, of integrable energy density, every disc about
+  a point of $`Z` eventually carrying energy at least $`\delta_0`;
+* along every input end $`i`, read through the end lifts at the parameters $`\tau_{\varphi n}`,
+  there are heights $`\sigma j n`, $`j < m`, above {lean}`max T₀ 2 + 1`, escaping along the end and
+  drifting apart, at which the energy for the datum $`H_i(t) dt` concentrates, with the window
+  conditions of
+  {name}`exists_pos_forall_exists_strictMono_forall_levels_realChart_associativityPerturbation` for
+  the constants $`\delta_i` and $`\mathcal{l}_i`, and levels `w j`, Floer cylinders of $`H_i(t) dt`
+  and $`J_i(t)` of energy at most $`E_0` off finite sets `Zq j` with `#(Zq j) * κ_i ≤ E₀`, to which
+  the ends translated by the heights converge, running between orbits
+  $`\gamma 0, \ldots, \gamma m = x_i` of $`H_i`; the chain starts at the end orbit of the limit: the
+  loops $`t \mapsto v(c \tau_0 i + a \tau_0 i \varphi_0(s + i t))` converge to $`\gamma 0` as
+  $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying {lean}`e`;
+* along the output end, read through $`\zeta \mapsto \varphi_{\infty}(-\zeta)`, the same holds for
+  the datum `-Hout(-t) dt` and the structures $`J_{\infty}(-t)`, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_forall_levels_endChart_associativityPerturbation` for
+  the constants $`\delta'` and $`\mathcal{l}'`, between orbits $`\gamma 0, \ldots, \gamma m` of
+  `-Hout(-t)` with $`\gamma m = x_{\infty}(-t)`, and the loops
+  $`t \mapsto v(\varphi_{\infty}(-s, -t))` of the limit converge to $`\gamma 0`. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_associativityPerturbation :
     ∃ δ₀ > 0, ∃ δ ℓ κ : Fin 3 → ℝ, (∀ i, 0 < δ i ∧ 0 < ℓ i ∧ 0 < κ i) ∧
       ∃ δ' > 0, ∃ ℓ' > 0, ∃ κ' > 0,

@@ -10,40 +10,47 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders of small energy have uniformly bounded derivatives
 
-Let `(V, ω)` be a symplectic vector space, `C` a compact set of parameters and `K ⊆ V` compact.
-For `p ∈ C` let `(Hs p)_t` be a Hamiltonian of period one in `t` and `(Js p)_t(x)` an almost
-complex structure tamed by `ω` on `K`, depending jointly `C³` and `C²` on `(p, t, x)`. Consider
-the Floer cylinders of these data: maps `u : ℝ × ℝ → V` of period one in `t` solving
-`∂s u + (Js p)_t(u) (∂t u - X_{(Hs p)_t}(u)) = 0`, with image in `K`.
+Let $`(V, \omega)` be a symplectic vector space, $`C` a compact set of parameters and
+$`K \subseteq V` compact. For $`p \in C` let $`(\operatorname{Hs}(p))_t` be a Hamiltonian of period
+one in $`t` and $`(\operatorname{Js}(p))_t(x)` an almost complex structure tamed by $`\omega` on
+$`K`, depending jointly $`C^3` and $`C^2` on $`(p, t, x)`. Consider the Floer cylinders of these
+data: maps $`u : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t` solving
+$`\partial_s u + (\operatorname{Js}(p))_t(u) (\partial_t u - X_{(\operatorname{Hs}(p))_t}(u)) = 0`,
+with image in $`K`.
 
-There are `δ > 0` and `M` such that every such cylinder whose Floer energy over the strip
-`ℝ × [0, 1]` is at most `δ` satisfies `‖du‖ ≤ M` everywhere, for every `p ∈ C`
-(`exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`).
+There are $`\delta > 0` and $`M` such that every such cylinder whose Floer energy over the strip
+$`\mathbb{R} \times [0, 1]` is at most $`\delta` satisfies $`\|du\| \le M` everywhere, for every
+$`p \in C`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le)}`exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`).
 For a single Hamiltonian, small energy over a band already bounds the derivative
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`);
-the point here is that `δ` and `M` are uniform over the family. This is the absence of
-bubbling below the energy threshold of Gromov–Floer compactness. If the derivatives of a sequence
-of such cylinders blew up at points `zₖ`, translating each cylinder in `s` (the data do not depend
-on `s`) and using its periodicity in `t` would move `zₖ` into the compact segment `{0} × [0, 1]`.
-The translated cylinders have energy at most `3 δ` on the window `(-1, 1) × (-1/2, 3/2)`, which
-lies in the strip `ℝ × [-1, 2]`. Compactness over the compact parameter set
-(`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
-then gives a subsequence whose derivatives are bounded on `{0} × [0, 1]` once `3 δ` is below the
-bubbling threshold, since then there is no bubbling point.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.CylindricalEnd")}`TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_setLIntegral_floerEnergyDensity_le`);
+the point here is that $`\delta` and $`M` are uniform over the family. This is the absence of
+bubbling below the energy threshold of Gromov–Floer compactness. If the derivatives of a sequence of
+such cylinders blew up at points $`z_k`, translating each cylinder in $`s` (the data do not depend
+on $`s`) and using its periodicity in $`t` would move $`z_k` into the compact segment
+$`\{0\} \times [0, 1]`. The translated cylinders have energy at most $`3 \delta` on the window
+$`(-1, 1) \times (-1/2, 3/2)`, which lies in the strip $`\mathbb{R} \times [-1, 2]`. Compactness
+over the compact parameter set
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_subseq_off_finset`)
+then gives a subsequence whose derivatives are bounded on $`\{0\} \times [0, 1]` once $`3 \delta` is
+below the bubbling threshold, since then there is no bubbling point.
 
 ## Main results
 
-* `exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`:
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le)}`exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le`:
   Floer cylinders of a compact family of time-periodic Hamiltonians and almost complex structures,
   in a compact set and of small energy, have uniformly bounded derivatives.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (inhomogeneous equations).
 -/
 
@@ -57,9 +64,9 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V}
 
-/-- The Floer energy of a translate `(s, t) ↦ u(s + s₀, t)` of a cylinder of period one, for a
-Hamiltonian `H_t` of period one in `t`, over the window `(-1, 1) × (-1/2, 3/2)` is at most three
-times the energy of `u` over the strip `ℝ × [0, 1]`. -/
+/-- The Floer energy of a translate $`(s, t) \mapsto u(s + s_0, t)` of a cylinder of period one, for
+a Hamiltonian $`H_t` of period one in $`t`, over the window $`(-1, 1) \times (-1/2, 3/2)` is at most
+three times the energy of {lean}`u` over the strip $`\mathbb{R} \times [0, 1]`. -/
 theorem lintegral_ball_floerEnergyDensity_comp_add_le {H : ℝ → V → ℝ}
     (hHper : Function.Periodic H 1) {u : ℝ × ℝ → V} (hper : ∀ s t, u (s, t + 1) = u (s, t))
     (s₀ : ℝ) :
@@ -91,11 +98,12 @@ theorem lintegral_ball_floerEnergyDensity_comp_add_le {H : ℝ → V → ℝ}
   exact (ω.floerEnergyDensity_cylindrical_comp_add_right H u s₀ w).trans
     (ω.floerEnergyDensity_comp_add_right _ _ u _ w).symm
 
-/-- The energy bound on the window `(-1, 1) × (-1/2, 3/2)` in the form that the compactness
-theorems take: if a Floer cylinder `u` of period one, of a Hamiltonian `H_t` of period one in `t`
-for an almost complex structure `J_t(x)` tamed by `ω` on `ℝ × K`, has image in `K` and energy at
-most `E` over the strip `ℝ × [0, 1]`, then the energy density of its translate
-`(s, t) ↦ u(s + s₀, t)` is integrable on the window, with integral at most `3 E`. -/
+/-- The energy bound on the window $`(-1, 1) \times (-1/2, 3/2)` in the form that the compactness
+theorems take: if a Floer cylinder {lean}`u` of period one, of a Hamiltonian $`H_t` of period one in
+$`t` for an almost complex structure $`J_t(x)` tamed by {lean}`ω` on $`\mathbb{R} \times K`, has
+image in {lean}`K` and energy at most {lean}`E` over the strip $`\mathbb{R} \times [0, 1]`, then the
+energy density of its translate $`(s, t) \mapsto u(s + s_0, t)` is integrable on the window, with
+integral at most {lean}`3 * E`. -/
 private theorem integrableOn_and_setIntegral_floerEnergyDensity_comp_add_le {H : ℝ → V → ℝ}
     {J : ℝ → V → AlmostComplexStructure V} {K : Set V} (hJ : ∀ t, ∀ x ∈ K, ω.Tames (J t x))
     (hH : ContDiff ℝ 3 (Function.uncurry H)) (hHper : Function.Periodic H 1) {u : ℝ × ℝ → V}
@@ -118,7 +126,7 @@ private theorem integrableOn_and_setIntegral_floerEnergyDensity_comp_add_le {H :
   rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat]
   gcongr
 
-/-- The segment `{0} × [0, 1]` lies in the window `(-1, 1) × (-1/2, 3/2)`. -/
+/-- The segment $`\{0\} \times [0, 1]` lies in the window $`(-1, 1) \times (-1/2, 3/2)`. -/
 private theorem singleton_prod_Icc_subset_ball :
     ({0} ×ˢ Icc (0 : ℝ) 1 : Set (ℝ × ℝ)) ⊆ ball ((0 : ℝ), (1 / 2 : ℝ)) 1 := by
   rintro ⟨s, t⟩ ⟨hs, h0, h1⟩
@@ -127,14 +135,16 @@ private theorem singleton_prod_Icc_subset_ball :
   rw [mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq, abs_lt, abs_lt]
   exact ⟨by norm_num, by constructor <;> linarith⟩
 
-/-- **Floer cylinders of small energy for a compact family of Hamiltonians have bounded
-derivatives.** Let `Hs p` be a family of Hamiltonians of period one in `t`, depending jointly
-`C³` on `(p, t, x)`, and `Js p` a family of almost complex structures depending jointly `C²` on
-`(p, t, x)`. Let `C` be a compact set of parameters and `K ⊆ V` compact, with `Js p t x` tamed by
-`ω` for `p ∈ C` and `x ∈ K`. There are `δ > 0` and `M` with the following property, for every
-`p ∈ C`. Let `u` be a `C³` solution of the Floer equation
-`∂s u + (Js p)_t(u) (∂t u - X_{(Hs p)_t}(u)) = 0` of `(Hs p)_t dt`, of period one in `t`, with
-image in `K` and Floer energy at most `δ` over the strip `ℝ × [0, 1]`. Then `‖du‖ ≤ M`
+/-- *Floer cylinders of small energy for a compact family of Hamiltonians have bounded derivatives.*
+Let $`\operatorname{Hs}(p)` be a family of Hamiltonians of period one in $`t`, depending jointly
+$`C^3` on $`(p, t, x)`, and $`\operatorname{Js}(p)` a family of almost complex structures depending
+jointly $`C^2` on $`(p, t, x)`. Let {lean}`C` be a compact set of parameters and $`K \subseteq V`
+compact, with $`\operatorname{Js}(p, t, x)` tamed by {lean}`ω` for $`p \in C` and $`x \in K`. There
+are $`\delta > 0` and $`M` with the following property, for every $`p \in C`. Let $`u` be a $`C^3`
+solution of the Floer equation
+$`\partial_s u + (\operatorname{Js}(p))_t(u) (\partial_t u - X_{(\operatorname{Hs}(p))_t}(u)) = 0`
+of $`(\operatorname{Hs}(p))_t \, dt`, of period one in $`t`, with image in {lean}`K` and Floer
+energy at most $`\delta` over the strip $`\mathbb{R} \times [0, 1]`. Then $`\|du\| \le M`
 everywhere. -/
 theorem exists_pos_forall_norm_fderiv_le_of_mem_of_setLIntegral_floerEnergyDensity_le
     {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P] {Hs : P → ℝ → V → ℝ}

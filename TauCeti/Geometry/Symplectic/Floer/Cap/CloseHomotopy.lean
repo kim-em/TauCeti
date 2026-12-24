@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Transport
 public import TauCeti.Topology.Homotopy.LocallyEquiconnected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Close free homotopies of loops transport caps alike
 
-Caps of a loop `γ₀` lift along a free homotopy of loops `F` from `γ₀` to `γ₁` to caps of `γ₁`
-(`TauCeti.Floer.RawCap.transportAlong`, `TauCeti.Floer.SphericalCapClass.transportAlong`), and
-the lift does not change along a continuous family of free homotopies with the same ends
-(`TauCeti.Floer.RawCap.transportAlong_eq_of_continuous`). This file shows that free homotopies
+Caps of a loop $`\gamma_0` lift along a free homotopy of loops $`F` from $`\gamma_0` to $`\gamma_1`
+to caps of $`\gamma_1` ({name}`TauCeti.Floer.RawCap.transportAlong`,
+{name}`TauCeti.Floer.SphericalCapClass.transportAlong`), and the lift does not change along a
+continuous family of free homotopies with the same ends
+({name}`TauCeti.Floer.RawCap.transportAlong_eq_of_continuous`). This file shows that free homotopies
 which are close to each other give the same lift.
 
-If an equiconnecting map `l` of `X` (`TauCeti.IsEquiconnecting`) is defined at every pair
-`(F p, G p)` of values of two free homotopies of loops `F` and `G` with the same ends, then
-`p ↦ l (F p, G p) μ` deforms `F` into `G` through free homotopies with the same ends, so lifting
-caps along `F` and along `G` agrees. Hence, in a locally equiconnected space, free homotopies
-converging to each other uniformly, in the sense that their pairs of values eventually lie in
-every neighbourhood of the diagonal of `X × X`, eventually transport caps alike.
+If an equiconnecting map $`l` of $`X` ({name}`TauCeti.IsEquiconnecting`) is defined at every pair
+$`(F(p), G(p))` of values of two free homotopies of loops $`F` and $`G` with the same ends, then
+$`p \mapsto l(F(p), G(p))(\mu)` deforms $`F` into $`G` through free homotopies with the same ends,
+so lifting caps along $`F` and along $`G` agrees. Hence, in a locally equiconnected space, free
+homotopies converging to each other uniformly, in the sense that their pairs of values eventually
+lie in every neighbourhood of the diagonal of $`X \times X`, eventually transport caps alike.
 
 ## Main results
 
-* `TauCeti.Floer.RawCap.transportAlong_eq_of_isEquiconnecting`,
-  `TauCeti.Floer.SphericalCapClass.transportAlong_eq_of_isEquiconnecting`: free homotopies of loops
-  joined by an equiconnecting map transport caps alike.
-* `TauCeti.Floer.SphericalCapClass.eventually_transportAlong_eq`: uniformly close free homotopies
-  of loops in a locally equiconnected space eventually transport cap classes alike.
+* {forward}`TauCeti.Floer.RawCap.transportAlong_eq_of_isEquiconnecting`,
+  {forward}`TauCeti.Floer.SphericalCapClass.transportAlong_eq_of_isEquiconnecting`: free homotopies
+  of loops joined by an equiconnecting map transport caps alike.
+* {forward}`TauCeti.Floer.SphericalCapClass.eventually_transportAlong_eq`: uniformly close free
+  homotopies of loops in a locally equiconnected space eventually transport cap classes alike.
 -/
 
 public section
@@ -46,8 +50,9 @@ section Close
 variable {X : Type*} [TopologicalSpace X] {x y : X} {γ₀ : Path x x} {γ₁ : Path y y}
   {W : Set (X × X)} {l : X × X → I → X}
 
-/-- The free homotopies of loops `p ↦ l (F p, G p) μ`, `μ ∈ [0, 1]`, joining `F` to `G` along the
-connecting paths of an equiconnecting map `l` defined at every pair of values of `F` and `G`. -/
+/-- The free homotopies of loops $`p \mapsto l(F(p), G(p))(\mu)`, $`\mu \in [0, 1]`, joining
+{lean}`F` to {lean}`G` along the connecting paths of an equiconnecting map {lean}`l` defined at
+every pair of values of {lean}`F` and {lean}`G`. -/
 private def equiconnectingHomotopy (hl : IsEquiconnecting W l)
     (F G : HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1)
     (hFG : ∀ p, (F p, G p) ∈ W) (μ : I) :
@@ -69,10 +74,11 @@ private theorem equiconnectingHomotopy_apply (hl : IsEquiconnecting W l)
 
 namespace RawCap
 
-/-- **Close free homotopies of loops transport raw caps alike.** If an equiconnecting map `l` is
-defined at every pair `(F p, G p)` of values of two free homotopies of loops `F` and `G` from `γ₀`
-to `γ₁`, then lifting a raw cap of `γ₀` along `F` and along `G` gives the same raw cap of `γ₁`:
-the connecting paths of `l` deform `F` into `G` through free homotopies with the same ends. -/
+/-- *Close free homotopies of loops transport raw caps alike.* If an equiconnecting map {lean}`l` is
+defined at every pair $`(F(p), G(p))` of values of two free homotopies of loops {lean}`F` and
+{lean}`G` from {lean}`γ₀` to {lean}`γ₁`, then lifting a raw cap of {lean}`γ₀` along {lean}`F` and
+along {lean}`G` gives the same raw cap of {lean}`γ₁`: the connecting paths of {lean}`l` deform
+{lean}`F` into {lean}`G` through free homotopies with the same ends. -/
 theorem transportAlong_eq_of_isEquiconnecting (hl : IsEquiconnecting W l)
     {F G : HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1}
     (hFG : ∀ p, (F p, G p) ∈ W) (D : RawCap γ₀) :
@@ -101,9 +107,10 @@ variable {X : Type} [TopologicalSpace X] {x y : X} {γ₀ : Path x x} {γ₁ : P
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of X) →+ ℤ}
 
-/-- **Close free homotopies of loops transport cap classes alike.** If an equiconnecting map `l`
-is defined at every pair `(F p, G p)` of values of two free homotopies of loops `F` and `G` from
-`γ₀` to `γ₁`, then lifting cap classes along `F` and along `G` agrees. -/
+/-- *Close free homotopies of loops transport cap classes alike.* If an equiconnecting map {lean}`l`
+is defined at every pair $`(F(p), G(p))` of values of two free homotopies of loops {lean}`F` and
+{lean}`G` from {lean}`γ₀` to {lean}`γ₁`, then lifting cap classes along {lean}`F` and along
+{lean}`G` agrees. -/
 theorem transportAlong_eq_of_isEquiconnecting {W : Set (X × X)} {l : X × X → I → X}
     (hl : IsEquiconnecting W l)
     {F G : HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1}
@@ -112,11 +119,11 @@ theorem transportAlong_eq_of_isEquiconnecting {W : Set (X × X)} {l : X × X →
   induction q using induction_on with | h D =>
   rw [transportAlong_mk, transportAlong_mk, RawCap.transportAlong_eq_of_isEquiconnecting hl hFG]
 
-/-- **Uniformly close free homotopies of loops eventually transport cap classes alike.** In a
-locally equiconnected space, if free homotopies of loops `F k` and `G k` from `γ₀` to `γ₁` become
-uniformly close, in that for every neighbourhood `W` of the diagonal eventually every pair of
-values `(F k p, G k p)` lies in `W`, then eventually lifting cap classes along `F k` and along
-`G k` agrees. -/
+/-- *Uniformly close free homotopies of loops eventually transport cap classes alike.* In a locally
+equiconnected space, if free homotopies of loops $`F(k)` and $`G(k)` from {lean}`γ₀` to {lean}`γ₁`
+become uniformly close, in that for every neighbourhood $`W` of the diagonal eventually every pair
+of values $`(F(k)(p), G(k)(p))` lies in $`W`, then eventually lifting cap classes along $`F(k)` and
+along $`G(k)` agrees. -/
 theorem eventually_transportAlong_eq [LocallyEquiconnectedSpace X] {ι : Type*} {l : Filter ι}
     {F G : ι → HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g => g 0 = g 1}
     (hFG : ∀ W ∈ 𝓝ˢ (diagonal X), ∀ᶠ k in l, ∀ p, (F k p, G k p) ∈ W) :

@@ -11,66 +11,76 @@ import TauCeti.Analysis.Complex.ThricePuncturedSphere.MovingEnds
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The estimate of the formal adjoint along the associativity family pre-glued at an end
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. Let `u` solve the Floer equation of `K_τ`, converging along an end to an orbit `x`, and let
-`v` be a Floer cylinder breaking off there. Gluing the broken configuration starts from the map
-`w_R` pre-glued at that end: `TauCeti.Floer.preglueAffineEnd c_i a_i 0 x u v R` at the input end
-`i`, `TauCeti.Floer.preglueEnd ∞ x u v R` at the output end. It is `u` up to the height `R - 1` of
-the end and the translate of `v` beyond `R + 1`. The Newton iteration that corrects `w_R` to a
-solution needs a right inverse of the linearized operator along `w_R` whose norm does not depend
-on `R`, and for regular `u` and `v` it comes from an injectivity estimate for the formal adjoint
-`D^*_{w_R}` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of
-`R`.
+The associativity family
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)` lives on
+spheres with three input ends at the moving punctures
+$`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. Let $`u` solve the Floer equation of
+$`K_{\tau}`, converging along an end to an orbit $`x`, and let $`v` be a Floer cylinder breaking off
+there. Gluing the broken configuration starts from the map $`w_R` pre-glued at that end:
+{name}`TauCeti.Floer.preglueAffineEnd` applied to $`c_i`, $`a_i`, $`0`, $`x`, $`u`, $`v` and $`R` at
+the input end $`i`, {name}`TauCeti.Floer.preglueEnd` applied to $`\infty`, $`x`, $`u`, $`v` and $`R`
+at the output end. It is $`u` up to the height $`R - 1` of the end and the translate of $`v` beyond
+$`R + 1`. The Newton iteration that corrects $`w_R` to a solution needs a right inverse of the
+linearized operator along $`w_R` whose norm does not depend on $`R`, and for regular $`u` and $`v`
+it comes from an injectivity estimate for the formal adjoint $`D^*_{w_R}`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of $`R`.
 
-The energy of a covector field `η` is `TauCeti.SymplecticForm.adjointEnergy` for the end charts
-`TauCeti.Floer.movingEndChart c a` beyond a height `T ≥ 1` and the truncation `Σ_T` as core, and
-the adjoint is measured by `∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight `ρ` of the sphere
-(`TauCeti.Floer.movingEndsWeight`). The estimate along `w_R` is patched at a long neck of the end
-(`adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`) from
+The energy of a covector field $`\eta` is {name}`TauCeti.SymplecticForm.adjointEnergy` for the end
+charts {forward_lean}`TauCeti.Floer.movingEndChart c a` beyond a height $`T \ge 1` and the
+truncation $`\Sigma_T` as core, and the adjoint is measured by $`\int \rho^{-1} \|D^* \eta\|^2` for
+the cylindrical weight $`\rho` of the sphere ({name}`TauCeti.Floer.movingEndsWeight`). The estimate
+along $`w_R` is patched at a long neck of the end
+({name (full := TauCeti.SymplecticForm.adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq)}`adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`)
+from
 
-* **the near part**, where `w_R = u`, from the injectivity estimate for `D^*_u` on the whole
-  sphere, which expresses that `u` is regular;
-* **the far part** of the end, from the far-end estimates of the family
-  (`eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd` at
-  the output end,
-  `eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd`
-  at an input end) against the weights `|z|²` and `|z - c_i|²`. Far out on the ends these are at
-  most constant multiples of `ρ⁻¹`: `|z|² ≤ 13 ρ⁻¹` beyond the height `2` of the output end
-  (`TauCeti.Floer.norm_sq_le_mul_inv_movingEndsWeight_of_two_lt_movingEndCoord_none`), and
-  `|z - c_i|² ≤ (∑_j (|a_i| / |a_j|)² + |a_i|² / 4) ρ⁻¹` beyond the height `0` of the input end `i`
-  (`TauCeti.Floer.norm_sub_sq_le_mul_inv_movingEndsWeight_of_pos_movingEndCoord_some`).
+* *the near part*, where $`w_R = u`, from the injectivity estimate for $`D^*_u` on the whole
+  sphere, which expresses that $`u` is regular;
+* *the far part* of the end, from the far-end estimates of the family
+  ({name (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueEnd`
+  at the output end,
+  {name (full := TauCeti.SymplecticForm.eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd)}`eventually_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd`
+  at an input end) against the weights $`|z|^2` and $`|z - c_i|^2`. Far out on the ends these are at
+  most constant multiples of $`\rho^{-1}`: $`|z|^2 \le 13 \rho^{-1}` beyond the height $`2` of the
+  output end
+  ({name}`TauCeti.Floer.norm_sq_le_mul_inv_movingEndsWeight_of_two_lt_movingEndCoord_none`), and
+  $`|z - c_i|^2 \le \left(\sum_j (|a_i| / |a_j|)^2 + |a_i|^2 / 4\right) \rho^{-1}` beyond the height
+  $`0` of the input end $`i`
+  ({name}`TauCeti.Floer.norm_sub_sq_le_mul_inv_movingEndsWeight_of_pos_movingEndCoord_some`).
 
-The cutoff neck is `[R / 2 + 1, R - 2]`, below the height `R - 1` up to which `w_R = u`.
+The cutoff neck is $`[R / 2 + 1, R - 2]`, below the height $`R - 1` up to which $`w_R = u`.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd`:
-  at the output end, for every large `R`, the injectivity estimates for `D^*_u` with constant `C₀`
-  and for `D^*_v` with constant `Cv` give the injectivity estimate along `w_R` with the constant
-  `8 (C₀ + 832 π² Cv)`, which does not depend on `R`.
-* At the input end `i`,
-  `eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd`
-  gives the same with the constant `8 (C₀ + 64 π² Cv K_i)`, for
-  `K_i = ∑_j (|a_i| / |a_j|)² + |a_i|² / 4`, which depends on the scales of the configuration but
-  not on `R`.
+* {forward (full := TauCeti.SymplecticForm.eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd)}`eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd`:
+  at the output end, for every large $`R`, the injectivity estimates for $`D^*_u` with constant
+  $`C_0` and for $`D^*_v` with constant $`Cv` give the injectivity estimate along $`w_R` with the
+  constant $`8 (C_0 + 832 \pi^2 Cv)`, which does not depend on $`R`.
+* At the input end $`i`,
+  {forward (full := TauCeti.SymplecticForm.eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd)}`eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd`
+  gives the same with the constant $`8 (C_0 + 64 \pi^2 Cv K_i)`, for
+  $`K_i = \sum_j (|a_i| / |a_j|)^2 + |a_i|^2 / 4`, which depends on the scales of the configuration
+  but not on $`R`.
 
-The target is a symplectic vector space. The Sobolev completion and the right inverse along `w_R`
+The target is a symplectic vector space. The Sobolev completion and the right inverse along $`w_R`
 are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -90,10 +100,11 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
-/-- **Comparing weights along the associativity family.** For data `J` and the associativity
-family `K_τ`, `L > 4`, along a map `w` that is `C¹` on the plane minus the centers, and a `C¹`
-covector field `θ` with compact support there: if `0 ≤ g ≤ k ρ⁻¹` on the support of `θ` for the
-cylindrical weight `ρ`, then `C ∫ g ‖D^*_w θ‖² ≤ max C 0 k ∫ ρ⁻¹ ‖D^*_w θ‖²`. -/
+/-- *Comparing weights along the associativity family.* For data {lean}`J` and the associativity
+family $`K_{\tau}`, $`L > 4`, along a map {lean}`w` that is $`C^1` on the plane minus the centers,
+and a $`C^1` covector field {lean}`θ` with compact support there: if $`0 \le g \le k \rho^{-1}` on
+the support of {lean}`θ` for the cylindrical weight $`\rho`, then
+$`C \int g \|D^*_w \theta\|^2 \le \max(C, 0)\, k \int \rho^{-1} \|D^*_w \theta\|^2`. -/
 private theorem mul_integral_le_mul_integral_inv_movingEndsWeight_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -137,13 +148,14 @@ private theorem mul_integral_le_mul_integral_inv_movingEndsWeight_of_associativi
       (continuousOn_inv_movingEndsWeight _)
       hθ subset_rfl hθc hθS) C
 
-/-- **Patching along the associativity family at the neck `[R / 2 + 1, R - 2]` of an end.** For
-data `J` and the associativity family `K_τ`, `L > 4`, let `w` be `C¹` on the plane minus the
-centers and agree with `u` near every point at height at most `R - 2` of the end `e`. If `D^*_u`
-satisfies the injectivity estimate with constant `C₀` beyond the height `T ≥ 1`, `D^*_w` controls
-with constant `C₁` the energy in the chart of `e` of covector fields supported beyond the height
-`R / 2` of `e`, and `R` is large in terms of `T`, `C₀` and `C₁`, then `D^*_w` satisfies the
-injectivity estimate with constant `8 (C₀ + C₁)`. -/
+/-- *Patching along the associativity family at the neck $`[R / 2 + 1, R - 2]` of an end.* For data
+{lean}`J` and the associativity family $`K_{\tau}`, $`L > 4`, let {lean}`w` be $`C^1` on the plane
+minus the centers and agree with {lean}`u` near every point at height at most $`R - 2` of the end
+{lean}`e`. If $`D^*_u` satisfies the injectivity estimate with constant {lean}`C₀` beyond the height
+$`T \ge 1`, $`D^*_w` controls with constant {lean}`C₁` the energy in the chart of {lean}`e` of
+covector fields supported beyond the height $`R / 2` of {lean}`e`, and {lean}`R` is large in terms
+of {lean}`T`, {lean}`C₀` and {lean}`C₁`, then $`D^*_w` satisfies the injectivity estimate with
+constant $`8 (C_0 + C_1)`. -/
 private theorem adjointEnergy_le_mul_integral_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -232,34 +244,39 @@ private theorem adjointEnergy_le_mul_integral_of_associativity
     (by linarith : T ≤ R / 2) (by linarith : R / 2 < R / 2 + 1) (by linarith) hC₀ hC₁ hneck hwu
     hest hfar hη hηc hηS
 
-/-- **The estimate of the formal adjoint along the associativity family pre-glued at its output
-end.** Let `L > 4`, let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period
-one, and write `c_i`, `a_i` for the centers and scales of the input ends of the configuration at
-`τ`; the end Hamiltonian of the output end in its positive end chart `φ'_∞` is
-`H'(t, y) = -Hout(-t, y)`. Let `J(z, y)` be structures, `C¹` on the plane minus the centers times
-`V`, which are `J_e(t)` at the points `φ'_∞(ζ)` beyond the height `2`, for a `C²` family `J_e`. Let
-`x` be a one-periodic orbit of `H'`, let `u` be `C¹` on the plane minus the centers, `C²` and a
-solution of the Floer equation of `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`
-at the points `φ'_∞(ζ)` beyond the height `2`, and let `v` be a `C²` Floer cylinder for `J_e(t)`
-and `H'(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_∞` converges to `x` in `C¹` at the
-exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The estimate of the formal adjoint along the associativity family pre-glued at its output end.*
+Let $`L > 4`, let the Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2`
+of period one, and write $`c_i`, $`a_i` for the centers and scales of the input ends of the
+configuration at {lean}`τ`; the end Hamiltonian of the output end in its positive end chart
+$`\varphi'_{\infty}` is $`H'(t, y) = -\mathrm{Hout}(-t, y)`. Let $`J(z, y)` be structures, $`C^1` on
+the plane minus the centers times {lean}`V`, which are $`J_e(t)` at the points
+$`\varphi'_{\infty}(\zeta)` beyond the height $`2`, for a $`C^2` family $`J_e`. Let {lean}`x` be a
+one-periodic orbit of $`H'`, let {lean}`u` be $`C^1` on the plane minus the centers, $`C^2` and a
+solution of the Floer equation of $`K_{\tau}`, the family
+{name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`\mathrm{Hout}`, $`G`, $`G'`, $`L`
+and $`\tau` at the points $`\varphi'_{\infty}(\zeta)` beyond the height $`2`, and let {lean}`v` be a
+$`C^2` Floer cylinder for $`J_e(t)` and $`H'(t)\, dt`, of period one in $`t`. Suppose that
+$`u \circ \varphi'_{\infty}` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0`
+as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the plane minus the centers, where `E_u(η)` is the
-  energy `TauCeti.SymplecticForm.adjointEnergy` of `η` read beyond the height `T ≥ 1` in the end
-  charts `TauCeti.Floer.movingEndChart c a` plus its energy on the truncation `Σ_T`, and `ρ` is
-  the cylindrical weight `TauCeti.Floer.movingEndsWeight c`;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-  fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the plane minus the centers, where
+  $`E_u(\eta)` is the energy {name}`TauCeti.SymplecticForm.adjointEnergy` of $`\eta` read beyond the
+  height $`T \ge 1` in the end charts {forward_lean}`TauCeti.Floer.movingEndChart c a` plus its
+  energy on the truncation $`\Sigma_T`, and $`\rho` is the cylindrical weight
+  {name}`TauCeti.Floer.movingEndsWeight` of $`c`;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le Cv \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R`, the formal adjoint `D^*_{w_R}` of the linearized Floer
-operator of `K_τ` along the pre-glued pair of pants `w_R = TauCeti.Floer.preglueEnd ∞ x u v R`
-satisfies the injectivity estimate
+Then for every large gluing parameter $`R`, the formal adjoint $`D^*_{w_R}` of the linearized Floer
+operator of $`K_{\tau}` along the pre-glued pair of pants $`w_R`, given by
+{name}`TauCeti.Floer.preglueEnd` applied to $`\infty`, $`x`, $`u`, $`v` and $`R` satisfies the
+injectivity estimate
 
-`E_{w_R}(η) ≤ 8 (C₀ + 832 π² Cv) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 (C_0 + 832 \pi^2 Cv) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-for every `C²` covector field `η` with compact support in the plane minus the centers. The
-constant does not depend on `R`. -/
+for every $`C^2` covector field $`\eta` with compact support in the plane minus the centers. The
+constant does not depend on $`R`. -/
 theorem eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueEnd
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -389,34 +406,38 @@ theorem eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPertu
     · rw [max_eq_left (by positivity)]
       ring
 
-/-- **The estimate of the formal adjoint along the associativity family pre-glued at an input
-end.** Let `L > 4`, let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period
-one, and write `c_i`, `a_i` for the centers and scales of the input ends of the configuration at
-`τ` and `ψ_i = realChart (z ↦ c_i + a_i φ₀(z))` for the chart of the input end `i`. Let `J(z, y)`
-be structures, `C¹` on the plane minus the centers times `V`, which are `J_e(t)` at the points
-`ψ_i(ζ)` beyond the height `2`, for a `C²` family `J_e`. Let `x` be a one-periodic orbit of `H_i`,
-let `u` be `C¹` on the plane minus the centers, `C²` and a solution of the Floer equation of
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at the points `ψ_i(ζ)` beyond the
-height `2`, and let `v` be a `C²` Floer cylinder for `J_e(t)` and `H_i(t) dt`, of period one in
-`t`. Suppose that `u ∘ ψ_i` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`,
-and `v` as `s → -∞`, and that
+/-- *The estimate of the formal adjoint along the associativity family pre-glued at an input end.*
+Let $`L > 4`, let the Hamiltonians {lean}`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly
+$`C^2` of period one, and write $`c_i`, $`a_i` for the centers and scales of the input ends of the
+configuration at {lean}`τ` and $`\psi_i`, given by {name}`TauCeti.Complex.realChart` of
+$`z \mapsto c_i + a_i \varphi_0(z)` for the chart of the input end {lean}`i`. Let $`J(z, y)` be
+structures, $`C^1` on the plane minus the centers times {lean}`V`, which are $`J_e(t)` at the points
+$`\psi_i(\zeta)` beyond the height $`2`, for a $`C^2` family $`J_e`. Let {lean}`x` be a one-periodic
+orbit of $`H_i`, let {lean}`u` be $`C^1` on the plane minus the centers, $`C^2` and a solution of
+the Floer equation of $`K_{\tau}`, the family {name}`TauCeti.Floer.associativityPerturbation`
+applied to $`H`, $`\mathrm{Hout}`, $`G`, $`G'`, $`L` and $`\tau` at the points $`\psi_i(\zeta)`
+beyond the height $`2`, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H_i(t) dt`,
+of period one in $`t`. Suppose that $`u \circ \psi_i` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in the plane minus the centers, where `E_u(η)` is the
-  energy `TauCeti.SymplecticForm.adjointEnergy` of `η` read beyond the height `T ≥ 1` in the end
-  charts `TauCeti.Floer.movingEndChart c a` plus its energy on the truncation `Σ_T`, and `ρ` is
-  the cylindrical weight `TauCeti.Floer.movingEndsWeight c`;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector
-  fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in the plane minus the centers, where
+  $`E_u(\eta)` is the energy {name}`TauCeti.SymplecticForm.adjointEnergy` of $`\eta` read beyond the
+  height $`T \ge 1` in the end charts {forward_lean}`TauCeti.Floer.movingEndChart c a` plus its
+  energy on the truncation $`\Sigma_T`, and $`\rho` is the cylindrical weight
+  {name}`TauCeti.Floer.movingEndsWeight` of $`c`;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le Cv \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R`, the formal adjoint `D^*_{w_R}` of the linearized Floer
-operator of `K_τ` along the map `w_R = TauCeti.Floer.preglueAffineEnd c_i a_i 0 x u v R` pre-glued
-at the input end satisfies the injectivity estimate
+Then for every large gluing parameter $`R`, the formal adjoint $`D^*_{w_R}` of the linearized Floer
+operator of $`K_{\tau}` along the map $`w_R`, given by {name}`TauCeti.Floer.preglueAffineEnd`
+applied to $`c_i`, $`a_i`, $`0`, $`x`, $`u`, $`v` and $`R` pre-glued at the input end satisfies the
+injectivity estimate
 
-`E_{w_R}(η) ≤ 8 (C₀ + 64 π² Cv (∑_j (|a_i| / |a_j|)² + |a_i|² / 4)) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 \left(C_0 + 64 \pi^2 Cv \left(\sum_j (|a_i| / |a_j|)^2 + |a_i|^2 / 4\right)\right) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-for every `C²` covector field `η` with compact support in the plane minus the centers. The
-constant does not depend on `R`. -/
+for every $`C^2` covector field $`\eta` with compact support in the plane minus the centers. The
+constant does not depend on $`R`. -/
 theorem
   eventually_adjointEnergy_le_floerLinearizationAdjoint_associativityPerturbation_preglueAffineEnd
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (hH : ∀ i, Periodic (H i) 1)

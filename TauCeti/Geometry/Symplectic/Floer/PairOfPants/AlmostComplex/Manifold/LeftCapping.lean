@@ -9,64 +9,71 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.LeftCa
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Capping
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Exchange
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Almost complex structures along the input-exchange family capped at `0` in a manifold
+# Almost complex structures along the input-exchange family capped at $`0` in a manifold
 
 The left unit property of the pair-of-pants product is proved with the family of Floer data that
-caps the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` by a negative PSS plane and moves the
-output end from `0` to `1`. Its perturbations `TauCeti.Floer.cappedExchangePerturbation H L c` are
-defined for any target, and `TauCeti.Floer.cappedExchangeAlmostComplex` constructs its almost
-complex structures on a fixed symplectic vector space. This file constructs them on the tangent
-bundle of a manifold `M` with a nondegenerate two-form `σ`, such as a closed symplectic manifold.
+caps the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` by a negative PSS
+plane and moves the output end from $`0` to $`1`. Its perturbations
+{forward_lean}`TauCeti.Floer.cappedExchangePerturbation H L c` are defined for any target, and
+{name}`TauCeti.Floer.cappedExchangeAlmostComplex` constructs its almost complex structures on a
+fixed symplectic vector space. This file constructs them on the tangent bundle of a manifold $`M`
+with a nondegenerate two-form $`\sigma`, such as a closed symplectic manifold.
 
-Fix a `σ`-compatible smooth almost complex structure `J₀` and smooth `σ`-tame structures `J q t`
-for the ends `q` and times `t`. For a neck length `L`, `c ∈ ℝ` and `w ∈ ℂ`, the smooth almost
-complex structure `TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex h₀ J hJ L c w` is
-the negative plane structure `TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex` of `J 0`
-in the plumbing coordinate on the half-neck `Re z > L/2` of the end at `0`, and the member `c` of
-the input-exchange family `TauCeti.SmoothTwoForm.Compatible.exchangeAlmostComplex` elsewhere. On the
-tangent space at every point `x` it is the linear structure of `J₀ x` and the end structures
-`J q t x`
-(`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_cappedExchangeAlmostComplex`), so its
-properties follow fiberwise from the linear construction:
+Fix a $`\sigma`-compatible smooth almost complex structure $`J_0` and smooth $`\sigma`-tame
+structures $`J(q, t)` for the ends $`q` and times $`t`. For a neck length $`L`, $`c \in \mathbb{R}`
+and $`w \in \mathbb{C}`, the smooth almost complex structure
+{forward}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex` at $`L`, $`c`, $`w` is the
+negative plane structure {name}`TauCeti.SmoothTwoForm.Compatible.negativePlaneAlmostComplex` of
+$`J(0)` in the plumbing coordinate on the half-neck $`\operatorname{Re} z > L/2` of the end at
+$`0`, and the member $`c` of the input-exchange family
+{name}`TauCeti.SmoothTwoForm.Compatible.exchangeAlmostComplex` elsewhere. On the tangent space at
+every point $`x` it is the linear structure of $`J_0 x` and the end structures $`J(q, t)(x)`
+({forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_cappedExchangeAlmostComplex`),
+so its properties follow fiberwise from the linear construction:
 
 * it is tame, and compatible when the end structures are;
-* for `L > 2`, at `c = 0` it is the capping structure at `0`,
-  `TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex J hJ zero L`
-  (`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_zero`), and at `c = 1`, if `J ∞`
-  has period one, its value at `w` is the capping structure at `1` of the exchanged end structures
-  `TauCeti.Floer.exchangeEndData J` at `1 - w`
-  (`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_one`);
-* for `L > 2` and `-1 ≤ c ≤ 2`, on the disc `‖w‖ ≤ 1` it is the capping structure at `0`
-  (`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_of_norm_le`), so it is `J₀` on
-  the image `‖w‖ ≤ exp (-2π(L - 1)) / 2` of the pole disc of the plane, and it is `J₀` at the three
-  punctures of the plumbed sphere `ℂ ∖ {0, 1, ψ_0(1)}`
-  (`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_of_not`);
-* for `0 ≤ c ≤ 1`, `L ≥ 2` and period-one end structures, it is `J 1 t` far out on the input end
-  at `1` in the end lift `φ_1`, and `J ∞ t` far out on the output end in the end lift `c + φ_∞`,
-  the end coordinates in which the perturbations of the family are `H_q(t) dt`;
-* for `L > 4` and period-one end structures which are jointly `C^n` on `ℝ × M`, it is jointly
-  `C^n` along `C^n` families of parameters `-1 < c < 2`, points of the capped domain `ℂ ∖ {1}` and
-  points of `M` (`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappedExchangeAlmostComplex`).
+* for $`L > 2`, at $`c = 0` it is the capping structure
+  {name}`TauCeti.SmoothTwoForm.Compatible.cappingAlmostComplex` at $`0` with neck length $`L`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_zero`), and at $`c = 1`,
+  if $`J \infty` has period one, its value at $`w` is the capping structure at $`1` of the exchanged
+  end structures {forward_lean}`TauCeti.Floer.exchangeEndData J` at $`1 - w`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_one`);
+* for $`L > 2` and $`-1 \le c \le 2`, on the disc $`\|w\| \le 1` it is the capping structure at $`0`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_of_norm_le`), so it is
+  $`J_0` on the image $`\|w\| \le \exp (-2\pi(L - 1)) / 2` of the pole disc of the plane, and it is
+  $`J_0` at the three punctures of the plumbed sphere $`\mathbb{C} \setminus \{0, 1, \psi_0(1)\}`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.cappedExchangeAlmostComplex_of_not`);
+* for $`0 \le c \le 1`, $`L \ge 2` and period-one end structures, it is $`J(1, t)` far out on the
+  input end at $`1` in the end lift $`\varphi_1`, and $`J \infty t` far out on the output end in the
+  end lift $`c + \varphi_{\infty}`, the end coordinates in which the perturbations of the family are
+  $`H_q(t) dt`;
+* for $`L > 4` and period-one end structures which are jointly $`C^n` on $`\mathbb{R} \times M`, it
+  is jointly $`C^n` along $`C^n` families of parameters $`-1 < c < 2`, points of the capped domain
+  $`\mathbb{C} \setminus \{1\}` and points of $`M`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_cappedExchangeAlmostComplex`).
 
-Finally, for `L > 4` the member `c = 1` of the family of Floer data is the pullback along
-`w ↦ 1 - w` of the data of the capping family at `1` with exchanged Hamiltonians and end
-structures: if `u` solves the Floer equation for the latter at `1 - w`, then `u (1 - ·)` solves it
-at `w` for the member `c = 1`
-(`TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_perturbedMFDeriv_cappedExchange_one`).
+Finally, for $`L > 4` the member $`c = 1` of the family of Floer data is the pullback along
+$`w \mapsto 1 - w` of the data of the capping family at $`1` with exchanged Hamiltonians and end
+structures: if $`u` solves the Floer equation for the latter at $`1 - w`, then $`u (1 - \cdot)`
+solves it at $`w` for the member $`c = 1`
+({forward}`TauCeti.SmoothTwoForm.Compatible.isComplexLinearMap_perturbedMFDeriv_cappedExchange_one`).
 This is the naturality of the Floer equation under the exchange,
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_one_sub`, applied to
-`TauCeti.Floer.cappedExchangePerturbation_one`.
+{name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_one_sub`, applied to
+{name}`TauCeti.Floer.cappedExchangePerturbation_one`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants and on the input exchange.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures agreeing with given ones on the cylindrical ends.
 -/
 
@@ -86,10 +93,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (J : Puncture → ℝ → SmoothAlmostComplexStructure I M) (hJ : ∀ q t, σ.Tames (J q t))
 
 open Classical in
-/-- **The input-exchange family capped at `0` on a manifold.** For a neck length `L` and `c ∈ ℝ`,
-relative to a `σ`-compatible base structure `J₀`, this is the negative plane structure of the
-input structures `J 0` in the plumbing coordinate `(w - c_0) / ψ'` on the half-neck `Re z > L/2`
-of the end at `0`, and the member `c` of the input-exchange family elsewhere. -/
+/-- *The input-exchange family capped at $`0` on a manifold.* For a neck length {lean}`L` and
+$`c \in \mathbb{R}`, relative to a {lean}`σ`-compatible base structure {lean}`J₀`, this is the
+negative plane structure of the input structures $`J(0)` in the plumbing coordinate
+$`(w - c_0) / \psi'` on the half-neck $`\operatorname{Re} z > L/2` of the end at $`0`, and the
+member {lean}`c` of the input-exchange family elsewhere. -/
 def cappedExchangeAlmostComplex (L c : ℝ) (w : ℂ) : SmoothAlmostComplexStructure I M :=
   if L / 2 < (zero.endCoord w).re then
     h₀.negativePlaneAlmostComplex (J zero) (hJ zero)
@@ -98,23 +106,23 @@ def cappedExchangeAlmostComplex (L c : ℝ) (w : ℂ) : SmoothAlmostComplexStruc
 
 variable {L c : ℝ} {w : ℂ}
 
-/-- On the half-neck `Re z > L/2` of the end at `0`, every member of the family is the negative
-plane structure of `J 0` in the plumbing coordinate. -/
+/-- On the half-neck $`\operatorname{Re} z > L/2` of the end at $`0`, every member of the family is
+the negative plane structure of $`J(0)` in the plumbing coordinate. -/
 theorem cappedExchangeAlmostComplex_of_lt_re_endCoord (hw : L / 2 < (zero.endCoord w).re) :
     h₀.cappedExchangeAlmostComplex J hJ L c w =
       h₀.negativePlaneAlmostComplex (J zero) (hJ zero)
         ((w - zero.endCenter) / zero.plumbingFactor L) :=
   ite_eq_left hw
 
-/-- Off the half-neck `Re z > L/2` of the end at `0`, the member `c` of the family is the member
-`c` of the input-exchange family. -/
+/-- Off the half-neck $`\operatorname{Re} z > L/2` of the end at $`0`, the member {lean}`c` of the
+family is the member {lean}`c` of the input-exchange family. -/
 theorem cappedExchangeAlmostComplex_of_re_endCoord_le (hw : (zero.endCoord w).re ≤ L / 2) :
     h₀.cappedExchangeAlmostComplex J hJ L c w = h₀.exchangeAlmostComplex J hJ c w :=
   ite_eq_right hw.not_gt
 
-/-- **The fiberwise description.** On the tangent space at `x`, the member `c` of the family at
-`w` is the linear structure `TauCeti.Floer.cappedExchangeAlmostComplex` of `J₀ x` and the end
-structures `J q t x`. -/
+/-- *The fiberwise description.* On the tangent space at {lean}`x`, the member {lean}`c` of the
+family at {lean}`w` is the linear structure {name}`TauCeti.Floer.cappedExchangeAlmostComplex` of
+{lean}`J₀ x` and the end structures $`J(q, t)(x)`. -/
 theorem almostComplexStructureAt_cappedExchangeAlmostComplex (L c : ℝ) (w : ℂ) (x : M) :
     (h₀.cappedExchangeAlmostComplex J hJ L c w).almostComplexStructureAt x =
       Floer.cappedExchangeAlmostComplex (h₀.compatibleAt x)
@@ -128,14 +136,14 @@ theorem almostComplexStructureAt_cappedExchangeAlmostComplex (L c : ℝ) (w : �
       Floer.cappedExchangeAlmostComplex_of_re_endCoord_le _ hw,
       almostComplexStructureAt_exchangeAlmostComplex]
 
-/-- Every member of the family is tamed by `σ`. -/
+/-- Every member of the family is tamed by {lean}`σ`. -/
 theorem tames_cappedExchangeAlmostComplex (L c : ℝ) (w : ℂ) :
     σ.Tames (h₀.cappedExchangeAlmostComplex J hJ L c w) := by
   unfold cappedExchangeAlmostComplex
   split_ifs
   exacts [tames_negativePlaneAlmostComplex h₀ _ _ _, tames_exchangeAlmostComplex h₀ J hJ c w]
 
-/-- Every member of the family is `σ`-compatible when the end structures are. -/
+/-- Every member of the family is {lean}`σ`-compatible when the end structures are. -/
 theorem compatible_cappedExchangeAlmostComplex (hJc : ∀ q t, σ.Compatible (J q t)) (L c : ℝ)
     (w : ℂ) : σ.Compatible (h₀.cappedExchangeAlmostComplex J hJ L c w) := by
   unfold cappedExchangeAlmostComplex
@@ -143,9 +151,9 @@ theorem compatible_cappedExchangeAlmostComplex (hJc : ∀ q t, σ.Compatible (J 
   exacts [compatible_negativePlaneAlmostComplex h₀ _ _ (hJc zero) _,
     compatible_exchangeAlmostComplex h₀ J hJ hJc c w]
 
-/-- **The capped disc.** For `L > 2` and `-1 ≤ c ≤ 2`, every member of the family is `J₀` on the
-disc of radius `exp (-2π(L - 1)) / 2` about the capped puncture `0`, the image under the plumbing
-map of the pole disc of the plane. -/
+/-- *The capped disc.* For $`L > 2` and $`-1 \le c \le 2`, every member of the family is {lean}`J₀`
+on the disc of radius $`\exp (-2\pi(L - 1)) / 2` about the capped puncture $`0`, the image under the
+plumbing map of the pole disc of the plane. -/
 theorem cappedExchangeAlmostComplex_eq_of_norm_le (hL : 2 < L) (hc : c ∈ Icc (-1) 2)
     (hw : ‖w‖ ≤ Real.exp (-(2 * π * (L - 1))) / 2) :
     h₀.cappedExchangeAlmostComplex J hJ L c w = J₀ :=
@@ -153,18 +161,18 @@ theorem cappedExchangeAlmostComplex_eq_of_norm_le (hL : 2 < L) (hc : c ∈ Icc (
     rw [almostComplexStructureAt_cappedExchangeAlmostComplex]
     exact Floer.cappedExchangeAlmostComplex_eq_of_norm_le _ hL hc hw ()
 
-/-- **The uncapped input.** For `L ≥ 2` and `-1 ≤ c ≤ 2`, every member of the family is `J₀` at
-the puncture `1`. -/
+/-- *The uncapped input.* For $`L \ge 2` and $`-1 \le c \le 2`, every member of the family is
+{lean}`J₀` at the puncture $`1`. -/
 theorem cappedExchangeAlmostComplex_endCenter_one (hL : 2 ≤ L) (hc : c ∈ Icc (-1) 2) :
     h₀.cappedExchangeAlmostComplex J hJ L c one.endCenter = J₀ :=
   SmoothAlmostComplexStructure.ext_almostComplexStructureAt fun x => by
     rw [almostComplexStructureAt_cappedExchangeAlmostComplex]
     exact Floer.cappedExchangeAlmostComplex_endCenter_one _ hL hc ()
 
-/-- **The punctures of the capped sphere.** For `L > 2` and `-1 ≤ c ≤ 2`, every member of the
-family is `J₀` at the three points `0`, `1` and `ψ_0(1)` missing from the plumbed four-punctured
-sphere `ℂ ∖ {0, 1, ψ_0(1)}`, where the capping structure at `0` is `J₀` too: `0` and `ψ_0(1)` lie in
-the image of the pole disc of the plane. -/
+/-- *The punctures of the capped sphere.* For $`L > 2` and $`-1 \le c \le 2`, every member of the
+family is {lean}`J₀` at the three points $`0`, $`1` and $`\psi_0(1)` missing from the plumbed
+four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi_0(1)\}`, where the capping structure at
+$`0` is {lean}`J₀` too: $`0` and $`\psi_0(1)` lie in the image of the pole disc of the plane. -/
 theorem cappedExchangeAlmostComplex_of_not (hL : 2 < L) (hc : c ∈ Icc (-1) 2)
     (hw : ¬((w ≠ 0 ∧ w ≠ 1) ∧ w ≠ zero.plumbingMap L 1)) :
     h₀.cappedExchangeAlmostComplex J hJ L c w = J₀ := by
@@ -175,9 +183,9 @@ theorem cappedExchangeAlmostComplex_of_not (hL : 2 < L) (hc : c ∈ Icc (-1) 2)
   · exact cappedExchangeAlmostComplex_eq_of_norm_le h₀ J hJ hL hc
       (by simpa [endCenter_zero] using (norm_plumbingMap_one_sub_endCenter_lt zero L).le)
 
-/-- **Near the capped puncture the family is the capping structure at `0`.** For `L > 2` and
-`-1 ≤ c ≤ 2`, on the disc `‖w‖ ≤ 1` the member `c` of the family is the capping structure at `0`
-of the pair of pants with end structures `J`. -/
+/-- *Near the capped puncture the family is the capping structure at $`0`.* For $`L > 2` and
+$`-1 \le c \le 2`, on the disc $`\|w\| \le 1` the member {lean}`c` of the family is the capping
+structure at $`0` of the pair of pants with end structures {lean}`J`. -/
 theorem cappedExchangeAlmostComplex_of_norm_le (hL : 2 < L) (hc : c ∈ Icc (-1) 2)
     (hw : ‖w‖ ≤ 1) :
     h₀.cappedExchangeAlmostComplex J hJ L c w = h₀.cappingAlmostComplex J hJ zero L w := by
@@ -189,9 +197,9 @@ theorem cappedExchangeAlmostComplex_of_norm_le (hL : 2 < L) (hc : c ∈ Icc (-1)
   · rw [cappingAlmostComplex_of_not h₀ J hJ hw',
       cappedExchangeAlmostComplex_of_not h₀ J hJ hL hc hw']
 
-/-- **The start of the family is the capping structure at `0`.** For `L > 2`, at `c = 0` the family
-is the structure obtained by plumbing the negative plane with end structures `J 0` into the end at
-`0` of the pair of pants with end structures `J`. -/
+/-- *The start of the family is the capping structure at $`0`.* For $`L > 2`, at $`c = 0` the family
+is the structure obtained by plumbing the negative plane with end structures $`J(0)` into the end at
+$`0` of the pair of pants with end structures {lean}`J`. -/
 theorem cappedExchangeAlmostComplex_zero (hL : 2 < L) :
     h₀.cappedExchangeAlmostComplex J hJ L 0 = h₀.cappingAlmostComplex J hJ zero L := by
   funext w
@@ -203,11 +211,12 @@ theorem cappedExchangeAlmostComplex_zero (hL : 2 < L) :
   · rw [cappingAlmostComplex_of_not h₀ J hJ hw,
       cappedExchangeAlmostComplex_of_not h₀ J hJ hL ⟨by norm_num, by norm_num⟩ hw]
 
-/-- **The end of the family is the exchanged capping structure at `1`.** For `L > 2`, if the
-output structures `J ∞` have period one in `t`, the member `c = 1` of the family at `w` is, at
-`1 - w`, the structure obtained by plumbing the negative plane with end structures `J 0` into the
-end at `1` of the pair of pants with exchanged end structures (`TauCeti.Floer.exchangeEndData`:
-`J 1` at `0`, `J 0` at `1` and `t ↦ J ∞ (t + 1/2)` at `∞`). -/
+/-- *The end of the family is the exchanged capping structure at $`1`.* For $`L > 2`, if the output
+structures $`J \infty` have period one in $`t`, the member $`c = 1` of the family at {lean}`w` is,
+at $`1 - w`, the structure obtained by plumbing the negative plane with end structures $`J(0)` into
+the end at $`1` of the pair of pants with exchanged end structures
+({name}`TauCeti.Floer.exchangeEndData`: $`J(1)` at $`0`, $`J(0)` at $`1` and
+$`t \mapsto J \infty (t + 1/2)` at $`\infty`). -/
 theorem cappedExchangeAlmostComplex_one (hL : 2 < L) (hJp : Periodic (J inf) 1)
     (hJ' : ∀ q t, σ.Tames (Floer.exchangeEndData J q t)) (w : ℂ) :
     h₀.cappedExchangeAlmostComplex J hJ L 1 w =
@@ -237,9 +246,10 @@ theorem cappedExchangeAlmostComplex_one (hL : 2 < L) (hJp : Periodic (J inf) 1)
     rw [cappingAlmostComplex_of_not h₀ _ hJ' hw,
       cappedExchangeAlmostComplex_of_not h₀ J hJ hL ⟨by norm_num, by norm_num⟩ hw']
 
-/-- **The family is `J 1 t` far out on the remaining input end.** For `L ≥ 0` and `0 ≤ c ≤ 1`, if
-`J 1` has period one in `t`, then on the part `s ≥ 2` of the input end at `1` the member `c` of the
-family at the point with end coordinates `z = s + i t` is `J 1 t`. -/
+/-- *The family is $`J(1, t)` far out on the remaining input end.* For $`L \ge 0` and
+$`0 \le c \le 1`, if $`J(1)` has period one in $`t`, then on the part $`s \ge 2` of the input end at
+$`1` the member {lean}`c` of the family at the point with end coordinates $`z = s + i t` is
+$`J(1, t)`. -/
 theorem cappedExchangeAlmostComplex_cylindricalEndLift (hJp : Periodic (J one) 1) (hL : 0 ≤ L)
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : 2 ≤ z.re) :
     h₀.cappedExchangeAlmostComplex J hJ L c (one.cylindricalEndLift z) = J one z.im :=
@@ -248,9 +258,10 @@ theorem cappedExchangeAlmostComplex_cylindricalEndLift (hJp : Periodic (J one) 1
     exact Floer.cappedExchangeAlmostComplex_cylindricalEndLift _ (fun t => by simp only [hJp t])
       hL hc₀ hc₁ hz ()
 
-/-- **The family is `J ∞ t` far out on the output end.** For `L ≥ 2` and `0 ≤ c ≤ 1`, if `J ∞` has
-period one in `t`, then on the part `s ≤ -2` of the output end recentred at `c`, the member `c` of
-the family at the point `c + φ_∞(z)` with end coordinates `z = s + i t` is `J ∞ t`. -/
+/-- *The family is $`J \infty t` far out on the output end.* For $`L \ge 2` and $`0 \le c \le 1`, if
+$`J \infty` has period one in $`t`, then on the part $`s \le -2` of the output end recentred at
+{lean}`c`, the member {lean}`c` of the family at the point $`c + \varphi_{\infty}(z)` with end
+coordinates $`z = s + i t` is $`J \infty t`. -/
 theorem cappedExchangeAlmostComplex_add_cylindricalEndLift_inf (hJp : Periodic (J inf) 1)
     (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {z : ℂ} (hz : z.re ≤ -2) :
     h₀.cappedExchangeAlmostComplex J hJ L c (c + inf.cylindricalEndLift z) = J inf z.im :=
@@ -261,12 +272,13 @@ theorem cappedExchangeAlmostComplex_add_cylindricalEndLift_inf (hJp : Periodic (
 
 /-! ### Smoothness -/
 
-/-- **The family is smooth.** For end structures which have period one in `t` and are `C^n` on
-`ℝ × M`, and a neck length `L > 4`, the input-exchange family capped at `0` is `C^n` as a section of
-the tangent endomorphism bundle along `b`, read along `C^n` families of parameters `c`, domain
-points `f` and target points `b`, provided `-1 < c < 2` and every domain point lies in the capped
-domain `ℂ ∖ {1}`. The family may depend on further manifold parameters. On the disc `‖w‖ < 1` it is
-the capping structure at `0`, and off the disc `‖w‖ ≤ 1/2` it is the input-exchange family. -/
+/-- *The family is smooth.* For end structures which have period one in $`t` and are $`C^n` on
+$`\mathbb{R} \times M`, and a neck length $`L > 4`, the input-exchange family capped at $`0` is
+$`C^n` as a section of the tangent endomorphism bundle along {lean}`b`, read along $`C^n` families
+of parameters {lean}`c`, domain points {lean}`f` and target points {lean}`b`, provided $`-1 < c < 2`
+and every domain point lies in the capped domain $`\mathbb{C} \setminus \{1\}`. The family may
+depend on further manifold parameters. On the disc $`\|w\| < 1` it is the capping structure at $`0`,
+and off the disc $`\|w\| \le 1/2` it is the input-exchange family. -/
 theorem contMDiff_cappedExchangeAlmostComplex {F G N : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace G] {I' : ModelWithCorners ℝ F G} [TopologicalSpace N]
     [ChartedSpace G N] {n : ℕ∞ω} [ENat.LEInfty n] (hJp : ∀ q, Periodic (J q) 1)
@@ -312,14 +324,15 @@ theorem contMDiff_cappedExchangeAlmostComplex {F G N : Type*} [NormedAddCommGrou
 
 /-! ### Solutions at the end of the family -/
 
-/-- **Solutions at the end of the family.** Let `σ'(z) = (1, 0) - z` be the exchange `w ↦ 1 - w`
-in the real coordinates `ℝ × ℝ ≃ ℂ`, let the Hamiltonians `H_q` on `M` have period one and be
-`C¹`, let the output structures `J ∞` have period one, and let `L > 4`. If `u` is differentiable at
-a point `σ'(z)` of the capped domain `ℂ ∖ {0}` and solves the Floer equation there for the data of
-the capping family at `1` with exchanged Hamiltonians and end structures, then `u ∘ σ'` solves the
-Floer equation at `z` for the member `c = 1` of the family capped at `0`: the perturbation
-`TauCeti.Floer.cappedExchangePerturbation H L 1` with the almost complex structure
-`cappedExchangeAlmostComplex h₀ J hJ L 1`. -/
+/-- *Solutions at the end of the family.* Let $`\sigma'(z) = (1, 0) - z` be the exchange
+$`w \mapsto 1 - w` in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, let
+the Hamiltonians $`H_q` on {lean}`M` have period one and be $`C^1`, let the output structures
+$`J \infty` have period one, and let $`L > 4`. If {lean}`u` is differentiable at a point
+$`\sigma'(z)` of the capped domain $`\mathbb{C} \setminus \{0\}` and solves the Floer equation there
+for the data of the capping family at $`1` with exchanged Hamiltonians and end structures, then
+$`u \circ \sigma'` solves the Floer equation at {lean}`z` for the member $`c = 1` of the family
+capped at $`0`: the perturbation {lean}`TauCeti.Floer.cappedExchangePerturbation H L 1` with the
+almost complex structure {lean}`cappedExchangeAlmostComplex h₀ J hJ L 1`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_cappedExchange_one {H : Puncture → ℝ → M → ℝ}
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L)

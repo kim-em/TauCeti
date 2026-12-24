@@ -9,39 +9,47 @@ public import TauCeti.Geometry.Symplectic.Floer.Chart
 public import TauCeti.Geometry.Symplectic.Floer.Isolation
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Cutoff
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer trajectories in a manifold near a nondegenerate orbit in a symplectic chart
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, and let `H : ℝ → M → ℝ` be a `C²` Hamiltonian, `1`-periodic in time. Let
-`φ : M ⊇ U → V` be a symplectic chart: a smooth partial diffeomorphism onto an open subset of a
-symplectic vector space `(V, ω₀)` with `ω_y(v, w) = ω₀(dφ_y v, dφ_y w)` on its source. Darboux's
-theorem (`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`) supplies such a chart around
-every point of a finite-dimensional boundaryless symplectic manifold.
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, and let $`H : \mathbb{R} \to M \to \mathbb{R}` be a $`C^2` Hamiltonian,
+$`1`-periodic in time. Let $`\varphi : M \supseteq U \to V` be a symplectic chart: a smooth partial
+diffeomorphism onto an open subset of a symplectic vector space $`(V, \omega_0)` with
+$`\omega_y(v, w) = \omega_0(d\varphi_y v, d\varphi_y w)` on its source. Darboux's theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`)
+supplies such a chart around every point of a finite-dimensional boundaryless symplectic manifold.
 
-This file proves the manifold counterpart of `TauCeti.SymplecticForm.exists_pos_forall_eq_of_floer`
-for a `1`-periodic orbit of `H` whose image lies in the source of the chart. Write `x : ℝ → V` for
-the orbit read in the chart: a `1`-periodic orbit of the Hamiltonian `y ↦ H(t, φ⁻¹ y)` with values
-in the target of `φ`, so that `φ⁻¹ ∘ x` is the orbit in `M`. If `x` is nondegenerate, then the
-stationary cylinder over `φ⁻¹ ∘ x` is isolated among all finite-energy Floer trajectories in `M`,
-uniformly in the trajectory. For tameness constants `0 < c` and `C` there is `δ > 0` such that
-every `C²` solution `u : ℝ × ℝ → M` of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with
-`1`-periodic loops and finite energy, whose image lies in the source of `φ` with
-`‖φ(u(s, t)) - x(t)‖ ≤ δ` for all `s` and `t`, is the stationary cylinder: `u(s, t) = φ⁻¹(x(t))`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_floer`). The tameness constants
-refer to the structures `J(s, t, u(s, t))` read in the chart.
+This file proves the manifold counterpart of
+{name}`TauCeti.SymplecticForm.exists_pos_forall_eq_of_floer` for a $`1`-periodic orbit of $`H` whose
+image lies in the source of the chart. Write $`x : \mathbb{R} \to V` for the orbit read in the
+chart: a $`1`-periodic orbit of the Hamiltonian $`y \mapsto H(t, \varphi^{-1} y)` with values in the
+target of $`\varphi`, so that $`\varphi^{-1} \circ x` is the orbit in $`M`. If $`x` is
+nondegenerate, then the stationary cylinder over $`\varphi^{-1} \circ x` is isolated among all
+finite-energy Floer trajectories in $`M`, uniformly in the trajectory. For tameness constants
+$`0 < c` and $`C` there is $`\delta > 0` such that every $`C^2` solution
+$`u : \mathbb{R} \times \mathbb{R} \to M` of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` with $`1`-periodic loops and finite energy,
+whose image lies in the source of $`\varphi` with $`\|\varphi(u(s, t)) - x(t)\| \le \delta` for all
+$`s` and $`t`, is the stationary cylinder: $`u(s, t) = \varphi^{-1}(x(t))`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_floer`). The tameness
+constants refer to the structures $`J(s, t, u(s, t))` read in the chart.
 
-The proof reads the trajectory in the chart and applies the vector-space theorem. The
-Hamiltonian read in the chart, `y ↦ H(t, φ⁻¹ y)`, is only defined on the target of `φ`; a cutoff
-equal to one near a compact neighbourhood of the orbit globalizes it to a `C²` Hamiltonian on `V`,
-`1`-periodic in time, which agrees with it near that neighbourhood
-(`PartialDiffeomorph.exists_contDiff_eventuallyEq_comp_symm`). There the two Hamiltonians have
+The proof reads the trajectory in the chart and applies the vector-space theorem. The Hamiltonian
+read in the chart, $`y \mapsto H(t, \varphi^{-1} y)`, is only defined on the target of $`\varphi`; a
+cutoff equal to one near a compact neighbourhood of the orbit globalizes it to a $`C^2` Hamiltonian
+on $`V`, $`1`-periodic in time, which agrees with it near that neighbourhood
+({name}`PartialDiffeomorph.exists_contDiff_eventuallyEq_comp_symm`). There the two Hamiltonians have
 the same Hamiltonian vector fields, so the orbit and its nondegeneracy are those of the globalized
-Hamiltonian. A trajectory close enough to the orbit stays in that neighbourhood, so its
-coordinate map `φ ∘ u` solves the Floer equation of `(V, ω₀)` for the globalized Hamiltonian and
-has the energy density of `u` (`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_comp`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_perturbedFDeriv_comp_iff`).
+Hamiltonian. A trajectory close enough to the orbit stays in that neighbourhood, so its coordinate
+map $`\varphi \circ u` solves the Floer equation of $`(V, \omega_0)` for the globalized Hamiltonian
+and has the energy density of $`u`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_comp`,
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_perturbedFDeriv_comp_iff`).
 
 The orbit is assumed to lie in a single symplectic chart, as constant orbits always do. An orbit
 whose image does not lie in a single symplectic chart needs a symplectic chart along the whole
@@ -49,7 +57,7 @@ loop, which is not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on Floer trajectories near nondegenerate orbits.
 -/
 
@@ -65,12 +73,14 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SmoothTwoForm I M} {ω₀ : SymplecticForm V} {H : ℝ → M → ℝ} {x : ℝ → V} {c : ℝ}
 
-/-- **A Floer trajectory read in a symplectic chart.** Let `H'` agree near every point of a set `K`
-with the Hamiltonian `y ↦ H(t, φ⁻¹ y)` read in a symplectic chart `φ`, for all times, and let
-`u` be a `C²` solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on
-`ℝ × [0, 1]` with values in the source of `φ` and with `φ ∘ u` in `K`. Then the coordinate map
-`φ ∘ u` solves the Floer equation of `(V, ω₀)` for `H'` and the structures `J'` read in the
-chart, and it has the same Floer energy as `u` over `ℝ × [0, 1]`. -/
+/-- *A Floer trajectory read in a symplectic chart.* Let {lean}`H'` agree near every point of a set
+{lean}`K` with the Hamiltonian $`y \mapsto H(t, \varphi^{-1} y)` read in a symplectic chart
+{lean}`φ`, for all times, and let {lean}`u` be a $`C^2` solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]` with values in
+the source of {lean}`φ` and with $`\varphi \circ u` in {lean}`K`. Then the coordinate map
+$`\varphi \circ u` solves the Floer equation of $`(V, \omega_0)` for {lean}`H'` and the structures
+{lean}`J'` read in the chart, and it has the same Floer energy as {lean}`u` over
+$`\mathbb{R} \times [0, 1]`. -/
 private theorem isComplexLinearMap_perturbedFDeriv_comp_and_lintegral_eq (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ φ.source, ∀ v w : TangentSpace I y,
@@ -114,18 +124,20 @@ private theorem isComplexLinearMap_perturbedFDeriv_comp_and_lintegral_eq (hω : 
     (hHloc z z.2) (differentiableAt_const _) (hH'd z.2 _)
   exact ⟨hφz, by simp only [hdens]⟩
 
-/-- **Floer trajectories near a nondegenerate orbit in a symplectic chart are stationary.** Let
-`ω` be a nondegenerate two-form on `M`, let `φ` be a smooth partial diffeomorphism from `M` onto
-an open subset of `V` pulling the symplectic form `ω₀` back to `ω` on its source, and let `H` be a
-`C²` Hamiltonian on `M`, `1`-periodic in time. Let `x` be a `1`-periodic orbit of the Hamiltonian
-read in the chart, `y ↦ H(t, φ⁻¹ y)`, with values in the target of `φ`, which is nondegenerate: the
-propagator of its linearized equation has no nonzero fixed vector at time `1`. Let `0 < c` and `C`
-be tameness constants. Then there is `δ > 0` with the following property. Let `u` be a `C²`
-solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]`, with
-`1`-periodic loops and finite energy, whose structures `J(z, u z)`, read in the chart as `J' z`,
-satisfy `c ‖v‖² ≤ ω₀(v, J' z v)` and `‖J' z v‖ ≤ C ‖v‖`. If `u` takes values in the source of `φ`
-with `‖φ(u(s, t)) - x(t)‖ ≤ δ` for all `s` and `t`, then `u` is the stationary cylinder over the
-orbit: `u(s, t) = φ⁻¹(x(t))`. -/
+/-- *Floer trajectories near a nondegenerate orbit in a symplectic chart are stationary.* Let
+{lean}`ω` be a nondegenerate two-form on {lean}`M`, let {lean}`φ` be a smooth partial diffeomorphism
+from {lean}`M` onto an open subset of {lean}`V` pulling the symplectic form {lean}`ω₀` back to
+{lean}`ω` on its source, and let {lean}`H` be a $`C^2` Hamiltonian on {lean}`M`, $`1`-periodic in
+time. Let {lean}`x` be a $`1`-periodic orbit of the Hamiltonian read in the chart,
+$`y \mapsto H(t, \varphi^{-1} y)`, with values in the target of {lean}`φ`, which is nondegenerate:
+the propagator of its linearized equation has no nonzero fixed vector at time $`1`. Let $`0 < c` and
+{lean}`C` be tameness constants. Then there is $`\delta > 0` with the following property. Let $`u`
+be a $`C^2` solution of the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]`, with $`1`-periodic loops and finite energy, whose structures
+$`J(z, u(z))`, read in the chart as $`J'(z)`, satisfy $`c \|v\|^2 \le \omega_0(v, J'(z) v)` and
+$`\|J' z v\| \le C \|v\|`. If $`u` takes values in the source of {lean}`φ` with
+$`\|\varphi(u(s, t)) - x(t)\| \le \delta` for all $`s` and $`t`, then $`u` is the stationary
+cylinder over the orbit: $`u(s, t) = \varphi^{-1}(x(t))`. -/
 theorem exists_pos_forall_eq_of_floer (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ φ.source, ∀ v w : TangentSpace I y,

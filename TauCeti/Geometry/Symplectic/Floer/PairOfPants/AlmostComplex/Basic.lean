@@ -8,61 +8,67 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Basic
 public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 import Mathlib.Geometry.Manifold.Algebra.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domain-dependent almost complex structures on the pair of pants
 
-The pair-of-pants product counts solutions of `(du - X_K)^{0,1} = 0` for an almost complex
-structure `J_z` depending on the point `z` of the thrice-punctured sphere `S = ℂ ∖ {0, 1}`. On the
-cylindrical end `q`, far out, `J_z` must be the time-dependent structure `J_q(t)` already chosen
-for the Floer complex of that end, just as the perturbation must be `H_q(t) dt` there
-(`TauCeti.Floer.pairOfPantsPerturbation`). This file constructs such a structure, tame or
-compatible, from any three period-one families of structures on the ends.
+The pair-of-pants product counts solutions of $`(du - X_K)^{0,1} = 0` for an almost complex
+structure $`J_z` depending on the point $`z` of the thrice-punctured sphere
+$`S = \mathbb{C} \setminus \{0, 1\}`. On the cylindrical end $`q`, far out, $`J_z` must be the
+time-dependent structure $`J_q(t)` already chosen for the Floer complex of that end, just as the
+perturbation must be $`H_q(t) dt` there ({name}`TauCeti.Floer.pairOfPantsPerturbation`). This file
+constructs such a structure, tame or compatible, from any three period-one families of structures on
+the ends.
 
-The structures act on a fixed symplectic vector space `(V, ω)` and may also depend on a point `x`
-of a manifold `M` (for a vector space target, `M = V`). Fix an `ω`-compatible base structure
-`J₀`. The Cayley transform `J ↦ -(1 + J₀ J)(1 - J₀ J)⁻¹` identifies the `ω`-tame structures with
-the Cayley ball, a convex set containing `0 = cayley J₀`, and the `ω`-compatible ones with the
-convex compatible Cayley ball (`TauCeti.SymplecticForm.Compatible.cayleyEquiv`,
-`TauCeti.SymplecticForm.Compatible.cayley_mem_compatibleCayleyBall_iff`). The structure
-`TauCeti.Floer.pairOfPantsAlmostComplex` is the inverse Cayley transform of
+The structures act on a fixed symplectic vector space $`(V, \omega)` and may also depend on a point
+$`x` of a manifold $`M` (for a vector space target, $`M = V`). Fix an $`\omega`-compatible base
+structure $`J_0`. The Cayley transform $`J \mapsto -(1 + J_0 J)(1 - J_0 J)^{-1}` identifies the
+$`\omega`-tame structures with the Cayley ball, a convex set containing
+$`0 = \operatorname{cayley}(J_0)`, and the $`\omega`-compatible ones with the convex compatible
+Cayley ball ({name}`TauCeti.SymplecticForm.Compatible.cayleyEquiv`,
+{name}`TauCeti.SymplecticForm.Compatible.cayley_mem_compatibleCayleyBall_iff`). The structure
+{forward}`TauCeti.Floer.pairOfPantsAlmostComplex` is the inverse Cayley transform of
 
-`∑ q, β(±s_q(w) - 1) • cayley (J_q(t_q(w), x))`,
+$`\sum_q \beta(\pm s_q(w) - 1) \cdot \operatorname{cayley}(J_q(t_q(w), x))`,
 
-where `(s_q, t_q)` are the coordinates of the end `q`, the sign is that of the end, and `β` is the
-smooth transition from `0` on `(-∞, 0]` to `1` on `[1, ∞)`. The cutoffs of distinct ends have
-disjoint supports, so at each point at most one term is nonzero, and it is a point of the segment
-from `0` to the Cayley transform of a tame (or compatible) structure. More generally,
-`TauCeti.Floer.endWeightedAlmostComplex` is the inverse Cayley transform of
-`∑ q, c q w • cayley (J_q(t_q(w), x))` for any weights `c q w ∈ [0, 1]` that vanish off the parts
-`±s > 0` of their ends; it is tame, compatible when the end structures are, given on the ends by
-`TauCeti.Floer.cayley_endWeightedAlmostComplex_cylindricalEndLift_of_pos`, and smooth wherever
-its Cayley transform is (`TauCeti.Floer.contMDiffAt_endWeightedAlmostComplex`). The pair-of-pants
-structure is the case of the cutoffs `β(±s_q(w) - 1)`. The results are:
+where $`(s_q, t_q)` are the coordinates of the end $`q`, the sign is that of the end, and $`\beta`
+is the smooth transition from $`0` on $`(-\infty, 0]` to $`1` on $`[1, \infty)`. The cutoffs of
+distinct ends have disjoint supports, so at each point at most one term is nonzero, and it is a
+point of the segment from $`0` to the Cayley transform of a tame (or compatible) structure. More
+generally, {forward}`TauCeti.Floer.endWeightedAlmostComplex` is the inverse Cayley transform of
+$`\sum_q c(q, w) \cdot \operatorname{cayley}(J_q(t_q(w), x))` for any weights $`c q w \in [0, 1]`
+that vanish off the parts $`\pm s > 0` of their ends; it is tame, compatible when the end structures
+are, given on the ends by
+{forward}`TauCeti.Floer.cayley_endWeightedAlmostComplex_cylindricalEndLift_of_pos`, and smooth
+wherever its Cayley transform is ({forward}`TauCeti.Floer.contMDiffAt_endWeightedAlmostComplex`).
+The pair-of-pants structure is the case of the cutoffs $`\beta(\pm s_q(w) - 1)`. The results are:
 
-* `TauCeti.Floer.tames_pairOfPantsAlmostComplex` and
-  `TauCeti.Floer.compatible_pairOfPantsAlmostComplex`: the structure is `ω`-tame, and it is
-  `ω`-compatible when the end structures are.
-* `TauCeti.Floer.cayley_pairOfPantsAlmostComplex_cylindricalEndLift_of_pos`: if `J_q` has period
-  one in `t`, then on the part `±s > 0` of the end `q` its Cayley transform is
-  `β(±s - 1) • cayley (J_q(t, x))`.
-* `TauCeti.Floer.pairOfPantsAlmostComplex_cylindricalEndLift`: if `J_q` has period one in `t`,
-  then on the part `±s ≥ 2` of the end `q` it is `J_q(t, x)`.
-* `TauCeti.Floer.exists_cylindricalEndLift_of_pairOfPantsAlmostComplex_ne`: it is `J₀` off the
-  parts `±s > 1` of the three ends; in particular it is `J₀` at the punctures `0` and `1`
-  (`TauCeti.Floer.pairOfPantsAlmostComplex_endCenter`).
-* `TauCeti.Floer.pairOfPantsAlmostComplex_update_inf_base_eq`: the input part is `J₀` at distance
-  at least `1/2` from both inputs.
-* `TauCeti.Floer.contMDiffAt_pairOfPantsAlmostComplex`: for `C^n` families of period one, it is
-  `C^n` on `S × M`.
+* {forward}`TauCeti.Floer.tames_pairOfPantsAlmostComplex` and
+  {forward}`TauCeti.Floer.compatible_pairOfPantsAlmostComplex`: the structure is $`\omega`-tame, and
+  it is $`\omega`-compatible when the end structures are.
+* {forward}`TauCeti.Floer.cayley_pairOfPantsAlmostComplex_cylindricalEndLift_of_pos`: if $`J_q` has
+  period one in $`t`, then on the part $`\pm s > 0` of the end $`q` its Cayley transform is
+  $`\beta(\pm s - 1) \cdot \operatorname{cayley}(J_q(t, x))`.
+* {forward}`TauCeti.Floer.pairOfPantsAlmostComplex_cylindricalEndLift`: if $`J_q` has period one in
+  $`t`, then on the part $`\pm s \ge 2` of the end $`q` it is $`J_q(t, x)`.
+* {forward}`TauCeti.Floer.exists_cylindricalEndLift_of_pairOfPantsAlmostComplex_ne`: it is $`J_0`
+  off the parts $`\pm s > 1` of the three ends; in particular it is $`J_0` at the punctures $`0` and
+  $`1` ({forward}`TauCeti.Floer.pairOfPantsAlmostComplex_endCenter`).
+* {forward}`TauCeti.Floer.pairOfPantsAlmostComplex_update_inf_base_eq`: the input part is $`J_0` at
+  distance at least $`1/2` from both inputs.
+* {forward}`TauCeti.Floer.contMDiffAt_pairOfPantsAlmostComplex`: for $`C^n` families of period one,
+  it is $`C^n` on $`S \times M`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   domain-dependent almost complex structures agreeing with given ones on the cylindrical ends.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Section 2.5, on the
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Section 2.5, on the
   Cayley transform and the contractibility of the spaces of tame and compatible structures.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Section 9, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Section 9, on
   perturbation data on punctured surfaces that agree with the Floer data on the ends.
 -/
 
@@ -81,9 +87,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
 
 omit [FiniteDimensional ℝ V] in
-/-- If the Cayley transforms of all the end structures lie in a convex set containing `0`, so does
-every sum of them with weights `c q ∈ [0, 1]` that vanish off the parts `±s > 0` of their ends:
-the parts `±s > 0` of distinct ends are disjoint, so at most one weight is nonzero at each
+/-- If the Cayley transforms of all the end structures lie in a convex set containing $`0`, so does
+every sum of them with weights $`c q \in [0, 1]` that vanish off the parts $`\pm s > 0` of their
+ends: the parts $`\pm s > 0` of distinct ends are disjoint, so at most one weight is nonzero at each
 point. -/
 theorem sum_smul_cayley_mem {s : Set (Module.End ℝ V)} (hs : Convex ℝ s)
     (h0 : (0 : Module.End ℝ V) ∈ s) {J : Puncture → ℝ → M → AlmostComplexStructure V}
@@ -104,12 +110,13 @@ theorem sum_smul_cayley_mem {s : Set (Module.End ℝ V)} (hs : Convex ℝ s)
     simpa [h] using h0
 
 /-- The domain-dependent almost complex structure on the pair of pants given by families
-`J q t x` of `ω`-tame structures on its three ends, relative to an `ω`-compatible base structure
-`J₀`, and by weights `c q w ∈ [0, 1]` that vanish off the parts `±s > 0` of their ends. At `w ∈ ℂ`
-and `x ∈ M` it is the inverse Cayley transform, relative to `J₀`, of
-`∑ q, c q w • cayley (J q (t_q(w)) x)`, where `t_q` is the angular coordinate of the end `q`. The
-pair-of-pants structure `TauCeti.Floer.pairOfPantsAlmostComplex` is the case of the cutoffs
-`β(±s_q(w) - 1)`. -/
+$`J(q, t, x)` of {lean}`ω`-tame structures on its three ends, relative to an {lean}`ω`-compatible
+base structure {lean}`J₀`, and by weights $`c q w \in [0, 1]` that vanish off the parts $`\pm s > 0`
+of their ends. At $`w \in \mathbb{C}` and $`x \in M` it is the inverse Cayley transform, relative to
+{lean}`J₀`, of $`\sum_q c(q, w) \cdot \operatorname{cayley}(J(q, t_q(w), x))`, where $`t_q` is the
+angular coordinate of the end $`q`. The pair-of-pants structure
+{forward}`TauCeti.Floer.pairOfPantsAlmostComplex` is the case of the cutoffs
+$`\beta(\pm s_q(w) - 1)`. -/
 def endWeightedAlmostComplex (h₀ : ω.Compatible J₀)
     (J : Puncture → ℝ → M → AlmostComplexStructure V) (hJ : ∀ q t x, ω.Tames (J q t x))
     (c : Puncture → ℂ → ℝ) (hc : ∀ q w, c q w ∈ Icc 0 1)
@@ -125,21 +132,21 @@ variable {J : Puncture → ℝ → M → AlmostComplexStructure V} {hJ : ∀ q t
   {c : Puncture → ℂ → ℝ} {hc : ∀ q w, c q w ∈ Icc 0 1}
   {hc₀ : ∀ q w, c q w ≠ 0 → 0 < q.endSign * (q.endCoord w).re}
 
-/-- The end-weighted structure is tamed by `ω`. -/
+/-- The end-weighted structure is tamed by {lean}`ω`. -/
 theorem tames_endWeightedAlmostComplex (h₀ : ω.Compatible J₀) (w : ℂ) (x : M) :
     ω.Tames (endWeightedAlmostComplex h₀ J hJ c hc hc₀ w x) :=
   (h₀.cayleyEquiv.symm _).property
 
-/-- The Cayley transform of the end-weighted structure, relative to `J₀`, is the weighted sum
-`∑ q, c q w • cayley (J q (t_q(w)) x)`. This characterizes the structure, since the Cayley
-transform is injective on tame structures. -/
+/-- The Cayley transform of the end-weighted structure, relative to {lean}`J₀`, is the weighted sum
+$`\sum_q c(q, w) \cdot \operatorname{cayley}(J(q, t_q(w), x))`. This characterizes the structure,
+since the Cayley transform is injective on tame structures. -/
 @[simp]
 theorem cayley_endWeightedAlmostComplex (h₀ : ω.Compatible J₀) (w : ℂ) (x : M) :
     J₀.cayley (endWeightedAlmostComplex h₀ J hJ c hc hc₀ w x) =
       ∑ q, c q w • J₀.cayley (J q (q.endCoord w).im x) := by
   rw [endWeightedAlmostComplex, ← h₀.cayleyEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- The end-weighted structure is `ω`-compatible when the structures on the ends are. -/
+/-- The end-weighted structure is {lean}`ω`-compatible when the structures on the ends are. -/
 theorem compatible_endWeightedAlmostComplex (h₀ : ω.Compatible J₀)
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (w : ℂ) (x : M) :
     ω.Compatible (endWeightedAlmostComplex h₀ J hJ c hc hc₀ w x) := by
@@ -150,9 +157,9 @@ theorem compatible_endWeightedAlmostComplex (h₀ : ω.Compatible J₀)
     (fun q t x => (h₀.cayley_mem_compatibleCayleyBall_iff (hJ q t x)).mpr (hJc q t x))
     (fun q => hc q w) (fun q => hc₀ q w) x
 
-/-- **The end-weighted structure on an end.** If `J q` has period one in `t`, then on the part
-`±s > 0` of the end `q`, the Cayley transform of the end-weighted structure at the point `w` with
-end coordinates `z = s + i t` is `c q w • cayley (J q t x)`. -/
+/-- *The end-weighted structure on an end.* If {lean}`J q` has period one in $`t`, then on the part
+$`\pm s > 0` of the end {lean}`q`, the Cayley transform of the end-weighted structure at the point
+$`w` with end coordinates $`z = s + i t` is $`c(q, w) \cdot \operatorname{cayley}(J(q, t, x))`. -/
 theorem cayley_endWeightedAlmostComplex_cylindricalEndLift_of_pos (h₀ : ω.Compatible J₀)
     {q : Puncture} (hJp : Function.Periodic (J q) 1) {z : ℂ} (hz : 0 < q.endSign * z.re)
     (x : M) :
@@ -169,11 +176,13 @@ theorem cayley_endWeightedAlmostComplex_cylindricalEndLift_of_pos (h₀ : ω.Com
   · simp
 
 /-- The domain-dependent almost complex structure on the pair of pants given by families
-`J q t x` of `ω`-tame structures on its three ends, relative to an `ω`-compatible base structure
-`J₀`. At `w ∈ ℂ` and `x ∈ M` it is the inverse Cayley transform, relative to `J₀`, of
-`∑ q, β(±s_q(w) - 1) • cayley (J q (t_q(w)) x)`, where `(s_q, t_q)` are the coordinates of the end
-`q` and `β` is the smooth transition function. It is `J₀` off the ends, and, when `J q` has period
-one in `t`, it is `J q t x` far out on the end `q`. -/
+$`J(q, t, x)` of {lean}`ω`-tame structures on its three ends, relative to an {lean}`ω`-compatible
+base structure {lean}`J₀`. At $`w \in \mathbb{C}` and $`x \in M` it is the inverse Cayley transform,
+relative to {lean}`J₀`, of
+$`\sum_q \beta(\pm s_q(w) - 1) \cdot \operatorname{cayley}(J(q, t_q(w), x))`, where $`(s_q, t_q)`
+are the coordinates of the end $`q` and $`\beta` is the smooth transition function. It is {lean}`J₀`
+off the ends, and, when $`J(q)` has period one in $`t`, it is $`J(q, t, x)` far out on the end $`q`.
+-/
 def pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀)
     (J : Puncture → ℝ → M → AlmostComplexStructure V) (hJ : ∀ q t x, ω.Tames (J q t x))
     (w : ℂ) (x : M) : AlmostComplexStructure V :=
@@ -182,14 +191,14 @@ def pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀)
     (fun _ _ => mem_Icc.2 ⟨smoothTransition.nonneg _, smoothTransition.le_one _⟩)
     (fun _ _ hq => zero_lt_one.trans (one_lt_endSign_mul_re_endCoord hq).1) w x
 
-/-- The pair-of-pants structure is tamed by `ω`. -/
+/-- The pair-of-pants structure is tamed by {lean}`ω`. -/
 theorem tames_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀) (w : ℂ) (x : M) :
     ω.Tames (pairOfPantsAlmostComplex h₀ J hJ w x) :=
   tames_endWeightedAlmostComplex h₀ w x
 
-/-- The Cayley transform of the pair-of-pants structure, relative to `J₀`, is the cutoff-weighted
-sum `∑ q, β(±s_q(w) - 1) • cayley (J q (t_q(w)) x)`. This characterizes the structure, since the
-Cayley transform is injective on tame structures. -/
+/-- The Cayley transform of the pair-of-pants structure, relative to {lean}`J₀`, is the
+cutoff-weighted sum $`\sum_q \beta(\pm s_q(w) - 1) \cdot \operatorname{cayley}(J(q, t_q(w), x))`.
+This characterizes the structure, since the Cayley transform is injective on tame structures. -/
 @[simp]
 theorem cayley_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀) (w : ℂ) (x : M) :
     J₀.cayley (pairOfPantsAlmostComplex h₀ J hJ w x) =
@@ -197,7 +206,7 @@ theorem cayley_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀) (w : ℂ) (x
         J₀.cayley (J q (q.endCoord w).im x) :=
   cayley_endWeightedAlmostComplex h₀ w x
 
-/-- The pair-of-pants structure is `ω`-compatible when the structures on the ends are. -/
+/-- The pair-of-pants structure is {lean}`ω`-compatible when the structures on the ends are. -/
 theorem compatible_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀)
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (w : ℂ) (x : M) :
     ω.Compatible (pairOfPantsAlmostComplex h₀ J hJ w x) :=
@@ -205,11 +214,10 @@ theorem compatible_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀)
 
 variable {q : Puncture}
 
-/-- **The structure on an end.** If `J q` has period one in `t`, then on the part `±s > 0` of the
-end `q`, the Cayley transform of the pair-of-pants structure at the point with end coordinates
-`z = s + i t` is
-`β(±s - 1) • cayley (J q t x)`: the structure moves along the segment of the Cayley ball from
-`J₀` to `J q t x`. -/
+/-- *The structure on an end.* If {lean}`J q` has period one in $`t`, then on the part $`\pm s > 0`
+of the end {lean}`q`, the Cayley transform of the pair-of-pants structure at the point with end
+coordinates $`z = s + i t` is $`\beta(\pm s - 1) \cdot \operatorname{cayley}(J(q, t, x))`: the
+structure moves along the segment of the Cayley ball from {lean}`J₀` to $`J(q, t, x)`. -/
 theorem cayley_pairOfPantsAlmostComplex_cylindricalEndLift_of_pos (h₀ : ω.Compatible J₀)
     (hJp : Function.Periodic (J q) 1) {z : ℂ} (hz : 0 < q.endSign * z.re) (x : M) :
     J₀.cayley (pairOfPantsAlmostComplex h₀ J hJ (q.cylindricalEndLift z) x) =
@@ -218,9 +226,9 @@ theorem cayley_pairOfPantsAlmostComplex_cylindricalEndLift_of_pos (h₀ : ω.Com
     cayley_endWeightedAlmostComplex_cylindricalEndLift_of_pos h₀ hJp hz,
     re_endCoord_cylindricalEndLift]
 
-/-- **The structure is `J q t` far out on each end.** If `J q` has period one in `t`, then on the
-part `±s ≥ 2` of the end `q`, the pair-of-pants structure at the point with end coordinates
-`z = s + i t` is `J q t x`. -/
+/-- *The structure is $`J(q, t)` far out on each end.* If {lean}`J q` has period one in $`t`, then
+on the part $`\pm s \ge 2` of the end {lean}`q`, the pair-of-pants structure at the point with end
+coordinates $`z = s + i t` is $`J(q, t, x)`. -/
 theorem pairOfPantsAlmostComplex_cylindricalEndLift (h₀ : ω.Compatible J₀)
     (hJp : Function.Periodic (J q) 1) {z : ℂ} (hz : 2 ≤ q.endSign * z.re) (x : M) :
     pairOfPantsAlmostComplex h₀ J hJ (q.cylindricalEndLift z) x = J q z.im x := by
@@ -245,7 +253,8 @@ theorem pairOfPantsAlmostComplex_eq_endStructure (h₀ : ω.Compatible J₀)
     simp [hr']
   · simp
 
-/-- The pair-of-pants structure differs from `J₀` only on the parts `±s > 1` of the three ends. -/
+/-- The pair-of-pants structure differs from {lean}`J₀` only on the parts $`\pm s > 1` of the three
+ends. -/
 theorem exists_cylindricalEndLift_of_pairOfPantsAlmostComplex_ne (h₀ : ω.Compatible J₀)
     {w : ℂ} {x : M} (h : pairOfPantsAlmostComplex h₀ J hJ w x ≠ J₀) :
     ∃ (q : Puncture) (z : ℂ), 1 < q.endSign * z.re ∧ q.cylindricalEndLift z = w := by
@@ -258,8 +267,8 @@ theorem exists_cylindricalEndLift_of_pairOfPantsAlmostComplex_ne (h₀ : ω.Comp
   · obtain ⟨h₁, hw⟩ := one_lt_endSign_mul_re_endCoord hc
     exact absurd (q.cylindricalEndLift_endCoord hw) (hne q _ h₁)
 
-/-- The pair-of-pants structure is the base structure `J₀` at the centers `0` and `1` of the
-ends: these points lie on no part `±s > 1` of an end. -/
+/-- The pair-of-pants structure is the base structure {lean}`J₀` at the centers $`0` and $`1` of the
+ends: these points lie on no part $`\pm s > 1` of an end. -/
 theorem pairOfPantsAlmostComplex_endCenter (h₀ : ω.Compatible J₀) (q : Puncture) (x : M) :
     pairOfPantsAlmostComplex h₀ J hJ q.endCenter x = J₀ := by
   by_contra h
@@ -277,17 +286,17 @@ open Function
 variable {Jb : Puncture → ℝ → M → AlmostComplexStructure V} {hJb : ∀ q t x, ω.Tames (Jb q t x)}
 
 omit [FiniteDimensional ℝ V] in
-/-- The input structures of `Jb`, with the output structure replaced by the base structure `J₀`,
-are tame when `J₀` and `Jb` are. -/
+/-- The input structures of {lean}`Jb`, with the output structure replaced by the base structure
+{lean}`J₀`, are tame when {lean}`J₀` and {lean}`Jb` are. -/
 theorem tames_update_inf_base (h₀ : ω.Tames J₀) (hJb : ∀ q t x, ω.Tames (Jb q t x))
     (q : Puncture) (t : ℝ) (x : M) : ω.Tames (update Jb inf (fun _ _ => J₀) q t x) := by
   rcases eq_or_ne q inf with rfl | hq
   · simpa using h₀
   · simpa [update_of_ne hq] using hJb q t x
 
-/-- **The input part away from the inputs.** The pair-of-pants structure of the input structures
-of `Jb` is the base structure `J₀` at distance at least `1/2` from both inputs `0` and `1`, where
-the longitudinal coordinates of both input ends are nonpositive. -/
+/-- *The input part away from the inputs.* The pair-of-pants structure of the input structures of
+{lean}`Jb` is the base structure {lean}`J₀` at distance at least $`1/2` from both inputs $`0` and
+$`1`, where the longitudinal coordinates of both input ends are nonpositive. -/
 theorem pairOfPantsAlmostComplex_update_inf_base_eq (h₀ : ω.Compatible J₀) {w : ℂ}
     (hw₀ : 1 / 2 ≤ ‖w‖) (hw₁ : 1 / 2 ≤ ‖w - 1‖) (x : M) :
     pairOfPantsAlmostComplex h₀ (update Jb inf fun _ _ => J₀)
@@ -321,9 +330,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
 omit [TopologicalSpace M] in
-/-- **Smoothness of an end-weighted family.** Over a manifold of parameters `N`, a family of
-end-weighted structures with weights `c y`, at points `w y` and parameters `x y`, is `C^n` at
-`y₀` when its Cayley transform `∑ q, c y q (w y) • cayley (J q (t_q(w y)) (x y))` is. -/
+/-- *Smoothness of an end-weighted family.* Over a manifold of parameters {lean}`N`, a family of
+end-weighted structures with weights $`c(y)`, at points $`w(y)` and parameters $`x(y)`, is $`C^n` at
+{lean}`y₀` when its Cayley transform
+$`\sum_q c(y, q, w(y)) \cdot \operatorname{cayley}(J(q, t_q(w(y)), x(y)))` is. -/
 theorem contMDiffAt_endWeightedAlmostComplex (h₀ : ω.Compatible J₀)
     {F H N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     {IN : ModelWithCorners ℝ F H} [TopologicalSpace N] [ChartedSpace H N]
@@ -337,9 +347,9 @@ theorem contMDiffAt_endWeightedAlmostComplex (h₀ : ω.Compatible J₀)
   h₀.contMDiffAt_of_contMDiffAt_cayley (fun _ => tames_endWeightedAlmostComplex h₀ _ _)
     (by simpa only [cayley_endWeightedAlmostComplex, map_sum, map_smul] using hCs)
 
-/-- **The structure is smooth.** For families `J q t x` of `ω`-tame structures which have period
-one in `t` and are `C^n` on `ℝ × M`, the pair-of-pants structure is `C^n` on `S × M`, where
-`S = ℂ ∖ {0, 1}` is the thrice-punctured sphere. -/
+/-- *The structure is smooth.* For families $`J(q, t, x)` of {lean}`ω`-tame structures which have
+period one in $`t` and are $`C^n` on $`\mathbb{R} \times M`, the pair-of-pants structure is $`C^n`
+on $`S \times M`, where $`S = \mathbb{C} \setminus \{0, 1\}` is the thrice-punctured sphere. -/
 theorem contMDiffAt_pairOfPantsAlmostComplex (h₀ : ω.Compatible J₀) {n : ℕ∞}
     (hJp : ∀ q, Function.Periodic (J q) 1)
     (hJs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, V →L[ℝ] V) n

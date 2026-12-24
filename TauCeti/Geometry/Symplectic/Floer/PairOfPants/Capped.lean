@@ -16,89 +16,102 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian data on the capped pair of pants
 
 The comparison between the pair-of-pants product and the quantum product attaches a
-Piunikhin–Salamon–Schwarz (PSS) plane to each of the three ends of a pair of pants. The result is
-a sphere with three poles, which in the coordinate `w` of `ℂ` are `0`, `1` and `∞`, the punctures
-of the pair of pants `S = ℂ ∖ {0, 1}`. On the end `q`, in its cylinder coordinates `(s, t)` and
-with signed longitudinal coordinate `σ = ±s`, the perturbation datum is the product datum
-`β(σ - 1) H_q(t) dt` up to the neck, then, for `L ≥ 0`, `H_q(t) dt` along a neck of length `L`,
-and then it is switched off again towards the pole by the datum `β(L + 3 - σ) H_q(t) dt` of a PSS
-plane. Here `β` is the smooth transition from `0` on `(-∞, 0]` to `1` on `[1, ∞)`. For `L < 0`
-the two transitions overlap and there is no neck.
+Piunikhin–Salamon–Schwarz (PSS) plane to each of the three ends of a pair of pants. The result is a
+sphere with three poles, which in the coordinate $`w` of $`\mathbb{C}` are $`0`, $`1` and $`\infty`,
+the punctures of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`. On the end $`q`, in its
+cylinder coordinates $`(s, t)` and with signed longitudinal coordinate $`\sigma = \pm s`, the
+perturbation datum is the product datum $`\beta(\sigma - 1) H_q(t) dt` up to the neck, then, for
+$`L \ge 0`, $`H_q(t) dt` along a neck of length $`L`, and then it is switched off again towards the
+pole by the datum $`\beta(L + 3 - \sigma) H_q(t) dt` of a PSS plane. Here $`\beta` is the smooth
+transition from $`0` on $`(-\infty, 0]` to $`1` on $`[1, \infty)`. For $`L < 0` the two transitions
+overlap and there is no neck.
 
-This file constructs these data, scaled by a factor `a`, as
-`TauCeti.Floer.cappedPerturbation a L H`, with the end profile
-`TauCeti.Floer.cappedEndProfile L σ = β(σ - 1) β(L + 3 - σ)`, and the one-parameter family
+This file constructs these data, scaled by a factor $`a`, as
+{forward_lean}`TauCeti.Floer.cappedPerturbation a L H`, with the end profile
+$`\operatorname{cappedEndProfile}(L, \sigma) = \beta(\sigma - 1) \beta(L + 3 - \sigma)`, and the
+one-parameter family
 
-`K_R = cappedPerturbation (ρ R) (L R) H`
+$`K_R = \operatorname{cappedPerturbation}(\rho(R), L(R), H)`
 
-(`TauCeti.Floer.cappedComparisonPerturbation`) for the cutoff `ρ = TauCeti.comparisonCutoff`
-and the neck length `L = TauCeti.comparisonNeckLength` of `TauCeti.Floer.cutoffNeckFamily`, which
-is the single-neck model of the same deformation.
+({forward}`TauCeti.Floer.cappedComparisonPerturbation`) for the cutoff
+$`\rho = \operatorname{comparisonCutoff}` and the neck length
+$`L = \operatorname{comparisonNeckLength}` of {name}`TauCeti.Floer.cutoffNeckFamily`, which is the
+single-neck model of the same deformation.
 
-* The datum vanishes outside the compact truncation `S_{L + 3}` of the pair of pants
-  (`TauCeti.Floer.cappedPerturbation_eq_zero_of_notMem_truncation`), hence near the three poles
-  (`TauCeti.Floer.eventually_cappedPerturbation_eq_zero_of_eq_zero_or_eq_one`,
-  `TauCeti.Floer.eventually_cocompact_cappedPerturbation_eq_zero`), so it extends by zero across
-  the three poles of the capped sphere.
-* It is smooth on `ℂ × M`, jointly with the parameters `a` and `L`
-  (`TauCeti.Floer.contMDiff_cappedPerturbation`), and so are its components in the real
-  coordinates of `ℂ` (`TauCeti.Floer.contMDiff_cappedPerturbation_apply`,
-  `TauCeti.Floer.contDiff_cappedPerturbation_apply`), hence differentiable in the target point
-  (`TauCeti.Floer.differentiableAt_cappedPerturbation_apply`); the family `K_R` is smooth in `R`
-  (`TauCeti.Floer.contMDiff_cappedComparisonPerturbation`), and so are its components
-  (`TauCeti.Floer.contMDiff_cappedComparisonPerturbation_apply`, and on a vector space
-  `TauCeti.Floer.contDiff_cappedComparisonPerturbation_apply`), hence differentiable in the target
-  point (`TauCeti.Floer.mdifferentiable_cappedComparisonPerturbation_target`).
-* On the part `±s > 0` of the end `q` it pulls back to `a β(σ - 1) β(L + 3 - σ) H_q(t) dt`
-  (`TauCeti.Floer.cappedPerturbation_cylindricalEndLift_of_pos`). For `L ≥ 0` it is
-  `a H_q(t) dt` on the neck `2 ≤ σ ≤ L + 2`, and `a` times the pair-of-pants datum
-  `TauCeti.Floer.pairOfPantsPerturbation` on the truncation `S_{L + 2}`
-  (`TauCeti.Floer.cappedPerturbation_eq_smul_pairOfPantsPerturbation`). Beyond the neck it is the
-  datum for `L = 0` translated by `L` along the end
-  (`TauCeti.Floer.cappedPerturbation_cylindricalEndLift_add_endSign_mul`), so the PSS plane pieces
-  do not depend on the neck length. In the coordinate of `ℂ`, the datum pulls back along the
-  translation `TauCeti.ThricePuncturedSphere.Puncture.endShift q L` to the datum for `L = 0` at
-  the center of the end and beyond the neck (`TauCeti.Floer.cappedPerturbation_endShift`).
-* On the part `s > 0` of the positive end chart of `q` (`TauCeti.Floer.positiveEndChart`) it is
-  `a P_L(s) H'_q(t) dt` for the end Hamiltonian `H'_q = TauCeti.Floer.positiveEndHamiltonian H q`
-  (`TauCeti.Floer.perturbationPullback_positiveEndChart_cappedPerturbation`). Read in that chart
-  translated by `L + 4`, it is `a` times the perturbation of the negative PSS plane with
-  Hamiltonian `H'_q` in the end coordinates of the plane, `a β(-s - 1) H'_q(t) dt`, wherever
-  `s + L ≥ -2` (`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`).
-* For `R = 0` the datum vanishes, which is the unperturbed problem on the three-pole sphere
-  (`TauCeti.Floer.cappedComparisonPerturbation_zero`). It is constant, equal to the datum with
-  `a = 1` and `L = 0`, for `2/3 ≤ R ≤ 3/2`
-  (`TauCeti.Floer.cappedComparisonPerturbation_of_mem_Icc`), and for `R ≥ 2` it has necks of
-  length `R - 1` (`TauCeti.Floer.cappedComparisonPerturbation_of_two_le`), so it is the
-  pair-of-pants perturbation up to the necks, where every signed longitudinal coordinate is at most
-  `R + 1` (`TauCeti.Floer.cappedComparisonPerturbation_eq_pairOfPantsPerturbation`), in
-  particular on the truncation `S_T` once `T ≤ R + 1`
-  (`TauCeti.Floer.cappedComparisonPerturbation_eq_pairOfPantsPerturbation_of_mem_truncation`).
-* For a manifold target with a smooth two-form, and `|H_q| ≤ B_q`, the integrated curvature of
-  the datum along any map is at most `2 |a| (B₀ + B₁ + B_∞)`, independently of `L`
-  (`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedPerturbation_le`). Along the
-  family `K_R`, `R ≥ 0`, it is therefore at most `2 (B₀ + B₁ + B_∞)`
-  (`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedComparisonPerturbation_le`).
-  Each end contributes at most `2 |a| B_q`: the two transition collars each contribute `|a| B_q`,
+* The datum vanishes outside the compact truncation $`S_{L + 3}` of the pair of pants
+  ({forward}`TauCeti.Floer.cappedPerturbation_eq_zero_of_notMem_truncation`), hence near the three
+  poles ({forward}`TauCeti.Floer.eventually_cappedPerturbation_eq_zero_of_eq_zero_or_eq_one`,
+  {forward}`TauCeti.Floer.eventually_cocompact_cappedPerturbation_eq_zero`), so it extends by zero
+  across the three poles of the capped sphere.
+* It is smooth on $`\mathbb{C} \times M`, jointly with the parameters $`a` and $`L`
+  ({forward}`TauCeti.Floer.contMDiff_cappedPerturbation`), and so are its components in the real
+  coordinates of $`\mathbb{C}` ({forward}`TauCeti.Floer.contMDiff_cappedPerturbation_apply`,
+  {forward}`TauCeti.Floer.contDiff_cappedPerturbation_apply`), hence differentiable in the target
+  point ({forward}`TauCeti.Floer.differentiableAt_cappedPerturbation_apply`); the family $`K_R` is
+  smooth in $`R` ({forward}`TauCeti.Floer.contMDiff_cappedComparisonPerturbation`), and so are its
+  components ({forward}`TauCeti.Floer.contMDiff_cappedComparisonPerturbation_apply`, and on a vector
+  space {forward}`TauCeti.Floer.contDiff_cappedComparisonPerturbation_apply`), hence differentiable
+  in the target point
+  ({forward}`TauCeti.Floer.mdifferentiable_cappedComparisonPerturbation_target`).
+* On the part $`\pm s > 0` of the end $`q` it pulls back to
+  $`a \beta(\sigma - 1) \beta(L + 3 - \sigma) H_q(t) dt`
+  ({forward}`TauCeti.Floer.cappedPerturbation_cylindricalEndLift_of_pos`). For $`L \ge 0` it is
+  $`a H_q(t) dt` on the neck $`2 \le \sigma \le L + 2`, and $`a` times the pair-of-pants datum
+  {name}`TauCeti.Floer.pairOfPantsPerturbation` on the truncation $`S_{L + 2}`
+  ({forward}`TauCeti.Floer.cappedPerturbation_eq_smul_pairOfPantsPerturbation`). Beyond the neck it
+  is the datum for $`L = 0` translated by $`L` along the end
+  ({forward}`TauCeti.Floer.cappedPerturbation_cylindricalEndLift_add_endSign_mul`), so the PSS plane
+  pieces do not depend on the neck length. In the coordinate of $`\mathbb{C}`, the datum pulls back
+  along the translation {forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q L` to the
+  datum for $`L = 0` at the center of the end and beyond the neck
+  ({forward}`TauCeti.Floer.cappedPerturbation_endShift`).
+* On the part $`s > 0` of the positive end chart of $`q` ({name}`TauCeti.Floer.positiveEndChart`) it
+  is $`a P_L(s) H'_q(t) dt` for the end Hamiltonian
+  $`H'_q` = {forward_lean}`TauCeti.Floer.positiveEndHamiltonian H q`
+  ({forward}`TauCeti.Floer.perturbationPullback_positiveEndChart_cappedPerturbation`). Read in that
+  chart translated by $`L + 4`, it is $`a` times the perturbation of the negative PSS plane with
+  Hamiltonian $`H'_q` in the end coordinates of the plane, $`a \beta(-s - 1) H'_q(t) dt`, wherever
+  $`s + L \ge -2`
+  ({forward}`TauCeti.Floer.perturbationPullback_positiveEndChart_add_cappedPerturbation`).
+* For $`R = 0` the datum vanishes, which is the unperturbed problem on the three-pole sphere
+  ({forward}`TauCeti.Floer.cappedComparisonPerturbation_zero`). It is constant, equal to the datum
+  with $`a = 1` and $`L = 0`, for $`2/3 \le R \le 3/2`
+  ({forward}`TauCeti.Floer.cappedComparisonPerturbation_of_mem_Icc`), and for $`R \ge 2` it has
+  necks of length $`R - 1` ({forward}`TauCeti.Floer.cappedComparisonPerturbation_of_two_le`), so it
+  is the pair-of-pants perturbation up to the necks, where every signed longitudinal coordinate is
+  at most $`R + 1`
+  ({forward}`TauCeti.Floer.cappedComparisonPerturbation_eq_pairOfPantsPerturbation`), in particular
+  on the truncation $`S_T` once $`T \le R + 1`
+  ({forward}`TauCeti.Floer.cappedComparisonPerturbation_eq_pairOfPantsPerturbation_of_mem_truncation`).
+* For a manifold target with a smooth two-form, and $`|H_q| \le B_q`, the integrated curvature of
+  the datum along any map is at most $`2 |a| (B_0 + B_1 + B_{\infty})`, independently of $`L`
+  ({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedPerturbation_le`).
+  Along the family $`K_R`, $`R \ge 0`, it is therefore at most $`2 (B_0 + B_1 + B_{\infty})`
+  ({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_cappedComparisonPerturbation_le`).
+  Each end contributes at most $`2 |a| B_q`: the two transition collars each contribute $`|a| B_q`,
   and the curvature vanishes along the neck, however long it is. On a compact target every
-  continuous `H_q` of period one is bounded, so the bound applies to the actual comparison family.
-  A symplectic vector space is the case of the constant form `TauCeti.SymplecticForm.constSmooth`.
+  continuous $`H_q` of period one is bounded, so the bound applies to the actual comparison family.
+  A symplectic vector space is the case of the constant form
+  {name}`TauCeti.SymplecticForm.constSmooth`.
 
 The almost complex structures of the family are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capped`; the moduli spaces of the
-comparison are not treated here.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capped`; the moduli
+spaces of the comparison are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds, and Section 12.1, on
   the PSS isomorphism.
 -/
@@ -112,10 +125,10 @@ namespace TauCeti.Floer
 
 /-! ### The profile on an end -/
 
-/-- The profile of the capped perturbation along an end with neck length `L`, as a function of
-the signed longitudinal coordinate `σ = ±s`. For `L ≥ 0` it rises from `0` to `1` on `[1, 2]`,
-equals `1` on the neck `[2, L + 2]`, and falls back to `0` on `[L + 2, L + 3]`. For `L < 0` the
-two transitions overlap, and the profile has no neck. -/
+/-- The profile of the capped perturbation along an end with neck length {lean}`L`, as a function of
+the signed longitudinal coordinate $`\sigma = \pm s`. For $`L \ge 0` it rises from $`0` to $`1` on
+$`[1, 2]`, equals $`1` on the neck $`[2, L + 2]`, and falls back to $`0` on $`[L + 2, L + 3]`. For
+$`L < 0` the two transitions overlap, and the profile has no neck. -/
 def cappedEndProfile (L σ : ℝ) : ℝ :=
   smoothTransition (σ - 1) * smoothTransition (L + 3 - σ)
 
@@ -141,12 +154,12 @@ theorem cappedEndProfile_of_ge (hσ : L + 3 ≤ σ) : cappedEndProfile L σ = 0 
   rw [cappedEndProfile_def, smoothTransition.zero_of_nonpos (x := L + 3 - σ) (by linarith),
     mul_zero]
 
-/-- The profile is `1` along the neck. -/
+/-- The profile is $`1` along the neck. -/
 theorem cappedEndProfile_of_mem_Icc (hσ : σ ∈ Icc 2 (L + 2)) : cappedEndProfile L σ = 1 := by
   rw [cappedEndProfile_of_two_le hσ.1,
     smoothTransition.one_of_one_le (by linarith [hσ.2])]
 
-/-- The profile vanishes where `|σ| ≥ |L| + 3`. -/
+/-- The profile vanishes where $`|\sigma| \ge |L| + 3`. -/
 theorem cappedEndProfile_of_le_abs (hσ : |L| + 3 ≤ |σ|) : cappedEndProfile L σ = 0 := by
   rcases le_total 0 σ with h | h
   · rw [abs_of_nonneg h] at hσ
@@ -159,8 +172,8 @@ theorem one_lt_and_lt_of_cappedEndProfile_ne_zero (h : cappedEndProfile L σ ≠
   ⟨lt_of_not_ge fun h' ↦ h (cappedEndProfile_of_le_one h'),
     lt_of_not_ge fun h' ↦ h (cappedEndProfile_of_ge h')⟩
 
-/-- Beyond the neck, the profile with neck length `L ≥ 0` is the profile with neck length `0`
-translated by `L`. -/
+/-- Beyond the neck, the profile with neck length $`L \ge 0` is the profile with neck length $`0`
+translated by {lean}`L`. -/
 theorem cappedEndProfile_add_eq_cappedEndProfile_zero (hL : 0 ≤ L) (hσ : 2 ≤ σ) :
     cappedEndProfile L (σ + L) = cappedEndProfile 0 σ := by
   rw [cappedEndProfile_of_two_le (by linarith), cappedEndProfile_of_two_le hσ]
@@ -204,10 +217,11 @@ theorem abs_deriv_cappedEndProfile_le (L σ : ℝ) :
 variable {M : Type*}
 
 /-- The Hamiltonian perturbation one-form on the three-pole sphere obtained by capping the three
-ends of the pair of pants with PSS planes along necks of length `L ≥ 0`, scaled by `a`. At
-`w ∈ ℂ` and `x ∈ M` it is `∑ q, a P_L(±s_q(w)) H_q(t_q(w), x) dt_q`, where `(s_q, t_q)` are the
-coordinates of the end `q` and `P_L = TauCeti.Floer.cappedEndProfile L`. The definition makes
-sense for every `L`, but for `L < 0` the profile has no neck. -/
+ends of the pair of pants with PSS planes along necks of length $`L \ge 0`, scaled by {lean}`a`. At
+$`w \in \mathbb{C}` and $`x \in M` it is $`\sum_q a P_L(\pm s_q(w)) H_q(t_q(w), x) \, dt_q`, where
+$`(s_q, t_q)` are the coordinates of the end $`q` and $`P_L` =
+{lean}`TauCeti.Floer.cappedEndProfile L`. The definition makes sense for every {lean}`L`, but for
+$`L < 0` the profile has no neck. -/
 def cappedPerturbation (a L : ℝ) (H : Puncture → ℝ → M → ℝ) (w : ℂ) (x : M) : ℂ →L[ℝ] ℝ :=
   ∑ q, (a * cappedEndProfile L (q.endSign * (q.endCoord w).re) * H q (q.endCoord w).im x) •
     q.endAngularForm w
@@ -220,15 +234,15 @@ theorem cappedPerturbation_def (a L : ℝ) (H : Puncture → ℝ → M → ℝ) 
 
 variable {H : Puncture → ℝ → M → ℝ} {a : ℝ}
 
-/-- With the scaling factor `0` the datum vanishes. -/
+/-- With the scaling factor $`0` the datum vanishes. -/
 @[simp]
 theorem cappedPerturbation_zero_left (L : ℝ) (H : Puncture → ℝ → M → ℝ) :
     cappedPerturbation 0 L H = 0 := by
   funext w x
   simp [cappedPerturbation_def]
 
-/-- **Normalizing the end Hamiltonians.** Adding functions `c_q` of time to the end Hamiltonians
-adds the capped perturbation of the target-independent Hamiltonians `c_q`. -/
+/-- *Normalizing the end Hamiltonians.* Adding functions $`c_q` of time to the end Hamiltonians
+adds the capped perturbation of the target-independent Hamiltonians $`c_q`. -/
 theorem cappedPerturbation_add_const (a L : ℝ) (H : Puncture → ℝ → M → ℝ)
     (c : Puncture → ℝ → ℝ) (w : ℂ) (x : M) :
     cappedPerturbation a L (fun q t y ↦ H q t y + c q t) w x =
@@ -243,7 +257,7 @@ theorem cappedPerturbation_const_target {N : Type*} (a L : ℝ) (c : Puncture �
       cappedPerturbation a L (fun q t (_ : N) ↦ c q t) w y := by
   simp only [cappedPerturbation_def]
 
-/-- Where the datum is nonzero, some end has signed longitudinal coordinate in `(1, L + 3)`. -/
+/-- Where the datum is nonzero, some end has signed longitudinal coordinate in $`(1, L + 3)`. -/
 theorem exists_one_lt_and_lt_of_cappedPerturbation_ne_zero {w : ℂ} {x : M}
     (h : cappedPerturbation a L H w x ≠ 0) :
     ∃ q : Puncture, 1 < q.endSign * (q.endCoord w).re ∧ q.endSign * (q.endCoord w).re < L + 3 := by
@@ -251,8 +265,8 @@ theorem exists_one_lt_and_lt_of_cappedPerturbation_ne_zero {w : ℂ} {x : M}
   refine ⟨q, one_lt_and_lt_of_cappedEndProfile_ne_zero fun h' ↦ hq ?_⟩
   simp [h']
 
-/-- **The datum is supported in a truncation.** It vanishes outside the compact truncation
-`S_{L + 3}` of the pair of pants, in particular at the punctures `0` and `1`. -/
+/-- *The datum is supported in a truncation.* It vanishes outside the compact truncation
+$`S_{L + 3}` of the pair of pants, in particular at the punctures $`0` and $`1`. -/
 theorem cappedPerturbation_eq_zero_of_notMem_truncation {w : ℂ} (hw : w ∉ truncation (L + 3))
     (x : M) : cappedPerturbation a L H w x = 0 := by
   by_contra h
@@ -272,8 +286,8 @@ theorem hasCompactSupport_cappedPerturbation (x : M) :
   HasCompactSupport.of_support_subset_isCompact (isCompact_truncation _)
     (support_cappedPerturbation_subset x)
 
-/-- Along any map `u` of the plane chart, a component `K(v)` of the capped perturbation has compact
-support: it vanishes outside the truncation `S_{L + 3}`. -/
+/-- Along any map {lean}`u` of the plane chart, a component $`K(v)` of the capped perturbation has
+compact support: it vanishes outside the truncation $`S_{L + 3}`. -/
 theorem hasCompactSupport_cappedPerturbation_apply (a L : ℝ) (u : ℝ × ℝ → M) (v : ℂ) :
     HasCompactSupport fun z ↦ cappedPerturbation a L H (Complex.equivRealProdCLM.symm z) (u z) v :=
   HasCompactSupport.of_support_subset_isCompact
@@ -284,30 +298,30 @@ theorem hasCompactSupport_cappedPerturbation_apply (a L : ℝ) (u : ℝ × ℝ �
       rw [cappedPerturbation_eq_zero_of_notMem_truncation h' (u z)]
       simp
 
-/-- **The datum vanishes near the poles `0` and `1`.** -/
+/-- *The datum vanishes near the poles $`0` and $`1`.* -/
 theorem eventually_cappedPerturbation_eq_zero_of_eq_zero_or_eq_one {c : ℂ} (hc : c = 0 ∨ c = 1) :
     ∀ᶠ w in 𝓝 c, ∀ x : M, cappedPerturbation a L H w x = 0 := by
   filter_upwards [(isCompact_truncation (L + 3)).isClosed.isOpen_compl.mem_nhds
     (notMem_truncation_of_eq_zero_or_eq_one hc _)] with w hw x
   exact cappedPerturbation_eq_zero_of_notMem_truncation hw x
 
-/-- **The datum vanishes near the pole `∞`.** -/
+/-- *The datum vanishes near the pole $`\infty`.* -/
 theorem eventually_cocompact_cappedPerturbation_eq_zero :
     ∀ᶠ w in cocompact ℂ, ∀ x : M, cappedPerturbation a L H w x = 0 := by
   filter_upwards [(isCompact_truncation (L + 3)).compl_mem_cocompact] with w hw x
   exact cappedPerturbation_eq_zero_of_notMem_truncation hw x
 
-/-- **The datum vanishes beyond a radius depending only on a bound for the neck length.** For
-`L ≤ L₀` the datum vanishes outside the disc of radius `2 exp (2π (L₀ + 3))`, which contains the
-truncation `S_{L + 3}`. -/
+/-- *The datum vanishes beyond a radius depending only on a bound for the neck length.* For
+$`L \le L_0` the datum vanishes outside the disc of radius $`2 \exp (2\pi (L_0 + 3))`, which
+contains the truncation $`S_{L + 3}`. -/
 theorem cappedPerturbation_eq_zero_of_lt_norm {L₀ : ℝ} (hL : L ≤ L₀) {w : ℂ}
     (hw : 2 * Real.exp (2 * π * (L₀ + 3)) < ‖w‖) (x : M) : cappedPerturbation a L H w x = 0 :=
   cappedPerturbation_eq_zero_of_notMem_truncation
     (notMem_truncation_of_lt_norm (by linarith : L + 3 ≤ L₀ + 3) hw) x
 
-/-- **The datum on an end.** On the part `±s > 0` of the end `q`, the pullback of the datum along
-the end lift `φ` is `a P_L(±s) H_q(t) dt`: it sends a tangent vector `v` of the cylinder to
-`Im v · a P_L(±s) H_q(t)`. -/
+/-- *The datum on an end.* On the part $`\pm s > 0` of the end {lean}`q`, the pullback of the datum
+along the end lift $`\varphi` is $`a P_L(\pm s) H_q(t) dt`: it sends a tangent vector {lean}`v` of
+the cylinder to $`\operatorname{Im} v \cdot a P_L(\pm s) H_q(t)`. -/
 theorem cappedPerturbation_cylindricalEndLift_of_pos {q : Puncture}
     (hH : Function.Periodic (H q) 1) {z : ℂ} (hz : 0 < q.endSign * z.re) (x : M) (v : ℂ) :
     cappedPerturbation a L H (q.cylindricalEndLift z) x (deriv q.cylindricalEndLift z * v) =
@@ -327,8 +341,8 @@ theorem cappedPerturbation_cylindricalEndLift_of_pos {q : Puncture}
     simp [cappedEndProfile_of_le_one (h.trans zero_le_one)]
   · simp
 
-/-- **The neck.** On the part `2 ≤ ±s ≤ L + 2` of the end `q`, the pullback of the datum is
-`a H_q(t) dt`. -/
+/-- *The neck.* On the part $`2 \le \pm s \le L + 2` of the end {lean}`q`, the pullback of the datum
+is $`a H_q(t) dt`. -/
 theorem cappedPerturbation_cylindricalEndLift_of_mem_Icc {q : Puncture}
     (hH : Function.Periodic (H q) 1) {z : ℂ} (hz : q.endSign * z.re ∈ Icc 2 (L + 2)) (x : M)
     (v : ℂ) :
@@ -337,8 +351,8 @@ theorem cappedPerturbation_cylindricalEndLift_of_mem_Icc {q : Puncture}
   rw [cappedPerturbation_cylindricalEndLift_of_pos hH (by linarith [hz.1]),
     cappedEndProfile_of_mem_Icc hz, mul_one]
 
-/-- **The PSS plane pieces do not depend on the neck length.** Beyond the neck of length
-`L ≥ 0`, the pullback of the datum along the end `q` is the datum for `L = 0` translated by `L`
+/-- *The PSS plane pieces do not depend on the neck length.* Beyond the neck of length $`L \ge 0`,
+the pullback of the datum along the end {lean}`q` is the datum for $`L = 0` translated by {lean}`L`
 along the end. -/
 theorem cappedPerturbation_cylindricalEndLift_add_endSign_mul {q : Puncture}
     (hH : Function.Periodic (H q) 1) (hL : 0 ≤ L) {z : ℂ} (hz : 2 ≤ q.endSign * z.re) (x : M)
@@ -355,12 +369,13 @@ theorem cappedPerturbation_cylindricalEndLift_add_endSign_mul {q : Puncture}
     cappedEndProfile_add_eq_cappedEndProfile_zero hL hz, Complex.add_im, Complex.ofReal_im,
     add_zero]
 
-/-- **The PSS plane pieces in coordinates independent of the neck length.** Let `χ` be the
-translation `TauCeti.ThricePuncturedSphere.Puncture.endShift q L` by `±L` along the end `q`, with
-derivative `λ = e^{-2π (±L)}`. At the center `c_q` of the end, which is its pole for an input end,
-and at every point beyond the neck, where the signed longitudinal coordinate is at least `2`, the
-pullback of the datum with neck length `L ≥ 0` along `χ` is the datum with `L = 0`: its value at
-`χ w` on `λ v` is the value of the datum with `L = 0` at `w` on `v`. -/
+/-- *The PSS plane pieces in coordinates independent of the neck length.* Let $`\chi` be the
+translation {lean}`TauCeti.ThricePuncturedSphere.Puncture.endShift q L` by $`\pm L` along the end
+{lean}`q`, with derivative $`\lambda = e^{-2\pi (\pm L)}`. At the center $`c_q` of the end, which is
+its pole for an input end, and at every point beyond the neck, where the signed longitudinal
+coordinate is at least $`2`, the pullback of the datum with neck length $`L \ge 0` along $`\chi` is
+the datum with $`L = 0`: its value at $`\chi w` on $`\lambda v` is the value of the datum with
+$`L = 0` at {lean}`w` on {lean}`v`. -/
 theorem cappedPerturbation_endShift {q : Puncture} (hH : Function.Periodic (H q) 1) (hL : 0 ≤ L)
     {w : ℂ} (hw : w = q.endCenter ∨ 2 ≤ q.endSign * (q.endCoord w).re) (x : M) (v : ℂ) :
     cappedPerturbation a L H (q.endShift L w) x
@@ -381,9 +396,9 @@ theorem cappedPerturbation_endShift {q : Puncture} (hH : Function.Periodic (H q)
     rwa [cylindricalEndLift_add_endSign_mul, deriv_cylindricalEndLift_add_endSign_mul,
       q.cylindricalEndLift_endCoord hc, mul_assoc, mul_div_cancel₀ _ hd] at key
 
-/-- **The datum is the pair-of-pants datum up to the necks.** At points where the signed
-longitudinal coordinate of every end is at most `L + 2`, such as the points of the truncation
-`S_{L + 2}`, the datum is `a` times the pair-of-pants perturbation. -/
+/-- *The datum is the pair-of-pants datum up to the necks.* At points where the signed
+longitudinal coordinate of every end is at most $`L + 2`, such as the points of the truncation
+$`S_{L + 2}`, the datum is {lean}`a` times the pair-of-pants perturbation. -/
 theorem cappedPerturbation_eq_smul_pairOfPantsPerturbation {w : ℂ}
     (h : ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ L + 2) (x : M) :
     cappedPerturbation a L H w x = a • pairOfPantsPerturbation H w x := by
@@ -392,7 +407,7 @@ theorem cappedPerturbation_eq_smul_pairOfPantsPerturbation {w : ℂ}
   rw [cappedEndProfile_of_le (h q), smul_smul, mul_assoc]
 
 /-- The datum vanishes at every point where the signed longitudinal coordinate of every end is at
-most `1`. -/
+most $`1`. -/
 theorem cappedPerturbation_eq_zero_of_forall_le {w : ℂ}
     (h : ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ 1) (x : M) :
     cappedPerturbation a L H w x = 0 := by
@@ -402,10 +417,11 @@ theorem cappedPerturbation_eq_zero_of_forall_le {w : ℂ}
 
 /-! ### The datum in the positive end charts -/
 
-/-- **The datum in the positive end chart.** At a point `(s, t)` with `s > 0` of the positive end
-chart of `q`, the pullback of the capped perturbation evaluated on a tangent vector `v` is
-`v.2 · a P_L(s) H'_q(t)`, for the end profile `P_L = cappedEndProfile L` and the end Hamiltonian
-`H'_q = positiveEndHamiltonian H q`: the datum is `a P_L(s) H'_q(t) dt`. -/
+/-- *The datum in the positive end chart.* At a point $`(s, t)` with $`s > 0` of the positive end
+chart of {lean}`q`, the pullback of the capped perturbation evaluated on a tangent vector {lean}`v`
+is {lean}`v.2` $`\cdot a P_L(s) H'_q(t)`, for the end profile
+$`P_L = \operatorname{cappedEndProfile}(L)` and the end Hamiltonian
+$`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`: the datum is $`a P_L(s) H'_q(t) dt`. -/
 theorem perturbationPullback_positiveEndChart_cappedPerturbation {q : Puncture}
     (hH : Periodic (H q) 1) {z : ℝ × ℝ} (hz : 0 < z.1) (v : ℝ × ℝ) (x : M) :
     perturbationPullback (positiveEndChart q)
@@ -421,12 +437,13 @@ theorem perturbationPullback_positiveEndChart_cappedPerturbation {q : Puncture}
   simp only [Complex.equivRealProdCLM_symm_apply_im, Prod.smul_snd, smul_eq_mul]
   ring
 
-/-- **The PSS plane pieces in end coordinates.** Beyond the first transition, read in the positive
-end chart of `q` translated by `L + 4`, the capped perturbation with scaling factor `a` and neck
-length `L` is `a` times the perturbation of the negative PSS plane with the end Hamiltonian
-`H'_q = positiveEndHamiltonian H q`, read in the end coordinates of the plane
-(`TauCeti.Floer.PSSPlane.endComponent`): at a point `(s, t)` with `s + L ≥ -2`, both are
-`a β(-s - 1) H'_q(t) dt`. In particular the plane pieces do not depend on the neck length. -/
+/-- *The PSS plane pieces in end coordinates.* Beyond the first transition, read in the positive end
+chart of {lean}`q` translated by $`L + 4`, the capped perturbation with scaling factor {lean}`a` and
+neck length {lean}`L` is {lean}`a` times the perturbation of the negative PSS plane with the end
+Hamiltonian $`H'_q = \operatorname{positiveEndHamiltonian}(H, q)`, read in the end coordinates of
+the plane ({name}`TauCeti.Floer.PSSPlane.endComponent`): at a point $`(s, t)` with $`s + L \ge -2`,
+both are $`a \beta(-s - 1) H'_q(t) dt`. In particular the plane pieces do not depend on the neck
+length. -/
 theorem perturbationPullback_positiveEndChart_add_cappedPerturbation {q : Puncture}
     (hH : Periodic (H q) 1) {z : ℝ × ℝ} (hz : -2 ≤ z.1 + L) (v : ℝ × ℝ) (x : M) :
     perturbationPullback (fun z ↦ positiveEndChart q (z + (L + 4, 0)))
@@ -454,8 +471,8 @@ section Smooth
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- Near the center of the end `q`, the term of the end `q` in the capped perturbation vanishes,
-locally uniformly in the neck length. -/
+/-- Near the center of the end {lean}`q`, the term of the end {lean}`q` in the capped perturbation
+vanishes, locally uniformly in the neck length. -/
 private theorem eventually_cappedEndProfile_eq_zero (q : Puncture) (L₀ : ℝ) :
     ∀ᶠ p : ℂ × ℝ in 𝓝 (q.endCenter, L₀),
       cappedEndProfile p.2 (q.endSign * (q.endCoord p.1).re) = 0 := by
@@ -474,9 +491,10 @@ private theorem eventually_cappedEndProfile_eq_zero (q : Puncture) (L₀ : ℝ) 
     rw [abs_mul, abs_endSign, one_mul]
     linarith [le_abs_self (q.endCoord p.1).re]
 
-/-- **The datum is smooth.** For Hamiltonians of period one which are `C^n` on `ℝ × M`, the datum
-`cappedPerturbation a L H w x` is `C^n` jointly in the scaling factor `a`, the neck length `L`, the
-point `w ∈ ℂ`, including the poles `0` and `1`, and the target point `x`. -/
+/-- *The datum is smooth.* For Hamiltonians of period one which are $`C^n` on
+$`\mathbb{R} \times M`, the datum {forward_lean}`cappedPerturbation a L H w x` is $`C^n` jointly in
+the scaling factor $`a`, the neck length $`L`, the point $`w \in \mathbb{C}`, including the poles
+$`0` and $`1`, and the target point {lean}`x`. -/
 theorem contMDiff_cappedPerturbation {n : ℕ∞} (hH : ∀ q, Function.Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (Function.uncurry (H q))) :
     ContMDiff (𝓘(ℝ, ℂ).prod (𝓘(ℝ, ℝ × ℝ).prod I)) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -527,7 +545,7 @@ theorem contMDiff_cappedPerturbation {n : ℕ∞} (hH : ∀ q, Function.Periodic
       (q.contDiffAt_endAngularForm hw).contMDiffAt contMDiffAt_fst
   exact (hP.smul hHq).smul hdt
 
-/-- The capped perturbation is differentiable in the point of `ℂ`. -/
+/-- The capped perturbation is differentiable in the point of $`\mathbb{C}`. -/
 theorem differentiable_cappedPerturbation_domain (hH : ∀ q, Function.Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (Function.uncurry (H q))) (a L : ℝ) (x : M)
     (v : ℂ) : Differentiable ℝ fun w ↦ cappedPerturbation a L H w x v := by
@@ -545,8 +563,9 @@ theorem mdifferentiable_cappedPerturbation_target (hH : ∀ q, Function.Periodic
       (contMDiff_const.prodMk (contMDiff_const.prodMk contMDiff_id))
   exact (h.mdifferentiable one_ne_zero).clm_apply mdifferentiable_const
 
-/-- A component `K(v)` of the capped perturbation, for a fixed tangent vector `v` of `ℂ`, is `C^n`
-jointly in the point of the plane chart `ℝ × ℝ` and the target point. -/
+/-- A component $`K(v)` of the capped perturbation, for a fixed tangent vector {lean}`v` of
+$`\mathbb{C}`, is $`C^n` jointly in the point of the plane chart $`\mathbb{R} \times \mathbb{R}` and
+the target point. -/
 theorem contMDiff_cappedPerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H q))) (a L : ℝ) (v : ℂ) :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ, ℝ) n
@@ -563,8 +582,8 @@ section SmoothNormed
 
 variable [NormedAddCommGroup M] [NormedSpace ℝ M]
 
-/-- The components of the capped perturbation are `C^n` jointly in the real coordinates of `ℂ`
-and the target point, for `C^n` Hamiltonians on a vector space. -/
+/-- The components of the capped perturbation are $`C^n` jointly in the real coordinates of
+$`\mathbb{C}` and the target point, for $`C^n` Hamiltonians on a vector space. -/
 theorem contDiff_cappedPerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (a L : ℝ) (v : ℂ) :
     ContDiff ℝ n
@@ -576,7 +595,7 @@ theorem contDiff_cappedPerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H 
   rw [← contMDiff_iff_contDiff, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact contMDiff_cappedPerturbation_apply hH hHs' a L v
 
-/-- The components of the capped perturbation are differentiable in the target point, for `C¹`
+/-- The components of the capped perturbation are differentiable in the target point, for $`C^1`
 Hamiltonians on a vector space. -/
 theorem differentiableAt_cappedPerturbation_apply (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (a L : ℝ) (z : ℝ × ℝ) (x : M) (v : ℂ) :
@@ -591,9 +610,10 @@ end SmoothNormed
 /-! ### The comparison family -/
 
 /-- The comparison family of Hamiltonian data on the three-pole sphere: the capped perturbation
-`K_R = cappedPerturbation (ρ R) (L R) H` for the cutoff `ρ = TauCeti.comparisonCutoff` and the
-neck length `L = TauCeti.comparisonNeckLength`. For `R = 0` it vanishes, it is switched on for
-`0 ≤ R ≤ 2/3`, and its necks grow without bound as `R → ∞`. -/
+$`K_R = \operatorname{cappedPerturbation}(\rho(R), L(R), H)` for the cutoff
+$`\rho = \operatorname{comparisonCutoff}` and the neck length
+$`L = \operatorname{comparisonNeckLength}`. For $`R = 0` it vanishes, it is switched on for
+$`0 \le R \le 2/3`, and its necks grow without bound as $`R \to \infty`. -/
 def cappedComparisonPerturbation (H : Puncture → ℝ → M → ℝ) (R : ℝ) : ℂ → M → ℂ →L[ℝ] ℝ :=
   cappedPerturbation (comparisonCutoff R) (comparisonNeckLength R) H
 
@@ -608,7 +628,7 @@ theorem cappedComparisonPerturbation_zero (H : Puncture → ℝ → M → ℝ) :
     cappedComparisonPerturbation H 0 = 0 := by
   rw [cappedComparisonPerturbation_def, comparisonCutoff_zero, cappedPerturbation_zero_left]
 
-/-- The family is constant on the collar `2/3 ≤ R ≤ 3/2`, where the datum is fully switched on
+/-- The family is constant on the collar $`2/3 \le R \le 3/2`, where the datum is fully switched on
 and has no necks. -/
 theorem cappedComparisonPerturbation_of_mem_Icc (H : Puncture → ℝ → M → ℝ) {R : ℝ}
     (hR : R ∈ Icc (2 / 3 : ℝ) (3 / 2)) :
@@ -616,15 +636,15 @@ theorem cappedComparisonPerturbation_of_mem_Icc (H : Puncture → ℝ → M → 
   rw [cappedComparisonPerturbation_def, comparisonCutoff_of_ge hR.1,
     comparisonNeckLength_of_le hR.2]
 
-/-- For `R ≥ 2` the datum is fully switched on and has necks of length `R - 1`. -/
+/-- For $`R \ge 2` the datum is fully switched on and has necks of length $`R - 1`. -/
 theorem cappedComparisonPerturbation_of_two_le (H : Puncture → ℝ → M → ℝ) {R : ℝ} (hR : 2 ≤ R) :
     cappedComparisonPerturbation H R = cappedPerturbation 1 (R - 1) H := by
   rw [cappedComparisonPerturbation_def, comparisonCutoff_of_ge (by linarith),
     comparisonNeckLength_of_ge hR]
 
-/-- **The comparison datum is the pair-of-pants datum up to the necks.** For `R ≥ 2`, at points
-where the signed longitudinal coordinate of every end is at most `R + 1`, such as the points of the
-truncation `S_T` for `T ≤ R + 1`, the comparison datum is the pair-of-pants perturbation. -/
+/-- *The comparison datum is the pair-of-pants datum up to the necks.* For $`R \ge 2`, at points
+where the signed longitudinal coordinate of every end is at most $`R + 1`, such as the points of the
+truncation $`S_T` for $`T \le R + 1`, the comparison datum is the pair-of-pants perturbation. -/
 theorem cappedComparisonPerturbation_eq_pairOfPantsPerturbation (H : Puncture → ℝ → M → ℝ) {R : ℝ}
     (hR : 2 ≤ R) {w : ℂ} (h : ∀ q : Puncture, q.endSign * (q.endCoord w).re ≤ R + 1) (x : M) :
     cappedComparisonPerturbation H R w x = pairOfPantsPerturbation H w x := by
@@ -632,7 +652,7 @@ theorem cappedComparisonPerturbation_eq_pairOfPantsPerturbation (H : Puncture �
     cappedPerturbation_eq_smul_pairOfPantsPerturbation (fun q ↦ (h q).trans (by linarith)) x,
     one_smul]
 
-/-- On the truncation `S_T`, for `R ≥ 2` with `T ≤ R + 1`, the datum is the pair-of-pants
+/-- On the truncation $`S_T`, for $`R \ge 2` with $`T \le R + 1`, the datum is the pair-of-pants
 perturbation. -/
 theorem cappedComparisonPerturbation_eq_pairOfPantsPerturbation_of_mem_truncation
     (H : Puncture → ℝ → M → ℝ) {R T : ℝ} (hR : 2 ≤ R) (hRT : T ≤ R + 1) {w : ℂ}
@@ -646,8 +666,8 @@ section Smooth
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The comparison family is smooth** jointly in the family parameter `R`, the point `w ∈ ℂ`
-and the target point `x`. -/
+/-- *The comparison family is smooth* jointly in the family parameter $`R`, the point
+$`w \in \mathbb{C}` and the target point {lean}`x`. -/
 theorem contMDiff_cappedComparisonPerturbation {n : ℕ∞} (hH : ∀ q, Function.Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (Function.uncurry (H q))) :
     ContMDiff (𝓘(ℝ, ℂ).prod (𝓘(ℝ, ℝ).prod I)) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -659,9 +679,10 @@ theorem contMDiff_cappedComparisonPerturbation {n : ℕ∞} (hH : ∀ q, Functio
     (contMDiff_fst.prodMk ((hρL.comp (contMDiff_fst.comp contMDiff_snd)).prodMk
       (contMDiff_snd.comp contMDiff_snd)))
 
-/-- The components of the comparison family are `C^n` as functions of the pair `(R, z)` of the
-family parameter and the point of the plane chart `ℝ × ℝ`, and of the target point. This is the
-form taken by the regularity hypotheses on parametrised Hamiltonians in the charts of `M`. -/
+/-- The components of the comparison family are $`C^n` as functions of the pair $`(R, z)` of the
+family parameter and the point of the plane chart $`\mathbb{R} \times \mathbb{R}`, and of the target
+point. This is the form taken by the regularity hypotheses on parametrised Hamiltonians in the
+charts of {lean}`M`. -/
 theorem contMDiff_cappedComparisonPerturbation_apply {n : ℕ∞}
     (hH : ∀ q, Function.Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (Function.uncurry (H q))) (v : ℂ) :
@@ -672,7 +693,7 @@ theorem contMDiff_cappedComparisonPerturbation_apply {n : ℕ∞}
       (contMDiff_fst.prodMk (contMDiff_snd.comp contMDiff_snd)))).comp
         contMDiff_prodMk_equivRealProdCLM_symm).clm_apply contMDiff_const
 
-/-- The comparison datum `K_R` is differentiable in the target point, for every `R`. -/
+/-- The comparison datum $`K_R` is differentiable in the target point, for every {lean}`R`. -/
 theorem mdifferentiable_cappedComparisonPerturbation_target (hH : ∀ q, Function.Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (Function.uncurry (H q))) (R : ℝ) (w v : ℂ) :
     MDifferentiable I 𝓘(ℝ) fun y ↦ cappedComparisonPerturbation H R w y v :=
@@ -684,8 +705,9 @@ section SmoothNormed
 
 variable [NormedAddCommGroup M] [NormedSpace ℝ M]
 
-/-- The components of the comparison family are `C^n` jointly in the family parameter `R`, the real
-coordinates of `ℂ` and the target point, for `C^n` Hamiltonians on a vector space. -/
+/-- The components of the comparison family are $`C^n` jointly in the family parameter $`R`, the
+real coordinates of $`\mathbb{C}` and the target point, for $`C^n` Hamiltonians on a vector space.
+-/
 theorem contDiff_cappedComparisonPerturbation_apply {n : ℕ∞} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (v : ℂ) :
     ContDiff ℝ n (fun p : ℝ × ((ℝ × ℝ) × M) ↦
@@ -703,9 +725,9 @@ theorem contDiff_cappedComparisonPerturbation_apply {n : ℕ∞} (hH : ∀ q, Pe
     (contDiff_fst.comp contDiff_snd)).prodMk
       (contDiff_fst.prodMk (contDiff_snd.comp contDiff_snd)))).clm_apply contDiff_const
 
-/-- The components of a member `R` of the comparison family, read in the plane chart, are `C^n`
-jointly in the real coordinates of `ℂ` and the target point, for `C^n` Hamiltonians on a vector
-space. -/
+/-- The components of a member {lean}`R` of the comparison family, read in the plane chart, are
+$`C^n` jointly in the real coordinates of $`\mathbb{C}` and the target point, for $`C^n`
+Hamiltonians on a vector space. -/
 theorem contDiff_cappedComparisonPerturbation_equivRealProdCLM {n : ℕ∞}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ n (uncurry (H q))) (R : ℝ) (v : ℂ) :
     ContDiff ℝ n fun p : (ℝ × ℝ) × M ↦
@@ -726,9 +748,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : Puncture → ℝ → M → ℝ} {a L : ℝ}
 
-/-- The curvature of the datum over the image of the strip of the end `q` is at most `2 |a| B_q`
-for a bound `B_q` of the Hamiltonian of that end: each of the two transition collars contributes
-at most `|a| B_q`. -/
+/-- The curvature of the datum over the image of the strip of the end {lean}`q` is at most
+$`2 |a| B_q` for a bound $`B_q` of the Hamiltonian of that end: each of the two transition collars
+contributes at most $`|a| B_q`. -/
 private theorem setLIntegral_image_endChart_cappedPerturbation_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -775,11 +797,12 @@ private theorem setLIntegral_image_endChart_cappedPerturbation_le
     (fun σ ↦ (hasDerivAt_cappedEndProfile L σ).differentiableAt.const_mul a) hHt (hB q) u).trans
       (by gcongr)
 
-/-- **The integrated curvature of the capped perturbation.** Let `K` be the capped perturbation
-with scaling factor `a` and neck length `L`, built from period-one `C¹` Hamiltonians `H_q` with
-`|H_q| ≤ B_q`, and write its components in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map `u` into the target, the integral of
-`|R_K(z, u(z))|` over the plane is at most `2 |a| (B₀ + B₁ + B_∞)`, independently of `L`. -/
+/-- *The integrated curvature of the capped perturbation.* Let $`K` be the capped perturbation with
+scaling factor {lean}`a` and neck length {lean}`L`, built from period-one $`C^1` Hamiltonians $`H_q`
+with $`|H_q| \le B_q`, and write its components in the global coordinate $`z = s + i t` of
+$`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for every map {lean}`u` into the
+target, the integral of $`|R_K(z, u(z))|` over the plane is at most
+$`2 |a| (B_0 + B_1 + B_{\infty})`, independently of {lean}`L`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedPerturbation_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -794,8 +817,8 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedPerturbation_le
     (fun w hw y ↦ cappedPerturbation_eq_zero_of_forall_le hw y) u).trans
     (Finset.sum_le_sum fun q _ ↦ setLIntegral_image_endChart_cappedPerturbation_le ω hH hHs hB u q)
 
-/-- **The curvature bound is uniform over the comparison family.** For every `R ≥ 0` the
-integrated curvature of `K_R` along any map is at most `2 (B₀ + B₁ + B_∞)`. -/
+/-- *The curvature bound is uniform over the comparison family.* For every $`R \ge 0` the
+integrated curvature of $`K_R` along any map is at most $`2 (B_0 + B_1 + B_{\infty})`. -/
 theorem lintegral_enorm_hamiltonianCurvature_cappedComparisonPerturbation_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -812,9 +835,9 @@ theorem lintegral_enorm_hamiltonianCurvature_cappedComparisonPerturbation_le
   rw [abs_of_nonneg hρ.1, ← ENNReal.ofReal_ofNat 2]
   exact ENNReal.ofReal_le_ofReal (by linarith [hρ.2])
 
-/-- The integral of the curvature of `K_R`, `R ≥ 0`, along any map and over any set has absolute
-value at most `2 (B₀ + B₁ + B_∞)`. This is the curvature term that an energy identity for the
-comparison family would need to bound uniformly over the family. -/
+/-- The integral of the curvature of $`K_R`, $`R \ge 0`, along any map and over any set has absolute
+value at most $`2 (B_0 + B_1 + B_{\infty})`. This is the curvature term that an energy identity for
+the comparison family would need to bound uniformly over the family. -/
 theorem abs_setIntegral_hamiltonianCurvature_cappedComparisonPerturbation_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))

@@ -8,87 +8,99 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Chern
 public import TauCeti.Topology.VectorBundle.Complex.CylinderClutching
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.LoopFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of a capped cylinder
 
-Let `w` be a smooth based homotopy from a loop `γ₁` to a loop `γ₂` at `x` in a manifold `M`
-(`TauCeti.Floer.IsSmoothBasedHomotopy`): a cylinder from `γ₁` at `s = 0` to `γ₂` at `s = 1` whose
-seam `t = 0` stays at `x`, such as a Floer cylinder, a continuation cylinder, or a pair of pants
-read as a cylinder from its output to the concatenation of its inputs. Let `u₁` and `u₂` be smooth
-based caps of `γ₁` and `γ₂`. Gluing `u₂` to `w` gives the raw cap `w ≫ u₂` of `γ₁`, and the
-class of the cylinder relative to the two caps is the sphere `(w ≫ u₂) -ᵥ u₁ ∈ π₂(M, x)` by which
-it differs from `u₁`. Let `J` be an almost complex structure tamed by a fiberwise nondegenerate
-two-form `σ`, and let `χ₁`, `χ₂` be frames of the complex vector bundle `(TM, J)` over the two
-caps: real frames, complex linear for `J`, constant on the three edges of the unit square where
-the caps are at `x`. This file proves
+Let $`w` be a smooth based homotopy from a loop $`\gamma_1` to a loop $`\gamma_2` at $`x` in a
+manifold $`M` ({name}`TauCeti.Floer.IsSmoothBasedHomotopy`): a cylinder from $`\gamma_1` at $`s = 0`
+to $`\gamma_2` at $`s = 1` whose seam $`t = 0` stays at $`x`, such as a Floer cylinder, a
+continuation cylinder, or a pair of pants read as a cylinder from its output to the concatenation of
+its inputs. Let $`u_1` and $`u_2` be smooth based caps of $`\gamma_1` and $`\gamma_2`. Gluing $`u_2`
+to $`w` gives the raw cap $`w \gg u_2` of $`\gamma_1`, and the class of the cylinder relative to the
+two caps is the sphere $`(w \gg u_2) -_v u_1 \in \pi_2(M, x)` by which it differs from $`u_1`. Let
+$`J` be an almost complex structure tamed by a fiberwise nondegenerate two-form $`\sigma`, and let
+$`\chi_1`, $`\chi_2` be frames of the complex vector bundle $`(TM, J)` over the two caps: real
+frames, complex linear for $`J`, constant on the three edges of the unit square where the caps are
+at $`x`. This file proves
 
-`c₁((w ≫ u₂) -ᵥ u₁) = c₁^χ(w)`
+$`c_1((w \gg u_2) -_v u_1) = c_1^{\chi}(w)`
 
-(`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber`):
+({forward}`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber`):
 the first Chern number of the class of the capped cylinder is the relative first Chern number
-`TauCeti.cylinderClutchingNumber` of `(TM, J)` along the cylinder, relative to the frames along
-its two ends which extend over the caps. This is the clutching identity through which the term
-`2 c₁(A)` of the index formula for Floer cylinders and pairs of pants on a manifold arises: the
+{name}`TauCeti.cylinderClutchingNumber` of $`(TM, J)` along the cylinder, relative to the frames
+along its two ends which extend over the caps. This is the clutching identity through which the term
+$`2 c_1(A)` of the index formula for Floer cylinders and pairs of pants on a manifold arises: the
 index computed in frames along the ends is read in frames which extend over the caps, and the
 relative first Chern number of the cylinder relative to those frames is the Chern number of the
-class of the capped cylinder. For a cylinder from `γ` to the constant loop, glued to the constant
-cap, this is the first Chern number of the sphere bounded by two caps of `γ` of
-`TauCeti.Geometry.Symplectic.Floer.Cap.Chern`.
+class of the capped cylinder. For a cylinder from $`\gamma` to the constant loop, glued to the
+constant cap, this is the first Chern number of the sphere bounded by two caps of $`\gamma` of
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Chern`.
 
-**Pairs of pants.** A smooth pair of pants with output `γ₀` and inputs `γ₁`, `γ₂` is a smooth based
-homotopy `w` from `γ₀` to the collared concatenation of `γ₁` and `γ₂`
-(`TauCeti.Geometry.Symplectic.Floer.Cap.Area`). For smooth based caps `u₀`, `u₁`, `u₂` of the three
-loops, with frames `χ₀`, `χ₁`, `χ₂` over them as above, where the frames over the two input caps
-agree at the base point, write `Dᵢ` for the raw cap (`homotopyClass`) of `uᵢ`, for `i = 0, 1, 2`,
-and `P` for the class of the pair of pants. The raw cap `pantsGlue P D₁ D₂` of `γ₀` glued from
-`D₁` and `D₂` along `P` satisfies
+*Pairs of pants.* A smooth pair of pants with output $`\gamma_0` and inputs $`\gamma_1`, $`\gamma_2`
+is a smooth based homotopy $`w` from $`\gamma_0` to the collared concatenation of $`\gamma_1` and
+$`\gamma_2` ({module}`TauCeti.Geometry.Symplectic.Floer.Cap.Area`). For smooth based caps $`u_0`,
+$`u_1`, $`u_2` of the three loops, with frames $`\chi_0`, $`\chi_1`, $`\chi_2` over them as above,
+where the frames over the two input caps agree at the base point, write $`D_i` for the raw cap
+({name (full := TauCeti.Floer.IsSmoothBasedHomotopy.homotopyClass)}`homotopyClass`) of $`u_i`, for
+$`i = 0, 1, 2`, and $`P` for the class of the pair of pants. The raw cap
+$`\operatorname{pantsGlue}(P, D_1, D_2)` of $`\gamma_0` glued from $`D_1` and $`D_2` along $`P`
+satisfies
 
-`c₁(pantsGlue P D₁ D₂ -ᵥ D₀) = c₁^χ(w)`
+$`c_1(\operatorname{pantsGlue}(P, D_1, D_2) -_v D_0) = c_1^{\chi}(w)`
 
-(`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber`),
-relative to the restriction of `χ₀` along the output and to the frame along the collared
-concatenation that runs through the restrictions of `χ₁` and `χ₂` along the inputs. This is the
-statement for a cylinder, applied to the cap of the collared concatenation obtained by placing `u₁`
-and `u₂` side by side (`TauCeti.Floer.IsSmoothBasedCap.loopwiseTrans`), with the frame over it that
-runs through `χ₁` and `χ₂`. When the frames are moreover unitary,
-`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`
-shows that `2 c₁^χ(w) + CZ^χ(Φ₁) + CZ^χ(Φ₂) - CZ^χ(Φ₀)` does not depend on the frames along the
-ends, and the identity above reads the term `2 c₁^χ(w)`, in frames which extend over the caps, as
-`2 c₁(pantsGlue P D₁ D₂ -ᵥ D₀)`, a statement about raw caps.
+({forward}`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber`),
+relative to the restriction of $`\chi_0` along the output and to the frame along the collared
+concatenation that runs through the restrictions of $`\chi_1` and $`\chi_2` along the inputs. This
+is the statement for a cylinder, applied to the cap of the collared concatenation obtained by
+placing $`u_1` and $`u_2` side by side ({name}`TauCeti.Floer.IsSmoothBasedCap.loopwiseTrans`), with
+the frame over it that runs through $`\chi_1` and $`\chi_2`. When the frames are moreover unitary,
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder.RelativeChern")}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`
+shows that
+$`2 c_1^{\chi}(w) + \operatorname{CZ}^{\chi}(\Phi_1) + \operatorname{CZ}^{\chi}(\Phi_2) - \operatorname{CZ}^{\chi}(\Phi_0)`
+does not depend on the frames along the ends, and the identity above reads the term
+$`2 c_1^{\chi}(w)`, in frames which extend over the caps, as
+$`2 c_1(\operatorname{pantsGlue}(P, D_1, D_2) -_v D_0)`, a statement about raw caps.
 
-**The proof for a cylinder.** The glued cap `W = rectangleTrans w u₂` of `γ₁` is a smooth based cap
-(`TauCeti.Floer.IsSmoothBasedHomotopy.rectangleTrans`) whose raw cap is `w ≫ u₂`; choose a frame `χ`
-over it, constant on its edges (`TauCeti.Floer.IsSmoothBasedCap.exists_frame_eq_on_edges`). Along
-`γ₁`, where `W` is at `s = 0`, the frame `χ₁` is `χ ∘ k`, and along `γ₂`, where `W` is at
-`s = 1/2`, the frame `χ₂` is `χ ∘ k₂`, for loops `k`, `k₂` of complex automorphisms of the model.
+*The proof for a cylinder.* The glued cap
+{forward_lean (ns := TauCeti.Floer.IsSmoothBasedCap)}`W = rectangleTrans w u₂` of $`\gamma_1` is a
+smooth based cap ({name}`TauCeti.Floer.IsSmoothBasedHomotopy.rectangleTrans`) whose raw cap is
+$`w \gg u_2`; choose a frame $`\chi` over it, constant on its edges
+({name}`TauCeti.Floer.IsSmoothBasedCap.exists_frame_eq_on_edges`). Along $`\gamma_1`, where $`W` is
+at $`s = 0`, the frame $`\chi_1` is $`\chi \circ k`, and along $`\gamma_2`, where $`W` is at
+$`s = 1/2`, the frame $`\chi_2` is $`\chi \circ k_2`, for loops $`k`, $`k_2` of complex
+automorphisms of the model.
 
-* By clutching the sphere glued from `u₁` and `W`,
-  `2π c₁((w ≫ u₂) -ᵥ u₁)` is minus the angle swept by `det k`
-  (`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`).
-* The left half of the square of `W` is the cylinder `w` reparametrized along `s`, and over it `χ`
-  is a frame over the whole cylinder. So `2π c₁^χ(w)` is the angle swept by `det k₂` minus the
-  angle swept by `det k` (`TauCeti.cylinderClutchingNumber_mul_two_pi_eq_of_continuous`,
-  `TauCeti.cylinderClutchingNumber_reparam`).
-* The right half of the square of `W` is `u₂` reparametrized along `s`, and over it both `χ` and
-  `χ₂` are frames over the whole cylinder, constant at its end `s = 1`, the centre of `u₂`. So the
-  determinant of `k₂` sweeps no angle.
+* By clutching the sphere glued from $`u_1` and $`W`, $`2\pi c_1((w \gg u_2) -_v u_1)` is minus the
+  angle swept by $`\det k`
+  ({name}`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`).
+* The left half of the square of $`W` is the cylinder $`w` reparametrized along $`s`, and over it
+  $`\chi` is a frame over the whole cylinder. So $`2\pi c_1^{\chi}(w)` is the angle swept by
+  $`\det k_2` minus the angle swept by $`\det k`
+  ({name}`TauCeti.cylinderClutchingNumber_mul_two_pi_eq_of_continuous`,
+  {name}`TauCeti.cylinderClutchingNumber_reparam`).
+* The right half of the square of $`W` is $`u_2` reparametrized along $`s`, and over it both $`\chi`
+  and $`\chi_2` are frames over the whole cylinder, constant at its end $`s = 1`, the centre of
+  $`u_2`. So the determinant of $`k_2` sweeps no angle.
 
 ## Main results
 
-* `TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber`: the
-  first Chern number of the class of a capped cylinder is its relative first Chern number
+* {forward}`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber`:
+  the first Chern number of the class of a capped cylinder is its relative first Chern number
   relative to frames along its ends which extend over the caps.
-* `TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber`:
+* {forward}`TauCeti.Floer.IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber`:
   the same for a capped pair of pants, with the raw cap of the output glued from the input caps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the relative first Chern number by clutching) and Section 12.1 (the grading of
   capped periodic orbits).
-* C. Wendl, *Lectures on Symplectic Field Theory*, arXiv:1612.01009 (the relative first Chern
-  number `c₁^τ` relative to asymptotic trivializations and the Riemann–Roch formula for punctured
+* C. Wendl, _Lectures on Symplectic Field Theory_, arXiv:1612.01009 (the relative first Chern number
+  $`c_1^{\tau}` relative to asymptotic trivializations and the Riemann–Roch formula for punctured
   surfaces).
 -/
 
@@ -109,12 +121,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] in
-/-- Values of a frame along a map `u` at equal points agree in the model space `E`.
+/-- Values of a frame along a map {lean}`u` at equal points agree in the model space {lean}`E`.
 
-Here and below, a frame `χ z` of `T_(u z) M` is read as a frame of `T_b M` at a point `b` equal to
-`u z` (in `complexFrame (b := _)` and in `TotalSpace.ext _ HEq.rfl`) by the definitional equality of
-both tangent spaces with `E`, as in
-`TauCeti.ContMDiffAlmostComplexStructure.apply_I_smul_of_eq`. -/
+Here and below, a frame {lean}`χ z` of $`T_{u z} M` is read as a frame of $`T_b M` at a point $`b`
+equal to {lean}`u z` (in
+{name (full := TauCeti.ContMDiffAlmostComplexStructure.complexFrame)}`complexFrame` with its point
+given explicitly, and in {lean}`TotalSpace.ext _ HEq.rfl`) by the definitional equality of both
+tangent spaces with {lean}`E`, as in
+{name}`TauCeti.ContMDiffAlmostComplexStructure.apply_I_smul_of_eq`. -/
 private theorem frame_apply_congr {Z : Type*} {u : Z → M} (χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z))
     {z z' : Z} (hz : z = z') (v : G) : (χ z v : E) = χ z' v := by
   subst hz
@@ -125,7 +139,7 @@ variable [T2Space M] [SigmaCompactSpace M] {σ : SmoothTwoForm I M} {x : M} {γ 
 
 omit [T2Space M] [SigmaCompactSpace M] in
 /-- Real frames along the loop of a smooth based cap which agree with a frame over the cap,
-constant on its edges at the base point, give a frame of `(TM, J)` along the loop. -/
+constant on its edges at the base point, give a frame of $`(TM, J)` along the loop. -/
 private theorem IsSmoothBasedCap.isLoopFrame_complexFrame (hu : IsSmoothBasedCap I γ u)
     {χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)}
     (hχ : Continuous fun q : (ℝ × ℝ) × G ↦ (⟨u q.1, χ q.1 q.2⟩ : TangentBundle I M))
@@ -145,9 +159,10 @@ private theorem IsSmoothBasedCap.isLoopFrame_complexFrame (hu : IsSmoothBasedCap
     exact apply_zero_eq_apply_one_of_eq_on_edges hχ₀ v
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- A frame `χ` over a smooth based cap, constant on its edges, read along a strip
-`g : I² → ℝ × ℝ` of the cap which keeps the coordinate `t` and stays in `0 ≤ s ≤ 1`, takes the
-same values in the total space of `(TM, J)` on the top and bottom edges of the square. -/
+/-- A frame {lean}`χ` over a smooth based cap, constant on its edges, read along a strip
+$`g : I^2 \to \mathbb{R} \times \mathbb{R}` of the cap which keeps the coordinate $`t` and stays in
+$`0 \le s \le 1`, takes the same values in the total space of $`(TM, J)` on the top and bottom edges
+of the square. -/
 private theorem IsSmoothBasedCap.mk_complexFrame_top_eq_bottom (hu : IsSmoothBasedCap I γ u)
     {χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)}
     (hχJ : ∀ z v, χ z (Complex.I • v) = J.toContMDiff 0 (u z) (χ z v))
@@ -173,8 +188,8 @@ private theorem IsSmoothBasedCap.mk_complexFrame_top_eq_bottom (hu : IsSmoothBas
         (frame_apply_congr χ (hg 0) v).symm)
 
 /-- The first Chern number of the sphere bounded by two smooth caps, from frames over them which
-differ along the loop by complex automorphisms `k t`: `2π` times it is minus the angle swept by the
-determinant of `k`. -/
+differ along the loop by complex automorphisms $`k(t)`: $`2\pi` times it is minus the angle swept by
+the determinant of {lean}`k`. -/
 private theorem IsSmoothBasedCap.firstChernHom_mul_two_pi_eq_neg_sweptAngle
     (h : σ.IsNondegenerate) (hJ : σ.Tames J) (hu : IsSmoothBasedCap I γ u)
     (hu' : IsSmoothBasedCap I γ u₁)
@@ -198,8 +213,8 @@ private theorem IsSmoothBasedCap.firstChernHom_mul_two_pi_eq_neg_sweptAngle
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The left half of the square of the cap glued from a smooth based homotopy `w` and a smooth based
-cap `u₂` reparametrizes `w` along `s`. -/
+/-- The left half of the square of the cap glued from a smooth based homotopy {lean}`w` and a smooth
+based cap {lean}`u₂` reparametrizes {lean}`w` along $`s`. -/
 private theorem IsSmoothBasedHomotopy.exists_rectangleTrans_left
     (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w) (hu₂ : IsSmoothBasedCap I γ₂ u₂) :
     ∃ φ : C(unitInterval, unitInterval), φ 0 = 0 ∧ φ 1 = 1 ∧ ∀ y : Fin 2 → unitInterval,
@@ -214,9 +229,9 @@ private theorem IsSmoothBasedHomotopy.exists_rectangleTrans_left
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The right half of the square of the cap glued from a smooth based homotopy `w` and a smooth
-based cap `u₂` reparametrizes `u₂` along a strip `g` which keeps the coordinate `t`, stays in
-`0 ≤ s ≤ 1`, and runs from `s = 0` to `s = 1`. -/
+/-- The right half of the square of the cap glued from a smooth based homotopy {lean}`w` and a
+smooth based cap {lean}`u₂` reparametrizes {lean}`u₂` along a strip $`g` which keeps the coordinate
+$`t`, stays in $`0 \le s \le 1`, and runs from $`s = 0` to $`s = 1`. -/
 private theorem IsSmoothBasedHomotopy.exists_rectangleTrans_right
     (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w) (hu₂ : IsSmoothBasedCap I γ₂ u₂) :
     ∃ g : (Fin 2 → unitInterval) → ℝ × ℝ, Continuous g ∧ (∀ y, (g y).1 ∈ Icc (0 : ℝ) 1) ∧
@@ -230,13 +245,14 @@ private theorem IsSmoothBasedHomotopy.exists_rectangleTrans_right
       (by simp only; linarith [(y 0).property.1])⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- **The left half of a capped cylinder.** Let `W` be the cap glued from a smooth based homotopy
-`w` from `γ₁` to `γ₂` and a smooth based cap `u₂` of `γ₂`, with a frame `χ` over it constant on its
-edges. Let `ρ₀`, `ρ₁` be frames along the ends of the cylinder `c` of `w`, which differ from `χ`
-by complex automorphisms `k t` along `γ₁` and `k₂ t` along `γ₂`. Then `2π` times the relative first
-Chern number of `c` relative to `ρ₀` and `ρ₁` is the angle swept by the determinant of `k₂` minus
-that swept by the determinant of `k`. On the left half of the square of `W`, which reparametrizes
-`w`, the frame `χ` is a frame over the whole cylinder. -/
+/-- *The left half of a capped cylinder.* Let $`W` be the cap glued from a smooth based homotopy
+{lean}`w` from {lean}`γ₁` to {lean}`γ₂` and a smooth based cap {lean}`u₂` of {lean}`γ₂`, with a
+frame {lean}`χ` over it constant on its edges. Let {lean}`ρ₀`, {lean}`ρ₁` be frames along the ends
+of the cylinder {lean}`c` of {lean}`w`, which differ from {lean}`χ` by complex automorphisms $`k(t)`
+along {lean}`γ₁` and $`k_2 t` along {lean}`γ₂`. Then $`2\pi` times the relative first Chern number
+of {lean}`c` relative to {lean}`ρ₀` and {lean}`ρ₁` is the angle swept by the determinant of
+{lean}`k₂` minus that swept by the determinant of {lean}`k`. On the left half of the square of $`W`,
+which reparametrizes {lean}`w`, the frame {lean}`χ` is a frame over the whole cylinder. -/
 private theorem IsSmoothBasedHomotopy.cylinderClutchingNumber_mul_two_pi_eq
     (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w) (hu₂ : IsSmoothBasedCap I γ₂ u₂)
     {χ : ∀ z, G ≃L[ℝ] TangentSpace I (_root_.TauCeti.rectangleTrans w u₂ z)}
@@ -310,12 +326,13 @@ private theorem IsSmoothBasedHomotopy.cylinderClutchingNumber_mul_two_pi_eq
   simp only [hk₀, hk₂]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- **The right half of a capped cylinder.** Let `W` be the cap glued from a smooth based homotopy
-`w` from `γ₁` to `γ₂` and a smooth based cap `u₂` of `γ₂`, with a frame `χ` over it constant on its
-edges, and let `χ₂` be a frame over `u₂` constant on its edges. Along `γ₂`, where `W` is at
-`s = 1/2`, they differ by complex automorphisms `k₂ t`, and the determinant of `k₂` sweeps no angle:
-on the right half of the square of `W`, which reparametrizes `u₂`, both are frames over the whole
-cylinder, and at its end `s = 1` both are constant. -/
+/-- *The right half of a capped cylinder.* Let $`W` be the cap glued from a smooth based homotopy
+{lean}`w` from {lean}`γ₁` to {lean}`γ₂` and a smooth based cap {lean}`u₂` of {lean}`γ₂`, with a
+frame {lean}`χ` over it constant on its edges, and let {lean}`χ₂` be a frame over {lean}`u₂`
+constant on its edges. Along {lean}`γ₂`, where $`W` is at $`s = 1/2`, they differ by complex
+automorphisms $`k_2 t`, and the determinant of {lean}`k₂` sweeps no angle: on the right half of the
+square of $`W`, which reparametrizes {lean}`u₂`, both are frames over the whole cylinder, and at its
+end $`s = 1` both are constant. -/
 private theorem IsSmoothBasedHomotopy.sweptAngle_eq_zero
     (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w) (hu₂ : IsSmoothBasedCap I γ₂ u₂)
     {χ : ∀ z, G ≃L[ℝ] TangentSpace I (_root_.TauCeti.rectangleTrans w u₂ z)}
@@ -387,16 +404,17 @@ private theorem IsSmoothBasedHomotopy.sweptAngle_eq_zero
             (by norm_num) _))
   simpa [hconst, hk] using hTR
 
-/-- **The first Chern number of a capped cylinder.** Let `w` be a smooth based homotopy from a loop
-`γ₁` to a loop `γ₂` at `x`, a cylinder whose seam stays at `x`, and let `u₁` and `u₂` be smooth
-based caps of `γ₁` and `γ₂`, in a manifold with a fiberwise nondegenerate two-form `σ` taming an
-almost complex structure `J`. Let `χ₁` and `χ₂` be real frames of the tangent bundle along the
-caps, continuous into the tangent bundle, complex linear for `J`, and constant on the three edges
-`s = 1`, `t = 0`, `t = 1` of the unit square, where the caps are at the base point, and let `ρ₀`,
-`ρ₁` be their restrictions to the two ends of the cylinder `c` of `w`. Then the first Chern number
-of the sphere by which the raw cap `w ≫ u₂` of `γ₁`, the cap `u₂` glued to the cylinder, differs
-from `u₁` is the relative first Chern number of `(TM, J)` along the cylinder relative to the end
-frames `ρ₀` and `ρ₁`, which extend over the caps. -/
+/-- *The first Chern number of a capped cylinder.* Let {lean}`w` be a smooth based homotopy from a
+loop {lean}`γ₁` to a loop {lean}`γ₂` at {lean}`x`, a cylinder whose seam stays at {lean}`x`, and let
+{lean}`u₁` and {lean}`u₂` be smooth based caps of {lean}`γ₁` and {lean}`γ₂`, in a manifold with a
+fiberwise nondegenerate two-form {lean}`σ` taming an almost complex structure {lean}`J`. Let
+{lean}`χ₁` and {lean}`χ₂` be real frames of the tangent bundle along the caps, continuous into the
+tangent bundle, complex linear for {lean}`J`, and constant on the three edges $`s = 1`, $`t = 0`,
+$`t = 1` of the unit square, where the caps are at the base point, and let {lean}`ρ₀`, {lean}`ρ₁` be
+their restrictions to the two ends of the cylinder {lean}`c` of {lean}`w`. Then the first Chern
+number of the sphere by which the raw cap $`w \gg u_2` of {lean}`γ₁`, the cap {lean}`u₂` glued to
+the cylinder, differs from {lean}`u₁` is the relative first Chern number of $`(TM, J)` along the
+cylinder relative to the end frames {lean}`ρ₀` and {lean}`ρ₁`, which extend over the caps. -/
 theorem IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber
     (h : σ.IsNondegenerate) (hJ : σ.Tames J) (hw : IsSmoothBasedHomotopy I γ₁ γ₂ w)
     (hu₁ : IsSmoothBasedCap I γ₁ u₁) (hu₂ : IsSmoothBasedCap I γ₂ u₂)
@@ -463,9 +481,9 @@ theorem IsSmoothBasedHomotopy.firstChernHom_comp_vsub_eq_cylinderClutchingNumber
 
 /-! ### Pairs of pants -/
 
-/-- A map of the square paired with a frame along it, both read along `Real.smoothTransition` in
-the first coordinate, as smooth based caps are when they are placed side by side
-(`TauCeti.Floer.IsSmoothBasedCap.loopwiseTrans`). -/
+/-- A map of the square paired with a frame along it, both read along {name}`Real.smoothTransition`
+in the first coordinate, as smooth based caps are when they are placed side by side
+({name}`TauCeti.Floer.IsSmoothBasedCap.loopwiseTrans`). -/
 private def framePair (u : ℝ × ℝ → M) (χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z)) (z : ℝ × ℝ) :
     M × (G ≃L[ℝ] E) :=
   (u (Real.smoothTransition z.1, z.2), χ (Real.smoothTransition z.1, z.2))
@@ -482,7 +500,7 @@ private theorem loopwiseTrans_framePair_fst {χ₁ : ∀ z, G ≃L[ℝ] TangentS
   apply_loopwiseTrans Prod.fst _ _ z
 
 /-- The frame over two smooth based caps placed side by side that runs through frames over the
-two caps (`TauCeti.Floer.framePair`). -/
+two caps ({name}`TauCeti.Floer.framePair`). -/
 private def loopwiseFrame (u₁ u₂ : ℝ × ℝ → M) (χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z))
     (χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)) (z : ℝ × ℝ) :
     G ≃L[ℝ] TangentSpace I (TauCeti.loopwiseTrans (u₁ ∘ Prod.map Real.smoothTransition id)
@@ -491,8 +509,9 @@ private def loopwiseFrame (u₁ u₂ : ℝ × ℝ → M) (χ₁ : ∀ z, G ≃L[
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The smooth based caps `u₁` and `u₂` meet along the seams of their frame pairs, at the base
-point, and so do frames over them that are constant on their edges with the same value there. -/
+/-- The smooth based caps {lean}`u₁` and {lean}`u₂` meet along the seams of their frame pairs, at
+the base point, and so do frames over them that are constant on their edges with the same value
+there. -/
 private theorem framePair_seam (hu₁ : IsSmoothBasedCap I γ₁ u₁) (hu₂ : IsSmoothBasedCap I γ₂ u₂)
     {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)} {χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)}
     (hχ₁₀ : ∀ s t : ℝ, s ∈ Icc 0 1 → t ∈ Icc 0 1 → (s = 1 ∨ t = 0 ∨ t = 1) → ∀ v,
@@ -554,7 +573,7 @@ private theorem continuous_loopwiseFrame (hu₁ : IsSmoothBasedCap I γ₁ u₁)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)]
   [T2Space M] [SigmaCompactSpace M] in
-/-- The frame over two smooth based caps placed side by side is complex linear for `J` if the
+/-- The frame over two smooth based caps placed side by side is complex linear for {lean}`J` if the
 frames over the caps are. -/
 private theorem loopwiseFrame_apply_I_smul {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)}
     {χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)}
@@ -572,8 +591,8 @@ private theorem loopwiseFrame_apply_I_smul {χ₁ : ∀ z, G ≃L[ℝ] TangentSp
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- Along the edges `t = 0` and `t = 1`, the frame over two caps placed side by side is the frame
-over the first cap at `t = 0`. -/
+/-- Along the edges $`t = 0` and $`t = 1`, the frame over two caps placed side by side is the frame
+over the first cap at $`t = 0`. -/
 private theorem loopwiseFrame_apply_of_snd_eq {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)}
     {χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)} {s t : ℝ} (ht : t = 0 ∨ t = 1) (v : G) :
     loopwiseFrame u₁ u₂ χ₁ χ₂ (s, t) v = χ₁ (Real.smoothTransition s, 0) v := by
@@ -589,8 +608,8 @@ private theorem loopwiseFrame_apply_of_snd_eq {χ₁ : ∀ z, G ≃L[ℝ] Tangen
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- The frame over two caps placed side by side is constant on the three edges `s = 1`, `t = 0`,
-`t = 1` of the unit square if the frames over the caps are, with the same value. -/
+/-- The frame over two caps placed side by side is constant on the three edges $`s = 1`, $`t = 0`,
+$`t = 1` of the unit square if the frames over the caps are, with the same value. -/
 private theorem loopwiseFrame_eq_on_edges {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)}
     {χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)}
     (hχ₁₀ : ∀ s t : ℝ, s ∈ Icc 0 1 → t ∈ Icc 0 1 → (s = 1 ∨ t = 0 ∨ t = 1) → ∀ v,
@@ -625,8 +644,8 @@ private theorem loopwiseFrame_eq_on_edges {χ₁ : ∀ z, G ≃L[ℝ] TangentSpa
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M] [SigmaCompactSpace M] in
-/-- Along the edge `s = 0`, the frame over two caps placed side by side is the loopwise
-concatenation of the frames over the caps along their edges `s = 0`. -/
+/-- Along the edge $`s = 0`, the frame over two caps placed side by side is the loopwise
+concatenation of the frames over the caps along their edges $`s = 0`. -/
 private theorem loopwiseFrame_zero {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u₁ z)}
     {χ₂ : ∀ z, G ≃L[ℝ] TangentSpace I (u₂ z)} (t : ℝ) :
     (loopwiseFrame u₁ u₂ χ₁ χ₂ (0, t) : G ≃L[ℝ] E) =
@@ -637,21 +656,23 @@ private theorem loopwiseFrame_zero {χ₁ : ∀ z, G ≃L[ℝ] TangentSpace I (u
     (fun r _ ↦ @congrArg ℝ (G ≃L[ℝ] E) _ _ (fun a ↦ χ₁ (a, r)) Real.smoothTransition.zero)
     (fun r _ ↦ @congrArg ℝ (G ≃L[ℝ] E) _ _ (fun a ↦ χ₂ (a, r)) Real.smoothTransition.zero)
 
-/-- **The first Chern number of a capped pair of pants.** Let `w` be a smooth pair of pants with
-output `γ₀` and inputs `γ₁`, `γ₂` at `x`: a smooth based homotopy from `γ₀` to the collared
-concatenation of `γ₁` and `γ₂`, whose class as a pair of pants `γ₀ ⟶ γ₁ ⬝ γ₂` is
-`w.homotopyClass ≫ inv (Path.collaredTransHom γ₁ γ₂)`. Let `u₀`, `u₁`, `u₂` be smooth based caps of
-the three loops, in a manifold with a fiberwise nondegenerate two-form `σ` taming an almost complex
-structure `J`, and let `χ₀`, `χ₁`, `χ₂` be real frames of the tangent bundle along the caps,
-continuous into the tangent bundle, complex linear for `J`, and constant on the three edges
-`s = 1`, `t = 0`, `t = 1` of the unit square, where the caps are at the base point. Suppose that
-the frames over the two input caps agree there. Let `ρ₀` be the restriction of `χ₀` to the output
-end of the cylinder `c` of `w`, and `ρ₁` the frame along its input end, the collared concatenation
-of `γ₁` and `γ₂`, that runs through the restrictions of `χ₁` and `χ₂` to the two inputs. Then the
-first Chern number of the sphere by which the raw cap of `γ₀` glued from the input caps along the
-pair of pants (`TauCeti.Floer.RawCap.pantsGlue`) differs from `u₀` is the relative first Chern
-number of `(TM, J)` along the pair of pants relative to the frames `ρ₀` and `ρ₁`, which extend over
-the caps. -/
+/-- *The first Chern number of a capped pair of pants.* Let {lean}`w` be a smooth pair of pants with
+output {lean}`γ₀` and inputs {lean}`γ₁`, {lean}`γ₂` at {lean}`x`: a smooth based homotopy from
+{lean}`γ₀` to the collared concatenation of {lean}`γ₁` and {lean}`γ₂`, whose class as a pair of
+pants $`\gamma_0 \longrightarrow \gamma_1 \cdot \gamma_2` is
+{lean}`hw.homotopyClass ≫ inv (Path.collaredTransHom γ₁ γ₂)`. Let {lean}`u₀`, {lean}`u₁`,
+{lean}`u₂` be smooth based caps of the three loops, in a manifold with a fiberwise nondegenerate
+two-form {lean}`σ` taming an almost complex structure {lean}`J`, and let {lean}`χ₀`, {lean}`χ₁`,
+{lean}`χ₂` be real frames of the tangent bundle along the caps, continuous into the tangent bundle,
+complex linear for {lean}`J`, and constant on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the
+unit square, where the caps are at the base point. Suppose that the frames over the two input caps
+agree there. Let {lean}`ρ₀` be the restriction of {lean}`χ₀` to the output end of the cylinder
+{lean}`c` of {lean}`w`, and {lean}`ρ₁` the frame along its input end, the collared concatenation of
+{lean}`γ₁` and {lean}`γ₂`, that runs through the restrictions of {lean}`χ₁` and {lean}`χ₂` to the
+two inputs. Then the first Chern number of the sphere by which the raw cap of {lean}`γ₀` glued from
+the input caps along the pair of pants ({name}`TauCeti.Floer.RawCap.pantsGlue`) differs from
+{lean}`u₀` is the relative first Chern number of $`(TM, J)` along the pair of pants relative to the
+frames {lean}`ρ₀` and {lean}`ρ₁`, which extend over the caps. -/
 theorem IsSmoothBasedHomotopy.firstChernHom_pantsGlue_vsub_eq_cylinderClutchingNumber
     (h : σ.IsNondegenerate) (hJ : σ.Tames J) {γ₀ : Ω M x} {u₀ : ℝ × ℝ → M}
     (hw : IsSmoothBasedHomotopy I γ₀ (γ₁.collaredTrans γ₂) w) (hu₀ : IsSmoothBasedCap I γ₀ u₀)

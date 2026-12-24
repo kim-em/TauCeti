@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Area
 import TauCeti.Geometry.Manifold.SmoothApprox.PeriodicLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representatives of raw caps
 
-Let `M` be a Hausdorff boundaryless manifold modelled on a finite-dimensional space, and `γ` a loop
-in `M` based at `x` whose `1`-periodic extension `g : ℝ → M` is smooth, as for a one-periodic
-orbit of a Hamiltonian. This file proves that every raw cap of `γ`
-(`TauCeti.Floer.RawCap γ`), a homotopy class of continuous discs bounding `γ`, is the homotopy
-class of a smooth based cap (`TauCeti.Floer.IsSmoothBasedCap`)
-(`TauCeti.Floer.RawCap.exists_isSmoothBasedCap_homotopyClass_eq`). Consequently a loop has a smooth
-based cap exactly when it is null-homotopic and its periodic extension is smooth
-(`TauCeti.Floer.exists_isSmoothBasedCap_iff`). This discharges the hypothesis of
-`TauCeti.Floer.RawCap.area` for every smooth contractible loop, and the area of every raw cap of
-such a loop is the integral of the form over a smooth based cap in its class
-(`TauCeti.Floer.RawCap.exists_area_eq_rectangleIntegral`).
+Let $`M` be a Hausdorff boundaryless manifold modelled on a finite-dimensional space, and $`\gamma`
+a loop in $`M` based at $`x` whose $`1`-periodic extension $`g : \mathbb{R} \to M` is smooth, as for
+a one-periodic orbit of a Hamiltonian. This file proves that every raw cap of $`\gamma`
+({name}`TauCeti.Floer.RawCap` γ), a homotopy class of continuous discs bounding $`\gamma`, is the
+homotopy class of a smooth based cap ({name}`TauCeti.Floer.IsSmoothBasedCap`)
+({forward}`TauCeti.Floer.RawCap.exists_isSmoothBasedCap_homotopyClass_eq`). Consequently a loop has
+a smooth based cap exactly when it is null-homotopic and its periodic extension is smooth
+({forward}`TauCeti.Floer.exists_isSmoothBasedCap_iff`). This discharges the hypothesis of
+{name}`TauCeti.Floer.RawCap.area` for every smooth contractible loop, and the area of every raw cap
+of such a loop is the integral of the form over a smooth based cap in its class
+({forward}`TauCeti.Floer.RawCap.exists_area_eq_rectangleIntegral`).
 
-A raw cap is the class of a path `P` in the loop space from `γ` to the constant loop. The smoothing
-of paths of smooth periodic loops relative to their ends
-(`TauCeti.exists_contMDiff_periodic_homotopic`, in
-`Geometry/Manifold/SmoothApprox/PeriodicLoop.lean`), applied with the constant loop as second end,
-replaces `P` by the path of loops of a smooth map of the plane, periodic in `t`, which is the
-periodic extension of `γ` along `s = 0` and constant along `s = 1`. This map is a smooth based cap.
+A raw cap is the class of a path $`P` in the loop space from $`\gamma` to the constant loop. The
+smoothing of paths of smooth periodic loops relative to their ends
+({name}`TauCeti.exists_contMDiff_periodic_homotopic`, in
+{module}`TauCeti.Geometry.Manifold.SmoothApprox.PeriodicLoop`), applied with the constant loop as
+second end, replaces $`P` by the path of loops of a smooth map of the plane, periodic in $`t`, which
+is the periodic extension of $`\gamma` along $`s = 0` and constant along $`s = 1`. This map is a
+smooth based cap.
 
 ## Main results
 
-* `TauCeti.Floer.RawCap.exists_isSmoothBasedCap_homotopyClass_eq`: every raw cap of a loop with a
-  smooth periodic extension is the homotopy class of a smooth based cap.
-* `TauCeti.Floer.exists_isSmoothBasedCap_iff`: a loop has a smooth based cap exactly when it is
-  null-homotopic and its periodic extension is smooth.
-* `TauCeti.Floer.RawCap.exists_area_eq_rectangleIntegral`: the area of every raw cap of such a loop
-  is the integral of the form over a smooth based cap representing it.
+* {forward}`TauCeti.Floer.RawCap.exists_isSmoothBasedCap_homotopyClass_eq`: every raw cap of a loop
+  with a smooth periodic extension is the homotopy class of a smooth based cap.
+* {forward}`TauCeti.Floer.exists_isSmoothBasedCap_iff`: a loop has a smooth based cap exactly when
+  it is null-homotopic and its periodic extension is smooth.
+* {forward}`TauCeti.Floer.RawCap.exists_area_eq_rectangleIntegral`: the area of every raw cap of
+  such a loop is the integral of the form over a smooth based cap representing it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Section 11.1 (capped periodic orbits and their action).
 -/
 
@@ -60,8 +64,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [FiniteDimensional ℝ E] [BoundarylessManifold I M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Smooth representatives of raw caps.** If the `1`-periodic extension `g` of a loop `γ` is
-smooth, every raw cap of `γ` is the homotopy class of a smooth based cap. -/
+/-- *Smooth representatives of raw caps.* If the $`1`-periodic extension {lean}`g` of a loop
+{lean}`γ` is smooth, every raw cap of {lean}`γ` is the homotopy class of a smooth based cap. -/
 theorem RawCap.exists_isSmoothBasedCap_homotopyClass_eq (hg : ContMDiff 𝓘(ℝ) I ∞ g)
     (hgp : Periodic g 1) (hgγ : ∀ t : unitInterval, g t = γ t) (D : RawCap γ) :
     ∃ u, ∃ hu : IsSmoothBasedCap I γ u, hu.homotopyClass = D := by
@@ -77,8 +81,8 @@ theorem RawCap.exists_isSmoothBasedCap_homotopyClass_eq (hg : ContMDiff 𝓘(ℝ
   rw [IsSmoothBasedHomotopy.homotopyClass_def, h]
   exact Path.Homotopic.Quotient.eq.2 hP
 
-/-- **Existence of smooth based caps.** A loop has a smooth based cap exactly when it is
-null-homotopic and its `1`-periodic extension is smooth. -/
+/-- *Existence of smooth based caps.* A loop has a smooth based cap exactly when it is
+null-homotopic and its $`1`-periodic extension is smooth. -/
 theorem exists_isSmoothBasedCap_iff :
     (∃ u, IsSmoothBasedCap I γ u) ↔ γ.Homotopic (Path.refl x) ∧
       ∃ g : ℝ → M, ContMDiff 𝓘(ℝ) I ∞ g ∧ Periodic g 1 ∧ ∀ t : unitInterval, g t = γ t := by
@@ -93,9 +97,9 @@ theorem exists_isSmoothBasedCap_iff :
     exact ⟨u, hu⟩
 
 omit [BoundarylessManifold I M] in
-/-- **The area of a raw cap is the integral over a smooth representative.** For a loop with a
-smooth based cap and a closed `C¹` two-form, every raw cap is the raw cap of a smooth based cap
-`u`, and its area is the integral of the form over `u` on the unit square. -/
+/-- *The area of a raw cap is the integral over a smooth representative.* For a loop with a
+smooth based cap and a closed $`C^1` two-form, every raw cap is the raw cap of a smooth based cap
+$`u`, and its area is the integral of the form over $`u` on the unit square. -/
 theorem RawCap.exists_area_eq_rectangleIntegral [I.Boundaryless] [CompactSpace M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : RoughForm I M F 2} (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (h : ∃ u, IsSmoothBasedCap I γ u) (D : RawCap γ) :

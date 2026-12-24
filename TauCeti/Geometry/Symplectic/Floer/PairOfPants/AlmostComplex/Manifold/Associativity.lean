@@ -8,62 +8,70 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.MovingEnds
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Manifold.Plumbing
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost complex structures of the associativity family in a manifold
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through a family of Floer data on four-punctured spheres. Its Hamiltonian
-perturbations are `TauCeti.Floer.associativityPerturbation H Hout G G' L τ`: the datum of the
-moving input ends along the associativity path, plus the neck data of the two compositions scaled
-by `β(-τ)` and `β(τ - 1)`, where `β` is the smooth transition function. This file constructs the
-matching domain-dependent almost complex structures on the tangent bundle of a manifold `M` with a
-nondegenerate two-form `σ`, such as a closed symplectic manifold.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through a family of Floer data on four-punctured spheres. Its Hamiltonian
+perturbations are $`\operatorname{associativityPerturbation}(H, H_{\mathrm{out}}, G, G', L, \tau)`:
+the datum of the moving input ends along the associativity path, plus the neck data of the two
+compositions scaled by $`\beta(-\tau)` and $`\beta(\tau - 1)`, where $`\beta` is the smooth
+transition function. This file constructs the matching domain-dependent almost complex structures on
+the tangent bundle of a manifold $`M` with a nondegenerate two-form $`\sigma`, such as a closed
+symplectic manifold.
 
-Fix a `σ`-compatible base structure `J₀`, `σ`-tame structures `J i t` on the three input ends and
-`Jout t` on the output end, and `σ`-tame structures `G t` and `G' t` on the necks of `(x₁ x₂) x₃`
-and of `x₁ (x₂ x₃)`. For a neck length `L ≥ 0`, a parameter `τ` and a domain point `w`, the
-structure `TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex h₀ J hJ Jout hJout G hG G'
-hG' L τ w` is
+Fix a $`\sigma`-compatible base structure $`J_0`, $`\sigma`-tame structures $`J_i(t)` on the three
+input ends and $`J_{\mathrm{out}}(t)` on the output end, and $`\sigma`-tame structures $`G(t)` and
+$`G'(t)` on the necks of $`(x_1 x_2) x_3` and of $`x_1 (x_2 x_3)`. For a neck length $`L \ge 0`, a
+parameter $`\tau` and a domain point $`w`, the structure
+$`\operatorname{associativityAlmostComplex}(h_0, J, hJ, Jout, hJout, G, hG, G', hG', L, \tau, w)` is
 
-* for `τ ≤ 0`, the Cayley segment (`TauCeti.SmoothTwoForm.Compatible.cayleySegment`) at time `-τ`
-  from the structure of the moving input ends to the plumbed structure of `(x₁ x₂) x₃`, which
-  carries `G` on its neck (`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_lt_one`,
-  and `TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_nonpos` when the inputs are
-  read off from the two pairs of pants);
-* for `τ ≥ 1`, the Cayley segment at time `τ - 1` from the structure of the moving input ends to
-  the plumbed structure of `x₁ (x₂ x₃)`, which carries `G'` on its neck
-  (`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_pos`, and
-  `TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_one_le` when the inputs are read
-  off from the two pairs of pants);
-* for `τ ∈ [0, 1]`, the structure of the moving input ends along the associativity path
-  (`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_mem_Icc`).
+* for $`\tau \le 0`, the Cayley segment ({name}`TauCeti.SmoothTwoForm.Compatible.cayleySegment`) at
+  time $`-\tau` from the structure of the moving input ends to the plumbed structure of
+  $`(x_1 x_2) x_3`, which carries $`G` on its neck
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_lt_one`, and
+  {forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_nonpos` when the inputs
+  are read off from the two pairs of pants);
+* for $`\tau \ge 1`, the Cayley segment at time $`\tau - 1` from the structure of the moving input
+  ends to the plumbed structure of $`x_1 (x_2 x_3)`, which carries $`G'` on its neck
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_pos`, and
+  {forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_one_le` when the inputs
+  are read off from the two pairs of pants);
+* for $`\tau \in [0, 1]`, the structure of the moving input ends along the associativity path
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_mem_Icc`).
 
-On the moving input ends the configuration at `τ ≤ 0` is that of `(x₁ x₂) x₃`, and the structure
-there is the plumbed structure with the two glued ends switched off
-(`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex_associativity_of_nonpos`). So the
-segments switch the neck structures on, as `β(-τ)` and `β(τ - 1)` switch on the neck
-Hamiltonians of the perturbations. The results are:
+On the moving input ends the configuration at $`\tau \le 0` is that of $`(x_1 x_2) x_3`, and the
+structure there is the plumbed structure with the two glued ends switched off
+({name}`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex_associativity_of_nonpos`). So
+the segments switch the neck structures on, as $`\beta(-\tau)` and $`\beta(\tau - 1)` switch on the
+neck Hamiltonians of the perturbations. The results are:
 
-* it is tamed by `σ`, and compatible with `σ` when all the end and neck structures are
-  (`TauCeti.SmoothTwoForm.Compatible.tames_associativityAlmostComplex`,
-  `TauCeti.SmoothTwoForm.Compatible.compatible_associativityAlmostComplex`);
-* for `τ ≤ -1` it is the plumbed structure of `(x₁ x₂) x₃`
-  (`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_le_neg_one`), and for `τ ≥ 2`
-  that of `x₁ (x₂ x₃)` (`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_two_le`),
-  just as the perturbations are the plumbed perturbations there
-  (`TauCeti.Floer.associativityPerturbation_of_le_neg_one`,
-  `TauCeti.Floer.associativityPerturbation_of_two_le`);
-* for `L ≥ 2` and end structures of period one, it is `J i t` far out on the input end `i` and
-  `Jout t` far out on the output end, in the end coordinates of the configuration at `τ`, for
-  every `τ` (`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_cylindricalEndLift`,
-  `TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_cylindricalEndLift_inf`), as the
-  perturbations are `H_i(t) dt` and `Hout(t) dt` there;
-* for end and neck structures of period one which are jointly `C^n` on `ℝ × M`, it is `C^n`
-  jointly in the neck length `L > 4`, the parameter `τ`, the domain point and the point of `M`,
-  away from the three moving input punctures
-  (`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_associativityAlmostComplex`), as the
-  perturbations are (`TauCeti.Floer.contMDiffAt_associativityPerturbation`).
+* it is tamed by $`\sigma`, and compatible with $`\sigma` when all the end and neck structures are
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.tames_associativityAlmostComplex`,
+  {forward}`TauCeti.SmoothTwoForm.Compatible.compatible_associativityAlmostComplex`);
+* for $`\tau \le -1` it is the plumbed structure of $`(x_1 x_2) x_3`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_le_neg_one`), and for
+  $`\tau \ge 2` that of $`x_1 (x_2 x_3)`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_of_two_le`), just as the
+  perturbations are the plumbed perturbations there
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityPerturbation_of_le_neg_one`,
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityPerturbation_of_two_le`);
+* for $`L \ge 2` and end structures of period one, it is $`J_i(t)` far out on the input end $`i` and
+  $`J_{\mathrm{out}}(t)` far out on the output end, in the end coordinates of the configuration at
+  $`\tau`, for every $`\tau`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_cylindricalEndLift`,
+  {forward}`TauCeti.SmoothTwoForm.Compatible.associativityAlmostComplex_cylindricalEndLift_inf`), as
+  the perturbations are $`H_i(t) dt` and $`H_{\mathrm{out}}(t)\, dt` there;
+* for end and neck structures of period one which are jointly $`C^n` on $`\mathbb{R} \times M`, it
+  is $`C^n` jointly in the neck length $`L > 4`, the parameter $`\tau`, the domain point and the
+  point of $`M`, away from the three moving input punctures
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_associativityAlmostComplex`), as the
+  perturbations are
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.contMDiffAt_associativityPerturbation`).
 
 Together with the perturbations, these are the Floer data of the family of four-punctured spheres
 whose two ends are the two compositions of pair-of-pants products, and whose moduli spaces give the
@@ -71,11 +79,11 @@ associativity homotopy.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 9 and 10, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 9 and 10, on
   consistent Floer data over families of punctured surfaces.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13, on the Cayley chart of tame structures.
 -/
 
@@ -137,7 +145,8 @@ variable (h₀ : σ.Compatible J₀) (J : Fin 3 → ℝ → SmoothAlmostComplexS
   (hG : ∀ t, σ.Tames (G t)) (G' : ℝ → SmoothAlmostComplexStructure I M)
   (hG' : ∀ t, σ.Tames (G' t))
 
-/-- The structure of the moving input ends along the associativity path of neck length `L ≥ 0`. -/
+/-- The structure of the moving input ends along the associativity path of neck length $`L \ge 0`.
+-/
 private def movingEnds {L : ℝ} (hL : 0 ≤ L) (τ : ℝ) (w : ℂ) : SmoothAlmostComplexStructure I M :=
   h₀.puncturedSphereAlmostComplex J hJ Jout hJout
     (Floer.associativityCenter (Real.exp (-(2 * π * L)) / 4) τ)
@@ -145,13 +154,13 @@ private def movingEnds {L : ℝ} (hL : 0 ≤ L) (τ : ℝ) (w : ℂ) : SmoothAlm
     (Floer.pairwise_mul_exp_add_le_norm_associativityCenter_sub_of_nonneg hL τ)
     (Floer.norm_associativityCenter_add_mul_exp_le_of_nonneg hL τ) w
 
-/-- The plumbed structure of `(x₁ x₂) x₃`, with `G` on its neck. -/
+/-- The plumbed structure of $`(x_1 x_2) x_3`, with {lean}`G` on its neck. -/
 private def leftPlumbed (L : ℝ) (w : ℂ) (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ zero.plumbingMap L 1) :
     SmoothAlmostComplexStructure I M :=
   h₀.plumbedAlmostComplex h₀ (associativityLeftInserted J G) (associativityLeftReceiving J Jout G)
     (tames_leftInserted hJ hG) (tames_leftReceiving hJ hJout hG) zero L w hw
 
-/-- The plumbed structure of `x₁ (x₂ x₃)`, with `G'` on its neck. -/
+/-- The plumbed structure of $`x_1 (x_2 x_3)`, with {lean}`G'` on its neck. -/
 private def rightPlumbed (L : ℝ) (w : ℂ) (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ one.plumbingMap L 1) :
     SmoothAlmostComplexStructure I M :=
   h₀.plumbedAlmostComplex h₀ (associativityRightInserted J G')
@@ -172,12 +181,13 @@ private theorem tames_rightPlumbed (L : ℝ) (w : ℂ)
     σ.Tames (rightPlumbed h₀ J hJ Jout hJout G' hG' L w hw) :=
   tames_plumbedAlmostComplex h₀ h₀ _ _ _ _ w hw
 
-/-- **The almost complex structures of the associativity family.** For a neck length `L ≥ 0`, a
-parameter `τ` and a domain point `w`: for `τ ≤ 0` the Cayley segment at time `-τ` from the
-structure of the moving input ends along the associativity path to the plumbed structure of
-`(x₁ x₂) x₃` with `G` on its neck; for `τ ≥ 1` the Cayley segment at time `τ - 1` to the plumbed
-structure of `x₁ (x₂ x₃)` with `G'` on its neck; for `τ ∈ (0, 1)`, and at the punctures of the
-plumbed spheres, the structure of the moving input ends. For `L < 0` it is `J₀`. -/
+/-- *The almost complex structures of the associativity family.* For a neck length $`L \ge 0`, a
+parameter {lean}`τ` and a domain point {lean}`w`: for $`\tau \le 0` the Cayley segment at time
+$`-\tau` from the structure of the moving input ends along the associativity path to the plumbed
+structure of $`(x_1 x_2) x_3` with {lean}`G` on its neck; for $`\tau \ge 1` the Cayley segment at
+time $`\tau - 1` to the plumbed structure of $`x_1 (x_2 x_3)` with {lean}`G'` on its neck; for
+$`\tau \in (0, 1)`, and at the punctures of the plumbed spheres, the structure of the moving input
+ends. For $`L < 0` it is {lean}`J₀`. -/
 def associativityAlmostComplex (L τ : ℝ) (w : ℂ) : SmoothAlmostComplexStructure I M :=
   if hL : 0 ≤ L then
     if hl : τ ≤ 0 ∧ ((w ≠ 0 ∧ w ≠ 1) ∧ w ≠ zero.plumbingMap L 1) then
@@ -215,12 +225,13 @@ private theorem associativityAlmostComplex_eq_cayleySegment_rightPlumbed (hL : 0
   · rw [dite_eq_left ⟨hτ₁, hw⟩]
   · rw [dite_eq_right (fun h => hτ₁ h.1), cayleySegment_of_nonpos h₀ _ _ (by linarith)]
 
-/-- **Before the right switch, the family is the segment towards `(x₁ x₂) x₃`.** For `L ≥ 0`,
-`τ < 1` and a domain point `w` of the plumbed sphere of `(x₁ x₂) x₃`, the family is the Cayley
-segment at time `-τ` from the structure of the moving input ends to the plumbed structure of
-`(x₁ x₂) x₃`, whose end structures are `TauCeti.Floer.associativityLeftInserted J G` and
-`TauCeti.Floer.associativityLeftReceiving J Jout G`. For `τ > 0` the time is negative, so this is
-the structure of the moving input ends. -/
+/-- *Before the right switch, the family is the segment towards $`(x_1 x_2) x_3`.* For $`L \ge 0`,
+$`\tau < 1` and a domain point {lean}`w` of the plumbed sphere of $`(x_1 x_2) x_3`, the family is
+the Cayley segment at time $`-\tau` from the structure of the moving input ends to the plumbed
+structure of $`(x_1 x_2) x_3`, whose end structures are
+{lean}`TauCeti.Floer.associativityLeftInserted J G` and
+{lean}`TauCeti.Floer.associativityLeftReceiving J Jout G`. For $`\tau > 0` the time is negative, so
+this is the structure of the moving input ends. -/
 theorem associativityAlmostComplex_of_lt_one (hL : 0 ≤ L) (hτ : τ < 1)
     (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ zero.plumbingMap L 1) :
     h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ w =
@@ -239,12 +250,13 @@ theorem associativityAlmostComplex_of_lt_one (hL : 0 ≤ L) (hτ : τ < 1)
   -- `movingEnds` and `leftPlumbed` abbreviate the two endpoints of the segment.
   associativityAlmostComplex_eq_cayleySegment_leftPlumbed h₀ J hJ Jout hJout G hG G' hG' hL hτ hw
 
-/-- **After the left switch, the family is the segment towards `x₁ (x₂ x₃)`.** For `L ≥ 0`,
-`τ > 0` and a domain point `w` of the plumbed sphere of `x₁ (x₂ x₃)`, the family is the Cayley
-segment at time `τ - 1` from the structure of the moving input ends to the plumbed structure of
-`x₁ (x₂ x₃)`, whose end structures are `TauCeti.Floer.associativityRightInserted J G'` and
-`TauCeti.Floer.associativityRightReceiving J Jout G'`. For `τ < 1` the time is negative, so this
-is the structure of the moving input ends. -/
+/-- *After the left switch, the family is the segment towards $`x_1 (x_2 x_3)`.* For $`L \ge 0`,
+$`\tau > 0` and a domain point {lean}`w` of the plumbed sphere of $`x_1 (x_2 x_3)`, the family is
+the Cayley segment at time $`\tau - 1` from the structure of the moving input ends to the plumbed
+structure of $`x_1 (x_2 x_3)`, whose end structures are
+{lean}`TauCeti.Floer.associativityRightInserted J G'` and
+{lean}`TauCeti.Floer.associativityRightReceiving J Jout G'`. For $`\tau < 1` the time is negative,
+so this is the structure of the moving input ends. -/
 theorem associativityAlmostComplex_of_pos (hL : 0 ≤ L) (hτ : 0 < τ)
     (hw : (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ one.plumbingMap L 1) :
     h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ w =
@@ -263,7 +275,7 @@ theorem associativityAlmostComplex_of_pos (hL : 0 ≤ L) (hτ : 0 < τ)
   -- `movingEnds` and `rightPlumbed` abbreviate the two endpoints of the segment.
   associativityAlmostComplex_eq_cayleySegment_rightPlumbed h₀ J hJ Jout hJout G hG G' hG' hL hτ hw
 
-/-- On `[0, 1]` the family is the structure of the moving input ends. -/
+/-- On $`[0, 1]` the family is the structure of the moving input ends. -/
 private theorem associativityAlmostComplex_eq_movingEnds (hL : 0 ≤ L) (hτ : τ ∈ Icc 0 1) :
     h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ w =
       movingEnds h₀ J hJ Jout hJout hL τ w := by
@@ -273,7 +285,7 @@ private theorem associativityAlmostComplex_eq_movingEnds (hL : 0 ≤ L) (hτ : �
   · exact cayleySegment_of_nonpos h₀ _ _ (by linarith [hτ.2])
   · rfl
 
-/-- **On `[0, 1]` the family is the structure of the moving input ends.** -/
+/-- *On $`[0, 1]` the family is the structure of the moving input ends.* -/
 theorem associativityAlmostComplex_of_mem_Icc (hL : 0 ≤ L) (hτ : τ ∈ Icc 0 1) :
     h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ w =
       h₀.puncturedSphereAlmostComplex J hJ Jout hJout
@@ -283,7 +295,7 @@ theorem associativityAlmostComplex_of_mem_Icc (hL : 0 ≤ L) (hτ : τ ∈ Icc 0
         (Floer.norm_associativityCenter_add_mul_exp_le_of_nonneg hL τ) w := by
   rw [associativityAlmostComplex_eq_movingEnds h₀ J hJ Jout hJout G hG G' hG' hL hτ, movingEnds]
 
-/-- The family is tamed by `σ`. -/
+/-- The family is tamed by {lean}`σ`. -/
 theorem tames_associativityAlmostComplex (L τ : ℝ) (w : ℂ) :
     σ.Tames (h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ w) := by
   rw [associativityAlmostComplex]
@@ -293,7 +305,7 @@ theorem tames_associativityAlmostComplex (L τ : ℝ) (w : ℂ) :
   · exact tames_movingEnds h₀ J hJ Jout hJout _ τ w
   · exact h₀.tames
 
-/-- The family is compatible with `σ` when all the end and neck structures are. -/
+/-- The family is compatible with {lean}`σ` when all the end and neck structures are. -/
 theorem compatible_associativityAlmostComplex (hJc : ∀ i t, σ.Compatible (J i t))
     (hJoutc : ∀ t, σ.Compatible (Jout t)) (hGc : ∀ t, σ.Compatible (G t))
     (hG'c : ∀ t, σ.Compatible (G' t)) (L τ : ℝ) (w : ℂ) :
@@ -316,13 +328,13 @@ theorem compatible_associativityAlmostComplex (hJc : ∀ i t, σ.Compatible (J i
   · exact hmov hL τ w
   · exact h₀
 
-/-- **For `τ ≤ 0` the family switches on the neck of `(x₁ x₂) x₃`.** Inserting a pair of pants
-with end structures `Ja` into the input `0` of one with end structures `Jb`, along a neck carrying
-`Jb 0 = Ja ∞`, the family with inputs `Ja 0, Ja 1, Jb 1`, output `Jb ∞` and left neck structure
-`Ja ∞` is, for `τ ≤ 0`, the Cayley segment at time `-τ` from the structure of the moving input
-ends to the plumbed structure. The former is the plumbed structure with the two glued ends
-switched off
-(`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex_associativity_of_nonpos`). -/
+/-- *For $`\tau \le 0` the family switches on the neck of $`(x_1 x_2) x_3`.* Inserting a pair of
+pants with end structures {lean}`Ja` into the input $`0` of one with end structures {lean}`Jb`,
+along a neck carrying {lean}`Jb zero = Ja inf`, the family with inputs {lean}`Ja zero`,
+{lean}`Ja one`, {lean}`Jb one`, output {lean}`Jb inf` and left neck structure {lean}`Ja inf` is, for
+$`\tau \le 0`, the Cayley segment at time $`-\tau` from the structure of the moving input ends to
+the plumbed structure. The former is the plumbed structure with the two glued ends switched off
+({name}`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex_associativity_of_nonpos`). -/
 theorem associativityAlmostComplex_of_nonpos
     {Ja Jb : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJa : ∀ p t, σ.Tames (Ja p t))
     (hJb : ∀ p t, σ.Tames (Jb p t)) (hab : Jb zero = Ja inf) (hL : 0 ≤ L) (hτ : τ ≤ 0)
@@ -345,13 +357,14 @@ theorem associativityAlmostComplex_of_nonpos
   · funext p
     cases p <;> simp [hab]
 
-/-- **For `τ ≥ 1` the family switches on the neck of `x₁ (x₂ x₃)`.** Inserting a pair of pants
-with end structures `Ja` into the input `1` of one with end structures `Jb`, along a neck carrying
-`Jb 1 = Ja ∞`, the family with inputs `Jb 0, Ja 0, Ja 1`, output `Jb ∞` and right neck structure
-`Ja ∞` is, for `τ ≥ 1`, the Cayley segment at time `τ - 1` from the structure of the moving input
-ends to the plumbed structure. The former is the plumbed structure with the two glued ends
-switched off
-(`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex_associativity_of_one_le`). -/
+/-- *For $`\tau \ge 1` the family switches on the neck of $`x_1 (x_2 x_3)`.* Inserting a pair of
+pants with end structures {lean}`Ja` into the input $`1` of one with end structures {lean}`Jb`,
+along a neck carrying {lean}`Jb one = Ja inf`, the family with inputs {lean}`Jb zero`,
+{lean}`Ja zero`, {lean}`Ja one`, output {lean}`Jb inf` and right neck structure {lean}`Ja inf` is,
+for $`\tau \ge 1`, the Cayley segment at time $`\tau - 1` from the structure of the moving input
+ends to the plumbed structure. The former is the plumbed structure with the two glued ends switched
+off ({name}`TauCeti.SmoothTwoForm.Compatible.puncturedSphereAlmostComplex_associativity_of_one_le`).
+-/
 theorem associativityAlmostComplex_of_one_le
     {Ja Jb : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJa : ∀ p t, σ.Tames (Ja p t))
     (hJb : ∀ p t, σ.Tames (Jb p t)) (hab : Jb one = Ja inf) (hL : 0 ≤ L) (hτ : 1 ≤ τ)
@@ -374,10 +387,11 @@ theorem associativityAlmostComplex_of_one_le
   · funext p
     cases p <;> simp [hab]
 
-/-- **For `τ ≤ -1` the family is the plumbed structure of `(x₁ x₂) x₃`.** Inserting a pair of
-pants with end structures `Ja` into the input `0` of one with end structures `Jb`, along a neck
-carrying `Jb 0 = Ja ∞`, the family with inputs `Ja 0, Ja 1, Jb 1`, output `Jb ∞` and left neck
-structure `Ja ∞` is the plumbed structure. -/
+/-- *For $`\tau \le -1` the family is the plumbed structure of $`(x_1 x_2) x_3`.* Inserting a pair
+of pants with end structures {lean}`Ja` into the input $`0` of one with end structures {lean}`Jb`,
+along a neck carrying {lean}`Jb zero = Ja inf`, the family with inputs {lean}`Ja zero`,
+{lean}`Ja one`, {lean}`Jb one`, output {lean}`Jb inf` and left neck structure {lean}`Ja inf` is the
+plumbed structure. -/
 theorem associativityAlmostComplex_of_le_neg_one
     {Ja Jb : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJa : ∀ p t, σ.Tames (Ja p t))
     (hJb : ∀ p t, σ.Tames (Jb p t)) (hab : Jb zero = Ja inf) (hL : 0 ≤ L) (hτ : τ ≤ -1)
@@ -389,10 +403,11 @@ theorem associativityAlmostComplex_of_le_neg_one
   rw [associativityAlmostComplex_of_nonpos h₀ G' hG' hJa hJb hab hL (by linarith) hw,
     cayleySegment_of_one_le h₀ _ _ (by linarith)]
 
-/-- **For `τ ≥ 2` the family is the plumbed structure of `x₁ (x₂ x₃)`.** Inserting a pair of
-pants with end structures `Ja` into the input `1` of one with end structures `Jb`, along a neck
-carrying `Jb 1 = Ja ∞`, the family with inputs `Jb 0, Ja 0, Ja 1`, output `Jb ∞` and right neck
-structure `Ja ∞` is the plumbed structure. -/
+/-- *For $`\tau \ge 2` the family is the plumbed structure of $`x_1 (x_2 x_3)`.* Inserting a pair of
+pants with end structures {lean}`Ja` into the input $`1` of one with end structures {lean}`Jb`,
+along a neck carrying {lean}`Jb one = Ja inf`, the family with inputs {lean}`Jb zero`,
+{lean}`Ja zero`, {lean}`Ja one`, output {lean}`Jb inf` and right neck structure {lean}`Ja inf` is
+the plumbed structure. -/
 theorem associativityAlmostComplex_of_two_le
     {Ja Jb : Puncture → ℝ → SmoothAlmostComplexStructure I M} (hJa : ∀ p t, σ.Tames (Ja p t))
     (hJb : ∀ p t, σ.Tames (Jb p t)) (hab : Jb one = Ja inf) (hL : 0 ≤ L) (hτ : 2 ≤ τ)
@@ -407,7 +422,7 @@ theorem associativityAlmostComplex_of_two_le
 /-! ### The ends -/
 
 /-- At a point where the structure of the moving input ends and, whenever they are used there, the
-plumbed structures of the two compositions are all `K`, the family is `K`. -/
+plumbed structures of the two compositions are all {lean}`K`, the family is {lean}`K`. -/
 private theorem associativityAlmostComplex_eq_of (hL : 0 ≤ L)
     {K : SmoothAlmostComplexStructure I M} (hm : movingEnds h₀ J hJ Jout hJout hL τ w = K)
     (hl : τ ≤ 0 → ∀ hw, leftPlumbed h₀ J hJ Jout hJout G hG L w hw = K)
@@ -423,8 +438,8 @@ private theorem associativityAlmostComplex_eq_of (hL : 0 ≤ L)
   · exact hseg _ _ hm (hr h₂.1 h₂.2) _
   · exact hm
 
-/-- For `τ ≤ 0`, the plumbed structure of `(x₁ x₂) x₃` is `J i t` far out on the input end `i`
-of the configuration at `τ`, which is an input end of that plumbed sphere. -/
+/-- For $`\tau \le 0`, the plumbed structure of $`(x_1 x_2) x_3` is $`J_i(t)` far out on the input
+end {lean}`i` of the configuration at {lean}`τ`, which is an input end of that plumbed sphere. -/
 private theorem leftPlumbed_cylindricalEndLift (i : Fin 3) (hJp : Periodic (J i) 1)
     (hL : 2 ≤ L) (hτ : τ ≤ 0) {z : ℂ} (hz : 2 ≤ z.re) (hw) :
     leftPlumbed h₀ J hJ Jout hJout G hG L
@@ -462,8 +477,8 @@ private theorem leftPlumbed_cylindricalEndLift (i : Fin 3) (hJp : Periodic (J i)
       (q := zero) (r := one) (by simp) (by simp) hL
       (by simp) (by simpa using hJp) (by simpa using hz) hw).trans (by simp)
 
-/-- For `τ ≥ 1`, the plumbed structure of `x₁ (x₂ x₃)` is `J i t` far out on the input end `i`
-of the configuration at `τ`, which is an input end of that plumbed sphere. -/
+/-- For $`\tau \ge 1`, the plumbed structure of $`x_1 (x_2 x_3)` is $`J_i(t)` far out on the input
+end {lean}`i` of the configuration at {lean}`τ`, which is an input end of that plumbed sphere. -/
 private theorem rightPlumbed_cylindricalEndLift (i : Fin 3) (hJp : Periodic (J i) 1)
     (hL : 2 ≤ L) (hτ : 1 ≤ τ) {z : ℂ} (hz : 2 ≤ z.re) (hw) :
     rightPlumbed h₀ J hJ Jout hJout G' hG' L
@@ -500,9 +515,10 @@ private theorem rightPlumbed_cylindricalEndLift (i : Fin 3) (hJp : Periodic (J i
       (q := one) (r := one) (by simp) (by simp) hL (by simp) (by simpa using hJp) hz
       hw).trans (by simp)
 
-/-- **The family is `J i t` far out on each input end.** If `J i` has period one in `t` and
-`L ≥ 2`, then for every `τ`, on the part `s ≥ 2` of the input end `i` of the configuration at
-`τ`, the structure at the point `c i + a i φ₀(z)` with end coordinates `z = s + i t` is `J i t`. -/
+/-- *The family is $`J_i(t)` far out on each input end.* If {lean}`J i` has period one in $`t` and
+$`L \ge 2`, then for every {lean}`τ`, on the part $`s \ge 2` of the input end {lean}`i` of the
+configuration at {lean}`τ`, the structure at the point $`c i + a i \varphi_0(z)` with end
+coordinates $`z = s + i t` is $`J_i(t)`. -/
 theorem associativityAlmostComplex_cylindricalEndLift (i : Fin 3) (hJp : Periodic (J i) 1)
     (hL : 2 ≤ L) (τ : ℝ) {z : ℂ} (hz : 2 ≤ z.re) :
     h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ
@@ -516,9 +532,9 @@ theorem associativityAlmostComplex_cylindricalEndLift (i : Fin 3) (hJp : Periodi
   exact puncturedSphereAlmostComplex_cylindricalEndLift h₀ J hJ Jout hJout _ _ hJp
     (Floer.associativityScale_ne_zero (by positivity) τ i) hz
 
-/-- **The family is `Jout t` far out on the output end.** If `Jout` has period one in `t` and
-`L ≥ 2`, then for every `τ`, on the part `s ≤ -2` of the output end, the structure at the point
-with end coordinates `z = s + i t` is `Jout t`. -/
+/-- *The family is $`J_{\mathrm{out}}(t)` far out on the output end.* If {lean}`Jout` has period one
+in $`t` and $`L \ge 2`, then for every {lean}`τ`, on the part $`s \le -2` of the output end, the
+structure at the point with end coordinates $`z = s + i t` is $`J_{\mathrm{out}}(t)`. -/
 theorem associativityAlmostComplex_cylindricalEndLift_inf (hJoutp : Periodic Jout 1)
     (hL : 2 ≤ L) (τ : ℝ) {z : ℂ} (hz : z.re ≤ -2) :
     h₀.associativityAlmostComplex J hJ Jout hJout G hG G' hG' L τ (inf.cylindricalEndLift z) =
@@ -540,8 +556,9 @@ theorem associativityAlmostComplex_cylindricalEndLift_inf (hJoutp : Periodic Jou
 
 section Smooth
 
-/-- The parameters `(L, τ, w, x)` with `4 < L` at which `w` is not an input puncture of the
-associativity path and lies in the region `W` of the domain, `τ ∈ T` and `W` depending on `L`. -/
+/-- The parameters $`(L, \tau, w, x)` with $`4 < L` at which $`w` is not an input puncture of the
+associativity path and lies in the region {lean}`W` of the domain, $`\tau \in T` and {lean}`W`
+depending on $`L`. -/
 private def paramOpens (T : Set ℝ) (hT : IsOpen T) (W : ℝ → Set ℂ)
     (hW : IsOpen {q : ℝ × ℂ | q.2 ∈ W q.1}) : TopologicalSpace.Opens (ℝ × ℝ × ℂ × M) where
   carrier := {p | 4 < p.1 ∧ p.2.1 ∈ T ∧ p.2.2.1 ∈ W p.1 ∧
@@ -567,8 +584,8 @@ private theorem mem_paramOpens {T : Set ℝ} {hT : IsOpen T} {W : ℝ → Set �
 variable {n : ℕ∞ω} [ENat.LEInfty n]
 
 variable (n) in
-/-- The families of structures indexed by `t ∈ ℝ` which are jointly `C^n` on `ℝ × M`, as sections
-of the tangent endomorphism bundle. -/
+/-- The families of structures indexed by $`t \in \mathbb{R}` which are jointly $`C^n` on
+$`\mathbb{R} \times M`, as sections of the tangent endomorphism bundle. -/
 private def smoothFamilies : Set (ℝ → SmoothAlmostComplexStructure I M) :=
   {K | ContMDiff (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
     (fun p : ℝ × M => TotalSpace.mk' (E →L[ℝ] E)
@@ -598,8 +615,8 @@ variable
       p.2 ((G' p.1).toEndomorphism p.2)))
 
 include hJp hJs hJoutp hJouts in
-/-- On an open set of parameters `(L, τ, w, x)` avoiding the input punctures, the structures of the
-moving input ends form a smooth family. -/
+/-- On an open set of parameters $`(L, \tau, w, x)` avoiding the input punctures, the structures of
+the moving input ends form a smooth family. -/
 private theorem contMDiffAt_movingEnds_opens {T : Set ℝ} {hT : IsOpen T} {W : ℝ → Set ℂ}
     {hW : IsOpen {q : ℝ × ℂ | q.2 ∈ W q.1}} (u : paramOpens (M := M) T hT W hW) :
     ContMDiffAt (𝓘(ℝ).prod (𝓘(ℝ).prod (𝓘(ℝ, ℂ).prod I))) (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
@@ -625,8 +642,8 @@ private theorem contMDiffAt_movingEnds_opens {T : Set ℝ} {hT : IsOpen T} {W : 
 
 
 include hJp hJs hJoutp hJouts hGp hGs in
-/-- On an open set of parameters `(L, τ, w, x)` whose domain points avoid the punctures of the
-plumbed sphere of `(x₁ x₂) x₃`, its plumbed structures form a smooth family. -/
+/-- On an open set of parameters $`(L, \tau, w, x)` whose domain points avoid the punctures of the
+plumbed sphere of $`(x_1 x_2) x_3`, its plumbed structures form a smooth family. -/
 private theorem contMDiff_leftPlumbed_opens {T : Set ℝ} {hT : IsOpen T} {W : ℝ → Set ℂ}
     {hW : IsOpen {q : ℝ × ℂ | q.2 ∈ W q.1}}
     (hWl : ∀ L w, w ∈ W L → (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ zero.plumbingMap L 1) :
@@ -648,8 +665,8 @@ private theorem contMDiff_leftPlumbed_opens {T : Set ℝ} {hT : IsOpen T} {W : �
     (fun v => hWl _ _ v.property.2.2.1)
 
 include hJp hJs hJoutp hJouts hG'p hG's in
-/-- On an open set of parameters `(L, τ, w, x)` whose domain points avoid the punctures of the
-plumbed sphere of `x₁ (x₂ x₃)`, its plumbed structures form a smooth family. -/
+/-- On an open set of parameters $`(L, \tau, w, x)` whose domain points avoid the punctures of the
+plumbed sphere of $`x_1 (x_2 x_3)`, its plumbed structures form a smooth family. -/
 private theorem contMDiff_rightPlumbed_opens {T : Set ℝ} {hT : IsOpen T} {W : ℝ → Set ℂ}
     {hW : IsOpen {q : ℝ × ℂ | q.2 ∈ W q.1}}
     (hWr : ∀ L w, w ∈ W L → (w ≠ 0 ∧ w ≠ 1) ∧ w ≠ one.plumbingMap L 1) :
@@ -671,8 +688,8 @@ private theorem contMDiff_rightPlumbed_opens {T : Set ℝ} {hT : IsOpen T} {W : 
     (fun v => hWr _ _ v.property.2.2.1)
 
 include hJp hJs hJoutp hJouts hGp hGs in
-/-- Near a parameter `τ ≤ 0` the family is the Cayley segment towards the plumbed structure of
-`(x₁ x₂) x₃`, on an open set of parameters where both endpoints are smooth families. -/
+/-- Near a parameter $`\tau \le 0` the family is the Cayley segment towards the plumbed structure of
+$`(x_1 x_2) x_3`, on an open set of parameters where both endpoints are smooth families. -/
 private theorem contMDiffAt_associativityAlmostComplex_prod_of_nonpos
     {p₀ : ℝ × ℝ × ℂ × M} (hL₀ : 4 < p₀.1)
     (hw₀ : ∀ i, p₀.2.2.1 ≠ Floer.associativityCenter (Real.exp (-(2 * π * p₀.1)) / 4) p₀.2.1 i)
@@ -705,7 +722,7 @@ private theorem contMDiffAt_associativityAlmostComplex_prod_of_nonpos
     (by linarith) hv₂ hv₃]
 
 include hJp hJs hJoutp hJouts in
-/-- Near a parameter `τ ∈ (0, 1)` the family is the structure of the moving input ends. -/
+/-- Near a parameter $`\tau \in (0, 1)` the family is the structure of the moving input ends. -/
 private theorem contMDiffAt_associativityAlmostComplex_prod_of_mem_Ioo
     {p₀ : ℝ × ℝ × ℂ × M} (hL₀ : 4 < p₀.1)
     (hw₀ : ∀ i, p₀.2.2.1 ≠ Floer.associativityCenter (Real.exp (-(2 * π * p₀.1)) / 4) p₀.2.1 i)
@@ -726,8 +743,8 @@ private theorem contMDiffAt_associativityAlmostComplex_prod_of_mem_Ioo
     (Ioo_subset_Icc_self hv₂)]
 
 include hJp hJs hJoutp hJouts hG'p hG's in
-/-- Near a parameter `τ ≥ 1` the family is the Cayley segment towards the plumbed structure of
-`x₁ (x₂ x₃)`, on an open set of parameters where both endpoints are smooth families. -/
+/-- Near a parameter $`\tau \ge 1` the family is the Cayley segment towards the plumbed structure of
+$`x_1 (x_2 x_3)`, on an open set of parameters where both endpoints are smooth families. -/
 private theorem contMDiffAt_associativityAlmostComplex_prod_of_one_le
     {p₀ : ℝ × ℝ × ℂ × M} (hL₀ : 4 < p₀.1)
     (hw₀ : ∀ i, p₀.2.2.1 ≠ Floer.associativityCenter (Real.exp (-(2 * π * p₀.1)) / 4) p₀.2.1 i)
@@ -764,8 +781,9 @@ private theorem contMDiffAt_associativityAlmostComplex_prod_of_one_le
     (by linarith) hv₂ hv₃]
 
 include hJp hJs hJoutp hJouts hGp hGs hG'p hG's in
-/-- The family is smooth on the product `ℝ × ℝ × ℂ × M` of neck lengths, parameters, domain points
-and points of `M`, at every point with `L > 4` whose domain point is not an input puncture. -/
+/-- The family is smooth on the product $`\mathbb{R} \times \mathbb{R} \times \mathbb{C} \times M`
+of neck lengths, parameters, domain points and points of {lean}`M`, at every point with $`L > 4`
+whose domain point is not an input puncture. -/
 private theorem contMDiffAt_associativityAlmostComplex_prod {p₀ : ℝ × ℝ × ℂ × M}
     (hL₀ : 4 < p₀.1)
     (hw₀ : ∀ i, p₀.2.2.1 ≠ Floer.associativityCenter (Real.exp (-(2 * π * p₀.1)) / 4) p₀.2.1 i) :
@@ -784,11 +802,12 @@ private theorem contMDiffAt_associativityAlmostComplex_prod {p₀ : ℝ × ℝ �
       hJs hJoutp hJouts hG'p hG's hL₀ hw₀ hτ₁
 
 include hJp hJs hJoutp hJouts hGp hGs hG'p hG's in
-/-- **The family is smooth.** For end and neck structures which have period one in `t` and are
-jointly `C^n` on `ℝ × M`, the structures of the associativity family are `C^n` jointly in the neck
-length, the parameter `τ`, the domain point and the point of `M`, as sections of the tangent
-endomorphism bundle, at every neck length `L > 4` and every domain point other than the three input
-punctures `TauCeti.Floer.associativityCenter (exp (-2πL) / 4) τ` of the configuration at `τ`. -/
+/-- *The family is smooth.* For end and neck structures which have period one in $`t` and are
+jointly $`C^n` on $`\mathbb{R} \times M`, the structures of the associativity family are $`C^n`
+jointly in the neck length, the parameter {lean}`τ`, the domain point and the point of {lean}`M`, as
+sections of the tangent endomorphism bundle, at every neck length $`L > 4` and every domain point
+other than the three input punctures $`\operatorname{associativityCenter}(\exp(-2\pi L) / 4, \tau)`
+of the configuration at {lean}`τ`. -/
 theorem contMDiffAt_associativityAlmostComplex {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {ℓ τ : N → ℝ} {g : N → ℂ} {b : N → M} {y₀ : N}

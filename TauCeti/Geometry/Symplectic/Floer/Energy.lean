@@ -22,128 +22,146 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of Hamiltonian perturbations and the Floer energy identity
 
-Inhomogeneous Floer equations on a Riemann surface with coordinates `z = (s, t)` are perturbed by
-a Hamiltonian-valued one-form `K = K_s ds + K_t dt`, given here by two families of Hamiltonians
-`Ks Kt : ℝ × ℝ → V → ℝ` on a symplectic vector space `(V, ω)`. Writing `X_F` for the Hamiltonian
-vector field (`ω(X_F, ·) = dF`) and `{F, G} = ω(X_F, X_G)` for the Poisson bracket, we define:
+Inhomogeneous Floer equations on a Riemann surface with coordinates $`z = (s, t)` are perturbed by a
+Hamiltonian-valued one-form $`K = K_s ds + K_t dt`, given here by two families of Hamiltonians
+$`\mathit{Ks}, \mathit{Kt} : \mathbb{R} \times \mathbb{R} \to V \to \mathbb{R}` on a symplectic
+vector space $`(V, \omega)`. Writing $`X_F` for the Hamiltonian vector field
+($`\omega(X_F, \cdot) = dF`) and $`\{F, G\} = \omega(X_F, X_G)` for the Poisson bracket, we define:
 
-* the *curvature* `R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}`, a function of `(z, x)`;
-* the *perturbed derivative* `du - X_K = du - ds ⊗ X_{K_s}(u) - dt ⊗ X_{K_t}(u)` of a map
-  `u : ℝ × ℝ → V`;
-* the *Floer energy density* `ω(∂_s u - X_{K_s}(u), ∂_t u - X_{K_t}(u))`.
+* the _curvature_ $`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}`, a function of $`(z, x)`;
+* the _perturbed derivative_ $`du - X_K = du - ds \otimes X_{K_s}(u) - dt \otimes X_{K_t}(u)` of a
+  map $`u : \mathbb{R} \times \mathbb{R} \to V`;
+* the _Floer energy density_ $`\omega(\partial_s u - X_{K_s}(u), \partial_t u - X_{K_t}(u))`.
 
-The Floer equation `(du - X_K)^{0,1} = 0` says that the perturbed derivative is complex linear for
-the standard complex structure on `ℝ × ℝ`, or in coordinates
-`∂_s u - X_{K_s}(u) + J (∂_t u - X_{K_t}(u)) = 0`. Since the energy density is by definition
-the symplectic area density of the perturbed derivative, for solutions it is nonnegative under
-tameness (`SymplecticForm.floerEnergyDensity_nonneg`) and is half the metric energy density
-`|du - X_K|²`, by `IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm`.
-For a merely tame `J` the form `ω(·, J ·)` is not a metric, so the energy is compared with the norm
-instead: if `c ‖v‖² ≤ ω(v, J v)` and `‖J v‖ ≤ M ‖v‖`, the energy density of a solution bounds
-`c (‖∂_s u - X_{K_s}‖² + ‖∂_t u - X_{K_t}‖²)` up to the factor `1 + M²`, pointwise and after
-integration. Such constants exist uniformly over a compact set of tamed structures
-(`IsCompact.exists_pos_forall_mul_norm_sq_le`), so on a compact window of tamed structures the
-energy bounds the `L²` norm of the perturbed derivative.
+The Floer equation $`(du - X_K)^{0,1} = 0` says that the perturbed derivative is complex linear for
+the standard complex structure on $`\mathbb{R} \times \mathbb{R}`, or in coordinates
+$`\partial_s u - X_{K_s}(u) + J (\partial_t u - X_{K_t}(u)) = 0`. Since the energy density is by
+definition the symplectic area density of the perturbed derivative, for solutions it is nonnegative
+under tameness
+({forward (full := TauCeti.SymplecticForm.floerEnergyDensity_nonneg)}`SymplecticForm.floerEnergyDensity_nonneg`)
+and is half the metric energy density $`|du - X_K|^2`, by
+{name (full := TauCeti.IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm)}`IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm`.
+For a merely tame $`J` the form $`\omega(\cdot, J \cdot)` is not a metric, so the energy is compared
+with the norm instead: if $`c \|v\|^2 \le \omega(v, J v)` and $`\|J v\| \le M \|v\|`, the energy
+density of a solution bounds $`c (\|\partial_s u - X_{K_s}\|^2 + \|\partial_t u - X_{K_t}\|^2)` up
+to the factor $`1 + M^2`, pointwise and after integration. Such constants exist uniformly over a
+compact set of tamed structures ({name}`IsCompact.exists_pos_forall_mul_norm_sq_le`), so on a
+compact window of tamed structures the energy bounds the $`L^2` norm of the perturbed derivative.
 
 The main result is the energy identity: pointwise,
-`ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t}) = ω(∂_s u, ∂_t u) + d(K(u)) - R_K(u)`,
-where `d(K(u)) = ∂_s (K_t(u)) - ∂_t (K_s(u))` is the exterior derivative of the pulled-back
-one-form `K(u) = K_s(u) ds + K_t(u) dt`. Integrated over a rectangle using Stokes' formula,
-the energy is the symplectic area plus the boundary integral of `K(u)` minus the integral of the
-curvature. Curvature bounds therefore turn into energy bounds. For a cylindrical perturbation
-`K = H_t dt`, the curvature vanishes; for the perturbation `K = H_{(s, t)} dt` of a homotopy of
-Hamiltonians, it is `∂_s H_{(s, t)}`, and in particular for a continuation perturbation
-`K = β(s) H_t dt` it is `β'(s) H_t`.
+$`\omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t}) = \omega(\partial_s u, \partial_t u) + d(K(u)) - R_K(u)`,
+where $`d(K(u)) = \partial_s (K_t(u)) - \partial_t (K_s(u))` is the exterior derivative of the
+pulled-back one-form $`K(u) = K_s(u) ds + K_t(u) dt`. Integrated over a rectangle using Stokes'
+formula, the energy is the symplectic area plus the boundary integral of $`K(u)` minus the integral
+of the curvature. Curvature bounds therefore turn into energy bounds. For a cylindrical perturbation
+$`K = H_t dt`, the curvature vanishes; for the perturbation $`K = H_{(s, t)} dt` of a homotopy of
+Hamiltonians, it is $`\partial_s H_{(s, t)}`, and in particular for a continuation perturbation
+$`K = \beta(s) H_t dt` it is $`\beta'(s) H_t`.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.hamiltonianCurvature`: the curvature `R_K`.
-* `TauCeti.SymplecticForm.hamiltonianOneForm`: the vector-valued one-form
-  `X_K = ds ⊗ X_{K_s} + dt ⊗ X_{K_t}`.
-* `TauCeti.SymplecticForm.perturbedFDeriv`: the perturbed derivative `du - X_K`.
-* `TauCeti.SymplecticForm.floerEnergyDensity`: the Floer energy density.
+* {forward}`TauCeti.SymplecticForm.hamiltonianCurvature`: the curvature $`R_K`.
+* {forward}`TauCeti.SymplecticForm.hamiltonianOneForm`: the vector-valued one-form
+  $`X_K = ds \otimes X_{K_s} + dt \otimes X_{K_t}`.
+* {forward}`TauCeti.SymplecticForm.perturbedFDeriv`: the perturbed derivative $`du - X_K`.
+* {forward}`TauCeti.SymplecticForm.floerEnergyDensity`: the Floer energy density.
 
 ## Main results
 
-* `SymplecticForm.floerEnergyDensity_eq`: the pointwise energy identity.
-* `SymplecticForm.floerEnergyDensity_nonneg`: the energy density of a solution is nonnegative,
-  so its energy is monotone in the domain
-  (`SymplecticForm.setIntegral_floerEnergyDensity_mono_set`).
-* `SymplecticForm.floerEnergyDensity_eq_zero_iff`: under tameness, the energy density of a
-  solution vanishes exactly where the perturbed derivative does.
-* `SymplecticForm.mul_norm_sq_add_norm_sq_perturbedFDeriv_le_mul_floerEnergyDensity` and
-  `SymplecticForm.setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le`: the energy controls the
-  perturbed derivative, pointwise and in `L²`.
-* `SymplecticForm.mul_opNorm_sq_le_of_isComplexLinearMap`: the area of a complex-linear map from
-  the standard complex line controls its operator norm.
-* `SymplecticForm.norm_fderiv_stdComplexLineReal_sq_le`: the energy density and the Hamiltonian
-  vector field control `‖∂_s u‖²`.
-* `SymplecticForm.integral_floerEnergyDensity`: the energy identity on a rectangle.
-* `SymplecticForm.exists_mem_Icc_mul_setIntegral_floerEnergyDensity_le`: some slice of a
-  rectangle has at most the average energy.
-* `SymplecticForm.floerEnergyDensity_add_hamiltonianCurvature_eq`: for a `C²` map, the energy
-  density plus the curvature is the exterior derivative of the one-form `K(u) + λ(u)`, where
-  `λₓ(v) = ½ ω(x, v)` is the primitive of `ω`; this globalizes the energy identity to domains
-  that are not rectangles.
-* `SymplecticForm.isComplexLinearMap_perturbedFDeriv_iff`: the coordinate form of the Floer
-  equation.
-* `SymplecticForm.IsSymplectomorphism.perturbedFDeriv_comp`,
-  `SymplecticForm.IsSymplectomorphism.isComplexLinearMap_perturbedFDeriv_comp_iff`: a continuous
-  linear symplectomorphism `e` carries the perturbed derivative of `u` for `K` to that of `e ∘ u`
-  for `K ∘ e⁻¹`, and so carries solutions of the Floer equation for `J` to solutions for the
-  transported complex structure.
-* `SymplecticForm.hamiltonianCurvature_zero_left`,
-  `SymplecticForm.hamiltonianCurvature_cylindrical`,
-  `SymplecticForm.hamiltonianCurvature_homotopy`,
-  `SymplecticForm.hamiltonianCurvature_continuation`: the curvature of perturbations without `ds`
-  component. Its local form along a line near which the perturbation is cylindrical is
-  `SymplecticForm.hamiltonianCurvature_eq_zero_of_cylindrical`, the constant-form case of the
-  manifold statement in `TauCeti.Geometry.Symplectic.Floer.Manifold`.
-* `SymplecticForm.hamiltonianCurvature_autonomous`,
-  `SymplecticForm.floerEnergyDensity_fun_const`,
-  `SymplecticForm.floerEnergyDensity_fun_const_add_hamiltonianCurvature`: for a perturbation
-  `F ds + G dt` that does not depend on the domain point (as opposed to the target-independent
-  case `SymplecticForm.hamiltonianCurvature_const`), the curvature is `-{F, G}`; a constant map
-  has energy density `{K_s, K_t}`, so at constant maps the energy identity holds with no
-  regularity assumption.
-* `SymplecticForm.perturbedFDeriv_add_const`, `SymplecticForm.floerEnergyDensity_add_const`,
-  `SymplecticForm.hamiltonianCurvature_add_const`: adding a target-independent one-form
-  `k = k_s ds + k_t dt` to `K` changes neither the perturbed derivative nor the energy density,
-  and adds `∂_s k_t - ∂_t k_s` to the curvature (`SymplecticForm.hamiltonianCurvature_const`).
-* `SymplecticForm.hamiltonianCurvature_congr_of_eventuallyEq`,
-  `SymplecticForm.hamiltonianCurvature_comp_add_right`: the curvature is local in the domain and
-  commutes with domain translations (so data that agree on an open set have the same integrated
-  curvature over it, `SymplecticForm.setLIntegral_enorm_hamiltonianCurvature_congr_of_isOpen`),
+* {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_eq)}`SymplecticForm.floerEnergyDensity_eq`:
+  the pointwise energy identity.
+* {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_nonneg)}`SymplecticForm.floerEnergyDensity_nonneg`:
+  the energy density of a solution is nonnegative, so its energy is monotone in the domain
+  ({forward (full := TauCeti.SymplecticForm.setIntegral_floerEnergyDensity_mono_set)}`SymplecticForm.setIntegral_floerEnergyDensity_mono_set`).
+* {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_eq_zero_iff)}`SymplecticForm.floerEnergyDensity_eq_zero_iff`:
+  under tameness, the energy density of a solution vanishes exactly where the perturbed derivative
+  does.
+* {forward (full := TauCeti.SymplecticForm.mul_norm_sq_add_norm_sq_perturbedFDeriv_le_mul_floerEnergyDensity)}`SymplecticForm.mul_norm_sq_add_norm_sq_perturbedFDeriv_le_mul_floerEnergyDensity`
+  and
+  {forward (full := TauCeti.SymplecticForm.setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le)}`SymplecticForm.setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le`:
+  the energy controls the perturbed derivative, pointwise and in $`L^2`.
+* {forward (full := TauCeti.SymplecticForm.mul_opNorm_sq_le_of_isComplexLinearMap)}`SymplecticForm.mul_opNorm_sq_le_of_isComplexLinearMap`:
+  the area of a complex-linear map from the standard complex line controls its operator norm.
+* {forward (full := TauCeti.SymplecticForm.norm_fderiv_stdComplexLineReal_sq_le)}`SymplecticForm.norm_fderiv_stdComplexLineReal_sq_le`:
+  the energy density and the Hamiltonian vector field control $`\|\partial_s u\|^2`.
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity)}`SymplecticForm.integral_floerEnergyDensity`:
+  the energy identity on a rectangle.
+* {forward (full := TauCeti.SymplecticForm.exists_mem_Icc_mul_setIntegral_floerEnergyDensity_le)}`SymplecticForm.exists_mem_Icc_mul_setIntegral_floerEnergyDensity_le`:
+  some slice of a rectangle has at most the average energy.
+* {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_add_hamiltonianCurvature_eq)}`SymplecticForm.floerEnergyDensity_add_hamiltonianCurvature_eq`:
+  for a $`C^2` map, the energy density plus the curvature is the exterior derivative of the one-form
+  $`K(u) + \lambda(u)`, where $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)` is the primitive of
+  $`\omega`; this globalizes the energy identity to domains that are not rectangles.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_iff)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_iff`:
+  the coordinate form of the Floer equation.
+* {forward (full := TauCeti.SymplecticForm.IsSymplectomorphism.perturbedFDeriv_comp)}`SymplecticForm.IsSymplectomorphism.perturbedFDeriv_comp`,
+  {forward (full := TauCeti.SymplecticForm.IsSymplectomorphism.isComplexLinearMap_perturbedFDeriv_comp_iff)}`SymplecticForm.IsSymplectomorphism.isComplexLinearMap_perturbedFDeriv_comp_iff`:
+  a continuous linear symplectomorphism $`e` carries the perturbed derivative of $`u` for $`K` to
+  that of $`e \circ u` for $`K \circ e^{-1}`, and so carries solutions of the Floer equation for
+  $`J` to solutions for the transported complex structure.
+* {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_zero_left)}`SymplecticForm.hamiltonianCurvature_zero_left`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_cylindrical)}`SymplecticForm.hamiltonianCurvature_cylindrical`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_homotopy)}`SymplecticForm.hamiltonianCurvature_homotopy`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_continuation)}`SymplecticForm.hamiltonianCurvature_continuation`:
+  the curvature of perturbations without $`ds` component. Its local form along a line near which the
+  perturbation is cylindrical is
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Manifold")}`TauCeti.SymplecticForm.hamiltonianCurvature_eq_zero_of_cylindrical`,
+  the constant-form case of the manifold statement in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Manifold`.
+* {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_autonomous)}`SymplecticForm.hamiltonianCurvature_autonomous`,
+  {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_fun_const)}`SymplecticForm.floerEnergyDensity_fun_const`,
+  {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_fun_const_add_hamiltonianCurvature)}`SymplecticForm.floerEnergyDensity_fun_const_add_hamiltonianCurvature`:
+  for a perturbation $`F\, ds + G\, dt` that does not depend on the domain point (as opposed to the
+  target-independent case
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_const)}`SymplecticForm.hamiltonianCurvature_const`),
+  the curvature is $`-\{F, G\}`; a constant map has energy density $`\{K_s, K_t\}`, so at constant
+  maps the energy identity holds with no regularity assumption.
+* {forward (full := TauCeti.SymplecticForm.perturbedFDeriv_add_const)}`SymplecticForm.perturbedFDeriv_add_const`,
+  {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_add_const)}`SymplecticForm.floerEnergyDensity_add_const`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_add_const)}`SymplecticForm.hamiltonianCurvature_add_const`:
+  adding a target-independent one-form $`k = k_s ds + k_t dt` to $`K` changes neither the perturbed
+  derivative nor the energy density, and adds $`\partial_s k_t - \partial_t k_s` to the curvature
+  ({forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_const)}`SymplecticForm.hamiltonianCurvature_const`).
+* {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_congr_of_eventuallyEq)}`SymplecticForm.hamiltonianCurvature_congr_of_eventuallyEq`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_comp_add_right)}`SymplecticForm.hamiltonianCurvature_comp_add_right`:
+  the curvature is local in the domain and commutes with domain translations (so data that agree on
+  an open set have the same integrated curvature over it,
+  {forward (full := TauCeti.SymplecticForm.setLIntegral_enorm_hamiltonianCurvature_congr_of_isOpen)}`SymplecticForm.setLIntegral_enorm_hamiltonianCurvature_congr_of_isOpen`),
   and likewise for the perturbed derivative
-  (`SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq`,
-  `SymplecticForm.perturbedFDeriv_comp_add_right`, so a translate in `s` of a Floer cylinder is
-  again one, `SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_add_right`) and the energy
-  density
-  (`SymplecticForm.floerEnergyDensity_congr_of_eventuallyEq`,
-  `SymplecticForm.floerEnergyDensity_comp_add_right`,
-  `SymplecticForm.floerEnergyDensity_cylindrical_comp_add_right`), so that data and maps invariant
-  under a translation have invariant energy density
-  (`SymplecticForm.periodic_floerEnergyDensity`).
-* `SymplecticForm.continuousAt_apply_sub_stdComplexLine`: the energy-density pairing
-  `ω((L - X) e₁, (L - X) e₂)` is continuous in `L` and `X`.
-* `SymplecticForm.tendsto_floerEnergyDensity`,
-  `SymplecticForm.setLIntegral_floerEnergyDensity_le_liminf`: the energy density depends
-  continuously on the value and the derivative of the map, so the energy is lower semicontinuous
-  under pointwise convergence of values and derivatives (Fatou's lemma);
-  `SymplecticForm.integrableOn_floerEnergyDensity_and_setIntegral_le_of_tendsto` bounds the
-  energy of the limit by a bound on the energies along the sequence;
-  `SymplecticForm.tendstoLocallyUniformlyOn_floerEnergyDensity` gives locally uniform convergence of
-  the energy densities under locally uniform convergence of values and derivatives.
+  ({forward (full := TauCeti.SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq)}`SymplecticForm.perturbedFDeriv_congr_of_eventuallyEq`,
+  {forward (full := TauCeti.SymplecticForm.perturbedFDeriv_comp_add_right)}`SymplecticForm.perturbedFDeriv_comp_add_right`,
+  so a translate in $`s` of a Floer cylinder is again one,
+  {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_add_right)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_add_right`)
+  and the energy density
+  ({forward (full := TauCeti.SymplecticForm.floerEnergyDensity_congr_of_eventuallyEq)}`SymplecticForm.floerEnergyDensity_congr_of_eventuallyEq`,
+  {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_comp_add_right)}`SymplecticForm.floerEnergyDensity_comp_add_right`,
+  {forward (full := TauCeti.SymplecticForm.floerEnergyDensity_cylindrical_comp_add_right)}`SymplecticForm.floerEnergyDensity_cylindrical_comp_add_right`),
+  so that data and maps invariant under a translation have invariant energy density
+  ({forward (full := TauCeti.SymplecticForm.periodic_floerEnergyDensity)}`SymplecticForm.periodic_floerEnergyDensity`).
+* {forward (full := TauCeti.SymplecticForm.continuousAt_apply_sub_stdComplexLine)}`SymplecticForm.continuousAt_apply_sub_stdComplexLine`:
+  the energy-density pairing $`\omega((L - X) e_1, (L - X) e_2)` is continuous in $`L` and $`X`.
+* {forward (full := TauCeti.SymplecticForm.tendsto_floerEnergyDensity)}`SymplecticForm.tendsto_floerEnergyDensity`,
+  {forward (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_le_liminf)}`SymplecticForm.setLIntegral_floerEnergyDensity_le_liminf`:
+  the energy density depends continuously on the value and the derivative of the map, so the energy
+  is lower semicontinuous under pointwise convergence of values and derivatives (Fatou's lemma);
+  {forward (full := TauCeti.SymplecticForm.integrableOn_floerEnergyDensity_and_setIntegral_le_of_tendsto)}`SymplecticForm.integrableOn_floerEnergyDensity_and_setIntegral_le_of_tendsto`
+  bounds the energy of the limit by a bound on the energies along the sequence;
+  {forward (full := TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_floerEnergyDensity)}`SymplecticForm.tendstoLocallyUniformlyOn_floerEnergyDensity`
+  gives locally uniform convergence of the energy densities under locally uniform convergence of
+  values and derivatives.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8, on inhomogeneous
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8, on inhomogeneous
   pseudoholomorphic maps and their energy.
 -/
 
@@ -153,8 +171,9 @@ open Filter Function MeasureTheory Set Topology
 
 namespace TauCeti
 
-/-- The `∂_s` derivative of a product `β(s) h(t)` is `β'(s) h(t)`. This is the domain part of the
-curvature of a continuation perturbation `K = β(s) H_t dt`, for any target. -/
+/-- The $`\partial_s` derivative of a product $`\beta(s) h(t)` is $`\beta'(s) h(t)`. This is the
+domain part of the curvature of a continuation perturbation $`K = \beta(s) H_t dt`, for any target.
+-/
 theorem fderiv_mul_apply_stdComplexLineReal {β h : ℝ → ℝ} {z : ℝ × ℝ}
     (hβ : DifferentiableAt ℝ β z.1) (hh : DifferentiableAt ℝ h z.2) :
     fderiv ℝ (fun w : ℝ × ℝ ↦ β w.1 * h w.2) z stdComplexLineReal = deriv β z.1 * h z.2 := by
@@ -172,8 +191,8 @@ theorem fderiv_mul_apply_stdComplexLineReal {β h : ℝ → ℝ} {z : ℝ × ℝ
   simp [stdComplexLineReal]
   ring
 
-/-- The `∂_s` derivative of a family `H_t(x)` independent of `s` vanishes. This is the domain part
-of the curvature of a cylindrical perturbation `K = H_t dt`, for any target. -/
+/-- The $`\partial_s` derivative of a family $`H_t(x)` independent of $`s` vanishes. This is the
+domain part of the curvature of a cylindrical perturbation $`K = H_t dt`, for any target. -/
 theorem fderiv_cylindrical_apply_stdComplexLineReal {X G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (H : ℝ → X → G) (z : ℝ × ℝ) (x : X) :
     fderiv ℝ (fun w : ℝ × ℝ ↦ H w.2 x) z stdComplexLineReal = 0 := by
@@ -188,8 +207,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 section Curvature
 
-/-- The curvature `R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}` of the Hamiltonian perturbation one-form
-`K = K_s ds + K_t dt`, at the domain point `z = (s, t)` and the target point `x`. -/
+/-- The curvature $`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}` of the Hamiltonian
+perturbation one-form $`K = K_s ds + K_t dt`, at the domain point $`z = (s, t)` and the target point
+{lean}`x`. -/
 noncomputable def hamiltonianCurvature (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (z : ℝ × ℝ) (x : V) : ℝ :=
   fderiv ℝ (fun w ↦ Kt w x) z stdComplexLineReal - fderiv ℝ (fun w ↦ Ks w x) z stdComplexLineImag -
@@ -202,29 +222,30 @@ theorem hamiltonianCurvature_def (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ →
         fderiv ℝ (fun w ↦ Ks w x) z stdComplexLineImag - ω.poissonBracket (Ks z) (Kt z) x :=
   (rfl)
 
-/-- Without a `ds` component, the curvature of `K = K_t dt` is `∂_s K_t`. -/
+/-- Without a $`ds` component, the curvature of $`K = K_t dt` is $`\partial_s K_t`. -/
 theorem hamiltonianCurvature_zero_left (ω : SymplecticForm V) (Kt : ℝ × ℝ → V → ℝ)
     (z : ℝ × ℝ) (x : V) :
     ω.hamiltonianCurvature (fun _ _ ↦ 0) Kt z x =
       fderiv ℝ (fun w ↦ Kt w x) z stdComplexLineReal := by
   simp [hamiltonianCurvature_def]
 
-/-- A cylindrical perturbation `K = H_t dt`, independent of `s`, has zero curvature. -/
+/-- A cylindrical perturbation $`K = H_t dt`, independent of $`s`, has zero curvature. -/
 theorem hamiltonianCurvature_cylindrical (ω : SymplecticForm V) (H : ℝ → V → ℝ) (z : ℝ × ℝ)
     (x : V) :
     ω.hamiltonianCurvature (fun _ _ ↦ 0) (fun w ↦ H w.2) z x = 0 := by
   rw [hamiltonianCurvature_zero_left]
   exact fderiv_cylindrical_apply_stdComplexLineReal H z x
 
-/-- **The curvature of a homotopy of Hamiltonians.** A perturbation `K = H_{(s, t)} dt` without
-`ds` component, given by a family `H_{(s, t)}` of Hamiltonians, has curvature `∂_s H_{(s, t)}`. -/
+/-- *The curvature of a homotopy of Hamiltonians.* A perturbation $`K = H_{(s, t)} dt` without $`ds`
+component, given by a family $`H_{(s, t)}` of Hamiltonians, has curvature $`\partial_s H_{(s, t)}`.
+-/
 theorem hamiltonianCurvature_homotopy (ω : SymplecticForm V) {H : ℝ × ℝ → V → ℝ} {z : ℝ × ℝ}
     {x : V} (hH : DifferentiableAt ℝ (fun w ↦ H w x) z) :
     ω.hamiltonianCurvature (fun _ _ ↦ 0) H z x = deriv (fun s ↦ H (s, z.2) x) z.1 := by
   rw [hamiltonianCurvature_zero_left, stdComplexLineReal_eq]
   exact fderiv_apply_mk_one_zero hH
 
-/-- A continuation perturbation `K = β(s) H_t dt` has curvature `β'(s) H_t`. -/
+/-- A continuation perturbation $`K = \beta(s) H_t dt` has curvature $`\beta'(s) H_t`. -/
 theorem hamiltonianCurvature_continuation (ω : SymplecticForm V) {β : ℝ → ℝ} {H : ℝ → V → ℝ}
     {z : ℝ × ℝ} {x : V} (hβ : DifferentiableAt ℝ β z.1)
     (hH : DifferentiableAt ℝ (fun t ↦ H t x) z.2) :
@@ -235,7 +256,7 @@ theorem hamiltonianCurvature_continuation (ω : SymplecticForm V) {β : ℝ → 
   exact deriv_mul_const hβ (H z.2 x)
 
 omit [FiniteDimensional ℝ V] in
-/-- The cylindrical perturbation `K = H_t dt` of a `Cⁿ` time-dependent Hamiltonian is `Cⁿ`. -/
+/-- The cylindrical perturbation $`K = H_t dt` of a $`C^n` time-dependent Hamiltonian is $`C^n`. -/
 theorem contDiff_uncurry_cylindrical {n : WithTop ℕ∞} {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ n (uncurry H)) : ContDiff ℝ n (uncurry fun (w : ℝ × ℝ) ↦ H w.2) :=
   hH.comp ((contDiff_snd.comp contDiff_fst).prodMk contDiff_snd)
@@ -302,8 +323,8 @@ theorem hamiltonianCurvature_add_of_eq_zero_on (ω : SymplecticForm V)
       (hs.mono fun w hw ↦ by simp [hw]) (ht.mono fun w hw ↦ by simp [hw]),
       ω.hamiltonianCurvature_eq_zero_of_eventuallyEq_zero hs ht x, add_zero]
 
-/-- A perturbation `K = F ds + G dt` that does not depend on the domain point has curvature
-`R_K = -{F, G}`: only the Poisson bracket term remains. -/
+/-- A perturbation $`K = F\, ds + G\, dt` that does not depend on the domain point has curvature
+$`R_K = -\{F, G\}`: only the Poisson bracket term remains. -/
 @[simp]
 theorem hamiltonianCurvature_autonomous (ω : SymplecticForm V) (F G : V → ℝ)
     (z : ℝ × ℝ) (x : V) :
@@ -322,9 +343,9 @@ end Curvature
 
 section Differential
 
-/-- The perturbed derivative `du - X_K` of a map `u` at `z`, for the perturbation one-form
-`K = K_s ds + K_t dt`: it sends a tangent vector `(a, b)` to `du(a, b) - a X_{K_s} - b X_{K_t}`,
-with the Hamiltonian vector fields evaluated at `u z`. -/
+/-- The perturbed derivative $`du - X_K` of a map {lean}`u` at {lean}`z`, for the perturbation
+one-form $`K = K_s ds + K_t dt`: it sends a tangent vector $`(a, b)` to
+$`du(a, b) - a X_{K_s} - b X_{K_t}`, with the Hamiltonian vector fields evaluated at {lean}`u z`. -/
 noncomputable def perturbedFDeriv (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : ℝ × ℝ →L[ℝ] V :=
   fderiv ℝ u z - (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (ω.hamiltonianVectorField (Ks z) (u z)) -
@@ -337,9 +358,9 @@ theorem perturbedFDeriv_apply (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V 
         v.2 • ω.hamiltonianVectorField (Kt z) (u z) :=
   (rfl)
 
-/-- The Hamiltonian vector field `X_K = ds ⊗ X_{K_s} + dt ⊗ X_{K_t}` of the perturbation one-form
-`K = K_s ds + K_t dt`, at the domain point `z` and the target point `x`: it sends a tangent vector
-`(a, b)` of the domain to `a X_{K_s}(x) + b X_{K_t}(x)`. -/
+/-- The Hamiltonian vector field $`X_K = ds \otimes X_{K_s} + dt \otimes X_{K_t}` of the
+perturbation one-form $`K = K_s ds + K_t dt`, at the domain point {lean}`z` and the target point
+{lean}`x`: it sends a tangent vector $`(a, b)` of the domain to $`a X_{K_s}(x) + b X_{K_t}(x)`. -/
 noncomputable def hamiltonianOneForm (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (z : ℝ × ℝ) (x : V) : ℝ × ℝ →L[ℝ] V :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (ω.hamiltonianVectorField (Ks z) x) +
@@ -352,9 +373,9 @@ theorem hamiltonianOneForm_apply (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ →
       v.1 • ω.hamiltonianVectorField (Ks z) x + v.2 • ω.hamiltonianVectorField (Kt z) x :=
   (rfl)
 
-/-- On an open set of `P × ((ℝ × ℝ) × V)`, the Hamiltonian one-form of a family of perturbations
-`K_p`, jointly `C^(n+1)` in the parameter `p`, the domain point and the target point, is jointly
-`Cⁿ`. -/
+/-- On an open set of $`P \times ((\mathbb{R} \times \mathbb{R}) \times V)`, the Hamiltonian
+one-form of a family of perturbations $`K_p`, jointly $`C^{n+1}` in the parameter $`p`, the domain
+point and the target point, is jointly $`C^n`. -/
 theorem contDiffOn_hamiltonianOneForm (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {Ks Kt : P → ℝ × ℝ → V → ℝ} {W : Set (P × ((ℝ × ℝ) × V))}
     {n : WithTop ℕ∞} (hW : IsOpen W)
@@ -375,8 +396,8 @@ theorem contDiffOn_hamiltonianOneForm (ω : SymplecticForm V) {P : Type*} [Norme
       ).contDiffWithinAt
   exact (contDiffOn_const.smulRight (hX hKs)).add (contDiffOn_const.smulRight (hX hKt))
 
-/-- On an open set of `(ℝ × ℝ) × V`, the Hamiltonian one-form of a `C^(n+1)` perturbation is
-`Cⁿ`. -/
+/-- On an open set of $`(\mathbb{R} \times \mathbb{R}) \times V`, the Hamiltonian one-form of a
+$`C^{n+1}` perturbation is $`C^n`. -/
 theorem contDiffOn_uncurry_hamiltonianOneForm (ω : SymplecticForm V) {Ks Kt : ℝ × ℝ → V → ℝ}
     {W : Set ((ℝ × ℝ) × V)} {n : WithTop ℕ∞} (hW : IsOpen W)
     (hKs : ContDiffOn ℝ (n + 1) (uncurry Ks) W) (hKt : ContDiffOn ℝ (n + 1) (uncurry Kt) W) :
@@ -386,20 +407,20 @@ theorem contDiffOn_uncurry_hamiltonianOneForm (ω : SymplecticForm V) {Ks Kt : �
     (hKt.comp contDiffOn_snd fun _ hq ↦ hq.2)).comp
     ((contDiff_const (c := (0 : ℝ))).prodMk contDiff_id).contDiffOn fun _ hp ↦ ⟨mem_univ _, hp⟩
 
-/-- The perturbed derivative is `du - X_K(u)`. -/
+/-- The perturbed derivative is $`du - X_K(u)`. -/
 theorem perturbedFDeriv_eq_sub (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     (z : ℝ × ℝ) :
     ω.perturbedFDeriv Ks Kt u z = fderiv ℝ u z - ω.hamiltonianOneForm Ks Kt z (u z) := by
   ext <;> simp [perturbedFDeriv_apply]
 
-/-- The perturbed derivative of a constant map is `-X_K` at its value. -/
+/-- The perturbed derivative of a constant map is $`-X_K` at its value. -/
 @[simp]
 theorem perturbedFDeriv_fun_const (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ) (x : V)
     (z : ℝ × ℝ) :
     ω.perturbedFDeriv Ks Kt (fun _ ↦ x) z = -ω.hamiltonianOneForm Ks Kt z x := by
   simp [perturbedFDeriv_eq_sub]
 
-/-- The `∂_s` component of the perturbed derivative is `∂_s u - X_{K_s}(u)`. -/
+/-- The $`\partial_s` component of the perturbed derivative is $`\partial_s u - X_{K_s}(u)`. -/
 @[simp]
 theorem perturbedFDeriv_apply_stdComplexLineReal (ω : SymplecticForm V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
@@ -407,7 +428,7 @@ theorem perturbedFDeriv_apply_stdComplexLineReal (ω : SymplecticForm V)
       fderiv ℝ u z stdComplexLineReal - ω.hamiltonianVectorField (Ks z) (u z) := by
   simp [perturbedFDeriv_apply]
 
-/-- The `∂_t` component of the perturbed derivative is `∂_t u - X_{K_t}(u)`. -/
+/-- The $`\partial_t` component of the perturbed derivative is $`\partial_t u - X_{K_t}(u)`. -/
 @[simp]
 theorem perturbedFDeriv_apply_stdComplexLineImag (ω : SymplecticForm V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
@@ -415,8 +436,9 @@ theorem perturbedFDeriv_apply_stdComplexLineImag (ω : SymplecticForm V)
       fderiv ℝ u z stdComplexLineImag - ω.hamiltonianVectorField (Kt z) (u z) := by
   simp [perturbedFDeriv_apply]
 
-/-- **The Floer equation in coordinates.** The perturbed derivative is complex linear, that is
-`(du - X_K)^{0,1} = 0`, exactly when `∂_s u - X_{K_s}(u) + J (∂_t u - X_{K_t}(u)) = 0`. -/
+/-- *The Floer equation in coordinates.* The perturbed derivative is complex linear, that is
+$`(du - X_K)^{0,1} = 0`, exactly when
+$`\partial_s u - X_{K_s}(u) + J (\partial_t u - X_{K_t}(u)) = 0`. -/
 theorem isComplexLinearMap_perturbedFDeriv_iff (ω : SymplecticForm V)
     (J : AlmostComplexStructure V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -434,7 +456,7 @@ theorem isComplexLinearMap_perturbedFDeriv_iff (ω : SymplecticForm V)
     rw [h, map_neg, AlmostComplexStructure.apply_apply, neg_neg]
 
 /-- The perturbed derivative commutes with translations of the domain: translating the map and
-the perturbation data by `v` translates the perturbed derivative by `v`. -/
+the perturbation data by {lean}`v` translates the perturbed derivative by {lean}`v`. -/
 theorem perturbedFDeriv_comp_add_right (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (v z : ℝ × ℝ) :
     ω.perturbedFDeriv (fun w ↦ Ks (w + v)) (fun w ↦ Kt (w + v)) (fun w ↦ u (w + v)) z =
@@ -442,9 +464,9 @@ theorem perturbedFDeriv_comp_add_right (ω : SymplecticForm V) (Ks Kt : ℝ × �
   refine ContinuousLinearMap.ext fun a ↦ ?_
   simp only [perturbedFDeriv_apply, fderiv_comp_add_right]
 
-/-- The translate `(s, t) ↦ u(s + s₀, t)` of a map `u` solves the Floer equation of a Hamiltonian
-`H_t` for an almost complex structure `J_t(x)` at `w` when `u` solves it at `w + (s₀, 0)`. So a
-translate of a Floer cylinder is again one. -/
+/-- The translate $`(s, t) \mapsto u(s + s_0, t)` of a map {lean}`u` solves the Floer equation of a
+Hamiltonian $`H_t` for an almost complex structure $`J_t(x)` at {lean}`w` when {lean}`u` solves it
+at $`w + (s_0, 0)`. So a translate of a Floer cylinder is again one. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_add_right {ω : SymplecticForm V}
     {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} (s₀ : ℝ) (w : ℝ × ℝ)
     (hfl : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -459,14 +481,15 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_add_right {ω : SymplecticForm V
   rw [h, ← h2]
   exact hfl
 
-/-- The perturbed derivative at `z` only depends on the germ of the map at `z`. -/
+/-- The perturbed derivative at {lean}`z` only depends on the germ of the map at {lean}`z`. -/
 theorem perturbedFDeriv_congr_of_eventuallyEq (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     {u u' : ℝ × ℝ → V} {z : ℝ × ℝ} (h : u =ᶠ[𝓝 z] u') :
     ω.perturbedFDeriv Ks Kt u z = ω.perturbedFDeriv Ks Kt u' z := by
   refine ContinuousLinearMap.ext fun a ↦ ?_
   simp only [perturbedFDeriv_apply, h.fderiv_eq, h.eq_of_nhds]
 
-/-- The perturbed derivative at `z` only depends on the components of the perturbation at `z`. -/
+/-- The perturbed derivative at {lean}`z` only depends on the components of the perturbation at
+{lean}`z`. -/
 theorem perturbedFDeriv_congr (ω : SymplecticForm V) {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ}
     (u : ℝ × ℝ → V) {z : ℝ × ℝ} (hs : Ks z = Ks' z) (ht : Kt z = Kt' z) :
     ω.perturbedFDeriv Ks Kt u z = ω.perturbedFDeriv Ks' Kt' u z := by
@@ -478,9 +501,10 @@ section Transport
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W} {e : V ≃L[ℝ] W}
 
-/-- **Linear symplectomorphisms carry perturbed derivatives.** If `e : (V, ω₁) → (W, ω₂)` is a
-continuous linear symplectomorphism, the perturbed derivative of `e ∘ u` for the perturbation
-`K ∘ e⁻¹` is `e` composed with the perturbed derivative of `u` for `K`. -/
+/-- *Linear symplectomorphisms carry perturbed derivatives.* If
+$`e : (V, \omega_1) \to (W, \omega_2)` is a continuous linear symplectomorphism, the perturbed
+derivative of $`e \circ u` for the perturbation $`K \circ e^{-1}` is {lean}`e` composed with the
+perturbed derivative of {lean}`u` for $`K`. -/
 theorem IsSymplectomorphism.perturbedFDeriv_comp
     (he : IsSymplectomorphism ω₁ ω₂ e.toLinearEquiv) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     (z : ℝ × ℝ) :
@@ -492,9 +516,10 @@ theorem IsSymplectomorphism.perturbedFDeriv_comp
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp [perturbedFDeriv_apply, e.comp_fderiv, hX]
 
-/-- **Linear symplectomorphisms carry Floer solutions.** If `e : (V, ω₁) → (W, ω₂)` is a
-continuous linear symplectomorphism, then `u` solves the Floer equation for `J` and `K` at `z`
-exactly when `e ∘ u` solves it for the transported complex structure and `K ∘ e⁻¹`. -/
+/-- *Linear symplectomorphisms carry Floer solutions.* If $`e : (V, \omega_1) \to (W, \omega_2)` is
+a continuous linear symplectomorphism, then {lean}`u` solves the Floer equation for {lean}`J` and
+$`K` at {lean}`z` exactly when $`e \circ u` solves it for the transported complex structure and
+$`K \circ e^{-1}`. -/
 theorem IsSymplectomorphism.isComplexLinearMap_perturbedFDeriv_comp_iff
     (he : IsSymplectomorphism ω₁ ω₂ e.toLinearEquiv) (J : AlmostComplexStructure V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
@@ -514,8 +539,8 @@ end Differential
 
 section Density
 
-/-- The Floer energy density `ω(∂_s u - X_{K_s}(u), ∂_t u - X_{K_t}(u))` of a map `u` at `z`:
-the symplectic area density of the perturbed derivative. -/
+/-- The Floer energy density $`\omega(\partial_s u - X_{K_s}(u), \partial_t u - X_{K_t}(u))` of a
+map {lean}`u` at {lean}`z`: the symplectic area density of the perturbed derivative. -/
 noncomputable def floerEnergyDensity (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) : ℝ :=
   ω (ω.perturbedFDeriv Ks Kt u z stdComplexLineReal)
@@ -529,7 +554,7 @@ theorem floerEnergyDensity_def (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V
   (rfl)
 
 /-- For the zero perturbation the Floer energy density is the symplectic area density
-`ω(∂_s u, ∂_t u)`. -/
+$`\omega(\partial_s u, \partial_t u)`. -/
 @[simp]
 theorem floerEnergyDensity_zero (ω : SymplecticForm V) (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) u z =
@@ -537,19 +562,19 @@ theorem floerEnergyDensity_zero (ω : SymplecticForm V) (u : ℝ × ℝ → V) (
   simp [floerEnergyDensity_def, perturbedFDeriv_apply_stdComplexLineReal,
     perturbedFDeriv_apply_stdComplexLineImag]
 
-/-- The Floer energy density of a constant map is the Poisson bracket `{K_s, K_t}` at its value:
-`ω(-X_{K_s}, -X_{K_t}) = ω(X_{K_s}, X_{K_t})`. -/
+/-- The Floer energy density of a constant map is the Poisson bracket $`\{K_s, K_t\}` at its value:
+$`\omega(-X_{K_s}, -X_{K_t}) = \omega(X_{K_s}, X_{K_t})`. -/
 @[simp]
 theorem floerEnergyDensity_fun_const (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ) (x : V)
     (z : ℝ × ℝ) :
     ω.floerEnergyDensity Ks Kt (fun _ ↦ x) z = ω.poissonBracket (Ks z) (Kt z) x := by
   simp [floerEnergyDensity_def, poissonBracket_def]
 
-/-- **The energy identity at a constant map.** The Floer energy density of a constant map plus the
-curvature is the exterior derivative `∂_s K_t - ∂_t K_s` of the perturbation at its value, with no
-regularity assumption. This is the constant-map case of the pointwise energy identity
-`floerEnergyDensity_eq`, where `∂_s u = ∂_t u = 0`, holding without its differentiability
-hypotheses. -/
+/-- *The energy identity at a constant map.* The Floer energy density of a constant map plus the
+curvature is the exterior derivative $`\partial_s K_t - \partial_t K_s` of the perturbation at its
+value, with no regularity assumption. This is the constant-map case of the pointwise energy identity
+{forward}`floerEnergyDensity_eq`, where $`\partial_s u = \partial_t u = 0`, holding without its
+differentiability hypotheses. -/
 theorem floerEnergyDensity_fun_const_add_hamiltonianCurvature (ω : SymplecticForm V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (x : V) (z : ℝ × ℝ) :
     ω.floerEnergyDensity Ks Kt (fun _ ↦ x) z + ω.hamiltonianCurvature Ks Kt z x =
@@ -565,8 +590,8 @@ theorem floerEnergyDensity_comp_add_right (ω : SymplecticForm V) (Ks Kt : ℝ �
       ω.floerEnergyDensity Ks Kt u (z + v) := by
   rw [floerEnergyDensity_def, floerEnergyDensity_def, perturbedFDeriv_comp_add_right]
 
-/-- If the perturbation and the map are invariant under the translation of the domain by `v`, then
-so is the Floer energy density. -/
+/-- If the perturbation and the map are invariant under the translation of the domain by {lean}`v`,
+then so is the Floer energy density. -/
 theorem periodic_floerEnergyDensity (ω : SymplecticForm V) {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V} {v : ℝ × ℝ} (hKs : Function.Periodic Ks v) (hKt : Function.Periodic Kt v)
     (hu : Function.Periodic u v) : Function.Periodic (ω.floerEnergyDensity Ks Kt u) v := fun z ↦ by
@@ -575,23 +600,23 @@ theorem periodic_floerEnergyDensity (ω : SymplecticForm V) {Ks Kt : ℝ × ℝ 
   have hu' : (fun w ↦ u (w + v)) = u := funext hu
   rw [← ω.floerEnergyDensity_comp_add_right, hKs', hKt', hu']
 
-/-- For the cylindrical perturbation `K = H_t dt`, the energy density of the translate
-`(s, t) ↦ u(s + c, t)` at `z` is the energy density of `u` at `z + (c, 0)`. -/
+/-- For the cylindrical perturbation $`K = H_t dt`, the energy density of the translate
+$`(s, t) \mapsto u(s + c, t)` at {lean}`z` is the energy density of {lean}`u` at $`z + (c, 0)`. -/
 theorem floerEnergyDensity_cylindrical_comp_add_right (ω : SymplecticForm V) (H : ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (c : ℝ) (z : ℝ × ℝ) :
     ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) (fun w ↦ u (w + (c, 0))) z =
       ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) u (z + (c, 0)) := by
   simpa using ω.floerEnergyDensity_comp_add_right (fun _ _ ↦ 0) (fun w ↦ H w.2) u (c, 0) z
 
-/-- The Floer energy density at `z` only depends on the germ of the map at `z`. -/
+/-- The Floer energy density at {lean}`z` only depends on the germ of the map at {lean}`z`. -/
 theorem floerEnergyDensity_congr_of_eventuallyEq (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     {u u' : ℝ × ℝ → V} {z : ℝ × ℝ} (h : u =ᶠ[𝓝 z] u') :
     ω.floerEnergyDensity Ks Kt u z = ω.floerEnergyDensity Ks Kt u' z := by
   rw [floerEnergyDensity_def, floerEnergyDensity_def,
     ω.perturbedFDeriv_congr_of_eventuallyEq Ks Kt h]
 
-/-- The Floer energy density at `z` only depends on the values `K_s(z)` and `K_t(z)` of the
-perturbation at `z`, not on its derivatives. -/
+/-- The Floer energy density at {lean}`z` only depends on the values $`K_s(z)` and $`K_t(z)` of the
+perturbation at {lean}`z`, not on its derivatives. -/
 theorem floerEnergyDensity_congr_perturbation (ω : SymplecticForm V)
     {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ} (u : ℝ × ℝ → V) {z : ℝ × ℝ} (hs : Ks z = Ks' z)
     (ht : Kt z = Kt' z) :
@@ -601,9 +626,10 @@ theorem floerEnergyDensity_congr_perturbation (ω : SymplecticForm V)
 
 variable {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V} {z : ℝ × ℝ}
 
-/-- **The pointwise energy identity.** The Floer energy density is the symplectic area density
-`ω(∂_s u, ∂_t u)`, plus the exterior derivative `∂_s (K_t(u)) - ∂_t (K_s(u))` of the pulled-back
-one-form `K(u)`, minus the curvature `R_K(u)`. -/
+/-- *The pointwise energy identity.* The Floer energy density is the symplectic area density
+$`\omega(\partial_s u, \partial_t u)`, plus the exterior derivative
+$`\partial_s (K_t(u)) - \partial_t (K_s(u))` of the pulled-back one-form $`K(u)`, minus the
+curvature $`R_K(u)`. -/
 theorem floerEnergyDensity_eq (ω : SymplecticForm V) (hu : DifferentiableAt ℝ u z)
     (hKs : DifferentiableAt ℝ (uncurry Ks) (z, u z))
     (hKt : DifferentiableAt ℝ (uncurry Kt) (z, u z)) :
@@ -635,9 +661,10 @@ theorem floerEnergyDensity_eq (ω : SymplecticForm V) (hu : DifferentiableAt ℝ
   rw [hs, ht]
   ring
 
-/-- **Nonnegativity of the Floer energy density.** If the perturbed derivative of `u` at `z` is
-complex linear for an almost complex structure `J` tamed by `ω`, that is if `u` solves the Floer
-equation at `z`, then the Floer energy density at `z` is nonnegative. -/
+/-- *Nonnegativity of the Floer energy density.* If the perturbed derivative of {lean}`u` at
+{lean}`z` is complex linear for an almost complex structure {lean}`J` tamed by {lean}`ω`, that is if
+{lean}`u` solves the Floer equation at {lean}`z`, then the Floer energy density at {lean}`z` is
+nonnegative. -/
 theorem floerEnergyDensity_nonneg (ω : SymplecticForm V) {J : AlmostComplexStructure V}
     (hJ : ω.Tames J)
     (h : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -647,8 +674,8 @@ theorem floerEnergyDensity_nonneg (ω : SymplecticForm V) {J : AlmostComplexStru
     h.symplecticForm_apply_stdComplexLineReal_stdComplexLineImag_nonneg hJ
 
 /-- The Floer energy density of a solution of the Floer equation
-`∂_s u + J (∂_t u - X_{K_t}(u)) = 0` at `z`, for the perturbation `K = K_t dt` with a
-domain-dependent Hamiltonian `K_t`, is nonnegative when `J` is tamed by `ω`. -/
+$`\partial_s u + J (\partial_t u - X_{K_t}(u)) = 0` at {lean}`z`, for the perturbation $`K = K_t dt`
+with a domain-dependent Hamiltonian $`K_t`, is nonnegative when {lean}`J` is tamed by {lean}`ω`. -/
 theorem floerEnergyDensity_zero_left_nonneg (ω : SymplecticForm V)
     {J : AlmostComplexStructure V} (hJ : ω.Tames J)
     (hfloer : fderiv ℝ u z stdComplexLineReal +
@@ -657,9 +684,9 @@ theorem floerEnergyDensity_zero_left_nonneg (ω : SymplecticForm V)
   ω.floerEnergyDensity_nonneg hJ <|
     (ω.isComplexLinearMap_perturbedFDeriv_iff J _ _ u z).2 (by simpa using hfloer)
 
-/-- For a solution of the Floer equation at `z`, the `t`-component of the perturbed derivative is
-`J` applied to its `s`-component `a = ∂_s u - X_{K_s}`, so the Floer energy density is
-`ω(a, J a)`. -/
+/-- For a solution of the Floer equation at {lean}`z`, the $`t`-component of the perturbed
+derivative is {lean}`J` applied to its $`s`-component $`a = \partial_s u - X_{K_s}`, so the Floer
+energy density is $`\omega(a, J a)`. -/
 theorem floerEnergyDensity_eq_of_isComplexLinearMap (ω : SymplecticForm V)
     {J : AlmostComplexStructure V}
     (h : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -670,8 +697,8 @@ theorem floerEnergyDensity_eq_of_isComplexLinearMap (ω : SymplecticForm V)
   rw [floerEnergyDensity_def]
   exact congrArg _ h.apply_stdComplexLineImag
 
-/-- For a solution of the Floer equation with `J` tamed by `ω`, the Floer energy density at `z`
-vanishes exactly when the perturbed derivative `du - X_K` vanishes at `z`. -/
+/-- For a solution of the Floer equation with {lean}`J` tamed by {lean}`ω`, the Floer energy density
+at {lean}`z` vanishes exactly when the perturbed derivative $`du - X_K` vanishes at {lean}`z`. -/
 theorem floerEnergyDensity_eq_zero_iff (ω : SymplecticForm V) {J : AlmostComplexStructure V}
     (hJ : ω.Tames J)
     (h : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -682,12 +709,14 @@ theorem floerEnergyDensity_eq_zero_iff (ω : SymplecticForm V) {J : AlmostComple
     h.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm, floerEnergyDensity_def]
   simp only [ContinuousLinearMap.coe_coe, mul_eq_zero, two_ne_zero, false_or]
 
-/-- **Coercivity of the Floer energy density.** Let `u` solve the Floer equation at `z` for an
-almost complex structure `J` with `c ‖v‖² ≤ ω(v, J v)` and `‖J v‖ ≤ M ‖v‖` for all `v`, where
-`0 ≤ c`. Then the energy density controls both components of the perturbed derivative:
-`c (‖∂_s u - X_{K_s}‖² + ‖∂_t u - X_{K_t}‖²) ≤ (1 + M²) ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t})`.
-For `J` ranging over a compact set of tamed structures, uniform constants `c > 0` and `M` exist
-by `IsCompact.exists_pos_forall_mul_norm_sq_le` and the boundedness of compact sets. -/
+/-- *Coercivity of the Floer energy density.* Let {lean}`u` solve the Floer equation at {lean}`z`
+for an almost complex structure {lean}`J` with $`c \|v\|^2 \le \omega(v, J v)` and
+$`\|J v\| \le M \|v\|` for all $`v`, where $`0 \le c`. Then the energy density controls both
+components of the perturbed derivative:
+$`c (\|\partial_s u - X_{K_s}\|^2 + \|\partial_t u - X_{K_t}\|^2) \le (1 + M^2) \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`.
+For {lean}`J` ranging over a compact set of tamed structures, uniform constants $`c > 0` and
+{lean}`M` exist by {name}`IsCompact.exists_pos_forall_mul_norm_sq_le` and the boundedness of compact
+sets. -/
 theorem mul_norm_sq_add_norm_sq_perturbedFDeriv_le_mul_floerEnergyDensity
     (ω : SymplecticForm V) {J : AlmostComplexStructure V} {c M : ℝ} (hc : 0 ≤ c)
     (hJc : ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J v)) (hJM : ∀ v, ‖J v‖ ≤ M * ‖v‖)
@@ -706,10 +735,11 @@ theorem mul_norm_sq_add_norm_sq_perturbedFDeriv_le_mul_floerEnergyDensity
   nlinarith [hJc a, mul_le_mul_of_nonneg_left hM hc, sq_nonneg M, sq_nonneg ‖a‖]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Coercivity of the area of a complex-linear map.** The operator norm of a complex-linear map
-`F` from the standard complex line, for a structure `J` with `‖J a‖ ≤ M ‖a‖` and
-`c ‖a‖² ≤ ω(a, J a)`, is controlled by its area: `c ‖F‖² ≤ (1 + M)² ω(F(1, 0), F(0, 1))`. Applied
-to `F = du`, this bounds `‖du‖²` by a multiple of the area density of a pseudoholomorphic map. -/
+/-- *Coercivity of the area of a complex-linear map.* The operator norm of a complex-linear map
+{lean}`F` from the standard complex line, for a structure $`J` with $`\|J a\| \le M \|a\|` and
+$`c \|a\|^2 \le \omega(a, J a)`, is controlled by its area:
+$`c \|F\|^2 \le (1 + M)^2 \omega(F(1, 0), F(0, 1))`. Applied to $`F = du`, this bounds $`\|du\|^2`
+by a multiple of the area density of a pseudoholomorphic map. -/
 theorem mul_opNorm_sq_le_of_isComplexLinearMap (ω : SymplecticForm V)
     {J₀ : AlmostComplexStructure V} {c M : ℝ} (hc : 0 < c) (hJc : ∀ a, c * ‖a‖ ^ 2 ≤ ω a (J₀ a))
     (hJM : ∀ a, ‖J₀ a‖ ≤ M * ‖a‖) {F : ℝ × ℝ →L[ℝ] V}
@@ -733,10 +763,11 @@ theorem mul_opNorm_sq_le_of_isComplexLinearMap (ω : SymplecticForm V)
   rw [hb]
   nlinarith [hJc a, sq_nonneg (1 + M)]
 
-/-- **The energy density bounds the derivative.** Let `u` solve the Floer equation at `z` for an
-almost complex structure `J` with `c ‖v‖² ≤ ω(v, J v)` for all `v`, where `0 < c`. Then `∂_s u` is
-controlled by the energy density and the Hamiltonian vector field:
-`‖∂_s u‖² ≤ 2 / c · ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t}) + 2 ‖X_{K_s}(u)‖²`. -/
+/-- *The energy density bounds the derivative.* Let {lean}`u` solve the Floer equation at {lean}`z`
+for an almost complex structure {lean}`J` with $`c \|v\|^2 \le \omega(v, J v)` for all $`v`, where
+$`0 < c`. Then $`\partial_s u` is controlled by the energy density and the Hamiltonian vector field:
+$`\|\partial_s u\|^2 \le 2 / c \cdot \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t}) + 2 \|X_{K_s}(u)\|^2`.
+-/
 theorem norm_fderiv_stdComplexLineReal_sq_le (ω : SymplecticForm V)
     {J : AlmostComplexStructure V} {c : ℝ} (hc : 0 < c) (hJc : ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J v))
     (h : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -748,10 +779,11 @@ theorem norm_fderiv_stdComplexLineReal_sq_le (ω : SymplecticForm V)
   -- `c ‖∂ₛu - X_{K_s}‖²` is at most the energy density `ω(∂ₛu - X_{K_s}, J (∂ₛu - X_{K_s}))`.
   exact norm_sq_le_of_mul_norm_sub_sq_le hc (hJc _)
 
-/-- **The energy density plus the curvature is exact.** For a `C²` map `u` into a symplectic
-vector space and a perturbation `K = K_s ds + K_t dt`, the Floer energy density plus the
-curvature `R_K(u)` is the exterior derivative `∂_s α_t - ∂_t α_s` of the one-form
-`α = K(u) + λ(u)`, where `λₓ(v) = ½ ω(x, v)` is the primitive of `ω`. -/
+/-- *The energy density plus the curvature is exact.* For a $`C^2` map {lean}`u` into a symplectic
+vector space and a perturbation $`K = K_s ds + K_t dt`, the Floer energy density plus the curvature
+$`R_K(u)` is the exterior derivative $`\partial_s \alpha_t - \partial_t \alpha_s` of the one-form
+$`\alpha = K(u) + \lambda(u)`, where $`\lambda_x(v) = \tfrac{1}{2} \omega(x, v)` is the primitive of
+{lean}`ω`. -/
 theorem floerEnergyDensity_add_hamiltonianCurvature_eq (ω : SymplecticForm V)
     (hu : ContDiffAt ℝ 2 u z) (hKs : DifferentiableAt ℝ (uncurry Ks) (z, u z))
     (hKt : DifferentiableAt ℝ (uncurry Kt) (z, u z)) :
@@ -788,14 +820,14 @@ section TargetIndependent
 
 /-! ### Target-independent perturbations
 
-Adding to `K` a one-form `k = k_s ds + k_t dt` whose components are functions of the domain point
+Adding to $`K` a one-form $`k = k_s ds + k_t dt` whose components are functions of the domain point
 alone changes no Hamiltonian vector field. The perturbed derivative, and with it the Floer equation
 and the energy density, are unchanged, while the curvature changes by the exterior derivative
-`∂_s k_t - ∂_t k_s` of `k`. Normalizing the Hamiltonians on the ends by functions of time is the
-main example. -/
+$`\partial_s k_t - \partial_t k_s` of $`k`. Normalizing the Hamiltonians on the ends by functions of
+time is the main example. -/
 
-/-- The curvature of a target-independent perturbation `k = k_s ds + k_t dt` is the exterior
-derivative `∂_s k_t - ∂_t k_s`; the Poisson bracket term vanishes. -/
+/-- The curvature of a target-independent perturbation $`k = k_s ds + k_t dt` is the exterior
+derivative $`\partial_s k_t - \partial_t k_s`; the Poisson bracket term vanishes. -/
 @[simp]
 theorem hamiltonianCurvature_const (ω : SymplecticForm V) (ks kt : ℝ × ℝ → ℝ) (z : ℝ × ℝ)
     (x : V) :
@@ -812,7 +844,7 @@ theorem perturbedFDeriv_const (ω : SymplecticForm V) (ks kt : ℝ × ℝ → �
   simp [perturbedFDeriv]
 
 /-- Adding a target-independent one-form to the perturbation adds its exterior derivative to the
-curvature: `R_{K + k} = R_K + ∂_s k_t - ∂_t k_s`, at a point where the components are
+curvature: $`R_{K + k} = R_K + \partial_s k_t - \partial_t k_s`, at a point where the components are
 differentiable in the domain. -/
 theorem hamiltonianCurvature_add_const (ω : SymplecticForm V) {Ks Kt : ℝ × ℝ → V → ℝ}
     {ks kt : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {x : V} (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z)
@@ -828,7 +860,7 @@ theorem hamiltonianCurvature_add_const (ω : SymplecticForm V) {Ks Kt : ℝ × �
   ring
 
 /-- Adding a target-independent one-form to the perturbation does not change the Hamiltonian
-one-form `X_K`. -/
+one-form $`X_K`. -/
 @[simp]
 theorem hamiltonianOneForm_add_const (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (ks kt : ℝ × ℝ → ℝ) :
@@ -838,7 +870,7 @@ theorem hamiltonianOneForm_add_const (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ
   simp only [hamiltonianOneForm, hamiltonianVectorField_add_const]
 
 /-- Adding a target-independent one-form to the perturbation does not change the perturbed
-derivative, so a map solves the Floer equation for `K + k` exactly when it solves it for `K`. -/
+derivative, so a map solves the Floer equation for $`K + k` exactly when it solves it for $`K`. -/
 @[simp]
 theorem perturbedFDeriv_add_const (ω : SymplecticForm V) (Ks Kt : ℝ × ℝ → V → ℝ)
     (ks kt : ℝ × ℝ → ℝ) (u : ℝ × ℝ → V) :
@@ -863,8 +895,8 @@ section Integral
 
 variable {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- For a map and perturbation data that are `C¹` over an open set `U` of the domain, the Floer
-energy density is continuous on `U`. -/
+/-- For a map and perturbation data that are $`C^1` over an open set {lean}`U` of the domain, the
+Floer energy density is continuous on {lean}`U`. -/
 theorem continuousOn_floerEnergyDensity (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) (hKs : ContDiffOn ℝ 1 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 1 (uncurry Kt) (U ×ˢ univ)) :
@@ -879,17 +911,18 @@ theorem continuousOn_floerEnergyDensity (ω : SymplecticForm V) {U : Set (ℝ ×
   simp only [floerEnergyDensity_def, perturbedFDeriv_apply_stdComplexLineReal,
     perturbedFDeriv_apply_stdComplexLineImag, Pi.sub_apply]
 
-/-- For a map and perturbation data that are `C¹` over an open set `U` of the domain, the Floer
-energy density is integrable over every compact subset of `U`. -/
+/-- For a map and perturbation data that are $`C^1` over an open set {lean}`U` of the domain, the
+Floer energy density is integrable over every compact subset of {lean}`U`. -/
 theorem integrableOn_floerEnergyDensity (ω : SymplecticForm V) {U K : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U) (hKs : ContDiffOn ℝ 1 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 1 (uncurry Kt) (U ×ˢ univ)) (hK : IsCompact K) (hKU : K ⊆ U) :
     IntegrableOn (ω.floerEnergyDensity Ks Kt u) K :=
   ((ω.continuousOn_floerEnergyDensity hU hu hKs hKt).mono hKU).integrableOn_compact hK
 
-/-- **The energy-density pairing is continuous.** The Floer energy density is the pairing
-`ω((L - X) e₁, (L - X) e₂)` with `L = du(z)` and `X = X_K(z, u z)`. If `L` and `X` depend on a
-parameter continuously at `y`, then so does this pairing. -/
+/-- *The energy-density pairing is continuous.* The Floer energy density is the pairing
+$`\omega((L - X) e_1, (L - X) e_2)` with $`L = \operatorname{du}(z)` and $`X = X_K(z, u z)`. If
+{lean}`L` and {lean}`X` depend on a parameter continuously at {lean}`y`, then so does this pairing.
+-/
 theorem continuousAt_apply_sub_stdComplexLine (ω : SymplecticForm V) {Y : Type*}
     [TopologicalSpace Y] {L X : Y → ℝ × ℝ →L[ℝ] V} {y : Y} (hL : ContinuousAt L y)
     (hX : ContinuousAt X y) :
@@ -900,9 +933,10 @@ theorem continuousAt_apply_sub_stdComplexLine (ω : SymplecticForm V) {Y : Type*
   exact (ω.continuous_apply_comp (p := fun q : V × V ↦ q.1) continuous_fst
     continuous_snd).continuousAt.comp ((hPa stdComplexLineReal).prodMk (hPa stdComplexLineImag))
 
-/-- **The energy density depends continuously on the value and the derivative.** If `X_K(z, ·)` is
-continuous at `v z`, `uₙ(z) → v(z)` and `duₙ(z) → dv(z)`, then the Floer energy densities
-`ω(∂ₛuₙ - X_{K_s}, ∂ₜuₙ - X_{K_t})` at `z` converge to that of `v`. -/
+/-- *The energy density depends continuously on the value and the derivative.* If $`X_K(z, \cdot)`
+is continuous at {lean}`v z`, $`u_n(z) \to v(z)` and $`du_n(z) \to dv(z)`, then the Floer energy
+densities $`\omega(\partial_s u_n - X_{K_s}, \partial_t u_n - X_{K_t})` at {lean}`z` converge to
+that of {lean}`v`. -/
 theorem tendsto_floerEnergyDensity (ω : SymplecticForm V) {ι : Type*} {l : Filter ι}
     {u : ι → ℝ × ℝ → V} {v : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hX : ContinuousAt (ω.hamiltonianOneForm Ks Kt z) (v z))
@@ -916,10 +950,11 @@ theorem tendsto_floerEnergyDensity (ω : SymplecticForm V) {ι : Type*} {l : Fil
   simpa only [floerEnergyDensity_def, perturbedFDeriv_eq_sub, Function.comp_def] using
     hc.tendsto.comp (hu.prodMk_nhds hdu)
 
-/-- **Locally uniform convergence of the energy densities.** If `uₙ → v` and `duₙ → dv` locally
-uniformly on an open set `U` on which `v` and `dv` are continuous, and `X_K` is jointly continuous
-at the points `(z, v z)` of the graph of `v` over `U`, then the Floer energy densities of the `uₙ`
-converge to that of `v` locally uniformly on `U`. -/
+/-- *Locally uniform convergence of the energy densities.* If $`u_n \to v` and $`du_n \to dv`
+locally uniformly on an open set {lean}`U` on which {lean}`v` and $`dv` are continuous, and $`X_K`
+is jointly continuous at the points $`(z, v(z))` of the graph of {lean}`v` over {lean}`U`, then the
+Floer energy densities of the $`u_n` converge to that of {lean}`v` locally uniformly on {lean}`U`.
+-/
 theorem tendstoLocallyUniformlyOn_floerEnergyDensity (ω : SymplecticForm V) {ι : Type*}
     {l : Filter ι} {u : ι → ℝ × ℝ → V} {v : ℝ × ℝ → V} {U : Set (ℝ × ℝ)} (hU : IsOpen U)
     (hv : ContinuousOn v U) (hdv : ContinuousOn (fderiv ℝ v) U)
@@ -948,10 +983,10 @@ theorem tendstoLocallyUniformlyOn_floerEnergyDensity (ω : SymplecticForm V) {ι
       (f := fun p : (ℝ × ℝ) × V × (ℝ × ℝ →L[ℝ] V) ↦ (p.1, p.2.1)) (hX z (hCU hz))
       (continuousAt_fst.prodMk continuousAt_snd.fst))
 
-/-- **Lower semicontinuity of the Floer energy.** Let `uₙ` be maps whose Floer energy densities are
-almost everywhere measurable on a measurable set `S`. If `uₙ → v` and `duₙ → dv` pointwise on `S`,
-and `X_K(z, ·)` is continuous at `v z` for `z ∈ S`, then the energy of `v` over `S` is at most the
-lower limit of the energies of the `uₙ`. -/
+/-- *Lower semicontinuity of the Floer energy.* Let $`u_n` be maps whose Floer energy densities are
+almost everywhere measurable on a measurable set {lean}`S`. If $`u_n \to v` and $`du_n \to dv`
+pointwise on {lean}`S`, and $`X_K(z, \cdot)` is continuous at $`v(z)` for $`z \in S`, then the
+energy of {lean}`v` over {lean}`S` is at most the lower limit of the energies of the $`u_n`. -/
 theorem setLIntegral_floerEnergyDensity_le_liminf (ω : SymplecticForm V)
     {S : Set (ℝ × ℝ)} {u : ℕ → ℝ × ℝ → V} {v : ℝ × ℝ → V} (hS : MeasurableSet S)
     (hX : ∀ z ∈ S, ContinuousAt (ω.hamiltonianOneForm Ks Kt z) (v z))
@@ -971,11 +1006,11 @@ theorem setLIntegral_floerEnergyDensity_le_liminf (ω : SymplecticForm V)
         setLIntegral_congr_fun hS fun z hz ↦ ((hlim z hz).liminf_eq).symm
     _ ≤ _ := lintegral_liminf_le' hmeas
 
-/-- **The energy of a limit is at most the energies along the sequence.** Let `uₙ` be maps whose
-energy densities are nonnegative on a measurable set `S` and integrable over `S`, with energies at
-most `E`. If `uₙ → v` and `duₙ → dv` pointwise on `S`, and `X_K(z, ·)` is continuous at `v z` for
-`z ∈ S`, then the energy density of `v` is integrable over `S` and the energy of `v` over `S` is at
-most `E`. -/
+/-- *The energy of a limit is at most the energies along the sequence.* Let $`u_n` be maps whose
+energy densities are nonnegative on a measurable set {lean}`S` and integrable over {lean}`S`, with
+energies at most {lean}`E`. If $`u_n \to v` and $`du_n \to dv` pointwise on {lean}`S`, and
+$`X_K(z, \cdot)` is continuous at $`v(z)` for $`z \in S`, then the energy density of {lean}`v` is
+integrable over {lean}`S` and the energy of {lean}`v` over {lean}`S` is at most {lean}`E`. -/
 theorem integrableOn_floerEnergyDensity_and_setIntegral_le_of_tendsto (ω : SymplecticForm V)
     {S : Set (ℝ × ℝ)} {u : ℕ → ℝ × ℝ → V} {v : ℝ × ℝ → V} {E : ℝ} (hS : MeasurableSet S)
     (hX : ∀ z ∈ S, ContinuousAt (ω.hamiltonianOneForm Ks Kt z) (v z))
@@ -996,8 +1031,8 @@ theorem integrableOn_floerEnergyDensity_and_setIntegral_le_of_tendsto (ω : Symp
   exact ⟨TauCeti.integrable_of_tendsto_of_integral_le hint' hnn' hlim hE',
     TauCeti.integral_le_of_tendsto_of_integral_le hint' hnn' hlim hE'⟩
 
-/-- For perturbation data that is `C¹` over an open set `U` of the domain, the curvature evaluated
-along a map continuous on `U` is continuous on `U`. -/
+/-- For perturbation data that is $`C^1` over an open set {lean}`U` of the domain, the curvature
+evaluated along a map continuous on {lean}`U` is continuous on {lean}`U`. -/
 theorem continuousOn_hamiltonianCurvature_comp (ω : SymplecticForm V) {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hu : ContinuousOn u U) (hKs : ContDiffOn ℝ 1 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 1 (uncurry Kt) (U ×ˢ univ)) :
@@ -1027,18 +1062,18 @@ theorem continuousOn_hamiltonianCurvature_comp (ω : SymplecticForm V) {U : Set 
   refine h.congr fun z hz ↦ ?_
   simp only [hamiltonianCurvature_def, poissonBracket_def, hslice Ks hKs hz, hslice Kt hKt hz]
 
-/-- For `C¹` perturbation data, the curvature evaluated along a continuous map is continuous. -/
+/-- For $`C^1` perturbation data, the curvature evaluated along a continuous map is continuous. -/
 theorem continuous_hamiltonianCurvature_comp (ω : SymplecticForm V) (hu : Continuous u)
     (hKs : ContDiff ℝ 1 (uncurry Ks)) (hKt : ContDiff ℝ 1 (uncurry Kt)) :
     Continuous fun z ↦ ω.hamiltonianCurvature Ks Kt z (u z) :=
   continuousOn_univ.mp <| ω.continuousOn_hamiltonianCurvature_comp isOpen_univ hu.continuousOn
     (by simpa using hKs.contDiffOn) (by simpa using hKt.contDiffOn)
 
-/-- **The energy identity on a rectangle.** For a map `u` and perturbation data that are `C¹` over
-an open neighbourhood of a rectangle `[a₁, b₁] × [a₂, b₂]`, the integral of the Floer energy
-density over the rectangle is the symplectic area, plus the integral of the pulled-back one-form
-`K(u) = K_s(u) ds + K_t(u) dt` over the positively oriented boundary, minus the integral of the
-curvature `R_K(u)`. -/
+/-- *The energy identity on a rectangle.* For a map {lean}`u` and perturbation data that are $`C^1`
+over an open neighbourhood of a rectangle $`[a_1, b_1] \times [a_2, b_2]`, the integral of the Floer
+energy density over the rectangle is the symplectic area, plus the integral of the pulled-back
+one-form $`K(u) = K_s(u) ds + K_t(u) dt` over the positively oriented boundary, minus the integral
+of the curvature $`R_K(u)`. -/
 theorem integral_floerEnergyDensity (ω : SymplecticForm V) {U : Set (ℝ × ℝ)} (hU : IsOpen U)
     (hu : ContDiffOn ℝ 1 u U) (hKs : ContDiffOn ℝ 1 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 1 (uncurry Kt) (U ×ˢ univ)) {a b : ℝ × ℝ} (hab : a ≤ b)
@@ -1083,9 +1118,10 @@ theorem integral_floerEnergyDensity (ω : SymplecticForm V) {U : Set (ℝ × ℝ
     integral_sub hsum hcurv, integral_add harea hderiv, stdComplexLineReal_eq,
     stdComplexLineImag_eq, integral_fderiv_sub_fderiv_Icc hU hg hf hab habU]
 
-/-- **Monotonicity of the energy in the domain.** If `u` solves the Floer equation on a measurable
-set `t` for almost complex structures `J z` tamed by `ω`, and the Floer energy density is
-integrable on `t`, then the energy over every subset `s` of `t` is at most the energy over `t`. -/
+/-- *Monotonicity of the energy in the domain.* If {lean}`u` solves the Floer equation on a
+measurable set {lean}`t` for almost complex structures $`J(z)` tamed by {lean}`ω`, and the Floer
+energy density is integrable on {lean}`t`, then the energy over every subset {lean}`s` of {lean}`t`
+is at most the energy over {lean}`t`. -/
 theorem setIntegral_floerEnergyDensity_mono_set (ω : SymplecticForm V) {s t : Set (ℝ × ℝ)}
     (hst : s ⊆ t) (ht : MeasurableSet t) (hint : IntegrableOn (ω.floerEnergyDensity Ks Kt u) t)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hJ : ∀ z ∈ t, ω.Tames (J z))
@@ -1096,11 +1132,12 @@ theorem setIntegral_floerEnergyDensity_mono_set (ω : SymplecticForm V) {s t : S
     (ae_restrict_of_forall_mem ht fun z hz ↦ ω.floerEnergyDensity_nonneg (hJ z hz) (h z hz))
     (Eventually.of_forall hst)
 
-/-- **The energy controls the perturbed derivative in `L²`.** Let `u` solve the Floer equation on
-a measurable set `U` for domain-dependent almost complex structures `J z` satisfying
-`c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` on `U`, with `0 < c`. Then the integral over `U` of
-`‖∂_s u - X_{K_s}‖² + ‖∂_t u - X_{K_t}‖²` is at most `(1 + M²) / c` times the energy over `U`.
-No measurability of the integrands is assumed. -/
+/-- *The energy controls the perturbed derivative in $`L^2`.* Let {lean}`u` solve the Floer equation
+on a measurable set {lean}`U` for domain-dependent almost complex structures $`J(z)` satisfying
+$`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J z v\| \le M \|v\|` on {lean}`U`, with $`0 < c`. Then
+the integral over {lean}`U` of $`\|\partial_s u - X_{K_s}\|^2 + \|\partial_t u - X_{K_t}\|^2` is at
+most $`(1 + M^2) / c` times the energy over {lean}`U`. No measurability of the integrands is
+assumed. -/
 theorem setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le (ω : SymplecticForm V)
     {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) {J : ℝ × ℝ → AlmostComplexStructure V} {c M : ℝ}
     (hc : 0 < c) (hJc : ∀ z ∈ U, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J z v))
@@ -1121,10 +1158,11 @@ theorem setLIntegral_norm_sq_add_norm_sq_perturbedFDeriv_le (ω : SymplecticForm
 
 variable {U : Set (ℝ × ℝ)} {s : ℝ}
 
-/-- **A slice of at most average energy.** Let `u` and the perturbation data `Ks`, `Kt` be `C¹`
-over an open set `U` containing the rectangle `[s, s + h] × [0, 1]`, with `h > 0`. Then some slice
-`σ ∈ [s, s + h]` has energy at most the average energy of the rectangle:
-`h ∫₀¹ e(σ, t) dt ≤ ∫_{[s, s + h] × [0, 1]} e`. -/
+/-- *A slice of at most average energy.* Let {lean}`u` and the perturbation data {lean}`Ks`,
+{lean}`Kt` be $`C^1` over an open set {lean}`U` containing the rectangle
+$`[s, s + h] \times [0, 1]`, with $`h > 0`. Then some slice $`\sigma \in [s, s + h]` has energy at
+most the average energy of the rectangle:
+$`h \int_0^1 e(\sigma, t)\, dt \le \int_{[s, s + h] \times [0, 1]} e`. -/
 theorem exists_mem_Icc_mul_setIntegral_floerEnergyDensity_le (ω : SymplecticForm V)
     (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U) (hKs : ContDiffOn ℝ 1 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 1 (uncurry Kt) (U ×ˢ univ)) {h : ℝ} (hh : 0 < h)

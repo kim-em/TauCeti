@@ -9,70 +9,79 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Orbit
 public import TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.ConleyZehnder.Manifold
 import TauCeti.Geometry.Symplectic.ExistsCompatible
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of constant capped orbits
 
-A constant one-periodic orbit `x` of a time-dependent vector field, sitting at a zero `p` of the
-field, is capped by the constant disc at `p`. Its cap class with the orientation of discs is
-`TauCeti.Floer.OrbitCapClass.const`, the class of the constant smooth based cap
-(`TauCeti.Floer.isSmoothBasedCap_orbitLoop_const`). Along the constant disc the tangent bundle is
-framed by the identity of `T_p M`, so for the Hamiltonian vector fields of a symplectic form `σ`
-the Conley–Zehnder index of the capped orbit `⟨x, const⟩` is the Conley–Zehnder index of the path
-`t ↦ dφ_{0,t}(p)` of linear symplectic maps of the single symplectic vector space `(T_p M, σ_p)`
-(`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_const`), by
-`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_const`.
+A constant one-periodic orbit $`x` of a time-dependent vector field, sitting at a zero $`p` of the
+field, is capped by the constant disc at $`p`. Its cap class with the orientation of discs is
+{forward}`TauCeti.Floer.OrbitCapClass.const`, the class of the constant smooth based cap
+({forward}`TauCeti.Floer.isSmoothBasedCap_orbitLoop_const`). Along the constant disc the tangent
+bundle is framed by the identity of $`T_p M`, so for the Hamiltonian vector fields of a symplectic
+form $`\sigma` the Conley–Zehnder index of the capped orbit
+$`\langle x, \operatorname{const} \rangle` is the Conley–Zehnder index of the path
+$`t \mapsto d\varphi_{0,t}(p)` of linear symplectic maps of the single symplectic vector space
+$`(T_p M, \sigma_p)` ({forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_const`), by
+{name}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_const`.
 
-This fixes the normalization of the grading `μ` of capped Hamiltonian Floer theory on a closed
-symplectic manifold `(M, σ)` of dimension `2 n`. Let `F` be a Morse function on `M`. For small
-`ε > 0` every contractible one-periodic orbit of the autonomous Hamiltonian `ε F` is the constant
-orbit at a critical point `p` of `F`, and the capped orbit `⟨p, const⟩` has the grading
+This fixes the normalization of the grading $`\mu` of capped Hamiltonian Floer theory on a closed
+symplectic manifold $`(M, \sigma)` of dimension $`2 n`. Let $`F` be a Morse function on $`M`. For
+small $`\varepsilon > 0` every contractible one-periodic orbit of the autonomous Hamiltonian
+$`\varepsilon F` is the constant orbit at a critical point $`p` of $`F`, and the capped orbit
+$`\langle p, \operatorname{const} \rangle` has the grading
 
-`μ(p, const) = ind_p(F) - n`
+$`\mu(p, \operatorname{const}) = \operatorname{ind}_p(F) - n`
 
-(`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`), by the
-computation of the linearized flow at a nondegenerate critical point
-(`exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub` in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`).
-So the maximum of `F` has grading `n` and the minimum grading `-n`, and for every `j` the constant
-capped orbits of grading `j - n` are as many as the critical points of `F` of index `j`
-(`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_const_eq_criticalCount`). With the
-recapping law `μ(B +ᵥ q) = μ(q) + 2 c₁(B)` (`TauCeti.Floer.CappedOrbit.grading_vadd`) this
-determines the grading of every capped orbit of `ε F`: the generator `⟨p, B +ᵥ const⟩` has
-grading `ind_p(F) - n + 2 c₁(B)`, and on a path-connected `M` the capped orbits of grading `i` are
-as many as the pairs `(p, B)` of a critical point and a class of the period group with
-`ind_p(F) - n + 2 c₁(B) = i`
-(`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_eq_encard`).
+({forward}`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`), by
+the computation of the linearized flow at a nondegenerate critical point
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub)}`exists_pos_forall_conleyZehnderIndex_eq_manifoldMorseIndex_sub`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). So the maximum of $`F` has grading
+$`n` and the minimum grading $`-n`, and for every $`j` the constant capped orbits of grading
+$`j - n` are as many as the critical points of $`F` of index $`j`
+({forward}`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_const_eq_criticalCount`). With
+the recapping law $`\mu(B +_v q) = \mu(q) + 2 c_1(B)`
+({name}`TauCeti.Floer.CappedOrbit.grading_vadd`) this determines the grading of every capped orbit
+of $`\varepsilon F`: the generator $`\langle p, B +_v \operatorname{const} \rangle` has grading
+$`\operatorname{ind}_p(F) - n + 2 c_1(B)`, and on a path-connected $`M` the capped orbits of grading
+$`i` are as many as the pairs $`(p, B)` of a critical point and a class of the period group with
+$`\operatorname{ind}_p(F) - n + 2 c_1(B) = i`
+({forward}`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_eq_encard`).
 
 The grading is Tau Ceti's coordinate-free Conley–Zehnder index, read in bases in which the
-symplectic form has the matrix `J`; this is the opposite sign to the index in the complex
-coordinates of `ℂⁿ`, in which the same grading is written `μ = -CZ`.
+symplectic form has the matrix $`J`; this is the opposite sign to the index in the complex
+coordinates of $`\mathbb{C}^n`, in which the same grading is written $`\mu = -\operatorname{CZ}`.
 
 ## Main definitions
 
-* `TauCeti.Floer.OrbitCapClass.const`: the cap class of the constant disc of a constant orbit.
+* {forward}`TauCeti.Floer.OrbitCapClass.const`: the cap class of the constant disc of a constant
+  orbit.
 
 ## Main results
 
-* `TauCeti.Floer.isSmoothBasedCap_orbitLoop_const`: the constant disc is a smooth based cap of the
-  loop of a constant orbit.
-* `TauCeti.Floer.OrbitCapClass.toSphericalCapClass_const`: its cap class.
-* `TauCeti.Floer.CappedOrbit.conleyZehnderIndex_const`: the Conley–Zehnder index of a constant
-  orbit capped by the constant disc is that of its linearized flow on one tangent space.
-* `TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`:
-  the normalization `μ = ind_p(F) - n` at the constant orbits of a small Morse Hamiltonian.
-* `TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_const_eq_criticalCount`: the number
-  of constant capped orbits of grading `j - n` is the number of critical points of index `j`.
-* `TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_eq_encard`: the number of capped
-  orbits of grading `i`, with all their cap classes, is the number of pairs `(p, B)` with
-  `ind_p(F) - n + 2 c₁(B) = i`.
+* {forward}`TauCeti.Floer.isSmoothBasedCap_orbitLoop_const`: the constant disc is a smooth based cap
+  of the loop of a constant orbit.
+* {forward}`TauCeti.Floer.OrbitCapClass.toSphericalCapClass_const`: its cap class.
+* {forward}`TauCeti.Floer.CappedOrbit.conleyZehnderIndex_const`: the Conley–Zehnder index of a
+  constant orbit capped by the constant disc is that of its linearized flow on one tangent space.
+* {forward}`TauCeti.Floer.CappedOrbit.exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub`:
+  the normalization $`\mu = \operatorname{ind}_p(F) - n` at the constant orbits of a small Morse
+  Hamiltonian.
+* {forward}`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_const_eq_criticalCount`: the
+  number of constant capped orbits of grading $`j - n` is the number of critical points of index
+  $`j`.
+* {forward}`TauCeti.Floer.CappedOrbit.exists_pos_forall_encard_grading_eq_encard`: the number of
+  capped orbits of grading $`i`, with all their cap classes, is the number of pairs $`(p, B)` with
+  $`\operatorname{ind}_p(F) - n + 2 c_1(B) = i`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index of the constant orbits of a
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index of the constant orbits of a
   small Morse function).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Section 12.1 (the grading of capped periodic orbits and its normalization).
 -/
 
@@ -91,8 +100,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   {X : ℝ → (x : M) → TangentSpace I x}
 
-/-- **The constant cap of a constant orbit.** If a contractible `1`-periodic solution `x` stays at
-`x 0`, the constant map at `x 0` is a smooth based cap of its loop. -/
+/-- *The constant cap of a constant orbit.* If a contractible $`1`-periodic solution {lean}`x` stays
+at {lean}`x.val 0`, the constant map at {lean}`x.val 0` is a smooth based cap of its loop. -/
 theorem isSmoothBasedCap_orbitLoop_const {x : contractiblePeriodicSolutions X 1}
     (hx : ∀ t, x.val t = x.val 0) : IsSmoothBasedCap I (orbitLoop x) fun _ ↦ x.val 0 :=
   ⟨contMDiff_const, fun _ ↦ rfl, fun t ↦ ((orbitLoop_apply x t).trans (hx t)).symm, fun _ ↦ rfl,
@@ -103,14 +112,15 @@ variable (ω : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.o
   (c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ)
 
-/-- The **constant cap class** of a contractible `1`-periodic solution `x` that stays at `x 0`: the
-cap class of the constant disc at `x 0` (`TauCeti.Floer.isSmoothBasedCap_orbitLoop_const`). -/
+/-- The *constant cap class* of a contractible $`1`-periodic solution {lean}`x` that stays at
+{lean}`x.val 0`: the cap class of the constant disc at {lean}`x.val 0`
+({name}`TauCeti.Floer.isSmoothBasedCap_orbitLoop_const`). -/
 def OrbitCapClass.const {x : contractiblePeriodicSolutions X 1} (hx : ∀ t, x.val t = x.val 0) :
     OrbitCapClass ω c x :=
   OrbitCapClass.toSphericalCapClass.symm
     (SphericalCapClass.mk ω c (isSmoothBasedCap_orbitLoop_const hx).homotopyClass)
 
-/-- The defining equation of `TauCeti.Floer.OrbitCapClass.const`. -/
+/-- The defining equation of {name}`TauCeti.Floer.OrbitCapClass.const`. -/
 theorem OrbitCapClass.const_def {x : contractiblePeriodicSolutions X 1}
     (hx : ∀ t, x.val t = x.val 0) :
     OrbitCapClass.const ω c hx = OrbitCapClass.toSphericalCapClass.symm
@@ -131,11 +141,12 @@ variable {ω c} [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ((⊤ :
   [T2Space M] [SigmaCompactSpace M] {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic)
   (hc : ∀ y a, c (hurewiczIntHom M y 1 a) = hσ.isNondegenerate.firstChernHom y a)
 
-/-- **The index of a constant capped orbit.** Let `x` be a contractible `1`-periodic orbit of the
-Hamiltonian vector fields `X t` of `Ham t` that stays at the point `p = x 0`. The Conley–Zehnder
-index of `x` capped by the constant disc is the Conley–Zehnder index of the path `t ↦ dφ_{0,t}(p)`,
-`t ∈ [0, 1]`, of linear symplectic maps of `(T_p M, σ_p)`, read on the model space `E` of `T_p M`
-as any path `Ψ` with `Ψ(t) = dφ_{0,t}(p)`. -/
+/-- *The index of a constant capped orbit.* Let {lean}`x` be a contractible $`1`-periodic orbit of
+the Hamiltonian vector fields $`X(t)` of $`\operatorname{Ham}(t)` that stays at the point
+$`p = x(0)`. The Conley–Zehnder index of {lean}`x` capped by the constant disc is the Conley–Zehnder
+index of the path $`t \mapsto d\varphi_{0,t}(p)`, $`t \in [0, 1]`, of linear symplectic maps of
+$`(T_p M, \sigma_p)`, read on the model space {lean}`E` of $`T_p M` as any path {lean}`Ψ` with
+$`\Psi(t) = d\varphi_{0,t}(p)`. -/
 theorem conleyZehnderIndex_const
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ((⊤ : ℕ∞) : WithTop ℕ∞)
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -152,11 +163,12 @@ theorem conleyZehnderIndex_const
   exact IsSmoothBasedCap.conleyZehnderIndex_const hσ.isNondegenerate _ _ _ Ψ hΨ fun t v ↦
     (DFunLike.congr_fun (hΨt t) v).trans (orbitLinearizedFlow_apply _ x t v).symm
 
-/-- **The normalization of the grading.** Let `σ` be a symplectic form on a compact boundaryless
-manifold `M` of dimension `2 n`, and `F` a Morse function on `M`. There is `ε₀ > 0` such that for
-`0 < ε ≤ ε₀` and Hamiltonian vector fields `X t` of the autonomous Hamiltonian `Ham t = ε F`, every
-contractible `1`-periodic orbit `x` of `X` stays at a critical point `p = x 0` of `F`, and `x`
-capped by the constant disc has the grading `ind_p(F) - n`. -/
+/-- *The normalization of the grading.* Let {lean}`σ` be a symplectic form on a compact boundaryless
+manifold {lean}`M` of dimension $`2 n`, and {lean}`F` a Morse function on {lean}`M`. There is
+$`\varepsilon_0 > 0` such that for $`0 < \varepsilon \le \varepsilon_0` and Hamiltonian vector
+fields $`X(t)` of the autonomous Hamiltonian $`\operatorname{Ham}(t) = \varepsilon F`, every
+contractible $`1`-periodic orbit $`x` of $`X` stays at a critical point $`p = x(0)` of {lean}`F`,
+and $`x` capped by the constant disc has the grading $`\operatorname{ind}_p(F) - n`. -/
 theorem exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub [CompactSpace M] {F : M → ℝ}
     (hF : IsMorse I F) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
@@ -205,13 +217,14 @@ theorem exists_pos_forall_grading_const_eq_manifoldMorseIndex_sub [CompactSpace 
     rw [hgr, Int.cast_sub, Int.cast_natCast, Int.cast_natCast, h2]
   exact_mod_cast hgr'
 
-/-- **The graded count of the constant capped orbits of a small Morse Hamiltonian.** Let `σ` be a
-symplectic form on a compact boundaryless manifold `M` of dimension `2 n`, and `F` a Morse function
-on `M`. There is `ε₀ > 0` such that for `0 < ε ≤ ε₀` and Hamiltonian vector fields `X t` of the
-autonomous Hamiltonian `Ham t = ε F`, for every `j`, the contractible `1`-periodic orbits of `X`
-capped by the constant disc with grading `j - n` are as many as the critical points of `F` of
-Morse index `j`. So the generators of grading `k` of the Floer complex of `ε F` with constant caps
-are counted by the critical points of index `k + n`. -/
+/-- *The graded count of the constant capped orbits of a small Morse Hamiltonian.* Let {lean}`σ` be
+a symplectic form on a compact boundaryless manifold {lean}`M` of dimension $`2 n`, and {lean}`F` a
+Morse function on {lean}`M`. There is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` and Hamiltonian vector fields $`X(t)` of the autonomous
+Hamiltonian $`\operatorname{Ham}(t) = \varepsilon F`, for every $`j`, the contractible $`1`-periodic
+orbits of $`X` capped by the constant disc with grading $`j - n` are as many as the critical points
+of {lean}`F` of Morse index $`j`. So the generators of grading $`k` of the Floer complex of
+$`\varepsilon F` with constant caps are counted by the critical points of index $`k + n`. -/
 theorem exists_pos_forall_encard_grading_const_eq_criticalCount [CompactSpace M] {F : M → ℝ}
     (hF : IsMorse I F) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
@@ -254,13 +267,15 @@ theorem exists_pos_forall_encard_grading_const_eq_criticalCount [CompactSpace M]
     exact ⟨⟨_, hmem⟩, ⟨hx, hxind⟩, rfl⟩
 
 variable [PathConnectedSpace M] in
-/-- **The graded count of all capped orbits of a small Morse Hamiltonian.** Let `σ` be a symplectic
-form on a compact connected boundaryless manifold `M` of dimension `2 n`, and `F` a Morse function
-on `M`. There is `ε₀ > 0` such that for `0 < ε ≤ ε₀` and Hamiltonian vector fields `X t` of the
-autonomous Hamiltonian `Ham t = ε F`, for every integer `i`, the capped contractible `1`-periodic
-orbits of `X` of grading `i` are as many as the pairs `(p, B)` of a critical point `p` of `F` and a
-class `B` of the period group with `ind_p(F) - n + 2 c₁(B) = i`. The capped orbit corresponding to
-`(p, B)` is the constant orbit at `p` capped by the constant disc recapped by `B`. -/
+/-- *The graded count of all capped orbits of a small Morse Hamiltonian.* Let {lean}`σ` be a
+symplectic form on a compact connected boundaryless manifold {lean}`M` of dimension $`2 n`, and
+{lean}`F` a Morse function on {lean}`M`. There is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` and Hamiltonian vector fields $`X(t)` of the autonomous
+Hamiltonian $`\operatorname{Ham}(t) = \varepsilon F`, for every integer $`i`, the capped
+contractible $`1`-periodic orbits of $`X` of grading $`i` are as many as the pairs $`(p, B)` of a
+critical point $`p` of {lean}`F` and a class $`B` of the period group with
+$`\operatorname{ind}_p(F) - n + 2 c_1(B) = i`. The capped orbit corresponding to $`(p, B)` is the
+constant orbit at $`p` capped by the constant disc recapped by $`B`. -/
 theorem exists_pos_forall_encard_grading_eq_encard [CompactSpace M] {F : M → ℝ}
     (hF : IsMorse I F) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →

@@ -9,36 +9,40 @@ public import TauCeti.Geometry.Symplectic.Floer.NovikovRing
 public import TauCeti.RingTheory.NovikovSeries.Equiv
 public import TauCeti.RingTheory.NovikovSeries.LaurentSeries
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent coordinates for monotone Floer coefficients
 
 When the Chern homomorphism is nonzero and its kernel lies in the area kernel, the period
-group is infinite cyclic. Its positive Chern generator has Chern number `N > 0`, the minimal
-Chern number. The Floer Laurent variable represents the *negative* of this generator:
-`T^k = e^(-k B)` has raw degree `-2 N k` and, for area `ω = τ c`, valuation `τ N k`.
+group is infinite cyclic. Its positive Chern generator has Chern number $`N > 0`, the minimal
+Chern number. The Floer Laurent variable represents the _negative_ of this generator:
+$`T^k = e^{-k B}` has raw degree $`-2 N k` and, for area $`\omega = \tau c`, valuation $`\tau N k`.
 
 This file constructs the finite Laurent coefficient model over any semiring. Its image in the
-Floer Novikov ring consists exactly of the finitely supported series. For positive `τ`, the
+Floer Novikov ring consists exactly of the finitely supported series. For positive $`\tau`, the
 completed ring is identified with formal Laurent series, compatibly with that finite model.
 Over a field the identification preserves convergence for the period and valuation topologies.
 The nonzero-Chern hypothesis is essential: the trivial period group has a constant coefficient
 model instead, and the Chern-zero branch has its separate completion.
 
-The cyclic specialization `T ↦ 1`, which keeps only the grading modulo twice the minimal Chern
-number, is a ring homomorphism on the finite model only: when the area is nonzero it extends to
-no ring homomorphism out of the completed ring
-(`TauCeti.Floer.NovikovRing.comp_ofLaurentPolynomial_ne_eval₂_one`), since a recapping class
-`B` of nonzero area makes `1 - e^B` or `1 - e^(-B)` a unit of the completion.
+The cyclic specialization $`T \mapsto 1`, which keeps only the grading modulo twice the minimal
+Chern number, is a ring homomorphism on the finite model only: when the area is nonzero it extends
+to no ring homomorphism out of the completed ring
+({forward}`TauCeti.Floer.NovikovRing.comp_ofLaurentPolynomial_ne_eval₂_one`), since a recapping
+class $`B` of nonzero area makes $`1 - e^B` or $`1 - e^{-B}` a unit of the completion.
 
-The constructions reuse `AddMonoidAlgebra.mapDomainRingEquiv`,
-`NovikovSeries.domCongr`, and `NovikovSeries.toLaurentSeries`.
+The constructions reuse {name}`AddMonoidAlgebra.mapDomainRingEquiv`,
+{name (full := TauCeti.NovikovSeries.domCongr)}`NovikovSeries.domCongr`, and
+{name (full := TauCeti.NovikovSeries.toLaurentSeries)}`NovikovSeries.toLaurentSeries`.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the Novikov
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the Novikov
   coefficient conventions in the chapter on quantum cohomology.
 -/
 
@@ -114,12 +118,12 @@ section Specialization
 
 variable [CommRing R] (hker : c.ker ≤ ω.ker) (hc : c ≠ 0)
 
-/-- **The cyclic specialization does not extend to the completed coefficients.** On the finite
-Laurent model, `T ↦ 1` followed by a coefficient map `f` is a ring homomorphism
-`LaurentPolynomial.eval₂ f 1`, sending every recapping monomial to `1`. If the area does not
+/-- *The cyclic specialization does not extend to the completed coefficients.* On the finite
+Laurent model, $`T \mapsto 1` followed by a coefficient map {lean}`f` is a ring homomorphism
+{lean}`LaurentPolynomial.eval₂ f 1`, sending every recapping monomial to $`1`. If the area does not
 vanish on spherical classes, no ring homomorphism from the whole Floer Novikov ring to a
-nontrivial ring restricts to it on the finite model: a recapping class `B` of nonzero area has
-`1 - e^B` or `1 - e^(-B)` a unit of the completion, which such a map would send to `0`. -/
+nontrivial ring restricts to it on the finite model: a recapping class $`B` of nonzero area has
+$`1 - e^B` or $`1 - e^{-B}` a unit of the completion, which such a map would send to $`0`. -/
 theorem comp_ofLaurentPolynomial_ne_eval₂_one {A : Type*} [CommRing A] [Nontrivial A]
     (hω : ω ≠ 0) (f : R →+* A) (φ : NovikovRing R ω c →+* A) :
     φ.comp (ofLaurentPolynomial hker hc) ≠ LaurentPolynomial.eval₂ f 1 := by
@@ -149,8 +153,8 @@ private theorem laurent_period_rescale (hτ : 0 < τ) :
   simp
 
 /-- Positive monotone Floer coefficients are formal Laurent series in the negative
-positive-Chern generator. The coefficient at a class `γ` becomes the Laurent coefficient at
-`laurentExponent γ`. -/
+positive-Chern generator. The coefficient at a class $`\gamma` becomes the Laurent coefficient at
+$`\operatorname{laurentExponent}(\gamma)`. -/
 def toLaurentSeries (hτ : 0 < τ) : NovikovRing R ω c ≃+* R⸨X⸩ :=
   ((domCongr ℕ
     (laurentExponent (ker_le_ker_of_area_eq_mul_chern h) hc).symm
@@ -164,8 +168,8 @@ theorem coeff_toLaurentSeries (hτ : 0 < τ) (a : NovikovRing R ω c) (k : ℤ) 
       a.coeff ((laurentExponent (ker_le_ker_of_area_eq_mul_chern h) hc).symm k) := by
   simp [toLaurentSeries]
 
-/-- The coefficient of the inverse image at `γ` is the Laurent coefficient at
-`laurentExponent γ`. -/
+/-- The coefficient of the inverse image at {lean}`γ` is the Laurent coefficient at
+$`\operatorname{laurentExponent}(\gamma)`. -/
 @[simp]
 theorem coeff_toLaurentSeries_symm (hτ : 0 < τ) (f : R⸨X⸩) (γ : PeriodGroup ω c) :
     ((toLaurentSeries h hc hτ).symm f).coeff γ =
@@ -181,9 +185,9 @@ theorem toLaurentSeries_single (hτ : 0 < τ) (γ : PeriodGroup ω c) (r : R) :
       HahnSeries.single (laurentExponent (ker_le_ker_of_area_eq_mul_chern h) hc γ) r := by
   simp [toLaurentSeries]
 
-/-- **The Laurent variable is the monomial of the negative of a generator.** If `σ` generates the
-period group and has positive first Chern number, the comparison sends the recapping monomial
-`e^(-k σ)` to `X^k`. -/
+/-- *The Laurent variable is the monomial of the negative of a generator.* If {lean}`σ` generates
+the period group and has positive first Chern number, the comparison sends the recapping monomial
+$`e^{-k \sigma}` to $`X^k`. -/
 theorem toLaurentSeries_single_neg_zsmul (hτ : 0 < τ) {σ : PeriodGroup ω c}
     (hσ : AddSubgroup.zmultiples σ = ⊤) (hσc : 0 < chern ω c σ) (k : ℤ) (r : R) :
     toLaurentSeries h hc hτ (single (-(k • σ)) r) = HahnSeries.single k r := by

@@ -9,11 +9,13 @@ public import TauCeti.Geometry.Symplectic.Floer.Chart
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Topology.MetricSpace.Annulus
 
+set_option doc.verso true
+
 /-!
 # Floer energy on closed annuli
 
 The perturbed and pseudoholomorphic neck estimates both read the energy density in the complex
-coordinate on the domain. Continuity of the chart fields and a `C¹` map give integrability on
+coordinate on the domain. Continuity of the chart fields and a $`C^1` map give integrability on
 compact annuli. Separately, the Floer equation and tameness along the map give nonnegativity,
 hence monotonicity of the integral whenever the density is integrable on the larger annulus.
 -/
@@ -30,7 +32,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ}
   {u : ℝ × ℝ → M} {Ω : Set (ℝ × ℝ)} {w₀ : ℂ} {r₁ r₂ : ℝ}
 
-/-- The Floer energy density of a `C¹` map with continuous chart fields is integrable on every
+/-- The Floer energy density of a $`C^1` map with continuous chart fields is integrable on every
 closed annulus in its domain. -/
 theorem integrableOn_floerEnergyDensity_annulus {V : Set (ℝ × ℝ)}
     (hXs : ∀ α, ContinuousOn (ω.hamiltonianVectorFieldInChartAt α Ks)

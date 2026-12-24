@@ -10,36 +10,43 @@ import Mathlib.MeasureTheory.Group.Measure
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Germ
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations preserve the curvature allowance and the energy, for a manifold target
 
-Translating the domain `ℝ × ℝ` by `v` translates the curvature, the perturbed derivative and the
-energy density of a map into a manifold with a two-form
-(`TauCeti.SmoothTwoForm.hamiltonianCurvature_comp_add_right`,
-`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_add_right`). Since translations preserve Lebesgue
-measure, they preserve the integrated quantities.
+Translating the domain $`\mathbb{R} \times \mathbb{R}` by $`v` translates the curvature, the
+perturbed derivative and the energy density of a map into a manifold with a two-form
+({name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_comp_add_right`,
+{name}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_add_right`). Since translations preserve
+Lebesgue measure, they preserve the integrated quantities.
 
 ## Main results
 
-* `SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_comp_add_right`: translations of the domain
-  preserve the curvature allowance along a map.
-* `SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`: translations of the domain preserve
-  the energy along a map, over corresponding sets.
-* `SmoothTwoForm.integrableOn_floerEnergyDensity_cylindrical_comp_add_right_iff`,
-  `SmoothTwoForm.setIntegral_floerEnergyDensity_cylindrical_comp_add_right`: for the cylindrical
-  perturbation `H_t dt`, translations along `s` preserve the integrability of the energy density
-  and its integral, over corresponding sets.
-* `SmoothTwoForm.floerEnergyDensity_add_one_of_isOpen`: for a Hamiltonian of period one in time,
-  the energy density has period one in `t` on every open band `S × ℝ` on which the map has period
-  one in `t`, such as a half-cylinder `(a, ∞) × ℝ`.
-* `SmoothTwoForm.floerEnergyDensity_add_one`: the energy density of a cylinder of period one in
-  `t`, for a Hamiltonian of period one in time, has period one in `t`.
-* `SmoothTwoForm.floerEnergyDensity_add_one_of_periodic`: the same for perturbation data
-  `K_s ds + K_t dt` of period one in `t`, such as a continuation homotopy.
+* {forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_comp_add_right)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_comp_add_right`:
+  translations of the domain preserve the curvature allowance along a map.
+* {forward (full := TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right)}`SmoothTwoForm.lintegral_floerEnergyDensity_comp_add_right`:
+  translations of the domain preserve the energy along a map, over corresponding sets.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_cylindrical_comp_add_right_iff)}`SmoothTwoForm.integrableOn_floerEnergyDensity_cylindrical_comp_add_right_iff`,
+  {forward (full := TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_cylindrical_comp_add_right)}`SmoothTwoForm.setIntegral_floerEnergyDensity_cylindrical_comp_add_right`:
+  for the cylindrical perturbation $`H_t dt`, translations along $`s` preserve the integrability of
+  the energy density and its integral, over corresponding sets.
+* {forward (full := TauCeti.SmoothTwoForm.floerEnergyDensity_add_one_of_isOpen)}`SmoothTwoForm.floerEnergyDensity_add_one_of_isOpen`:
+  for a Hamiltonian of period one in time, the energy density has period one in $`t` on every open
+  band $`S \times \mathbb{R}` on which the map has period one in $`t`, such as a half-cylinder
+  $`(a, \infty) \times \mathbb{R}`.
+* {forward (full := TauCeti.SmoothTwoForm.floerEnergyDensity_add_one)}`SmoothTwoForm.floerEnergyDensity_add_one`:
+  the energy density of a cylinder of period one in $`t`, for a Hamiltonian of period one in time,
+  has period one in $`t`.
+* {forward (full := TauCeti.SmoothTwoForm.floerEnergyDensity_add_one_of_periodic)}`SmoothTwoForm.floerEnergyDensity_add_one_of_periodic`:
+  the same for perturbation data $`K_s ds + K_t dt` of period one in $`t`, such as a continuation
+  homotopy.
 
-For a constant form, `SymplecticForm.floerEnergyDensity_constSmooth` turns these into the
-statements for a symplectic vector space.
+For a constant form,
+{name (full := TauCeti.SymplecticForm.floerEnergyDensity_constSmooth)}`SymplecticForm.floerEnergyDensity_constSmooth`
+turns these into the statements for a symplectic vector space.
 -/
 
 public section
@@ -63,8 +70,8 @@ theorem lintegral_enorm_hamiltonianCurvature_comp_add_right (ω : SmoothTwoForm 
   exact hv.lintegral_comp_emb (measurableEmbedding_addRight v)
     (fun z ↦ ‖ω.hamiltonianCurvature Ks Kt z (u z)‖ₑ)
 
-/-- **Translations preserve the energy.** The energy of the translate of the map and the
-perturbation data by `v` over `(· + v) ⁻¹' S` is the energy of the original over `S`. -/
+/-- *Translations preserve the energy.* The energy of the translate of the map and the perturbation
+data by {lean}`v` over {lean}`(· + v) ⁻¹' S` is the energy of the original over {lean}`S`. -/
 theorem lintegral_floerEnergyDensity_comp_add_right (ω : SmoothTwoForm I M)
     (Ks Kt : ℝ × ℝ → M → ℝ) (u : ℝ × ℝ → M) (v : ℝ × ℝ) (S : Set (ℝ × ℝ)) :
     ∫⁻ z in (· + v) ⁻¹' S, ENNReal.ofReal
@@ -76,9 +83,10 @@ theorem lintegral_floerEnergyDensity_comp_add_right (ω : SmoothTwoForm I M)
   exact hv.setLIntegral_comp_preimage_emb (measurableEmbedding_addRight v)
     (fun z ↦ ENNReal.ofReal (ω.floerEnergyDensity Ks Kt u z)) S
 
-/-- **Translations along `s` preserve the integrability of the energy density.** For the
-cylindrical perturbation `H_t dt`, the energy density of the translate `w ↦ u (w + (σ, 0))` is
-integrable over `(· + (σ, 0)) ⁻¹' S` exactly when that of `u` is integrable over `S`. -/
+/-- *Translations along $`s` preserve the integrability of the energy density.* For the cylindrical
+perturbation $`H_t dt`, the energy density of the translate $`w \mapsto u (w + (\sigma, 0))` is
+integrable over {lean}`(· + (σ, 0)) ⁻¹' S` exactly when that of {lean}`u` is integrable over
+{lean}`S`. -/
 theorem integrableOn_floerEnergyDensity_cylindrical_comp_add_right_iff (ω : SmoothTwoForm I M)
     (H : ℝ → M → ℝ) (u : ℝ × ℝ → M) (σ : ℝ) (S : Set (ℝ × ℝ)) :
     IntegrableOn (ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) fun w ↦ u (w + (σ, 0)))
@@ -89,9 +97,9 @@ theorem integrableOn_floerEnergyDensity_cylindrical_comp_add_right_iff (ω : Smo
   rw [funext (ω.floerEnergyDensity_cylindrical_comp_add_right H u σ)]
   exact hv.integrableOn_comp_preimage (measurableEmbedding_addRight _)
 
-/-- **Translations along `s` preserve the energy.** For the cylindrical perturbation `H_t dt`, the
-integral of the energy density of the translate `w ↦ u (w + (σ, 0))` over `(· + (σ, 0)) ⁻¹' S` is
-that of `u` over `S`. -/
+/-- *Translations along $`s` preserve the energy.* For the cylindrical perturbation $`H_t dt`, the
+integral of the energy density of the translate $`w \mapsto u (w + (\sigma, 0))` over
+{lean}`(· + (σ, 0)) ⁻¹' S` is that of {lean}`u` over {lean}`S`. -/
 theorem setIntegral_floerEnergyDensity_cylindrical_comp_add_right (ω : SmoothTwoForm I M)
     (H : ℝ → M → ℝ) (u : ℝ × ℝ → M) (σ : ℝ) (S : Set (ℝ × ℝ)) :
     ∫ z in (· + ((σ, 0) : ℝ × ℝ)) ⁻¹' S,
@@ -102,9 +110,10 @@ theorem setIntegral_floerEnergyDensity_cylindrical_comp_add_right (ω : SmoothTw
   rw [funext (ω.floerEnergyDensity_cylindrical_comp_add_right H u σ)]
   exact hv.setIntegral_preimage_emb (measurableEmbedding_addRight _) _ _
 
-/-- For a Hamiltonian `H` of period one in time, the Floer energy density of `H_t dt` along a map
-`u` has period one in `t` on every open band `S × ℝ` on which `u` has period one in `t`, such as
-a half-cylinder `(a, ∞) × ℝ` or a window `(a, b) × ℝ`. -/
+/-- For a Hamiltonian {lean}`H` of period one in time, the Floer energy density of $`H_t dt` along a
+map {lean}`u` has period one in {lean}`t` on every open band $`S \times \mathbb{R}` on which
+{lean}`u` has period one in {lean}`t`, such as a half-cylinder $`(a, \infty) \times \mathbb{R}` or a
+window $`(a, b) \times \mathbb{R}`. -/
 theorem floerEnergyDensity_add_one_of_isOpen (ω : SmoothTwoForm I M) {H : ℝ → M → ℝ}
     (hHper : Periodic H 1) {u : ℝ × ℝ → M} {S : Set ℝ} (hS : IsOpen S)
     (hper : ∀ s ∈ S, Periodic (fun t ↦ u (s, t)) 1) {s : ℝ} (hs : s ∈ S) (t : ℝ) :
@@ -121,8 +130,8 @@ theorem floerEnergyDensity_add_one_of_isOpen (ω : SmoothTwoForm I M) {H : ℝ �
   simp only [hH1, Prod.mk_add_mk, add_zero] at h
   rw [← h, ω.floerEnergyDensity_congr_of_eventuallyEq _ _ hu1]
 
-/-- For perturbation data `K_s ds + K_t dt` of period one in `t`, the Floer energy density along a
-map `u` of period one in `t` has period one in `t`. -/
+/-- For perturbation data $`K_s ds + K_t dt` of period one in {lean}`t`, the Floer energy density
+along a map {lean}`u` of period one in {lean}`t` has period one in {lean}`t`. -/
 theorem floerEnergyDensity_add_one_of_periodic (ω : SmoothTwoForm I M) {Ks Kt : ℝ × ℝ → M → ℝ}
     (hKsper : ∀ s t, Ks (s, t + 1) = Ks (s, t)) (hKtper : ∀ s t, Kt (s, t + 1) = Kt (s, t))
     {u : ℝ × ℝ → M} (hper : ∀ s t, u (s, t + 1) = u (s, t)) (s t : ℝ) :
@@ -138,8 +147,8 @@ theorem floerEnergyDensity_add_one_of_periodic (ω : SmoothTwoForm I M) {Ks Kt :
   rw [hKs1, hKt1, hu1] at h
   simpa using h.symm
 
-/-- For a Hamiltonian `H` of period one in time, the Floer energy density of `H_t dt` along a map
-`u` of period one in `t` has period one in `t`. -/
+/-- For a Hamiltonian {lean}`H` of period one in time, the Floer energy density of $`H_t dt` along a
+map {lean}`u` of period one in {lean}`t` has period one in {lean}`t`. -/
 theorem floerEnergyDensity_add_one (ω : SmoothTwoForm I M) {H : ℝ → M → ℝ}
     (hHper : Periodic H 1) {u : ℝ × ℝ → M} (hper : ∀ s t, u (s, t + 1) = u (s, t)) (s t : ℝ) :
     ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) u (s, t + 1) =

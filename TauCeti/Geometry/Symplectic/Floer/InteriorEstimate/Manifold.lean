@@ -8,65 +8,70 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CovariantLinearization.Chart
 public import TauCeti.Geometry.Symplectic.Floer.InteriorEstimate
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` estimate of the linearized Floer operator on compact parts of a manifold domain
+# The $`L^2` estimate of the linearized Floer operator on compact parts of a manifold domain
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, and let `u` solve the Floer equation
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, and let $`u` solve the Floer equation
 
-`∂_s u - X_{K_s}(u) + J(z, u) (∂_t u - X_{K_t}(u)) = 0`
+$`\partial_s u - X_{K_s}(u) + J(z, u)(\partial_t u - X_{K_t}(u)) = 0`
 
-for domain-dependent Floer data `(J, K_s, K_t)`, as a Floer cylinder, pair of pants or member of
-one of their families does. Let `D_u` be the covariant linearization of the Floer operator at `u`
-for a torsion-free connection (`TauCeti.SmoothTwoForm.floerLinearization`). This file proves the
-`L²` estimate of `D_u` on compact parts of the domain whose image lies in a Darboux chart: the
-manifold counterpart of the estimate of `TauCeti.Geometry.Symplectic.Floer.InteriorEstimate` on a
-symplectic vector space.
+for domain-dependent Floer data $`(J, K_s, K_t)`, as a Floer cylinder, pair of pants or member of
+one of their families does. Let $`D_u` be the covariant linearization of the Floer operator at $`u`
+for a torsion-free connection ({name}`TauCeti.SmoothTwoForm.floerLinearization`). This file proves
+the $`L^2` estimate of $`D_u` on compact parts of the domain whose image lies in a Darboux chart:
+the manifold counterpart of the estimate of
+{module}`TauCeti.Geometry.Symplectic.Floer.InteriorEstimate` on a symplectic vector space.
 
-The chart is a smooth partial diffeomorphism `φ` from `M` onto an open subset of a
-finite-dimensional normed space `V` with a constant symplectic form `ω₀`, pulling `ω₀` back to `ω`
-on its source, as a Darboux chart
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_symplecticForm`) does. Near the points
-`u z`, the Hamiltonians are read in the chart as `K_s(z, ·) = K'_s(z, ·) ∘ φ` and
-`K_t(z, ·) = K'_t(z, ·) ∘ φ`, and the endomorphisms as `dφ ∘ J(z, ·) = J'(z, φ ·) ∘ dφ`, for
-functions `K'_s`, `K'_t` of `(z, y) ∈ (ℝ × ℝ) × V` that are `C²` at the points `(z, φ (u z))` and a
-family `J'` of almost complex structures on `V` that is `C¹` there and compatible with `ω₀` along
-`φ ∘ u`. A vector field `ξ` along `u` is read in the chart as `Ξ = dφ ξ`.
+The chart is a smooth partial diffeomorphism $`\varphi` from $`M` onto an open subset of a
+finite-dimensional normed space $`V` with a constant symplectic form $`\omega_0`, pulling
+$`\omega_0` back to $`\omega` on its source, as a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_symplecticForm`)
+does. Near the points $`u(z)`, the Hamiltonians are read in the chart as
+$`K_s(z, \cdot) = K'_s(z, \cdot) \circ \varphi` and $`K_t(z, \cdot) = K'_t(z, \cdot) \circ \varphi`,
+and the endomorphisms as $`d\varphi \circ J(z, \cdot) = J'(z, \varphi(\cdot)) \circ d\varphi`, for
+functions $`K'_s`, $`K'_t` of $`(z, y) \in (\mathbb{R} \times \mathbb{R}) \times V` that are $`C^2`
+at the points $`(z, \varphi(u(z)))` and a family $`J'` of almost complex structures on $`V` that is
+$`C^1` there and compatible with $`\omega_0` along $`\varphi \circ u`. A vector field $`\xi` along
+$`u` is read in the chart as $`\Xi = d\varphi(\xi)`.
 
-* **Compactly supported fields**
-  (`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_mvfderiv_floerLinearization`, in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`): for a compact set `K` of the domain
-  there is `C ≥ 0` such that every vector field `ξ` along `u` whose reading `Ξ` is `C²` with support
-  in `K` satisfies
+* *Compactly supported fields*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_mvfderiv_floerLinearization)}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_mvfderiv_floerLinearization`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`): for a compact set $`K` of the
+  domain there is $`C \ge 0` such that every vector field $`\xi` along $`u` whose reading $`\Xi` is
+  $`C^2` with support in $`K` satisfies
 
-  `∫_K (‖∂_s Ξ‖² + ‖∂_t Ξ‖²) ≤ C ∫_K (‖dφ (D_u ξ)‖² + ‖Ξ‖²)`.
+  $`\int_K (\|\partial_s \Xi\|^2 + \|\partial_t \Xi\|^2) \le C \int_K (\|d\varphi(D_u \xi)\|^2 + \|\Xi\|^2)`.
 
-* **Discs** (in the same namespace,
-  `exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_lt_of_tsupport_subset`):
-  for discs `‖w‖ ≤ a < b` inside a set `U` on which `u` solves the equation in the chart, every `ξ`
-  whose reading `Ξ` is `C²` with compact support in `U` satisfies
+* *Discs* (in the same namespace,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_lt_of_tsupport_subset)}`exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_lt_of_tsupport_subset`):
+  for discs $`\|w\| \le a < b` inside a set $`U` on which $`u` solves the equation in the chart,
+  every $`\xi` whose reading $`\Xi` is $`C^2` with compact support in $`U` satisfies
 
-  `∫_{‖w‖ ≤ a} (‖∂_s Ξ‖² + ‖∂_t Ξ‖² + ‖Ξ‖²) ≤ C (∫_U ‖dφ (D_u ξ)‖² + ∫_{‖w‖ ≤ b} ‖Ξ‖²)`.
+  $`\int_{\|w\| \le a} (\|\partial_s \Xi\|^2 + \|\partial_t \Xi\|^2 + \|\Xi\|^2) \le C \left(\int_U \|d\varphi(D_u \xi)\|^2 + \int_{\|w\| \le b} \|\Xi\|^2\right)`.
 
-The left-hand side of the first estimate is the squared `L²` norm of the first derivatives of `ξ` in
-the metric of the chart, and that of the disc estimate the squared `W^{1,2}` norm of `ξ` on the
-smaller disc; `‖dφ (D_u ξ)‖` is the norm of `D_u ξ` in that metric. Both estimates are read
-through the chart: on its source the covariant linearization at a solution is carried by `dφ` to
-the linearization of the coordinate Floer operator
-(`IsNondegenerate.floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq`, in the
-namespace `TauCeti.SmoothTwoForm`), to which the vector-space estimates apply. In particular the
-constants `C` do not depend on the torsion-free connection, as the linearization at a solution does
-not. These are the local estimates on the compact part of the domain in the semi-Fredholm estimate
-of `D_u` along Floer solutions in a manifold, which bounds the `W^{1,2}` norm of a section by the
-`L²` norms of `D_u ξ` and of `ξ` on a compact set; on the cylindrical ends the stationary cylinder
-estimates control `ξ` as well.
+The left-hand side of the first estimate is the squared $`L^2` norm of the first derivatives of
+$`\xi` in the metric of the chart, and that of the disc estimate the squared $`W^{1,2}` norm of
+$`\xi` on the smaller disc; $`\|d\varphi(D_u \xi)\|` is the norm of $`D_u \xi` in that metric. Both
+estimates are read through the chart: on its source the covariant linearization at a solution is
+carried by $`d\varphi` to the linearization of the coordinate Floer operator
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq)}`IsNondegenerate.floerLinearization_comp_of_partialDiffeomorph_of_eventuallyEq`,
+in the namespace {name}`TauCeti.SmoothTwoForm`), to which the vector-space estimates apply. In
+particular the constants $`C` do not depend on the torsion-free connection, as the linearization at
+a solution does not. These are the local estimates on the compact part of the domain in the
+semi-Fredholm estimate of $`D_u` along Floer solutions in a manifold, which bounds the $`W^{1,2}`
+norm of a section by the $`L^2` norms of $`D_u \xi` and of $`\xi` on a compact set; on the
+cylindrical ends the stationary cylinder estimates control $`\xi` as well.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Section 3.1 (the linearized operator) and Appendix B (elliptic estimates).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -85,18 +90,20 @@ variable {E G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J' : ℝ × ℝ → V → AlmostComplexStructure V} {Ks' Kt' : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → M}
 
 open SymplecticForm in
-/-- **The `L²` estimate of the linearized Floer operator on a compact part of a manifold domain.**
-Let `φ` be a smooth partial diffeomorphism from `M` onto an open subset of `V` pulling `ω₀` back to
-`ω` on its source, and `K ⊆ ℝ × ℝ` a compact set. Suppose that at every `z ∈ K` the map `u` is `C²`,
-`u z` lies in the source of `φ`, and `u` solves the Floer equation for the data `(J, K_s, K_t)`,
-which near `u z` are read in the chart as `C²` Hamiltonians `K'_s`, `K'_t` and a `C¹` family `J'`
-of almost complex structures with `J'(z, φ (u z))` compatible with `ω₀`. Then there is a constant
-`C ≥ 0`, independent of the connection, such that for every torsion-free connection, every vector
-field `ξ` along `u` whose reading `Ξ = dφ ξ` near `K` is `C²` with support in `K` satisfies
+/-- *The $`L^2` estimate of the linearized Floer operator on a compact part of a manifold domain.*
+Let {lean}`φ` be a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`
+pulling {lean}`ω₀` back to {lean}`ω` on its source, and $`K \subseteq \mathbb{R} \times \mathbb{R}`
+a compact set. Suppose that at every $`z \in K` the map {lean}`u` is $`C^2`, $`u(z)` lies in the
+source of {lean}`φ`, and {lean}`u` solves the Floer equation for the data $`(J, K_s, K_t)`, which
+near $`u(z)` are read in the chart as $`C^2` Hamiltonians $`K'_s`, $`K'_t` and a $`C^1` family
+{lean}`J'` of almost complex structures with $`J'(z, \varphi(u(z)))` compatible with {lean}`ω₀`.
+Then there is a constant $`C \ge 0`, independent of the connection, such that for every torsion-free
+connection, every vector field $`\xi` along {lean}`u` whose reading $`\Xi = d\varphi(\xi)` near
+{lean}`K` is $`C^2` with support in {lean}`K` satisfies
 
-`∫_K (‖∂_s Ξ‖² + ‖∂_t Ξ‖²) ≤ C ∫_K (‖dφ (D_u ξ)‖² + ‖Ξ‖²)`
+$`\int_K (\|\partial_s \Xi\|^2 + \|\partial_t \Xi\|^2) \le C \int_K (\|d\varphi(D_u \xi)\|^2 + \|\Xi\|^2)`
 
-for the covariant linearization `D_u`, with respect to an additive Haar measure. -/
+for the covariant linearization $`D_u`, with respect to an additive Haar measure. -/
 theorem exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_mvfderiv_floerLinearization
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hform : ∀ y ∈ φ.source, ∀ v w : TangentSpace I y,
@@ -136,19 +143,21 @@ theorem exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_mvfderiv_flo
     (((hJ' z hz).differentiableAt one_ne_zero).comp _ (hsl.differentiableAt two_ne_zero))
     ((hKs' z hz).comp _ hsl) ((hKt' z hz).comp _ hsl) (hF z hz)]
 
-/-- **The estimate of the linearized Floer operator on a disc of a manifold domain.** Let `φ` be a
-smooth partial diffeomorphism from `M` onto an open subset of `V` pulling `ω₀` back to `ω` on its
-source, and `U ⊆ ℝ × ℝ` a measurable set containing the disc `‖w‖ ≤ b`. Suppose that at every
-`z ∈ U` the map `u` is `C²`, `u z` lies in the source of `φ`, and `u` solves the Floer equation for
-the data `(J, K_s, K_t)`, which near `u z` are read in the chart as `C²` Hamiltonians `K'_s`, `K'_t`
-and a `C¹` family `J'` of almost complex structures, with `J'(z, φ (u z))` compatible with `ω₀` on
-the disc `‖w‖ ≤ b`. Let `a < b`. Then there is a constant `C ≥ 0`, independent of the connection,
-such that for every torsion-free connection, every vector field `ξ` along `u` whose reading
-`Ξ = dφ ξ` near `U` is `C²` with compact support in `U` satisfies
+/-- *The estimate of the linearized Floer operator on a disc of a manifold domain.* Let {lean}`φ` be
+a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V` pulling {lean}`ω₀`
+back to {lean}`ω` on its source, and $`U \subseteq \mathbb{R} \times \mathbb{R}` a measurable set
+containing the disc $`\|w\| \le b`. Suppose that at every $`z \in U` the map {lean}`u` is $`C^2`,
+$`u(z)` lies in the source of {lean}`φ`, and {lean}`u` solves the Floer equation for the data
+$`(J, K_s, K_t)`, which near $`u(z)` are read in the chart as $`C^2` Hamiltonians $`K'_s`, $`K'_t`
+and a $`C^1` family {lean}`J'` of almost complex structures, with $`J'(z, \varphi(u(z)))` compatible
+with {lean}`ω₀` on the disc $`\|w\| \le b`. Let $`a < b`. Then there is a constant $`C \ge 0`,
+independent of the connection, such that for every torsion-free connection, every vector field
+$`\xi` along {lean}`u` whose reading $`\Xi = d\varphi(\xi)` near {lean}`U` is $`C^2` with compact
+support in {lean}`U` satisfies
 
-`∫_{‖w‖ ≤ a} (‖∂_s Ξ‖² + ‖∂_t Ξ‖² + ‖Ξ‖²) ≤ C (∫_U ‖dφ (D_u ξ)‖² + ∫_{‖w‖ ≤ b} ‖Ξ‖²)`
+$`\int_{\|w\| \le a} (\|\partial_s \Xi\|^2 + \|\partial_t \Xi\|^2 + \|\Xi\|^2) \le C \left(\int_U \|d\varphi(D_u \xi)\|^2 + \int_{\|w\| \le b} \|\Xi\|^2\right)`
 
-for the covariant linearization `D_u`, the discs read in real coordinates. -/
+for the covariant linearization $`D_u`, the discs read in real coordinates. -/
 theorem exists_forall_setIntegral_le_mul_setIntegral_floerLinearization_add_of_lt_of_tsupport_subset
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hform : ∀ y ∈ φ.source, ∀ v w : TangentSpace I y,

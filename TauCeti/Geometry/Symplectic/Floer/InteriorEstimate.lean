@@ -13,65 +13,71 @@ import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` estimate of the linearized Floer operator on compact parts of the domain
+# The $`L^2` estimate of the linearized Floer operator on compact parts of the domain
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J(z, y)` a family of almost complex
-structures on `V` depending on the domain point `z = (s, t)` and the target point `y`, and
-`Ks ds + Kt dt` a Hamiltonian perturbation. The linearized Floer operator along a map `u`
-(`TauCeti.SymplecticForm.floerLinearization`) is
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J(z, y)` a family of almost
+complex structures on $`V` depending on the domain point $`z = (s, t)` and the target point $`y`,
+and $`Ks\,ds + Kt\,dt` a Hamiltonian perturbation. The linearized Floer operator along a map $`u`
+({name}`TauCeti.SymplecticForm.floerLinearization`) is
 
-`D_u ξ = ∂s ξ - dX_Ks(u) ξ + (dJ(u) ξ)(∂t u - X_Kt(u)) + J(u)(∂t ξ - dX_Kt(u) ξ)`,
+$`D_u \xi = \partial_s \xi - dX_{Ks}(u)\,\xi + (dJ(u)\,\xi)(\partial_t u - X_{Kt}(u)) + J(u)(\partial_t \xi - dX_{Kt}(u)\,\xi)`,
 
-that is, `∂s ξ + J(z, u z) ∂t ξ` plus a zeroth-order term in `ξ` with coefficients continuous in
-`z` (`TauCeti.SymplecticForm.floerLinearization_eq_add`). When `J(z, u z)` is `ω`-compatible,
-the `L²` estimate for Cauchy--Riemann operators with domain-dependent compatible structures applies
-(`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure`): on a compact set `K` of the
-domain there is a constant `C`, depending only on the data, the map `u` and `K`, such that
+that is, $`\partial s \xi + J(z, u z) \partial t \xi` plus a zeroth-order term in $`\xi` with
+coefficients continuous in $`z` ({name}`TauCeti.SymplecticForm.floerLinearization_eq_add`). When
+$`J(z, u(z))` is $`\omega`-compatible, the $`L^2` estimate for Cauchy--Riemann operators with
+domain-dependent compatible structures applies
+({module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.VaryingStructure`): on a compact set $`K`
+of the domain there is a constant $`C`, depending only on the data, the map $`u` and $`K`, such that
 
-`∫_K (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫_K (‖D_u ξ‖² + ‖ξ‖²)`
+$`\int_K (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2) \le C \int_K (\|D_u \xi\|^2 + \|\xi\|^2)`
 
-for every `C²` section `ξ` with support in `K`, which is
-`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`,
-and on a finite cylinder `[a, b] × [0, 1]` for every `C²` section closing up in `t`,
-`ξ(s, 1) = ξ(s, 0)` for `s ∈ [a, b]`, and vanishing on the slices `s = a` and `s = b`
-(`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_periodic`).
-For data on the whole plane, compatible on the disc `‖w‖ ≤ b`, a cutoff between two discs
-`‖w‖ ≤ a < b` turns the first estimate into one for every `C²` section of compact support,
+for every $`C^2` section $`\xi` with support in $`K`, which is
+{forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset)}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`,
+and on a finite cylinder $`[a, b] \times [0, 1]` for every $`C^2` section closing up in $`t`,
+$`\xi(s, 1) = \xi(s, 0)` for $`s \in [a, b]`, and vanishing on the slices $`s = a` and $`s = b`
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_periodic)}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_periodic`).
+For data on the whole plane, compatible on the disc $`\|w\| \le b`, a cutoff between two discs
+$`\|w\| \le a < b` turns the first estimate into one for every $`C^2` section of compact support,
 
-`∫_{‖w‖ ≤ a} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ b} ‖ξ‖²)`
+$`\int_{\|w\| \le a} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le b} \|\xi\|^2\right)`
 
-(`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`, and
-`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset` for
-data regular on a set containing the disc `‖w‖ ≤ b` and sections supported in that set).
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt)}`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`,
+and
+{forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset)}`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset`
+for data regular on a set containing the disc $`\|w\| \le b` and sections supported in that set).
 
-The formal adjoint `D_u^*` on covector fields
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`) satisfies the same estimate on compactly
+The formal adjoint $`D_u^*` on covector fields
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) satisfies the same estimate on compactly
 supported fields,
 
-`∫_K (‖∂s η‖² + ‖∂t η‖²) ≤ C ∫_K (‖D_u^* η‖² + ‖η‖²)`
+$`\int_K (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2) \le C \int_K (\|D_u^* \eta\|^2 + \|\eta\|^2)`
 
-(`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearizationAdjoint`):
-written through `ω` as the vector field `ζ = ω♭⁻¹ ∘ η`, the adjoint is `-ω♭` of a Cauchy--Riemann
-operator for `-J`, which is compatible with `-ω` when `J` is compatible with `ω`.
+({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearizationAdjoint)}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearizationAdjoint`):
+written through $`\omega` as the vector field $`\zeta = (\omega^\flat)^{-1} \circ \eta`, the adjoint
+is $`-\omega^\flat` of a Cauchy--Riemann operator for $`-J`, which is compatible with $`-\omega`
+when $`J` is compatible with $`\omega`.
 
-No nondegeneracy, no Floer equation for `u` and no smallness of the data is assumed. The first two
-estimates need regularity only at the points of `K`, respectively of the rectangle, and control
-the derivative of `ξ` and not `ξ` itself. The disc estimate needs regularity on a set containing
-the larger disc and the support of `ξ`, and it also controls `ξ` on the smaller disc. On the
+No nondegeneracy, no Floer equation for $`u` and no smallness of the data is assumed. The first two
+estimates need regularity only at the points of $`K`, respectively of the rectangle, and control the
+derivative of $`\xi` and not $`\xi` itself. The disc estimate needs regularity on a set containing
+the larger disc and the support of $`\xi`, and it also controls $`\xi` on the smaller disc. On the
 cylindrical ends of a Floer domain the operator converges to a translation invariant one, and at a
 nondegenerate orbit the stationary cylinder estimate
-(`TauCeti.Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`) controls
-`ξ` as well. The estimate here is the one on the compact part of the domain in the semi-Fredholm
-estimate of the linearized operator, which bounds the `W^{1,2}` norm of a section by the `L²` norms
-of `D_u ξ` and of `ξ` on a compact set.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate")}`TauCeti.Floer.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`)
+controls $`\xi` as well. The estimate here is the one on the compact part of the domain in the
+semi-Fredholm estimate of the linearized operator, which bounds the $`W^{1,2}` norm of a section by
+the $`L^2` norms of $`D_u \xi` and of $`\xi` on a compact set.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   and Appendix B.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -84,12 +90,13 @@ open scoped Topology
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The `L²` estimate of the linearized Floer operator on compactly supported sections.** Let
-`K ⊆ ℝ × ℝ` be compact, and suppose that at every `z ∈ K` the structure `J(z, u z)` is
-`ω`-compatible, `J` is `C¹` and the Hamiltonians `Ks`, `Kt` are `C²` at `(z, u z)`, and `u` is
-`C¹` at `z`. Then there is a constant `C ≥ 0` such that every `C²` section `ξ` with support in
-`K` satisfies `∫_K (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫_K (‖D_u ξ‖² + ‖ξ‖²)` for the linearized Floer
-operator `D_u`, with respect to an additive Haar measure. -/
+/-- *The $`L^2` estimate of the linearized Floer operator on compactly supported sections.* Let
+$`K \subseteq \mathbb{R} \times \mathbb{R}` be compact, and suppose that at every $`z \in K` the
+structure $`J(z, u(z))` is {lean}`ω`-compatible, {lean}`J` is $`C^1` and the Hamiltonians
+{lean}`Ks`, {lean}`Kt` are $`C^2` at $`(z, u(z))`, and {lean}`u` is $`C^1` at $`z`. Then there is a
+constant $`C \ge 0` such that every $`C^2` section $`\xi` with support in {lean}`K` satisfies
+$`\int_K (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2) \le C \int_K (\|D_u \xi\|^2 + \|\xi\|^2)` for
+the linearized Floer operator $`D_u`, with respect to an additive Haar measure. -/
 theorem
   exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -114,12 +121,15 @@ theorem
   refine ⟨C, hC, fun ξ hξ hξK ↦ (h hξ hξK).trans_eq ?_⟩
   simp only [floerLinearization_eq_add, LinearMap.coe_toContinuousLinearMap']
 
-/-- **The `L²` estimate of the linearized Floer operator on a finite cylinder.** Under the
+/-- *The $`L^2` estimate of the linearized Floer operator on a finite cylinder.* Under the
 hypotheses of
-`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`
-on the rectangle `[a, b] × [0, 1]`, there is a constant `C ≥ 0` such that every `C²` section `ξ`
-with `ξ(s, 1) = ξ(s, 0)` for `s ∈ [a, b]` that vanishes on the slices `s = a` and `s = b` satisfies
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫ (‖D_u ξ‖² + ‖ξ‖²)` over the rectangle. -/
+{name}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`
+on the rectangle $`[a, b] \times [0, 1]`, there is a constant $`C \ge 0` such that every $`C^2`
+section $`\xi` with $`\xi(s, 1) = \xi(s, 0)` for $`s \in [a, b]` that vanishes on the slices
+$`s = a` and $`s = b` satisfies
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2) \le C \int (\|D_u \xi\|^2 + \|\xi\|^2)` over
+the rectangle.
+-/
 theorem
   exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_periodic
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -147,12 +157,13 @@ theorem
 
 /-! ### The formal adjoint -/
 
-/-- **The Cauchy–Riemann estimate behind the formal adjoint.** Under the hypotheses of
-`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearizationAdjoint`, the vector
-field `ζ = ω♭⁻¹ ∘ η` of every `C²` covector field `η` supported in `K` satisfies
-`∫_K (‖∂s ζ‖² + ‖∂t ζ‖²) ≤ C ∫_K (‖ω♭⁻¹ (D_u^* η)‖² + ‖ζ‖²)`: by
-`floerLinearizationAdjoint_eq_neg_flatEquiv` this is the estimate of a Cauchy–Riemann operator
-for `-J`, which is compatible with `-ω`. -/
+/-- *The Cauchy–Riemann estimate behind the formal adjoint.* Under the hypotheses of
+{forward}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearizationAdjoint`,
+the vector field $`\zeta = (\omega^\flat)^{-1} \circ \eta` of every $`C^2` covector field $`\eta`
+supported in {lean}`K` satisfies
+$`\int_K (\|\partial_s \zeta\|^2 + \|\partial_t \zeta\|^2) \le C \int_K (\|(\omega^\flat)^{-1}(D_u^* \eta)\|^2 + \|\zeta\|^2)`:
+by {name}`floerLinearizationAdjoint_eq_neg_flatEquiv` this is the estimate of a Cauchy–Riemann
+operator for $`-J`, which is compatible with $`-\omega`. -/
 private theorem exists_forall_setIntegral_norm_fderiv_flatEquiv_symm_sq_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {K : Set (ℝ × ℝ)} {μ : Measure (ℝ × ℝ)} [μ.IsAddHaarMeasure] (hK : IsCompact K)
@@ -197,15 +208,18 @@ private theorem exists_forall_setIntegral_norm_fderiv_flatEquiv_symm_sq_le (ω :
     ((hJu z hz).differentiableAt one_ne_zero) (hc z hz).invariant, map_neg,
     ContinuousLinearEquiv.symm_apply_apply, norm_neg]
 
-/-- **The `L²` estimate of the formal adjoint on compactly supported covector fields.** Let
-`K ⊆ ℝ × ℝ` be compact, and suppose that at every `z ∈ K` the structure `J(z, u z)` is
-`ω`-compatible, `J` is `C¹` and the Hamiltonians `Ks`, `Kt` are `C²` at `(z, u z)`, and `u` is
-`C¹` at `z`. Then there is a constant `C ≥ 0` such that every `C²` covector field `η` with support
-in `K` satisfies `∫_K (‖∂s η‖² + ‖∂t η‖²) ≤ C ∫_K (‖D_u^* η‖² + ‖η‖²)` for the formal adjoint
-`D_u^*` of the linearized Floer operator, with respect to an additive Haar measure. Written
-through `ω` as a vector field, `η` is acted on by a Cauchy–Riemann operator for `-J`, which is
-compatible with `-ω` (`floerLinearizationAdjoint_eq_neg_flatEquiv`), so the estimate is that of
-`exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset` for `-ω`. -/
+/-- *The $`L^2` estimate of the formal adjoint on compactly supported covector fields.* Let
+$`K \subseteq \mathbb{R} \times \mathbb{R}` be compact, and suppose that at every $`z \in K` the
+structure $`J(z, u(z))` is {lean}`ω`-compatible, {lean}`J` is $`C^1` and the Hamiltonians
+{lean}`Ks`, {lean}`Kt` are $`C^2` at $`(z, u(z))`, and {lean}`u` is $`C^1` at $`z`. Then there is a
+constant $`C \ge 0` such that every $`C^2` covector field $`\eta` with support in {lean}`K`
+satisfies
+$`\int_K (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2) \le C \int_K (\|D_u^* \eta\|^2 + \|\eta\|^2)`
+for the formal adjoint $`D_u^*` of the linearized Floer operator, with respect to an additive Haar
+measure. Written through {lean}`ω` as a vector field, $`\eta` is acted on by a Cauchy–Riemann
+operator for $`-J`, which is compatible with $`-\omega`
+({name}`floerLinearizationAdjoint_eq_neg_flatEquiv`), so the estimate is that of
+{name}`exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset` for $`-\omega`. -/
 theorem
   exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearizationAdjoint
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -263,15 +277,16 @@ theorem
         rw [integral_const_mul]
         ring
 
-/-- **The estimate of the linearized Floer operator on a disc, for data regular on a set.** Let
-`a < b`, let the disc `‖w‖ ≤ b` lie in a set `U`, let `J` be `C¹` and `Ks`, `Kt` `C²` at the points
-`(z, u z)` and `u` `C¹` at `z`, for `z ∈ U`, and let `J(z, u z)` be `ω`-compatible on the disc
-`‖w‖ ≤ b`. Then there is a constant `C ≥ 0` such that every `C²` section `ξ` with compact support
-in `U` satisfies
-`∫_{‖w‖ ≤ a} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ b} ‖ξ‖²)`, the discs read in
-real coordinates. A cutoff between the two discs reduces this to the estimate on compactly
-supported sections,
-`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`.
+/-- *The estimate of the linearized Floer operator on a disc, for data regular on a set.* Let
+$`a < b`, let the disc $`\|w\| \le b` lie in a set {lean}`U`, let {lean}`J` be $`C^1` and
+{lean}`Ks`, {lean}`Kt` $`C^2` at the points $`(z, u(z))` and {lean}`u` $`C^1` at $`z`, for
+$`z \in U`, and let $`J(z, u(z))` be {lean}`ω`-compatible on the disc $`\|w\| \le b`. Then there is
+a constant $`C \ge 0` such that every $`C^2` section $`\xi` with compact support in {lean}`U`
+satisfies
+$`\int_{\|w\| \le a} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le b} \|\xi\|^2\right)`,
+the discs read in real coordinates. A cutoff between the two discs reduces this to the estimate on
+compactly supported sections,
+{name}`exists_forall_setIntegral_norm_fderiv_sq_le_mul_setIntegral_floerLinearization_of_tsupport_subset`.
 -/
 theorem exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset
     (ω : SymplecticForm V)
@@ -351,14 +366,14 @@ theorem exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_o
     mul_nonneg hC₀ (by positivity : 0 ≤ (C₁ + 1) *
       (∫ z, ‖ω.floerLinearization J' Ks Kt u ξ z‖ ^ 2) + 2 * ∫ z in K, ‖ξ z‖ ^ 2)]
 
-/-- **The estimate of the linearized Floer operator on a disc.** Let `a < b`, let `J(z, u z)` be
-`ω`-compatible for every `z` in the disc `‖w‖ ≤ b`, with `J` `C¹` and `Ks`, `Kt` `C²` at the points
-`(z, u z)`, and `u` `C¹`. Then there is a constant `C ≥ 0` such that every `C²` section `ξ` of
-compact support satisfies
-`∫_{‖w‖ ≤ a} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ b} ‖ξ‖²)`, the discs read in
-real coordinates. This is
-`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset` for
-data regular on the whole plane. -/
+/-- *The estimate of the linearized Floer operator on a disc.* Let $`a < b`, let $`J(z, u(z))` be
+{lean}`ω`-compatible for every $`z` in the disc $`\|w\| \le b`, with {lean}`J` $`C^1` and
+{lean}`Ks`, {lean}`Kt` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1`. Then there is a
+constant $`C \ge 0` such that every $`C^2` section $`\xi` of compact support satisfies
+$`\int_{\|w\| \le a} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le b} \|\xi\|^2\right)`,
+the discs read in real coordinates. This is
+{name}`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset`
+for data regular on the whole plane. -/
 theorem exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt
     (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}

@@ -16,59 +16,65 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Cylinder
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.NearbyLoops
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of a cap lifted along an asymptotic end
 
-Let `w : ℝ × ℝ → M` be a smooth map of the cylinder into a compact manifold, `1`-periodic in its
-second coordinate, whose loops `t ↦ w (s, t)` converge in `C¹` to a smooth loop `γ₀` as
-`s → -∞`, as the loops of a finite-energy Floer solution converge to an asymptotic orbit along an
-end. For a height `a`, the half-cylinder of `w` at the heights `s ≤ a` traces a free homotopy of
-loops `F` from `γ₀` to the loop `γ₁ = w (a, ·)`: the asymptotic loop homotopy
-(`TauCeti.asymptoticLoopHomotopy`) of `z ↦ w (min z.1 a, z.2)`, which is constant beyond the
-height `a`. This is how the cap of an asymptotic orbit is carried along an end to a loop at a
-finite height, as for the input ends of a pair of pants
-(`TauCeti.Floer.pairOfPantsInputHomotopy`).
+Let $`w : \mathbb{R} \times \mathbb{R} \to M` be a smooth map of the cylinder into a compact
+manifold, $`1`-periodic in its second coordinate, whose loops $`t \mapsto w (s, t)` converge in
+$`C^1` to a smooth loop $`\gamma_0` as $`s \to -\infty`, as the loops of a finite-energy Floer
+solution converge to an asymptotic orbit along an end. For a height $`a`, the half-cylinder of $`w`
+at the heights $`s \le a` traces a free homotopy of loops $`F` from $`\gamma_0` to the loop
+$`\gamma_1 = w (a, \cdot)`: the asymptotic loop homotopy ({name}`TauCeti.asymptoticLoopHomotopy`) of
+$`z \mapsto w(\min(z_1, a), z_2)`, which is constant beyond the height $`a`. This is how the cap of
+an asymptotic orbit is carried along an end to a loop at a finite height, as for the input ends of a
+pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.ThricePuncturedSphere")}`TauCeti.Floer.pairOfPantsInputHomotopy`).
 
-This file computes the area of the lifted cap: for a closed `C¹` two-form `φ` and a raw cap `D` of
-`γ₀`, the integrals of `φ` over `w` on the rectangles `[b, a] × [0, 1]` converge as `b → -∞`, and
-their limit is `area D - area (transportAlong F D)`
-(`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy`).
-So lifting a cap along the end subtracts the integral of `φ` over the whole half-cylinder
-(`TauCeti.Floer.RawCap.area_transportAlong_asymptoticLoopHomotopy`, and
-`TauCeti.Floer.SphericalCapClass.area_transportAlong_asymptoticLoopHomotopy` for cap classes).
-This extends the law for smooth free homotopies over a compact square
-(`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`) to the tail at infinity, which
+This file computes the area of the lifted cap: for a closed $`C^1` two-form $`\varphi` and a raw cap
+$`D` of $`\gamma_0`, the integrals of $`\varphi` over $`w` on the rectangles $`[b, a] \times [0, 1]`
+converge as $`b \to -\infty`, and their limit is
+$`\operatorname{area}(D) - \operatorname{area}(\operatorname{transportAlong}(F, D))`
+({forward}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy`).
+So lifting a cap along the end subtracts the integral of $`\varphi` over the whole half-cylinder
+({forward}`TauCeti.Floer.RawCap.area_transportAlong_asymptoticLoopHomotopy`, and
+{forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_asymptoticLoopHomotopy` for cap
+classes). This extends the law for smooth free homotopies over a compact square
+({name}`TauCeti.Floer.RawCap.area_transportAlong_of_forall_apply_eq`) to the tail at infinity, which
 need not be smooth in the reparametrized time.
 
-The proof cuts the tail off at a height `b`. Near the image of `γ₀` the manifold is a retract
-of an open set `V` of a Euclidean space, by a smooth map `Φ : M → ℝⁿ` and a retraction
-`R : V → M` (`IsCompact.exists_euclidean_retraction`). Below a height `b₀` the loops of `w` lie in
-this tube, and for `b ≤ b₀` the cylinder is deformed, inside the tube, to one which follows the
-straight segments from `Φ (w (b - 1, t))` to `Φ (γ₀ t)` below the height `b - 1`, is the constant
-loop `γ₀` below `b - 2`, and is `w` reparametrized in `s` between `b - 1` and `b`. Lifting caps
-does not change along the deformation (`TauCeti.continuous_asymptoticLoopHomotopy_family`,
-`TauCeti.Floer.RawCap.transportAlong_eq_of_continuous`), and the deformed cylinder is smooth over
-the compact window `[b - 2, a]`, where the law for smooth free homotopies applies. The integral
-over the straight part tends to `0` as `b → -∞` by the `C¹` convergence of the loops
-(`TauCeti.tendsto_rectangleIntegral_comp_lineMap`), and the reparametrized part has the integral of
-`w` over `[b - 1, b]`.
+The proof cuts the tail off at a height $`b`. Near the image of $`\gamma_0` the manifold is a
+retract of an open set $`V` of a Euclidean space, by a smooth map $`\Phi : M \to \mathbb{R}^n` and a
+retraction $`R : V \to M` ({name}`IsCompact.exists_euclidean_retraction`). Below a height $`b_0` the
+loops of $`w` lie in this tube, and for $`b \le b_0` the cylinder is deformed, inside the tube, to
+one which follows the straight segments from $`\Phi (w (b - 1, t))` to $`\Phi(\gamma_0(t))` below
+the height $`b - 1`, is the constant loop $`\gamma_0` below $`b - 2`, and is $`w` reparametrized in
+$`s` between $`b - 1` and $`b`. Lifting caps does not change along the deformation
+({name}`TauCeti.continuous_asymptoticLoopHomotopy_family`,
+{name}`TauCeti.Floer.RawCap.transportAlong_eq_of_continuous`), and the deformed cylinder is smooth
+over the compact window $`[b - 2, a]`, where the law for smooth free homotopies applies. The
+integral over the straight part tends to $`0` as $`b \to -\infty` by the $`C^1` convergence of the
+loops ({name}`TauCeti.tendsto_rectangleIntegral_comp_lineMap`), and the reparametrized part has the
+integral of $`w` over $`[b - 1, b]`.
 
 ## Main results
 
-* `TauCeti.Floer.RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy`:
-  the integrals of `φ` over `w` on `[b, a] × [0, 1]` converge, as `b → -∞`, to the loss of area of
-  a raw cap lifted along the end.
-* `TauCeti.Floer.RawCap.area_transportAlong_asymptoticLoopHomotopy`,
-  `TauCeti.Floer.SphericalCapClass.area_transportAlong_asymptoticLoopHomotopy`: lifting a raw cap
-  or a cap class along the end subtracts the integral of `φ` over the half-cylinder.
+* {forward}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy`:
+  the integrals of $`\varphi` over $`w` on $`[b, a] \times [0, 1]` converge, as $`b \to -\infty`, to
+  the loss of area of a raw cap lifted along the end.
+* {forward}`TauCeti.Floer.RawCap.area_transportAlong_asymptoticLoopHomotopy`,
+  {forward}`TauCeti.Floer.SphericalCapClass.area_transportAlong_asymptoticLoopHomotopy`: lifting a
+  raw cap or a cap class along the end subtracts the integral of $`\varphi` over the half-cylinder.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on capped orbits and the energy of Floer
   solutions in terms of their capped actions.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), §1.4, on the action of the asymptotic orbits of a Floer cylinder.
 -/
 
@@ -124,9 +130,9 @@ section Reparam
 
 open scoped unitInterval
 
-/-- For heights `c < a`, the clamp of the logit coordinate of `r ∈ [0, 1]` to `[c, a]`, rescaled
-affinely to `[0, 1]`. A cylinder constant below `c` and above `a`, read in the logit coordinate,
-is the same cylinder on `[c, a]` read in this time. -/
+/-- For heights $`c < a`, the clamp of the logit coordinate of $`r \in [0, 1]` to $`[c, a]`,
+rescaled affinely to $`[0, 1]`. A cylinder constant below {lean}`c` and above {lean}`a`, read in the
+logit coordinate, is the same cylinder on $`[c, a]` read in this time. -/
 private def logitClamp {c a : ℝ} (hca : c < a) (r : I) : I :=
   ⟨(Real.log (projIcc (sigmoid c) (sigmoid a) (sigmoid_strictMono hca).le r /
       (1 - projIcc (sigmoid c) (sigmoid a) (sigmoid_strictMono hca).le r)) - c) / (a - c), by
@@ -152,8 +158,8 @@ private theorem continuous_logitClamp {c a : ℝ} (hca : c < a) : Continuous (lo
   exact continuousOn_log_div_one_sub.comp_continuous
     (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_subtypeVal)) hp
 
-/-- At a time `r ∈ (0, 1)`, the affine image of `logitClamp` in `[c, a]` is the clamp of the logit
-coordinate of `r` to `[c, a]`. -/
+/-- At a time $`r \in (0, 1)`, the affine image of {name}`logitClamp` in $`[c, a]` is the clamp of
+the logit coordinate of {lean}`r` to $`[c, a]`. -/
 private theorem add_mul_logitClamp {c a : ℝ} (hca : c < a) {r : I} (h₀ : 0 < (r : ℝ))
     (h₁ : (r : ℝ) < 1) :
     c + (a - c) * (logitClamp hca r : ℝ) = max c (min (Real.log (r / (1 - r))) a) := by
@@ -189,8 +195,9 @@ section Height
 
 open scoped ContDiff
 
-/-- The height `b - 1 + (s - (b - 1)) p(2 (s - (b - 1)))`, with the profile
-`p = Real.smoothTransition`: it is `b - 1` below the height `b - 1` and `s` above `b - 1/2`. -/
+/-- The height $`b - 1 + (s - (b - 1))\, p(2 (s - (b - 1)))`, with the profile
+{forward_lean}`p = Real.smoothTransition`: it is $`b - 1` below the height $`b - 1` and {lean}`s`
+above $`b - 1/2`. -/
 private def tailHeight (b s : ℝ) : ℝ :=
   b - 1 + (s - (b - 1)) * smoothTransition (2 * (s - (b - 1)))
 
@@ -213,7 +220,8 @@ private theorem contDiff_tailHeight (b : ℝ) : ContDiff ℝ ∞ (tailHeight b) 
   contDiff_const.add ((contDiff_id.sub contDiff_const).mul
     (smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))))
 
-/-- For `ν ∈ [0, 1]`, the interpolation `s + ν (tailHeight b s - s)` lies below `max s (b - 1)`. -/
+/-- For $`\nu \in [0, 1]`, the interpolation $`s + \nu(\operatorname{tailHeight}(b, s) - s)` lies
+below {lean}`max s (b - 1)`. -/
 private theorem add_mul_tailHeight_sub_le {b s ν : ℝ} (hν : ν ∈ Icc (0 : ℝ) 1) :
     s + ν * (tailHeight b s - s) ≤ max s (b - 1) := by
   have h₁ := tailHeight_le_max b s
@@ -230,10 +238,11 @@ open scoped unitInterval
 
 variable {M : Type*} [TopologicalSpace M] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- The data of a tube around the asymptotic loop `g` of a cylinder `w`, below the height `b`: a
-map `Φ` into a normed space with a continuous retraction `R`, defined on an open set `V`, onto an
-open set `U` of the manifold, such that the `δ`-neighbourhoods of the points `Φ (g t)` lie in `V`,
-and the loops of `w` below the height `b` lie in `U` and are `δ`-close to `g` after `Φ`. -/
+/-- The data of a tube around the asymptotic loop {lean}`g` of a cylinder {lean}`w`, below the
+height {lean}`b`: a map {lean}`Φ` into a normed space with a continuous retraction {lean}`R`,
+defined on an open set {lean}`V`, onto an open set {lean}`U` of the manifold, such that the
+{lean}`δ`-neighbourhoods of the points $`\Phi(g(t))` lie in {lean}`V`, and the loops of {lean}`w`
+below the height {lean}`b` lie in {lean}`U` and are {lean}`δ`-close to {lean}`g` after {lean}`Φ`. -/
 private structure IsTube (Φ : M → E') (R : E' → M) (V : Set E') (U : Set M) (w : ℝ × ℝ → M)
     (g : ℝ → M) (b δ : ℝ) : Prop where
   continuous : Continuous Φ
@@ -244,12 +253,13 @@ private structure IsTube (Φ : M → E') (R : E' → M) (V : Set E') (U : Set M)
   mem_of_dist_lt : ∀ t y, dist y (Φ (g t)) < δ → y ∈ V
   close : ∀ s ≤ b, ∀ t, w (s, t) ∈ U ∧ dist (Φ (w (s, t))) (Φ (g t)) < δ
 
-/-- The members of the deformation of the cylinder `w` inside a tube: below the height `b`, the
-point of the segment from `Φ (w (s + ν (tailHeight b s - s), t))` to `Φ (g t)` at the parameter
-`μ p(b - 1 - s)`, retracted by `R`; above `b`, the cylinder `w` itself. For `μ = ν = 0` this is
-`w`. For `μ = ν = 1` it is the constant loop `g` below `b - 2`, the straight cylinder from the loop
-of `w` at the height `b - 1` to `g` between `b - 2` and `b - 1`, and `w` with the height
-`tailHeight b s` above `b - 1`. -/
+/-- The members of the deformation of the cylinder {lean}`w` inside a tube: below the height
+{lean}`b`, the point of the segment from $`\Phi(w(s + \nu(\operatorname{tailHeight}(b, s) - s), t))`
+to $`\Phi(g(t))` at the parameter $`\mu p(b - 1 - s)`, retracted by {lean}`R`; above {lean}`b`, the
+cylinder {lean}`w` itself. For $`\mu = \nu = 0` this is {lean}`w`. For $`\mu = \nu = 1` it is the
+constant loop {lean}`g` below $`b - 2`, the straight cylinder from the loop of {lean}`w` at the
+height $`b - 1` to {lean}`g` between $`b - 2` and $`b - 1`, and {lean}`w` with the height
+$`\operatorname{tailHeight}(b, s)` above $`b - 1`. -/
 private def tailMap (Φ : M → E') (R : E' → M) (w : ℝ × ℝ → M) (g : ℝ → M) (b μ ν : ℝ)
     (z : ℝ × ℝ) : M :=
   if z.1 ≤ b then
@@ -260,22 +270,23 @@ private def tailMap (Φ : M → E') (R : E' → M) (w : ℝ × ℝ → M) (g : �
 variable {Φ : M → E'} {R : E' → M} {V : Set E'} {U : Set M} {w : ℝ × ℝ → M} {g : ℝ → M}
   {b δ : ℝ}
 
-/-- The points of the segments from `Φ (w (b', t))` to `Φ (g t)`, at a height `b' ≤ b` of a tube,
-are `δ`-close to `Φ (g t)`. -/
+/-- The points of the segments from {lean}`Φ (w (b', t))` to {lean}`Φ (g t)`, at a height
+$`b' \le b` of a tube, are {lean}`δ`-close to {lean}`Φ (g t)`. -/
 private theorem IsTube.dist_lineMap_lt (h : IsTube Φ R V U w g b δ) {b' : ℝ} (hb' : b' ≤ b)
     (t : ℝ) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     dist (AffineMap.lineMap (Φ (w (b', t))) (Φ (g t)) c) (Φ (g t)) < δ := by
   rw [dist_lineMap_right, Real.norm_of_nonneg (by linarith)]
   exact (mul_le_of_le_one_left dist_nonneg (by linarith)).trans_lt (h.close b' hb' t).2
 
-/-- The points of the segments from `Φ (w (b', t))` to `Φ (g t)`, at a height `b' ≤ b` of a tube,
-lie in `V`. -/
+/-- The points of the segments from {lean}`Φ (w (b', t))` to {lean}`Φ (g t)`, at a height
+$`b' \le b` of a tube, lie in {lean}`V`. -/
 private theorem IsTube.lineMap_mem (h : IsTube Φ R V U w g b δ) {b' : ℝ} (hb' : b' ≤ b) (t : ℝ)
     {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     AffineMap.lineMap (Φ (w (b', t))) (Φ (g t)) c ∈ V :=
   h.mem_of_dist_lt t _ (h.dist_lineMap_lt hb' t hc₀ hc₁)
 
-/-- Below the height `b`, the points of the segments defining `tailMap` lie in `V`. -/
+/-- Below the height {lean}`b`, the points of the segments defining {name}`tailMap` lie in
+{lean}`V`. -/
 private theorem IsTube.lineMap_tailHeight_mem (h : IsTube Φ R V U w g b δ) {s μ ν : ℝ}
     (hs : s ≤ b) (hμ : μ ∈ Icc (0 : ℝ) 1) (hν : ν ∈ Icc (0 : ℝ) 1) (t : ℝ) :
     AffineMap.lineMap (Φ (w (s + ν * (tailHeight b s - s), t))) (Φ (g t))
@@ -284,8 +295,9 @@ private theorem IsTube.lineMap_tailHeight_mem (h : IsTube Φ R V U w g b δ) {s 
     (mul_nonneg hμ.1 (smoothTransition.nonneg _))
     ((mul_le_of_le_one_right hμ.1 (smoothTransition.le_one _)).trans hμ.2)
 
-/-- Between the heights `b - 1` and `b`, the members of the deformation are `w` at the height
-`s + ν (tailHeight b s - s)`, provided this height lies below `b`. -/
+/-- Between the heights $`b - 1` and {lean}`b`, the members of the deformation are {lean}`w` at the
+height $`s + \nu(\operatorname{tailHeight}(b, s) - s)`, provided this height lies below {lean}`b`.
+-/
 private theorem IsTube.tailMap_of_le_of_ge (h : IsTube Φ R V U w g b δ) (μ : ℝ) {ν s : ℝ}
     (t : ℝ) (hs : s ≤ b) (hs' : b - 1 ≤ s) (hle : s + ν * (tailHeight b s - s) ≤ b) :
     tailMap Φ R w g b μ ν (s, t) = w (s + ν * (tailHeight b s - s), t) := by
@@ -293,7 +305,7 @@ private theorem IsTube.tailMap_of_le_of_ge (h : IsTube Φ R V U w g b δ) (μ : 
   rw [smoothTransition.zero_of_nonpos (by linarith), mul_zero, AffineMap.lineMap_apply_zero,
     h.apply_apply _ (h.close _ hle t).1]
 
-/-- Above the height `b - 1/2` every member of the deformation is the cylinder `w`. -/
+/-- Above the height $`b - 1/2` every member of the deformation is the cylinder {lean}`w`. -/
 private theorem IsTube.tailMap_of_lt (h : IsTube Φ R V U w g b δ) (μ ν : ℝ) {z : ℝ × ℝ}
     (hz : b - 1 / 2 < z.1) : tailMap Φ R w g b μ ν z = w z := by
   obtain ⟨s, t⟩ := z
@@ -304,7 +316,7 @@ private theorem IsTube.tailMap_of_lt (h : IsTube Φ R V U w g b δ) (μ ν : ℝ
     rw [h.tailMap_of_le_of_ge μ t hs (by linarith) (hH.trans_le hs), hH]
   · simp only [tailMap, hs, ↓reduceIte]
 
-/-- The first member of the deformation is the cylinder `w`. -/
+/-- The first member of the deformation is the cylinder {lean}`w`. -/
 private theorem IsTube.tailMap_zero_zero (h : IsTube Φ R V U w g b δ) :
     tailMap Φ R w g b 0 0 = w := by
   ext ⟨s, t⟩
@@ -314,7 +326,7 @@ private theorem IsTube.tailMap_zero_zero (h : IsTube Φ R V U w g b δ) :
     exact h.apply_apply _ (h.close s hs t).1
   · rfl
 
-/-- Below the height `b - 2`, the members with `μ = 1` are the loop `g`. -/
+/-- Below the height $`b - 2`, the members with $`\mu = 1` are the loop {lean}`g`. -/
 private theorem IsTube.tailMap_one (h : IsTube Φ R V U w g b δ) (ν : ℝ) {z : ℝ × ℝ}
     (hz : z.1 ≤ b - 2) : tailMap Φ R w g b 1 ν z = g z.2 := by
   have hb : z.1 ≤ b := by linarith
@@ -323,8 +335,8 @@ private theorem IsTube.tailMap_one (h : IsTube Φ R V U w g b δ) (ν : ℝ) {z 
     h.apply_apply _ (h.mem _)]
 
 omit [TopologicalSpace M] in
-/-- Below the height `b - 1`, the last member of the deformation is the straight cylinder from the
-loop of `w` at the height `b - 1` to `g`, run backwards from `b - 1`. -/
+/-- Below the height $`b - 1`, the last member of the deformation is the straight cylinder from the
+loop of {lean}`w` at the height $`b - 1` to {lean}`g`, run backwards from $`b - 1`. -/
 private theorem tailMap_one_one_of_le {z : ℝ × ℝ} (hz : z.1 ≤ b - 1) :
     tailMap Φ R w g b 1 1 z = R (AffineMap.lineMap (Φ (w (b - 1, z.2))) (Φ (g z.2))
       (smoothTransition (b - 1 - z.1))) := by
@@ -332,8 +344,8 @@ private theorem tailMap_one_one_of_le {z : ℝ × ℝ} (hz : z.1 ≤ b - 1) :
   simp only [tailMap, hb, ↓reduceIte]
   rw [tailHeight_of_le hz, one_mul, one_mul, add_sub_cancel]
 
-/-- Above the height `b - 1`, the last member of the deformation is `w` with the height
-`tailHeight b s`. -/
+/-- Above the height $`b - 1`, the last member of the deformation is {lean}`w` with the height
+$`\operatorname{tailHeight}(b, s)`. -/
 private theorem IsTube.tailMap_one_one_of_ge (h : IsTube Φ R V U w g b δ) {z : ℝ × ℝ}
     (hz : b - 1 ≤ z.1) : tailMap Φ R w g b 1 1 z = w (tailHeight b z.1, z.2) := by
   obtain ⟨s, t⟩ := z
@@ -344,14 +356,14 @@ private theorem IsTube.tailMap_one_one_of_ge (h : IsTube Φ R V U w g b δ) {z :
       (hH.trans_le ((tailHeight_le_max b s).trans (max_le hs (by linarith)))), hH]
   · rw [tailHeight_of_ge (by linarith), h.tailMap_of_lt 1 1 (by dsimp only; linarith)]
 
-/-- The last member of the deformation does not see heights below `b - 2`. -/
+/-- The last member of the deformation does not see heights below $`b - 2`. -/
 private theorem IsTube.tailMap_one_one_max (h : IsTube Φ R V U w g b δ) (m t : ℝ) :
     tailMap Φ R w g b 1 1 (max (b - 2) m, t) = tailMap Φ R w g b 1 1 (m, t) := by
   rcases le_total m (b - 2) with hm | hm
   · rw [max_eq_left hm, h.tailMap_one _ le_rfl, h.tailMap_one _ hm]
   · rw [max_eq_right hm]
 
-/-- The deformation is continuous jointly in its two parameters in `[0, 1]` and the point. -/
+/-- The deformation is continuous jointly in its two parameters in $`[0, 1]` and the point. -/
 private theorem IsTube.continuous_tailMap (h : IsTube Φ R V U w g b δ) (hw : Continuous w)
     (hg : Continuous g) {X : Type*} [TopologicalSpace X] {μ ν : X → ℝ} {z : X → ℝ × ℝ}
     (hμ : Continuous μ) (hν : Continuous ν) (hz : Continuous z) (hμ₁ : ∀ x, μ x ∈ Icc (0 : ℝ) 1)
@@ -373,7 +385,7 @@ private theorem IsTube.continuous_tailMap (h : IsTube Φ R V U w g b δ) (hw : C
     exact hwx
 
 omit [TopologicalSpace M] in
-/-- The members of the deformation are `1`-periodic in the angular coordinate. -/
+/-- The members of the deformation are $`1`-periodic in the angular coordinate. -/
 private theorem tailMap_add_one (hwp : ∀ z : ℝ × ℝ, w (z.1, z.2 + 1) = w z) (hgp : Periodic g 1)
     (μ ν : ℝ) (z : ℝ × ℝ) : tailMap Φ R w g b μ ν (z.1, z.2 + 1) = tailMap Φ R w g b μ ν z := by
   simp only [tailMap, hgp z.2]
@@ -392,8 +404,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {Φ : M → E'} {R : E' → M} {V : Set E'} {U : Set M} {w : ℝ × ℝ → M} {g : ℝ → M} {b δ : ℝ}
 
-/-- The straight cylinder `(s, t) ↦ R (Φ (w (b', t)) + p(s) (Φ (g t) - Φ (w (b', t))))` of a tube,
-at a height `b' ≤ b`, is smooth. -/
+/-- The straight cylinder $`(s, t) \mapsto R(\Phi(w(b', t)) + p(s)\,(\Phi(g(t)) - \Phi(w(b', t))))`
+of a tube, at a height $`b' \le b`, is smooth. -/
 private theorem IsTube.contMDiff_comp_lineMap (h : IsTube Φ R V U w g b δ)
     (hΦ : ContMDiff I 𝓘(ℝ, E') ∞ Φ) (hR : ContMDiffOn 𝓘(ℝ, E') I ∞ R V)
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w) (hg : ContMDiff 𝓘(ℝ) I ∞ g) {b' : ℝ} (hb' : b' ≤ b) :
@@ -404,8 +416,8 @@ private theorem IsTube.contMDiff_comp_lineMap (h : IsTube Φ R V U w g b δ)
       (smoothTransition.contDiff.comp contDiff_fst).contMDiff)
     fun z ↦ h.lineMap_mem hb' z.2 (smoothTransition.nonneg z.1) (smoothTransition.le_one z.1)
 
-/-- The last member of the deformation is smooth: below the height `b` it is a smooth map
-retracted into the manifold, and above `b - 1/2` it is `w`. -/
+/-- The last member of the deformation is smooth: below the height {lean}`b` it is a smooth map
+retracted into the manifold, and above $`b - 1/2` it is {lean}`w`. -/
 private theorem IsTube.contMDiff_tailMap (h : IsTube Φ R V U w g b δ)
     (hΦ : ContMDiff I 𝓘(ℝ, E') ∞ Φ) (hR : ContMDiffOn 𝓘(ℝ, E') I ∞ R V)
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w) (hg : ContMDiff 𝓘(ℝ) I ∞ g) :
@@ -432,10 +444,10 @@ private theorem IsTube.contMDiff_tailMap (h : IsTube Φ R V U w g b δ)
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
-/-- **A tube around the asymptotic loop.** If the loops of a cylinder `w` converge to a smooth
-loop `g` as `s → -∞`, then for some smooth map `Φ` into a Euclidean space, smooth retraction `R`
-and `δ > 0`, the cylinder lies in a tube around `g` below some height `b₀`, and so below every
-height `b ≤ b₀`. -/
+/-- *A tube around the asymptotic loop.* If the loops of a cylinder {lean}`w` converge to a smooth
+loop {lean}`g` as $`s \to -\infty`, then for some smooth map $`\Phi` into a Euclidean space, smooth
+retraction $`R` and $`\delta > 0`, the cylinder lies in a tube around {lean}`g` below some height
+$`b_0`, and so below every height $`b \le b_0`. -/
 private theorem exists_isTube (hg : ContMDiff 𝓘(ℝ) I ∞ g) (hgp : Periodic g 1)
     (hwp : ∀ z : ℝ × ℝ, w (z.1, z.2 + 1) = w z)
     (h₀ : ∀ t ∈ Icc (0 : ℝ) 1, Tendsto w (atBot ×ˢ 𝓝 t) (𝓝 (g t))) :
@@ -482,8 +494,9 @@ omit [NormedSpace ℝ E'] in
 private theorem IsTube.pos (h : IsTube Φ R V U w g b δ) : 0 < δ :=
   dist_nonneg.trans_lt (h.close b le_rfl 0).2
 
-/-- Above the height `a > b - 1/2`, every member of the deformation, cut off at `a`, is the loop
-of `w` at the height `a`, so its loops converge to that loop as `s → ∞`, uniformly in the member. -/
+/-- Above the height $`a > b - 1/2`, every member of the deformation, cut off at {lean}`a`, is the
+loop of {lean}`w` at the height {lean}`a`, so its loops converge to that loop as $`s \to \infty`,
+uniformly in the member. -/
 private theorem IsTube.tendsto_tailMap_atTop (h : IsTube Φ R V U w g b δ) (hw : Continuous w)
     (hba : b < a) (p : unitInterval → ℝ × ℝ) (μ₀ : unitInterval) (t₀ : ℝ) :
     Tendsto (fun q : unitInterval × ℝ × ℝ ↦
@@ -495,10 +508,10 @@ private theorem IsTube.tendsto_tailMap_atTop (h : IsTube Φ R V U w g b δ) (hw 
   rw [min_eq_right hq, h.tailMap_of_lt _ _ (by dsimp only; linarith)]
   rfl
 
-/-- Along a path of parameters each of which either starts the segments at the loops of `w`
-(`ν = 0`) or runs them all the way to `g` (`μ = 1`), such as the path from `(0, 0)` through
-`(1, 0)` to `(1, 1)`, the loops of the members converge to `g` as `s → -∞`, uniformly in the
-member. -/
+/-- Along a path of parameters each of which either starts the segments at the loops of {lean}`w`
+($`\nu = 0`) or runs them all the way to {lean}`g` ($`\mu = 1`), such as the path from $`(0, 0)`
+through $`(1, 0)` to $`(1, 1)`, the loops of the members converge to {lean}`g` as $`s \to -\infty`,
+uniformly in the member. -/
 private theorem IsTube.tendsto_tailMap_atBot (h : IsTube Φ R V U w g b δ) (hg : Continuous g)
     (hwlim : ∀ t : unitInterval, Tendsto w (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (g t)))
     {p : unitInterval → ℝ × ℝ} (hp₁ : ∀ μ, (p μ).1 ∈ Icc (0 : ℝ) 1)
@@ -533,9 +546,9 @@ private theorem IsTube.tendsto_tailMap_atBot (h : IsTube Φ R V U w g b δ) (hg 
     with q hq
   simp [tailMap, min_eq_left (hq.trans (min_le_left _ _)), hq.trans (min_le_right _ _)]
 
-/-- **Lifting caps along the deformation.** Lifting a raw cap of `g` along the half-cylinder of
-`w` below the height `a` gives the same raw cap as lifting it along the half-cylinder of the last
-member of the deformation inside the tube. -/
+/-- *Lifting caps along the deformation.* Lifting a raw cap of {lean}`g` along the half-cylinder of
+{lean}`w` below the height {lean}`a` gives the same raw cap as lifting it along the half-cylinder of
+the last member of the deformation inside the tube. -/
 private theorem IsTube.transportAlong_eq (h : IsTube Φ R V U w g b δ) (hw : Continuous w)
     (hwp : ∀ z : ℝ × ℝ, w (z.1, z.2 + 1) = w z) (hg : Continuous g) (hgp : Periodic g 1)
     (hwlim : ∀ t : unitInterval, Tendsto w (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (g t))) (hba : b < a)
@@ -614,9 +627,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {Φ : M → E'} {R : E' → M} {V : Set E'} {U : Set M} {w : ℝ × ℝ → M} {g : ℝ → M} {b δ a : ℝ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- The integral of `φ` over the last member of the deformation on `[b - 2, a]` is the integral
-over `w` on `[b - 1, a]` minus the integral over the straight cylinder from the loop of `w` at the
-height `b - 1` to `g`. -/
+/-- The integral of {lean}`φ` over the last member of the deformation on $`[b - 2, a]` is the
+integral over {lean}`w` on $`[b - 1, a]` minus the integral over the straight cylinder from the loop
+of {lean}`w` at the height $`b - 1` to {lean}`g`. -/
 private theorem IsTube.rectangleIntegral_tailMap (h : IsTube Φ R V U w g b δ)
     (hφ : IsSmoothForm I 1 φ) (hΦ : ContMDiff I 𝓘(ℝ, E') ∞ Φ)
     (hR : ContMDiffOn 𝓘(ℝ, E') I ∞ R V) (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w)
@@ -657,8 +670,8 @@ private theorem IsTube.rectangleIntegral_tailMap (h : IsTube Φ R V U w g b δ)
   rw [h₁, h₂]
   abel
 
-/-- Lifting a raw cap of `g` along the half-cylinder of the last member of the deformation below
-the height `a` subtracts the integral of `φ` over that member on `[b - 2, a]`. -/
+/-- Lifting a raw cap of {lean}`g` along the half-cylinder of the last member of the deformation
+below the height {lean}`a` subtracts the integral of {lean}`φ` over that member on $`[b - 2, a]`. -/
 private theorem IsTube.area_transportAlong_tailMap (h : IsTube Φ R V U w g b δ)
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) (hΦ : ContMDiff I 𝓘(ℝ, E') ∞ Φ)
     (hR : ContMDiffOn 𝓘(ℝ, E') I ∞ R V) (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w)
@@ -722,9 +735,10 @@ private theorem IsTube.area_transportAlong_tailMap (h : IsTube Φ R V U w g b δ
       (fun _ _ ↦ loopHomotopyOfRealProd_apply ..) hc₀ hc₁ D,
     hf_def, rectangleIntegral_comp_prodMap_affine (hφ.of_le (by simp)) (hW.of_le (by simp))]
 
-/-- **The integral over a window of the end.** Below the height of a tube, the integral of `φ`
-over `w` on `[b - 1, a]` is the area lost by a raw cap lifted along the half-cylinder below `a`,
-plus the integral over the straight cylinder from the loop of `w` at the height `b - 1` to `g`. -/
+/-- *The integral over a window of the end.* Below the height of a tube, the integral of {lean}`φ`
+over {lean}`w` on $`[b - 1, a]` is the area lost by a raw cap lifted along the half-cylinder below
+{lean}`a`, plus the integral over the straight cylinder from the loop of {lean}`w` at the height
+$`b - 1` to {lean}`g`. -/
 private theorem IsTube.rectangleIntegral_eq (h : IsTube Φ R V U w g b δ)
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) (hΦ : ContMDiff I 𝓘(ℝ, E') ∞ Φ)
     (hR : ContMDiffOn 𝓘(ℝ, E') I ∞ R V) (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w)
@@ -780,14 +794,15 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : RoughForm I M F 2}
 
-/-- **The area of a raw cap lifted along an asymptotic end.** Let `w` be a smooth map of the
-cylinder into a compact manifold, `1`-periodic in its second coordinate, whose loops converge in
-`C¹` to the smooth loop `g` as `s → -∞`, and let `F` be the free homotopy of loops traced by its
-half-cylinder below the height `a`, from the loop `γ₀` of `g` to the loop `γ₁` of `w` at the height
-`a` (the asymptotic loop homotopy of `z ↦ w (min z.1 a, z.2)`). If both loops have smooth based
-caps, then for a closed `C¹` two-form `φ` and a raw cap `D` of `γ₀`, the integrals of `φ` over `w`
-on `[b, a] × [0, 1]` converge as `b → -∞`, to the area of `D` minus the area of `D` lifted along
-`F`. -/
+/-- *The area of a raw cap lifted along an asymptotic end.* Let {lean}`w` be a smooth map of the
+cylinder into a compact manifold, $`1`-periodic in its second coordinate, whose loops converge in
+$`C^1` to the smooth loop {lean}`g` as $`s \to -\infty`, and let {lean}`F` be the free homotopy of
+loops traced by its half-cylinder below the height {lean}`a`, from the loop {lean}`γ₀` of {lean}`g`
+to the loop {lean}`γ₁` of {lean}`w` at the height {lean}`a` (the asymptotic loop homotopy of
+$`z \mapsto w(\min(z_1, a), z_2)`). If both loops have smooth based caps, then for a closed $`C^1`
+two-form {lean}`φ` and a raw cap {lean}`D` of {lean}`γ₀`, the integrals of {lean}`φ` over {lean}`w`
+on $`[b, a] \times [0, 1]` converge as $`b \to -\infty`, to the area of {lean}`D` minus the area of
+{lean}`D` lifted along {lean}`F`. -/
 theorem RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {w : ℝ × ℝ → M}
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w) (hwp : ∀ z : ℝ × ℝ, w (z.1, z.2 + 1) = w z)
@@ -843,11 +858,12 @@ theorem RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomo
     (hA.congr' (key.mono fun b hb ↦ hb.symm)).comp
       (tendsto_atBot_add_const_right atBot (1 : ℝ) tendsto_id)
 
-/-- **Lifting a raw cap along an asymptotic end subtracts the area of the end.** Under the
-hypotheses of
-`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy`, if
-the integrals of `φ` over `w` on `[b, a] × [0, 1]` converge to `A` as `b → -∞`, then lifting a raw
-cap of `γ₀` along the half-cylinder of `w` below the height `a` subtracts `A` from its area. -/
+/-- *Lifting a raw cap along an asymptotic end subtracts the area of the end.* Under the hypotheses
+of
+{name}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_atBot_transportAlong_asymptoticLoopHomotopy`,
+if the integrals of {lean}`φ` over {lean}`w` on $`[b, a] \times [0, 1]` converge to {lean}`A` as
+$`b \to -\infty`, then lifting a raw cap of {lean}`γ₀` along the half-cylinder of {lean}`w` below
+the height {lean}`a` subtracts {lean}`A` from its area. -/
 theorem RawCap.area_transportAlong_asymptoticLoopHomotopy
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {w : ℝ × ℝ → M}
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ w) (hwp : ∀ z : ℝ × ℝ, w (z.1, z.2 + 1) = w z)
@@ -889,10 +905,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **Lifting a cap class along an asymptotic end subtracts the area of the end.** Under the
-hypotheses of `TauCeti.Floer.RawCap.area_transportAlong_asymptoticLoopHomotopy`, lifting a cap
-class of `γ₀` along the half-cylinder of `w` below the height `a` subtracts the limit `A` of the
-integrals of `σ` over `w` on `[b, a] × [0, 1]` from its area. -/
+/-- *Lifting a cap class along an asymptotic end subtracts the area of the end.* Under the
+hypotheses of {name}`TauCeti.Floer.RawCap.area_transportAlong_asymptoticLoopHomotopy`, lifting a cap
+class of {lean}`γ₀` along the half-cylinder of {lean}`w` below the height {lean}`a` subtracts the
+limit {lean}`A` of the integrals of {lean}`σ` over {lean}`w` on $`[b, a] \times [0, 1]` from its
+area. -/
 theorem area_transportAlong_asymptoticLoopHomotopy {w : ℝ × ℝ → M}
     (hw : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) w)
     (hwp : ∀ z : ℝ × ℝ, w (z.1, z.2 + 1) = w z) {g : ℝ → M}

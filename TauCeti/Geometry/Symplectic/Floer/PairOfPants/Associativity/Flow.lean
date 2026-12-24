@@ -9,72 +9,85 @@ public import TauCeti.Analysis.Calculus.FDeriv.Equiv
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.MovingEnds.Flow
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow along the associativity path
 
-The input end `i` of the member `τ` of the associativity family
-`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` has center `c_i(τ)` and scale `a_i(τ)`
-(`TauCeti.Floer.associativityCenter f τ`, `TauCeti.Floer.associativityScale f τ`, for the
-plumbing factor `f = exp (-2πL) / 4` of the neck length `L`), and is the image of the end lift
-`z ↦ c_i(τ) + a_i(τ) φ₀(z)`; the output end is the end at `∞` of the pair of pants. The discs
-`‖w - c_i(τ)‖ < ‖a_i(τ)‖ / 2` stay pairwise disjoint and inside the disc `‖w‖ ≤ 2 exp (2π)` along
-the whole path, which is smooth
-(`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`). So the
-flow `TauCeti.ThricePuncturedSphere.configurationFlow` moving the input discs of the path from
-time `0` to time `τ`, `Φ_τ = TauCeti.Floer.associativityFlow L τ`, is a homeomorphism of `ℂ`
-(`TauCeti.Floer.configurationFlow_associativityFlow`,
-`TauCeti.Floer.associativityFlow_configurationFlow`) which
+The input end $`i` of the member $`\tau` of the associativity family
+$`\operatorname{associativityPerturbation}(H, Hout, G, G', L, \tau)` has center $`c_i(\tau)` and
+scale $`a_i(\tau)` ({forward_lean}`TauCeti.Floer.associativityCenter f τ`,
+{forward_lean}`TauCeti.Floer.associativityScale f τ`, for the plumbing factor
+$`f = \exp(-2\pi L) / 4` of the neck length $`L`), and is the image of the end lift
+$`z \mapsto c_i(\tau) + a_i(\tau) \varphi_0(z)`; the output end is the end at $`\infty` of the pair
+of pants. The discs $`\|w - c_i(\tau)\| < \|a_i(\tau)\| / 2` stay pairwise disjoint and inside the
+disc $`\|w\| \le 2 \exp (2\pi)` along the whole path, which is smooth
+({name}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`). So
+the flow {name}`TauCeti.ThricePuncturedSphere.configurationFlow` moving the input discs of the path
+from time $`0` to time $`\tau`, $`\Phi_{\tau} = \operatorname{associativityFlow}(L, \tau)`, is a
+homeomorphism of $`\mathbb{C}` ({forward}`TauCeti.Floer.configurationFlow_associativityFlow`,
+{forward}`TauCeti.Floer.associativityFlow_configurationFlow`) which
 
-* carries the part `s ≥ 1` of the input end `i` at `0` to the same part of the input end `i` at
-  `τ`, point by point in the end coordinates: `Φ_τ (c_i(0) + a_i(0) φ₀(z)) = c_i(τ) + a_i(τ) φ₀(z)`
-  (`TauCeti.Floer.associativityFlow_add_mul_cylindricalEndLift`);
-* is the identity on the part `s ≤ -2` of the output end
-  (`TauCeti.Floer.associativityFlow_of_lt_norm`), and for `τ ≤ 0`, where the configuration does not
-  move, everywhere (`TauCeti.Floer.associativityFlow_of_nonpos`); for `τ ≥ 1`, where it does not
-  move either, it is `Φ_1` (`TauCeti.Floer.associativityFlow_of_one_le`);
-* carries the plumbed sphere `ℂ ∖ {0, ψ(1), 1}` of `(x₁ x₂) x₃`, the sphere of the member `0`, onto
-  the sphere `ℂ ∖ {c_0(τ), c_1(τ), c_2(τ)}` of the member `τ`
-  (`TauCeti.Floer.associativityFlow_ne_iff`);
-* depends continuously on `τ` and the point (`TauCeti.Floer.continuous_associativityFlow`);
-* is `C¹` with positive Jacobian determinant (`TauCeti.Floer.contDiff_associativityFlow`,
-  `TauCeti.Floer.det_fderiv_associativityFlow_pos`).
+* carries the part $`s \ge 1` of the input end $`i` at $`0` to the same part of the input end $`i`
+  at $`\tau`, point by point in the end coordinates:
+  $`\Phi_{\tau} (c_i(0) + a_i(0) \varphi_0(z)) = c_i(\tau) + a_i(\tau) \varphi_0(z)`
+  ({forward}`TauCeti.Floer.associativityFlow_add_mul_cylindricalEndLift`);
+* is the identity on the part $`s \le -2` of the output end
+  ({forward}`TauCeti.Floer.associativityFlow_of_lt_norm`), and for $`\tau \le 0`, where the
+  configuration does not move, everywhere ({forward}`TauCeti.Floer.associativityFlow_of_nonpos`);
+  for $`\tau \ge 1`, where it does not move either, it is $`\Phi_1`
+  ({forward}`TauCeti.Floer.associativityFlow_of_one_le`);
+* carries the plumbed sphere $`\mathbb{C} \setminus \{0, \psi(1), 1\}` of $`(x_1 x_2) x_3`, the
+  sphere of the member $`0`, onto the sphere
+  $`\mathbb{C} \setminus \{c_0(\tau), c_1(\tau), c_2(\tau)\}` of the member $`\tau`
+  ({forward}`TauCeti.Floer.associativityFlow_ne_iff`);
+* depends continuously on $`\tau` and the point
+  ({forward}`TauCeti.Floer.continuous_associativityFlow`);
+* is $`C^1` with positive Jacobian determinant ({forward}`TauCeti.Floer.contDiff_associativityFlow`,
+  {forward}`TauCeti.Floer.det_fderiv_associativityFlow_pos`).
 
-So a map `u` of the sphere of the member `τ` with convergent loops along its ends is read as the map
-`u ∘ Φ_τ` of the plumbed sphere of `(x₁ x₂) x₃` with the same loops along its ends
-(`TauCeti.Floer.continuousOn_comp_realChart_associativityFlow`,
-`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq`,
-`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf`), and so are families of
-such maps over moving members, locally uniformly in the parameter (the `_family` forms).
+So a map $`u` of the sphere of the member $`\tau` with convergent loops along its ends is read as
+the map $`u \circ \Phi_{\tau}` of the plumbed sphere of $`(x_1 x_2) x_3` with the same loops along
+its ends ({forward}`TauCeti.Floer.continuousOn_comp_realChart_associativityFlow`,
+{forward}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq`,
+{forward}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf`), and so are families
+of such maps over moving members, locally uniformly in the parameter
+({forward}`TauCeti.Floer.continuousOn_comp_realChart_associativityFlow_family`,
+{forward}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq_family`,
+{forward}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf_family`).
 
 ## Main definitions
 
-* `TauCeti.Floer.associativityFlow`: the flow `Φ_τ` carrying the member `0` of the associativity
-  path to the member `τ`.
+* {forward}`TauCeti.Floer.associativityFlow`: the flow $`\Phi_{\tau}` carrying the member $`0` of
+  the associativity path to the member $`\tau`.
 
 ## Main results
 
-* `TauCeti.Floer.associativityFlow_add_mul_cylindricalEndLift`,
-  `TauCeti.Floer.associativityFlow_of_lt_norm`, `TauCeti.Floer.associativityFlow_ne_iff`,
-  `TauCeti.Floer.continuous_associativityFlow`: the flow carries the ends of the member `0` to
-  those of the member `τ`, and the plumbed sphere onto the sphere of the member `τ`.
-* `TauCeti.Floer.associativityFlow_of_nonpos`, `TauCeti.Floer.associativityFlow_of_one_le`: it
-  does not change where the configuration does not move.
-* `TauCeti.Floer.continuousOn_comp_realChart_associativityFlow`,
-  `TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq`,
-  `TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf`: maps of the sphere of a
-  member, read through the flow, are maps of the plumbed sphere with the same loops.
-* `TauCeti.Floer.contDiff_realChart_associativityFlow`,
-  `TauCeti.Floer.det_fderiv_realChart_associativityFlow_pos`,
-  `TauCeti.Floer.realChart_associativityFlow_injective`,
-  `TauCeti.Floer.image_realChart_associativityFlow`: in real coordinates the flow is an injective
-  `C¹` map with positive Jacobian determinant carrying the sphere of the member `0` onto that of
-  the member `τ`, so integrals over the two spheres are compared by the change of variables
-  formula.
+* {forward}`TauCeti.Floer.associativityFlow_add_mul_cylindricalEndLift`,
+  {forward}`TauCeti.Floer.associativityFlow_of_lt_norm`,
+  {forward}`TauCeti.Floer.associativityFlow_ne_iff`,
+  {forward}`TauCeti.Floer.continuous_associativityFlow`: the flow carries the ends of the member
+  $`0` to those of the member $`\tau`, and the plumbed sphere onto the sphere of the member $`\tau`.
+* {forward}`TauCeti.Floer.associativityFlow_of_nonpos`,
+  {forward}`TauCeti.Floer.associativityFlow_of_one_le`: it does not change where the configuration
+  does not move.
+* {forward}`TauCeti.Floer.continuousOn_comp_realChart_associativityFlow`,
+  {forward}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq`,
+  {forward}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf`: maps of the sphere
+  of a member, read through the flow, are maps of the plumbed sphere with the same loops.
+* {forward}`TauCeti.Floer.contDiff_realChart_associativityFlow`,
+  {forward}`TauCeti.Floer.det_fderiv_realChart_associativityFlow_pos`,
+  {forward}`TauCeti.Floer.realChart_associativityFlow_injective`,
+  {forward}`TauCeti.Floer.image_realChart_associativityFlow`: in real coordinates the flow is an
+  injective $`C^1` map with positive Jacobian determinant carrying the sphere of the member $`0`
+  onto that of the member $`\tau`, so integrals over the two spheres are compared by the change of
+  variables formula.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §1 (isotopy extension
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §1 (isotopy extension
   by compactly supported time-dependent vector fields).
 -/
 
@@ -95,16 +108,17 @@ section Flow
 
 variable {L τ : ℝ}
 
-/-- **The flow along the associativity path**: the flow
-`TauCeti.ThricePuncturedSphere.configurationFlow` moving the input discs of the associativity
-path of plumbing factor `exp (-2πL) / 4` from time `0` to time `τ`. It carries the plumbed sphere
-of `(x₁ x₂) x₃`, the sphere of the member `0`, to the sphere of the member `τ`. -/
+/-- *The flow along the associativity path*: the flow
+{name}`TauCeti.ThricePuncturedSphere.configurationFlow` moving the input discs of the associativity
+path of plumbing factor $`\exp(-2\pi L) / 4` from time $`0` to time {lean}`τ`. It carries the
+plumbed sphere of $`(x_1 x_2) x_3`, the sphere of the member $`0`, to the sphere of the member
+{lean}`τ`. -/
 def associativityFlow (L τ : ℝ) (w : ℂ) : ℂ :=
   configurationFlow (associativityCenter (Real.exp (-(2 * π * L)) / 4))
     (associativityScale (Real.exp (-(2 * π * L)) / 4)) 0 τ w
 
-/-- The flow along the associativity path is the flow moving its input discs from time `0` to
-time `τ`. -/
+/-- The flow along the associativity path is the flow moving its input discs from time $`0` to
+time {lean}`τ`. -/
 theorem associativityFlow_def (L τ : ℝ) (w : ℂ) :
     associativityFlow L τ w =
       configurationFlow (associativityCenter (Real.exp (-(2 * π * L)) / 4))
@@ -127,14 +141,14 @@ private theorem pairwise_add_le_norm_associativityCenter_sub_of_nonneg (τ : ℝ
         associativityCenter (Real.exp (-(2 * π * L)) / 4) τ j‖ :=
   (associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le hL τ).2.1
 
-/-- The input discs of the associativity path lie in the disc of radius `2 exp (2π)`. -/
+/-- The input discs of the associativity path lie in the disc of radius $`2 \exp (2\pi)`. -/
 private theorem norm_associativityCenter_add_le_of_nonneg (τ : ℝ) (i : Fin 3) :
     ‖associativityCenter (Real.exp (-(2 * π * L)) / 4) τ i‖ +
       ‖associativityScale (Real.exp (-(2 * π * L)) / 4) τ i‖ / 2 ≤ 2 * Real.exp (2 * π) :=
   (associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le hL τ).2.2 i
 
-/-- **The flow along the associativity path carries the input ends of the member `0` to those of
-the member `τ`**, point by point in the end coordinates, beyond the height `1`. -/
+/-- *The flow along the associativity path carries the input ends of the member $`0` to those of
+the member {lean}`τ`*, point by point in the end coordinates, beyond the height $`1`. -/
 theorem associativityFlow_add_mul_cylindricalEndLift (τ : ℝ) (i : Fin 3) {z : ℂ}
     (hz : 1 ≤ z.re) :
     associativityFlow L τ (associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 i +
@@ -147,15 +161,15 @@ theorem associativityFlow_add_mul_cylindricalEndLift (τ : ℝ) (i : Fin 3) {z :
     (by simpa using norm_cylindricalEndLift_sub_endCenter_le_quarter (q := zero) (by decide) hz)
     0 τ
 
-/-- **The flow along the associativity path is the identity outside the disc of radius
-`2 exp (2π)`**, in particular on the part `s ≤ -2` of the output end. -/
+/-- *The flow along the associativity path is the identity outside the disc of radius
+$`2 \exp (2\pi)`*, in particular on the part $`s \le -2` of the output end. -/
 theorem associativityFlow_of_lt_norm (τ : ℝ) {w : ℂ} (hw : 2 * Real.exp (2 * π) < ‖w‖) :
     associativityFlow L τ w = w :=
   configurationFlow_of_lt_norm (contDiff_associativityCenter _) (contDiff_associativityScale _)
     (associativityScale_ne_zero_of_nonneg hL) (norm_associativityCenter_add_le_of_nonneg hL) hw 0 τ
 
-/-- **The flow along the associativity path is inverted by the flow moving the input discs back
-from the member `τ` to the member `0`.** -/
+/-- *The flow along the associativity path is inverted by the flow moving the input discs back
+from the member {lean}`τ` to the member $`0`.* -/
 theorem configurationFlow_associativityFlow (τ : ℝ) (w : ℂ) :
     configurationFlow (associativityCenter (Real.exp (-(2 * π * L)) / 4))
       (associativityScale (Real.exp (-(2 * π * L)) / 4)) τ 0 (associativityFlow L τ w) = w :=
@@ -163,8 +177,8 @@ theorem configurationFlow_associativityFlow (τ : ℝ) (w : ℂ) :
     (contDiff_associativityScale _) (associativityScale_ne_zero_of_nonneg hL)
     (norm_associativityCenter_add_le_of_nonneg hL) 0 τ w
 
-/-- **The flow moving the input discs back from the member `τ` to the member `0` is inverted by
-the flow along the associativity path.** -/
+/-- *The flow moving the input discs back from the member {lean}`τ` to the member $`0` is inverted
+by the flow along the associativity path.* -/
 theorem associativityFlow_configurationFlow (τ : ℝ) (w : ℂ) :
     associativityFlow L τ (configurationFlow (associativityCenter (Real.exp (-(2 * π * L)) / 4))
       (associativityScale (Real.exp (-(2 * π * L)) / 4)) τ 0 w) = w :=
@@ -172,9 +186,9 @@ theorem associativityFlow_configurationFlow (τ : ℝ) (w : ℂ) :
     (contDiff_associativityScale _) (associativityScale_ne_zero_of_nonneg hL)
     (norm_associativityCenter_add_le_of_nonneg hL) τ 0 w
 
-/-- **The flow along the associativity path carries the sphere of the member `0` onto the sphere
-of the member `τ`**: a point is off the centers at `τ` after the flow exactly when it is off the
-centers at `0`. -/
+/-- *The flow along the associativity path carries the sphere of the member $`0` onto the sphere of
+the member {lean}`τ`*: a point is off the centers at {lean}`τ` after the flow exactly when it is off
+the centers at $`0`. -/
 theorem associativityFlow_ne_iff (τ : ℝ) (w : ℂ) :
     (∀ i, associativityFlow L τ w ≠ associativityCenter (Real.exp (-(2 * π * L)) / 4) τ i) ↔
       ∀ i, w ≠ associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 i :=
@@ -182,15 +196,15 @@ theorem associativityFlow_ne_iff (τ : ℝ) (w : ℂ) :
     (associativityScale_ne_zero_of_nonneg hL) (norm_associativityCenter_add_le_of_nonneg hL)
     (pairwise_add_le_norm_associativityCenter_sub_of_nonneg hL) 0 τ w
 
-/-- **The flow along the associativity path is jointly continuous** in the member and the point. -/
+/-- *The flow along the associativity path is jointly continuous* in the member and the point. -/
 theorem continuous_associativityFlow :
     Continuous fun p : ℝ × ℂ ↦ associativityFlow L p.1 p.2 :=
   (continuous_configurationFlow (contDiff_associativityCenter _) (contDiff_associativityScale _)
     (associativityScale_ne_zero_of_nonneg hL) (norm_associativityCenter_add_le_of_nonneg hL)).comp
     ((continuous_const.prodMk continuous_fst).prodMk continuous_snd)
 
-/-- **The flow along the associativity path is the identity at the members `τ ≤ 0`**, where the
-configuration is that of the plumbed sphere of `(x₁ x₂) x₃` throughout. -/
+/-- *The flow along the associativity path is the identity at the members $`\tau \le 0`*, where the
+configuration is that of the plumbed sphere of $`(x_1 x_2) x_3` throughout. -/
 theorem associativityFlow_of_nonpos (hτ : τ ≤ 0) (w : ℂ) : associativityFlow L τ w = w :=
   configurationFlow_eq_self_of_forall_mem_uIcc (contDiff_associativityCenter _)
     (contDiff_associativityScale _) (associativityScale_ne_zero_of_nonneg hL)
@@ -201,8 +215,8 @@ theorem associativityFlow_of_nonpos (hτ : τ ≤ 0) (w : ℂ) : associativityFl
       rw [uIcc_of_ge hτ] at hσ
       rw [associativityScale_of_nonpos hσ.2, associativityScale_of_nonpos le_rfl]) w
 
-/-- **The flow along the associativity path does not change at the members `τ ≥ 1`**, where the
-configuration is that of the plumbed sphere of `x₁ (x₂ x₃)` throughout. -/
+/-- *The flow along the associativity path does not change at the members $`\tau \ge 1`*, where the
+configuration is that of the plumbed sphere of $`x_1 (x_2 x_3)` throughout. -/
 theorem associativityFlow_of_one_le (hτ : 1 ≤ τ) (w : ℂ) :
     associativityFlow L τ w = associativityFlow L 1 w := by
   rw [associativityFlow_def, associativityFlow_def,
@@ -217,14 +231,14 @@ theorem associativityFlow_of_one_le (hτ : 1 ≤ τ) (w : ℂ) :
   · rw [uIcc_of_le hτ] at hσ
     rw [associativityScale_of_one_le hσ.1, associativityScale_of_one_le le_rfl]
 
-/-- **The flow along the associativity path is `C¹`** in the point. -/
+/-- *The flow along the associativity path is $`C^1`* in the point. -/
 theorem contDiff_associativityFlow (τ : ℝ) : ContDiff ℝ 1 (associativityFlow L τ) := by
   rw [funext (associativityFlow_def L τ)]
   exact contDiff_configurationFlow (contDiff_associativityCenter _)
     (contDiff_associativityScale _) (associativityScale_ne_zero_of_nonneg hL)
     (norm_associativityCenter_add_le_of_nonneg hL) 0 τ
 
-/-- **The flow along the associativity path preserves orientation**: its Jacobian determinant is
+/-- *The flow along the associativity path preserves orientation*: its Jacobian determinant is
 positive at every point. -/
 theorem det_fderiv_associativityFlow_pos (τ : ℝ) (w : ℂ) :
     0 < (fderiv ℝ (associativityFlow L τ) w).det := by
@@ -235,14 +249,14 @@ theorem det_fderiv_associativityFlow_pos (τ : ℝ) (w : ℂ) :
 
 end Flow
 
-/-! ### The ends of the member `0` as ends of the plumbed sphere -/
+/-! ### The ends of the member $`0` as ends of the plumbed sphere -/
 
 section Ends
 
 variable {L τ : ℝ}
 
-/-- The plumbed sphere of `(x₁ x₂) x₃` is the sphere of the member `0` of the associativity path:
-its punctures `0`, `ψ(1)`, `1` are the centers at `0`. -/
+/-- The plumbed sphere of $`(x_1 x_2) x_3` is the sphere of the member $`0` of the associativity
+path: its punctures $`0`, $`\psi(1)`, $`1` are the centers at $`0`. -/
 private theorem plumbed_iff_forall_ne_associativityCenter (w : ℂ) :
     ((w ≠ 0 ∧ w ≠ 1) ∧ w ≠ zero.plumbingMap L 1) ↔
       ∀ i, w ≠ associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 i := by
@@ -251,9 +265,9 @@ private theorem plumbed_iff_forall_ne_associativityCenter (w : ℂ) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, endCenter_zero, endCenter_one]
   tauto
 
-/-- At the member `0`, the input end lifts of the associativity path are those of the plumbed
-sphere of `(x₁ x₂) x₃`: the inputs `0` and `1` of the inserted pair of pants read through the
-plumbing map `ψ`, and the input `1` of the receiving one. -/
+/-- At the member $`0`, the input end lifts of the associativity path are those of the plumbed
+sphere of $`(x_1 x_2) x_3`: the inputs $`0` and $`1` of the inserted pair of pants read through the
+plumbing map $`\psi`, and the input $`1` of the receiving one. -/
 private theorem plumbingMap_cylindricalEndLift_zero (z : ℂ) :
     zero.plumbingMap L (zero.cylindricalEndLift z) =
       associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 0 +
@@ -281,9 +295,10 @@ private theorem cylindricalEndLift_one_eq (z : ℂ) :
     Matrix.tail_cons, Matrix.head_cons]
   ring
 
-/-- **Reading an input end of the plumbed sphere through the flow.** If a chart `e` of an end of
-the plumbed sphere is the end lift of the input `i` of the member `0`, then beyond the height `1`
-the flow to the member `τ` reads it as the end lift of the input `i` of the member `τ`. -/
+/-- *Reading an input end of the plumbed sphere through the flow.* If a chart {lean}`e` of an end of
+the plumbed sphere is the end lift of the input {lean}`i` of the member $`0`, then beyond the height
+$`1` the flow to the member {lean}`τ` reads it as the end lift of the input {lean}`i` of the member
+{lean}`τ`. -/
 private theorem realChart_associativityFlow_of_eq (hL : 0 ≤ L) (i : Fin 3) {e : ℝ × ℝ → ℝ × ℝ}
     (he : ∀ z, Complex.equivRealProdCLM.symm (e z) =
       associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 i +
@@ -296,8 +311,8 @@ private theorem realChart_associativityFlow_of_eq (hL : 0 ≤ L) (i : Fin 3) {e 
   rw [realChart_apply, he, associativityFlow_add_mul_cylindricalEndLift hL τ i (by simpa using hz),
     realChart_apply]
 
-/-- The chart of the input `0` of the inserted pair of pants of the plumbed sphere is the end lift
-of the input `0` of the member `0`. -/
+/-- The chart of the input $`0` of the inserted pair of pants of the plumbed sphere is the end lift
+of the input $`0` of the member $`0`. -/
 theorem equivRealProdCLM_symm_realChart_plumbingMap_endChart_zero_eq_associativityCenter_add_mul
     (z : ℝ × ℝ) :
     Complex.equivRealProdCLM.symm (realChart (zero.plumbingMap L) (endChart zero z)) =
@@ -307,8 +322,8 @@ theorem equivRealProdCLM_symm_realChart_plumbingMap_endChart_zero_eq_associativi
   rw [equivRealProdCLM_symm_realChart, endChart_eq_realChart, equivRealProdCLM_symm_realChart,
     plumbingMap_cylindricalEndLift_zero]
 
-/-- The chart of the input `1` of the inserted pair of pants of the plumbed sphere is the end lift
-of the input `1` of the member `0`. -/
+/-- The chart of the input $`1` of the inserted pair of pants of the plumbed sphere is the end lift
+of the input $`1` of the member $`0`. -/
 theorem equivRealProdCLM_symm_realChart_plumbingMap_endChart_one_eq_associativityCenter_add_mul
     (z : ℝ × ℝ) :
     Complex.equivRealProdCLM.symm (realChart (zero.plumbingMap L) (endChart one z)) =
@@ -318,8 +333,8 @@ theorem equivRealProdCLM_symm_realChart_plumbingMap_endChart_one_eq_associativit
   rw [equivRealProdCLM_symm_realChart, endChart_eq_realChart, equivRealProdCLM_symm_realChart,
     plumbingMap_cylindricalEndLift_one]
 
-/-- The chart of the input `1` of the receiving pair of pants of the plumbed sphere is the end lift
-of the input `2` of the member `0`. -/
+/-- The chart of the input $`1` of the receiving pair of pants of the plumbed sphere is the end lift
+of the input $`2` of the member $`0`. -/
 theorem equivRealProdCLM_symm_endChart_one_eq_associativityCenter_add_mul (z : ℝ × ℝ) :
     Complex.equivRealProdCLM.symm (endChart one z) =
       associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 2 +
@@ -327,7 +342,7 @@ theorem equivRealProdCLM_symm_endChart_one_eq_associativityCenter_add_mul (z : �
           zero.cylindricalEndLift (Complex.equivRealProdCLM.symm z) := by
   rw [endChart_eq_realChart, equivRealProdCLM_symm_realChart, cylindricalEndLift_one_eq]
 
-/-- **The output end of the plumbed sphere is fixed by the flow** below the height `-2`. -/
+/-- *The output end of the plumbed sphere is fixed by the flow* below the height $`-2`. -/
 private theorem realChart_associativityFlow_endChart_inf (hL : 0 ≤ L) {z : ℝ × ℝ}
     (hz : z.1 ≤ -2) : realChart (associativityFlow L τ) (endChart inf z) = endChart inf z := by
   rw [realChart_apply, endChart_apply, ContinuousLinearEquiv.symm_apply_apply,
@@ -352,7 +367,7 @@ private theorem continuous_realChart_associativityFlow (hL : 0 ≤ L) :
   exact Complex.equivRealProdCLM.continuous.comp ((continuous_associativityFlow hL).comp
     (continuous_fst.prodMk (Complex.equivRealProdCLM.symm.continuous.comp continuous_snd)))
 
-/-- A point of the plumbed sphere is carried by the flow onto the sphere of the member `τ`. -/
+/-- A point of the plumbed sphere is carried by the flow onto the sphere of the member {lean}`τ`. -/
 private theorem forall_symm_realChart_associativityFlow_ne (hL : 0 ≤ L) {z : ℝ × ℝ}
     (hz : (Complex.equivRealProdCLM.symm z ≠ 0 ∧ Complex.equivRealProdCLM.symm z ≠ 1) ∧
       Complex.equivRealProdCLM.symm z ≠ zero.plumbingMap L 1) (τ : ℝ) (i : Fin 3) :
@@ -361,8 +376,8 @@ private theorem forall_symm_realChart_associativityFlow_ne (hL : 0 ≤ L) {z : �
   rw [equivRealProdCLM_symm_realChart]
   exact (associativityFlow_ne_iff hL τ _).2 ((plumbed_iff_forall_ne_associativityCenter _).1 hz) i
 
-/-- **A map of the sphere of the member `τ`, read through the flow, is continuous on the plumbed
-sphere.** -/
+/-- *A map of the sphere of the member {lean}`τ`, read through the flow, is continuous on the
+plumbed sphere.* -/
 theorem continuousOn_comp_realChart_associativityFlow (hL : 0 ≤ L)
     (hu : ContinuousOn u {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠
       associativityCenter (Real.exp (-(2 * π * L)) / 4) τ i}) :
@@ -373,10 +388,11 @@ theorem continuousOn_comp_realChart_associativityFlow (hL : 0 ≤ L)
       (continuous_const.prodMk continuous_id)).continuousOn
     fun _ hz ↦ forall_symm_realChart_associativityFlow_ne hL hz τ
 
-/-- **The loops of a map of the sphere of the member `τ` along an input end, read through the flow
-on the plumbed sphere.** If the chart `e` of an end of the plumbed sphere is the end lift of the
-input `i` of the member `0`, then the loops of `u ∘ Φ_τ` along it converge to the limit of the
-loops of `u` along the input end `i` of the member `τ`. -/
+/-- *The loops of a map of the sphere of the member {lean}`τ` along an input end, read through the
+flow on the plumbed sphere.* If the chart {lean}`e` of an end of the plumbed sphere is the end lift
+of the input {lean}`i` of the member $`0`, then the loops of $`u \circ \Phi_{\tau}` along it
+converge to the limit of the loops of {lean}`u` along the input end {lean}`i` of the member
+{lean}`τ`. -/
 theorem tendsto_comp_realChart_associativityFlow_of_eq (hL : 0 ≤ L) (i : Fin 3)
     {e : ℝ × ℝ → ℝ × ℝ} (he : ∀ z, Complex.equivRealProdCLM.symm (e z) =
       associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 i +
@@ -390,16 +406,16 @@ theorem tendsto_comp_realChart_associativityFlow_of_eq (hL : 0 ≤ L) (i : Fin 3
   h.congr' <| ((eventually_ge_atTop 1).prod_inl (𝓝 t)).mono fun z hz ↦ by
     simp only [Function.comp_apply, realChart_associativityFlow_of_eq hL i he hz]
 
-/-- **The loops of a map along the output end, read through the flow on the plumbed sphere**, are
-the loops of the map: the flow is the identity on the part `s ≤ -2` of the output end. -/
+/-- *The loops of a map along the output end, read through the flow on the plumbed sphere*, are
+the loops of the map: the flow is the identity on the part $`s \le -2` of the output end. -/
 theorem tendsto_comp_realChart_associativityFlow_endChart_inf (hL : 0 ≤ L) {t : ℝ} {x : X}
     (h : Tendsto (u ∘ endChart inf) (atBot ×ˢ 𝓝 t) (𝓝 x)) :
     Tendsto (u ∘ realChart (associativityFlow L τ) ∘ endChart inf) (atBot ×ˢ 𝓝 t) (𝓝 x) :=
   h.congr' <| ((eventually_le_atBot (-2)).prod_inl (𝓝 t)).mono fun z hz ↦ by
     simp only [Function.comp_apply, realChart_associativityFlow_endChart_inf hL hz]
 
-/-- **Continuous families of maps of the spheres of moving members, read through the flow on the
-plumbed sphere**, are continuous families. -/
+/-- *Continuous families of maps of the spheres of moving members, read through the flow on the
+plumbed sphere*, are continuous families. -/
 theorem continuousOn_comp_realChart_associativityFlow_family {Λ : Type*} [TopologicalSpace Λ]
     (hL : 0 ≤ L) {u : Λ → ℝ × ℝ → X} {τ : Λ → ℝ} (hτ : Continuous τ)
     (hU : ContinuousOn (fun z : Λ × ℝ × ℝ ↦ u z.1 z.2) {z : Λ × ℝ × ℝ | ∀ i,
@@ -413,7 +429,7 @@ theorem continuousOn_comp_realChart_associativityFlow_family {Λ : Type*} [Topol
       ((hτ.comp continuous_fst).prodMk continuous_snd))).continuousOn
     fun z hz ↦ forall_symm_realChart_associativityFlow_ne hL hz.2 (τ z.1)
 
-/-- The family form of `TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq`, locally
+/-- The family form of {name}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_of_eq`, locally
 uniformly in the parameter. -/
 theorem tendsto_comp_realChart_associativityFlow_of_eq_family {Λ : Type*} [TopologicalSpace Λ]
     (hL : 0 ≤ L) (i : Fin 3) {e : ℝ × ℝ → ℝ × ℝ}
@@ -431,7 +447,8 @@ theorem tendsto_comp_realChart_associativityFlow_of_eq_family {Λ : Type*} [Topo
   h.congr' <| (((eventually_ge_atTop 1).prod_inl (𝓝 t)).prod_inr (𝓝 μ)).mono fun z hz ↦ by
     simp only [realChart_associativityFlow_of_eq hL i he hz]
 
-/-- The family form of `TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf`. -/
+/-- The family form of {name}`TauCeti.Floer.tendsto_comp_realChart_associativityFlow_endChart_inf`.
+-/
 theorem tendsto_comp_realChart_associativityFlow_endChart_inf_family {Λ : Type*}
     [TopologicalSpace Λ] (hL : 0 ≤ L) {u : Λ → ℝ × ℝ → X} {τ : Λ → ℝ} {μ : Λ} {t : ℝ} {x : X}
     (h : Tendsto (fun z : Λ × ℝ × ℝ ↦ u z.1 (endChart inf z.2)) (𝓝 μ ×ˢ (atBot ×ˢ 𝓝 t))
@@ -450,13 +467,13 @@ section RealChart
 variable {L : ℝ} (hL : 0 ≤ L)
 include hL
 
-/-- **The flow along the associativity path is `C¹` in real coordinates.** -/
+/-- *The flow along the associativity path is $`C^1` in real coordinates.* -/
 theorem contDiff_realChart_associativityFlow (τ : ℝ) :
     ContDiff ℝ 1 (realChart (associativityFlow L τ)) :=
   contDiff_iff_contDiffAt.2 fun _ ↦
     TauCeti.Complex.contDiffAt_realChart_of_real (contDiff_associativityFlow hL τ).contDiffAt
 
-/-- **The flow along the associativity path preserves orientation in real coordinates**: its
+/-- *The flow along the associativity path preserves orientation in real coordinates*: its
 Jacobian determinant is positive at every point. -/
 theorem det_fderiv_realChart_associativityFlow_pos (τ : ℝ) (z : ℝ × ℝ) :
     0 < (fderiv ℝ (realChart (associativityFlow L τ)) z).det := by
@@ -471,8 +488,8 @@ theorem realChart_associativityFlow_injective (τ : ℝ) :
   TauCeti.Complex.realChart_injective
     (Function.LeftInverse.injective (configurationFlow_associativityFlow hL τ))
 
-/-- **The flow along the associativity path carries the sphere of the member `0` onto the sphere
-of the member `τ`**, in real coordinates. -/
+/-- *The flow along the associativity path carries the sphere of the member $`0` onto the sphere
+of the member {lean}`τ`*, in real coordinates. -/
 theorem image_realChart_associativityFlow (τ : ℝ) :
     realChart (associativityFlow L τ) '' {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠
         associativityCenter (Real.exp (-(2 * π * L)) / 4) 0 i} =

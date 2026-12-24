@@ -9,75 +9,81 @@ public import TauCeti.Geometry.Symplectic.Floer.CylinderAction
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path.Convergence
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.JointConvergence
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a Floer cylinder in an exact symplectic manifold
 
-Let `ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold `M`, such as the
-symplectic form of a Liouville domain, of its completion or of a cotangent bundle, and let
-`H : ℝ → M → ℝ` be a `C¹` time-dependent Hamiltonian. The action of an arbitrary loop `γ` is
+Let $`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold $`M`,
+such as the symplectic form of a Liouville domain, of its completion or of a cotangent bundle, and
+let $`H : \mathbb{R} \to M \to \mathbb{R}` be a $`C^1` time-dependent Hamiltonian. The action of an
+arbitrary loop $`\gamma` is
 
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt`,
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt`,
 
-with no cap and no reference loop, so it is defined on every component of the free loop space.
-A Floer cylinder is a map `u : ℝ × ℝ → M`, `1`-periodic in `t`, solving
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with the convention `ι_{X_H} ω = dH`, for almost complex
-structures tamed by `ω`. Over a rectangle `[a, b] × [0, 1]` its energy is the drop
-`A_H(u(a, ·)) - A_H(u(b, ·))` of the action
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`). This
-file passes to the whole cylinder.
+with no cap and no reference loop, so it is defined on every component of the free loop space. A
+Floer cylinder is a map $`u : \mathbb{R} \times \mathbb{R} \to M`, $`1`-periodic in $`t`, solving
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` with the convention $`\iota_{X_H} \omega = dH`,
+for almost complex structures tamed by $`\omega`. Over a rectangle $`[a, b] \times [0, 1]` its
+energy is the drop $`A_H(u(a, \cdot)) - A_H(u(b, \cdot))` of the action
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`).
+This file passes to the whole cylinder.
 
-* For a continuation cylinder, solving `∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` for a `C¹` family
-  `G_z`, `z = (s, t)`, the perturbation `K = G_z dt` has curvature `∂_s G`. If `∂_s G` is
-  integrable along `u` over the strip and the actions `A_{G(s, ·)}(u(s, ·))` tend to `A₁` as
-  `s → -∞` and to `A₂` as `s → ∞`, the energy of `u` over the strip `ℝ × [0, 1]` is `A₁ - A₂`
-  minus the integral of `∂_s G` along `u`
-  (`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq`), and
-  `A₂` is at most `A₁` minus that integral
-  (`SmoothTwoForm.IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq`).
-* For a Floer cylinder, with `G_z = H_t`, the curvature vanishes. If the actions of the loops
-  `u(s, ·)` tend to `A₁` as `s → -∞` and to `A₂` as `s → ∞`, the energy of `u` over the strip
-  `ℝ × [0, 1]` is `A₁ - A₂`
-  (`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq`).
-  The energy is a Lebesgue integral of the nonnegative energy density, so its finiteness is part
-  of the conclusion, not a hypothesis. Moreover `A₂ ≤ A₁`
-  (`SmoothTwoForm.IsNondegenerate.le_of_tendsto_of_mextDeriv_eq`).
-* If the loops `u(s, ·)` converge in `C¹` to loops `x₀` as `s → -∞` and `x₁` as `s → ∞`, in the
-  sense that their points and `t`-velocities converge in the tangent bundle jointly in `(s, t)`,
-  then these limits are the actions of `x₀` and `x₁`
-  (`TauCeti.tendsto_neg_pathIntegral_sub_integral`). This is the **energy identity**
-  `E(u) = A_H(x₀) - A_H(x₁)` of a Floer cylinder from `x₀` to `x₁`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`),
+* For a continuation cylinder, solving $`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` for a
+  $`C^1` family $`G_z`, $`z = (s, t)`, the perturbation $`K = G_z dt` has curvature $`\partial_s G`.
+  If $`\partial_s G` is integrable along $`u` over the strip and the actions
+  $`A_{G(s, \cdot)}(u(s, \cdot))` tend to $`A_1` as $`s \to -\infty` and to $`A_2` as
+  $`s \to \infty`, the energy of $`u` over the strip $`\mathbb{R} \times [0, 1]` is $`A_1 - A_2`
+  minus the integral of $`\partial_s G` along $`u`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq`),
+  and $`A_2` is at most $`A_1` minus that integral
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq)}`SmoothTwoForm.IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq`).
+* For a Floer cylinder, with $`G_z = H_t`, the curvature vanishes. If the actions of the loops
+  $`u(s, \cdot)` tend to $`A_1` as $`s \to -\infty` and to $`A_2` as $`s \to \infty`, the energy of
+  $`u` over the strip $`\mathbb{R} \times [0, 1]` is $`A_1 - A_2`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq`).
+  The energy is a Lebesgue integral of the nonnegative energy density, so its finiteness is part of
+  the conclusion, not a hypothesis. Moreover $`A_2 \le A_1`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.le_of_tendsto_of_mextDeriv_eq)}`SmoothTwoForm.IsNondegenerate.le_of_tendsto_of_mextDeriv_eq`).
+* If the loops $`u(s, \cdot)` converge in $`C^1` to loops $`x_0` as $`s \to -\infty` and $`x_1` as
+  $`s \to \infty`, in the sense that their points and $`t`-velocities converge in the tangent bundle
+  jointly in $`(s, t)`, then these limits are the actions of $`x_0` and $`x_1`
+  ({forward}`TauCeti.tendsto_neg_pathIntegral_sub_integral`). This is the *energy identity*
+  $`E(u) = A_H(x_0) - A_H(x_1)` of a Floer cylinder from $`x_0` to $`x_1`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`),
   and the action of the output orbit is at most that of the input orbit
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_of_mextDeriv_eq`), the
-  monotonicity behind the action filtration of the Floer complex.
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_of_mextDeriv_eq`),
+  the monotonicity behind the action filtration of the Floer complex.
 
-For a weakly exact form the cap area replaces `-∫_γ α`, and its convergence along loops converging
-to a loop that is not constant needs a cylinder joining nearby loops; that case is not treated
-here.
+For a weakly exact form the cap area replaces $`-\int_{\gamma} \alpha`, and its convergence along
+loops converging to a loop that is not constant needs a cylinder joining nearby loops; that case is
+not treated here.
 
 ## Main results
 
-* `TauCeti.tendsto_neg_pathIntegral_sub_integral`: the actions of loops converging in `C¹`
-  converge to the action of the limit loop.
-* `IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq`: the
-  energy of a continuation cylinder is the difference of the limits of the actions of its loops,
+* {forward}`TauCeti.tendsto_neg_pathIntegral_sub_integral`: the actions of loops converging in
+  $`C^1` converge to the action of the limit loop.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq)}`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq`:
+  the energy of a continuation cylinder is the difference of the limits of the actions of its loops,
   minus the integral of the curvature.
-* `SmoothTwoForm.IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq`: the limit of the actions of
-  the loops of a continuation cylinder at `s = ∞` is at most that at `s = -∞` minus the integral
-  of the curvature.
-* `SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq)}`SmoothTwoForm.IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq`:
+  the limit of the actions of the loops of a continuation cylinder at $`s = \infty` is at most that
+  at $`s = -\infty` minus the integral of the curvature.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq`:
   the energy of a Floer cylinder is the difference of the limits of the actions of its loops.
-* `SmoothTwoForm.IsNondegenerate.le_of_tendsto_of_mextDeriv_eq`: the limit of the actions of the
-  loops of a Floer cylinder at `s = ∞` is at most that at `s = -∞`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.le_of_tendsto_of_mextDeriv_eq)}`SmoothTwoForm.IsNondegenerate.le_of_tendsto_of_mextDeriv_eq`:
+  the limit of the actions of the loops of a Floer cylinder at $`s = \infty` is at most that at
+  $`s = -\infty`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`:
   the energy of a Floer cylinder is the difference of the actions of its asymptotic loops.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_of_mextDeriv_eq`: the
-  action of the asymptotic loop at `s = ∞` is at most that at `s = -∞`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_of_mextDeriv_eq`:
+  the action of the asymptotic loop at $`s = \infty` is at most that at $`s = -\infty`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), §1.4 (the energy identity for Floer cylinders).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2 and Proposition 3.22.
@@ -96,13 +102,14 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold I 1 M]
   {α : RoughForm I M ℝ 1} {H : ℝ → M → ℝ} {u : ℝ × ℝ → M}
 
-/-- **The actions of loops converging in `C¹`.** Let `α` be a continuous `1`-form, `H` a continuous
-time-dependent Hamiltonian and `u` a map whose loops `u(s, ·)` are eventually `C¹` along `l`. If
-these loops converge in `C¹` to a loop `x` as `s` tends along `l`, in the sense that, for every
-`t₀ ∈ [0, 1]`, the point `u(s, t)` with the velocity `∂_t u(s, t)` tends to `x(t₀)` with the
-velocity `x'(t₀)` in the tangent bundle as `s` tends along `l` and `t` tends to `t₀` within
-`[0, 1]`, then the actions
-`-∫_{u(s, ·)} α - ∫₀¹ H(t, u(s, t)) dt` tend to `-∫_x α - ∫₀¹ H(t, x(t)) dt`. -/
+/-- *The actions of loops converging in $`C^1`.* Let {lean}`α` be a continuous $`1`-form, {lean}`H`
+a continuous time-dependent Hamiltonian and {lean}`u` a map whose loops $`u(s, \cdot)` are
+eventually $`C^1` along {lean}`l`. If these loops converge in $`C^1` to a loop {lean}`x` as $`s`
+tends along {lean}`l`, in the sense that, for every $`t_0 \in [0, 1]`, the point $`u(s, t)` with the
+velocity $`\partial_t u(s, t)` tends to $`x(t_0)` with the velocity $`x'(t_0)` in the tangent bundle
+as $`s` tends along {lean}`l` and $`t` tends to $`t_0` within $`[0, 1]`, then the actions
+$`-\int_{u(s, \cdot)} \alpha - \int_0^1 H(t, u(s, t))\, dt` tend to
+$`-\int_x \alpha - \int_0^1 H(t, x(t))\, dt`. -/
 theorem tendsto_neg_pathIntegral_sub_integral (hα : IsSmoothForm I 0 α)
     (hH : Continuous (uncurry H)) {l : Filter ℝ} [l.IsCountablyGenerated]
     (hu : ∀ᶠ s in l, ContMDiff 𝓘(ℝ, ℝ) I 1 fun t ↦ u (s, t)) {x : ℝ → M}
@@ -131,8 +138,8 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   {G : ℝ × ℝ → M → ℝ} {u : ℝ × ℝ → M}
 
 /-- The action estimate over a rectangle: along a continuation cylinder, the action of the loop at
-`s = b` for `G(b, ·)` is at most that of the loop at `s = a` for `G(a, ·)` minus the integral of
-`∂_s G`, since the energy is nonnegative. -/
+$`s = b` for $`G(b, \cdot)` is at most that of the loop at $`s = a` for $`G(a, \cdot)` minus the
+integral of $`\partial_s G`, since the energy is nonnegative. -/
 private theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_Icc
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -150,13 +157,15 @@ private theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_sub_integral_Ic
     fun z hz ↦ hω.floerEnergyDensity_zero_left_nonneg (hJ z hz) (hfloer z hz)
   linarith
 
-/-- **The energy of a continuation cylinder for an exact form, from the limits of the actions.**
-Let `ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold, `G_z` a `C¹`
-family of Hamiltonians, and `u` a `C²` map, `1`-periodic in its second coordinate, solving the
-Floer equation `∂_s u + J_z (∂_t u - X_{G_z}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures
-`J z` tamed by `ω`. Suppose that `∂_s G` is integrable along `u` over the strip and that the actions
-`A_{G(s, ·)}(u(s, ·)) = -∫_{u(s, ·)} α - ∫₀¹ G(s, t, u(s, t)) dt` tend to `A₁` as `s → -∞` and to
-`A₂` as `s → ∞`. Then the energy of `u` is `A₁ - A₂` minus the integral of `∂_s G` along `u`. -/
+/-- *The energy of a continuation cylinder for an exact form, from the limits of the actions.* Let
+$`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold, $`G_z` a
+$`C^1` family of Hamiltonians, and {lean}`u` a $`C^2` map, $`1`-periodic in its second coordinate,
+solving the Floer equation $`\partial_s u + J_z (\partial_t u - X_{G_z}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]` for almost complex structures $`J(z)` tamed by {lean}`ω`. Suppose that
+$`\partial_s G` is integrable along {lean}`u` over the strip and that the actions
+$`A_{G(s, \cdot)}(u(s, \cdot)) = -\int_{u(s, \cdot)} \alpha - \int_0^1 G(s, t, u(s, t))\, dt` tend
+to {lean}`A₁` as $`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`. Then the energy of {lean}`u`
+is $`A_1 - A_2` minus the integral of $`\partial_s G` along {lean}`u`. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -201,11 +210,12 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_
   congr 1
   ring
 
-/-- **The action estimate along a continuation cylinder for an exact form, from the limits of the
-actions.** Under the hypotheses of
-`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq`,
-if the actions `A_{G(s, ·)}(u(s, ·))` tend to `A₁` as `s → -∞` and to `A₂` as `s → ∞`, then `A₂` is
-at most `A₁` minus the integral of `∂_s G` along `u`. -/
+/-- *The action estimate along a continuation cylinder for an exact form, from the limits of the
+actions.* Under the hypotheses of
+{name}`IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_sub_integral_of_mextDeriv_eq`, if
+the actions $`A_{G(s, \cdot)}(u(s, \cdot))` tend to {lean}`A₁` as $`s \to -\infty` and to {lean}`A₂`
+as $`s \to \infty`, then {lean}`A₂` is at most {lean}`A₁` minus the integral of $`\partial_s G`
+along {lean}`u`. -/
 theorem IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hG : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry G)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -234,12 +244,14 @@ theorem IsNondegenerate.le_sub_of_tendsto_of_mextDeriv_eq
   simpa using hω.neg_pathIntegral_sub_integral_le_sub_integral_Icc hα hG hu hper
     (neg_le_self n.cast_nonneg) J (fun z hz ↦ hJ z (hsub hz)) fun z hz ↦ hfloer z (hsub hz)
 
-/-- **The energy of a Floer cylinder for an exact form, from the limits of the actions.** Let
-`ω = dα` be a nondegenerate exact two-form on a finite-dimensional manifold, `H` a `C¹`
-time-dependent Hamiltonian, and `u` a `C²` map, `1`-periodic in its second coordinate, solving the
-Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures
-`J z` tamed by `ω`. If the actions `A_H(u(s, ·)) = -∫_{u(s, ·)} α - ∫₀¹ H(t, u(s, t)) dt` tend to
-`A₁` as `s → -∞` and to `A₂` as `s → ∞`, then the energy of `u` is `A₁ - A₂`. -/
+/-- *The energy of a Floer cylinder for an exact form, from the limits of the actions.* Let
+$`\omega = d\alpha` be a nondegenerate exact two-form on a finite-dimensional manifold, {lean}`H` a
+$`C^1` time-dependent Hamiltonian, and {lean}`u` a $`C^2` map, $`1`-periodic in its second
+coordinate, solving the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on
+$`\mathbb{R} \times [0, 1]` for almost complex structures $`J(z)` tamed by {lean}`ω`. If the actions
+$`A_H(u(s, \cdot)) = -\int_{u(s, \cdot)} \alpha - \int_0^1 H(t, u(s, t))\, dt` tend to {lean}`A₁` as
+$`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`, then the energy of {lean}`u` is $`A_1 - A_2`.
+-/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -263,17 +275,18 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_
     (by simp [fderiv_cylindrical_apply_stdComplexLineReal]) hbot htop
   simpa [fderiv_cylindrical_apply_stdComplexLineReal] using h
 
-/-- **The energy identity of a Floer cylinder for an exact form.** Let `ω = dα` be a nondegenerate
-exact two-form on a finite-dimensional manifold, `H` a `C¹` time-dependent Hamiltonian, and `u` a
-`C²` map, `1`-periodic in its second coordinate, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `ℝ × [0, 1]` for almost complex structures `J z` tamed by
-`ω`. Suppose that the loops `u(s, ·)` converge in `C¹` to loops `x₀` as `s → -∞` and `x₁` as
-`s → ∞`: for every `t₀ ∈ [0, 1]`, the point `u(s, t)` with the velocity `∂_t u(s, t)` tends to
-`x₀(t₀)` with the velocity `x₀'(t₀)` in the tangent bundle as `s → -∞` and `t → t₀` within
-`[0, 1]`, and likewise at `∞`. Then the energy of `u` is the drop of the action
-`A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt`:
+/-- *The energy identity of a Floer cylinder for an exact form.* Let $`\omega = d\alpha` be a
+nondegenerate exact two-form on a finite-dimensional manifold, {lean}`H` a $`C^1` time-dependent
+Hamiltonian, and {lean}`u` a $`C^2` map, $`1`-periodic in its second coordinate, solving the Floer
+equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`\mathbb{R} \times [0, 1]` for
+almost complex structures $`J(z)` tamed by {lean}`ω`. Suppose that the loops $`u(s, \cdot)` converge
+in $`C^1` to loops {lean}`x₀` as $`s \to -\infty` and {lean}`x₁` as $`s \to \infty`: for every
+$`t_0 \in [0, 1]`, the point $`u(s, t)` with the velocity $`\partial_t u(s, t)` tends to $`x_0(t_0)`
+with the velocity $`x_0'(t_0)` in the tangent bundle as $`s \to -\infty` and $`t \to t_0` within
+$`[0, 1]`, and likewise at $`\infty`. Then the energy of {lean}`u` is the drop of the action
+$`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt`:
 
-`E(u) = A_H(x₀) - A_H(x₁)`. -/
+$`E(u) = A_H(x_0) - A_H(x_1)`. -/
 theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -302,11 +315,11 @@ theorem IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq
     (tendsto_neg_pathIntegral_sub_integral (α.isSmoothForm.of_le (by simp)) hH.continuous
       (.of_forall hloop) hlim₁)
 
-/-- **The action decreases along a Floer cylinder for an exact form, from the limits of the
-actions.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq`,
-if the actions `A_H(u(s, ·)) = -∫_{u(s, ·)} α - ∫₀¹ H(t, u(s, t)) dt` tend to `A₁` as `s → -∞` and
-to `A₂` as `s → ∞`, then `A₂ ≤ A₁`. -/
+/-- *The action decreases along a Floer cylinder for an exact form, from the limits of the actions.*
+Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_of_tendsto_of_mextDeriv_eq`,
+if the actions $`A_H(u(s, \cdot)) = -\int_{u(s, \cdot)} \alpha - \int_0^1 H(t, u(s, t))\, dt` tend
+to {lean}`A₁` as $`s \to -\infty` and to {lean}`A₂` as $`s \to \infty`, then $`A_2 \le A_1`. -/
 theorem IsNondegenerate.le_of_tendsto_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
@@ -328,10 +341,11 @@ theorem IsNondegenerate.le_of_tendsto_of_mextDeriv_eq
     htop
   simpa [fderiv_cylindrical_apply_stdComplexLineReal] using h
 
-/-- **The action decreases along a Floer cylinder for an exact form.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`, the
-action `A_H(γ) = -∫_γ α - ∫₀¹ H(t, γ(t)) dt` of the asymptotic loop `x₁` at `s = ∞` is at most that
-of the asymptotic loop `x₀` at `s = -∞`. -/
+/-- *The action decreases along a Floer cylinder for an exact form.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`,
+the action $`A_H(\gamma) = -\int_\gamma \alpha - \int_0^1 H(t, \gamma(t))\, dt` of the asymptotic
+loop {lean}`x₁` at $`s = \infty` is at most that of the asymptotic loop {lean}`x₀` at
+$`s = -\infty`. -/
 theorem IsNondegenerate.neg_pathIntegral_sub_integral_le_of_mextDeriv_eq
     (hω : ω.IsNondegenerate) (hα : mextDeriv α.val = ω.val)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)

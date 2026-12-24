@@ -7,78 +7,84 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.FourHoledSphere.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Cap.PantsGlue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing caps of periodic orbits along seamed four-holed spheres
 
 The associativity of the pair-of-pants product is proved with a one-parameter family of
-four-punctured spheres with three input orbits `x₁`, `x₂`, `x₃` and an output orbit `x₀`, whose two
-ends are the two broken configurations `(x₁ x₂) x₃` and `x₁ (x₂ x₃)`. The coefficient of such a
-sphere is indexed by its class relative to caps of its four orbits, and the class of a broken
-configuration is the sum of the classes of its two pairs of pants. This file constructs the
-gluing of caps of the inputs along a four-holed sphere for actual orbits, which in general have
-four different base points, and proves that sewing a seamed pair of pants into an input of another
-gives a seamed four-holed sphere, along which the classes add.
+four-punctured spheres with three input orbits $`x_1`, $`x_2`, $`x_3` and an output orbit $`x_0`,
+whose two ends are the two broken configurations $`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)`. The
+coefficient of such a sphere is indexed by its class relative to caps of its four orbits, and the
+class of a broken configuration is the sum of the classes of its two pairs of pants. This file
+constructs the gluing of caps of the inputs along a four-holed sphere for actual orbits, which in
+general have four different base points, and proves that sewing a seamed pair of pants into an input
+of another gives a seamed four-holed sphere, along which the classes add.
 
-**Seamed four-holed spheres.** Cut along three seams `s₁`, `s₂`, `s₃` running from the base points
-of the inputs to the base point of the output, a four-holed sphere is a homotopy of loops at the
-base point `x₀ 0` of the output, from the loop of `x₀` to the concatenation of the input loops
-conjugated along their seams. Its homotopy class is a morphism
+*Seamed four-holed spheres.* Cut along three seams $`s_1`, $`s_2`, $`s_3` running from the base
+points of the inputs to the base point of the output, a four-holed sphere is a homotopy of loops at
+the base point $`x_0 0` of the output, from the loop of $`x_0` to the concatenation of the input
+loops conjugated along their seams. Its homotopy class is a morphism
 
-`W : x₀ ⟶ (s₁.conjLoop x₁ ⬝ s₂.conjLoop x₂) ⬝ s₃.conjLoop x₃`
+$`W : x_0 \longrightarrow (\operatorname{conjLoop}(s_1, x_1) \cdot \operatorname{conjLoop}(s_2, x_2)) \cdot \operatorname{conjLoop}(s_3, x_3)`
 
-in the fundamental groupoid of the loop space `Ω M (x₀ 0)`. Caps of the inputs are transported
-along the seams (`TauCeti.Floer.SphericalCapClass.transport`) and glued side by side on top of `W`
-(`TauCeti.Floer.SphericalCapClass.glue₃`). This is `TauCeti.Floer.OrbitCapClass.glue₃ s₁ s₂ s₃ W`,
-equivariant in each input (`TauCeti.Floer.OrbitCapClass.glue₃_vadd_left` and its variants), so that
-the class `q₀ -ᵥ glue₃ s₁ s₂ s₃ W q₁ q₂ q₃` of the four-holed sphere changes by the recapping
-classes when the caps change.
+in the fundamental groupoid of the loop space $`\Omega M (x_0 0)`. Caps of the inputs are
+transported along the seams ({name}`TauCeti.Floer.SphericalCapClass.transport`) and glued side by
+side on top of $`W` ({name}`TauCeti.Floer.SphericalCapClass.glue₃`). This is
+{forward_lean}`TauCeti.Floer.OrbitCapClass.glue₃ s₁ s₂ s₃ W`, equivariant in each input
+({forward}`TauCeti.Floer.OrbitCapClass.glue₃_vadd_left` and its variants), so that the class
+$`q_0 -_v \operatorname{glue}_3(s_1, s_2, s_3, W, q_1, q_2, q_3)` of the four-holed sphere changes
+by the recapping classes when the caps change.
 
-**Sewing.** Let `P'` be a seamed pair of pants with inputs `x₁`, `x₂`, seams `p₁`, `p₂` and output
-an orbit `x`, and let `P` be a seamed pair of pants whose first input is `x`, with seam `p` there.
-Gluing caps along `P'` and then along `P` is gluing along a seamed four-holed sphere
-(`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_left`): its seams are `p₁ ⬝ p`,
-`p₂ ⬝ p` and the seam of `P` at its second input, and its homotopy of loops is `P` followed, on the
-first input, by `P'` moved along `p` (`Path.pantsConjHom`). On the cap classes of the loops, this
-is transport along the seam `p` of the cap glued along `P'`
-(`TauCeti.Floer.SphericalCapClass.transport_pantsGlue_transport`), together with the first sewing
-law of a four-holed sphere for loops at one base point
-(`TauCeti.Floer.SphericalCapClass.glue₃_eq_pantsGlue_pantsGlue_left`). Sewing into the second input
-is the same after the associator of the loop space
-(`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_right`). In both cases the class of the
-four-holed sphere is the class of the outer pair of pants plus the class of the inner one, for any
-cap class at the intermediate orbit
-(`TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_left`,
-`TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_right`).
+*Sewing.* Let $`P'` be a seamed pair of pants with inputs $`x_1`, $`x_2`, seams $`p_1`, $`p_2` and
+output an orbit $`x`, and let $`P` be a seamed pair of pants whose first input is $`x`, with seam
+$`p` there. Gluing caps along $`P'` and then along $`P` is gluing along a seamed four-holed sphere
+({forward}`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_left`): its seams are
+$`p_1 \cdot p`, $`p_2 \cdot p` and the seam of $`P` at its second input, and its homotopy of loops
+is $`P` followed, on the first input, by $`P'` moved along $`p` ({name}`Path.pantsConjHom`). On the
+cap classes of the loops, this is transport along the seam $`p` of the cap glued along $`P'`
+({name}`TauCeti.Floer.SphericalCapClass.transport_pantsGlue_transport`), together with the first
+sewing law of a four-holed sphere for loops at one base point
+({name}`TauCeti.Floer.SphericalCapClass.glue₃_eq_pantsGlue_pantsGlue_left`). Sewing into the second
+input is the same after the associator of the loop space
+({forward}`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_right`). In both cases the class
+of the four-holed sphere is the class of the outer pair of pants plus the class of the inner one,
+for any cap class at the intermediate orbit
+({forward}`TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_left`,
+{forward}`TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_right`).
 
-So when the two broken configurations at the ends of the associativity family are decompositions
-of one seamed four-holed sphere `W`, their classes have the same sum, the class of `W`: this is the
-geometric identification of glued caps that `TauCeti.Floer.productClass_add_eq_add_iff` asks for,
-at actual capped orbits. These are statements about homotopy classes of loops; no Floer equation,
-moduli space or count is involved.
+So when the two broken configurations at the ends of the associativity family are decompositions of
+one seamed four-holed sphere $`W`, their classes have the same sum, the class of $`W`: this is the
+geometric identification of glued caps that {name}`TauCeti.Floer.productClass_add_eq_add_iff` asks
+for, at actual capped orbits. These are statements about homotopy classes of loops; no Floer
+equation, moduli space or count is involved.
 
 ## Main definitions
 
-* `TauCeti.Floer.OrbitCapClass.glue₃`: gluing caps of the inputs along a seamed four-holed sphere.
+* {forward}`TauCeti.Floer.OrbitCapClass.glue₃`: gluing caps of the inputs along a seamed four-holed
+  sphere.
 
 ## Main results
 
-* `TauCeti.Floer.OrbitCapClass.glue₃_vadd_left`, `TauCeti.Floer.OrbitCapClass.glue₃_vadd_middle`,
-  `TauCeti.Floer.OrbitCapClass.glue₃_vadd_right`: gluing along a seamed four-holed sphere is
-  equivariant in each input.
-* `TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_left`,
-  `TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_right`: a seamed pair of pants sewn
-  into an input of another is a seamed four-holed sphere.
-* `TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_left`,
-  `TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_right`: the classes of
-  the two pairs of pants add to the class of the four-holed sphere.
+* {forward}`TauCeti.Floer.OrbitCapClass.glue₃_vadd_left`,
+  {forward}`TauCeti.Floer.OrbitCapClass.glue₃_vadd_middle`,
+  {forward}`TauCeti.Floer.OrbitCapClass.glue₃_vadd_right`: gluing along a seamed four-holed sphere
+  is equivariant in each input.
+* {forward}`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_left`,
+  {forward}`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_right`: a seamed pair of pants
+  sewn into an input of another is a seamed four-holed sphere.
+* {forward}`TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_left`,
+  {forward}`TauCeti.Floer.OrbitCapClass.vsub_glue₃_eq_productClass_add_productClass_right`: the
+  classes of the two pairs of pants add to the class of the four-holed sphere.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes of pairs of pants relative to caps and the associativity of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
 -/
@@ -115,12 +121,13 @@ variable (s₁ : Path (x₁.val 0) (x₀.val 0)) (s₂ : Path (x₂.val 0) (x₀
     ⟨((s₁.conjLoop (orbitLoop x₁)).trans (s₂.conjLoop (orbitLoop x₂))).trans
       (s₃.conjLoop (orbitLoop x₃))⟩)
 
-/-- **Gluing caps of orbits along a seamed four-holed sphere.** For seams `s₁`, `s₂` and `s₃` from
-the base points of the input orbits `x₁`, `x₂` and `x₃` to the base point of the output orbit `x₀`,
-and a four-holed sphere `W`, a homotopy class of homotopies of loops at `x₀ 0` from the loop of
-`x₀` to the concatenation of the input loops conjugated along the seams, the cap class of `x₀`
-obtained by transporting cap classes `q₁`, `q₂` and `q₃` of the inputs along the seams and gluing
-them side by side on top of `W`. -/
+/-- *Gluing caps of orbits along a seamed four-holed sphere.* For seams {lean}`s₁`, {lean}`s₂` and
+{lean}`s₃` from the base points of the input orbits {lean}`x₁`, {lean}`x₂` and {lean}`x₃` to the
+base point of the output orbit {lean}`x₀`, and a four-holed sphere {lean}`W`, a homotopy class of
+homotopies of loops at $`x_0 0` from the loop of {lean}`x₀` to the concatenation of the input loops
+conjugated along the seams, the cap class of {lean}`x₀` obtained by transporting cap classes
+{lean}`q₁`, {lean}`q₂` and {lean}`q₃` of the inputs along the seams and gluing them side by side on
+top of {lean}`W`. -/
 def glue₃ (q₁ : OrbitCapClass ω c x₁) (q₂ : OrbitCapClass ω c x₂) (q₃ : OrbitCapClass ω c x₃) :
     OrbitCapClass ω c x₀ :=
   toSphericalCapClass.symm <| SphericalCapClass.glue₃ W
@@ -129,7 +136,7 @@ def glue₃ (q₁ : OrbitCapClass ω c x₁) (q₂ : OrbitCapClass ω c x₂) (q
     (SphericalCapClass.transport s₃ (toSphericalCapClass q₃))
 
 /-- The glued cap class is computed on the cap classes of the loops by transport along the seams
-and `TauCeti.Floer.SphericalCapClass.glue₃`. -/
+and {name}`TauCeti.Floer.SphericalCapClass.glue₃`. -/
 @[simp]
 theorem toSphericalCapClass_glue₃ (q₁ : OrbitCapClass ω c x₁) (q₂ : OrbitCapClass ω c x₂)
     (q₃ : OrbitCapClass ω c x₃) :
@@ -141,23 +148,23 @@ theorem toSphericalCapClass_glue₃ (q₁ : OrbitCapClass ω c x₁) (q₂ : Orb
 
 variable [PathConnectedSpace M]
 
-/-- **Gluing along a seamed four-holed sphere is equivariant in the first input**: gluing a class
-`B` of the period group to the disc of the first input cap glues `B` to the disc of the glued
-cap. -/
+/-- *Gluing along a seamed four-holed sphere is equivariant in the first input*: gluing a class
+{lean}`B` of the period group to the disc of the first input cap glues {lean}`B` to the disc of the
+glued cap. -/
 @[simp]
 theorem glue₃_vadd_left (B : SphericalPeriodGroup ω c) (q₁ : OrbitCapClass ω c x₁)
     (q₂ : OrbitCapClass ω c x₂) (q₃ : OrbitCapClass ω c x₃) :
     glue₃ s₁ s₂ s₃ W (B +ᵥ q₁) q₂ q₃ = B +ᵥ glue₃ s₁ s₂ s₃ W q₁ q₂ q₃ :=
   toSphericalCapClass.injective (by simp)
 
-/-- **Gluing along a seamed four-holed sphere is equivariant in the second input.** -/
+/-- *Gluing along a seamed four-holed sphere is equivariant in the second input.* -/
 @[simp]
 theorem glue₃_vadd_middle (B : SphericalPeriodGroup ω c) (q₁ : OrbitCapClass ω c x₁)
     (q₂ : OrbitCapClass ω c x₂) (q₃ : OrbitCapClass ω c x₃) :
     glue₃ s₁ s₂ s₃ W q₁ (B +ᵥ q₂) q₃ = B +ᵥ glue₃ s₁ s₂ s₃ W q₁ q₂ q₃ :=
   toSphericalCapClass.injective (by simp)
 
-/-- **Gluing along a seamed four-holed sphere is equivariant in the third input.** -/
+/-- *Gluing along a seamed four-holed sphere is equivariant in the third input.* -/
 @[simp]
 theorem glue₃_vadd_right (B : SphericalPeriodGroup ω c) (q₁ : OrbitCapClass ω c x₁)
     (q₂ : OrbitCapClass ω c x₂) (q₃ : OrbitCapClass ω c x₃) :
@@ -191,12 +198,13 @@ end FourHoledSphere
 
 section Sewing
 
-/-- **A seamed pair of pants sewn into the first input of another is a seamed four-holed
-sphere.** Let `P'` be a seamed pair of pants with inputs `x₁`, `x₂`, seams `p₁`, `p₂` and output
-`x`, and `P` a seamed pair of pants with inputs `x`, `x₃`, seams `p`, `p₃` and output `x₀`. If the
-four-holed sphere `W` with seams `p₁ ⬝ p`, `p₂ ⬝ p` and `p₃` is `P` followed by `P'` moved along `p`
-on the first input, then gluing cap classes along `W` is gluing them along `P'` and then along
-`P`. -/
+/-- *A seamed pair of pants sewn into the first input of another is a seamed four-holed sphere.* Let
+{lean}`P'` be a seamed pair of pants with inputs {lean}`x₁`, {lean}`x₂`, seams {lean}`p₁`,
+{lean}`p₂` and output {lean}`x`, and {lean}`P` a seamed pair of pants with inputs {lean}`x`,
+{lean}`x₃`, seams {lean}`p`, {lean}`p₃` and output {lean}`x₀`. If the four-holed sphere {lean}`W`
+with seams $`p_1 \cdot p`, $`p_2 \cdot p` and {lean}`p₃` is {lean}`P` followed by {lean}`P'` moved
+along {lean}`p` on the first input, then gluing cap classes along {lean}`W` is gluing them along
+{lean}`P'` and then along {lean}`P`. -/
 theorem glue₃_eq_pantsGlue_pantsGlue_left (p : Path (x.val 0) (x₀.val 0))
     (p₃ : Path (x₃.val 0) (x₀.val 0))
     (P : (⟨orbitLoop x₀⟩ : FundamentalGroupoid (Ω M (x₀.val 0))) ⟶
@@ -219,12 +227,13 @@ theorem glue₃_eq_pantsGlue_pantsGlue_left (p : Path (x.val 0) (x₀.val 0))
   -- find the sewing law and it is applied as a term
   exact SphericalCapClass.glue₃_eq_pantsGlue_pantsGlue_left _ _ _ hW _ _ _
 
-/-- **A seamed pair of pants sewn into the second input of another is a seamed four-holed
-sphere.** Let `P'` be a seamed pair of pants with inputs `x₂`, `x₃`, seams `p₂`, `p₃` and output
-`x`, and `P` a seamed pair of pants with inputs `x₁`, `x`, seams `p₁`, `p` and output `x₀`. If the
-four-holed sphere `W` with seams `p₁`, `p₂ ⬝ p` and `p₃ ⬝ p` is `P` followed by `P'` moved along `p`
-on the second input and by the associator of the loop space, then gluing cap classes along `W` is
-gluing them along `P'` and then along `P`. -/
+/-- *A seamed pair of pants sewn into the second input of another is a seamed four-holed sphere.*
+Let {lean}`P'` be a seamed pair of pants with inputs {lean}`x₂`, {lean}`x₃`, seams {lean}`p₂`,
+{lean}`p₃` and output {lean}`x`, and {lean}`P` a seamed pair of pants with inputs {lean}`x₁`,
+{lean}`x`, seams {lean}`p₁`, {lean}`p` and output {lean}`x₀`. If the four-holed sphere {lean}`W`
+with seams {lean}`p₁`, $`p_2 \cdot p` and $`p_3 \cdot p` is {lean}`P` followed by {lean}`P'` moved
+along {lean}`p` on the second input and by the associator of the loop space, then gluing cap classes
+along {lean}`W` is gluing them along {lean}`P'` and then along {lean}`P`. -/
 theorem glue₃_eq_pantsGlue_pantsGlue_right (p₁ : Path (x₁.val 0) (x₀.val 0))
     (p : Path (x.val 0) (x₀.val 0))
     (P : (⟨orbitLoop x₀⟩ : FundamentalGroupoid (Ω M (x₀.val 0))) ⟶
@@ -247,11 +256,12 @@ theorem glue₃_eq_pantsGlue_pantsGlue_right (p₁ : Path (x₁.val 0) (x₀.val
 
 variable [PathConnectedSpace M]
 
-/-- **Classes add when a seamed pair of pants is sewn into the first input.** If the seamed
-four-holed sphere `W` is the pair of pants `P` with `P'` sewn into its first input, as in
-`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_left`, its class relative to caps `q₁`,
-`q₂`, `q₃` of the inputs and `q₀` of the output is the class of the outer pair of pants `P` plus
-the class of the inner one `P'`, for any cap class `q` of the intermediate orbit `x`. -/
+/-- *Classes add when a seamed pair of pants is sewn into the first input.* If the seamed four-holed
+sphere {lean}`W` is the pair of pants {lean}`P` with {lean}`P'` sewn into its first input, as in
+{name}`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_left`, its class relative to caps
+{lean}`q₁`, {lean}`q₂`, {lean}`q₃` of the inputs and {lean}`q₀` of the output is the class of the
+outer pair of pants {lean}`P` plus the class of the inner one {lean}`P'`, for any cap class
+{lean}`q` of the intermediate orbit {lean}`x`. -/
 theorem vsub_glue₃_eq_productClass_add_productClass_left (p : Path (x.val 0) (x₀.val 0))
     (p₃ : Path (x₃.val 0) (x₀.val 0))
     (P : (⟨orbitLoop x₀⟩ : FundamentalGroupoid (Ω M (x₀.val 0))) ⟶
@@ -271,11 +281,12 @@ theorem vsub_glue₃_eq_productClass_add_productClass_left (p : Path (x.val 0) (
     (pantsGlue_vadd_left p p₃ P), productClass_def,
     glue₃_eq_pantsGlue_pantsGlue_left p p₃ P p₁ p₂ P' W hW]
 
-/-- **Classes add when a seamed pair of pants is sewn into the second input.** If the seamed
-four-holed sphere `W` is the pair of pants `P` with `P'` sewn into its second input, as in
-`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_right`, its class relative to caps `q₁`,
-`q₂`, `q₃` of the inputs and `q₀` of the output is the class of the outer pair of pants `P` plus
-the class of the inner one `P'`, for any cap class `q` of the intermediate orbit `x`. -/
+/-- *Classes add when a seamed pair of pants is sewn into the second input.* If the seamed
+four-holed sphere {lean}`W` is the pair of pants {lean}`P` with {lean}`P'` sewn into its second
+input, as in {name}`TauCeti.Floer.OrbitCapClass.glue₃_eq_pantsGlue_pantsGlue_right`, its class
+relative to caps {lean}`q₁`, {lean}`q₂`, {lean}`q₃` of the inputs and {lean}`q₀` of the output is
+the class of the outer pair of pants {lean}`P` plus the class of the inner one {lean}`P'`, for any
+cap class {lean}`q` of the intermediate orbit {lean}`x`. -/
 theorem vsub_glue₃_eq_productClass_add_productClass_right (p₁ : Path (x₁.val 0) (x₀.val 0))
     (p : Path (x.val 0) (x₀.val 0))
     (P : (⟨orbitLoop x₀⟩ : FundamentalGroupoid (Ω M (x₀.val 0))) ⟶

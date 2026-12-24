@@ -8,48 +8,52 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Capping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Core perturbations of the capping families
 
-The unit of the pair-of-pants product is proved with the *capping families*: the negative plane
-with Hamiltonian `H_q` is plumbed into the input end `q ≠ ∞` of the pair of pants `S = ℂ ∖ {0, 1}`
-with Hamiltonians `H`, along a neck of length `L`, giving the datum
-`K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L`. Making the moduli spaces of
-these families regular calls for perturbing `K_L` by Hamiltonian one-forms `δ = δ_s ds + δ_t dt`
-supported in the core of `S`, where `K_L` vanishes for `L ≥ 2`
-(`TauCeti.Floer.plumbedPerturbation_eq_zero_of_forall_le`), as for the pair of pants itself
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore`). This file shows that such
-perturbations keep the properties of `K_L` on which the energy estimates of the family rest.
+The unit of the pair-of-pants product is proved with the _capping families_: the negative plane with
+Hamiltonian $`H_q` is plumbed into the input end $`q \ne \infty` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H`, along a neck of length $`L`, giving the
+datum `K_L = TauCeti.Floer.plumbedPerturbation (Pi.single ∞ H_q) H q L`. Making the moduli spaces of
+these families regular calls for perturbing $`K_L` by Hamiltonian one-forms
+$`\delta = \delta_s ds + \delta_t dt` supported in the core of $`S`, where $`K_L` vanishes for
+$`L \ge 2` ({name}`TauCeti.Floer.plumbedPerturbation_eq_zero_of_forall_le`), as for the pair of
+pants itself ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CompactCore`). This
+file shows that such perturbations keep the properties of $`K_L` on which the energy estimates of
+the family rest.
 
-* **The ends are untouched.** If `δ` vanishes off a set on which the longitudinal coordinate of the
-  end `r` is at most `1`, then beyond the height `L` of that end `K_L + δ` is still
-  `(update H q 0)_r(t) dt`
-  (`TauCeti.Floer.plumbedPerturbation_single_inf_add_eq_smul_endAngularForm`), and `K_L + δ` is
-  `C^n` on `S × M` when the Hamiltonians and `δ` are
-  (`TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_inf_add`).
-* **The curvature splits.** Since `K_L` vanishes near the support of `δ`, the curvature of the
+* *The ends are untouched.* If $`\delta` vanishes off a set on which the longitudinal coordinate of
+  the end $`r` is at most $`1`, then beyond the height $`L` of that end $`K_L + \delta` is still
+  $`(\operatorname{update}(H, q, 0))_r(t)\, dt`
+  ({forward}`TauCeti.Floer.plumbedPerturbation_single_inf_add_eq_smul_endAngularForm`), and
+  $`K_L + \delta` is $`C^n` on $`S \times M` when the Hamiltonians and $`\delta` are
+  ({forward}`TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_inf_add`).
+* *The curvature splits.* Since $`K_L` vanishes near the support of $`\delta`, the curvature of the
   sum is the sum of the curvatures, with no Poisson-bracket cross term
-  (`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add`, for every plumbed datum). So it
-  is integrable over `S` along every map continuous on `S`, for a `C¹` perturbation of compact
-  support
-  (`SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_plumbedPerturbation_`
-  `single_inf_add`), and its integrated absolute value is at most that of `K_L`, bounded by
-  `B_q + B₀ + B₁ + B_∞` when `|H_r| ≤ B_r` whatever the neck length `L > 4`, plus that of `δ`
-  (`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le`). So
-  when that of `δ` is at most `C`, the integral of the curvature over every region is at least
-  `-(B_q + B₀ + B₁ + B_∞ + C)` (`SmoothTwoForm.neg_add_sum_add_le_setIntegral_`
-  `hamiltonianCurvature_plumbedPerturbation_single_inf_add`).
-  For a jointly `C¹` family `δ_p` with a common compact support, over a compact parameter set,
-  `SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`
-  bounds the second term uniformly in the parameter, so the allowance is uniform over the family
-  and the neck length.
+  ({name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add)}`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add`,
+  for every plumbed datum). So it is integrable over $`S` along every map continuous on $`S`, for a
+  $`C^1` perturbation of compact support
+  (`SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_plumbedPerturbation_` ), and its
+  integrated absolute value is at most that of $`K_L`, bounded by $`B_q + B_0 + B_1 + B_{\infty}`
+  when $`|H_r| \le B_r` whatever the neck length $`L > 4`, plus that of $`\delta`
+  ({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le`).
+  So when that of $`\delta` is at most $`C`, the integral of the curvature over every region is at
+  least $`-(B_q + B_0 + B_1 + B_{\infty} + C)` (`SmoothTwoForm.neg_add_sum_add_le_setIntegral_` ).
+  For a jointly $`C^1` family $`\delta_p` with a common compact support, over a compact parameter
+  set,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact)}`SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_le_of_isCompact`
+  bounds the second term uniformly in the parameter, so the allowance is uniform over the family and
+  the neck length.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, for
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, for
   localized Hamiltonian variations and curvature in the inhomogeneous equation.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants.
 -/
 
@@ -63,10 +67,11 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **A core perturbation leaves the ends of the capping datum untouched.** For `L > 2`, if
-`δ = δ_s ds + δ_t dt` vanishes off a set `D` on which the signed longitudinal coordinate of the end
-`r` is at most `1`, then beyond the height `L` of the end `r` the perturbed capping datum
-`K_L + δ` is still `(update H q 0)_r(t) dt`. -/
+/-- *A core perturbation leaves the ends of the capping datum untouched.* For $`L > 2`, if
+$`\delta = \delta_s ds + \delta_t dt` vanishes off a set {lean}`D` on which the signed longitudinal
+coordinate of the end {lean}`r` is at most $`1`, then beyond the height {lean}`L` of the end
+{lean}`r` the perturbed capping datum $`K_L + \delta` is still
+$`(\operatorname{update}(H, q, 0))_r(t)\, dt`. -/
 theorem plumbedPerturbation_single_inf_add_eq_smul_endAngularForm (hq : q ≠ inf) (hL : 2 < L)
     {δs δt : ℝ × ℝ → M → ℝ} {D : Set (ℝ × ℝ)} {r : Puncture}
     (hcore : ∀ z ∈ D, (positiveEndCoord r z).1 ≤ 1)
@@ -83,10 +88,10 @@ theorem plumbedPerturbation_single_inf_add_eq_smul_endAngularForm (hq : q ≠ in
   simp only [congrFun (hs _ hwD) x, congrFun (ht _ hwD) x, Pi.zero_apply, zero_smul, add_zero,
     plumbedPerturbation_single_inf_eq_smul_endAngularForm hq hL r hw x]
 
-/-- **A core-perturbed capping datum is smooth.** For a neck length `L > 4`, period-one
-Hamiltonians which are `C^n` on `ℝ × M` and a perturbation `δ = δ_s ds + δ_t dt` whose components
-are `C^n` on `(ℝ × ℝ) × M`, the perturbed capping datum `K_L + δ`, as a one-form on `ℂ`, is `C^n` on
-`S × M`. -/
+/-- *A core-perturbed capping datum is smooth.* For a neck length $`L > 4`, period-one Hamiltonians
+which are $`C^n` on $`\mathbb{R} \times M` and a perturbation $`\delta = \delta_s ds + \delta_t dt`
+whose components are $`C^n` on $`(\mathbb{R} \times \mathbb{R}) \times M`, the perturbed capping
+datum $`K_L + \delta`, as a one-form on $`\mathbb{C}`, is $`C^n` on $`S \times M`. -/
 theorem contMDiffAt_plumbedPerturbation_single_inf_add {E G : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M]
     [ChartedSpace G M] {n : ℕ∞} (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
@@ -116,12 +121,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ} {q : Puncture} {L : ℝ}
   {δs δt : ℝ × ℝ → M → ℝ} {D U : Set (ℝ × ℝ)}
 
-/-- **The curvature allowance of a core-perturbed capping datum.** Plumb the negative plane with
-Hamiltonian `H_q` into the input end `q` of the pair of pants with period-one `C¹` Hamiltonians `H`,
-`|H_r| ≤ B_r`, along a neck of length `L > 4`, and add a perturbation `δ` whose components vanish
-off a closed set `D` contained in an open set `U` on which the signed longitudinal coordinate of
-every end is at most `1`. Then along every map `u`, the integral of `|R_(K_L + δ)(u)|` is at most
-`B_q + B₀ + B₁ + B_∞` plus the integral of `|R_δ(u)|`. -/
+/-- *The curvature allowance of a core-perturbed capping datum.* Plumb the negative plane with
+Hamiltonian $`H_q` into the input end {lean}`q` of the pair of pants with period-one $`C^1`
+Hamiltonians {lean}`H`, $`|H_r| \le B_r`, along a neck of length $`L > 4`, and add a perturbation
+$`\delta` whose components vanish off a closed set {lean}`D` contained in an open set {lean}`U` on
+which the signed longitudinal coordinate of every end is at most $`1`. Then along every map
+{lean}`u`, the integral of $`|R_{K_L + \delta}(u)|` is at most $`B_q + B_0 + B_1 + B_{\infty}` plus
+the integral of $`|R_{\delta}(u)|`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
@@ -146,11 +152,12 @@ theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_
     (ω.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_le hq hH hHs hL hB u)
     le_rfl
 
-/-- **The integrated curvature of a core-perturbed capping datum is bounded below.** Under the
+/-- *The integrated curvature of a core-perturbed capping datum is bounded below.* Under the
 hypotheses of
-`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le`, if the
-integral of `|R_δ(u)|` is at most `C ≥ 0`, then over every region `Ω` the integral of the curvature
-of `K_L + δ` along `u` is at least `-(B_q + B₀ + B₁ + B_∞ + C)`. -/
+{name}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_single_inf_add_le`, if
+the integral of $`|R_{\delta}(u)|` is at most $`C \ge 0`, then over every region {lean}`Ω` the
+integral of the curvature of $`K_L + \delta` along {lean}`u` is at least
+$`-(B_q + B_0 + B_1 + B_{\infty} + C)`. -/
 theorem neg_add_sum_add_le_setIntegral_hamiltonianCurvature_plumbedPerturbation_single_inf_add
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r)))
@@ -174,11 +181,12 @@ theorem neg_add_sum_add_le_setIntegral_hamiltonianCurvature_plumbedPerturbation_
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The curvature of a core-perturbed capping datum is integrable.** For a finite-dimensional
-manifold target with a nondegenerate two-form, a neck length `L > 4`, period-one `C¹` Hamiltonians
-and a `C¹` perturbation `δ` whose components vanish off a compact set `D` contained in an open set
-`U` on which the signed longitudinal coordinate of every end is at most `1`, the curvature of
-`K_L + δ` along every map continuous on `S` is integrable over `S`. -/
+/-- *The curvature of a core-perturbed capping datum is integrable.* For a finite-dimensional
+manifold target with a nondegenerate two-form, a neck length $`L > 4`, period-one $`C^1`
+Hamiltonians and a $`C^1` perturbation $`\delta` whose components vanish off a compact set {lean}`D`
+contained in an open set {lean}`U` on which the signed longitudinal coordinate of every end is at
+most $`1`, the curvature of $`K_L + \delta` along every map continuous on $`S` is integrable over
+$`S`. -/
 theorem IsNondegenerate.integrableOn_hamiltonianCurvature_plumbedPerturbation_single_inf_add
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H r))) (hL : 4 < L)

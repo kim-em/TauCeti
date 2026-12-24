@@ -16,96 +16,106 @@ import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Instances.AddCircle.PeriodicExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic orbits at the ends of finite-energy Floer half-cylinders in a manifold
 
-Let `ω` be a nondegenerate two-form on a manifold `M`, such as a symplectic manifold,
-`H : ℝ → M → ℝ` a `C¹` Hamiltonian, `1`-periodic in time, and `u` a `C¹` solution of the Floer
-equation
+Let $`\omega` be a nondegenerate two-form on a manifold $`M`, such as a symplectic manifold,
+$`H : \mathbb{R} \to M \to \mathbb{R}` a $`C^1` Hamiltonian, $`1`-periodic in time, and $`u` a
+$`C^1` solution of the Floer equation
 
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0`
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`
 
-on the half-cylinder `s > a`, with `1`-periodic loops `t ↦ u(s, t)` in a compact set `K ⊆ M`, for
-the cylindrical perturbation `K = H_t dt` and almost complex structures `J z` on the tangent
-spaces `T_{u z} M`. This file shows that if `u` has finite energy, there are `s_n → ∞` such that
-the loops `t ↦ u(s_n, t)` converge uniformly to a `1`-periodic orbit `x` of the Hamiltonian vector
-field in `K`, along which the `L²` norms of the defects `∂_t u - X_{H_t}(u)` tend to `0`
-(`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_isCompact`, in the
-namespace `TauCeti.SmoothTwoForm`). On a compact manifold `K` can be the whole manifold
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer`).
+on the half-cylinder $`s > a`, with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact set
+$`K \subseteq M`, for the cylindrical perturbation $`K = H_t dt` and almost complex structures
+$`J z` on the tangent spaces $`T_{u z} M`. This file shows that if $`u` has finite energy, there are
+$`s_n \to \infty` such that the loops $`t \mapsto u(s_n, t)` converge uniformly to a $`1`-periodic
+orbit $`x` of the Hamiltonian vector field in $`K`, along which the $`L^2` norms of the defects
+$`\partial_t u - X_{H_t}(u)` tend to $`0`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_isCompact)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_isCompact`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). On a compact manifold $`K` can be the whole
+manifold
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer`).
 This is the first step of Floer breaking at an end of a Floer cylinder or a pair of pants in a
-closed manifold; `TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` proves it for a symplectic
-vector space.
+closed manifold; {module -checked}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` proves it
+for a symplectic vector space.
 
-Under two further assumptions the loops converge for all `s → ∞`, not only along a sequence: if the
-derivative of `e ∘ u` is bounded on the half-cylinder and the `1`-periodic orbits in `K` are
-isolated, then the loops `t ↦ u(s, t)` converge to a single orbit
-(`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact`). On a
-compact boundaryless manifold, for a `C²` Hamiltonian all of whose `1`-periodic orbits are
+Under two further assumptions the loops converge for all $`s \to \infty`, not only along a sequence:
+if the derivative of $`e \circ u` is bounded on the half-cylinder and the $`1`-periodic orbits in
+$`K` are isolated, then the loops $`t \mapsto u(s, t)` converge to a single orbit
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact`).
+On a compact boundaryless manifold, for a $`C^2` Hamiltonian all of whose $`1`-periodic orbits are
 nondegenerate, the orbits are isolated
-(`SmoothTwoForm.IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq`),
-so the loops of a finite-energy half-cylinder whose derivative through `e` is bounded converge,
-`u(s, ·) → x`
-(`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq)}`SmoothTwoForm.IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq`),
+so the loops of a finite-energy half-cylinder whose derivative through $`e` is bounded converge,
+$`u(s, \cdot) \to x`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer`).
 
-Measuring the convergence needs a metric near `K`. It is measured through a `C¹` map `e : M → F`
-into a finite-dimensional normed space, injective on `K` and with injective differential at the
-points of `K`; on a compact Hausdorff manifold such a map exists by Mathlib's
-`exists_embedding_euclidean_of_compact`. Since `K` is compact, `e` restricts to a closed embedding
-of `K`, so uniform convergence of the loops `e ∘ u(s_n, ·)` is uniform convergence in `K`, and it
-gives pointwise convergence `u(s_n, t) → x(t)` in `M`. Uniform tameness and the defects are also
-measured through `e`: `c ‖d e v‖² ≤ ω(v, J z v)` for a constant `c > 0`.
+Measuring the convergence needs a metric near $`K`. It is measured through a $`C^1` map
+$`e : M \to F` into a finite-dimensional normed space, injective on $`K` and with injective
+differential at the points of $`K`; on a compact Hausdorff manifold such a map exists by Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`exists_embedding_euclidean_of_compact`.
+Since $`K` is compact, $`e` restricts to a closed embedding of $`K`, so uniform convergence of the
+loops $`e \circ u(s_n, \cdot)` is uniform convergence in $`K`, and it gives pointwise convergence
+$`u(s_n, t) \to x(t)` in $`M`. Uniform tameness and the defects are also measured through $`e`:
+$`c \lVert d e\, v \rVert^2 \le \omega(v, J z v)` for a constant $`c > 0`.
 
-The proof transports the problem to `F`, where the vector-space theory applies.
+The proof transports the problem to $`F`, where the vector-space theory applies.
 
-* The pushforward `d e (X_{H_t})` of the Hamiltonian vector field is continuous
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.continuous_mvfderiv_hamiltonianVectorField`), so it is
-  a continuous periodic field on the image `e(K)`, and extends to a continuous periodic field `Y`
-  on all of `F` by the Tietze extension theorem
-  (`Topology.IsClosedEmbedding.exists_continuous_periodic_extension`).
-* The defect `∂_t (e ∘ u) - Y(e ∘ u)` of the loops of `e ∘ u` is `d e (∂_t u - X_{H_t}(u))`
-  (`TauCeti.sliceDefect_comp_eq_mvfderiv_sub`). By the Floer equation, the energy density is
-  `ω(η, J η)` for `η = ∂_t u - X_{H_t}(u)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_zero_left_eq_symplecticFormAt`), so
-  the squared norm of the defect is at most the energy density divided by `c`, and has finite
-  integral (`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`).
-* Loops with square-integrable defect in the compact set `e(K)` accumulate at a periodic solution
-  `y` of `y' = Y(t, y)`
-  (`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_ne_top`).
-  The limit lies in the closed set `e(K)`, so `y = e ∘ x` for a continuous periodic loop `x` in
-  `K`, and there `y' = d e (X_{H_t}(x))`.
-* Since `d e` is injective, `x` is differentiable with velocity `X_{H_t}(x)`
-  (`ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp`), so `x` is a `1`-periodic orbit. In general,
-  every periodic solution of `y' = Y(t, y)` in `e(K)` is read through `e` from a periodic orbit
-  in `K` (`TauCeti.exists_mem_periodicSolutions_comp_eq`).
+* The pushforward $`d e (X_{H_t})` of the Hamiltonian vector field is continuous
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.continuous_mvfderiv_hamiltonianVectorField`), so it
+  is a continuous periodic field on the image $`e(K)`, and extends to a continuous periodic field
+  $`Y` on all of $`F` by the Tietze extension theorem
+  ({name}`Topology.IsClosedEmbedding.exists_continuous_periodic_extension`).
+* The defect $`\partial_t (e \circ u) - Y(e \circ u)` of the loops of $`e \circ u` is
+  $`d e (\partial_t u - X_{H_t}(u))` ({forward}`TauCeti.sliceDefect_comp_eq_mvfderiv_sub`). By the
+  Floer equation, the energy density is $`\omega(\eta, J \eta)` for
+  $`\eta = \partial_t u - X_{H_t}(u)`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_zero_left_eq_symplecticFormAt`),
+  so the squared norm of the defect is at most the energy density divided by $`c`, and has finite
+  integral ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`).
+* Loops with square-integrable defect in the compact set $`e(K)` accumulate at a periodic solution
+  $`y` of $`y' = Y(t, y)`
+  ({name}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_ne_top`). The limit lies
+  in the closed set $`e(K)`, so $`y = e \circ x` for a continuous periodic loop $`x` in $`K`, and
+  there $`y' = d e (X_{H_t}(x))`.
+* Since $`d e` is injective, $`x` is differentiable with velocity $`X_{H_t}(x)`
+  ({name (scope := "TauCeti.Geometry.Manifold.Immersion.Curve")}`ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp`),
+  so $`x` is a $`1`-periodic orbit. In general, every periodic solution of $`y' = Y(t, y)` in
+  $`e(K)` is read through $`e` from a periodic orbit in $`K`
+  ({name}`TauCeti.exists_mem_periodicSolutions_comp_eq`).
 
-**Windows of vanishing energy.** The same argument applies to a sequence of solutions `u k` rather
-than to one half-cylinder. If the energies of the `u k` over windows `[σ k, σ k + ℓ] × [0, 1]` tend
-to `0`, then so do the squared defect integrals of `e ∘ u k` over them, the windows contain loops
-of `e ∘ u k` whose `L²` defects tend to `0`
-(`TauCeti.exists_mem_Icc_tendsto_integral_norm_sq_sliceDefect`), and a subsequence of these loops
-converges to a `1`-periodic orbit in `K`
-(`IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral_of_isCompact`,
-and `IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral` on a closed
-manifold). This is the form that applies to windows in the long necks of a sequence of Floer
-cylinders, over which the energy tends to `0`. As at a single end, no bound on the derivatives of
-the solutions is needed.
+*Windows of vanishing energy.* The same argument applies to a sequence of solutions $`u k` rather
+than to one half-cylinder. If the energies of the $`u k` over windows
+$`[\sigma k, \sigma k + \mathcal{l}] \times [0, 1]` tend to $`0`, then so do the squared defect
+integrals of $`e \circ u k` over them, the windows contain loops of $`e \circ u k` whose $`L^2`
+defects tend to $`0` ({name}`TauCeti.exists_mem_Icc_tendsto_integral_norm_sq_sliceDefect`), and a
+subsequence of these loops converges to a $`1`-periodic orbit in $`K`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral_of_isCompact)}`IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral_of_isCompact`,
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral)}`IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral`
+on a closed manifold). This is the form that applies to windows in the long necks of a sequence of
+Floer cylinders, over which the energy tends to $`0`. As at a single end, no bound on the
+derivatives of the solutions is needed.
 
-For convergence along the whole end, the loops of `e ∘ u` converge to a single periodic solution
-of `y' = Y(t, y)` when the derivative of `e ∘ u` is bounded and these solutions are isolated in
-`e(K)`
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`). Since `e` restricts to a closed
-embedding of `K`, isolation of the orbits in `K` is isolation of their images in `e(K)`. When some
-slice loop `t ↦ u(s, t)` is contractible in `M`, every uniform cluster point of the slices is
-contractible (`TauCeti.mem_contractiblePeriodicSolutions_of_tendstoUniformly_Ioi`), so isolation or
-nondegeneracy is only needed on `TauCeti.contractiblePeriodicSolutions`
-(`exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated`,
-`..._of_isCompact`, and `..._of_floer` in `IsNondegenerate`).
+For convergence along the whole end, the loops of $`e \circ u` converge to a single periodic
+solution of $`y' = Y(t, y)` when the derivative of $`e \circ u` is bounded and these solutions are
+isolated in $`e(K)` ({name}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`). Since $`e`
+restricts to a closed embedding of $`K`, isolation of the orbits in $`K` is isolation of their
+images in $`e(K)`. When some slice loop $`t \mapsto u(s, t)` is contractible in $`M`, every uniform
+cluster point of the slices is contractible
+({name}`TauCeti.mem_contractiblePeriodicSolutions_of_tendstoUniformly_Ioi`), so isolation or
+nondegeneracy is only needed on {name}`TauCeti.contractiblePeriodicSolutions`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated)}`exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated`,
+its variant for a compact set, and its variant on a closed manifold in
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`IsNondegenerate`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits.
 -/
 
@@ -120,9 +130,10 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {e : M → F}
 
-/-- Let `e : M → F` be differentiable at `u z`, and let `Y` be a time-dependent field on `F` whose
-value at `e (u z)` is the pushforward `d e v` of a tangent vector `v` at `u z`. Then the defect
-`∂_t (e ∘ u) - Y(e ∘ u)` of the loops of `e ∘ u` at `z` is `d e (∂_t u - v)`. -/
+/-- Let $`e : M \to F` be differentiable at {lean}`u z`, and let {lean}`Y` be a time-dependent field
+on {lean}`F` whose value at {lean}`e (u z)` is the pushforward $`d e\, v` of a tangent vector
+{lean}`v` at {lean}`u z`. Then the defect $`\partial_t (e \circ u) - Y(e \circ u)` of the loops of
+$`e \circ u` at {lean}`z` is $`d e (\partial_t u - v)`. -/
 theorem sliceDefect_comp_eq_mvfderiv_sub {u : ℝ × ℝ → M} {z : ℝ × ℝ} {Y : ℝ → F → F}
     {v : TangentSpace I (u z)} (he : MDifferentiableAt I 𝓘(ℝ, F) e (u z))
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z) (hY : Y z.2 (e (u z)) = mvfderiv I e (u z) v) :
@@ -139,12 +150,14 @@ namespace SmoothTwoForm
 
 variable [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
 
-/-- **The energy controls the defect, measured through `e`.** Let `u` solve the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on a measurable set `U`, where `e : M → F` and `u` are
-differentiable, with almost complex structures satisfying `c ‖d e v‖² ≤ ω(v, J z v)`, and let `Y`
-be a time-dependent field on `F` agreeing with the pushforward `d e (X_{H_t})` at the points of
-`e ∘ u` over `U`. Then the integral over `U` of the squared defect `‖∂_t (e ∘ u) - Y(e ∘ u)‖²` of
-the loops of `e ∘ u` is at most `1 / c` times the energy over `U`. -/
+/-- *The energy controls the defect, measured through {lean}`e`.* Let {lean}`u` solve the Floer
+equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on a measurable set {lean}`U`, where
+$`e : M \to F` and {lean}`u` are differentiable, with almost complex structures satisfying
+$`c \lVert d e\, v \rVert^2 \le \omega(v, J z v)`, and let {lean}`Y` be a time-dependent field on
+{lean}`F` agreeing with the pushforward $`d e (X_{H_t})` at the points of $`e \circ u` over
+{lean}`U`. Then the integral over {lean}`U` of the squared defect
+$`\lVert \partial_t (e \circ u) - Y(e \circ u) \rVert^2` of the loops of $`e \circ u` is at most
+$`1 / c` times the energy over {lean}`U`. -/
 theorem IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le (hω : ω.IsNondegenerate)
     {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) {u : ℝ × ℝ → M} {Y : ℝ → F → F}
     (he : ∀ z ∈ U, MDifferentiableAt I 𝓘(ℝ, F) e (u z))
@@ -166,9 +179,10 @@ theorem IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le (hω : ω.IsNondeg
     hω.floerEnergyDensity_zero_left_eq_symplecticFormAt (hfloer z hz), le_inv_mul_iff₀ hc]
   exact hJc z hz _
 
-/-- **Finite energy gives a square-integrable defect, measured through `e`.** Under the hypotheses
-of `TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`, if the energy
-over `U` is finite, then so is the integral over `U` of `‖∂_t (e ∘ u) - Y(e ∘ u)‖²`. -/
+/-- *Finite energy gives a square-integrable defect, measured through {lean}`e`.* Under the
+hypotheses of {name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`,
+if the energy over {lean}`U` is finite, then so is the integral over {lean}`U` of
+$`\lVert \partial_t (e \circ u) - Y(e \circ u) \rVert^2`. -/
 theorem IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_ne_top (hω : ω.IsNondegenerate)
     {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) {u : ℝ × ℝ → M} {Y : ℝ → F → F}
     (he : ∀ z ∈ U, MDifferentiableAt I 𝓘(ℝ, F) e (u z))
@@ -187,8 +201,9 @@ theorem IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_ne_top (hω : ω.IsNo
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- The pushforward `d e (X_{H_t})` of the Hamiltonian vector field on a compact set `K` on which
-`e` is injective extends to a continuous field `Y` on `F`, `1`-periodic in time. -/
+/-- The pushforward $`d e (X_{H_t})` of the Hamiltonian vector field on a compact set {lean}`K` on
+which {lean}`e` is injective extends to a continuous field $`Y` on {lean}`F`, $`1`-periodic in time.
+-/
 theorem IsNondegenerate.exists_continuous_periodic_extension (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hHper : Periodic H 1)
     (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K) (he_inj : InjOn e K) :
@@ -204,9 +219,10 @@ theorem IsNondegenerate.exists_continuous_periodic_extension (hω : ω.IsNondege
     fun p t ↦ congrArg (fun h ↦ mvfderiv I e p (ω.hamiltonianVectorField h p)) (hHper t)
   exact ⟨Y, hYc, hYper, fun t p hp ↦ hYe t ⟨p, hp⟩⟩
 
-/-- The pushforward `d e (X_{H_t})` of the Hamiltonian vector field on a compact set `K` on which
-`e` is injective extends to a continuous field `Y` on `F`, `1`-periodic in time, and the defect
-`∂_t (e ∘ u) - Y(e ∘ u)` of a finite-energy Floer half-cylinder in `K` is square-integrable. -/
+/-- The pushforward $`d e (X_{H_t})` of the Hamiltonian vector field on a compact set {lean}`K` on
+which {lean}`e` is injective extends to a continuous field $`Y` on {lean}`F`, $`1`-periodic in time,
+and the defect $`\partial_t (e \circ u) - Y(e \circ u)` of a finite-energy Floer half-cylinder in
+{lean}`K` is square-integrable. -/
 private theorem IsNondegenerate.exists_lintegral_norm_sq_sliceDefect_comp_ne_top
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -231,17 +247,19 @@ private theorem IsNondegenerate.exists_lintegral_norm_sq_sliceDefect_comp_ne_top
     (fun z hz ↦ (hu.contMDiffAt (hU.mem_nhds ⟨hz.1, mem_univ _⟩)).mdifferentiableAt one_ne_zero)
     (fun z hz ↦ hYe' _ _ (huK z.1 hz.1 z.2)) J hc hJc hfloer hE⟩
 
-/-- **Periodic orbits at the end of a finite-energy Floer half-cylinder in a manifold.** Let `ω`
-be a nondegenerate two-form on a manifold `M`, `H` a `C¹` Hamiltonian, `1`-periodic in time, and
-let `u` be `C¹` on the half-cylinder `s > a`, with `1`-periodic loops `t ↦ u(s, t)` in a compact
-set `K`, solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(a, ∞) × [0, 1]`. Let
-`e : M → F` be a `C¹` map into a finite-dimensional normed space, injective on `K` and with
-injective differential at the points of `K`, and suppose that the almost complex structures are
-uniformly tame with respect to `e`: `c ‖d e v‖² ≤ ω(v, J z v)` with `c > 0`. If the energy of `u`
-over `(a, ∞) × [0, 1]` is finite, then there are `s_n → ∞`, with `s_n > a`, such that the loops
-`t ↦ u(s_n, t)` converge to a `1`-periodic orbit `x` of the Hamiltonian vector field in `K`,
-pointwise in `M` and uniformly after applying `e`, and the `L²` norms of their defects
-`d e (∂_t u - X_{H_t}(u))` tend to `0`. -/
+/-- *Periodic orbits at the end of a finite-energy Floer half-cylinder in a manifold.* Let {lean}`ω`
+be a nondegenerate two-form on a manifold {lean}`M`, {lean}`H` a $`C^1` Hamiltonian, $`1`-periodic
+in time, and let {lean}`u` be $`C^1` on the half-cylinder $`s > a`, with $`1`-periodic loops
+$`t \mapsto u(s, t)` in a compact set {lean}`K`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`(a, \infty) \times [0, 1]`. Let
+$`e : M \to F` be a $`C^1` map into a finite-dimensional normed space, injective on {lean}`K` and
+with injective differential at the points of {lean}`K`, and suppose that the almost complex
+structures are uniformly tame with respect to {lean}`e`:
+$`c \lVert d e\, v \rVert^2 \le \omega(v, J z v)` with $`c > 0`. If the energy of {lean}`u` over
+$`(a, \infty) \times [0, 1]` is finite, then there are $`s_n \to \infty`, with $`s_n > a`, such that
+the loops $`t \mapsto u(s_n, t)` converge to a $`1`-periodic orbit $`x` of the Hamiltonian vector
+field in {lean}`K`, pointwise in {lean}`M` and uniformly after applying {lean}`e`, and the $`L^2`
+norms of their defects $`d e (\partial_t u - X_{H_t}(u))` tend to $`0`. -/
 theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_isCompact
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -286,16 +304,18 @@ theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_o
     ((hu.contMDiffAt ((isOpen_Ioi.prod isOpen_univ).mem_nhds (x := (φ n, t)) ⟨hφa n, mem_univ t⟩))
       |>.mdifferentiableAt one_ne_zero) (hYe t _ (huK _ (hφa n) t))]
 
-/-- **Periodic orbits at the end of a finite-energy Floer half-cylinder in a closed manifold.** Let
-`ω` be a nondegenerate two-form on a compact manifold `M`, `H` a `C¹` Hamiltonian, `1`-periodic in
-time, and let `u` be `C¹` on the half-cylinder `s > a`, with `1`-periodic loops `t ↦ u(s, t)`,
-solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(a, ∞) × [0, 1]`. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, and suppose that the almost complex structures are uniformly tame with respect to `e`:
-`c ‖d e v‖² ≤ ω(v, J z v)` with `c > 0`. If the energy of `u` over `(a, ∞) × [0, 1]` is finite,
-then there are `s_n → ∞`, with `s_n > a`, such that the loops `t ↦ u(s_n, t)` converge to a
-`1`-periodic orbit `x` of the Hamiltonian vector field, pointwise in `M` and uniformly after
-applying `e`, and the `L²` norms of their defects `d e (∂_t u - X_{H_t}(u))` tend to `0`. -/
+/-- *Periodic orbits at the end of a finite-energy Floer half-cylinder in a closed manifold.* Let
+{lean}`ω` be a nondegenerate two-form on a compact manifold {lean}`M`, {lean}`H` a $`C^1`
+Hamiltonian, $`1`-periodic in time, and let {lean}`u` be $`C^1` on the half-cylinder $`s > a`, with
+$`1`-periodic loops $`t \mapsto u(s, t)`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`(a, \infty) \times [0, 1]`. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, and suppose that the almost complex structures are uniformly tame with respect to
+{lean}`e`: $`c \lVert d e\, v \rVert^2 \le \omega(v, J z v)` with $`c > 0`. If the energy of
+{lean}`u` over $`(a, \infty) \times [0, 1]` is finite, then there are $`s_n \to \infty`, with
+$`s_n > a`, such that the loops $`t \mapsto u(s_n, t)` converge to a $`1`-periodic orbit $`x` of the
+Hamiltonian vector field, pointwise in {lean}`M` and uniformly after applying {lean}`e`, and the
+$`L^2` norms of their defects $`d e (\partial_t u - X_{H_t}(u))` tend to $`0`. -/
 theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer [CompactSpace M]
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) (he_inj : Injective e)
@@ -322,22 +342,24 @@ theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer [
     (fun _ _ _ ↦ mem_univ _) J hc hJc hfloer hE
   exact ⟨x, hx, h⟩
 
-/-- **Periodic orbits along windows of vanishing energy, in a manifold.** Let `ω` be a
-nondegenerate two-form on a manifold `M`, `H` a `C¹` Hamiltonian, `1`-periodic in time, and let
-`u k` be a sequence of maps, `C¹` on the half-cylinders `s > a k`. Let `e : M → F` be a `C¹` map
-into a finite-dimensional normed space, injective on a compact set `K` and with injective
-differential at the points of `K`. Fix windows `[σ k, σ k + ℓ]` with `ℓ > 0` and `a k < σ k`, and
-suppose that for `s` in the window the loops `t ↦ u k (s, t)` are `1`-periodic and lie in `K`,
-and that on `[σ k, σ k + ℓ] × [0, 1]` each `u k` solves the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` for almost complex structures that are uniformly tame with
-respect to `e`, `c ‖d e v‖² ≤ ω(v, J z v)` with one `c > 0` for all `k`. If the energies of the
-`u k` over these windows tend to `0`, then there are times `s n` in the windows of a subsequence
-`u (ψ n)` such that the loops `t ↦ u (ψ n) (s n, t)` converge to a `1`-periodic orbit `x` of the
-Hamiltonian vector field in `K`, pointwise in `M` and uniformly after applying `e`, and the `L²`
-norms of their defects `d e (∂_t u - X_{H_t}(u))` tend to `0`.
+/-- *Periodic orbits along windows of vanishing energy, in a manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a manifold {lean}`M`, {lean}`H` a $`C^1` Hamiltonian, $`1`-periodic in
+time, and let $`u k` be a sequence of maps, $`C^1` on the half-cylinders $`s > a k`. Let
+$`e : M \to F` be a $`C^1` map into a finite-dimensional normed space, injective on a compact set
+{lean}`K` and with injective differential at the points of {lean}`K`. Fix windows
+$`[\sigma k, \sigma k + \mathcal{l}]` with $`\mathcal{l} > 0` and $`a k < \sigma k`, and suppose
+that for $`s` in the window the loops $`t \mapsto u k (s, t)` are $`1`-periodic and lie in
+{lean}`K`, and that on $`[\sigma k, \sigma k + \mathcal{l}] \times [0, 1]` each $`u k` solves the
+Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` for almost complex structures
+that are uniformly tame with respect to {lean}`e`, $`c \lVert d e\, v \rVert^2 \le \omega(v, J z v)`
+with one $`c > 0` for all $`k`. If the energies of the $`u k` over these windows tend to $`0`, then
+there are times $`s n` in the windows of a subsequence $`u (\psi n)` such that the loops
+$`t \mapsto u (\psi n) (s n, t)` converge to a $`1`-periodic orbit $`x` of the Hamiltonian vector
+field in {lean}`K`, pointwise in {lean}`M` and uniformly after applying {lean}`e`, and the $`L^2`
+norms of their defects $`d e (\partial_t u - X_{H_t}(u))` tend to $`0`.
 
-No bound on the derivatives of the `u k` is assumed. The windows may be taken in the long necks of
-a sequence of Floer cylinders, over which the energy tends to `0`. -/
+No bound on the derivatives of the $`u k` is assumed. The windows may be taken in the long necks of
+a sequence of Floer cylinders, over which the energy tends to $`0`. -/
 theorem IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral_of_isCompact
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -406,16 +428,17 @@ theorem IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLInteg
     (hdiff (ψ n) (z := (s (ψ n), t)) ⟨has (ψ n), mem_univ t⟩)
     (hYe t _ (huK _ _ (hs (ψ n)) t))]
 
-/-- **Periodic orbits along windows of vanishing energy, in a closed manifold.** Let `ω` be a
-nondegenerate two-form on a compact manifold `M`, `H` a `C¹` Hamiltonian, `1`-periodic in time, and
-`e : M → F` a `C¹` injective map with injective differential into a finite-dimensional normed space,
-such as a Whitney embedding. Let `u k` be `C¹` on the half-cylinders `s > a k`. Fix windows
-`[σ k, σ k + ℓ]` with `ℓ > 0` and `a k < σ k`, on which the loops `t ↦ u k (s, t)` are `1`-periodic
-and each `u k` solves the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` for almost complex
-structures uniformly tame with respect to `e`. If the energies over the windows tend to `0`, then
-along a subsequence some loops `t ↦ u (ψ n) (s n, t)` with `s n` in the windows converge to a
-`1`-periodic orbit of the Hamiltonian vector field, pointwise in `M` and uniformly after applying
-`e`, and the `L²` norms of their defects tend to `0`. -/
+/-- *Periodic orbits along windows of vanishing energy, in a closed manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a compact manifold {lean}`M`, {lean}`H` a $`C^1` Hamiltonian,
+$`1`-periodic in time, and $`e : M \to F` a $`C^1` injective map with injective differential into a
+finite-dimensional normed space, such as a Whitney embedding. Let $`u k` be $`C^1` on the
+half-cylinders $`s > a k`. Fix windows $`[\sigma k, \sigma k + \mathcal{l}]` with $`\mathcal{l} > 0`
+and $`a k < \sigma k`, on which the loops $`t \mapsto u k (s, t)` are $`1`-periodic and each $`u k`
+solves the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` for almost complex
+structures uniformly tame with respect to {lean}`e`. If the energies over the windows tend to $`0`,
+then along a subsequence some loops $`t \mapsto u (\psi n) (s n, t)` with $`s n` in the windows
+converge to a $`1`-periodic orbit of the Hamiltonian vector field, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`, and the $`L^2` norms of their defects tend to $`0`. -/
 theorem IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLIntegral
     [CompactSpace M] (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) (he_inj : Injective e)
@@ -445,13 +468,14 @@ theorem IsNondegenerate.exists_subseq_mem_periodicSolutions_of_tendsto_setLInteg
       hc hJc hfloer hE
   exact ⟨x, hx, h⟩
 
-/-- **Convergence of a finite-energy Floer half-cylinder in a manifold to an isolated orbit.**
-Under the hypotheses of
-`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_isCompact`, suppose
-moreover that the derivative of `e ∘ u` is bounded on the half-cylinder, and that the
-`1`-periodic orbits of the Hamiltonian vector field in `K` are isolated: for each such orbit `x`,
-no other orbit in `K` starts close to `x 0`. Then the loops `t ↦ u(s, t)` converge, as `s → ∞`, to
-a single `1`-periodic orbit `x` in `K`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *Convergence of a finite-energy Floer half-cylinder in a manifold to an isolated orbit.* Under
+the hypotheses of
+{name}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_of_isCompact`, suppose
+moreover that the derivative of $`e \circ u` is bounded on the half-cylinder, and that the
+$`1`-periodic orbits of the Hamiltonian vector field in {lean}`K` are isolated: for each such orbit
+$`x`, no other orbit in {lean}`K` starts close to $`x(0)`. Then the loops $`t \mapsto u(s, t)`
+converge, as $`s \to \infty`, to a single $`1`-periodic orbit $`x` in {lean}`K`, pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. -/
 theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -492,11 +516,12 @@ theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_f
   exact ⟨x, hx, hxK, hconv, fun t ↦ hK.tendsto_nhds_of_tendsto_comp he.continuous.continuousOn
     he_inj ((eventually_gt_atTop a).mono fun s hs ↦ huK s hs t) (hxK t) (hconv.tendsto_at t)⟩
 
-/-- **Convergence of a finite-energy Floer half-cylinder to an isolated orbit, from a bound on the
-strip.** The conclusion of
-`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact` holds
-when the derivative of `e ∘ u` is only bounded on the strip `(a, ∞) × [0, 1]`: by `1`-periodicity
-of the loops the bound extends to the whole half-cylinder (`TauCeti.norm_fderiv_le_of_periodic`). -/
+/-- *Convergence of a finite-energy Floer half-cylinder to an isolated orbit, from a bound on the
+strip.* The conclusion of
+{name}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact`
+holds when the derivative of $`e \circ u` is only bounded on the strip $`(a, \infty) \times [0, 1]`:
+by $`1`-periodicity of the loops the bound extends to the whole half-cylinder
+({name}`TauCeti.norm_fderiv_le_of_periodic`). -/
 theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -524,17 +549,19 @@ theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_f
     (fun z hz ↦ norm_fderiv_le_of_periodic
       (fun s hs t ↦ by simp only [comp_apply, hper s hs t]) hC hz) hiso
 
-/-- **Convergence of a finite-energy Floer half-cylinder in a closed manifold to a nondegenerate
-orbit.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, `H` a `C²`
-Hamiltonian, `1`-periodic in time, and let `u` be `C¹` on the half-cylinder `s > a`, with
-`1`-periodic loops `t ↦ u(s, t)`, solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0`
-on `(a, ∞) × [0, 1]`. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, and suppose that the almost complex structures are uniformly tame
-with respect to `e`: `c ‖d e v‖² ≤ ω(v, J z v)` with `c > 0`. Suppose that the energy of `u` over
-`(a, ∞) × [0, 1]` is finite, that the derivative of `e ∘ u` is bounded on the half-cylinder, and
-that every `1`-periodic orbit `x` of the Hamiltonian vector field is nondegenerate: `x 0` is a
-nondegenerate fixed point of the time-one map. Then the loops `t ↦ u(s, t)` converge, as `s → ∞`,
-to a single `1`-periodic orbit `x`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *Convergence of a finite-energy Floer half-cylinder in a closed manifold to a nondegenerate
+orbit.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`,
+{lean}`H` a $`C^2` Hamiltonian, $`1`-periodic in time, and let {lean}`u` be $`C^1` on the
+half-cylinder $`s > a`, with $`1`-periodic loops $`t \mapsto u(s, t)`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`(a, \infty) \times [0, 1]`. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, and suppose that the almost complex structures are uniformly tame with respect to
+{lean}`e`: $`c \lVert d e\, v \rVert^2 \le \omega(v, J z v)` with $`c > 0`. Suppose that the energy
+of {lean}`u` over $`(a, \infty) \times [0, 1]` is finite, that the derivative of $`e \circ u` is
+bounded on the half-cylinder, and that every $`1`-periodic orbit $`x` of the Hamiltonian vector
+field is nondegenerate: $`x(0)` is a nondegenerate fixed point of the time-one map. Then the loops
+$`t \mapsto u(s, t)` converge, as $`s \to \infty`, to a single $`1`-periodic orbit $`x`, pointwise
+in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer
     [CompactSpace M] [T2Space M] [BoundarylessManifold I M] (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H)) (hHper : Periodic H 1)
@@ -567,14 +594,14 @@ theorem IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_f
 
 namespace IsNondegenerate
 
-/-- **Convergence along a contractible Floer half-cylinder to an isolated contractible orbit.**
-Under the hypotheses of
-`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated`, if some
-slice loop `t ↦ u(s, t)` (`s > a`) is contractible in `M` and every contractible `1`-periodic orbit
-of `X_{H_t}` in `K` is isolated at `t = 0` among contractible `1`-periodic orbits in `K`
-(noncontractible periodic orbits need not be isolated), then the loops `t ↦ u(s, t)` converge as
-`s → ∞` to a single contractible `1`-periodic orbit `x` in `K`, uniformly after `e` and pointwise
-in `M`. -/
+/-- *Convergence along a contractible Floer half-cylinder to an isolated contractible orbit.* Under
+the hypotheses of
+{name}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated`, if
+some slice loop $`t \mapsto u(s, t)` ($`s > a`) is contractible in {lean}`M` and every contractible
+$`1`-periodic orbit of $`X_{H_t}` in {lean}`K` is isolated at $`t = 0` among contractible
+$`1`-periodic orbits in {lean}`K` (noncontractible periodic orbits need not be isolated), then the
+loops $`t \mapsto u(s, t)` converge as $`s \to \infty` to a single contractible $`1`-periodic orbit
+$`x` in {lean}`K`, uniformly after {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -635,12 +662,13 @@ theorem exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer
     fun t ↦ hK.tendsto_nhds_of_tendsto_comp he.continuous.continuousOn he_inj
       ((eventually_gt_atTop a).mono fun s hs ↦ huK s hs t) (hxK t) (hconv.tendsto_at t)⟩
 
-/-- **Convergence along a contractible Floer half-cylinder to a nondegenerate contractible orbit.**
+/-- *Convergence along a contractible Floer half-cylinder to a nondegenerate contractible orbit.*
 Under the hypotheses of
-`exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated`, on a
-Hausdorff boundaryless manifold with `H` of class `C²`, if every contractible `1`-periodic orbit of
-`X_{H_t}` in `K` is nondegenerate (noncontractible periodic orbits may be degenerate), then the
-loops `t ↦ u(s, t)` converge as `s → ∞` to a single contractible `1`-periodic orbit `x` in `K`. -/
+{name}`exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isolated`, on a
+Hausdorff boundaryless manifold with {lean}`H` of class $`C^2`, if every contractible $`1`-periodic
+orbit of $`X_{H_t}` in {lean}`K` is nondegenerate (noncontractible periodic orbits may be
+degenerate), then the loops $`t \mapsto u(s, t)` converge as $`s \to \infty` to a single
+contractible $`1`-periodic orbit $`x` in {lean}`K`. -/
 theorem exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact
     [T2Space M] [BoundarylessManifold I M]
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))
@@ -671,10 +699,10 @@ theorem exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer
         (contractiblePeriodicSolutions_subset hx) (hnd x hx hxK)).mono fun _ hp x' hx' _ ↦
           hp x' (contractiblePeriodicSolutions_subset hx')
 
-/-- **Convergence along a contractible Floer half-cylinder in a closed manifold.** The
+/-- *Convergence along a contractible Floer half-cylinder in a closed manifold.* The
 specialization of
-`exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact`
-to a compact Hausdorff boundaryless manifold `M`. -/
+{name}`exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer_of_isCompact`
+to a compact Hausdorff boundaryless manifold {lean}`M`. -/
 theorem exists_mem_contractiblePeriodicSolutions_tendstoUniformly_atTop_of_floer
     [CompactSpace M] [T2Space M] [BoundarylessManifold I M]
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H))

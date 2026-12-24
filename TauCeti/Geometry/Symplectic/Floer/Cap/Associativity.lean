@@ -23,17 +23,17 @@ cuts:
 
 * along a loop $`\gamma_{12}` around the first two inputs, into
   $`P_{12} : \gamma_0 \longrightarrow \gamma_{12} \cdot \gamma_3` and
-  $`Q_{12} : \gamma_{12} \longrightarrow \gamma_1 \cdot \gamma_2`, whose composite `P₁₂ ≫ (Q₁₂ ⋀ 𝟙)`
-  ends at $`(\gamma_1 \cdot \gamma_2) \cdot \gamma_3`;
+  $`Q_{12} : \gamma_{12} \longrightarrow \gamma_1 \cdot \gamma_2`, whose composite
+  $`P_{12} \gg (Q_{12} \wedge \mathbb{1})` ends at $`(\gamma_1 \cdot \gamma_2) \cdot \gamma_3`;
 * along a loop $`\gamma_{23}` around the last two inputs, into
   $`P_{23} : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_{23}` and
-  $`Q_{23} : \gamma_{23} \longrightarrow \gamma_2 \cdot \gamma_3`, whose composite `P₂₃ ≫ (𝟙 ⋀ Q₂₃)`
-  ends at $`\gamma_1 \cdot (\gamma_2 \cdot \gamma_3)`.
+  $`Q_{23} : \gamma_{23} \longrightarrow \gamma_2 \cdot \gamma_3`, whose composite
+  $`P_{23} \gg (\mathbb{1} \wedge Q_{23})` ends at $`\gamma_1 \cdot (\gamma_2 \cdot \gamma_3)`.
 
 They are cuts of the same four-holed sphere when the two composites agree after the associator
-`Path.loopTransAssoc γ₁ γ₂ γ₃ : γ₁ ⬝ (γ₂ ⬝ γ₃) ⟶ (γ₁ ⬝ γ₂) ⬝ γ₃` of the loop space. These are the
-two broken configurations at the ends of the one-parameter family of four-punctured spheres that
-gives the associativity of the pair-of-pants product.
+$`\operatorname{loopTransAssoc}(\gamma_1, \gamma_2, \gamma_3) : \gamma_1 \cdot (\gamma_2 \cdot \gamma_3) \longrightarrow (\gamma_1 \cdot \gamma_2) \cdot \gamma_3`
+of the loop space. These are the two broken configurations at the ends of the one-parameter family
+of four-punctured spheres that gives the associativity of the pair-of-pants product.
 
 This file proves that gluing caps of the inputs along the two decompositions gives the same cap of
 the output:
@@ -93,8 +93,9 @@ namespace RawCap
 
 variable {γ₀ γ₁ γ₂ γ₃ γ₁₂ γ₂₃ : Ω X x}
 
-/-- *Placing three caps side by side is associative*: the caps `D₁ ⋀ D₂` glued beside {lean}`D₃`,
-pulled back along the associator, are the caps {lean}`D₁` glued beside `D₂ ⋀ D₃`. -/
+/-- *Placing three caps side by side is associative*: the caps $`D_1 \wedge D_2` glued beside
+{lean}`D₃`, pulled back along the associator, are the caps {lean}`D₁` glued beside
+$`D_2 \wedge D_3`. -/
 theorem loopTransAssoc_comp_pantsGlue_pantsGlue (D₁ : RawCap γ₁) (D₂ : RawCap γ₂)
     (D₃ : RawCap γ₃) :
     Path.loopTransAssoc γ₁ γ₂ γ₃ ≫ pantsGlue (𝟙 _) (pantsGlue (𝟙 _) D₁ D₂) D₃ =
@@ -118,8 +119,9 @@ pants: into $`P_{12} : \gamma_0 \longrightarrow \gamma_{12} \cdot \gamma_3` and
 $`Q_{12} : \gamma_{12} \longrightarrow \gamma_1 \cdot \gamma_2` along a loop {lean}`γ₁₂` separating
 the first two inputs, and into $`P_{23} : \gamma_0 \longrightarrow \gamma_1 \cdot \gamma_{23}` and
 $`Q_{23} : \gamma_{23} \longrightarrow \gamma_2 \cdot \gamma_3` along a loop {lean}`γ₂₃` separating
-the last two. That both are cuts of the same surface means that the composites `P₁₂ ≫ (Q₁₂ ⋀ 𝟙)` and
-`P₂₃ ≫ (𝟙 ⋀ Q₂₃)` agree after the associator
+the last two. That both are cuts of the same surface means that the composites
+$`P_{12} \gg (Q_{12} \wedge \mathbb{1})` and $`P_{23} \gg (\mathbb{1} \wedge Q_{23})` agree after
+the associator
 $`\gamma_1 \cdot (\gamma_2 \cdot \gamma_3) \longrightarrow (\gamma_1 \cdot \gamma_2) \cdot \gamma_3`.
 Then gluing caps of the three inputs gives the same cap of the output along both decompositions. -/
 theorem pantsGlue_assoc (P₁₂ : (⟨γ₀⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨γ₁₂.trans γ₃⟩)

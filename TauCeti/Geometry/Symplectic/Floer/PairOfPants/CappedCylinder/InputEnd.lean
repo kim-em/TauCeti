@@ -8,84 +8,94 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.PositiveEnd
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.Surjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing a Floer cylinder to the input end of the pair of pants capped at `1`
+# Gluing a Floer cylinder to the input end of the pair of pants capped at $`1`
 
-Plumbing the negative PSS plane with Hamiltonian `H_1` into the input end at `1` of the pair of
-pants `ℂ ∖ {0, 1}` with Hamiltonians `H_0`, `H_1`, `H_∞`, along a neck of length `L ≥ 2`, gives a
-Floer datum on the standard cylinder with components
-`K_s = TauCeti.Floer.cappedCylinderComponent Hb L 1` and
-`K_t = TauCeti.Floer.cappedCylinderComponent Hb L Complex.I`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`), which is `H_0(t) dt` for `s ≥ 2`
-(`TauCeti.Floer.cappedCylinderComponent_of_two_le`) and `H_∞(t) dt` for `s ≤ -3`. These are the
-data of the capping family at `1`, whose counts compare the product with the unit to continuation
-maps. Its one-dimensional moduli spaces break at both ends of the cylinder. At the output end a
-Floer cylinder of `H_∞` splits off at `-∞`; the linear part of gluing it back is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Pregluing`. This file treats the
-input end, where a Floer cylinder of `H_0` splits off at `+∞`.
+Plumbing the negative PSS plane with Hamiltonian $`H_1` into the input end at $`1` of the pair of
+pants $`\mathbb{C} \setminus \{0, 1\}` with Hamiltonians $`H_0`, $`H_1`, $`H_{\infty}`, along a neck
+of length $`L \ge 2`, gives a Floer datum on the standard cylinder with components
+$`K_s = \operatorname{cappedCylinderComponent}(Hb, L, 1)` and
+$`K_t = \operatorname{cappedCylinderComponent}(Hb, L, i)`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder`), which is $`H_0(t) dt` for
+$`s \ge 2` ({name}`TauCeti.Floer.cappedCylinderComponent_of_two_le`) and $`H_{\infty}(t) dt` for
+$`s \le -3`. These are the data of the capping family at $`1`, whose counts compare the product with
+the unit to continuation maps. Its one-dimensional moduli spaces break at both ends of the cylinder.
+At the output end a Floer cylinder of $`H_{\infty}` splits off at $`-\infty`; the linear part of
+gluing it back is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Pregluing`. This file
+treats the input end, where a Floer cylinder of $`H_0` splits off at $`+\infty`.
 
-Let `u` be a solution of the capped datum with almost complex structures `J(s, t)` equal to
-`J_0(t)` for large `s`, converging to a one-periodic orbit `x` of `H_0` as `s → +∞`, and `v` a
-Floer cylinder of the datum `H_0(t) dt` and structures `J_0(t)`, converging to `x` as `s → -∞`.
-For a gluing parameter `R` the pre-glued map `w_R` (`TauCeti.Floer.preglue`) is `u(s + R, t)` for
-`s ≤ -1` and `v(s - R, t)` for `s ≥ 1`; it carries the capped data translated by `R`, which are
-`H_0(t) dt` beyond the neck for large `R`.
+Let $`u` be a solution of the capped datum with almost complex structures $`J(s, t)` equal to
+$`J_0(t)` for large $`s`, converging to a one-periodic orbit $`x` of $`H_0` as $`s \to +\infty`, and
+$`v` a Floer cylinder of the datum $`H_0(t) dt` and structures $`J_0(t)`, converging to $`x` as
+$`s \to -\infty`. For a gluing parameter $`R` the pre-glued map $`w_R`
+({name}`TauCeti.Floer.preglue`) is $`u(s + R, t)` for $`s \le -1` and $`v(s - R, t)` for $`s \ge 1`;
+it carries the capped data translated by $`R`, which are $`H_0(t) dt` beyond the neck for large
+$`R`.
 
-* **Uniformly bounded right inverses**
-  (`eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add`,
-  in the namespace `TauCeti.SymplecticForm`): if the realizations `D_u` and `D_v` from
-  `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` have bounded right inverses `Q_u` and `Q_v`, then for
-  every large `R` so does the realization along `w_R`, with norm at most `8 (‖Q_u‖ + ‖Q_v‖)`.
-* **Additivity of the index**
-  (`eventually_isFredholm_and_index_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add`,
-  in the same namespace): for a finite exponent `q`, if `D_u` and `D_v` are Fredholm, then for
-  every large `R` so is the realization along `w_R`, with index `ind D_u + ind D_v`.
-* **Existence of glued solutions**
-  (`exists_eventually_exists_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add`, in the
-  same namespace): if `u` and `v` are regular on `W^{1,p}`, `2 < p < ∞`, and converge to `x` in
-  `C¹` at the rate `e^{-κ |s|}`, then for `C^(ℓ+1)` Hamiltonians, `C^ℓ` structures and `L > 4` there
-  is `C'` such that for every large `R` a `C^ℓ` cylinder of period one in `t` solves the Floer
-  equation of the capped data translated by `R` everywhere, within `C' e^{-κ R}` of `w_R`.
-* **Transversality** (`TauCeti.SymplecticForm.`
-  `exists_eventually_rightInverse_fderiv_floerSection_preglue_cappedCylinderComponent_comp_add`):
-  for regular `u` and `v` on `W^{1,p}`, `2 < p < ∞`, there is `r > 0`, independent of `R`, such
-  that the derivative of the Floer section of the capped data translated by `R` around `w_R` has a
-  right inverse of norm at most `16 (‖Q_u‖ + ‖Q_v‖)` at every point of the ball of radius `r` of
-  `W^{1,p}`, and some correction `ξ` with `w_R + ξ` a weak solution lies in that ball.
-* **Local uniqueness** (`TauCeti.SymplecticForm.`
-  `exists_eventually_rightInverse_eq_of_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add`):
-  two cylinders of period one in `t` solving the Floer equation of the translated capped data,
-  within `r` of `w_R` in `W^{1,p}` and with equal components in the kernel of `D_{w_R}`, are
+* *Uniformly bounded right inverses*
+  ({forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add)}`eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add`,
+  in the namespace {name}`TauCeti.SymplecticForm`): if the realizations $`D_u` and $`D_v` from
+  $`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` have bounded right
+  inverses $`Q_u` and $`Q_v`, then for every large $`R` so does the realization along $`w_R`, with
+  norm at most $`8 (\|Q_u\| + \|Q_v\|)`.
+* *Additivity of the index*
+  ({forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add)}`eventually_isFredholm_and_index_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add`,
+  in the same namespace): for a finite exponent $`q`, if $`D_u` and $`D_v` are Fredholm, then for
+  every large $`R` so is the realization along $`w_R`, with index
+  $`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`.
+* *Existence of glued solutions*
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add)}`exists_eventually_exists_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add`,
+  in the same namespace): if $`u` and $`v` are regular on $`W^{1,p}`, $`2 < p < \infty`, and
+  converge to $`x` in $`C^1` at the rate $`e^{-\kappa |s|}`, then for $`C^{\mathcal{l}+1}`
+  Hamiltonians, $`C^{\mathcal{l}}` structures and $`L > 4` there is $`C'` such that for every large
+  $`R` a $`C^{\mathcal{l}}` cylinder of period one in $`t` solves the Floer equation of the capped
+  data translated by $`R` everywhere, within $`C' e^{-\kappa R}` of $`w_R`.
+* *Transversality* ({name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_rightInverse_fderiv_floerSection_preglue_cappedCylinderComponent_comp_add)}`exists_eventually_rightInverse_fderiv_floerSection_preglue_cappedCylinderComponent_comp_add`):
+  for regular $`u` and $`v` on $`W^{1,p}`, $`2 < p < \infty`, there is $`r > 0`, independent of
+  $`R`, such that the derivative of the Floer section of the capped data translated by $`R` around
+  $`w_R` has a right inverse of norm at most $`16 (\|Q_u\| + \|Q_v\|)` at every point of the ball of
+  radius $`r` of $`W^{1,p}`, and some correction $`\xi` with $`w_R + \xi` a weak solution lies in
+  that ball.
+* *Local uniqueness* ({name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_rightInverse_eq_of_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add)}`exists_eventually_rightInverse_eq_of_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add`):
+  two cylinders of period one in $`t` solving the Floer equation of the translated capped data,
+  within $`r` of $`w_R` in $`W^{1,p}` and with equal components in the kernel of $`D_{w_R}`, are
   equal.
-* **Surjectivity of gluing**, in the same namespace:
-  `exists_pos_forall_eventually_rightInverse_ae_eq_jet_sub_preglue_cappedCylinderComponent_comp_add`
-  says that solutions `w_k` of the capped data translated by `R_k → ∞` whose translates
-  `w_k(s ∓ R_k, t)` converge in `C¹` to `u` and to `v`, with the neck and end bounds of the general
-  theorem, are eventually the solutions near `w_{R_k}` determined by small elements of the kernel
-  of the linearized operator along `w_{R_k}`.
+* *Surjectivity of gluing*, in the same namespace:
+  {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_rightInverse_ae_eq_jet_sub_preglue_cappedCylinderComponent_comp_add)}`exists_pos_forall_eventually_rightInverse_ae_eq_jet_sub_preglue_cappedCylinderComponent_comp_add`
+  says that solutions $`w_k` of the capped data translated by $`R_k \to \infty` whose translates
+  $`w_k(s \mp R_k, t)` converge in $`C^1` to $`u` and to $`v`, with the neck and end bounds of the
+  general theorem, are eventually the solutions near $`w_{R_k}` determined by small elements of the
+  kernel of the linearized operator along $`w_{R_k}`.
 
 All six are instances of the gluing theorems for a Floer cylinder at the positive end of
-domain-dependent data in the namespace `TauCeti.SymplecticForm`,
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add`,
-`eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add`,
-`exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`,
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add`,
-`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add` and
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add`, for the
-capped data, which are smooth jointly in the cylinder point and the target point for neck lengths
-`L > 4` (`TauCeti.Floer.contDiff_uncurry_cappedCylinderComponent`) and of period one in `t`
-(`TauCeti.Floer.periodic_cappedCylinderComponent`). The bounds in the target point on `J` and on
-the derivatives of `J` and of the zeroth-order term of the capped data are hypotheses, as for the
-general theorems, and the neck and end bounds on `w_k` are hypotheses of the surjectivity
-theorem. The target is a symplectic vector space.
+domain-dependent data in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add)}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add`,
+{name (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add)}`eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add)}`exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add`,
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add)}`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add`
+and
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add`,
+for the capped data, which are smooth jointly in the cylinder point and the target point for neck
+lengths $`L > 4` ({name}`TauCeti.Floer.contDiff_uncurry_cappedCylinderComponent`) and of period one
+in $`t` ({name}`TauCeti.Floer.periodic_cappedCylinderComponent`). The bounds in the target point on
+$`J` and on the derivatives of $`J` and of the zeroth-order term of the capped data are hypotheses,
+as for the general theorems, and the neck and end bounds on $`w_k` are hypotheses of the
+surjectivity theorem. The target is a symplectic vector space.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories and continuation cylinders.
 -/
 
@@ -104,14 +114,15 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {Jm : ℝ → V → V →L[ℝ] V} {J : ℝ × ℝ → V → V →L[ℝ] V} {x : ℝ → V} {u v : ℝ × ℝ → V}
   {C κ : ℝ}
 
-/-- **Uniformly bounded right inverses along a Floer cylinder glued to the input end of the capped
-pair of pants.** Let `u` be a `C¹` map of the cylinder converging in `C¹` to a one-periodic orbit
-`x` of `H_0` at `+∞`, with the capped datum of neck length `L ≥ 2` and endomorphisms `J(s, t)` equal
-to `J_0(t)` for large `s`, and `v` a `C¹` map converging in `C¹` to `x` at `-∞`, with the datum
-`H_0(t) dt` and endomorphisms `J_0(t)`. If the realizations `D_u` and `D_v` from
-`W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` have bounded linear right inverses `Q_u` and `Q_v`, then
-for every large `R` the realization along the pre-glued map `w_R`, for the capped data translated
-by `R`, has a bounded linear right inverse of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. -/
+/-- *Uniformly bounded right inverses along a Floer cylinder glued to the input end of the capped
+pair of pants.* Let {lean}`u` be a $`C^1` map of the cylinder converging in $`C^1` to a one-periodic
+orbit {lean}`x` of $`H_0` at $`+\infty`, with the capped datum of neck length $`L \ge 2` and
+endomorphisms $`J(s, t)` equal to $`J_0(t)` for large $`s`, and {lean}`v` a $`C^1` map converging in
+$`C^1` to {lean}`x` at $`-\infty`, with the datum $`H_0(t) dt` and endomorphisms $`J_0(t)`. If the
+realizations $`D_u` and $`D_v` from $`W^{1,q}(\mathbb{R} \times S^1, V)` to
+$`L^q(\mathbb{R} \times S^1, V)` have bounded linear right inverses $`Q_u` and $`Q_v`, then for
+every large $`R` the realization along the pre-glued map $`w_R`, for the capped data translated by
+$`R`, has a bounded linear right inverse of norm at most $`8 (\|Q_u\| + \|Q_v\|)`. -/
 theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hHb : Periodic (Hb zero) 1)
     (hHs : ContDiff ℝ 2 (uncurry (Hb zero))) (hL : 2 ≤ L) (hJs : ContDiff ℝ 1 (uncurry Jm))
@@ -138,13 +149,15 @@ theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylind
   ω.eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add hJs hHs hJp hHb hx hxp hu
     hv hux hdux hvx hdvx (eventually_atTop_cappedCylinderComponent_eq hHb hL hJm) hQu hQv
 
-/-- **The index of a Floer cylinder glued to the input end of the capped pair of pants is
-additive.** Under the hypotheses of
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add` on
-`u` and `v`, if the coefficients of the linearized operators along `u` and `v` are essentially
-bounded and their realizations `D_u` and `D_v` from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)`, for a
-finite exponent `1 ≤ q`, are Fredholm, then for every large `R` the realization along the pre-glued
-map `w_R`, for the capped data translated by `R`, is Fredholm of index `ind D_u + ind D_v`. -/
+/-- *The index of a Floer cylinder glued to the input end of the capped pair of pants is additive.*
+Under the hypotheses of
+{name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add`
+on {lean}`u` and {lean}`v`, if the coefficients of the linearized operators along {lean}`u` and
+{lean}`v` are essentially bounded and their realizations $`D_u` and $`D_v` from
+$`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)`, for a finite exponent
+$`1 \le q`, are Fredholm, then for every large $`R` the realization along the pre-glued map $`w_R`,
+for the capped data translated by $`R`, is Fredholm of index
+$`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem
     eventually_isFredholm_and_index_floerSobolevOperator_preglue_cappedCylinderComponent_comp_add
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞) (hHb : Periodic (Hb zero) 1)
@@ -185,19 +198,21 @@ theorem
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Gluing a Floer cylinder to the input end of the pair of pants capped at `1`.** Let
-`2 < p < ∞` and `1 ≤ ℓ`. Let the Hamiltonians `Hb` be `C^(ℓ+1)` and of period one in `t`, the neck
-length `L > 4`, and `x` a one-periodic orbit of `H_0`. Let `u` be a solution of the capped datum on
-the cylinder with almost complex structures `J(s, t)`, jointly `C^ℓ`, of period one in `t` and
-equal to `J_0(t)` for large `s`, and `v` a Floer cylinder of the datum `H_0(t) dt` and `J_0(t)`.
-Suppose that `u` and `v` are `C^ℓ` and of period one in `t`, converge to `x` in `C¹` at the rate
-`e^{-κ |s|}`, `u` as `s → +∞` and `v` as `s → -∞`, have bounded `t`-derivatives, and that their
-linearized operators `D_u, D_v : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` have bounded right inverses.
-Suppose that `J` is bounded, with derivatives in the target point of `J` and of the zeroth-order
-term of the capped data that are bounded and Lipschitz. Then there is `C'` such that for every
-large `R` there is a `C^ℓ` cylinder of period one in `t` solving the Floer equation of the capped
-data translated by `R` everywhere, within `C' e^{-κ R}` of the pre-glued map `w_R` at every
-point. -/
+/-- *Gluing a Floer cylinder to the input end of the pair of pants capped at $`1`.* Let
+$`2 < p < \infty` and $`1 \le \mathcal{l}`. Let the Hamiltonians {lean}`Hb` be $`C^{\mathcal{l}+1}`
+and of period one in $`t`, the neck length $`L > 4`, and {lean}`x` a one-periodic orbit of $`H_0`.
+Let {lean}`u` be a solution of the capped datum on the cylinder with almost complex structures
+$`J(s, t)`, jointly $`C^{\mathcal{l}}`, of period one in $`t` and equal to $`J_0(t)` for large $`s`,
+and {lean}`v` a Floer cylinder of the datum $`H_0(t) dt` and $`J_0(t)`. Suppose that {lean}`u` and
+{lean}`v` are $`C^{\mathcal{l}}` and of period one in $`t`, converge to {lean}`x` in $`C^1` at the
+rate $`e^{-\kappa |s|}`, {lean}`u` as $`s \to +\infty` and {lean}`v` as $`s \to -\infty`, have
+bounded $`t`-derivatives, and that their linearized operators
+$`D_u, D_v : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` have bounded right
+inverses. Suppose that {lean}`J` is bounded, with derivatives in the target point of {lean}`J` and
+of the zeroth-order term of the capped data that are bounded and Lipschitz. Then there is $`C'` such
+that for every large $`R` there is a $`C^{\mathcal{l}}` cylinder of period one in $`t` solving the
+Floer equation of the capped data translated by $`R` everywhere, within $`C' e^{-\kappa R}` of the
+pre-glued map $`w_R` at every point. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ (ℓ + 1) (uncurry (Hb r)))
@@ -245,23 +260,24 @@ theorem exists_eventually_exists_floerOperator_eq_zero_preglue_cappedCylinderCom
       periodic_cappedCylinderComponent Hb L Complex.I s t⟩)
     hJ2 hJC hJ' hJ'K hJ'L hG' hG'K hG'L
 
-/-- **The glued solutions at the input end of the pair of pants capped at `1` are transversal.**
-Let `2 < p < ∞`, the Hamiltonians `Hb` be `C²` and of period one in `t`, the neck length `L > 4`,
-`J_0` a family of endomorphisms of period one, and `x` a one-periodic orbit of `H_0`. Let `u` be a
-solution of the capped datum on the cylinder with endomorphisms `J(s, t)`, jointly `C¹` and equal
-to `J_0(t)` for large `s`, and `v` a Floer cylinder of the datum `H_0(t) dt` and `J_0(t)`. Suppose
-that `u` and `v` are `C¹`, converge to `x` in `C¹` at the rate `e^{-κ |s|}`, `u` as `s → +∞` and
-`v` as `s → -∞`, have bounded `t`-derivatives, and that their linearized operators
-`D_u, D_v : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` have bounded right inverses `Q_u`, `Q_v`. Suppose
-that `J` is bounded, with derivatives in the target point of `J` and of the zeroth-order term of
-the capped data that are bounded and Lipschitz. Then there are `C'` and `r > 0` such that for
-every large `R`, for the Floer section `S_R` of the capped data translated by `R` around the
-pre-glued map `w_R`:
+/-- *The glued solutions at the input end of the pair of pants capped at $`1` are transversal.* Let
+$`2 < p < \infty`, the Hamiltonians {lean}`Hb` be $`C^2` and of period one in $`t`, the neck length
+$`L > 4`, $`J_0` a family of endomorphisms of period one, and {lean}`x` a one-periodic orbit of
+$`H_0`. Let {lean}`u` be a solution of the capped datum on the cylinder with endomorphisms
+$`J(s, t)`, jointly $`C^1` and equal to $`J_0(t)` for large $`s`, and {lean}`v` a Floer cylinder of
+the datum $`H_0(t) dt` and $`J_0(t)`. Suppose that {lean}`u` and {lean}`v` are $`C^1`, converge to
+{lean}`x` in $`C^1` at the rate $`e^{-\kappa |s|}`, {lean}`u` as $`s \to +\infty` and {lean}`v` as
+$`s \to -\infty`, have bounded $`t`-derivatives, and that their linearized operators
+$`D_u, D_v : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` have bounded right
+inverses $`Q_u`, $`Q_v`. Suppose that {lean}`J` is bounded, with derivatives in the target point of
+{lean}`J` and of the zeroth-order term of the capped data that are bounded and Lipschitz. Then there
+are $`C'` and $`r > 0` such that for every large $`R`, for the Floer section $`S_R` of the capped
+data translated by $`R` around the pre-glued map $`w_R`:
 
-* at every `y ∈ W^{1,p}` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right inverse
-  of norm at most `16 (‖Q_u‖ + ‖Q_v‖)`;
-* some `ξ ∈ W^{1,p}` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a weak solution of the
-  Floer equation of the translated capped data. -/
+* at every $`y \in W^{1,p}` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear right
+  inverse of norm at most $`16 (\|Q_u\| + \|Q_v\|)`;
+* some $`\xi \in W^{1,p}` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a weak solution of the Floer equation of the translated capped data. -/
 theorem
     exists_eventually_rightInverse_fderiv_floerSection_preglue_cappedCylinderComponent_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -319,16 +335,18 @@ theorem
     (eventually_atTop_cappedCylinderComponent_eq (hHb zero) (by linarith) hJm) huF hvF hQu hQv
     huB hvB hJC hJ' hJ'K hJ'L hG' hG'K hG'L
 
-/-- **Classical solutions near the glued solutions at the input end of the pair of pants capped at
-`1` are determined by their kernel components.** Under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_eventually_rightInverse_fderiv_floerSection_preglue_cappedCylinderComponent_comp_add`,
-with `u` and `v` of period one in `t`, there is `r > 0` such that for every large gluing parameter
-`R` the linearized operator `D_{w_R}` of the capped data translated by `R` along the pre-glued map
-`w_R` has a right inverse `Q` of norm at most `8 (‖Q_u‖ + ‖Q_v‖)` with the following property. Let
-`u₁` and `u₂` be differentiable cylinders of period one in `t` solving the Floer equation of the
-translated capped data on the strip, and let `ξ₁, ξ₂ ∈ W^{1,p}(ℝ × S¹, V)` have the jets of
-`u₁ - w_R` and `u₂ - w_R` almost everywhere, with `‖ξ₁‖, ‖ξ₂‖ ≤ r`. If the kernel components
-`ξ_i - Q (D_{w_R} ξ_i) ∈ ker D_{w_R}` agree, then `u₁ = u₂`. -/
+/-- *Classical solutions near the glued solutions at the input end of the pair of pants capped at
+$`1` are determined by their kernel components.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm`.
+{name}`exists_eventually_rightInverse_fderiv_floerSection_preglue_cappedCylinderComponent_comp_add`,
+with {lean}`u` and {lean}`v` of period one in $`t`, there is $`r > 0` such that for every large
+gluing parameter $`R` the linearized operator $`D_{w_R}` of the capped data translated by $`R` along
+the pre-glued map $`w_R` has a right inverse $`Q` of norm at most $`8 (\|Q_u\| + \|Q_v\|)` with the
+following property. Let $`u_1` and $`u_2` be differentiable cylinders of period one in $`t` solving
+the Floer equation of the translated capped data on the strip, and let
+$`\xi_1, \xi_2 \in W^{1,p}(\mathbb{R} \times S^1, V)` have the jets of $`u_1 - w_R` and $`u_2 - w_R`
+almost everywhere, with $`\|\xi_1\|, \|\xi_2\| \le r`. If the kernel components
+$`\xi_i - Q (D_{w_R} \xi_i) \in \ker D_{w_R}` agree, then $`u_1 = u_2`. -/
 theorem
 exists_eventually_rightInverse_eq_of_floerOperator_eq_zero_preglue_cappedCylinderComponent_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -396,30 +414,35 @@ exists_eventually_rightInverse_eq_of_floerOperator_eq_zero_preglue_cappedCylinde
     (eventually_atTop_cappedCylinderComponent_eq (hHb zero) (by linarith) hJm) huF hvF hQu hQv
     huB hvB hJC hJ' hJ'K hJ'L hG' hG'K hG'L
 
-/-- **Solutions converging to a broken configuration at the input end of the pair of pants capped
-at `1` are glued solutions.** Let `2 < p < ∞`, the Hamiltonians `Hb` be `C²` and of period one in
-`t`, the neck length `L > 4`, `J_0` a family of endomorphisms of period one, and `x` a one-periodic
-orbit of `H_0`. Let `u` be a `C²` solution of the capped datum on the cylinder with endomorphisms
-`J(s, t)`, jointly `C¹` and equal to `J_0(t)` for large `s`, and `v` a `C²` Floer cylinder of the
-datum `H_0(t) dt` and `J_0(t)`, both of period one in `t`. Suppose that `u` and `v` converge to `x`
-in `C¹` at the rate `e^{-κ |s|}`, `u` as `s → +∞` and `v` as `s → -∞`, and to orbits `x₋` and `x₊`
-at their other ends, have bounded `t`-derivatives, and that their linearized operators
-`D_u, D_v : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` have bounded right inverses `Q_u`, `Q_v`. Suppose
-that `J` is bounded, with derivatives in the target point of `J` and of the zeroth-order term of
-the capped data that are bounded and Lipschitz. Let `R_k → ∞` and `w_k` be `C²` cylinders of
-period one in `t` solving the Floer equation of the capped data translated by `R_k`, whose
-translates `w_k(s ∓ R_k, t)` converge to `u` and to `v` in `C¹`, locally uniformly, within
-`C e^{-κ (R_k - |s|)}` in `C¹` of the stationary cylinder over `x` on the neck `|s| ≤ R_k - ρ` and
-within `C e^{-κ (|s| - R_k)}` of those over `x₋` and `x₊` beyond `∓(R_k + ρ)`.
+/-- *Solutions converging to a broken configuration at the input end of the pair of pants capped at
+$`1` are glued solutions.* Let $`2 < p < \infty`, the Hamiltonians {lean}`Hb` be $`C^2` and of
+period one in $`t`, the neck length $`L > 4`, $`J_0` a family of endomorphisms of period one, and
+{lean}`x` a one-periodic orbit of $`H_0`. Let {lean}`u` be a $`C^2` solution of the capped datum on
+the cylinder with endomorphisms $`J(s, t)`, jointly $`C^1` and equal to $`J_0(t)` for large $`s`,
+and {lean}`v` a $`C^2` Floer cylinder of the datum $`H_0(t) dt` and $`J_0(t)`, both of period one in
+$`t`. Suppose that {lean}`u` and {lean}`v` converge to {lean}`x` in $`C^1` at the rate
+$`e^{-\kappa |s|}`, {lean}`u` as $`s \to +\infty` and {lean}`v` as $`s \to -\infty`, and to orbits
+$`x_-` and $`x_+` at their other ends, have bounded $`t`-derivatives, and that their linearized
+operators $`D_u, D_v : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` have
+bounded right inverses $`Q_u`, $`Q_v`. Suppose that {lean}`J` is bounded, with derivatives in the
+target point of {lean}`J` and of the zeroth-order term of the capped data that are bounded and
+Lipschitz. Let $`R_k \to \infty` and $`w_k` be $`C^2` cylinders of period one in $`t` solving the
+Floer equation of the capped data translated by $`R_k`, whose translates $`w_k(s \mp R_k, t)`
+converge to {lean}`u` and to {lean}`v` in $`C^1`, locally uniformly, within
+$`C e^{-\kappa (R_k - |s|)}` in $`C^1` of the stationary cylinder over {lean}`x` on the neck
+$`|s| \le R_k - \rho` and within $`C e^{-\kappa (|s| - R_k)}` of those over $`x_-` and $`x_+` beyond
+$`\mp(R_k + \rho)`.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every large
-`k` the following holds for some right inverse `Q` of the linearized operator `D_{w_{R_k}}` of the
-translated capped data along the pre-glued map, of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. The class
-`ξ ∈ W^{1,p}(ℝ × S¹, V)` of the jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` is a weak solution of the Floer
-equation, and `ξ` is the only weak solution of norm at most `r` with that kernel component. So for
-every large `k`, `w_k` is the solution near `w_{R_k}` determined by a small element of the kernel
-of `D_{w_{R_k}}`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` of the translated capped data along the pre-glued map, of norm at most
+$`8 (\|Q_u\| + \|Q_v\|)`. The class $`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` of the jet of
+$`w_k - w_{R_k}` has norm at most $`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)`
+has norm at most $`\varepsilon`, $`w_{R_k} + \xi` is a weak solution of the Floer equation, and
+$`\xi` is the only weak solution of norm at most $`r` with that kernel component. So for every large
+$`k`, $`w_k` is the solution near $`w_{R_k}` determined by a small element of the kernel of
+$`D_{w_{R_k}}`.
+-/
 theorem
     exists_pos_forall_eventually_rightInverse_ae_eq_jet_sub_preglue_cappedCylinderComponent_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) {xm xp : ℝ → V} {ι : Type*} {l : Filter ι}

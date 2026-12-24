@@ -8,78 +8,89 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Orientation
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport along the associativity family where its configuration is fixed
 
-The associativity of the pair-of-pants product counts the members of the family
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, of Floer data on spheres
-with three moving input ends, whose centers `c_τ = TauCeti.Floer.associativityCenter` and scales
-`a_τ = TauCeti.Floer.associativityScale` follow the associativity path of plumbing factor
-`e^{-2πL} / 4`. Orienting the one-dimensional moduli spaces over the family, hence counting their
-boundaries with signs, starts from orientations of the determinant lines of the realizations
-`D_u : W^{1,2}_0 → L²` (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.movingEndsWeight c_τ`) of the linearized Floer operators of the members,
-transported along the parameter.
+The associativity of the pair-of-pants product counts the members of the family $`K_{\tau}`, given
+by {name}`TauCeti.Floer.associativityPerturbation` applied to $`H`, $`Hout`, $`G`, $`G'`, $`L` and
+$`\tau`, $`\tau \in \mathbb{R}`, of Floer data on spheres with three moving input ends, whose
+centers $`c_{\tau}`, given by {name}`TauCeti.Floer.associativityCenter` and scales $`a_{\tau}`,
+given by {name}`TauCeti.Floer.associativityScale` follow the associativity path of plumbing factor
+$`e^{-2\pi L} / 4`. Orienting the one-dimensional moduli spaces over the family, hence counting
+their boundaries with signs, starts from orientations of the determinant lines of the realizations
+$`D_u : W^{1,2}_0 \to L^2` ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the
+weight $`\operatorname{movingEndsWeight}(c_{\tau})`) of the linearized Floer operators of the
+members, transported along the parameter.
 
-The configuration `(c_τ, a_τ)` does not move for `τ ≤ 0`, where it is the plumbed configuration
-of `(x₁ x₂) x₃` (`TauCeti.Floer.associativityCenter_of_nonpos`,
-`TauCeti.Floer.associativityScale_of_nonpos`), nor for `τ ≥ 1`, where it is that of `x₁ (x₂ x₃)`
-(`TauCeti.Floer.associativityCenter_of_one_le`, `TauCeti.Floer.associativityScale_of_one_le`).
-There only the neck data of the two compositions are switched on, so the operators of the members
-act between the same spaces. This file proves, in the namespace `TauCeti.SymplecticForm`, for
-paths `μ ↦ (τ(μ), J_μ)` of parameters and almost complex structures along which the configuration
-is a fixed `(c, a)`:
+The configuration $`(c_{\tau}, a_{\tau})` does not move for $`\tau \le 0`, where it is the plumbed
+configuration of $`(x_1 x_2) x_3` ({name}`TauCeti.Floer.associativityCenter_of_nonpos`,
+{name}`TauCeti.Floer.associativityScale_of_nonpos`), nor for $`\tau \ge 1`, where it is that of
+$`x_1 (x_2 x_3)` ({name}`TauCeti.Floer.associativityCenter_of_one_le`,
+{name}`TauCeti.Floer.associativityScale_of_one_le`). There only the neck data of the two
+compositions are switched on, so the operators of the members act between the same spaces. This file
+proves, in the namespace {name}`TauCeti.SymplecticForm`, for paths
+$`\mu \mapsto (\tau(\mu), J_{\mu})` of parameters and almost complex structures along which the
+configuration is a fixed $`(c, a)`:
 
-* the operators `D_u` of the members `(J_p, K_{τ(p)})` depend continuously on the parameter `p`
-  (`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family`), which is the
-  continuity that orientation transport along the path requires; each member is Fredholm by
-  `isFredholm_floerConformalSobolevOperator_associativityPerturbation`;
-* orientation transport of the determinant lines of these operators along such a path depends
-  only on the data at its endpoints
-  (`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr`),
+* the operators $`D_u` of the members $`(J_p, K_{\tau(p)})` depend continuously on the parameter
+  $`p`
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_associativityPerturbation_family)}`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family`),
+  which is the continuity that orientation transport along the path requires; each member is
+  Fredholm by
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_associativityPerturbation`;
+* orientation transport of the determinant lines of these operators along such a path depends only
+  on the data at its endpoints
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr`),
   and transport around a loop is trivial
-  (`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_eq_map`).
+  ({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_eq_map`).
 
 A moduli space of the family varies the map as well as the member. Along paths of maps
-`u + d(μ, ·)`, where every `d(μ, ·)` vanishes near the ends, so that the maps keep the asymptotics
-of `u` but need not solve the Floer equation over the core:
+$`u + d(\mu, \cdot)`, where every $`d(\mu, \cdot)` vanishes near the ends, so that the maps keep the
+asymptotics of $`u` but need not solve the Floer equation over the core:
 
-* the operators `D_{u + d(p, ·)}` of the members `(J_p, K_{τ(p)})` depend continuously on the
-  parameter `p`
-  (`continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun_add_family`);
-* orientation transport along such a path of data and maps depends only on the data and maps at
-  its endpoints, and transport around a loop of data and maps is trivial: these are
-`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_congr`
+* the operators $`D_{u + d(p, \cdot)}` of the members $`(J_p, K_{\tau(p)})` depend continuously on
+  the parameter $`p`
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun_add_family)}`continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun_add_family`);
+* orientation transport along such a path of data and maps depends only on the data and maps at its
+  endpoints, and transport around a loop of data and maps is trivial: these are
+  {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_congr`
   and
-`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_eq_map`
+  {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_eq_map`
   respectively.
 
 These are the moving-ends statements
-`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr` and
-`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map`, and for paths of
-maps `continuousOn_floerConformalSobolevOperator_movingEnds_fun_add_family`,
-`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr` and
-`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map`, for the
-data of the family: far out on every end each member is the datum
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout` of the moving input ends
-(`TauCeti.Floer.associativityPerturbation_realChart_apply_one_eq_and_apply_I_eq`,
-`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq`), and
-the family is smooth jointly in the parameter
-(`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation_comp`).
+{name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`
+and
+{name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map`,
+and for paths of maps
+{name (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_movingEnds_fun_add_family)}`continuousOn_floerConformalSobolevOperator_movingEnds_fun_add_family`,
+{name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr`
+and
+{name (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map`,
+for the data of the family: far out on every end each member is the datum
+{name}`TauCeti.Floer.puncturedSpherePerturbation` applied to $`c`, $`a`, $`H` and $`Hout` of the
+moving input ends
+({name}`TauCeti.Floer.associativityPerturbation_realChart_apply_one_eq_and_apply_I_eq`,
+{name}`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq`),
+and the family is smooth jointly in the parameter
+({name}`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation_comp`).
 
-On `0 < τ < 1` the centers move, the members act on different spaces, and transport along `τ`
-there is not treated here.
+On $`0 < \tau < 1` the centers move, the members act on different spaces, and transport along
+$`\tau` there is not treated here.
 
 ## References
 
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through families of
   four-punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -95,10 +106,11 @@ namespace TauCeti.SymplecticForm
 
 open Floer
 
-/-- Where the configuration of the associativity path at `τ` is `(c, a)`, the member `K_τ` of the
-associativity family is, beyond `s = 2` in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of
-every input end and in the positive end chart `φ'_∞` of the output end, the datum
-`puncturedSpherePerturbation c a H Hout` of the moving input ends. -/
+/-- Where the configuration of the associativity path at {lean}`τ` is $`(c, a)`, the member
+$`K_{\tau}` of the associativity family is, beyond $`s = 2` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of every input end and in
+the positive end chart $`\varphi'_{\infty}` of the output end, the datum
+{lean}`puncturedSpherePerturbation c a H Hout` of the moving input ends. -/
 private theorem associativityPerturbation_eq_endData_of_eq {M : Type*} {H : Fin 3 → ℝ → M → ℝ}
     {Hout G G' : ℝ → M → ℝ} (hH : ∀ i, Periodic (H i) 1) (hHout : Periodic Hout 1) {L τ : ℝ}
     (hL : 2 < L) {c a : Fin 3 → ℂ}
@@ -128,10 +140,10 @@ private theorem associativityPerturbation_eq_endData_of_eq {M : Type*} {H : Fin 
     fun ζ hζ ↦ associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq hL hHout
       (by linarith)⟩
 
-/-- Where the configuration of the associativity path at `τ` is `(c, a)`, the scales `a i` are
-nonzero, the disks of radii `‖a i‖ / 2` about the centers `c i` are disjoint, and they lie in the
-disk of radius `2 e^{2π}`: the configuration hypotheses of the analysis on spheres with moving
-input ends. -/
+/-- Where the configuration of the associativity path at {lean}`τ` is $`(c, a)`, the scales $`a(i)`
+are nonzero, the disks of radii $`\|a i\| / 2` about the centers $`c(i)` are disjoint, and they lie
+in the disk of radius $`2 e^{2\pi}`: the configuration hypotheses of the analysis on spheres with
+moving input ends. -/
 private theorem associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le_of_eq
     {L τ : ℝ} (hL : 0 ≤ L) {c a : Fin 3 → ℂ}
     (hc : associativityCenter (Real.exp (-(2 * π * L)) / 4) τ = c)
@@ -141,10 +153,10 @@ private theorem associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm
   subst hc ha
   exact associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le hL τ
 
-/-- Along parameters `τ p`, `C^n` at every `p ∈ s`, where the configuration of the associativity
-path is a fixed `(c, a)`, the component `K_{τ p}(z)(v)` of the associativity family is `C^n` jointly
-in the parameter, the domain point and the target point at `((p, z), u z)` for `z` off the
-centers `c i`. -/
+/-- Along parameters {lean}`τ p`, $`C^n` at every $`p \in s`, where the configuration of the
+associativity path is a fixed $`(c, a)`, the component $`K_{\tau p}(z)(v)` of the associativity
+family is $`C^n` jointly in the parameter, the domain point and the target point at
+{lean}`((p, z), u z)` for {lean}`z` off the centers $`c(i)`. -/
 private theorem contDiffAt_uncurry_associativityPerturbation_comp_of_eq {n : ℕ∞}
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Fin 3 → ℝ → V → ℝ}
     {Hout G G' : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
@@ -164,20 +176,22 @@ private theorem contDiffAt_uncurry_associativityPerturbation_comp_of_eq {n : ℕ
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Continuity of the operators along the associativity family where its configuration is
-fixed.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period one, let
-`L > 4`, and let `τ(p)` be parameters of the associativity family depending on `p` in a subset
-`s` of a normed space, `C²` at every point of `s`, along which the configuration of the
-associativity path of plumbing factor `e^{-2πL} / 4` is a fixed `(c, a)`; for instance any
-`τ(p) ≤ 0`, or any `τ(p) ≥ 1`. Let `J_p` be almost complex structures on the sphere minus the
-centers, `C¹` jointly in the parameter, the domain point and the target point along the graph of
-a map `u` which is `C¹` off the centers, and equal beyond `s = 2` to `C¹` families `J_e i (t)` in
-the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of every input end and `J_out (t)` in the
-positive end chart `φ'_∞` of the output end. Suppose that beyond `s = 2` the map `u` solves the
-Floer equation of every member `(J_p, K_{τ(p)})`, its loops in the end charts converging
-uniformly to loops continuous on `[0, 1]`, with slice defects tending uniformly to zero. Then the
-realizations `D_u : W^{1,2}_0 → L²` of the linearized Floer operators of `(J_p, K_{τ(p)})`, for
-the weight `movingEndsWeight c`, depend continuously on `p ∈ s` in the operator norm. -/
+/-- *Continuity of the operators along the associativity family where its configuration is fixed.*
+Let the Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2` of period
+one, let $`L > 4`, and let $`\tau(p)` be parameters of the associativity family depending on $`p` in
+a subset {lean}`s` of a normed space, $`C^2` at every point of {lean}`s`, along which the
+configuration of the associativity path of plumbing factor $`e^{-2\pi L} / 4` is a fixed $`(c, a)`;
+for instance any $`\tau(p) \le 0`, or any $`\tau(p) \ge 1`. Let $`J_p` be almost complex structures
+on the sphere minus the centers, $`C^1` jointly in the parameter, the domain point and the target
+point along the graph of a map {lean}`u` which is $`C^1` off the centers, and equal beyond $`s = 2`
+to $`C^1` families $`J_e i (t)` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of every input end and
+$`J_{\mathrm{out}}(t)` in the positive end chart $`\varphi'_{\infty}` of the output end. Suppose
+that beyond $`s = 2` the map {lean}`u` solves the Floer equation of every member
+$`(J_p, K_{\tau(p)})`, its loops in the end charts converging uniformly to loops continuous on
+$`[0, 1]`, with slice defects tending uniformly to zero. Then the realizations
+$`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operators of $`(J_p, K_{\tau(p)})`, for the
+weight {lean}`movingEndsWeight c`, depend continuously on $`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_associativityPerturbation_family
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
@@ -259,31 +273,36 @@ theorem continuousOn_floerConformalSobolevOperator_associativityPerturbation_fam
       hL hτ hτc u Complex.I)
     hu hF hFout hux hδ huxout hδout p hp
 
-/-- **Orientation transport along the associativity family where its configuration is fixed
-depends only on the endpoints.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C⁴`
-of period one and let `L > 4`. For each input end `i`, let `x i` be an orbit of `H i` starting at
-a nondegenerate fixed point of its time-one map and let `J_e i` be a `C²` family of almost complex
-structures compatible along `x i`; for the output end, let `x_out` and `J_out` be the same data for
-the Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read in its positive end chart. Let `u`
-be `C³` on the plane minus the centers `c i`, with loops in the end charts converging uniformly to
-the orbits and slice defects tending uniformly to zero.
+/-- *Orientation transport along the associativity family where its configuration is fixed depends
+only on the endpoints.* Let the Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be
+jointly $`C^4` of period one and let $`L > 4`. For each input end $`i`, let $`x(i)` be an orbit of
+$`H(i)` starting at a nondegenerate fixed point of its time-one map and let $`J_e i` be a $`C^2`
+family of almost complex structures compatible along $`x(i)`; for the output end, let {lean}`xout`
+and {lean}`Jout` be the same data for the Hamiltonian $`H'(t, y) = -\mathrm{Hout}(-t, y)` of the
+output end read in its positive end chart. Let {lean}`u` be $`C^3` on the plane minus the centers
+$`c(i)`, with loops in the end charts converging uniformly to the orbits and slice defects
+tending uniformly to zero.
 
-Let `μ ↦ (τ_k(μ), J_{k,μ})`, `k = 1, 2`, be two paths of parameters of the associativity family
-and `ω`-tame almost complex structures such that for `μ ∈ [[a₀, b₀]]` the configuration of the
-associativity path at `τ_k(μ)` is a fixed `(c, a)` (for instance `τ_k(μ) ≤ 0` throughout, or
-`τ_k(μ) ≥ 1` throughout), `τ_k` is `C⁴` at `μ`, and the structures are `C³` jointly in the
-parameter, the domain point and the target point along the graph of `u`, compatible with `ω` along
-`u`, and beyond `s = 2` equal to `J_e i (t)` in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))`
-of every input end and to `J_out (t)` in the positive end chart `φ'_∞`, where `u` solves the Floer
-equation of `(J_{1,μ}, K_{τ₁(μ)})`. Suppose the two paths have the same parameters and structures
-at `μ = a₀` and at `μ = b₀`, and that their operators `D_u` are continuous in `μ` and Fredholm on
-`[[a₀, b₀]]`, as orientation transport requires; the continuity holds by
-`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family` and the Fredholm
-property by `isFredholm_floerConformalSobolevOperator_associativityPerturbation`. Then
-transporting an orientation of the determinant line of `D_u` for the data at `a₀` to `b₀` along
-the first path, and along the second path, gives the same orientation of the determinant line of
-`D_u` for the data at `b₀`, once the determinant lines of the equal operators of the two paths at
-`a₀` and at `b₀` are identified by `LinearMap.detLineCongrOfEq`. -/
+Let $`\mu \mapsto (\tau_k(\mu), J_{k,\mu})`, $`k = 1, 2`, be two paths of parameters of the
+associativity family and {lean}`ω`-tame almost complex structures such that for
+$`\mu \in [[a_0, b_0]]` the configuration of the associativity path at $`\tau_k(\mu)` is a fixed
+$`(c, a)` (for instance $`\tau_k(\mu) \le 0` throughout, or $`\tau_k(\mu) \ge 1` throughout),
+$`\tau_k` is $`C^4` at $`\mu`, and the structures are $`C^3` jointly in the parameter, the domain
+point and the target point along the graph of {lean}`u`, compatible with {lean}`ω` along {lean}`u`,
+and beyond $`s = 2` equal to $`J_e i (t)` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of every input end and to
+$`J_{\mathrm{out}}(t)` in the positive end chart $`\varphi'_{\infty}`, where {lean}`u` solves the
+Floer equation of $`(J_{1,\mu}, K_{\tau_1(\mu)})`. Suppose the two paths have the same parameters
+and structures at $`\mu = a_0` and at $`\mu = b_0`, and that their operators $`D_u` are continuous
+in $`\mu` and Fredholm on $`[[a_0, b_0]]`, as orientation transport requires; the continuity holds
+by {name}`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family` and the
+Fredholm property by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_associativityPerturbation`.
+Then transporting an orientation of the determinant line of $`D_u` for the data at {lean}`a₀` to
+{lean}`b₀` along the first path, and along the second path, gives the same orientation of the
+determinant line of $`D_u` for the data at {lean}`b₀`, once the determinant lines of the equal
+operators of the two paths at {lean}`a₀` and at {lean}`b₀` are identified by
+{name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))
@@ -432,14 +451,15 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_associativityP
     (fun _ ↦ by simp only [hτa]) hJb (fun _ ↦ by simp only [hτb]) (fun _ ↦ by simp only [hτb])
     hT₁ hFr₁ hT₂ hFr₂
 
-/-- **Orientation transport around a loop of the associativity family where its configuration is
-fixed is trivial.** Under the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr` on a
-single path `μ ↦ (τ(μ), J_μ)` of parameters and almost complex structures, along which the
-configuration of the associativity path is a fixed `(c, a)`, with the same parameter and structures
-at `μ = a₀` and at `μ = b₀`, transporting an orientation of the determinant line of `D_u` from `a₀`
-to `b₀` along the path is the identification of the determinant lines of the equal operators at
-`a₀` and at `b₀`. So the determinant lines are orientable over every such loop. -/
+/-- *Orientation transport around a loop of the associativity family where its configuration is
+fixed is trivial.* Under the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr` on
+a single path $`\mu \mapsto (\tau(\mu), J_{\mu})` of parameters and almost complex structures, along
+which the configuration of the associativity path is a fixed $`(c, a)`, with the same parameter and
+structures at $`\mu = a_0` and at $`\mu = b_0`, transporting an orientation of the determinant line
+of $`D_u` from {lean}`a₀` to {lean}`b₀` along the path is the identification of the determinant
+lines of the equal operators at {lean}`a₀` and at {lean}`b₀`. So the determinant lines are
+orientable over every such loop. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_eq_map
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))
@@ -548,18 +568,19 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_associativityP
 
 /-! ### Paths of data and maps -/
 
-/-- **Continuity of the operators along the associativity family and a family of maps where its
-configuration is fixed.** Let the Hamiltonians, the parameters `τ(p)` with fixed configuration
-`(c, a)`, the end structures and the almost complex structures `J_p` be as in
-`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family`, and let `d` be a
-family of maps, jointly `C³` in `(p, z)` off the centers, with every `d(p, ·)` vanishing near every
-point beyond `s = 2` of every end. Suppose that the structures are `C¹` jointly in the parameter,
-the domain point and the target point along the graphs of the maps `u + d(p, ·)`, and that `u` is
-`C¹` off the centers and, on the ends, solves the Floer equation of every member with the
-asymptotics of `continuousOn_floerConformalSobolevOperator_associativityPerturbation_family`. Then
-the realizations `D_{u + d(p, ·)}` of the linearized Floer operators of the members
-`(J_p, K_{τ(p)})` along the maps `u + d(p, ·)`, which need not solve the Floer equation over the
-core, depend continuously on `p ∈ s` in the operator norm. -/
+/-- *Continuity of the operators along the associativity family and a family of maps where its
+configuration is fixed.* Let the Hamiltonians, the parameters $`\tau(p)` with fixed configuration
+$`(c, a)`, the end structures and the almost complex structures $`J_p` be as in
+{name}`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family`, and let
+{lean}`d` be a family of maps, jointly $`C^3` in $`(p, z)` off the centers, with every
+$`d(p, \cdot)` vanishing near every point beyond $`s = 2` of every end. Suppose that the structures
+are $`C^1` jointly in the parameter, the domain point and the target point along the graphs of the
+maps $`u + d(p, \cdot)`, and that {lean}`u` is $`C^1` off the centers and, on the ends, solves the
+Floer equation of every member with the asymptotics of
+{name}`continuousOn_floerConformalSobolevOperator_associativityPerturbation_family`. Then the
+realizations $`D_{u + d(p, \cdot)}` of the linearized Floer operators of the members
+$`(J_p, K_{\tau(p)})` along the maps $`u + d(p, \cdot)`, which need not solve the Floer equation
+over the core, depend continuously on $`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun_add_family
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
@@ -648,28 +669,28 @@ theorem continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun
       hG hGs hG' hG's hL hτ hτc (fun w ↦ u w + d (p', w)) Complex.I p' hp' z hz)
     hu hF hFout hux hδ huxout hδout p hp
 
-/-- **Orientation transport along the associativity family and paths of maps where its
-configuration is fixed depends only on the endpoints.** Let the Hamiltonians, orbits and end
-structures be as in
-`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr`, let
-`u` be `C³` on the plane minus the centers, with loops in the end charts converging uniformly to
-the orbits and slice defects tending uniformly to zero, and let `μ ↦ (τ_k(μ), J_{k,μ})`,
-`k = 1, 2`, be two paths of parameters and `ω`-tame almost complex structures as there, along which
-the configuration of the associativity path is a fixed `(c, a)` for `μ ∈ [[a₀, b₀]]`, where `u`
-solves the Floer equation of `(J_{1,μ}, K_{τ₁(μ)})` on the ends.
+/-- *Orientation transport along the associativity family and paths of maps where its configuration
+is fixed depends only on the endpoints.* Let the Hamiltonians, orbits and end structures be as in
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_congr`,
+let {lean}`u` be $`C^3` on the plane minus the centers, with loops in the end charts converging
+uniformly to the orbits and slice defects tending uniformly to zero, and let
+$`\mu \mapsto (\tau_k(\mu), J_{k,\mu})`, $`k = 1, 2`, be two paths of parameters and {lean}`ω`-tame
+almost complex structures as there, along which the configuration of the associativity path is a
+fixed $`(c, a)` for $`\mu \in [[a_0, b_0]]`, where {lean}`u` solves the Floer equation of
+$`(J_{1,\mu}, K_{\tau_1(\mu)})` on the ends.
 
-Let `d_k` be two families of maps, jointly `C⁵` in `(μ, z)` off the centers, with every
-`d_k(μ, ·)` vanishing near every point beyond `s = 2` of every end, and consider the paths of maps
-`u + d_k(μ, ·)`, which need not solve the Floer equation over the core. Suppose that along them
-the structures are `C³` jointly in the parameter, the domain point and the target point and
-compatible with `ω`, that the two paths have the same parameters, structures and maps at `μ = a₀`
-and at `μ = b₀`, and that the operators `D_{u + d_k(μ, ·)}` of the members are continuous in `μ`
-and Fredholm on `[[a₀, b₀]]`; the continuity holds by
-`continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun_add_family`. Then
-transporting an orientation of the determinant line of the operator at `a₀` to `b₀` along the
-first path, and along the second path, gives the same orientation of the determinant line of the
-operator at `b₀`, once the determinant lines of the equal operators of the two paths at `a₀` and
-at `b₀` are identified by `LinearMap.detLineCongrOfEq`. -/
+Let $`d_k` be two families of maps, jointly $`C^5` in $`(\mu, z)` off the centers, with every
+$`d_k(\mu, \cdot)` vanishing near every point beyond $`s = 2` of every end, and consider the paths
+of maps $`u + d_k(\mu, \cdot)`, which need not solve the Floer equation over the core. Suppose that
+along them the structures are $`C^3` jointly in the parameter, the domain point and the target point
+and compatible with {lean}`ω`, that the two paths have the same parameters, structures and maps at
+$`\mu = a_0` and at $`\mu = b_0`, and that the operators $`D_{u + d_k(\mu, \cdot)}` of the members
+are continuous in $`\mu` and Fredholm on $`[[a_0, b_0]]`; the continuity holds by
+{name}`continuousOn_floerConformalSobolevOperator_associativityPerturbation_fun_add_family`. Then
+transporting an orientation of the determinant line of the operator at {lean}`a₀` to {lean}`b₀`
+along the first path, and along the second path, gives the same orientation of the determinant line
+of the operator at {lean}`b₀`, once the determinant lines of the equal operators of the two paths at
+{lean}`a₀` and at {lean}`b₀` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem
 detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_congr
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
@@ -835,15 +856,16 @@ detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbat
     (fun _ ↦ by simp only [hτa]) hda hJb (fun _ ↦ by simp only [hτb]) (fun _ ↦ by simp only [hτb])
     hdb hT₁ hFr₁ hT₂ hFr₂
 
-/-- **Orientation transport around a loop of the associativity family and maps where its
-configuration is fixed is trivial.** Under the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_congr`
-on a single path `μ ↦ (τ(μ), J_μ)` of parameters and almost complex structures, along which the
-configuration of the associativity path is a fixed `(c, a)`, and a single path of maps
-`μ ↦ u + d(μ, ·)`, with the same parameter, structures and map at `μ = a₀` and at `μ = b₀`,
-transporting an orientation of the determinant line of the operator at `a₀` to `b₀` along the path
-is the identification of the determinant lines of the equal operators at `a₀` and at `b₀`. So the
-determinant lines are orientable over every such loop of data and maps. -/
+/-- *Orientation transport around a loop of the associativity family and maps where its
+configuration is fixed is trivial.* Under the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_congr`
+on a single path $`\mu \mapsto (\tau(\mu), J_{\mu})` of parameters and almost complex structures,
+along which the configuration of the associativity path is a fixed $`(c, a)`, and a single path of
+maps $`\mu \mapsto u + d(\mu, \cdot)`, with the same parameter, structures and map at $`\mu = a_0`
+and at $`\mu = b_0`, transporting an orientation of the determinant line of the operator at
+{lean}`a₀` to {lean}`b₀` along the path is the identification of the determinant lines of the equal
+operators at {lean}`a₀` and at {lean}`b₀`. So the determinant lines are orientable over every such
+loop of data and maps. -/
 theorem
 detLineOrientationTransport_floerConformalSobolevOperator_associativityPerturbation_fun_add_eq_map
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}

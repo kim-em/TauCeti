@@ -24,58 +24,65 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.MetricSpace.Annulus
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of finite-energy punctures of pseudoholomorphic maps in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, taming a smooth almost complex structure `J₀`, and let `u` be a `C¹`,
-`J₀`-holomorphic map on a punctured disc `B_R(z₀) \ {z₀}` of `ℝ × ℝ`, written as the Floer
-equation with zero perturbation, of finite energy `∫ ω(∂ₛu, ∂ₜu)`. This file proves that `u`
-extends continuously across the puncture
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuousOn_update_of_finite_energy`), with no
-condition on where the map takes its values; for a map into a symplectic vector space with compact
-image this is `TauCeti.SymplecticForm.exists_continuousOn_update_of_finite_energy`. When `u` is
-`C¹`, the filled map is smooth on the whole disc
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`). Off the
-puncture this is elliptic regularity
-(`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero`). At the
-puncture, in the chart at the limit, a punctured disc about `z₀` is mapped into a compact ball on
-which `J₀` is tamed by a constant form, and the removal of singularities in a vector space
-(`TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`) applies to the coordinate
-expression of `u`, since `J₀` is smooth. Together these are the removal of singularities for
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, taming a smooth almost complex structure $`J_0`, and let $`u` be a $`C^1`,
+$`J_0`-holomorphic map on a punctured disc $`B_R(z_0) \setminus \{z_0\}` of
+$`\mathbb{R} \times \mathbb{R}`, written as the Floer equation with zero perturbation, of finite
+energy $`\int \omega(\partial_s u, \partial_t u)`. This file proves that $`u` extends continuously
+across the puncture
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuousOn_update_of_finite_energy`), with
+no condition on where the map takes its values; for a map into a symplectic vector space with
+compact image this is {name}`TauCeti.SymplecticForm.exists_continuousOn_update_of_finite_energy`.
+When $`u` is $`C^1`, the filled map is smooth on the whole disc
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`). Off
+the puncture this is elliptic regularity
+({name}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero`). At the
+puncture, in the chart at the limit, a punctured disc about $`z_0` is mapped into a compact ball on
+which $`J_0` is tamed by a constant form, and the removal of singularities in a vector space
+({name}`TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`) applies to the coordinate
+expression of $`u`, since $`J_0` is smooth. Together these are the removal of singularities for
 pseudoholomorphic curves in a closed manifold.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Puncture`, sizes in `M` are measured through
-an injective differentiable map `e : M → F`, such as a Whitney embedding, with respect to which
-`J₀` is uniformly tame.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Puncture`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F`, such as a Whitney embedding, with respect to
+which $`J_0` is uniformly tame.
 
 The proof localizes the map in a single chart and then applies the vector-space theorem.
 
-* **A chart in which `J₀` is tamed by a constant form.** Around a limit point `q` of `u` at the
-  puncture, read `J₀` in the chart of `M` at `q` and then in linear coordinates `L` on a Euclidean
-  space `W` in which its value at `q` is an orthogonal complex structure `J_c`
-  (`TauCeti.SmoothAlmostComplexStructure.chartStructure`). Then the constant form
-  `ω₀ = ⟪J_c ·, ·⟫` satisfies `ω₀(v, J_c w) = ⟪v, w⟫`, and it tames the structure read in the
-  chart, with constant `1 / 2`, on a closed ball `K` about the image of `q`
-  (`TauCeti.SmoothAlmostComplexStructure.exists_chartStructure_tames`). A `J₀`-holomorphic map
-  read in this chart solves `∂ₜv = J(v) ∂ₛv` for the structure read in the chart
-  (`TauCeti.SmoothTwoForm.contDiffAt_and_fderiv_I_eq_chartStructure`).
-* **Decay.** By `IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE`,
-  `|z - z₀|² ρ(z) → 0` for the energy density `ρ`. Where the map lies in the chart, `ρ` controls the
-  derivative of its coordinate expression `v`, so `|w - w₀| ‖dv(w)‖ → 0` there, in the complex
-  coordinate `w` of the domain; and the images of small circles about the puncture are small
-  (`IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE`).
-* **Localization.** On an annulus about the puncture mapped into the chart ball `K`, the energy
-  and the scaled derivative of `v` are small, so the whole annulus has small image
-  (`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le`).
-  Starting from a small circle near `q`, an induction on the outer radius of the annulus
-  (`TauCeti.mapsTo_setOf_le_norm_sub_le_of_forall_mapsTo`) keeps every annulus about the puncture
-  inside the chart, so a whole punctured disc is mapped into the chart.
+* *A chart in which $`J_0` is tamed by a constant form.* Around a limit point $`q` of $`u` at the
+  puncture, read $`J_0` in the chart of $`M` at $`q` and then in linear coordinates $`L` on a
+  Euclidean space $`W` in which its value at $`q` is an orthogonal complex structure $`J_c`
+  ({name}`TauCeti.SmoothAlmostComplexStructure.chartStructure`). Then the constant form
+  $`\omega_0 = \langle J_c \cdot, \cdot \rangle` satisfies
+  $`\omega_0(v, J_c w) = \langle v, w \rangle`, and it tames the structure read in the chart, with
+  constant $`1 / 2`, on a closed ball $`K` about the image of $`q`
+  ({name}`TauCeti.SmoothAlmostComplexStructure.exists_chartStructure_tames`). A $`J_0`-holomorphic
+  map read in this chart solves $`\partial_t v = J(v) \partial_s v` for the structure read in the
+  chart ({name}`TauCeti.SmoothTwoForm.contDiffAt_and_fderiv_I_eq_chartStructure`).
+* *Decay.* By
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE)}`IsNondegenerate.tendsto_norm_sub_sq_mul_floerEnergyDensity_nhdsNE`,
+  $`|z - z_0|^2 \rho(z) \to 0` for the energy density $`\rho`. Where the map lies in the chart,
+  $`\rho` controls the derivative of its coordinate expression $`v`, so $`|w - w_0| \|dv(w)\| \to 0`
+  there, in the complex coordinate $`w` of the domain; and the images of small circles about the
+  puncture are small
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE)}`IsNondegenerate.tendsto_norm_sub_mul_norm_fderiv_comp_nhdsNE`).
+* *Localization.* On an annulus about the puncture mapped into the chart ball $`K`, the energy and
+  the scaled derivative of $`v` are small, so the whole annulus has small image
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le`).
+  Starting from a small circle near $`q`, an induction on the outer radius of the annulus
+  ({name}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_forall_mapsTo`) keeps every annulus about the
+  puncture inside the chart, so a whole punctured disc is mapped into the chart.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.5
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.5
   (removal of singularities).
 -/
 
@@ -94,9 +101,10 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 open SmoothAlmostComplexStructure
 
-/-- **Constants for the localization.** For `r > 0`, `B ≥ 0` and `δ > 0` there are `η > 0` and
-`0 < ε ≤ δ` such that the bound of the neck estimate, with tameness constant `1 / 2`, bound `B` on
-the structure, bound `η` on the scaled derivative and energy below `ε`, is at most `r / 4`. -/
+/-- *Constants for the localization.* For $`r > 0`, $`B \ge 0` and $`\delta > 0` there are
+$`\eta > 0` and $`0 < \varepsilon \le \delta` such that the bound of the neck estimate, with
+tameness constant $`1 / 2`, bound {lean}`B` on the structure, bound $`\eta` on the scaled derivative
+and energy below $`\varepsilon`, is at most $`r / 4`. -/
 private theorem exists_pos_neck_bound_le {r B δ : ℝ} (hr : 0 < r) (hB : 0 ≤ B) (hδ : 0 < δ) :
     ∃ η > 0, ∃ ε > 0, ε ≤ δ ∧ ∀ E' < ε, 6 * (π + 1) * η +
       2 * ((1 + B) * (2 * π + (1 + B) ^ 2 / (1 / 2)) * √(32 * E' / π)) ≤ r / 4 := by
@@ -117,10 +125,11 @@ private theorem exists_pos_neck_bound_le {r B δ : ℝ} (hr : 0 < r) (hB : 0 ≤
       _ = r / 16 := by field_simp
   linarith
 
-/-- **Decay of the scaled derivative.** Let `v : ℂ → W` satisfy `‖dv(w)‖ ≤ C ‖∂ₛv(w)‖` and
-`‖∂ₛv(w)‖² ≤ A ρ(z)` on a set `T`, where `z` has complex coordinate `w` and `ρ(z) ≥ 0`. If
-`‖z - z₀‖² ρ(z) → 0` as `z → z₀`, then near the point `w₀` with real coordinates `z₀`,
-`‖w - w₀‖ ‖dv(w)‖ ≤ η` on `T`. -/
+/-- *Decay of the scaled derivative.* Let $`v : \mathbb{C} \to W` satisfy
+$`\|dv(w)\| \le C \|\partial_s v(w)\|` and $`\|\partial_s v(w)\|^2 \le A \rho(z)` on a set
+{lean}`T`, where $`z` has complex coordinate $`w` and $`\rho(z) \ge 0`. If
+$`\|z - z_0\|^2 \rho(z) \to 0` as $`z \to z_0`, then near the point $`w_0` with real coordinates
+{lean}`z₀`, $`\|w - w_0\| \|dv(w)\| \le \eta` on {lean}`T`. -/
 private theorem eventually_norm_sub_mul_norm_fderiv_le {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] {v : ℂ → W} {ρ : ℝ × ℝ → ℝ} {z₀ : ℝ × ℝ} {T : Set ℂ} {A C η : ℝ}
     (hA : 0 ≤ A) (hC : 0 < C) (hη : 0 < η)
@@ -157,9 +166,10 @@ private theorem eventually_norm_sub_mul_norm_fderiv_le {W : Type*} [NormedAddCom
     _ ≤ C * (η / C) := by gcongr
     _ = η := by field_simp
 
-/-- **Small energy on small annuli.** Let `0 ≤ F ≤ g` on a set `T`, with `g` integrable on the disc
-`B_R(w₀)` and nonnegative on the punctured disc. For every `ε > 0`, the integral of `F` over every
-annulus about `w₀` contained in `T`, of outer radius small enough, is less than `ε`. -/
+/-- *Small energy on small annuli.* Let $`0 \le F \le g` on a set {lean}`T`, with {lean}`g`
+integrable on the disc $`B_R(w_0)` and nonnegative on the punctured disc. For every
+$`\varepsilon > 0`, the integral of {lean}`F` over every annulus about {lean}`w₀` contained in
+{lean}`T`, of outer radius small enough, is less than {lean}`ε`. -/
 private theorem eventually_setIntegral_setOf_le_norm_sub_le_lt {F g : ℂ → ℝ} {w₀ : ℂ} {R : ℝ}
     {T : Set ℂ} (hR : 0 < R) (hg : IntegrableOn g (ball w₀ R))
     (hg0 : ∀ w ∈ ball w₀ R \ {w₀}, 0 ≤ g w) (hF0 : ∀ w, 0 ≤ F w) (hFg : ∀ w ∈ T, F w ≤ g w)
@@ -194,13 +204,15 @@ private theorem eventually_setIntegral_setOf_le_norm_sub_le_lt {F g : ℂ → �
         setIntegral_mono_set hgb hg0b (hAsub.trans sdiff_subset).eventuallySubset
     _ < ε := hgsmall
 
-/-- **Small annuli have small image.** Let `J` be `C²` on an open set `U` containing a compact set
-`K`, with `J(x)² = -1`, `‖J(x)‖ ≤ B` and tameness constant `1 / 2` for `ω` on `K`. Let `v` solve
-`∂ₜv = J(v) ∂ₛv`, be `C³` and take values in `K` at the points of a set `P` in the punctured disc
-`B_R(w₀) \ {w₀}`, with `‖∂ₛv‖² ≤ g` there for `g` integrable on the disc and nonnegative on the
-punctured disc. If the scaled derivative `‖w - w₀‖ ‖dv(w)‖` tends to `0` at `w₀` along `P`, then
-for every `ε > 0` every small enough annulus about `w₀` contained in `P` has image under `v` of
-diameter at most `ε`. -/
+/-- *Small annuli have small image.* Let {lean}`J` be $`C^2` on an open set {lean}`U` containing a
+compact set {lean}`K`, with $`J(x)^2 = -1`, $`\|J(x)\| \le B` and tameness constant $`1 / 2` for
+{lean}`ω` on {lean}`K`. Let {lean}`v` solve $`\partial_t v = J(v) \partial_s v`, be $`C^3` and take
+values in {lean}`K` at the points of a set {lean}`P` in the punctured disc
+$`B_R(w_0) \setminus \{w_0\}`, with $`\|\partial_s v\|^2 \le g` there for {lean}`g` integrable on
+the disc and nonnegative on the punctured disc. If the scaled derivative $`\|w - w_0\| \|dv(w)\|`
+tends to $`0` at {lean}`w₀` along {lean}`P`, then for every $`\varepsilon > 0` every small enough
+annulus about {lean}`w₀` contained in {lean}`P` has image under {lean}`v` of diameter at most
+{lean}`ε`. -/
 private theorem eventually_norm_sub_le_annulus {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {ω : SymplecticForm V}
     {J₀ : AlmostComplexStructure V} (hω : ∀ x y, ω x (J₀ y) = ⟪x, y⟫) {J : V → V →L[ℝ] V}
@@ -241,9 +253,9 @@ private theorem eventually_norm_sub_le_annulus {V : Type*} [NormedAddCommGroup V
       (hρ.trans (hb.2.trans_le (min_le_right _ _)))), (hA hy).1.2⟩ (hA hy)) z hz z' hz'
   exact (hd.trans (hdiam _ hE')).trans_eq (by ring)
 
-/-- **Finite energy from a pointwise bound.** If `v` is `C¹` on the punctured disc
-`B_R(w₀) \ {w₀}`, with `‖∂ₛv‖² ≤ g` there for `g` integrable on the disc, then `‖∂ₛv‖²` is
-integrable on the disc. -/
+/-- *Finite energy from a pointwise bound.* If {lean}`v` is $`C^1` on the punctured disc
+$`B_R(w_0) \setminus \{w_0\}`, with $`\|\partial_s v\|^2 \le g` there for {lean}`g` integrable on
+the disc, then $`\|\partial_s v\|^2` is integrable on the disc. -/
 private theorem integrableOn_sq_norm_fderiv_one_ball {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] {v : ℂ → W} {g : ℂ → ℝ} {w₀ : ℂ} {R : ℝ}
     (hv : ContDiffOn ℝ 1 v (ball w₀ R \ {w₀})) (hg : IntegrableOn g (ball w₀ R))
@@ -259,13 +271,15 @@ private theorem integrableOn_sq_norm_fderiv_one_ball {W : Type*} [NormedAddCommG
   rw [one_mul, add_zero]
   exact hvg w hw
 
-/-- **Finite energy of the coordinate expression.** Let `u` be `C³` and `J₀`-holomorphic on a
-punctured disc `B_R(z₀) \ {z₀}` of `ℝ × ℝ`, with integrable energy density `ρ` on `B_R(z₀)`, and
-let `v = L ∘ φ ∘ u ∘ equivRealProdCLM` be its coordinate expression in the chart `φ` at `q`, in
-linear coordinates `L` and the complex coordinate `w` about `w₀ = equivRealProdCLM⁻¹ z₀`. Let `K`
-be a compact set of coordinates inside the chart. There is `A ≥ 0` such that
-`‖∂ₛv(w)‖² ≤ A ρ(w)` wherever `u` lies in the chart with coordinates in `K`, and `‖∂ₛv‖²` is
-integrable on every disc `B_b(w₀)`, `b ≤ R`, whose punctured disc is mapped there. -/
+/-- *Finite energy of the coordinate expression.* Let {lean}`u` be $`C^3` and {lean}`J₀`-holomorphic
+on a punctured disc $`B_R(z_0) \setminus \{z_0\}` of $`\mathbb{R} \times \mathbb{R}`, with
+integrable energy density $`\rho` on $`B_R(z_0)`, and let
+{forward_lean}`v = L ∘ φ ∘ u ∘ equivRealProdCLM` be its coordinate expression in the chart
+$`\varphi` at {lean}`q`, in linear coordinates {lean}`L` and the complex coordinate $`w` about
+$`w_0 = \operatorname{equivRealProdCLM}^{-1}(z_0)`. Let {lean}`K` be a compact set of coordinates
+inside the chart. There is $`A \ge 0` such that $`\|\partial_s v(w)\|^2 \le A \rho(w)` wherever
+{lean}`u` lies in the chart with coordinates in {lean}`K`, and $`\|\partial_s v\|^2` is integrable
+on every disc $`B_b(w_0)`, $`b \le R`, whose punctured disc is mapped there. -/
 private theorem IsNondegenerate.exists_forall_norm_fderiv_chart_comp_sq_le_and_integrableOn
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) (q : M)
@@ -318,16 +332,18 @@ private theorem IsNondegenerate.exists_forall_norm_fderiv_chart_comp_sq_le_and_i
   exact ((contDiffAt_and_fderiv_I_eq_chartStructure ω J₀ q L (isOpen_ball.sdiff isClosed_singleton)
     hu hhol (hpunct (hpw hw)) (hmaps w hw).1).1.of_le (by norm_num)).contDiffWithinAt
 
-/-- **Localization.** Let `e` be a continuous injective map from a compact space `X` to a metric
-space and `ψ` a map continuous on an open set `s ⊆ X`, such that the pieces
-`S ρ = s ∩ ψ⁻¹ (closedBall y₀ ρ)` are closed for `ρ ≤ r`. Let `f` be continuous on a punctured disc
-`B_R(w₀) \ {w₀}` of `ℂ`, and suppose that
-* `f` takes values in `s ∩ ψ⁻¹ (ball y₀ (r / 8))` arbitrarily close to `w₀`,
-* the images of the circles about `w₀` under `e ∘ f` have diameter tending to `0`, and
-* below some radius, every annulus about `w₀` mapped by `f` into `S r` has image under `ψ ∘ f` of
-  diameter at most `r / 4`.
+/-- *Localization.* Let {lean}`e` be a continuous injective map from a compact space {lean}`X` to a
+metric space and {lean}`ψ` a map continuous on an open set $`s \subseteq X`, such that the pieces
+$`S(\rho) = s \cap \psi^{-1}(\operatorname{closedBall}(y_0, \rho))` are closed for $`\rho \le r`.
+Let {lean}`f` be continuous on a punctured disc $`B_R(w_0) \setminus \{w_0\}` of $`\mathbb{C}`, and
+suppose that
+* {lean}`f` takes values in $`s \cap \psi^{-1}(\operatorname{ball}(y_0, r / 8))` arbitrarily close
+  to {lean}`w₀`,
+* the images of the circles about {lean}`w₀` under $`e \circ f` have diameter tending to $`0`, and
+* below some radius, every annulus about {lean}`w₀` mapped by {lean}`f` into $`S(r)` has image under
+  $`\psi \circ f` of diameter at most $`r / 4`.
 
-Then `f` maps a whole punctured disc about `w₀` into `S (3 r / 8)`. -/
+Then {lean}`f` maps a whole punctured disc about {lean}`w₀` into $`S(3 r / 8)`. -/
 private theorem exists_pos_forall_mem_of_tendsto_diam {X Y W : Type*} [TopologicalSpace X]
     [CompactSpace X] [MetricSpace Y] [NormedAddCommGroup W] {e : X → Y} (he : Continuous e)
     (he_inj : Injective e) {s : Set X} (hs : IsOpen s) {ψ : X → W} (hψ : ContinuousOn ψ s)
@@ -389,8 +405,8 @@ section Closed
 
 variable [I.Boundaryless] [CompactSpace M] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The main step of `IsNondegenerate.exists_continuousOn_update_of_finite_energy`: the limit at
-the puncture exists. -/
+/-- The main step of {forward}`IsNondegenerate.exists_continuousOn_update_of_finite_energy`: the
+limit at the puncture exists. -/
 private theorem IsNondegenerate.exists_tendsto_nhdsNE_of_finite_energy
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -520,15 +536,16 @@ private theorem IsNondegenerate.exists_tendsto_nhdsNE_of_finite_energy
   simp [v, φ.left_inv (hloc w hw).1]
 
 open Classical in
-/-- **Removal of a finite-energy puncture in a closed manifold.** Let `ω` be a nondegenerate
-two-form on a compact boundaryless manifold `M` taming a smooth almost complex structure `J₀`,
-uniformly tame with respect to an injective differentiable map `e : M → F` with constant `c > 0`.
-Let `u` be `C¹` and `J₀`-holomorphic on a punctured disc `B_R(z₀) \ {z₀}` of `ℝ × ℝ`, with
-integrable energy density `ρ = ω(∂ₛu, ∂ₜu)` on `B_R(z₀)`. Then `u` has a limit `q ∈ M` at `z₀`, and
-updating `u` at `z₀` to `q` gives a continuous map on `B_R(z₀)`.
+/-- *Removal of a finite-energy puncture in a closed manifold.* Let {lean}`ω` be a nondegenerate
+two-form on a compact boundaryless manifold {lean}`M` taming a smooth almost complex structure
+{lean}`J₀`, uniformly tame with respect to an injective differentiable map $`e : M \to F` with
+constant $`c > 0`. Let {lean}`u` be $`C^1` and {lean}`J₀`-holomorphic on a punctured disc
+$`B_R(z_0) \setminus \{z_0\}` of $`\mathbb{R} \times \mathbb{R}`, with integrable energy density
+$`\rho = \omega(\partial_s u, \partial_t u)` on $`B_R(z_0)`. Then {lean}`u` has a limit $`q \in M`
+at {lean}`z₀`, and updating {lean}`u` at {lean}`z₀` to $`q` gives a continuous map on $`B_R(z_0)`.
 
-No condition is put on where `u` takes its values. No regularity at `z₀` is concluded beyond
-continuity. -/
+No condition is put on where {lean}`u` takes its values. No regularity at {lean}`z₀` is concluded
+beyond continuity. -/
 theorem IsNondegenerate.exists_continuousOn_update_of_finite_energy
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -552,10 +569,11 @@ theorem IsNondegenerate.exists_continuousOn_update_of_finite_energy
     hq.mono_left (nhdsWithin_mono _ (sdiff_subset_compl _ _))⟩⟩
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
-/-- **Back to the manifold.** Let `φ` be the chart at `q` and `L` linear coordinates on its model
-space. Let `f` be `Cⁿ` on a disc about the complex coordinate `w₀` of `z₀`, with value `L (φ q)`
-at `w₀`, and away from `w₀` let `f` be the coordinate expression `L ∘ φ ∘ u` of a map `u` with
-values in the chart source. Then `u`, updated at `z₀` to `q`, is `Cⁿ` at `z₀`. -/
+/-- *Back to the manifold.* Let $`\varphi` be the chart at {lean}`q` and {lean}`L` linear
+coordinates on its model space. Let {lean}`f` be $`C^n` on a disc about the complex coordinate
+$`w_0` of {lean}`z₀`, with value $`L(\varphi(q))` at $`w_0`, and away from $`w_0` let {lean}`f` be
+the coordinate expression $`L \circ \varphi \circ u` of a map {lean}`u` with values in the chart
+source. Then {lean}`u`, updated at {lean}`z₀` to {lean}`q`, is $`C^n` at {lean}`z₀`. -/
 private theorem contMDiffAt_update_of_eq_chart {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] (q : M) (L : E ≃L[ℝ] W) {u : ℝ × ℝ → M} {z₀ : ℝ × ℝ} {f : ℂ → W} {b : ℝ}
     (hb : 0 < b) {n : ℕ∞} (hf : ContDiffOn ℝ n f (ball (equivRealProdCLM.symm z₀) b))
@@ -586,9 +604,9 @@ private theorem contMDiffAt_update_of_eq_chart {W : Type*} [NormedAddCommGroup W
     (hfn.comp _ L'.symm.contDiff.contDiffAt)).contMDiffAt).congr_of_eventuallyEq heq.symm
 
 omit [CompactSpace M] in
-/-- The main step of `IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`: if a `C³`,
-`J₀`-holomorphic map `u` of finite energy on a punctured disc has the limit `q` at the puncture,
-then `u` updated to `q` at the puncture is smooth there. -/
+/-- The main step of {forward}`IsNondegenerate.exists_contMDiffOn_update_of_finite_energy`: if a
+$`C^3`, {lean}`J₀`-holomorphic map {lean}`u` of finite energy on a punctured disc has the limit
+{lean}`q` at the puncture, then {lean}`u` updated to {lean}`q` at the puncture is smooth there. -/
 private theorem IsNondegenerate.contMDiffAt_update_of_tendsto
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x))
@@ -652,15 +670,17 @@ private theorem IsNondegenerate.contMDiffAt_update_of_tendsto
     fun w hw ↦ ⟨(hwO hw).1, Function.update_of_ne hw.2 _ _⟩
 
 open Classical in
-/-- **Smooth removal of a finite-energy puncture in a closed manifold.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M` taming a smooth almost complex
-structure `J₀`, uniformly tame with respect to an injective differentiable map `e : M → F` with
-constant `c > 0`. Let `u` be `C¹` and `J₀`-holomorphic on a punctured disc `B_R(z₀) \ {z₀}` of
-`ℝ × ℝ`, with integrable energy density `ρ = ω(∂ₛu, ∂ₜu)` on `B_R(z₀)`. Then `u` has a limit
-`q ∈ M` at `z₀`, and updating `u` at `z₀` to `q` gives a smooth map on `B_R(z₀)`.
+/-- *Smooth removal of a finite-energy puncture in a closed manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M` taming a smooth almost complex
+structure {lean}`J₀`, uniformly tame with respect to an injective differentiable map $`e : M \to F`
+with constant $`c > 0`. Let {lean}`u` be $`C^1` and {lean}`J₀`-holomorphic on a punctured disc
+$`B_R(z_0) \setminus \{z_0\}` of $`\mathbb{R} \times \mathbb{R}`, with integrable energy density
+$`\rho = \omega(\partial_s u, \partial_t u)` on $`B_R(z_0)`. Then {lean}`u` has a limit $`q \in M`
+at {lean}`z₀`, and updating {lean}`u` at {lean}`z₀` to $`q` gives a smooth map on $`B_R(z_0)`.
 
-The filling is `J₀`-holomorphic at `z₀` too, by
-`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne`. -/
+The filling is {lean}`J₀`-holomorphic at {lean}`z₀` too, by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity")}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_of_forall_ne`.
+-/
 theorem IsNondegenerate.exists_contMDiffOn_update_of_finite_energy
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}

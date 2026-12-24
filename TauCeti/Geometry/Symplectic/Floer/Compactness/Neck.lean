@@ -18,64 +18,71 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Neck
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Topology.MetricSpace.Annulus
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long annuli of small energy for pseudoholomorphic maps in a closed manifold
 
-In Gromov compactness a bubble is joined to the rest of the limit through a *neck*: a long annulus
-`a ≤ |w - w₀| ≤ b` of the domain, conformally a cylinder of length `log (b / a)`, carrying little
-energy. For a target a symplectic vector space,
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Neck` proves that the energy of a neck is
+In Gromov compactness a bubble is joined to the rest of the limit through a _neck_: a long annulus
+$`a \le |w - w_0| \le b` of the domain, conformally a cylinder of length $`\log (b / a)`, carrying
+little energy. For a target a symplectic vector space,
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Neck` proves that the energy of a neck is
 controlled by the energy near its two boundary circles and that its middle has small image. This
-file proves the same for pseudoholomorphic maps into a closed manifold, where a long neck is not
-a priori contained in a single chart.
+file proves the same for pseudoholomorphic maps into a closed manifold, where a long neck is not a
+priori contained in a single chart.
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, taming a smooth almost complex structure `J₀`. As in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Puncture`, sizes in `M` are measured through an
-injective differentiable map `e : M → F`, such as a Whitney embedding, with respect to which `J₀`
-is uniformly tame. Maps `u` are defined on open sets of `ℝ × ℝ`, `J₀`-holomorphic, `∂ₜu = J₀ ∂ₛu`
-(written as the Floer equation with zero perturbation), with energy density
-`ρ = ω(∂ₛu, ∂ₜu)`; annuli are read in the complex coordinate `w` of `ℝ × ℝ`
-(`Complex.equivRealProdCLM`). The thresholds below depend only on `ω`, `J₀` and `e`, not on the
-map, the centre or the modulus `b / a` of the annulus.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, taming a smooth almost complex structure $`J_0`. As in
+{module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Puncture`, sizes in $`M` are measured through
+an injective differentiable map $`e : M \to F`, such as a Whitney embedding, with respect to which
+$`J_0` is uniformly tame. Maps $`u` are defined on open sets of $`\mathbb{R} \times \mathbb{R}`,
+$`J_0`-holomorphic, $`\partial_t u = J_0 \partial_s u` (written as the Floer equation with zero
+perturbation), with energy density $`\rho = \omega(\partial_s u, \partial_t u)`; annuli are read in
+the complex coordinate $`w` of $`\mathbb{R} \times \mathbb{R}` ({name}`Complex.equivRealProdCLM`).
+The thresholds below depend only on $`\omega`, $`J_0` and $`e`, not on the map, the centre or the
+modulus $`b / a` of the annulus.
 
-* **Small image** (`IsNondegenerate.exists_pos_forall_dist_lt_annulus`). For every `ε > 0` there
-  is `δ > 0` such that if `u` is defined on the annulus `a / 4 ≤ |w - w₀| ≤ 2b` with energy less
-  than `δ` there, then the annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2` has image of diameter less than `ε`
-  through `e`.
-* **Collar control** (`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le`). There
-  are `δ > 0` and `C` such that, under the same hypotheses with energy less than `δ` and
-  `0 < a ≤ b`, the energy of the neck `a ≤ |w - w₀| ≤ b` is at most `C` times the sum of the
-  energies of its collars `a / 2 ≤ |w - w₀| ≤ 3a / 2` and `b / 2 ≤ |w - w₀| ≤ 3b / 2`.
-* **No energy lost in the necks, and the middles shrink**
-  (`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus`,
-  `IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus`). For families of maps along a
-  filter whose annuli have energy below a fixed threshold, if the energies of the collars tend to
-  `0`, so do the energies of the necks, and the images of the middles
-  `2a ≤ |w - w₀| ≤ 3b / 4` of the necks have diameters tending to `0`. These are the statements
-  used in the bubbling analysis: along a diagonal sequence whose collars shrink to a bubbling point
-  and to the node of the rescaled bubble, no energy remains in the necks, and the bubble is
-  attached at the limit of the necks.
+* *Small image*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_dist_lt_annulus)}`IsNondegenerate.exists_pos_forall_dist_lt_annulus`).
+  For every $`\varepsilon > 0` there is $`\delta > 0` such that if $`u` is defined on the annulus
+  $`a / 4 \le |w - w_0| \le 2b` with energy less than $`\delta` there, then the annulus
+  $`a / 2 \le |w - w_0| \le 3b / 2` has image of diameter less than $`\varepsilon` through $`e`.
+* *Collar control*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le)}`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le`).
+  There are $`\delta > 0` and $`C` such that, under the same hypotheses with energy less than
+  $`\delta` and $`0 < a \le b`, the energy of the neck $`a \le |w - w_0| \le b` is at most $`C`
+  times the sum of the energies of its collars $`a / 2 \le |w - w_0| \le 3a / 2` and
+  $`b / 2 \le |w - w_0| \le 3b / 2`.
+* *No energy lost in the necks, and the middles shrink*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus)}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus)}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus`).
+  For families of maps along a filter whose annuli have energy below a fixed threshold, if the
+  energies of the collars tend to $`0`, so do the energies of the necks, and the images of the
+  middles $`2a \le |w - w_0| \le 3b / 4` of the necks have diameters tending to $`0`. These are the
+  statements used in the bubbling analysis: along a diagonal sequence whose collars shrink to a
+  bubbling point and to the node of the rescaled bubble, no energy remains in the necks, and the
+  bubble is attached at the limit of the necks.
 
-The proofs go by contradiction through sequences of maps with energies tending to `0`
-(`IsNondegenerate.exists_strictMono_annulus_of_tendsto_setIntegral`). Small energy on the annulus
-bounds the scaled energy density `|w - w₀|² ρ(w)` on its middle
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`, on the discs
-of radius `|w - w₀| / 8`). Along a subsequence a point of the inner circle is mapped near a point
-`q`. In a chart at `q` in which `J₀` is tamed by a constant form
-(`SmoothAlmostComplexStructure.exists_chartStructure_tames`), the inner circle, of small image, lies
-near the centre of the chart, and an induction on the outer radius
-(`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`) keeps the whole annulus in a compact ball
-of the chart: an annulus mapped into the ball has small scaled derivative and small energy in the
-chart, so by the vector-space estimate it has small image in the chart. There the vector-space
-estimates for necks apply to the coordinate expression, whose energy density is comparable to `ρ`
-with constant factors.
+The proofs go by contradiction through sequences of maps with energies tending to $`0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_annulus_of_tendsto_setIntegral`).
+Small energy on the annulus bounds the scaled energy density $`|w - w_0|^2 \rho(w)` on its middle
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_setIntegral_lt`,
+on the discs of radius $`|w - w_0| / 8`). Along a subsequence a point of the inner circle is mapped
+near a point $`q`. In a chart at $`q` in which $`J_0` is tamed by a constant form
+({name (full := TauCeti.SmoothAlmostComplexStructure.exists_chartStructure_tames)}`SmoothAlmostComplexStructure.exists_chartStructure_tames`),
+the inner circle, of small image, lies near the centre of the chart, and an induction on the outer
+radius ({name}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`) keeps the whole annulus in a
+compact ball of the chart: an annulus mapped into the ball has small scaled derivative and small
+energy in the chart, so by the vector-space estimate it has small image in the chart. There the
+vector-space estimates for necks apply to the coordinate expression, whose energy density is
+comparable to $`\rho` with constant factors.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (long cylinders of small energy in the proof
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (long cylinders of small energy in the proof
   that bubbles connect).
 * S. Ivashkovich and V. Shevchishin, *Gromov compactness theorem for J-complex curves with
   boundary*, arXiv:math/9903047, Lemma 3.7 (long cylinders of small energy).
@@ -97,7 +104,7 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M}
 
 omit [FiniteDimensional ℝ E] in
-/-- The energy density of a `C¹` pseudoholomorphic map is continuous. -/
+/-- The energy density of a $`C^1` pseudoholomorphic map is continuous. -/
 private theorem continuousOn_floerEnergyDensity_zero {U : Set (ℝ × ℝ)} {u : ℝ × ℝ → M}
     (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) :
     ContinuousOn (ω.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) u) U :=
@@ -107,7 +114,7 @@ private theorem continuousOn_floerEnergyDensity_zero {U : Set (ℝ × ℝ)} {u :
 
 variable [I.Boundaryless]
 
-/-- A `C¹` pseudoholomorphic map is `C³`, by elliptic regularity. -/
+/-- A $`C^1` pseudoholomorphic map is $`C^3`, by elliptic regularity. -/
 private theorem contMDiffOn_three_of_isComplexLinearMap (J₀ : SmoothAlmostComplexStructure I M)
     {U : Set (ℝ × ℝ)} {u : ℝ × ℝ → M} (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U)
     (hhol : ∀ z ∈ U, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -117,26 +124,29 @@ private theorem contMDiffOn_three_of_isComplexLinearMap (J₀ : SmoothAlmostComp
   (ω.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv_zero J₀ hU hu hhol).of_le
     (WithTop.coe_le_coe.2 le_top)
 
-/-- **The neck estimates in a chart.** Let `ψ = L ∘ φ` be the chart `φ` of `M` at `q` followed by
-linear coordinates `L`, in which `J₀` is bounded by `B` and tamed with constant `1 / 2` by the
-constant form `⟪J_c ·, ·⟫` on the ball `closedBall y₀ r`, `y₀ = ψ q`
-(`SmoothAlmostComplexStructure.exists_chartStructure_tames`), and let `S r` be the set of points
-of the chart source with coordinates in that ball. There are constants `c₁, δ > 0` and `K`, and
-a continuous function `D` of two real variables with `D 0 0 = 0`, with the following properties,
-for every `C¹` map `u`, `J₀`-holomorphic on an open set containing the annulus
-`a / 4 ≤ |w - w₀| ≤ 2b`, `a > 0`, read in the complex coordinate, whose energy there is at most
-`Eb` with `Eb / c₁ < δ`.
+/-- *The neck estimates in a chart.* Let $`\psi = L \circ \varphi` be the chart $`\varphi` of
+{lean}`M` at {lean}`q` followed by linear coordinates {lean}`L`, in which {lean}`J₀` is bounded by
+{lean}`B` and tamed with constant $`1 / 2` by the constant form $`\langle J_c \cdot, \cdot \rangle`
+on the ball $`\operatorname{closedBall}(y_0, r)`, $`y_0 = \psi q`
+({name}`SmoothAlmostComplexStructure.exists_chartStructure_tames`), and let $`S(r)` be the set of
+points of the chart source with coordinates in that ball. There are constants $`c_1, \delta > 0` and
+$`K`, and a continuous function $`D` of two real variables with $`D(0, 0) = 0`, with the following
+properties, for every $`C^1` map $`u`, {lean}`J₀`-holomorphic on an open set containing the annulus
+$`a / 4 \le |w - w_0| \le 2b`, $`a > 0`, read in the complex coordinate, whose energy there is at
+most $`\mathit{Eb}` with $`\mathit{Eb} / c_1 < \delta`.
 
-* If an annulus `a / 2 ≤ |w - w₀| ≤ ρ'`, `ρ' ≤ 3b / 2`, is mapped into `S r`, and
-  `|w - w₀|² ρ(w) ≤ η` there, then its image under `ψ ∘ u` has diameter at most `D η Eb`.
-* If `a ≤ b` and the annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2` is mapped into `S r`, then the energy of
-  the neck `a ≤ |w - w₀| ≤ b` is at most `K` times the energy of its collars
-  `a / 2 ≤ |w - w₀| ≤ 3a / 2` and `b / 2 ≤ |w - w₀| ≤ 3b / 2`.
+* If an annulus $`a / 2 \le |w - w_0| \le \rho'`, $`\rho' \le 3b / 2`, is mapped into $`S(r)`, and
+  $`|w - w_0|^2 \rho(w) \le \eta` there, then its image under $`\psi \circ u` has diameter at most
+  $`D(\eta, \mathit{Eb})`.
+* If $`a \le b` and the annulus $`a / 2 \le |w - w_0| \le 3b / 2` is mapped into $`S(r)`, then the
+  energy of the neck $`a \le |w - w_0| \le b` is at most $`K` times the energy of its collars
+  $`a / 2 \le |w - w_0| \le 3a / 2` and $`b / 2 \le |w - w_0| \le 3b / 2`.
 
 These are the vector-space neck estimates
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le`,
-`TauCeti.SymplecticForm.exists_pos_forall_mul_integral_norm_fderiv_one_sq_annulus_le`) for the
-coordinate expression `v = ψ ∘ u`, whose energy density `‖∂ₛv‖²` is comparable to `ρ` in `S r`. -/
+({name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le`,
+{name}`TauCeti.SymplecticForm.exists_pos_forall_mul_integral_norm_fderiv_one_sq_annulus_le`) for the
+coordinate expression $`v = \psi \circ u`, whose energy density $`\|\partial_s v\|^2` is comparable
+to $`\rho` in $`S(r)`. -/
 private theorem IsNondegenerate.exists_neck_estimates_chart (hω : ω.IsNondegenerate)
     (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) (q : M)
@@ -314,13 +324,14 @@ section Closed
 
 variable [CompactSpace M]
 
-/-- **Small energy on an annulus bounds the scaled energy density in its middle.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, for
-every `η > 0` there is `δ > 0` with the following property. Let `u` be `C¹` and `J₀`-holomorphic
-on an open set `U ⊆ ℝ × ℝ` containing the annulus `a / 4 ≤ |w - w₀| ≤ 2b`, read in the complex
-coordinate `w`. If the energy of the annulus is less than `δ`, then `|w - w₀|² ρ(w) < η` on the
-annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2`: the disc of radius `|w - w₀| / 8` about `w`, in the sup norm
-of `ℝ × ℝ`, lies in the larger annulus. -/
+/-- *Small energy on an annulus bounds the scaled energy density in its middle.* Under the
+hypotheses of {name}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, for
+every $`\eta > 0` there is $`\delta > 0` with the following property. Let $`u` be $`C^1` and
+{lean}`J₀`-holomorphic on an open set $`U \subseteq \mathbb{R} \times \mathbb{R}` containing the
+annulus $`a / 4 \le |w - w_0| \le 2b`, read in the complex coordinate $`w`. If the energy of the
+annulus is less than $`\delta`, then $`|w - w_0|^2 \rho(w) < \eta` on the annulus
+$`a / 2 \le |w - w_0| \le 3b / 2`: the disc of radius $`|w - w_0| / 8` about $`w`, in the sup norm
+of $`\mathbb{R} \times \mathbb{R}`, lies in the larger annulus. -/
 private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -375,21 +386,23 @@ private theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_a
     _ = η := by ring
 
 
-/-- **The neck estimates along a sequence.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, let `uₙ` be `C¹` and
-`J₀`-holomorphic on open sets `Uₙ` containing the annuli `aₙ / 4 ≤ |w - w₀ₙ| ≤ 2bₙ`,
-`0 < aₙ ≤ 3bₙ`, read in the complex coordinate, whose energies tend to `0`. Then along a
-subsequence the images of the annuli `aₙ / 2 ≤ |w - w₀ₙ| ≤ 3bₙ / 2` have diameters through `e`
-tending to `0`, and there is a constant `K` such that eventually, if `aₙ ≤ bₙ`, the energy of the
-neck `aₙ ≤ |w - w₀ₙ| ≤ bₙ` is at most `K` times the sum of the energies of its collars
-`aₙ / 2 ≤ |w - w₀ₙ| ≤ 3aₙ / 2` and `bₙ / 2 ≤ |w - w₀ₙ| ≤ 3bₙ / 2`.
+/-- *The neck estimates along a sequence.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_lt_of_setIntegral_lt`, let $`u_n` be
+$`C^1` and {lean}`J₀`-holomorphic on open sets $`U_n` containing the annuli
+$`a_n / 4 \le |w - w_{0n}| \le 2b_n`, $`0 < a_n \le 3b_n`, read in the complex coordinate, whose
+energies tend to $`0`. Then along a subsequence the images of the annuli
+$`a_n / 2 \le |w - w_{0n}| \le 3b_n / 2` have diameters through {lean}`e` tending to $`0`, and there
+is a constant $`K` such that eventually, if $`a_n \le b_n`, the energy of the neck
+$`a_n \le |w - w_{0n}| \le b_n` is at most $`K` times the sum of the energies of its collars
+$`a_n / 2 \le |w - w_{0n}| \le 3a_n / 2` and $`b_n / 2 \le |w - w_{0n}| \le 3b_n / 2`.
 
-The subsequence is chosen so that the images of the points `pₙ = w₀ₙ + aₙ / 2` converge to a point
-`q`. In a chart at `q` in which `J₀` is tamed by a constant form, the annuli are eventually mapped
-into a fixed compact ball (`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`): the inner
-circles have small image (`IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`), and
-annuli mapped into the ball have small image in the chart. There the estimates of
-`IsNondegenerate.exists_neck_estimates_chart` apply. -/
+The subsequence is chosen so that the images of the points $`p_n = w_{0n} + a_n / 2` converge to a
+point $`q`. In a chart at $`q` in which {lean}`J₀` is tamed by a constant form, the annuli are
+eventually mapped into a fixed compact ball
+({name}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`): the inner circles have small image
+({name}`IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`), and annuli mapped into the
+ball have small image in the chart. There the estimates of
+{name}`IsNondegenerate.exists_neck_estimates_chart` apply. -/
 private theorem IsNondegenerate.exists_strictMono_annulus_of_tendsto_setIntegral
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -542,16 +555,18 @@ private theorem IsNondegenerate.exists_strictMono_annulus_of_tendsto_setIntegral
     filter_upwards [hev hx hxm hxD.le hxd] with k hk hkab
     exact (hneck (ha _) (hU _) (hu _) (hhol _) (hAU _) hk.2.2.le hxd).2 hkab (hSr hk.1)
 
-/-- **A long annulus of small energy has small image.** Let `ω` be a nondegenerate two-form on a
-compact boundaryless manifold `M`, such as a closed symplectic manifold, taming a smooth almost
-complex structure `J₀`, and let `e : M → F` be an injective differentiable map into a normed space,
-such as a Whitney embedding, with `J₀` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J₀ v)` with `c > 0`. For every `ε > 0` there is `δ > 0` with the following
-property. Let `u` be `C¹` and `J₀`-holomorphic on an open set `U ⊆ ℝ × ℝ` containing the annulus
-`a / 4 ≤ |w - w₀| ≤ 2b`, `a > 0`, read in the complex coordinate `w` of `ℝ × ℝ`. If the energy
-`∫ ρ` of `u` on this annulus is less than `δ`, then any two points of the annulus
-`a / 2 ≤ |w - w₀| ≤ 3b / 2` have images within `ε` of each other through `e`. The threshold does
-not depend on the modulus `b / a` of the annulus: a long neck of small energy has small image. -/
+/-- *A long annulus of small energy has small image.* Let {lean}`ω` be a nondegenerate two-form on a
+compact boundaryless manifold {lean}`M`, such as a closed symplectic manifold, taming a smooth
+almost complex structure {lean}`J₀`, and let $`e : M \to F` be an injective differentiable map into
+a normed space, such as a Whitney embedding, with {lean}`J₀` uniformly tame with respect to
+{lean}`e`, $`c \, \|de(v)\|^2 \le \omega(v, J_0 v)` with $`c > 0`. For every $`\varepsilon > 0`
+there is $`\delta > 0` with the following property. Let $`u` be $`C^1` and {lean}`J₀`-holomorphic on
+an open set $`U \subseteq \mathbb{R} \times \mathbb{R}` containing the annulus
+$`a / 4 \le |w - w_0| \le 2b`, $`a > 0`, read in the complex coordinate $`w` of
+$`\mathbb{R} \times \mathbb{R}`. If the energy $`\int \rho` of $`u` on this annulus is less than
+$`\delta`, then any two points of the annulus $`a / 2 \le |w - w_0| \le 3b / 2` have images within
+{lean}`ε` of each other through {lean}`e`. The threshold does not depend on the modulus $`b / a` of
+the annulus: a long neck of small energy has small image. -/
 theorem IsNondegenerate.exists_pos_forall_dist_lt_annulus (hω : ω.IsNondegenerate)
     (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -584,13 +599,14 @@ theorem IsNondegenerate.exists_pos_forall_dist_lt_annulus (hω : ω.IsNondegener
   obtain ⟨k, hk⟩ := (hdiam ε hε).exists
   exact (hdist (σ k)).not_gt (hk _ (hw₁ _) _ (hw₂ _))
 
-/-- **The energy of a long annulus of small energy is controlled by its collars.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_dist_lt_annulus`, there are `δ > 0` and `C` with
-the following property. Let `u` be `C¹` and `J₀`-holomorphic on an open set `U ⊆ ℝ × ℝ` containing
-the annulus `a / 4 ≤ |w - w₀| ≤ 2b`, `0 < a ≤ b`, read in the complex coordinate `w` of `ℝ × ℝ`,
-with energy less than `δ` there. Then the energy of the neck `a ≤ |w - w₀| ≤ b` is at most `C`
-times the sum of the energies of its collars `a / 2 ≤ |w - w₀| ≤ 3a / 2` and
-`b / 2 ≤ |w - w₀| ≤ 3b / 2`, whatever the modulus `b / a` of the neck. -/
+/-- *The energy of a long annulus of small energy is controlled by its collars.* Under the
+hypotheses of {name}`IsNondegenerate.exists_pos_forall_dist_lt_annulus`, there are $`\delta > 0` and
+$`C` with the following property. Let $`u` be $`C^1` and {lean}`J₀`-holomorphic on an open set
+$`U \subseteq \mathbb{R} \times \mathbb{R}` containing the annulus $`a / 4 \le |w - w_0| \le 2b`,
+$`0 < a \le b`, read in the complex coordinate $`w` of $`\mathbb{R} \times \mathbb{R}`, with energy
+less than $`\delta` there. Then the energy of the neck $`a \le |w - w_0| \le b` is at most $`C`
+times the sum of the energies of its collars $`a / 2 \le |w - w_0| \le 3a / 2` and
+$`b / 2 \le |w - w_0| \le 3b / 2`, whatever the modulus $`b / a` of the neck. -/
 theorem IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le (hω : ω.IsNondegenerate)
     (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}
@@ -637,15 +653,15 @@ theorem IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le (hω : �
   have hKσ : K ≤ σ k := (Nat.le_ceil K).trans (by exact_mod_cast hkK.trans (hσ.id_le k))
   exact (hlt (σ k)).not_ge ((hk (hab _)).trans (mul_le_mul_of_nonneg_right hKσ hcol))
 
-/-- **No energy is lost in the necks.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_dist_lt_annulus`, there is `δ > 0` with the following property.
-Let `u i` be `C¹` and `J₀`-holomorphic on open sets `U i` containing the annuli
-`a i / 4 ≤ |w - w₀ i| ≤ 2 b i`, `0 < a i ≤ b i`, read in the complex coordinate, for `i`
-eventually along a filter `l`, with energy less than `δ` there. If the energies of the collars
-`a i / 2 ≤ |w - w₀ i| ≤ 3 a i / 2` and `b i / 2 ≤ |w - w₀ i| ≤ 3 b i / 2` tend to `0`, then so do
-the energies of the necks `a i ≤ |w - w₀ i| ≤ b i`, whatever their lengths
-(`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le`). In the bubbling analysis of
-Gromov compactness this says that no energy remains in the long necks joining a bubble to the
+/-- *No energy is lost in the necks.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_dist_lt_annulus`, there is $`\delta > 0` with the following
+property. Let $`u(i)` be $`C^1` and {lean}`J₀`-holomorphic on open sets $`U(i)` containing the
+annuli $`a i / 4 \le |w - w_0 i| \le 2 b i`, $`0 < a i \le b i`, read in the complex coordinate, for
+$`i` eventually along a filter $`l`, with energy less than $`\delta` there. If the energies of the
+collars $`a i / 2 \le |w - w_0 i| \le 3 a i / 2` and $`b i / 2 \le |w - w_0 i| \le 3 b i / 2` tend
+to $`0`, then so do the energies of the necks $`a i \le |w - w_0 i| \le b i`, whatever their lengths
+({name}`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le`). In the bubbling analysis
+of Gromov compactness this says that no energy remains in the long necks joining a bubble to the
 rest of the limit. -/
 theorem IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus (hω : ω.IsNondegenerate)
     (J₀ : SmoothAlmostComplexStructure I M)
@@ -682,14 +698,15 @@ theorem IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus (hω : ω.
   · filter_upwards [ha, hab, hU, hu, hhol, hAU, hE] with i ha hab hU hu hhol hAU hE
     exact hC ha hab hU hu hhol hAU hE
 
-/-- **The middles of the necks shrink to points.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus`, there is `δ > 0` such that the
-images of the middles `2 a i ≤ |w - w₀ i| ≤ 3 b i / 4` of the necks have diameters through `e`
-tending to `0`: for every `ε > 0`, eventually any two of their points have images within `ε` of
-each other. The energies of the necks tend to `0`, and a neck of small energy has a middle of small
-image (`IsNondegenerate.exists_pos_forall_dist_lt_annulus`). In the bubbling analysis of Gromov
-compactness this is the step showing that the two ends of a neck converge to the same point, so
-that a bubble is attached to the rest of the limit. -/
+/-- *The middles of the necks shrink to points.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus`, there is $`\delta > 0` such
+that the images of the middles $`2 a i \le |w - w_0 i| \le 3 b i / 4` of the necks have diameters
+through {lean}`e` tending to $`0`: for every $`\varepsilon > 0`, eventually any two of their points
+have images within $`\varepsilon` of each other. The energies of the necks tend to $`0`, and a neck
+of small energy has a middle of small image
+({name}`IsNondegenerate.exists_pos_forall_dist_lt_annulus`). In the bubbling analysis of Gromov
+compactness this is the step showing that the two ends of a neck converge to the same point, so that
+a bubble is attached to the rest of the limit. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus (hω : ω.IsNondegenerate)
     (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) {e : M → F}

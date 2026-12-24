@@ -9,57 +9,71 @@ public import TauCeti.Geometry.Symplectic.Floer.ExponentialDecay
 public import TauCeti.Geometry.Symplectic.Floer.StripAction.Isotropic
 import TauCeti.Analysis.ODE.BoundaryValue
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of Floer half-strips at a nondegenerate chord
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `L₀` and `L₁` isotropic subspaces,
-for instance Lagrangian ones, and `H : ℝ → V → ℝ` a `C²` Hamiltonian. A *chord* from `L₀` to `L₁`
-is a solution `x` of `x' = X_{H_t}(x)` with `x 0 ∈ L₀` and `x 1 ∈ L₁`. It is *nondegenerate* when
-the propagator `Ψ = TauCeti.dysonSeriesLeft S` of the linearized equation `ζ' = S_t ζ`,
-`S_t = dX_{H_t}(x(t))`, satisfies `Ψ(1) L₀ ∩ L₁ = 0`: the linearized flow moves `L₀` off `L₁`.
-For Lagrangian subspaces this is the transversality of the time-one image of `L₀` to `L₁`, the
-condition under which `x` is a generator of the Floer complex of the pair, and it makes `x` an
-isolated critical point of the action of paths from `L₀` to `L₁`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`L_0` and $`L_1` isotropic
+subspaces, for instance Lagrangian ones, and $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^2`
+Hamiltonian. A _chord_ from $`L_0` to $`L_1` is a solution $`x` of $`x' = X_{H_t}(x)` with
+$`x 0 \in L_0` and $`x 1 \in L_1`. It is _nondegenerate_ when the propagator
+$`\Psi` = {name}`TauCeti.dysonSeriesLeft` $`S` of the linearized equation $`\zeta' = S_t \zeta`,
+$`S_t = dX_{H_t}(x(t))`, satisfies $`\Psi(1) L_0 \cap L_1 = 0`: the linearized flow moves $`L_0` off
+$`L_1`. For Lagrangian subspaces this is the transversality of the time-one image of $`L_0` to
+$`L_1`, the condition under which $`x` is a generator of the Floer complex of the pair, and it makes
+$`x` an isolated critical point of the action of paths from $`L_0` to $`L_1`.
 
 This file proves the strip counterparts of the exponential decay results of
-`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay` for cylinders. The two estimates near the
-chord are the cases of
-`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le` and
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le` for the boundary
-condition `ξ 0 ∈ L₀`, `ξ 1 ∈ L₁`, whose linearized a priori estimate is
-`TauCeti.exists_forall_norm_le_mul_integral_norm_of_disjoint`.
+{module}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay` for cylinders. The two estimates near
+the chord are the cases of
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_forall_norm_le` and
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_forall_norm_le` for the
+boundary condition $`\xi 0 \in L_0`, $`\xi 1 \in L_1`, whose linearized a priori estimate is
+{name}`TauCeti.exists_forall_norm_le_mul_integral_norm_of_disjoint`.
 
-**Paths near a nondegenerate chord.** There are `δ > 0` and `C ≥ 0` such that every `C¹` path `γ`
-from `L₀` to `L₁` which is `δ`-close to `x` satisfies `‖γ - x‖ ≤ C ∫₀¹ ‖γ' - X_{H_t}(γ)‖`
-(`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint`) and
-`|A_H(γ) - A_H(x)| ≤ C ∫₀¹ ‖γ' - X_{H_t}(γ)‖²`
-(`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_disjoint`). In the second
-estimate the action `A_H(γ) = ½ ∫₀¹ ω(γ, γ') + ∫₀¹ H_t(γ)` of
-`TauCeti.SymplecticForm.hamiltonianAction` has no term linear in `γ - x`, because the endpoint terms
-`ω(x, γ - x)` vanish at `t = 0` and `t = 1` on the isotropic `L₀` and `L₁`.
+*Paths near a nondegenerate chord.* There are $`\delta > 0` and $`C \ge 0` such that every $`C^1`
+path $`\gamma` from $`L_0` to $`L_1` which is $`\delta`-close to $`x` satisfies
+$`\|\gamma - x\| \le C \int_0^1 \|\gamma' - X_{H_t}(\gamma)\|`
+({forward}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint`) and
+$`|A_H(\gamma) - A_H(x)| \le C \int_0^1 \|\gamma' - X_{H_t}(\gamma)\|^2`
+({forward}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_disjoint`). In the second
+estimate the action
+$`A_H(\gamma) = \frac{1}{2} \int_0^1 \omega(\gamma, \gamma') + \int_0^1 H_t(\gamma)` of
+{name}`TauCeti.SymplecticForm.hamiltonianAction` has no term linear in $`\gamma - x`, because the
+endpoint terms $`\omega(x, \gamma - x)` vanish at $`t = 0` and $`t = 1` on the isotropic $`L_0` and
+$`L_1`.
 
-**Exponential decay of the energy.** Let `u` be a `C²` solution of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the half-strip `(a, ∞) × [0, 1]`, with `u(s, 0) ∈ L₀`,
-`u(s, 1) ∈ L₁`, uniformly tame `J` and finite energy, whose paths `u(s, ·)` converge uniformly
-on `[0, 1]` to the nondegenerate chord `x`. Then the actions `A(s)` of the paths `u(s, ·)`
-converge exponentially fast to `A_H(x)`
-(`TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint`), and
-the energy of `u` over `[s, ∞) × [0, 1]`, which is `A_H(x) - A(s)`, decays exponentially in `s`
-(`SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint`).
+*Exponential decay of the energy.* Let $`u` be a $`C^2` solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the half-strip $`(a, \infty) \times [0, 1]`,
+with $`u(s, 0) \in L_0`, $`u(s, 1) \in L_1`, uniformly tame $`J` and finite energy, whose paths
+$`u(s, \cdot)` converge uniformly on $`[0, 1]` to the nondegenerate chord $`x`. Then the actions
+$`A(s)` of the paths $`u(s, \cdot)` converge exponentially fast to $`A_H(x)`
+({forward}`TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint`),
+and the energy of $`u` over $`[s, \infty) \times [0, 1]`, which is $`A_H(x) - A(s)`, decays
+exponentially in $`s`
+({forward (full := TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint)}`SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint`).
 These are the cases of
-`SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le` and
-`exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le` for this
-boundary condition: the primitive `ω(γ, γ')` vanishes along the horizontal sides in the isotropic
-`L₀` and `L₁` (`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_isIsotropic`), so they
-contribute equally to the area.
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le)}`SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_forall_norm_le`
+and
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le)}`exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_forall_norm_le`
+for this boundary condition: the primitive $`\omega(\gamma, \gamma')` vanishes along the horizontal
+sides in the isotropic $`L_0` and $`L_1`
+({name}`TauCeti.SymplecticForm.integral_symplecticForm_deriv_eq_of_isIsotropic`), so they contribute
+equally to the area.
 
-**Exponential convergence.** If moreover `∂_s u` is bounded, the paths converge to `x`
-exponentially fast: eventually `‖u(s, t) - x(t)‖ ≤ C exp (-κ s)` for `t ∈ [0, 1]`
-(`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp_of_disjoint`), by the case of
-`TauCeti.SymplecticForm.exists_eventually_norm_sub_le_exp_of_forall_norm_le` for this boundary
-condition. The slice estimates are likewise the cases of the `_of_forall_norm_le` statements of
-`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay`.
+*Exponential convergence.* If moreover $`\partial_s u` is bounded, the paths converge to $`x`
+exponentially fast: eventually $`\|u(s, t) - x(t)\| \le C \exp (-\kappa s)` for $`t \in [0, 1]`
+({forward}`TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp_of_disjoint`), by the case
+of {name}`TauCeti.SymplecticForm.exists_eventually_norm_sub_le_exp_of_forall_norm_le` for this
+boundary condition. The slice estimates are likewise the cases of the corresponding statements of
+{module}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay`:
+{name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_forall_norm_le`,
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le`
+and
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_forall_norm_le`.
 
 Finite-energy Floer strips between Lagrangians in a symplectic manifold are read in this linear
 model near their ends; the exponential convergence of their ends to the generating chords is what
@@ -67,34 +81,39 @@ places the moduli spaces of strips counted by the Floer differential in weighted
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_forall_norm_sub_le_mul_integral_of_disjoint`: a path from `L₀` to `L₁` near a
-  nondegenerate chord is uniformly within a constant times the `L¹` norm of its defect.
-* `exists_abs_hamiltonianAction_sub_le_of_disjoint`: the action difference near a nondegenerate
-  chord is bounded by the squared `L²` norm of the defect.
-* `exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_disjoint`: the action
-  defect of a path of a Floer strip near a nondegenerate chord is bounded by the energy of its
-  slice.
-* `exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint`: such a path is
-  uniformly within a constant times the square root of the energy of its slice.
-* `exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint`: such a
-  path is close to the chord in terms of the energy of a window `[s, s + h]` and a bound on `∂_s u`.
-* `exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint`: the actions of the paths of
-  a finite-energy Floer half-strip asymptotic to a nondegenerate chord converge exponentially fast
-  to the action of the chord.
-* `exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint`: the energy of a
-  finite-energy Floer half-strip asymptotic to a nondegenerate chord decays exponentially.
-* `exists_pos_eventually_norm_sub_le_exp_of_disjoint`: a finite-energy Floer half-strip with
-  bounded `∂_s u` converges exponentially to its nondegenerate asymptotic chord.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint)}`exists_forall_norm_sub_le_mul_integral_of_disjoint`:
+  a path from $`L_0` to $`L_1` near a nondegenerate chord is uniformly within a constant times the
+  $`L^1` norm of its defect.
+* {forward (full := TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_disjoint)}`exists_abs_hamiltonianAction_sub_le_of_disjoint`:
+  the action difference near a nondegenerate chord is bounded by the squared $`L^2` norm of the
+  defect.
+* {forward (full := TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_disjoint)}`exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_disjoint`:
+  the action defect of a path of a Floer strip near a nondegenerate chord is bounded by the energy
+  of its slice.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint)}`exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint`:
+  such a path is uniformly within a constant times the square root of the energy of its slice.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint)}`exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint`:
+  such a path is close to the chord in terms of the energy of a window $`[s, s + h]` and a bound on
+  $`\partial_s u`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint)}`exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint`:
+  the actions of the paths of a finite-energy Floer half-strip asymptotic to a nondegenerate chord
+  converge exponentially fast to the action of the chord.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint)}`exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint`:
+  the energy of a finite-energy Floer half-strip asymptotic to a nondegenerate chord decays
+  exponentially.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_le_exp_of_disjoint)}`exists_pos_eventually_norm_sub_le_exp_of_disjoint`:
+  a finite-energy Floer half-strip with bounded $`\partial_s u` converges exponentially to its
+  nondegenerate asymptotic chord.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547 (the exponential convergence of finite-energy strips at transverse intersections).
-* J. Robbin and D. Salamon, *Asymptotic behaviour of holomorphic strips*, Ann. Inst. H. Poincaré
-  Anal. Non Linéaire **18** (2001), 573–612.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* J. Robbin and D. Salamon, _Asymptotic behaviour of holomorphic strips_, Ann. Inst. H. Poincaré
+  Anal. Non Linéaire *18* (2001), 573–612.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (the action estimate behind exponential decay, for cylinders).
 -/
 
@@ -108,9 +127,9 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {x : ℝ → V} {L₀ L₁ : Submodule ℝ V}
 
-/-- At an orbit `x` of `X_{H_t}` with `Ψ(1) L₀ ∩ L₁ = 0`, the linearized equation
-`ξ' = S_t ξ + f`, `S_t = dX_{H_t}(x(t))`, satisfies `‖ξ t‖ ≤ C₀ ∫₀¹ ‖f‖` on `[0, 1]` for its
-solutions from `L₀` to `L₁`. -/
+/-- At an orbit {lean}`x` of $`X_{H_t}` with $`\Psi(1) L_0 \cap L_1 = 0`, the linearized equation
+$`\xi' = S_t \xi + f`, $`S_t = dX_{H_t}(x(t))`, satisfies $`\|\xi(t)\| \le C_0 \int_0^1 \|f\|` on
+$`[0, 1]` for its solutions from {lean}`L₀` to {lean}`L₁`. -/
 private theorem exists_forall_norm_le_mul_integral_norm_of_disjoint_map
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -124,13 +143,14 @@ private theorem exists_forall_norm_le_mul_integral_norm_of_disjoint_map
     (ω.continuous_fderiv_hamiltonianVectorField_comp hH hxc) zero_le_one hnd
   exact ⟨C₀, hC₀, fun w f hf hw h ↦ hA hf hw h.1 h.2⟩
 
-/-- **Paths near a nondegenerate chord.** Let `H` be a `C²` Hamiltonian and let `x` be a chord of
-its Hamiltonian vector field from `L₀` to `L₁`, nondegenerate in the sense that the propagator `Ψ`
-of the linearized equation `ζ' = dX_{H_t}(x(t)) ζ` satisfies `Ψ(1) L₀ ∩ L₁ = 0`. Then there are
-`δ > 0` and `C ≥ 0` such that every path `γ` with continuous derivative `γ'`, `γ 0 ∈ L₀`,
-`γ 1 ∈ L₁` and `‖γ t - x t‖ ≤ δ` on `[0, 1]` satisfies
-`‖γ t - x t‖ ≤ C ∫₀¹ ‖γ' - X_{H_s}(γ)‖ ds` on `[0, 1]`. In particular `x` is the only chord from
-`L₀` to `L₁` in this neighbourhood. -/
+/-- *Paths near a nondegenerate chord.* Let {lean}`H` be a $`C^2` Hamiltonian and let {lean}`x` be a
+chord of its Hamiltonian vector field from {lean}`L₀` to {lean}`L₁`, nondegenerate in the sense that
+the propagator $`\Psi` of the linearized equation $`\zeta' = dX_{H_t}(x(t)) \zeta` satisfies
+$`\Psi(1) L_0 \cap L_1 = 0`. Then there are $`\delta > 0` and $`C \ge 0` such that every path
+$`\gamma` with continuous derivative $`\gamma'`, $`\gamma 0 \in L_0`, $`\gamma 1 \in L_1` and
+$`\|\gamma t - x t\| \le \delta` on $`[0, 1]` satisfies
+$`\|\gamma(t) - x(t)\| \le C \int_0^1 \|\gamma' - X_{H_s}(\gamma)\| \, ds` on $`[0, 1]`. In
+particular {lean}`x` is the only chord from {lean}`L₀` to {lean}`L₁` in this neighbourhood. -/
 theorem exists_forall_norm_sub_le_mul_integral_of_disjoint (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx0 : x 0 ∈ L₀)
     (hx1 : x 1 ∈ L₁)
@@ -143,12 +163,13 @@ theorem exists_forall_norm_sub_le_mul_integral_of_disjoint (hH : ContDiff ℝ 2 
   obtain ⟨δ, hδ, C, hC, h⟩ := exists_forall_norm_sub_le_mul_integral_of_forall_norm_le hH hx hC₀ hA
   exact ⟨δ, hδ, C, hC, fun hγ' hγ hγ0 hγ1 ↦ h hγ' hγ ⟨sub_mem hγ0 hx0, sub_mem hγ1 hx1⟩⟩
 
-/-- **The action near a nondegenerate chord.** Let `L₀` and `L₁` be isotropic, let `H` be a `C²`
-Hamiltonian and let `x` be a chord of its Hamiltonian vector field from `L₀` to `L₁` with
-`Ψ(1) L₀ ∩ L₁ = 0` for the propagator `Ψ` of the linearized equation `ζ' = dX_{H_t}(x(t)) ζ`. Then
-there are `δ > 0` and `C ≥ 0` such that every path `γ` with continuous derivative `γ'`,
-`γ 0 ∈ L₀`, `γ 1 ∈ L₁` and `‖γ t - x t‖ ≤ δ` on `[0, 1]` satisfies
-`|A_H(γ) - A_H(x)| ≤ C ∫₀¹ ‖γ' - X_{H_t}(γ)‖² dt`. -/
+/-- *The action near a nondegenerate chord.* Let {lean}`L₀` and {lean}`L₁` be isotropic, let
+{lean}`H` be a $`C^2` Hamiltonian and let {lean}`x` be a chord of its Hamiltonian vector field from
+{lean}`L₀` to {lean}`L₁` with $`\Psi(1) L_0 \cap L_1 = 0` for the propagator $`\Psi` of the
+linearized equation $`\zeta' = dX_{H_t}(x(t)) \zeta`. Then there are $`\delta > 0` and $`C \ge 0`
+such that every path $`\gamma` with continuous derivative $`\gamma'`, $`\gamma 0 \in L_0`,
+$`\gamma 1 \in L_1` and $`\|\gamma t - x t\| \le \delta` on $`[0, 1]` satisfies
+$`|A_H(\gamma) - A_H(x)| \le C \int_0^1 \|\gamma' - X_{H_t}(\gamma)\|^2 \, dt`. -/
 theorem exists_abs_hamiltonianAction_sub_le_of_disjoint (hL₀ : ω.IsIsotropic L₀)
     (hL₁ : ω.IsIsotropic L₁) (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx0 : x 0 ∈ L₀)
@@ -167,16 +188,18 @@ theorem exists_abs_hamiltonianAction_sub_le_of_disjoint (hL₀ : ω.IsIsotropic 
 
 variable {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V} {a c M : ℝ}
 
-/-- **The action defect of a Floer slice near a nondegenerate chord.** Let `L₀` and `L₁` be
-isotropic, `H` a `C²` Hamiltonian, `x` a nondegenerate chord from `L₀` to `L₁` as in
-`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_disjoint`, and `c > 0` and `M`
-tameness constants. Then there are `δ > 0` and `K > 0` with the following property. Let `u` be `C¹`
-on an open set containing the line `{s} × ℝ`, with `u(s, 0) ∈ L₀` and `u(s, 1) ∈ L₁`, solving the
-Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` along the slice at `s` for almost complex
-structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there. If the path `u(s, ·)` is
-`δ`-close to `x` on `[0, 1]`, its action is within `K` times the energy of its slice:
-`|A_H(u(s, ·)) - A_H(x)| ≤ K ∫₀¹ e(s, t) dt`. The constants depend only on `ω`, `H`, `x`, `L₀`,
-`L₁`, `c` and `M`, not on `u`, `J` or `s`. -/
+/-- *The action defect of a Floer slice near a nondegenerate chord.* Let {lean}`L₀` and {lean}`L₁`
+be isotropic, {lean}`H` a $`C^2` Hamiltonian, {lean}`x` a nondegenerate chord from {lean}`L₀` to
+{lean}`L₁` as in {name}`TauCeti.SymplecticForm.exists_abs_hamiltonianAction_sub_le_of_disjoint`, and
+$`c > 0` and {lean}`M` tameness constants. Then there are $`\delta > 0` and $`K > 0` with the
+following property. Let $`u` be $`C^1` on an open set containing the line
+$`\{s\} \times \mathbb{R}`, with $`u(s, 0) \in L_0` and $`u(s, 1) \in L_1`, solving the Floer
+equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` along the slice at $`s` for almost
+complex structures satisfying $`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J z v\| \le M \|v\|` there.
+If the path $`u(s, \cdot)` is $`\delta`-close to {lean}`x` on $`[0, 1]`, its action is within $`K`
+times the energy of its slice: $`|A_H(u(s, \cdot)) - A_H(x)| \le K \int_0^1 e(s, t) \, dt`. The
+constants depend only on {lean}`ω`, {lean}`H`, {lean}`x`, {lean}`L₀`, {lean}`L₁`, {lean}`c` and
+{lean}`M`, not on $`u`, $`J` or $`s`. -/
 theorem exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_of_disjoint
     (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx0 : x 0 ∈ L₀)
@@ -202,13 +225,14 @@ theorem exists_abs_hamiltonianAction_sub_le_mul_setIntegral_floerEnergyDensity_o
         rw [isIsotropic_iff.1 hL₁ _ hx1 _ hw.2, isIsotropic_iff.1 hL₀ _ hx0 _ hw.1]) c M hc
   exact ⟨δ, hδ, K, hK, fun hU hu hsU hu0 hu1 ↦ h hU hu hsU ⟨sub_mem hu0 hx0, sub_mem hu1 hx1⟩⟩
 
-/-- **A Floer slice near a nondegenerate chord.** Let `H` be a `C²` Hamiltonian, `x` a
-nondegenerate chord from `L₀` to `L₁` as in
-`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint`, and `c > 0` and `M`
-tameness constants. There are `δ > 0` and `K ≥ 0`, depending only on `ω`, `H`, `x`, `L₀`, `L₁`,
-`c` and `M`, such that every path `u(s, ·)` from `L₀` to `L₁` of a Floer solution which is
-`δ`-close to `x` on `[0, 1]` is uniformly within `K` times the square root of the energy of its
-slice: `‖u(s, t) - x(t)‖ ≤ K √(∫₀¹ e(s, t) dt)` for `t ∈ [0, 1]`. -/
+/-- *A Floer slice near a nondegenerate chord.* Let {lean}`H` be a $`C^2` Hamiltonian, {lean}`x` a
+nondegenerate chord from {lean}`L₀` to {lean}`L₁` as in
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint`, and $`c > 0` and
+{lean}`M` tameness constants. There are $`\delta > 0` and $`K \ge 0`, depending only on {lean}`ω`,
+{lean}`H`, {lean}`x`, {lean}`L₀`, {lean}`L₁`, {lean}`c` and {lean}`M`, such that every path
+$`u(s, \cdot)` from {lean}`L₀` to {lean}`L₁` of a Floer solution which is $`\delta`-close to
+{lean}`x` on $`[0, 1]` is uniformly within $`K` times the square root of the energy of its slice:
+$`\|u(s, t) - x(t)\| \le K \sqrt{\int_0^1 e(s, t) \, dt}` for $`t \in [0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx0 : x 0 ∈ L₀)
@@ -232,16 +256,18 @@ theorem exists_forall_norm_sub_le_mul_sqrt_setIntegral_floerEnergyDensity_of_dis
       hA c M hc
   exact ⟨δ, hδ, K, hK, fun hU hu hsU hu0 hu1 ↦ h hU hu hsU ⟨sub_mem hu0 hx0, sub_mem hu1 hx1⟩⟩
 
-/-- **A path near a nondegenerate chord from the energy of a window.** Let `H` be a `C²`
-Hamiltonian, `x` a nondegenerate chord from `L₀` to `L₁` as in
-`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint`, and `c > 0` and `M`
-tameness constants. There are `δ > 0` and `K ≥ 0`, depending only on `ω`, `H`, `x`, `L₀`, `L₁`,
-`c` and `M`, with the following property. Let `u` be `C¹` on an open set containing
-`[s, s + h] × ℝ`, `h > 0`, with `u(r, 0) ∈ L₀` and `u(r, 1) ∈ L₁` for `r ∈ [s, s + h]`, solving the
-Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `[s, s + h] × [0, 1]` for almost complex
-structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there, `δ`-close to `x` there,
-and with `‖∂_s u‖ ≤ L` there. Then for `t ∈ [0, 1]`, `‖u(s, t) - x(t)‖ ≤ L h + K √(W / h)`, where
-`W` is the energy of `u` over `[s, s + h] × [0, 1]`. -/
+/-- *A path near a nondegenerate chord from the energy of a window.* Let {lean}`H` be a $`C^2`
+Hamiltonian, {lean}`x` a nondegenerate chord from {lean}`L₀` to {lean}`L₁` as in
+{name}`TauCeti.SymplecticForm.exists_forall_norm_sub_le_mul_integral_of_disjoint`, and $`c > 0` and
+{lean}`M` tameness constants. There are $`\delta > 0` and $`K \ge 0`, depending only on {lean}`ω`,
+{lean}`H`, {lean}`x`, {lean}`L₀`, {lean}`L₁`, {lean}`c` and {lean}`M`, with the following property.
+Let $`u` be $`C^1` on an open set containing $`[s, s + h] \times \mathbb{R}`, $`h > 0`, with
+$`u(r, 0) \in L_0` and $`u(r, 1) \in L_1` for $`r \in [s, s + h]`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`[s, s + h] \times [0, 1]` for almost
+complex structures satisfying $`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J z v\| \le M \|v\|` there,
+$`\delta`-close to {lean}`x` there, and with $`\|\partial_s u\| \le L` there. Then for
+$`t \in [0, 1]`, $`\|u(s, t) - x(t)\| \le L h + K \sqrt{W / h}`, where $`W` is the energy of $`u`
+over $`[s, s + h] \times [0, 1]`. -/
 theorem exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensity_of_disjoint
     (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hx0 : x 0 ∈ L₀)
@@ -268,7 +294,8 @@ theorem exists_forall_norm_sub_le_mul_add_mul_sqrt_setIntegral_floerEnergyDensit
   exact ⟨δ, hδ, K, hK, fun hU hu hR hh hu0 hu1 ↦ hwin hU hu hR hh fun r hr ↦
     ⟨sub_mem (hu0 r hr) hx0, sub_mem (hu1 r hr) hx1⟩⟩
 
-/-- The uniform limit on `[0, 1]` of paths from `L₀` to `L₁` runs from `L₀` to `L₁`. -/
+/-- The uniform limit on $`[0, 1]` of paths from {lean}`L₀` to {lean}`L₁` runs from {lean}`L₀` to
+{lean}`L₁`. -/
 private theorem mem_and_mem_of_tendstoUniformlyOn
     (hu0 : ∀ s, a < s → u (s, 0) ∈ L₀) (hu1 : ∀ s, a < s → u (s, 1) ∈ L₁)
     (hux : TendstoUniformlyOn (fun s t ↦ u (s, t)) x atTop (Icc 0 1)) : x 0 ∈ L₀ ∧ x 1 ∈ L₁ :=
@@ -277,15 +304,16 @@ private theorem mem_and_mem_of_tendstoUniformlyOn
     L₁.isClosed_of_finiteDimensional.mem_of_tendsto (hux.tendsto_at (right_mem_Icc.2 zero_le_one))
       ((eventually_gt_atTop a).mono hu1)⟩
 
-/-- **Exponential convergence of the action at a nondegenerate chord.** Let `L₀` and `L₁` be
-isotropic, `H` a `C²` Hamiltonian, and `u` a `C²` solution of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the half-strip `s > a`, with `u(s, 0) ∈ L₀` and
-`u(s, 1) ∈ L₁`, almost complex structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and
-`‖J z v‖ ≤ M ‖v‖` with `c > 0`, and finite energy. Suppose that the paths `u(s, ·)` converge
-uniformly on `[0, 1]` as `s → ∞` to a chord `x` of `X_{H_t}` which is nondegenerate: the
-propagator `Ψ` of `ζ' = dX_{H_t}(x(t)) ζ` satisfies `Ψ(1) L₀ ∩ L₁ = 0`. Then the actions of the
-paths converge exponentially fast to the action of `x`: eventually
-`|A_H(x) - A_H(u(s, ·))| ≤ C exp (-κ s)`, for some `κ > 0`. -/
+/-- *Exponential convergence of the action at a nondegenerate chord.* Let {lean}`L₀` and {lean}`L₁`
+be isotropic, {lean}`H` a $`C^2` Hamiltonian, and {lean}`u` a $`C^2` solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the half-strip $`s > a`, with
+$`u(s, 0) \in L_0` and $`u(s, 1) \in L_1`, almost complex structures satisfying
+$`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J z v\| \le M \|v\|` with $`c > 0`, and finite energy.
+Suppose that the paths $`u(s, \cdot)` converge uniformly on $`[0, 1]` as $`s \to \infty` to a chord
+{lean}`x` of $`X_{H_t}` which is nondegenerate: the propagator $`\Psi` of
+$`\zeta' = dX_{H_t}(x(t)) \zeta` satisfies $`\Psi(1) L_0 \cap L_1 = 0`. Then the actions of the
+paths converge exponentially fast to the action of {lean}`x`: eventually
+$`|A_H(x) - A_H(u(s, \cdot))| \le C \exp (-\kappa s)`, for some $`\kappa > 0`. -/
 theorem exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint
     (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) (hH : ContDiff ℝ 2 (uncurry H))
     (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ)) (hu0 : ∀ s, a < s → u (s, 0) ∈ L₀)
@@ -314,14 +342,16 @@ theorem exists_pos_eventually_abs_hamiltonianAction_sub_le_exp_of_disjoint
       (fun s hs ↦ hu0 s (hs₁.trans_le hs.1)) fun s hs ↦ hu1 s (hs₁.trans_le hs.1))
     hc hJc hJM hfloer hE hux
 
-/-- **Exponential decay of the energy at a nondegenerate chord.** Let `L₀` and `L₁` be isotropic,
-`H` a `C²` Hamiltonian, and `u` a `C²` solution of the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the half-strip `s > a`, with `u(s, 0) ∈ L₀` and
-`u(s, 1) ∈ L₁`, almost complex structures satisfying `c ‖v‖² ≤ ω(v, J z v)` and
-`‖J z v‖ ≤ M ‖v‖` with `c > 0`, and finite energy. Suppose that the paths `u(s, ·)` converge
-uniformly on `[0, 1]` as `s → ∞` to a chord `x` of `X_{H_t}` which is nondegenerate: the
-propagator `Ψ` of `ζ' = dX_{H_t}(x(t)) ζ` satisfies `Ψ(1) L₀ ∩ L₁ = 0`. Then the energy of `u`
-over `[s, ∞) × [0, 1]` is eventually at most `C exp (-κ s)`, for some `κ > 0`. -/
+/-- *Exponential decay of the energy at a nondegenerate chord.* Let {lean}`L₀` and {lean}`L₁` be
+isotropic, {lean}`H` a $`C^2` Hamiltonian, and {lean}`u` a $`C^2` solution of the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the half-strip $`s > a`, with
+$`u(s, 0) \in L_0` and $`u(s, 1) \in L_1`, almost complex structures satisfying
+$`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J z v\| \le M \|v\|` with $`c > 0`, and finite energy.
+Suppose that the paths $`u(s, \cdot)` converge uniformly on $`[0, 1]` as $`s \to \infty` to a chord
+{lean}`x` of $`X_{H_t}` which is nondegenerate: the propagator $`\Psi` of
+$`\zeta' = dX_{H_t}(x(t)) \zeta` satisfies $`\Psi(1) L_0 \cap L_1 = 0`. Then the energy of {lean}`u`
+over $`[s, \infty) \times [0, 1]` is eventually at most $`C \exp (-\kappa s)`, for some
+$`\kappa > 0`. -/
 theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint
     (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) (hH : ContDiff ℝ 2 (uncurry H))
     (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ)) (hu0 : ∀ s, a < s → u (s, 0) ∈ L₀)
@@ -349,11 +379,12 @@ theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disj
       (fun s hs ↦ hu0 s (hs₁.trans_le hs.1)) fun s hs ↦ hu1 s (hs₁.trans_le hs.1))
     hc hJc hJM hfloer hE hux
 
-/-- **Exponential convergence at a nondegenerate chord.** Under the hypotheses of
-`SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint`,
-suppose moreover that `∂_s u` is bounded by `L` on the half-strip. Then the paths `u(s, ·)`
-converge to the nondegenerate chord `x` exponentially fast: for some `κ > 0` and `C`, eventually
-`‖u(s, t) - x(t)‖ ≤ C exp (-κ s)` for every `t ∈ [0, 1]`. -/
+/-- *Exponential convergence at a nondegenerate chord.* Under the hypotheses of
+{name}`SymplecticForm.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp_of_disjoint`,
+suppose moreover that $`\partial_s u` is bounded by {lean}`L` on the half-strip. Then the paths
+$`u(s, \cdot)` converge to the nondegenerate chord {lean}`x` exponentially fast: for some
+$`\kappa > 0` and $`C`, eventually $`\|u(s, t) - x(t)\| \le C \exp (-\kappa s)` for every
+$`t \in [0, 1]`. -/
 theorem exists_pos_eventually_norm_sub_le_exp_of_disjoint {L : ℝ}
     (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) (hH : ContDiff ℝ 2 (uncurry H))
     (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ)) (hu0 : ∀ s, a < s → u (s, 0) ∈ L₀)

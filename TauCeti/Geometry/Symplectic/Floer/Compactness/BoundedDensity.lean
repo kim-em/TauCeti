@@ -15,70 +15,80 @@ import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer solutions in a manifold with bounded energy density
 
-Let `ω` be a nondegenerate two-form on a manifold `M`, such as a closed symplectic manifold, and
-let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` for a perturbation `K = K_s ds + K_t dt`
-and almost complex structures `J` on the tangent spaces of `M`. Without a metric on `M`, the size
-of the derivative of `u` is measured through a differentiable map `e : M → F` into a normed space,
-such as the Whitney embedding of a closed manifold
-(`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`), with `J` uniformly tame with
-respect to `e`: `c ‖d e v‖² ≤ ω(v, J v)` for a constant `c > 0`.
+Let $`\omega` be a nondegenerate two-form on a manifold $`M`, such as a closed symplectic manifold,
+and let $`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` for a perturbation
+$`K = K_s ds + K_t dt` and almost complex structures $`J` on the tangent spaces of $`M`. Without a
+metric on $`M`, the size of the derivative of $`u` is measured through a differentiable map
+$`e : M \to F` into a normed space, such as the Whitney embedding of a closed manifold
+({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean")}`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`),
+with $`J` uniformly tame with respect to $`e`: $`c \|d e(v)\|^2 \le \omega(v, J v)` for a constant
+$`c > 0`.
 
-* **The energy density bounds the derivative.** If the pushforwards `d e (X_{K_s})` and
-  `d e (X_{K_t})` of the Hamiltonian vector fields are at most `B`, then at a solution
-  `‖d (e ∘ u)‖ ≤ 2 (√(ρ / c) + B)`, where `ρ = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})` is the Floer energy
-  density (`TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le`). Writing
-  `a = ∂ₛu - X_{K_s}`, the Floer equation says `∂ₜu - X_{K_t} = J a`, and `ρ = ω(a, J a)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_eq_symplecticFormAt`) bounds
-  both `c ‖d e a‖²` and `c ‖d e (J a)‖² ≤ ω(J a, J J a) = ρ`.
-* **Lipschitz bounds where the energy density is bounded.** On a convex set where the density is at
-  most `A`, the map `e ∘ u` is Lipschitz with constant `2 (√(A / c) + B)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le`).
-* **Annuli of bounded energy density have bounded image.** If `ρ ≤ A` on an annulus
-  `t₁ ≤ |w - w₀| ≤ t₂` of the complex coordinate `w` of `ℝ × ℝ` (`Complex.equivRealProdCLM`), any
-  two of its points have images within `2 (√(A / c) + B) (π t₂ + (t₂ - t₁))` through `e`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_floerEnergyDensity_le_annulus`).
-* **Circles of small scaled energy density have small image.** If `|w - w₀|² ρ ≤ η` on the circle
-  `|w - w₀| = t`, any two of its points have images within `2π (√(η / c) + B t)` through `e`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`). This
-  bounds the images of the circles of the necks in bubbling. The same bound on an annulus
-  `t₁ ≤ |w - w₀| ≤ t₂`, `t₁ > 0`, gives images within `2 (√(η / c) / t₁ + B) (π t₂ + (t₂ - t₁))`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_annulus`),
+* *The energy density bounds the derivative.* If the pushforwards $`d e (X_{K_s})` and
+  $`d e (X_{K_t})` of the Hamiltonian vector fields are at most $`B`, then at a solution
+  $`\|d (e \circ u)\| \le 2 (\sqrt{\rho / c} + B)`, where
+  $`\rho = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` is the Floer energy density
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le`). Writing
+  $`a = \partial_s u - X_{K_s}`, the Floer equation says $`\partial_t u - X_{K_t} = J a`, and
+  $`\rho = \omega(a, J a)`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_eq_symplecticFormAt`) bounds both
+  $`c \|d e(a)\|^2` and $`c \|d e(J a)\|^2 \le \omega(J a, J J a) = \rho`.
+* *Lipschitz bounds where the energy density is bounded.* On a convex set where the density is at
+  most $`A`, the map $`e \circ u` is Lipschitz with constant $`2 (\sqrt{A / c} + B)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le`).
+* *Annuli of bounded energy density have bounded image.* If $`\rho \le A` on an annulus
+  $`t_1 \le |w - w_0| \le t_2` of the complex coordinate $`w` of $`\mathbb{R} \times \mathbb{R}`
+  ({name}`Complex.equivRealProdCLM`), any two of its points have images within
+  $`2 (\sqrt{A / c} + B) (\pi t_2 + (t_2 - t_1))` through $`e`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_floerEnergyDensity_le_annulus`).
+* *Circles of small scaled energy density have small image.* If $`|w - w_0|^2 \rho \le \eta` on the
+  circle $`|w - w_0| = t`, any two of its points have images within $`2\pi (\sqrt{\eta / c} + B t)`
+  through $`e`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`).
+  This bounds the images of the circles of the necks in bubbling. The same bound on an annulus
+  $`t_1 \le |w - w_0| \le t_2`, $`t_1 > 0`, gives images within
+  $`2 (\sqrt{\eta / c} / t_1 + B) (\pi t_2 + (t_2 - t_1))`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_annulus`),
   which is small on the collars of bounded modulus of a neck. The energy density is nonnegative
-  where the structures are uniformly tame with respect to `e`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_nonneg_of_mul_sq_le`).
-* **Compactness where the energy density is bounded.** A sequence of solutions on an open set
-  `Ω` of the domain with values in a compact set `K ⊆ M`, on which `e` is injective, and with
-  energy densities bounded on every compact subset of `Ω`, has a subsequence converging locally
-  uniformly on `Ω` through `e`, and pointwise in `M`, to a continuous limit with values in `K`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp`).
-  The derivative bounds make the maps `e ∘ uₙ` equicontinuous, the Arzelà–Ascoli theorem applies
-  to them, and since `e` restricts to a closed embedding of `K` their limit is read back in `K`
-  (`IsCompact.exists_tendsto_of_tendsto_comp`).
-* **Compactness on exhausting discs.** The same holds for solutions defined on closed discs of
-  radii `Rₙ → ∞`, with energy densities bounded on these discs by a common constant: a subsequence
-  converges locally uniformly on all of `ℝ × ℝ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp`). This
-  applies to the rescaled solutions at a bubbling point.
+  where the structures are uniformly tame with respect to $`e`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.floerEnergyDensity_nonneg_of_mul_sq_le`).
+* *Compactness where the energy density is bounded.* A sequence of solutions on an open set
+  $`\Omega` of the domain with values in a compact set $`K \subseteq M`, on which $`e` is injective,
+  and with energy densities bounded on every compact subset of $`\Omega`, has a subsequence
+  converging locally uniformly on $`\Omega` through $`e`, and pointwise in $`M`, to a continuous
+  limit with values in $`K`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp`).
+  The derivative bounds make the maps $`e \circ u_n` equicontinuous, the Arzelà–Ascoli theorem
+  applies to them, and since $`e` restricts to a closed embedding of $`K` their limit is read back
+  in $`K` ({name}`IsCompact.exists_tendsto_of_tendsto_comp`).
+* *Compactness on exhausting discs.* The same holds for solutions defined on closed discs of radii
+  $`R_n \to \infty`, with energy densities bounded on these discs by a common constant: a
+  subsequence converges locally uniformly on all of $`\mathbb{R} \times \mathbb{R}`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp`).
+  This applies to the rescaled solutions at a bubbling point.
 
-These are steps of Gromov–Floer compactness for a manifold target. Away from the bubbling points
-the energy densities are locally bounded along a subsequence, so by the second result the solutions
+These are steps of Gromov–Floer compactness for a manifold target. Away from the bubbling points the
+energy densities are locally bounded along a subsequence, so by the second result the solutions
 converge there; and the rescaled solutions at a bubbling point converge by the third
-(`TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit`). This file gives only continuous limits.
-The limit off the bubbling points is shown to be `C¹` in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`, and the rescaled solutions are shown to
-converge in `C¹` to a nonconstant bubble in `TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit`
-(`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp`, in the namespace
-`TauCeti.SmoothTwoForm`).
-Locating the bubbling points, which needs a lower bound on the energy concentrating at each of
-them, is not treated here.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit`). This file gives only
+continuous limits. The limit off the bubbling points is shown to be $`C^1` in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`, and the rescaled
+solutions are shown to converge in $`C^1` to a nonconstant bubble in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). Locating the bubbling points, which needs a lower
+bound on the energy concentrating at each of them, is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Section 8.1 (the energy of solutions of the
   inhomogeneous equation).
 -/
@@ -95,11 +105,12 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ} {u : ℝ × ℝ → M} {z : ℝ × ℝ} {e : M → F}
 
-/-- **The energy density bounds the derivative, measured through `e`.** Let `u` solve the Floer
-equation `(du - X_K)^{0,1} = 0` at `z` for a structure `J` on `T_(u z) M` which is uniformly tame
-with respect to `e : M → F`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and let the pushforwards
-`d e (X_{K_s})` and `d e (X_{K_t})` of the Hamiltonian vector fields at `u z` be at most `B`. Then
-`‖d (e ∘ u)(z)‖ ≤ 2 (√(ρ / c) + B)` for the Floer energy density `ρ` of `u` at `z`. -/
+/-- *The energy density bounds the derivative, measured through {lean}`e`.* Let {lean}`u` solve the
+Floer equation $`(du - X_K)^{0,1} = 0` at {lean}`z` for a structure {lean}`J` on $`T_{u z} M` which
+is uniformly tame with respect to $`e : M \to F`, $`c \|d e(v)\|^2 \le \omega(v, J v)` with
+$`c > 0`, and let the pushforwards $`d e (X_{K_s})` and $`d e (X_{K_t})` of the Hamiltonian vector
+fields at {lean}`u z` be at most {lean}`B`. Then $`\|d (e \circ u)(z)\| \le 2 (\sqrt{\rho / c} + B)`
+for the Floer energy density $`\rho` of {lean}`u` at {lean}`z`. -/
 theorem IsNondegenerate.norm_fderiv_comp_le (hω : ω.IsNondegenerate)
     {J : AlmostComplexStructure (TangentSpace I (u z))} {c B : ℝ} (hc : 0 < c)
     (he : MDifferentiableAt I 𝓘(ℝ, F) e (u z)) (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z)
@@ -146,9 +157,10 @@ theorem IsNondegenerate.norm_fderiv_comp_le (hω : ω.IsNondegenerate)
         (fderiv ℝ (e ∘ u) z).opNorm_le_norm_apply_one_zero_add_norm_apply_zero_one
     _ ≤ _ := by linarith
 
-/-- **A bound on the energy density bounds the derivative, measured through `e`.** Under the
-hypotheses of `TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le`, if the Floer energy
-density of `u` at `z` is at most `A`, then `‖d (e ∘ u)(z)‖ ≤ 2 (√(A / c) + B)`. -/
+/-- *A bound on the energy density bounds the derivative, measured through {lean}`e`.* Under the
+hypotheses of {name}`TauCeti.SmoothTwoForm.IsNondegenerate.norm_fderiv_comp_le`, if the Floer energy
+density of {lean}`u` at {lean}`z` is at most {lean}`A`, then
+$`\|d (e \circ u)(z)\| \le 2 (\sqrt{A / c} + B)`. -/
 theorem IsNondegenerate.norm_fderiv_comp_le_of_floerEnergyDensity_le (hω : ω.IsNondegenerate)
     {J : AlmostComplexStructure (TangentSpace I (u z))} {c A B : ℝ} (hc : 0 < c)
     (he : MDifferentiableAt I 𝓘(ℝ, F) e (u z)) (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u z)
@@ -161,11 +173,13 @@ theorem IsNondegenerate.norm_fderiv_comp_le_of_floerEnergyDensity_le (hω : ω.I
     ‖fderiv ℝ (e ∘ u) z‖ ≤ 2 * (√(A / c) + B) :=
   (hω.norm_fderiv_comp_le hc he hu hJc hBs hBt h).trans (by gcongr)
 
-/-- **Where the energy density is bounded, solutions are Lipschitz through `e`.** Let `u` solve
-the Floer equation `(du - X_K)^{0,1} = 0` on a convex set `s ⊆ ℝ × ℝ`, for structures `J` uniformly
-tame with respect to `e : M → F`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and with the pushforwards
-`d e (X_{K_s})`, `d e (X_{K_t})` along `u` at most `B`. If the Floer energy density of `u` is at
-most `A` on `s`, then `e ∘ u` is Lipschitz on `s` with constant `2 (√(A / c) + B)`. -/
+/-- *Where the energy density is bounded, solutions are Lipschitz through {lean}`e`.* Let {lean}`u`
+solve the Floer equation $`(du - X_K)^{0,1} = 0` on a convex set
+$`s \subseteq \mathbb{R} \times \mathbb{R}`, for structures {lean}`J` uniformly tame with respect to
+$`e : M \to F`, $`c \|d e(v)\|^2 \le \omega(v, J v)` with $`c > 0`, and with the pushforwards
+$`d e (X_{K_s})`, $`d e (X_{K_t})` along {lean}`u` at most {lean}`B`. If the Floer energy density of
+{lean}`u` is at most {lean}`A` on {lean}`s`, then $`e \circ u` is Lipschitz on {lean}`s` with
+constant $`2 (\sqrt{A / c} + B)`. -/
 theorem IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le (hω : ω.IsNondegenerate)
     {s : Set (ℝ × ℝ)} (hs : Convex ℝ s) (J : ∀ z, AlmostComplexStructure (TangentSpace I (u z)))
     {c A B : ℝ} (hc : 0 < c) (he : ∀ z ∈ s, MDifferentiableAt I 𝓘(ℝ, F) e (u z))
@@ -184,10 +198,11 @@ theorem IsNondegenerate.lipschitzOnWith_comp_of_floerEnergyDensity_le (hω : ω.
     exact (hω.norm_fderiv_comp_le_of_floerEnergyDensity_le hc (he z hz) (hu z hz) (hJc z hz)
       (hBs z hz) (hBt z hz) (hfloer z hz) (hρ z hz)).trans (Real.le_coe_toNNReal _)
 
-/-- **Uniform tameness through `e` makes the energy density nonnegative.** If `u` solves the Floer
-equation `(du - X_K)^{0,1} = 0` at `z` for a structure `J` on `T_(u z) M` with
-`c ‖d e v‖² ≤ ω(v, J v)` for some `c ≥ 0`, then the Floer energy density of `u` at `z`, which is
-`ω(a, J a)` for `a = ∂ₛu - X_{K_s}`, is nonnegative. -/
+/-- *Uniform tameness through {lean}`e` makes the energy density nonnegative.* If {lean}`u` solves
+the Floer equation $`(du - X_K)^{0,1} = 0` at {lean}`z` for a structure {lean}`J` on $`T_{u z} M`
+with $`c \|d e(v)\|^2 \le \omega(v, J v)` for some $`c \ge 0`, then the Floer energy density of
+{lean}`u` at {lean}`z`, which is $`\omega(a, J a)` for $`a = \partial_s u - X_{K_s}`, is
+nonnegative. -/
 theorem IsNondegenerate.floerEnergyDensity_nonneg_of_mul_sq_le (hω : ω.IsNondegenerate)
     {J : AlmostComplexStructure (TangentSpace I (u z))} {c : ℝ} (hc : 0 ≤ c)
     (hJc : ∀ v, c * ‖mvfderiv I e (u z) v‖ ^ 2 ≤ hω.symplecticFormAt (u z) v (J v))
@@ -198,13 +213,15 @@ theorem IsNondegenerate.floerEnergyDensity_nonneg_of_mul_sq_le (hω : ω.IsNonde
 
 open Complex in
 open scoped Real in
-/-- **An annulus of bounded energy density has bounded image.** Let `u` be `C¹` and solve the
-Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `U ⊆ ℝ × ℝ` containing the
-annulus `t₁ ≤ |w - w₀| ≤ t₂`, read in the complex coordinate. Let `e : M → F` be differentiable
-at the points of `u(U)`, with the structures uniformly tame with respect to `e` along `u`,
-`c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` at most
-`B` along `u`. If the Floer energy density is at most `A` on the annulus, then any two of its
-points have images within `2 (√(A / c) + B) (π t₂ + (t₂ - t₁))` of each other through `e`. -/
+/-- *An annulus of bounded energy density has bounded image.* Let {lean}`u` be $`C^1` and solve the
+Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set
+$`U \subseteq \mathbb{R} \times \mathbb{R}` containing the annulus $`t_1 \le |w - w_0| \le t_2`,
+read in the complex coordinate. Let $`e : M \to F` be differentiable at the points of $`u(U)`, with
+the structures uniformly tame with respect to {lean}`e` along {lean}`u`,
+$`c \|d e(v)\|^2 \le \omega(v, J v)` with $`c > 0`, and the pushforwards $`d e (X_{K_s})`,
+$`d e (X_{K_t})` at most {lean}`B` along {lean}`u`. If the Floer energy density is at most {lean}`A`
+on the annulus, then any two of its points have images within
+$`2 (\sqrt{A / c} + B) (\pi t_2 + (t_2 - t_1))` of each other through {lean}`e`. -/
 theorem IsNondegenerate.dist_le_of_floerEnergyDensity_le_annulus (hω : ω.IsNondegenerate)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U)
@@ -248,13 +265,15 @@ theorem IsNondegenerate.dist_le_of_floerEnergyDensity_le_annulus (hω : ω.IsNon
 
 open Complex in
 open scoped Real in
-/-- **A circle of small scaled energy density has small image.** Let `u` be `C¹` and solve the
-Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `U ⊆ ℝ × ℝ` containing the
-circle `|w - w₀| = t`, `t > 0`, read in the complex coordinate. Let `e : M → F` be differentiable
-at the points of `u(U)`, with the structures uniformly tame with respect to `e` along `u`,
-`c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` at most
-`B` along `u`. If `|w - w₀|² ρ(w) ≤ η` on the circle, for the Floer energy density `ρ`, then any two
-points of the circle have images within `2π (√(η / c) + B t)` of each other through `e`. -/
+/-- *A circle of small scaled energy density has small image.* Let {lean}`u` be $`C^1` and solve the
+Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set
+$`U \subseteq \mathbb{R} \times \mathbb{R}` containing the circle $`|w - w_0| = t`, $`t > 0`, read
+in the complex coordinate. Let $`e : M \to F` be differentiable at the points of $`u(U)`, with the
+structures uniformly tame with respect to {lean}`e` along {lean}`u`,
+$`c \|d e(v)\|^2 \le \omega(v, J v)` with $`c > 0`, and the pushforwards $`d e (X_{K_s})`,
+$`d e (X_{K_t})` at most {lean}`B` along {lean}`u`. If $`|w - w_0|^2 \rho(w) \le \eta` on the
+circle, for the Floer energy density $`\rho`, then any two points of the circle have images within
+$`2\pi (\sqrt{\eta / c} + B t)` of each other through {lean}`e`. -/
 theorem IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle (hω : ω.IsNondegenerate)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {U : Set (ℝ × ℝ)}
     (hU : IsOpen U)
@@ -287,14 +306,16 @@ theorem IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle (hω : ω
 
 open Complex in
 open scoped Real in
-/-- **An annulus of small scaled energy density has small image.** Let `u` be `C¹` and solve the
-Floer equation `(du - X_K)^{0,1} = 0` for structures `J(z, u)` on an open set
-`U ⊆ ℝ × ℝ` containing the annulus `t₁ ≤ |w - w₀| ≤ t₂`, `t₁ > 0`, read in the complex coordinate.
-Under the hypotheses on `e`, `c` and `B` of
-`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`, if
-`|w - w₀|² ρ(w) ≤ η` on the annulus, for the Floer energy density `ρ`, then any two of its points
-have images within `2 (√(η / c) / t₁ + B) (π t₂ + (t₂ - t₁))` of each other through `e`. On an
-annulus of bounded modulus `t₂ / t₁` this is a multiple of `√(η / c) + B t₁`. -/
+/-- *An annulus of small scaled energy density has small image.* Let {lean}`u` be $`C^1` and solve
+the Floer equation $`(du - X_K)^{0,1} = 0` for structures $`J(z, u)` on an open set
+$`U \subseteq \mathbb{R} \times \mathbb{R}` containing the annulus $`t_1 \le |w - w_0| \le t_2`,
+$`t_1 > 0`, read in the complex coordinate. Under the hypotheses on {lean}`e`, {lean}`c` and
+{lean}`B` of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`, if
+$`|w - w_0|^2 \rho(w) \le \eta` on the annulus, for the Floer energy density $`\rho`, then any two
+of its points have images within $`2 (\sqrt{\eta / c} / t_1 + B) (\pi t_2 + (t_2 - t_1))` of each
+other through {lean}`e`. On an annulus of bounded modulus $`t_2 / t_1` this is a multiple of
+$`\sqrt{\eta / c} + B t_1`. -/
 theorem IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_annulus (hω : ω.IsNondegenerate)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U)
@@ -325,16 +346,17 @@ theorem IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_annulus (hω : �
   rw [show η / t₁ ^ 2 / c = η / c / t₁ ^ 2 by ring, Real.sqrt_div' _ (sq_nonneg t₁),
     Real.sqrt_sq ht₁.le]
 
-/-- **Floer solutions in a manifold converge where their energy density is bounded.** Let `uₙ`
-solve the Floer equation `(du - X_{Kₙ})^{0,1} = 0` on an open set `Ω ⊆ ℝ × ℝ`, for perturbations
-`Kₙ = K_{s,n} ds + K_{t,n} dt` and structures `Jₙ`, with values in a compact set `K ⊆ M`. Let
-`e : M → F` be a map into a normed space, differentiable at the points of `K` and injective on
-`K`, with the structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, Jₙ v)` with
-`c > 0`, and the pushforwards `d e (X_{K_{s,n}})`, `d e (X_{K_{t,n}})` along the solutions at most
-`B`. If the Floer
-energy densities of the `uₙ` are uniformly bounded on every compact subset of `Ω`, then a
-subsequence converges, locally uniformly on `Ω` after applying `e` and pointwise in `M`, to a map
-`v` continuous on `Ω` with values in `K`. -/
+/-- *Floer solutions in a manifold converge where their energy density is bounded.* Let $`u_n` solve
+the Floer equation $`(du - X_{K_n})^{0,1} = 0` on an open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, for perturbations $`K_n = K_{s,n} ds + K_{t,n} dt`
+and structures $`J_n`, with values in a compact set $`K \subseteq M`. Let $`e : M \to F` be a map
+into a normed space, differentiable at the points of {lean}`K` and injective on {lean}`K`, with the
+structures uniformly tame with respect to {lean}`e`, $`c \|d e(v)\|^2 \le \omega(v, J_n v)` with
+$`c > 0`, and the pushforwards $`d e (X_{K_{s,n}})`, $`d e (X_{K_{t,n}})` along the solutions at
+most {lean}`B`. If the Floer energy densities of the $`u_n` are uniformly bounded on every compact
+subset of {lean}`Ω`, then a subsequence converges, locally uniformly on {lean}`Ω` after applying
+{lean}`e` and pointwise in {lean}`M`, to a map $`v` continuous on {lean}`Ω` with values in
+{lean}`K`. -/
 theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp (hω : ω.IsNondegenerate)
     {K : Set M} (hK : IsCompact K) (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : InjOn e K)
@@ -377,16 +399,17 @@ theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformlyOn_comp (hω : 
     (fun z hz ↦ .of_forall fun n ↦ huK (φ n) hz) hGc fun z hz ↦ hconvG.tendsto_at hz
   exact ⟨φ, hφ, v, hv, hvK, hconvG.congr_right hev.symm, hpt⟩
 
-/-- **Floer solutions in a manifold with bounded energy density on exhausting discs converge.**
-Let `uₙ` solve the Floer equation `(du - X_{Kₙ})^{0,1} = 0` on the closed discs
-`closedBall 0 (Rₙ)` of `ℝ × ℝ`, where `Rₙ → ∞`, with values there in a compact set `K ⊆ M`
-and Floer energy density at most `A`. Let `e : M → F` be a map into a normed space,
-differentiable at the points of `K` and injective on `K`, with the structures uniformly tame with
-respect to `e`,
-`c ‖d e v‖² ≤ ω(v, Jₙ v)` with `c > 0`, and the pushforwards `d e (X_{K_{s,n}})`,
-`d e (X_{K_{t,n}})` along the solutions at most `B` on these discs. Then a subsequence converges,
-locally uniformly on `ℝ × ℝ` after applying `e` and pointwise in `M`, to a continuous map
-`v : ℝ × ℝ → M` with values in `K`. -/
+/-- *Floer solutions in a manifold with bounded energy density on exhausting discs converge.* Let
+$`u_n` solve the Floer equation $`(du - X_{K_n})^{0,1} = 0` on the closed discs
+$`\operatorname{closedBall}(0, R_n)` of $`\mathbb{R} \times \mathbb{R}`, where $`R_n \to \infty`,
+with values there in a compact set $`K \subseteq M` and Floer energy density at most {lean}`A`. Let
+$`e : M \to F` be a map into a normed space, differentiable at the points of {lean}`K` and injective
+on {lean}`K`, with the structures uniformly tame with respect to {lean}`e`,
+$`c \|d e(v)\|^2 \le \omega(v, J_n v)` with $`c > 0`, and the pushforwards $`d e (X_{K_{s,n}})`,
+$`d e (X_{K_{t,n}})` along the solutions at most {lean}`B` on these discs. Then a subsequence
+converges, locally uniformly on $`\mathbb{R} \times \mathbb{R}` after applying {lean}`e` and
+pointwise in {lean}`M`, to a continuous map $`v : \mathbb{R} \times \mathbb{R} \to M` with values in
+{lean}`K`. -/
 theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp (hω : ω.IsNondegenerate)
     {K : Set M} (hK : IsCompact K) (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : InjOn e K)

@@ -10,75 +10,81 @@ public import TauCeti.Geometry.Symplectic.Floer.ExponentialDecay
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence at a nondegenerate end in a symplectic chart of a manifold
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, `H : ℝ → M → ℝ` a `1`-periodic Hamiltonian and `u` a solution of the Floer
-equation
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, $`H : \mathbb{R} \to M \to \mathbb{R}` a $`1`-periodic Hamiltonian and $`u` a
+solution of the Floer equation
 
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0`
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`
 
-on the half-cylinder `s > a`, with `1`-periodic loops and finite energy, for the cylindrical
-perturbation `K = H_t dt`. On a manifold the loops of such a half-cylinder converge to a
-`1`-periodic orbit along a sequence `s_n → ∞`, and along the whole end at isolated orbits
-(`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Manifold`). This file shows that, near a
-nondegenerate orbit lying in a symplectic chart, the convergence is exponentially fast, in `C¹`,
-as it is for a symplectic vector space target
-(`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay`).
+on the half-cylinder $`s > a`, with $`1`-periodic loops and finite energy, for the cylindrical
+perturbation $`K = H_t dt`. On a manifold the loops of such a half-cylinder converge to a
+$`1`-periodic orbit along a sequence $`s_n \to \infty`, and along the whole end at isolated orbits
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Manifold`). This file shows that,
+near a nondegenerate orbit lying in a symplectic chart, the convergence is exponentially fast, in
+$`C^1`, as it is for a symplectic vector space target
+({module}`TauCeti.Geometry.Symplectic.Floer.ExponentialDecay`).
 
-The chart is a smooth partial diffeomorphism `φ` from `M` onto an open subset of a
-finite-dimensional normed space `V` (an inner product space for the `C¹` theorem) with a constant
-symplectic form `ω₀`, pulling `ω₀` back to `ω` at the points of a set `B ⊆ φ.source` containing the
-end of `u`: a Darboux chart
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`) has this property on its whole source.
-The Hamiltonian is read in the chart through a Hamiltonian `H'` on `V` with `H t = H' t ∘ φ` near
-every point of `B`, and the almost complex structures through structures `J'` on `V` with
-`dφ ∘ J = J' ∘ dφ`. By `TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate map `φ ∘ u` is
-then a Floer half-cylinder in `(V, ω₀)` for `H'` and `J'`, with the energy density of `u`, and
-`J'` is tamed by `ω₀` where `J` is tamed by `ω`. The three main theorems of the vector-space file
-transfer, in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+The chart is a smooth partial diffeomorphism $`\varphi` from $`M` onto an open subset of a
+finite-dimensional normed space $`V` (an inner product space for the $`C^1` theorem) with a constant
+symplectic form $`\omega_0`, pulling $`\omega_0` back to $`\omega` at the points of a set
+$`B \subseteq \operatorname{source}(\varphi)` containing the end of $`u`: a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart`)
+has this property on its whole source. The Hamiltonian is read in the chart through a Hamiltonian
+$`H'` on $`V` with $`H t = H' t \circ \varphi` near every point of $`B`, and the almost complex
+structures through structures $`J'` on $`V` with $`d\varphi \circ J = J' \circ d\varphi`. By
+{module}`TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate map $`\varphi \circ u` is then a
+Floer half-cylinder in $`(V, \omega_0)` for $`H'` and $`J'`, with the energy density of $`u`, and
+$`J'` is tamed by $`\omega_0` where $`J` is tamed by $`\omega`. The three main theorems of the
+vector-space file transfer, in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* **Exponential decay of the energy**
-  (`IsNondegenerate.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`): if the
-  coordinate loops `φ ∘ u(s, ·)` converge uniformly to a nondegenerate `1`-periodic orbit `x` of
-  `H'`, the Floer energy of `u` over `[s, ∞) × [0, 1]`, an intrinsic quantity on `M`, is eventually
-  at most `C exp (-κ s)`. The almost complex structures may depend on the domain point, with
-  uniform taming constants in the chart.
-* **Exponential `C⁰` convergence** (`IsNondegenerate.exists_pos_eventually_norm_sub_le_exp`): if
-  moreover `∂_s (φ ∘ u)` is bounded, eventually `‖φ (u (s, t)) - x t‖ ≤ C exp (-κ s)`.
-* **Exponential `C¹` convergence at isolated nondegenerate orbits**
-  (`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`): for a
-  cylindrical end, `J = J_t(u)` with `J'_t(y)` of class `C²` and `1`-periodic, whose end stays in
-  a compact set `B` on which the `1`-periodic orbits of `H'` are isolated and nondegenerate, the
-  coordinate loops converge to one such orbit `x`, and
+* *Exponential decay of the energy*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp)}`IsNondegenerate.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`):
+  if the coordinate loops $`\varphi \circ u(s, \cdot)` converge uniformly to a nondegenerate
+  $`1`-periodic orbit $`x` of $`H'`, the Floer energy of $`u` over $`[s, \infty) \times [0, 1]`, an
+  intrinsic quantity on $`M`, is eventually at most $`C \exp(-\kappa s)`. The almost complex
+  structures may depend on the domain point, with uniform taming constants in the chart.
+* *Exponential $`C^0` convergence*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_le_exp)}`IsNondegenerate.exists_pos_eventually_norm_sub_le_exp`):
+  if moreover $`\partial_s (\varphi \circ u)` is bounded, eventually
+  $`\|\varphi (u (s, t)) - x t\| \le C \exp (-\kappa s)`.
+* *Exponential $`C^1` convergence at isolated nondegenerate orbits*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp)}`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp`):
+  for a cylindrical end, $`J = J_t(u)` with $`J'_t(y)` of class $`C^2` and $`1`-periodic, whose end
+  stays in a compact set $`B` on which the $`1`-periodic orbits of $`H'` are isolated and
+  nondegenerate, the coordinate loops converge to one such orbit $`x`, and
 
-  `‖φ (u (s, t)) - x t‖ + ‖d(φ ∘ u)(s, t) - dt ⊗ X_{H'_t}(x t)‖ ≤ C exp (-κ s)`
+  $`\|\varphi (u (s, t)) - x t\| + \|d(\varphi \circ u)(s, t) - dt \otimes X_{H'_t}(x t)\| \le C \exp (-\kappa s)`
 
-  eventually, where `dt ⊗ X_{H'_t}(x t)` is the derivative of the stationary cylinder over `x`.
-  No bound on the derivative of `u` and no convergence of the loops is assumed.
+  eventually, where $`dt \otimes X_{H'_t}(x t)` is the derivative of the stationary cylinder over
+  $`x`. No bound on the derivative of $`u` and no convergence of the loops is assumed.
 
-The `C¹` estimate in the chart is the asymptotic input of pre-gluing a Floer cylinder at a
-nondegenerate orbit (in `TauCeti.Geometry.Symplectic.Floer.Pregluing`,
-`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero`,
-applied to the coordinate maps), and the
-condition under which the end lies in the exponentially weighted function spaces of its linearized
-operator.
+The $`C^1` estimate in the chart is the asymptotic input of pre-gluing a Floer cylinder at a
+nondegenerate orbit (in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing")}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero`,
+applied to the coordinate maps), and the condition under which the end lies in the exponentially
+weighted function spaces of its linearized operator.
 
-When the Hamiltonian `H'` is smooth, any such exponential `C¹` estimate, for an end in any
-parametrisation which eventually lies in a compact set `B ⊆ φ.source`, has a smooth limit orbit in
-`φ(B)`, hence in the target of `φ`, and the end eventually lies in the source of `φ`
-(`TauCeti.SymplecticForm.contDiff_and_forall_eventually_norm_sub_add_norm_sub_le_of_le_exp`). The
-ends of Floer pairs of pants and of PSS planes use this to supply the `C¹` end hypotheses of their
-energy identities at cap classes.
+When the Hamiltonian $`H'` is smooth, any such exponential $`C^1` estimate, for an end in any
+parametrisation which eventually lies in a compact set
+$`B \subseteq \operatorname{source}(\varphi)`, has a smooth limit orbit in $`\varphi(B)`, hence in
+the target of $`\varphi`, and the end eventually lies in the source of $`\varphi`
+({forward}`TauCeti.SymplecticForm.contDiff_and_forall_eventually_norm_sub_add_norm_sub_le_of_le_exp`).
+The ends of Floer pairs of pants and of PSS planes use this to supply the $`C^1` end hypotheses of
+their energy identities at cap classes.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on the exponential decay of finite-energy Floer trajectories
   at nondegenerate orbits.
-* J. Robbin and D. Salamon, *Asymptotic behaviour of holomorphic strips*, Ann. Inst. H. Poincaré
+* J. Robbin and D. Salamon, _Asymptotic behaviour of holomorphic strips_, Ann. Inst. H. Poincaré
   Anal. Non Linéaire 18 (2001), 573–612.
 -/
 
@@ -100,8 +106,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω₀ : SymplecticForm V} {H' : ℝ → V → ℝ} {x : ℝ → V}
 
 omit [FiniteDimensional ℝ E] in
-/-- The energy of `u` over a measurable subset of the half-cylinder `s > a` is the energy of its
-coordinate map. -/
+/-- The energy of {lean}`u` over a measurable subset of the half-cylinder $`s > a` is the energy of
+its coordinate map. -/
 private theorem setLIntegral_floerEnergyDensity_comp {φ : M → V} {S : Set (ℝ × ℝ)}
     (hS : MeasurableSet S)
     (hSa : ∀ z ∈ S, a < z.1)
@@ -113,8 +119,8 @@ private theorem setLIntegral_floerEnergyDensity_comp {φ : M → V} {S : Set (�
       ∫⁻ z in S, ENNReal.ofReal (ω.floerEnergyDensity (fun _ _ ↦ 0) (fun w ↦ H w.2) u z) :=
   setLIntegral_congr_fun hS fun z hz ↦ by rw [h z (hSa z hz)]
 
-/-- The coordinate map `φ ∘ u` of a map `u` of finite energy on the half-cylinder `s > a`, with
-values in `B ⊆ φ.source`, has finite energy there. -/
+/-- The coordinate map $`\varphi \circ u` of a map {lean}`u` of finite energy on the half-cylinder
+$`s > a`, with values in {lean}`B ⊆ φ.source`, has finite energy there. -/
 private theorem setLIntegral_floerEnergyDensity_comp_ne_top (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) {n : WithTop ℕ∞} (hn : n ≠ 0)
     (hφ : ∀ y ∈ B, ∀ v w : TangentSpace I y,
@@ -131,17 +137,20 @@ private theorem setLIntegral_floerEnergyDensity_comp_ne_top (hω : ω.IsNondegen
       (hω.floerEnergyDensity_comp_and_isComplexLinearMap_of_contMDiffOn φ hn hφ hHH' hH' hBφ
         (isOpen_Ioi.prod isOpen_univ) hu ⟨hz, mem_univ _⟩ (huB z.1 hz z.2)).1]
 
-/-- **Exponential decay of the energy at a nondegenerate end in a symplectic chart.** Let `φ` be a
-smooth partial diffeomorphism from `M` onto an open subset of `V`, pulling the symplectic form `ω₀`
-back to the nondegenerate form `ω` at the points of `B ⊆ φ.source`, and let `H'` be a `C²`
-Hamiltonian on `V` with `H t = H' t ∘ φ` near every point of `B`. Let `u` be a `C²`
-solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the half-cylinder `s > a`,
-with `1`-periodic loops in `B` and finite energy, for structures `J z` whose readings `J' z` in the
-chart, `dφ ∘ J z = J' z ∘ dφ`, satisfy `c ‖v‖² ≤ ω₀(v, J' z v)` and `‖J' z v‖ ≤ M' ‖v‖` with
-`c > 0`. Suppose that the coordinate loops `φ ∘ u(s, ·)` converge uniformly as `s → ∞` to a
-`1`-periodic orbit `x` of `H'` which is nondegenerate: the propagator of `ζ' = dX_{H'_t}(x(t)) ζ`
-has no nonzero fixed vector at time `1`. Then the energy of `u` over `[s, ∞) × [0, 1]` is eventually
-at most `C exp (-κ s)`, for some `κ > 0`. -/
+/-- *Exponential decay of the energy at a nondegenerate end in a symplectic chart.* Let {lean}`φ` be
+a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`, pulling the
+symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`ω` at the points of
+{lean}`B ⊆ φ.source`, and let {lean}`H'` be a $`C^2` Hamiltonian on {lean}`V` with
+$`H t = H' t \circ \varphi` near every point of {lean}`B`. Let {lean}`u` be a $`C^2` solution of the
+Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s > a`,
+with $`1`-periodic loops in {lean}`B` and finite energy, for structures $`J(z)` whose readings
+$`J'(z)` in the chart, $`d\varphi \circ J(z) = J'(z) \circ d\varphi`, satisfy
+$`c \|v\|^2 \le \omega_0(v, J'(z) v)` and $`\|J' z v\| \le M' \|v\|` with $`c > 0`. Suppose that the
+coordinate loops $`\varphi \circ u(s, \cdot)` converge uniformly as $`s \to \infty` to a
+$`1`-periodic orbit {lean}`x` of {lean}`H'` which is nondegenerate: the propagator of
+$`\zeta' = dX_{H'_t}(x(t)) \zeta` has no nonzero fixed vector at time $`1`. Then the energy of
+{lean}`u` over $`[s, \infty) \times [0, 1]` is eventually at most $`C \exp(-\kappa s)`, for some
+$`\kappa > 0`. -/
 theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {J : ℝ × ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}
@@ -184,12 +193,13 @@ theorem exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp (hω : 
   rwa [setLIntegral_floerEnergyDensity_comp (measurableSet_Ici.prod measurableSet_Icc)
     (fun z hz ↦ hsa.trans_le hz.1) fun z hz ↦ (hchart z hz).1] at hs
 
-/-- **Exponential convergence at a nondegenerate end in a symplectic chart.** Under the hypotheses
-of the energy decay
-`IsNondegenerate.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`, suppose
-moreover that `∂_s (φ ∘ u)` is bounded by `L` on the half-cylinder. Then the coordinate
-loops `φ ∘ u(s, ·)` converge to the nondegenerate orbit `x` exponentially fast: for some `κ > 0` and
-`C`, eventually `‖φ (u (s, t)) - x(t)‖ ≤ C exp (-κ s)` for every `t`. -/
+/-- *Exponential convergence at a nondegenerate end in a symplectic chart.* Under the hypotheses of
+the energy decay
+{name}`IsNondegenerate.exists_pos_eventually_setLIntegral_floerEnergyDensity_Ici_le_exp`, suppose
+moreover that $`\partial_s (\varphi \circ u)` is bounded by {lean}`L` on the half-cylinder. Then the
+coordinate loops $`\varphi \circ u(s, \cdot)` converge to the nondegenerate orbit {lean}`x`
+exponentially fast: for some $`\kappa > 0` and $`C`, eventually
+$`\|\varphi (u (s, t)) - x(t)\| \le C \exp (-\kappa s)` for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_le_exp (hω : ω.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {J : ℝ × ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}
@@ -231,19 +241,23 @@ end NormedSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω₀ : SymplecticForm V} {H' : ℝ → V → ℝ}
 
-/-- **Exponential `C¹` convergence at isolated nondegenerate orbits in a symplectic chart.** Let
-`φ` be a smooth partial diffeomorphism from `M` onto an open subset of `V`, pulling the symplectic
-form `ω₀` back to the nondegenerate form `ω` at the points of a compact set `B ⊆ φ.source`. Let
-`H'` be a `C³`, `1`-periodic Hamiltonian on `V` with `H t = H' t ∘ φ` near every point of `B`, and
-let `J'_t(y)` be a `1`-periodic family of almost complex structures on `V`, `C²` on an open set
-`W ⊆ ℝ × V` containing `ℝ × φ(B)`, which reads `J` in the chart:
-`dφ_y ∘ J_t(y) = J'_t(φ y) ∘ dφ_y` for `y ∈ B`, with `J_t(y)` tamed by `ω` there. Let `u` be a `C³`
-solution of the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` on the half-cylinder
-`s > a`, with `1`-periodic loops in `B` and finite energy. Suppose that every `1`-periodic orbit of
-`H'` in `φ(B)` is isolated and nondegenerate. Then the coordinate loops `φ ∘ u(s, ·)` converge to a
-`1`-periodic orbit `x` of `H'`, exponentially fast in `C¹`: for some `κ > 0` and `C`, eventually
+/-- *Exponential $`C^1` convergence at isolated nondegenerate orbits in a symplectic chart.* Let
+{lean}`φ` be a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`,
+pulling the symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`ω` at the points of a
+compact set {lean}`B ⊆ φ.source`. Let {lean}`H'` be a $`C^3`, $`1`-periodic Hamiltonian on {lean}`V`
+with $`H t = H' t \circ \varphi` near every point of {lean}`B`, and let $`J'_t(y)` be a
+$`1`-periodic family of almost complex structures on {lean}`V`, $`C^2` on an open set
+$`W \subseteq \mathbb{R} \times V` containing $`\mathbb{R} \times \varphi(B)`, which reads {lean}`J`
+in the chart: $`d\varphi_y \circ J_t(y) = J'_t(\varphi(y)) \circ d\varphi_y` for $`y \in B`, with
+$`J_t(y)` tamed by {lean}`ω` there. Let {lean}`u` be a $`C^3` solution of the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s > a`, with
+$`1`-periodic loops in {lean}`B` and finite energy. Suppose that every $`1`-periodic orbit of
+{lean}`H'` in $`\varphi(B)` is isolated and nondegenerate. Then the coordinate loops
+$`\varphi \circ u(s, \cdot)` converge to a $`1`-periodic orbit $`x` of {lean}`H'`, exponentially
+fast in $`C^1`: for some $`\kappa > 0` and $`C`, eventually
 
-`‖φ (u (s, t)) - x(t)‖ + ‖d(φ ∘ u)(s, t) - dt ⊗ X_{H'_t}(x(t))‖ ≤ C exp (-κ s)` for every `t`. -/
+$`\|\varphi (u (s, t)) - x(t)\| + \|d(\varphi \circ u)(s, t) - dt \otimes X_{H'_t}(x(t))\| \le C \exp (-\kappa s)`
+for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_exp
     (hω : ω.IsNondegenerate) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {J : ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}
@@ -302,18 +316,21 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **An end with exponential `C¹` decay in a chart has a smooth limit in the chart.** Let `φ` be a
-smooth partial diffeomorphism from `M` to `V`, `B ⊆ φ.source` a compact set, and `y` an orbit of a
-smooth Hamiltonian `H'` on `V` for the symplectic form `ω`. Let `f(s, t)` be an end in `M` which
-eventually lies in `B`, and `D(s, t)` a family of derivatives, such that eventually
+/-- *An end with exponential $`C^1` decay in a chart has a smooth limit in the chart.* Let {lean}`φ`
+be a smooth partial diffeomorphism from {lean}`M` to {lean}`V`, {lean}`B ⊆ φ.source` a compact set,
+and {lean}`y` an orbit of a smooth Hamiltonian {lean}`H'` on {lean}`V` for the symplectic form
+{lean}`ω`. Let $`f(s, t)` be an end in {lean}`M` which eventually lies in {lean}`B`, and $`D(s, t)`
+a family of derivatives, such that eventually
 
-`‖φ(f(s, t)) - y(t)‖ + ‖D(s, t) - dt ⊗ X_{H'_t}(y(t))‖ ≤ C exp (-κ s)`
+$`\|\varphi(f(s, t)) - y(t)\| + \|D(s, t) - dt \otimes X_{H'_t}(y(t))\| \le C \exp (-\kappa s)`
 
-for every `t`, with `κ > 0`. Then `y` is smooth and lies in `φ(B)`, hence in the target of `φ`,
-the end eventually lies in the source of `φ`, and for every `ε > 0`, eventually
-`‖φ(f(s, t)) - y(t)‖ + ‖D(s, t) - dt ⊗ y'(t)‖ ≤ ε` for every `t`. This turns the exponential
-decay of the end of a Floer map at a nondegenerate orbit into the `C¹` end hypotheses of the
-energy identities at cap classes, whatever the parametrisation `f` of the end. -/
+for every $`t`, with $`\kappa > 0`. Then {lean}`y` is smooth and lies in $`\varphi(B)`, hence in the
+target of {lean}`φ`, the end eventually lies in the source of {lean}`φ`, and for every
+$`\varepsilon > 0`, eventually
+$`\|\varphi(f(s, t)) - y(t)\| + \|D(s, t) - dt \otimes y'(t)\| \le \varepsilon` for every $`t`. This
+turns the exponential decay of the end of a Floer map at a nondegenerate orbit into the $`C^1` end
+hypotheses of the energy identities at cap classes, whatever the parametrisation {lean}`f` of the
+end. -/
 theorem contDiff_and_forall_eventually_norm_sub_add_norm_sub_le_of_le_exp (ω : SymplecticForm V)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) {B : Set M} (hB : IsCompact B)
     (hBφ : B ⊆ φ.source) {H' : ℝ → V → ℝ}

@@ -7,75 +7,81 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.SemiFredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimates along the associativity family
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-moving input ends: the datum `Σ_τ` of the moving input ends along the associativity path
-(`TauCeti.Floer.associativityCenter`, `TauCeti.Floer.associativityScale` of plumbing factor
-`e^{-2πL} / 4`), plus the neck data of the two compositions switched on for `τ < 0` and for
-`τ > 1`. The counts along this family rest on the Fredholm theory of the linearized Floer operator
-`D_u` of `K_τ`, on a finite-dimensional symplectic vector space `(V, ω)`.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data $`K_{\tau}`, the value of
+{name}`TauCeti.Floer.associativityPerturbation` at $`H`, $`\mathit{Hout}`, $`G`, $`G'`, $`L` and
+$`\tau`, $`\tau \in \mathbb{R}`, on spheres with three moving input ends: the datum $`\Sigma_{\tau}`
+of the moving input ends along the associativity path ({name}`TauCeti.Floer.associativityCenter`,
+{name}`TauCeti.Floer.associativityScale` of plumbing factor $`e^{-2\pi L} / 4`), plus the neck data
+of the two compositions switched on for $`\tau < 0` and for $`\tau > 1`. The counts along this
+family rest on the Fredholm theory of the linearized Floer operator $`D_u` of $`K_{\tau}`, on a
+finite-dimensional symplectic vector space $`(V, \omega)`.
 
-This file proves the semi-Fredholm estimate for `D_u` at every member `τ` of the family and every
-neck length `L > 4`
-(`exists_forall_le_mul_integral_floerLinearization_associativityPerturbation_add`, in the
-namespace `TauCeti.SymplecticForm`): when the ends of a solution `u` converge to nondegenerate
-orbits, with almost complex structures cylindrical far out on the ends and compatible along `u`,
-there are `C ≥ 0` and `T ≥ 2` such that
+This file proves the semi-Fredholm estimate for $`D_u` at every member $`\tau` of the family and
+every neck length $`L > 4`
+({forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_associativityPerturbation_add)}`exists_forall_le_mul_integral_floerLinearization_associativityPerturbation_add`,
+in the namespace {name}`TauCeti.SymplecticForm`): when the ends of a solution $`u` converge to
+nondegenerate orbits, with almost complex structures cylindrical far out on the ends and compatible
+along $`u`, there are $`C \ge 0` and $`T \ge 2` such that
 
-`∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ_i)‖² + ‖∂t (ξ ∘ ψ_i)‖² + ‖ξ ∘ ψ_i‖²)`
-`  + ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_∞)‖² + ‖∂t (ξ ∘ φ'_∞)‖² + ‖ξ ∘ φ'_∞‖²)`
-`  + ∫_{Σ_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{Σ_{T + 1}} ‖ξ‖²)`
+$`\sum_i \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s (\xi \circ \psi_i)\|^2 + \|\partial_t (\xi \circ \psi_i)\|^2 + \|\xi \circ \psi_i\|^2\right)`
+$`+ \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s (\xi \circ \varphi'_{\infty})\|^2 + \|\partial_t (\xi \circ \varphi'_{\infty})\|^2 + \|\xi \circ \varphi'_{\infty}\|^2\right)`
+$`+ \int_{\Sigma_T} \left(\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2\right) \le C \left(\int \|D_u \xi\|^2 + \int_{\Sigma_{T + 1}} \|\xi\|^2\right)`
 
-for every `C²` section `ξ` with compact support in the sphere minus the three input punctures of
-the configuration at `τ`. Here `ψ_i` is the chart `z ↦ c_i + a_i φ₀(z)` of the input end `i` of
-that configuration, `φ'_∞` the positive end chart of the output end and `Σ_T` the truncation
-`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation` at height `T`.
+for every $`C^2` section $`\xi` with compact support in the sphere minus the three input punctures
+of the configuration at $`\tau`. Here $`\psi_i` is the chart $`z \mapsto c_i + a_i \varphi_0(z)` of
+the input end $`i` of that configuration, $`\varphi'_{\infty}` the positive end chart of the output
+end and $`\Sigma_T` the truncation {name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`
+at height $`T`.
 
-On the part `s > 0` of every input end and the part `s ≥ 1` of the output end in its positive end
-chart `φ'_∞` (the part `s ≤ -1` along its end lift `φ_∞`, where `φ'_∞(s, t) = φ_∞(-s, -t)`) the
-neck data vanish, and `K_τ` is the datum `Σ_τ` of the moving input ends
-(`associativityPerturbation_add_mul_cylindricalEndLift_eq_puncturedSpherePerturbation`,
-`associativityPerturbation_cylindricalEndLift_inf_eq_puncturedSpherePerturbation`, in the
-namespace `TauCeti.Floer`). In the end charts `ψ_i` and `φ'_∞` this agreement reads
-`TauCeti.Floer.associativityPerturbation_realChart_eq` and
-`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_eq`, the form in which the analysis
-of the family on spheres with moving input ends consumes it.
-So the estimate is the case of the semi-Fredholm estimate
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
-on spheres with moving input ends for Floer data that are `Σ_τ` far out on the ends. On the
-compact core, where the necks sit, only the smoothness of `K_τ` off the input punctures is used
-(`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`).
+On the part $`s > 0` of every input end and the part $`s \ge 1` of the output end in its positive
+end chart $`\varphi'_{\infty}` (the part $`s \le -1` along its end lift $`\varphi_{\infty}`, where
+$`\varphi'_{\infty}(s, t) = \varphi_{\infty}(-s, -t)`) the neck data vanish, and $`K_{\tau}` is the
+datum $`\Sigma_{\tau}` of the moving input ends
+({name (full := TauCeti.Floer.associativityPerturbation_add_mul_cylindricalEndLift_eq_puncturedSpherePerturbation)}`associativityPerturbation_add_mul_cylindricalEndLift_eq_puncturedSpherePerturbation`,
+{name (full := TauCeti.Floer.associativityPerturbation_cylindricalEndLift_inf_eq_puncturedSpherePerturbation)}`associativityPerturbation_cylindricalEndLift_inf_eq_puncturedSpherePerturbation`,
+in the namespace TauCeti.Floer). In the end charts $`\psi_i` and $`\varphi'_{\infty}` this agreement
+reads {name}`TauCeti.Floer.associativityPerturbation_realChart_eq` and
+{name}`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_eq`, the form in which the
+analysis of the family on spheres with moving input ends consumes it. So the estimate is the case of
+the semi-Fredholm estimate
+{name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
+on spheres with moving input ends for Floer data that are $`\Sigma_{\tau}` far out on the ends. On
+the compact core, where the necks sit, only the smoothness of $`K_{\tau}` off the input punctures is
+used ({name}`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`).
 
-The formal adjoint `D_u^*` of `D_u`, whose kernel is the cokernel of `D_u`, satisfies the same
-estimate for covector fields `η`, read on the ends as `(0, 1)`-forms `η'_e`
-(`TauCeti.Floer.covectorPullback`), with the `L²` norm of `D_u^* η` weighted by a weight `w` that
-is continuous and positive on the sphere minus the input punctures and dominates the Jacobian
-weights `|p - c_i|²` and `|p|²` of the end charts far out on the ends
-(`exists_forall_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_add`):
+The formal adjoint $`D_u^*` of $`D_u`, whose kernel is the cokernel of $`D_u`, satisfies the same
+estimate for covector fields $`\eta`, read on the ends as $`(0, 1)`-forms $`\eta'_e`
+({name}`TauCeti.Floer.covectorPullback`), with the $`L^2` norm of $`D_u^* \eta` weighted by a weight
+$`w` that is continuous and positive on the sphere minus the input punctures and dominates the
+Jacobian weights $`|p - c_i|^2` and $`|p|^2` of the end charts far out on the ends
+({forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_add)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_add`):
 
-`∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s η'_i‖² + ‖∂t η'_i‖² + ‖η'_i‖²)`
-`  + ∫_{(T, ∞) × [0, 1]} (‖∂s η'_∞‖² + ‖∂t η'_∞‖² + ‖η'_∞‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`.
+$`\sum_i \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s \eta'_i\|^2 + \|\partial_t \eta'_i\|^2 + \|\eta'_i\|^2\right)`
+$`+ \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s \eta'_{\infty}\|^2 + \|\partial_t \eta'_{\infty}\|^2 + \|\eta'_{\infty}\|^2\right)`
+$`+ \int_{\Sigma_T} \left(\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2\right) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2\right)`.
 
 It is the case of the estimate of the formal adjoint on spheres with moving input ends,
-`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds`,
-for Floer data that are `Σ_τ` far out on the ends. This is the estimate on which the finiteness of
-the cokernel of `D_u` rests, by Peetre's argument.
+{name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds)}`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds`,
+for Floer data that are $`\Sigma_{\tau}` far out on the ends. This is the estimate on which the
+finiteness of the cokernel of $`D_u` rests, by Peetre's argument.
 
-The constants depend on `τ` and `L`; no estimate uniform along the family is made. The Sobolev
-realization of `D_u`, the finiteness of its cokernel and the Fredholm index are not treated here.
+The constants depend on $`\tau` and $`L`; no estimate uniform along the family is made. The Sobolev
+realization of $`D_u`, the finiteness of its cokernel and the Fredholm index are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical
   ends.
 -/
@@ -93,28 +99,30 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The semi-Fredholm estimate along the associativity family.** Let the Hamiltonians `H i`,
-`Hout`, `G` and `G'` be jointly `C²` of period one, let `L > 4`, and let `K_τ` be the associativity
-family `TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter `τ`, a datum on the
-sphere with the input ends of centers `c i` and scales `a i` of the associativity path of plumbing
-factor `e^{-2πL} / 4` at `τ`. For each input end `i`, let `x i` be an orbit of `H i` starting at a
-nondegenerate fixed point of its time-one map and let `J_e i` be a `C¹` family of almost complex
-structures compatible along `x i`; for the output end, let `x_out` and `J_out` be the same data for
-the Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read in its positive end chart. Let `J`
-be `J_e i (t)` beyond a height `s = R₁` in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of
-each input end and `J_out (t)` beyond `s = R₁` in the positive end chart `φ'_∞` of the output end.
-Let `u` and `J` along `u` be `C¹` on the sphere minus the centers `c i`, with `J` compatible along
-`u` there, let `u` solve the Floer equation of `K_τ` beyond `s = R₁` on each end, and let its loops
-in the end charts converge uniformly to the orbits while the slice defects tend uniformly to zero.
-Then there are `C ≥ 0` and `T ≥ 2` such that every `C²` section `ξ` with compact support in the
-sphere minus the centers satisfies
+/-- *The semi-Fredholm estimate along the associativity family.* Let the Hamiltonians $`H(i)`,
+{lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2` of period one, let $`L > 4`, and let
+$`K_{\tau}` be the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter {lean}`τ`, a datum on
+the sphere with the input ends of centers $`c(i)` and scales $`a(i)` of the associativity path of
+plumbing factor $`e^{-2\pi L} / 4` at {lean}`τ`. For each input end $`i`, let $`x(i)` be an orbit of
+$`H(i)` starting at a nondegenerate fixed point of its time-one map and let $`J_e i` be a $`C^1`
+family of almost complex structures compatible along $`x(i)`; for the output end, let $`x_{out}` and
+$`J_{out}` be the same data for the Hamiltonian $`H'(t, y) = -\mathit{Hout}(-t, y)` of the output
+end read in its positive end chart. Let {lean}`J` be $`J_e i (t)` beyond a height $`s = R_1` in the
+chart $`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of each input end and
+$`J_{out}(t)` beyond $`s = R_1` in the positive end chart $`\varphi'_{\infty}` of the output end.
+Let {lean}`u` and {lean}`J` along {lean}`u` be $`C^1` on the sphere minus the centers $`c(i)`, with
+{lean}`J` compatible along {lean}`u` there, let {lean}`u` solve the Floer equation of $`K_{\tau}`
+beyond $`s = R_1` on each end, and let its loops in the end charts converge uniformly to the orbits
+while the slice defects tend uniformly to zero. Then there are $`C \ge 0` and $`T \ge 2` such that
+every $`C^2` section $`\xi` with compact support in the sphere minus the centers satisfies
 
-`∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ_i)‖² + ‖∂t (ξ ∘ ψ_i)‖² + ‖ξ ∘ ψ_i‖²)`
-`  + ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_∞)‖² + ‖∂t (ξ ∘ φ'_∞)‖² + ‖ξ ∘ φ'_∞‖²)`
-`  + ∫_{Σ_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{Σ_{T + 1}} ‖ξ‖²)`
+$`\sum_i \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s (\xi \circ \psi_i)\|^2 + \|\partial_t (\xi \circ \psi_i)\|^2 + \|\xi \circ \psi_i\|^2\right)`
+$`+ \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s (\xi \circ \varphi'_{\infty})\|^2 + \|\partial_t (\xi \circ \varphi'_{\infty})\|^2 + \|\xi \circ \varphi'_{\infty}\|^2\right)`
+$`+ \int_{\Sigma_T} \left(\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2\right) \le C \left(\int \|D_u \xi\|^2 + \int_{\Sigma_{T + 1}} \|\xi\|^2\right)`
 
-for the linearized Floer operator `D_u` of `K_τ`, where `Σ_T` is the truncation
-`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. -/
+for the linearized Floer operator $`D_u` of $`K_{\tau}`, where $`\Sigma_T` is the truncation
+{forward_lean}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. -/
 theorem exists_forall_le_mul_integral_floerLinearization_associativityPerturbation_add
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
@@ -222,33 +230,36 @@ theorem exists_forall_le_mul_integral_floerLinearization_associativityPerturbati
       hL hz (u z) Complex.I) hu hc (fun i ζ hζ ↦ hF i ζ (h₁ hζ)) (fun ζ hζ ↦ hFout ζ (h₁ hζ)) hux
     hδ huxout hδout
 
-/-- **The semi-Fredholm estimate of the formal adjoint along the associativity family.** Let the
-Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period one, let `L > 4`, and let `K_τ`
-be the associativity family `TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a
-parameter `τ`, a datum on the sphere with the input ends of centers `c i` and scales `a i` of the
-associativity path of plumbing factor `e^{-2πL} / 4` at `τ`. For each input end `i`, let `x i` be
-an orbit of `H i` starting at a nondegenerate fixed point of its time-one map and let `J_e i` be a
-`C²` family of almost complex structures compatible along `x i`; for the output end, let `x_out`
-and `J_out` be the same data for the Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read
-in its positive end chart. Let `J` be `J_e i (t)` beyond `s = 2` in the chart
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))` of each input end and `J_out (t)` beyond `s = 2` in the
-positive end chart `φ'_∞` of the output end. Let `u` and `J` along `u` be `C¹` on the sphere minus
-the centers `c i`, with `J` compatible along `u` there, let `u` be `C²` and solve the Floer
-equation of `K_τ` beyond `s = 2` on each end, and let its loops in the end charts converge
-uniformly to the orbits while the slice defects tend uniformly to zero. Let `w ≥ 0` be a weight
-that is continuous and positive on the sphere minus the centers, with `|p - c i|² ≤ w(p)` at the
-points `p = ψ_i(ζ)` and `|p|² ≤ w(p)` at the points `p = φ'_∞(ζ)` with `ζ.1 > 2`. Then there are
-`C ≥ 0` and `T ≥ 2` such that every `C²` covector field `η` with compact support in the sphere
-minus the centers satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint along the associativity family.* Let the
+Hamiltonians $`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2` of period one, let
+$`L > 4`, and let $`K_{\tau}` be the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter {lean}`τ`, a datum on
+the sphere with the input ends of centers $`c(i)` and scales $`a(i)` of the associativity path of
+plumbing factor $`e^{-2\pi L} / 4` at {lean}`τ`. For each input end $`i`, let $`x(i)` be an orbit of
+$`H(i)` starting at a nondegenerate fixed point of its time-one map and let $`J_e i` be a $`C^2`
+family of almost complex structures compatible along $`x(i)`; for the output end, let $`x_{out}` and
+$`J_{out}` be the same data for the Hamiltonian $`H'(t, y) = -\mathit{Hout}(-t, y)` of the output
+end read in its positive end chart. Let {lean}`J` be $`J_e i (t)` beyond $`s = 2` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of each input end and
+$`J_{out}(t)` beyond $`s = 2` in the positive end chart $`\varphi'_{\infty}` of the output end. Let
+{lean}`u` and {lean}`J` along {lean}`u` be $`C^1` on the sphere minus the centers $`c(i)`, with
+{lean}`J` compatible along {lean}`u` there, let {lean}`u` be $`C^2` and solve the Floer equation of
+$`K_{\tau}` beyond $`s = 2` on each end, and let its loops in the end charts converge uniformly to
+the orbits while the slice defects tend uniformly to zero. Let $`w \ge 0` be a weight that is
+continuous and positive on the sphere minus the centers, with $`|p - c(i)|^2 \le w(p)` at the points
+$`p = \psi_i(\zeta)` and $`|p|^2 \le w(p)` at the points $`p = \varphi'_{\infty}(\zeta)` with
+$`\zeta_1 > 2`. Then there are $`C \ge 0` and $`T \ge 2` such that every $`C^2` covector field
+$`\eta` with compact support in the sphere minus the centers satisfies
 
-`∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s η'_i‖² + ‖∂t η'_i‖² + ‖η'_i‖²)`
-`  + ∫_{(T, ∞) × [0, 1]} (‖∂s η'_∞‖² + ‖∂t η'_∞‖² + ‖η'_∞‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`
+$`\sum_i \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s \eta'_i\|^2 + \|\partial_t \eta'_i\|^2 + \|\eta'_i\|^2\right)`
+$`+ \int_{(T, \infty) \times [0, 1]} \left(\|\partial_s \eta'_{\infty}\|^2 + \|\partial_t \eta'_{\infty}\|^2 + \|\eta'_{\infty}\|^2\right)`
+$`+ \int_{\Sigma_T} \left(\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2\right) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of `K_τ`, whose kernel is the
-cokernel of `D_u`. Here `η'_i` and `η'_∞` are `η` read in the charts `ψ_i` and `φ'_∞` as
-`(0, 1)`-forms (`TauCeti.Floer.covectorPullback`), and `Σ_T` is the truncation
-`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of $`K_{\tau}`, whose kernel is the
+cokernel of $`D_u`. Here $`\eta'_i` and $`\eta'_{\infty}` are $`\eta` read in the charts $`\psi_i`
+and $`\varphi'_{\infty}` as $`(0, 1)`-forms ({name}`TauCeti.Floer.covectorPullback`), and
+$`\Sigma_T` is the truncation
+{forward_lean}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. -/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_add
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))

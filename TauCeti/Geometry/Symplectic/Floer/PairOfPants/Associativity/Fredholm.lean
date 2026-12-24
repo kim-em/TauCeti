@@ -9,73 +9,82 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Fredholm
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Invariance
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.MapInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm property and the index of the linearized operator along the associativity family
 
-The associativity of the pair-of-pants product compares the two compositions `(x₁ x₂) x₃` and
-`x₁ (x₂ x₃)` through the one-parameter family of Floer data
-`K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ`, `τ ∈ ℝ`, on spheres with three
-moving input ends: the datum `Σ_τ` of the moving input ends along the associativity path, with
-centers `c_τ = TauCeti.Floer.associativityCenter` and scales `TauCeti.Floer.associativityScale` of
-plumbing factor `e^{-2πL} / 4`, plus the neck data of the two compositions switched on for `τ < 0`
-and for `τ > 1`. The counts along this family, whose boundary gives the associativity of the
-product on homology, need the linearized Floer operator `D_u` of `K_τ` to be Fredholm at every
-member of the family.
+The associativity of the pair-of-pants product compares the two compositions $`(x_1 x_2) x_3` and
+$`x_1 (x_2 x_3)` through the one-parameter family of Floer data
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathrm{Hout}, G, G', L, \tau)`
+({name}`TauCeti.Floer.associativityPerturbation`), $`\tau \in \mathbb{R}`, on spheres with three
+moving input ends: the datum $`\Sigma_{\tau}` of the moving input ends along the associativity path,
+with centers $`c_{\tau}` = {name}`TauCeti.Floer.associativityCenter` and scales
+{name}`TauCeti.Floer.associativityScale` of plumbing factor $`e^{-2\pi L} / 4`, plus the neck data
+of the two compositions switched on for $`\tau < 0` and for $`\tau > 1`. The counts along this
+family, whose boundary gives the associativity of the product on homology, need the linearized Floer
+operator $`D_u` of $`K_{\tau}` to be Fredholm at every member of the family.
 
-This file proves that the realization `D_u : W^{1,2}_0 → L²` of
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` on the sphere minus the centers `c_τ`, for
-the weight `TauCeti.Floer.movingEndsWeight c_τ`, is Fredholm at every member `τ` of the family and
-every neck length `L > 4`, along a map `u` that solves the Floer equation of `K_τ` on the ends and
-converges there to nondegenerate orbits
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_associativityPerturbation`).
+This file proves that the realization $`D_u : W^{1,2}_0 \to L^2` of
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` on the sphere minus the centers
+$`c_{\tau}`, for the weight $`\operatorname{movingEndsWeight}(c_{\tau})`
+({name}`TauCeti.Floer.movingEndsWeight`), is Fredholm at every member $`\tau` of the family and
+every neck length $`L > 4`, along a map $`u` that solves the Floer equation of $`K_{\tau}` on the
+ends and converges there to nondegenerate orbits
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_associativityPerturbation`).
 Its kernel is finite-dimensional and its range closed by
-`finiteDimensional_ker_floerConformalSobolevOperator_associativityPerturbation` and
-`isClosed_range_floerConformalSobolevOperator_associativityPerturbation`, in the namespace
-`TauCeti.SymplecticForm`; what is new is the finiteness of the cokernel.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Sobolev")}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_associativityPerturbation`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Sobolev")}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_associativityPerturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`; what is new is the finiteness of the cokernel.
 
-On the part `s > 0` of every input end and the part `s ≥ 1` of the output end the neck data vanish
-and `K_τ` is `Σ_τ` (`TauCeti.Floer.associativityPerturbation_realChart_apply_one_eq_and_apply_I_eq`,
-`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq`), and
-`K_τ` is smooth off the centers (`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`). So
-the result is the case of the Fredholm property on spheres with moving input ends,
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`, for Floer data
-equal to `Σ_τ` on the ends. There the cokernel is finite by Peetre's argument, from the
-semi-Fredholm estimate of the formal adjoint `D_u^*`, which along this family is
-`exists_forall_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_add` in the
-namespace `TauCeti.SymplecticForm`.
+On the part $`s > 0` of every input end and the part $`s \ge 1` of the output end the neck data
+vanish and $`K_{\tau}` is $`\Sigma_{\tau}`
+({name}`TauCeti.Floer.associativityPerturbation_realChart_apply_one_eq_and_apply_I_eq`,
+{name}`TauCeti.Floer.associativityPerturbation_positiveEndChart_inf_apply_one_eq_and_apply_I_eq`),
+and $`K_{\tau}` is smooth off the centers
+({name}`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`). So the result is the case of
+the Fredholm property on spheres with moving input ends,
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`, for Floer
+data equal to $`\Sigma_{\tau}` on the ends. There the cokernel is finite by Peetre's argument, from
+the semi-Fredholm estimate of the formal adjoint $`D_u^*`, which along this family is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_associativityPerturbation_add`
+in the namespace {name}`TauCeti.SymplecticForm`.
 
-**The index.** At each member `τ` and neck length `L`, the index of `D_u` depends only on the
-end data. It is the index of the operator of any Floer data on the sphere minus the centers `c_τ`
-that agree with the datum `Σ_τ` of the moving input ends and with the same almost complex
-structures beyond `s = 2` on every end
-(`index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movingEnds_data`, in the
-namespace `TauCeti.SymplecticForm`), for instance `Σ_τ` itself. In particular it does not depend on
-the neck Hamiltonians `G` and `G'` or on the almost complex structures over the core
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq`), nor on
-the map over the core: a second map that agrees with `u` near the ends gives the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq_of_map`).
-These are the invariance of the index on spheres with moving input ends under the data over the
-core (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_data`) and
-under the map over the core
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_map`), applied at
-the member `τ`, where the operator of `K_τ` is Fredholm. For the invariance under the data, the
-almost complex structures are `ω`-tame everywhere.
+*The index.* At each member $`\tau` and neck length $`L`, the index of $`D_u` depends only on the
+end data. It is the index of the operator of any Floer data on the sphere minus the centers
+$`c_{\tau}` that agree with the datum $`\Sigma_{\tau}` of the moving input ends and with the same
+almost complex structures beyond $`s = 2` on every end
+({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movingEnds_data)}`index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movingEnds_data`,
+in the namespace {name}`TauCeti.SymplecticForm`), for instance $`\Sigma_{\tau}` itself. In
+particular it does not depend on the neck Hamiltonians $`G` and $`G'` or on the almost complex
+structures over the core
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq`),
+nor on the map over the core: a second map that agrees with $`u` near the ends gives the same index
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq_of_map`).
+These are the invariance of the index on spheres with moving input ends under the data over the core
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_data`) and under
+the map over the core
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_map`), applied
+at the member $`\tau`, where the operator of $`K_{\tau}` is Fredholm. For the invariance under the
+data, the almost complex structures are $`\omega`-tame everywhere.
 
-The target is a symplectic vector space. The constants of the estimates depend on `τ` and `L`. The
-centers `c_τ`, and so the domain of `D_u`, move with `τ` and `L`, so the index is compared only
-between operators with the same `τ` and `L`. Its value is not computed here: for the quadratic
-model ends with slopes in `(-2π, 0)` it is `0`
-(`index_floerConformalSobolevOperator_associativityPerturbation_eq_zero_of_div_two_mul_norm_sq`,
-in the namespace `TauCeti.SymplecticForm`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Index`).
+The target is a symplectic vector space. The constants of the estimates depend on $`\tau` and $`L`.
+The centers $`c_{\tau}`, and so the domain of $`D_u`, move with $`\tau` and $`L`, so the index is
+compared only between operators with the same $`\tau` and $`L`. Its value is not computed here: for
+the quadratic model ends with slopes in $`(-2\pi, 0)` it is $`0`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Index")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_associativityPerturbation_eq_zero_of_div_two_mul_norm_sq`,
+in the namespace {name}`TauCeti.SymplecticForm`, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Index`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendices B and C, on the formal adjoint and the Fredholm property of real Cauchy–Riemann
   operators on punctured Riemann surfaces.
 -/
@@ -93,22 +102,24 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The linearized operator along the associativity family is Fredholm.** Let the Hamiltonians
-`H i`, `Hout`, `G` and `G'` be jointly `C⁴` of period one, let `L > 4`, and let `K_τ` be the
-associativity family `TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter `τ`,
-a datum on the sphere with the input ends of centers `c i` and scales `a i` of the associativity
-path of plumbing factor `e^{-2πL} / 4` at `τ`. For each input end `i`, let `x i` be an orbit of
-`H i` starting at a nondegenerate fixed point of its time-one map and let `J_e i` be a `C²` family
-of almost complex structures compatible along `x i`; for the output end, let `x_out` and `J_out` be
-the same data for the Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read in its positive
-end chart. Let `J` be `J_e i (t)` beyond `s = 2` in the chart
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))` of each input end and `J_out (t)` beyond `s = 2` in the
-positive end chart `φ'_∞` of the output end. Let `u` and `J` along `u` be `C³` on the sphere minus
-the centers `c i`, with `J` compatible along `u` there, let `u` solve the Floer equation of `K_τ`
-beyond `s = 2` on each end, and let its loops in the end charts converge uniformly to the orbits
-while the slice defects tend uniformly to zero. Then the realization `D_u : W^{1,2}_0 → L²` of the
-linearized Floer operator of `K_τ` on the sphere minus the centers, for the weight
-`movingEndsWeight c`, is Fredholm. -/
+/-- *The linearized operator along the associativity family is Fredholm.* Let the Hamiltonians
+$`H(i)`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^4` of period one, let $`L > 4`, and
+let $`K_{\tau}` be the associativity family
+{lean}`TauCeti.Floer.associativityPerturbation H Hout G G' L τ` at a parameter {lean}`τ`, a datum on
+the sphere with the input ends of centers $`c(i)` and scales $`a(i)` of the associativity path of
+plumbing factor $`e^{-2\pi L} / 4` at {lean}`τ`. For each input end $`i`, let $`x(i)` be an orbit of
+$`H(i)` starting at a nondegenerate fixed point of its time-one map and let $`J_e i` be a $`C^2`
+family of almost complex structures compatible along $`x(i)`; for the output end, let $`x_{out}` and
+$`J_{out}` be the same data for the Hamiltonian $`H'(t, y) = -\mathrm{Hout}(-t, y)` of the output
+end read in its positive end chart. Let {lean}`J` be $`J_e i (t)` beyond $`s = 2` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of each input end and
+$`J_{out}(t)` beyond $`s = 2` in the positive end chart $`\varphi'_{\infty}` of the output end. Let
+{lean}`u` and {lean}`J` along {lean}`u` be $`C^3` on the sphere minus the centers $`c(i)`, with
+{lean}`J` compatible along {lean}`u` there, let {lean}`u` solve the Floer equation of $`K_{\tau}`
+beyond $`s = 2` on each end, and let its loops in the end charts converge uniformly to the orbits
+while the slice defects tend uniformly to zero. Then the realization $`D_u : W^{1,2}_0 \to L^2` of
+the linearized Floer operator of $`K_{\tau}` on the sphere minus the centers, for the weight
+$`\operatorname{movingEndsWeight}(c)`, is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_associativityPerturbation
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))
@@ -202,14 +213,16 @@ theorem isFredholm_floerConformalSobolevOperator_associativityPerturbation
 
 /-! ### The index -/
 
-/-- **The index along the associativity family is that of any data with the same ends.** Under the
-hypotheses of `isFredholm_floerConformalSobolevOperator_associativityPerturbation`, suppose also
-that `J` is `ω`-tame. Let `(J', K'_s, K'_t)` be other Floer data on the sphere minus the centers
-`c_τ`, equal beyond `s = 2` on every end to the structures `J_e i (t)` and `J_out (t)` and to the
-components of the datum `Σ_τ = puncturedSpherePerturbation c_τ a_τ H Hout` of the moving input
-ends, with `J'` `ω`-tame, `C¹` along `u` and `ω`-compatible along `u`, and `K'_s`, `K'_t` `C²` along
-`u`. Then the realizations `D_u : W^{1,2}_0 → L²` of the linearized Floer operators of `K_τ` with
-`J` and of `(J', K'_s, K'_t)` have the same index. -/
+/-- *The index along the associativity family is that of any data with the same ends.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_associativityPerturbation`, suppose
+also that {lean}`J` is {lean}`ω`-tame. Let $`(J', K'_s, K'_t)` be other Floer data on the sphere
+minus the centers $`c_{\tau}`, equal beyond $`s = 2` on every end to the structures $`J_e i (t)` and
+$`J_{out}(t)` and to the components of the datum
+$`\Sigma_{\tau} = \operatorname{puncturedSpherePerturbation}(c_{\tau}, a_{\tau}, H, \mathrm{Hout})`
+of the moving input ends, with {lean}`J'` {lean}`ω`-tame, $`C^1` along {lean}`u` and
+{lean}`ω`-compatible along {lean}`u`, and $`K'_s`, $`K'_t` $`C^2` along {lean}`u`. Then the
+realizations $`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operators of $`K_{\tau}` with
+{lean}`J` and of $`(J', K'_s, K'_t)` have the same index. -/
 theorem index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movingEnds_data
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))
@@ -362,15 +375,16 @@ theorem index_floerConformalSobolevOperator_associativityPerturbation_eq_of_movi
       hGs hG' hG's hL τ hX hx hnd hJe hJex hXout hxout hndout hJout hJoutx hJeq hJoutq hJ hu hc hF
       hFout hux hδ huxout hδout)).symm
 
-/-- **The index along the associativity family does not depend on the neck data or on the
-almost complex structures over the core.** Under the hypotheses of
-`isFredholm_floerConformalSobolevOperator_associativityPerturbation`, suppose also that `J` is
-`ω`-tame. Let `G₂` and `G₂'` be other jointly `C²` period-one neck Hamiltonians, and `J'` other
-`ω`-tame almost complex structures, `C¹` along `u` and `ω`-compatible along `u`, equal to the same
-structures `J_e i (t)` and `J_out (t)` beyond `s = 2` on every end. Then the realizations
-`D_u : W^{1,2}_0 → L²` of the linearized Floer operators of the associativity data
-`(J, H, Hout, G, G')` and `(J', H, Hout, G₂, G₂')` with the same neck length `L` at the same
-member `τ` have the same index. -/
+/-- *The index along the associativity family does not depend on the neck data or on the almost
+complex structures over the core.* Under the hypotheses of
+{name}`isFredholm_floerConformalSobolevOperator_associativityPerturbation`, suppose also that
+{lean}`J` is {lean}`ω`-tame. Let {lean}`G₂` and {lean}`G₂'` be other jointly $`C^2` period-one neck
+Hamiltonians, and {lean}`J'` other {lean}`ω`-tame almost complex structures, $`C^1` along {lean}`u`
+and {lean}`ω`-compatible along {lean}`u`, equal to the same structures $`J_e i (t)` and
+$`J_{out}(t)` beyond $`s = 2` on every end. Then the realizations $`D_u : W^{1,2}_0 \to L^2` of the
+linearized Floer operators of the associativity data {lean}`(J, H, Hout, G, G')` and
+{lean}`(J', H, Hout, G₂, G₂')` with the same neck length {lean}`L` at the same member {lean}`τ` have
+the same index. -/
 theorem index_floerConformalSobolevOperator_associativityPerturbation_eq
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' G₂ G₂' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))
@@ -486,12 +500,13 @@ theorem index_floerConformalSobolevOperator_associativityPerturbation_eq
       (fun i ↦ (hHs i).of_le (by norm_num)) hHout (hHouts.of_le (by norm_num)) hG₂ hG₂s hG₂'
       hG₂'s hL hz (u z) Complex.I) hJt hJ't hu hc hc' hF hFout hux hδ huxout hδout
 
-/-- **The index along the associativity family does not depend on the map over the core.** Under
-the hypotheses of `isFredholm_floerConformalSobolevOperator_associativityPerturbation`, let `u'` be
-a second map, `C¹` off the centers `c_τ`, which agrees with `u` near every point beyond `s = 2` of
-every end, and suppose that `J` is `C¹`, and compatible with `ω`, at the points of the segments
-between `u` and `u'`. Then the realizations `D_u : W^{1,2}_0 → L²` of the linearized Floer operator
-of `K_τ` along `u'` and along `u` have the same index. -/
+/-- *The index along the associativity family does not depend on the map over the core.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_associativityPerturbation`, let
+{lean}`u'` be a second map, $`C^1` off the centers $`c_{\tau}`, which agrees with {lean}`u` near
+every point beyond $`s = 2` of every end, and suppose that {lean}`J` is $`C^1`, and compatible with
+{lean}`ω`, at the points of the segments between {lean}`u` and {lean}`u'`. Then the realizations
+$`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` along {lean}`u'` and
+along {lean}`u` have the same index. -/
 theorem index_floerConformalSobolevOperator_associativityPerturbation_eq_of_map
     (ω : SymplecticForm V) {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 4 (uncurry (H i)))

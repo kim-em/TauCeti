@@ -10,68 +10,73 @@ public import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation cylinders in a closed manifold break off Floer cylinders at both ends
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `H₀`, `H₁` be Hamiltonians of period one in time. A continuation cylinder from
-`H₀` to `H₁` is a map `u : ℝ × ℝ → M` of period one in `t` solving the Floer equation
-`∂ₛu + J_z(u) (∂ₜu - X_{H_z}(u)) = 0` for the continuation homotopy
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` (`TauCeti.Floer.continuationHomotopy`), with almost
-complex structures `J_z` tamed by `ω`, of period one in `t`, equal to `J(0, t)` for `s ≤ 0` and to
-`J(1, t)` for `s ≥ 1`. Continuation cylinders define the continuation maps between Floer
-complexes.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`H_0`, $`H_1` be Hamiltonians of period one in time. A continuation cylinder from
+$`H_0` to $`H_1` is a map $`u : \mathbb{R} \times \mathbb{R} \to M` of period one in $`t` solving
+the Floer equation $`\partial_s u + J_z(u) (\partial_t u - X_{H_z}(u)) = 0` for the continuation
+homotopy $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))`
+({name}`TauCeti.Floer.continuationHomotopy`), with almost complex structures $`J_z` tamed by
+$`\omega`, of period one in $`t`, equal to $`J(0, t)` for $`s \le 0` and to $`J(1, t)` for
+$`s \ge 1`. Continuation cylinders define the continuation maps between Floer complexes.
 
-A sequence of continuation cylinders of energy at most `E₀` converges off finitely many bubbling
+A sequence of continuation cylinders of energy at most $`E_0` converges off finitely many bubbling
 points to a continuation cylinder of finite energy
-(`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`), which runs between an
-orbit of `H₀` and an orbit of `H₁`
-(`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.LimitOrbit`).
-Energy may also escape along either end, where Floer cylinders of `H₀` or of `H₁` break off. This
-file finds them.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`), which
+runs between an orbit of $`H_0` and an orbit of $`H_1`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.LimitOrbit`). Energy
+may also escape along either end, where Floer cylinders of $`H_0` or of $`H_1` break off. This file
+finds them.
 
-* **The positive end.** For `s ≥ 1` the data are `H₁(t) dt` and `J(1, t)`, so each `uₖ` is a Floer
-  half-cylinder of these data on `s ≥ 1`, with energy at most `E₀` there. Read at heights `Rₖ → ∞`,
-  the translates `uₖ(s + Rₖ, t)` converge, off the translates `Z + (0, n)` of a finite set `Z`, to
-  a Floer cylinder of `H₁` and `J(1, t)` of energy at most `E₀`
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy`),
-  which runs between two orbits of `H₁` when they are nondegenerate
-  (`exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_continuationHomotopy`).
-* **The negative end.** The point reflection `(s, t) ↦ (-s, -t)` exchanges the two ends
-  (`TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection`): the reflected cylinders
-  `w ↦ uₖ(-w)` solve the reflected equation, and for `s ≥ 0` its data are the reflected Hamiltonian
-  `-H₀(-t)` and the structures `J(0, -t)`, with the same energy over the strip
-  (`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_comp_neg_univ_prod_Ico`). So the
-  negative end, read in the coordinates `w ↦ -w` in which it is a positive end, is the positive end
-  of the reflected cylinders: the translates `uₖ(-(z + (Rₖ, 0)))` converge to a Floer cylinder of
-  `-H₀(-t)` and `J(0, -t)` of energy at most `E₀`
-(`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_neg_add_continuationHomotopy`),
-  which runs between two orbits of `-H₀(-t)` when they are nondegenerate
-  (`exists_pos_forall_exists_mem_periodicSolutions_off_translates_neg_add_continuationHomotopy`).
-  Reflected back, `w ↦ v(-w)` is a Floer cylinder of `H₀` and `J(0, t)`
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`), and its orbits are
-  those of `v` run backwards
-  (`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
+* *The positive end.* For $`s \ge 1` the data are $`H_1(t) dt` and $`J(1, t)`, so each $`u_k` is a
+  Floer half-cylinder of these data on $`s \ge 1`, with energy at most $`E_0` there. Read at heights
+  $`R_k \to \infty`, the translates $`u_k(s + R_k, t)` converge, off the translates $`Z + (0, n)` of
+  a finite set $`Z`, to a Floer cylinder of $`H_1` and $`J(1, t)` of energy at most $`E_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy`),
+  which runs between two orbits of $`H_1` when they are nondegenerate
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_continuationHomotopy)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_continuationHomotopy`).
+* *The negative end.* The point reflection $`(s, t) \mapsto (-s, -t)` exchanges the two ends
+  ({module}`TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection`): the reflected cylinders
+  $`w \mapsto u_k(-w)` solve the reflected equation, and for $`s \ge 0` its data are the reflected
+  Hamiltonian $`-H_0(-t)` and the structures $`J(0, -t)`, with the same energy over the strip
+  ({name}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_comp_neg_univ_prod_Ico`). So the
+  negative end, read in the coordinates $`w \mapsto -w` in which it is a positive end, is the
+  positive end of the reflected cylinders: the translates $`u_k(-(z + (R_k, 0)))` converge to a
+  Floer cylinder of $`-H_0(-t)` and $`J(0, -t)` of energy at most $`E_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_neg_add_continuationHomotopy)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_neg_add_continuationHomotopy`),
+  which runs between two orbits of $`-H_0(-t)` when they are nondegenerate
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_off_translates_neg_add_continuationHomotopy)}`exists_pos_forall_exists_mem_periodicSolutions_off_translates_neg_add_continuationHomotopy`).
+  Reflected back, $`w \mapsto v(-w)` is a Floer cylinder of $`H_0` and $`J(0, t)`
+  ({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`), and its orbits
+  are those of $`v` run backwards
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit")}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`).
 
 Both ends are instances of the breaking of Floer half-cylinders,
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`. Only the end Hamiltonian and the end
-structures need to be regular; nothing is assumed of `J` between the ends beyond tameness. All
-results are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+{module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Breaking`. Only the end Hamiltonian and the
+end structures need to be regular; nothing is assumed of $`J` between the ends beyond tameness. All
+results are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 These are the first levels of the broken limit along the two ends. That consecutive levels meet is
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`; the bubbles at the points of
-`Z` are not treated here. The reductions of the two ends to Floer half-cylinders,
-`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one` and
-`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero`, also give the
-whole chain of levels along each end, with heights at which the energy concentrates, separated by
-windows of small energy (`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.BrokenLimit`).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`; the bubbles at
+the points of $`Z` are not treated here. The reductions of the two ends to Floer half-cylinders,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one)}`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero)}`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero`,
+also give the whole chain of levels along each end, with heights at which the energy concentrates,
+separated by windows of small energy
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.BrokenLimit`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -91,11 +96,12 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **A continuation cylinder is a Floer half-cylinder of `H₁` on `s ≥ 1`.** A continuation
-cylinder from `H₀` to `H₁` for structures tamed by `ω`, with integrable energy density over the
-strip `ℝ × [0, 1)` and energy at most `E₀` there, solves the Floer equation for `H₁(t) dt` and
-`J(1, t)` on the half-cylinder `s ≥ 1`, with integrable energy density over the half-strip
-`[1, ∞) × [0, 1)` and energy at most `E₀` there. -/
+/-- *A continuation cylinder is a Floer half-cylinder of {lean}`H₁` on $`s \ge 1`.* A continuation
+cylinder from {lean}`H₀` to {lean}`H₁` for structures tamed by {lean}`ω`, with integrable energy
+density over the strip $`\mathbb{R} \times [0, 1)` and energy at most {lean}`E₀` there, solves the
+Floer equation for $`H_1(t) dt` and $`J(1, t)` on the half-cylinder $`s \ge 1`, with integrable
+energy density over the half-strip $`[1, \infty) \times [0, 1)` and energy at most {lean}`E₀` there.
+-/
 theorem floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one
     (hω : ω.IsNondegenerate) (hJt : ∀ z x, (hω.symplecticFormAt x).Tames (J z x))
     (hJ₁ : ∀ s t, 1 ≤ s → J (s, t) = J (1, t)) {u : ℝ × ℝ → M} {E₀ : ℝ}
@@ -122,13 +128,14 @@ theorem floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one
     hint'.congr_fun hρ hm, (setIntegral_congr_fun hm hρ).symm.trans_le hE'⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **A reflected continuation cylinder is a Floer half-cylinder of `-H₀(-t)` on `s ≥ 0`.** Let `u`
-be a continuation cylinder from `H₀` to `H₁`, both of period one in time, of period one in `t`, for
-structures tamed by `ω` and equal to `J(0, t)` for `s ≤ 0`, with integrable energy density over the
-strip `ℝ × [0, 1)` and energy at most `E₀` there. Then the reflected map `w ↦ u(-w)` solves the
-Floer equation for the reflected Hamiltonian `-H₀(-t)` and the structures `J(0, -t)` on the
-half-cylinder `s ≥ 0`, with integrable energy density over the half-strip `[0, ∞) × [0, 1)` and
-energy at most `E₀` there; it has period one in `t`. -/
+/-- *A reflected continuation cylinder is a Floer half-cylinder of $`-H_0(-t)` on $`s \ge 0`.* Let
+{lean}`u` be a continuation cylinder from {lean}`H₀` to {lean}`H₁`, both of period one in time, of
+period one in $`t`, for structures tamed by {lean}`ω` and equal to $`J(0, t)` for $`s \le 0`, with
+integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and energy at most {lean}`E₀`
+there. Then the reflected map $`w \mapsto u(-w)` solves the Floer equation for the reflected
+Hamiltonian $`-H_0(-t)` and the structures $`J(0, -t)` on the half-cylinder $`s \ge 0`, with
+integrable energy density over the half-strip $`[0, \infty) \times [0, 1)` and energy at most
+{lean}`E₀` there; it has period one in $`t`. -/
 theorem floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero
     (hω : ω.IsNondegenerate) (hH₀per : Periodic H₀ 1) (hH₁per : Periodic H₁ 1)
     (hJt : ∀ z x, (hω.symplecticFormAt x).Tames (J z x))
@@ -184,27 +191,31 @@ theorem floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_
       hJz] at h
   · rw [Prod.neg_mk, Prod.neg_mk, ← hper (-s) (-(t + 1)), neg_add, neg_add_cancel_right]
 
-/-- **At their positive end, continuation cylinders in a closed manifold break off a Floer cylinder
-of `H₁`.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H₀` and
-`H₁` be Hamiltonians, `H₁` of period one in time and `C³`, and let `J(z, x)` be almost complex
-structures on the tangent spaces of `M`, tamed by `ω` and equal to `J(1, t)` for `s ≥ 1`, where the
-end structures `J(1, t)` are of period one in `t` and `C²` in the charts of `M`. Let `e : M → F` be
-an injective `C¹` map into a normed space, such as the Whitney embedding. There is a threshold
-`δ > 0` with the following property. Let `uₖ : ℝ × ℝ → M` be smooth continuation cylinders from
-`H₀` to `H₁`, of period one in `t`, with integrable energy density over the strip `ℝ × [0, 1)` and
-energy at most `E₀` there, and let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite
-set `Z` in the strip with `#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`,
-for the translates `vₖ(z) = uₖ(z + (Rₖ, 0))` and writing `G` for the complement of the translates
-`Z + (0, n)` of `Z`,
+/-- *At their positive end, continuation cylinders in a closed manifold break off a Floer cylinder
+of {lean}`H₁`.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, let {lean}`H₀` and {lean}`H₁` be Hamiltonians, {lean}`H₁` of period one in time and
+$`C^3`, and let $`J(z, x)` be almost complex structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` and equal to $`J(1, t)` for $`s \ge 1`, where the end structures $`J(1, t)` are of period
+one in $`t` and $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map
+into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth continuation cylinders
+from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, with integrable energy density over the strip
+$`\mathbb{R} \times [0, 1)` and energy at most $`E_0` there, and let $`R_k \to \infty` be heights.
+Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t` such that, along $`\varphi`, for
+the translates $`v_k(z) = u_k(z + (R_k, 0))` and writing {lean}`G` for the complement of the
+translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for `H₁(t) dt`;
-* `v` is `C¹` on `G`, and the translates converge to `v` on `G`, locally uniformly after applying
-  `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J(1, t)(v) (∂ₜv - X_{H₁(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for $`H_1(t) dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translates converge to $`v` on {lean}`G`, locally uniformly
+  after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J(1, t)(v) (\partial_t v - X_{H_1(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₁))
     (hH₁per : Periodic H₁ 1)
@@ -253,21 +264,24 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_co
   exact h hR (sub_one_lt 1) (fun k ↦ (hu k).contMDiffOn) hper (fun k ↦ (hend k).1)
     (fun k ↦ (hend k).2.1) fun k ↦ (hend k).2.2
 
-/-- **At their positive end, continuation cylinders in a closed manifold break off a Floer cylinder
-of `H₁` between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy`,
-let moreover `H₁` be `C⁴`, the end structures `J(1, t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of `H₁` be
-nondegenerate. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth
-continuation cylinders from `H₀` to `H₁`, of period one in `t`, with integrable energy density over
-the strip `ℝ × [0, 1)` and energy at most `E₀` there, and let `Rₖ → ∞` be heights. Then there are a
-subsequence `φ`, a finite set `Z` in the strip with `#Z * δ ≤ E₀`, and a map `v` of period one in
-`t`, `C¹` off the translates `Z + (0, n)` of `Z` and solving there the Floer equation for
-`H₁(t) dt` and `J(1, t)`, whose energy density is integrable over the strip with integral at most
-`E₀`, such that the translates `u_{φ n}(z + (R_{φ n}, 0))` converge to `v` off the translates of
-`Z`, locally uniformly after applying `e`, and the loops of `v` converge uniformly after applying
-`e`, and pointwise in `M`, to a one-periodic orbit `x₋` of `H₁` as `s → -∞` and to a one-periodic
-orbit `x₊` of `H₁` as `s → ∞`. -/
+/-- *At their positive end, continuation cylinders in a closed manifold break off a Floer cylinder
+of {lean}`H₁` between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy`,
+let moreover {lean}`H₁` be $`C^4`, the end structures $`J(1, t)` be $`C^3` in the charts of
+{lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
+one-periodic orbit of {lean}`H₁` be nondegenerate. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth continuation cylinders from {lean}`H₀` to {lean}`H₁`, of
+period one in $`t`, with integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and
+energy at most $`E_0` there, and let $`R_k \to \infty` be heights. Then there are a subsequence
+$`\varphi`, a finite set $`Z` in the strip with $`\#Z \cdot \delta \le E_0`, and a map $`v` of
+period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the Floer
+equation for $`H_1(t) dt` and $`J(1, t)`, whose energy density is integrable over the strip with
+integral at most $`E_0`, such that the translates $`u_{\varphi n}(z + (R_{\varphi n}, 0))` converge
+to $`v` off the translates of $`Z`, locally uniformly after applying {lean}`e`, and the loops of
+$`v` converge uniformly after applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic
+orbit $`x_-` of {lean}`H₁` as $`s \to -\infty` and to a one-periodic orbit $`x_+` of {lean}`H₁` as
+$`s \to \infty`.
+-/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_continuationHomotopy
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate)
     (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₁)) (hH₁per : Periodic H₁ 1)
@@ -318,23 +332,27 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_add_contin
   exact h hR (sub_one_lt 1) (fun k ↦ (hu k).contMDiffOn) hper (fun k ↦ (hend k).1)
     (fun k ↦ (hend k).2.1) fun k ↦ (hend k).2.2
 
-/-- **At their negative end, continuation cylinders in a closed manifold break off a Floer cylinder
-of `H₀`.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H₀` and
-`H₁` be Hamiltonians of period one in time, `H₀` of class `C³`, and let `J(z, x)` be almost complex
-structures on the tangent spaces of `M`, tamed by `ω` and equal to `J(0, t)` for `s ≤ 0`, where the
-end structures `J(0, t)` are of period one in `t` and `C²` in the charts of `M`. Let `e : M → F` be
-an injective `C¹` map into a normed space, such as the Whitney embedding. There is a threshold
-`δ > 0` with the following property. Let `uₖ : ℝ × ℝ → M` be smooth continuation cylinders from
-`H₀` to `H₁`, of period one in `t`, with integrable energy density over the strip `ℝ × [0, 1)` and
-energy at most `E₀` there, and let `Rₖ → ∞` be heights. Read the negative end in the reflected
-coordinates `w ↦ -w`, in which it is a positive end, through the translates
-`vₖ(z) = uₖ(-(z + (Rₖ, 0)))`. Then there are a subsequence `φ`, a finite set `Z` in the strip with
-`#Z * δ ≤ E₀`, and a map `v` of period one in `t` such that, along `φ`, writing `G` for the
-complement of the translates `Z + (0, n)` of `Z`, the conclusions of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy` hold
-for the reflected end data: the reflected Hamiltonian `-H₀(-t)` and the structures `J(0, -t)`. In
-particular `v` solves `∂ₛv + J(0, -t)(v) (∂ₜv - X_{-H₀(-t)}(v)) = 0` on `G`, with energy at most
-`E₀` over the strip, so that `w ↦ v(-w)` is a Floer cylinder of `H₀` and `J(0, t)`. -/
+/-- *At their negative end, continuation cylinders in a closed manifold break off a Floer cylinder
+of {lean}`H₀`.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, let {lean}`H₀` and {lean}`H₁` be Hamiltonians of period one in time, {lean}`H₀` of class
+$`C^3`, and let $`J(z, x)` be almost complex structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` and equal to $`J(0, t)` for $`s \le 0`, where the end structures $`J(0, t)` are of period
+one in $`t` and $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map
+into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k : \mathbb{R} \times \mathbb{R} \to M` be smooth continuation cylinders
+from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, with integrable energy density over the strip
+$`\mathbb{R} \times [0, 1)` and energy at most $`E_0` there, and let $`R_k \to \infty` be heights.
+Read the negative end in the reflected coordinates $`w \mapsto -w`, in which it is a positive end,
+through the translates $`v_k(z) = u_k(-(z + (R_k, 0)))`. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`
+such that, along $`\varphi`, writing {lean}`G` for the complement of the translates $`Z + (0, n)` of
+$`Z`, the conclusions of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_add_continuationHomotopy`
+hold for the reflected end data: the reflected Hamiltonian $`-H_0(-t)` and the structures
+$`J(0, -t)`. In particular $`v` solves
+$`\partial_s v + J(0, -t)(v) (\partial_t v - X_{-H_0(-t)}(v)) = 0` on {lean}`G`, with energy at most
+$`E_0` over the strip, so that $`w \mapsto v(-w)` is a Floer cylinder of {lean}`H₀` and $`J(0, t)`.
+-/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_neg_add_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H₀))
@@ -388,23 +406,25 @@ theorem
     (fun k ↦ ((hu k).comp contDiff_neg.contMDiff).contMDiffOn) (fun k ↦ (hend k).2.2.2)
     (fun k ↦ (hend k).1) (fun k ↦ (hend k).2.1) fun k ↦ (hend k).2.2.1
 
-/-- **At their negative end, continuation cylinders in a closed manifold break off a Floer cylinder
-of `H₀` between two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_neg_add_continuationHomotopy`,
-let moreover `H₀` be `C⁴`, the end structures `J(0, t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-reflected Hamiltonian `-H₀(-t)` be nondegenerate. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of period one in `t`, with
-integrable energy density over the strip `ℝ × [0, 1)` and energy at most `E₀` there, and let
-`Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite set `Z` in the strip with
-`#Z * δ ≤ E₀`, and a map `v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z` and
-solving there the Floer equation for `-H₀(-t) dt` and `J(0, -t)`, whose energy density is
-integrable over the strip with integral at most `E₀`, such that the reflected translates
-`u_{φ n}(-(z + (R_{φ n}, 0)))` converge to `v` off the translates of `Z`, locally uniformly after
-applying `e`, and the loops of `v` converge uniformly after applying `e`, and pointwise in `M`, to a
-one-periodic orbit `x₋` of `-H₀(-t)` as `s → -∞` and to a one-periodic orbit `x₊` of `-H₀(-t)` as
-`s → ∞`. Reflected back, `w ↦ v(-w)` runs from the orbit `t ↦ x₊(-t)` of `H₀` to the orbit
-`t ↦ x₋(-t)` of `H₀`. -/
+/-- *At their negative end, continuation cylinders in a closed manifold break off a Floer cylinder
+of {lean}`H₀` between two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_translates_neg_add_continuationHomotopy`,
+let moreover {lean}`H₀` be $`C^4`, the end structures $`J(0, t)` be $`C^3` in the charts of
+{lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
+one-periodic orbit of the reflected Hamiltonian $`-H_0(-t)` be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth continuation cylinders from
+{lean}`H₀` to {lean}`H₁`, of period one in $`t`, with integrable energy density over the strip
+$`\mathbb{R} \times [0, 1)` and energy at most $`E_0` there, and let $`R_k \to \infty` be heights.
+Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`, $`C^1` off the translates
+$`Z + (0, n)` of $`Z` and solving there the Floer equation for $`-H_0(-t) dt` and $`J(0, -t)`, whose
+energy density is integrable over the strip with integral at most $`E_0`, such that the reflected
+translates $`u_{\varphi n}(-(z + (R_{\varphi n}, 0)))` converge to $`v` off the translates of $`Z`,
+locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after applying
+{lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of $`-H_0(-t)` as
+$`s \to -\infty` and to a one-periodic orbit $`x_+` of $`-H_0(-t)` as $`s \to \infty`. Reflected
+back, $`w \mapsto v(-w)` runs from the orbit $`t \mapsto x_+(-t)` of {lean}`H₀` to the orbit
+$`t \mapsto x_-(-t)` of {lean}`H₀`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_off_translates_neg_add_continuationHomotopy
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate)
     (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀)) (hH₀per : Periodic H₀ 1)

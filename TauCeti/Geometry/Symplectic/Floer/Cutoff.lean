@@ -11,59 +11,68 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting off Hamiltonian perturbation data
 
 Comparison arguments in Floer theory deform an inhomogeneous Floer equation to an unperturbed
-(pseudoholomorphic) one by multiplying the Hamiltonian perturbation one-form
-`K = K_s ds + K_t dt` by a cutoff: either a domain-dependent function `β`, as on the planes of the
-Piunikhin–Salamon–Schwarz maps, or a constant `ρ ∈ [0, 1]`, as in a one-parameter family
-`K_R = ρ(R) K` interpolating between `K` and the zero perturbation. The energy identity
-`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity` turns curvature bounds into
-energy bounds, so such a family needs a curvature bound that is uniform in the cutoff.
+(pseudoholomorphic) one by multiplying the Hamiltonian perturbation one-form $`K = K_s ds + K_t dt`
+by a cutoff: either a domain-dependent function $`\beta`, as on the planes of the
+Piunikhin–Salamon–Schwarz maps, or a constant $`\rho \in [0, 1]`, as in a one-parameter family
+$`K_R = \rho(R) K` interpolating between $`K` and the zero perturbation. The energy identity
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity` turns curvature bounds
+into energy bounds, so such a family needs a curvature bound that is uniform in the cutoff.
 
-The curvature `R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}` is not linear in `K`: its derivative part is
-linear and its Poisson bracket part is quadratic. For a smooth two-form `ω` on a manifold, such as
-a closed symplectic manifold, and a cutoff `β` this gives
+The curvature $`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}` is not linear in $`K`: its
+derivative part is linear and its Poisson bracket part is quadratic. For a smooth two-form $`\omega`
+on a manifold, such as a closed symplectic manifold, and a cutoff $`\beta` this gives
 
-`R_{βK} = β R_K + (β - β²) {K_s, K_t} + (∂_s β) K_t - (∂_t β) K_s`
+$`R_{\beta K} = \beta R_K + (\beta - \beta^2) \{K_s, K_t\} + (\partial_s \beta) K_t - (\partial_t \beta) K_s`
 
-(`SmoothTwoForm.hamiltonianCurvature_mul`), and for a constant `ρ` the last two terms vanish
-(`SmoothTwoForm.hamiltonianCurvature_const_mul`). Since `0 ≤ ρ - ρ² ≤ 1/4` for `ρ ∈ [0, 1]`, the
-curvature of `ρ K` is bounded by `|R_K| + |{K_s, K_t}| / 4` for every `ρ ∈ [0, 1]`, including the
-cutoff-zero end `ρ = 0` where the perturbation and its curvature vanish. Hence the integrated
-curvature and the defect between the Floer energy of `ρ K` and its topological part (symplectic
-area plus `ρ` times the boundary integral of `K(u)`) are bounded uniformly along the whole family.
-For a nondegenerate form the energy estimate assumes the integrability hypotheses of the energy
-identity on a manifold.
+({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_mul)}`SmoothTwoForm.hamiltonianCurvature_mul`),
+and for a constant $`\rho` the last two terms vanish
+({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_const_mul)}`SmoothTwoForm.hamiltonianCurvature_const_mul`).
+Since $`0 \le \rho - \rho^2 \le 1/4` for $`\rho \in [0, 1]`, the curvature of $`\rho K` is bounded
+by $`|R_K| + |\{K_s, K_t\}| / 4` for every $`\rho \in [0, 1]`, including the cutoff-zero end
+$`\rho = 0` where the perturbation and its curvature vanish. Hence the integrated curvature and the
+defect between the Floer energy of $`\rho K` and its topological part (symplectic area plus $`\rho`
+times the boundary integral of $`K(u)`) are bounded uniformly along the whole family. For a
+nondegenerate form the energy estimate assumes the integrability hypotheses of the energy identity
+on a manifold.
 
-A symplectic vector space `(V, ω)` is the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`, and the corresponding `TauCeti.SymplecticForm` statements are
-derived from the manifold ones. For a vector space target the energy estimate needs no
-integrability hypotheses (`SymplecticForm.abs_integral_floerEnergyDensity_const_mul_sub_le`), since
-the energy identity `TauCeti.SymplecticForm.integral_floerEnergyDensity` provides them.
+A symplectic vector space $`(V, \omega)` is the case of the constant form
+{name}`TauCeti.SymplecticForm.constSmooth`, and the corresponding {name}`TauCeti.SymplecticForm`
+statements are derived from the manifold ones. For a vector space target the energy estimate needs
+no integrability hypotheses
+({forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_const_mul_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_const_mul_sub_le`),
+since the energy identity {name}`TauCeti.SymplecticForm.integral_floerEnergyDensity` provides them.
 
 ## Main results
 
-* `SmoothTwoForm.hamiltonianCurvature_mul`: the curvature of the cut-off perturbation `β K`.
-* `SmoothTwoForm.abs_hamiltonianCurvature_mul_le`: its pointwise bound for `0 ≤ β ≤ 1`.
-* `SmoothTwoForm.hamiltonianCurvature_const_mul`: the curvature of the scaled perturbation `ρ K`.
-* `SmoothTwoForm.abs_hamiltonianCurvature_const_mul_le`,
-  `SmoothTwoForm.integral_abs_hamiltonianCurvature_const_mul_le`: the pointwise and integrated
-  curvature bounds for `ρ K`, uniform in `ρ ∈ [0, 1]`.
-* `SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_const_mul_sub_le`: the Floer
-  energy for `ρ K` over a rectangle differs from its topological part by at most the same
-  constant, for every `ρ ∈ [0, 1]`.
-* `SymplecticForm.hamiltonianCurvature_mul` and the other `TauCeti.SymplecticForm` statements: the
-  same for a symplectic vector space.
+* {forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_mul)}`SmoothTwoForm.hamiltonianCurvature_mul`:
+  the curvature of the cut-off perturbation $`\beta K`.
+* {forward (full := TauCeti.SmoothTwoForm.abs_hamiltonianCurvature_mul_le)}`SmoothTwoForm.abs_hamiltonianCurvature_mul_le`:
+  its pointwise bound for $`0 \le \beta \le 1`.
+* {forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_const_mul)}`SmoothTwoForm.hamiltonianCurvature_const_mul`:
+  the curvature of the scaled perturbation $`\rho K`.
+* {forward (full := TauCeti.SmoothTwoForm.abs_hamiltonianCurvature_const_mul_le)}`SmoothTwoForm.abs_hamiltonianCurvature_const_mul_le`,
+  {forward (full := TauCeti.SmoothTwoForm.integral_abs_hamiltonianCurvature_const_mul_le)}`SmoothTwoForm.integral_abs_hamiltonianCurvature_const_mul_le`:
+  the pointwise and integrated curvature bounds for $`\rho K`, uniform in $`\rho \in [0, 1]`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_const_mul_sub_le)}`SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_const_mul_sub_le`:
+  the Floer energy for $`\rho K` over a rectangle differs from its topological part by at most the
+  same constant, for every $`\rho \in [0, 1]`.
+* {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_mul)}`SymplecticForm.hamiltonianCurvature_mul`
+  and the other {name}`TauCeti.SymplecticForm` statements: the same for a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   cut-off Hamiltonian perturbations and the comparison with the unperturbed equation.
 -/
 
@@ -82,9 +91,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 section Scaling
 
-/-- **Curvature of a scaled perturbation.** For a smooth two-form `ω` on a manifold, scaling the
-perturbation `K = K_s ds + K_t dt` by a constant `ρ` gives curvature
-`R_{ρK} = ρ R_K + (ρ - ρ²) {K_s, K_t}`. -/
+/-- *Curvature of a scaled perturbation.* For a smooth two-form {lean}`ω` on a manifold, scaling the
+perturbation $`K = K_s ds + K_t dt` by a constant {lean}`ρ` gives curvature
+$`R_{\rho K} = \rho R_K + (\rho - \rho^2) \{K_s, K_t\}`. -/
 theorem hamiltonianCurvature_const_mul (ω : SmoothTwoForm I M) (ρ : ℝ) (z : ℝ × ℝ) (x : M) :
     ω.hamiltonianCurvature (fun w y ↦ ρ * Ks w y) (fun w y ↦ ρ * Kt w y) z x =
       ρ * ω.hamiltonianCurvature Ks Kt z x + (ρ - ρ ^ 2) * ω.poissonBracket (Ks z) (Kt z) x := by
@@ -99,8 +108,8 @@ theorem hamiltonianCurvature_const_mul (ω : SmoothTwoForm I M) (ρ : ℝ) (z : 
     smul_eq_mul]
   ring
 
-/-- **Uniform pointwise curvature bound for scaled perturbations.** For every `ρ ∈ [0, 1]`, the
-curvature of `ρ K` is bounded by `|R_K| + |{K_s, K_t}| / 4`. -/
+/-- *Uniform pointwise curvature bound for scaled perturbations.* For every $`\rho \in [0, 1]`, the
+curvature of $`\rho K` is bounded by $`|R_K| + |\{K_s, K_t\}| / 4`. -/
 theorem abs_hamiltonianCurvature_const_mul_le (ω : SmoothTwoForm I M) {ρ : ℝ}
     (hρ : ρ ∈ Icc (0 : ℝ) 1) (z : ℝ × ℝ) (x : M) :
     |ω.hamiltonianCurvature (fun w y ↦ ρ * Ks w y) (fun w y ↦ ρ * Kt w y) z x| ≤
@@ -113,10 +122,10 @@ theorem abs_hamiltonianCurvature_const_mul_le (ω : SmoothTwoForm I M) {ρ : ℝ
   · rw [abs_mul, abs_of_nonneg (by nlinarith)]
     nlinarith [abs_nonneg (ω.poissonBracket (Ks z) (Kt z) x), sq_nonneg (ρ - 1 / 2)]
 
-/-- **Uniform integrated curvature bound for scaled perturbations.** Let `M₀` and `P` bound the
-curvature `R_K` and the Poisson bracket `{K_s, K_t}` along a map `u` over a measurable set `s` of
-the domain. Then for every `ρ ∈ [0, 1]`, the integrated curvature of `ρ K` along `u` over `s` is
-at most `∫ (M₀ + P / 4)`. -/
+/-- *Uniform integrated curvature bound for scaled perturbations.* Let {lean}`M₀` and {lean}`P`
+bound the curvature $`R_K` and the Poisson bracket $`\{K_s, K_t\}` along a map {lean}`u` over a
+measurable set {lean}`s` of the domain. Then for every $`\rho \in [0, 1]`, the integrated curvature
+of $`\rho K` along {lean}`u` over {lean}`s` is at most $`\int (M_0 + P / 4)`. -/
 theorem integral_abs_hamiltonianCurvature_const_mul_le (ω : SmoothTwoForm I M) {ρ : ℝ}
     (hρ : ρ ∈ Icc (0 : ℝ) 1) (u : ℝ × ℝ → M) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s)
     {M₀ P : ℝ × ℝ → ℝ} (hM : ∀ z ∈ s, |ω.hamiltonianCurvature Ks Kt z (u z)| ≤ M₀ z)
@@ -129,13 +138,14 @@ theorem integral_abs_hamiltonianCurvature_const_mul_le (ω : SmoothTwoForm I M) 
       (ω.abs_hamiltonianCurvature_const_mul_le hρ z (u z)).trans
         (add_le_add (hM z hz) (div_le_div_of_nonneg_right (hP z hz) (by norm_num))))
 
-/-- **Uniform energy estimate for scaled perturbations.** Let `ω` be a nondegenerate two-form on a
-manifold, let `K` and the map `u` be `C¹` over an open neighbourhood `U` of the rectangle
-`[a₁, b₁] × [a₂, b₂]`, and let `M₀` and `P` bound `|R_K|` and `|{K_s, K_t}|` along `u` over the
-rectangle. Then for every `ρ ∈ [0, 1]` for which the energy density and the curvature of `ρ K`
-along `u` are integrable over the rectangle, the Floer energy of `u` for `ρ K` differs from its
-symplectic area plus `ρ` times the boundary integral of the pulled-back one-form `K(u)` by at most
-`∫ (M₀ + P / 4)` over the rectangle. -/
+/-- *Uniform energy estimate for scaled perturbations.* Let {lean}`ω` be a nondegenerate two-form on
+a manifold, let $`K` and the map {lean}`u` be $`C^1` over an open neighbourhood {lean}`U` of the
+rectangle $`[a_1, b_1] \times [a_2, b_2]`, and let {lean}`M₀` and {lean}`P` bound $`|R_K|` and
+$`|\{K_s, K_t\}|` along {lean}`u` over the rectangle. Then for every $`\rho \in [0, 1]` for which
+the energy density and the curvature of $`\rho K` along {lean}`u` are integrable over the rectangle,
+the Floer energy of {lean}`u` for $`\rho K` differs from its symplectic area plus {lean}`ρ` times
+the boundary integral of the pulled-back one-form $`K(u)` by at most $`\int (M_0 + P / 4)` over the
+rectangle. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_const_mul_sub_le [FiniteDimensional ℝ E]
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) {ρ : ℝ} (hρ : ρ ∈ Icc (0 : ℝ) 1)
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → M} (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U)
@@ -174,9 +184,11 @@ end Scaling
 
 section Cutoff
 
-/-- **Curvature of a cut-off perturbation.** For a smooth two-form `ω` on a manifold, multiplying
-the perturbation `K = K_s ds + K_t dt` by a function `β` on the domain gives curvature
-`R_{βK} = β R_K + (β - β²) {K_s, K_t} + (∂_s β) K_t - (∂_t β) K_s`. -/
+/-- *Curvature of a cut-off perturbation.* For a smooth two-form {lean}`ω` on a manifold,
+multiplying the perturbation $`K = K_s ds + K_t dt` by a function {lean}`β` on the domain gives
+curvature
+$`R_{\beta K} = \beta R_K + (\beta - \beta^2) \{K_s, K_t\} + (\partial_s \beta) K_t - (\partial_t \beta) K_s`.
+-/
 theorem hamiltonianCurvature_mul (ω : SmoothTwoForm I M) {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {x : M}
     (hβ : DifferentiableAt ℝ β z) (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z)
     (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z) :
@@ -192,10 +204,11 @@ theorem hamiltonianCurvature_mul (ω : SmoothTwoForm I M) {β : ℝ × ℝ → �
     smul_eq_mul]
   ring
 
-/-- **Curvature bound for a cut-off perturbation.** Where the cutoff `β` takes values in `[0, 1]`,
-the curvature of `β K` is bounded by `|R_K| + |{K_s, K_t}| / 4`, the bound
-`TauCeti.SmoothTwoForm.abs_hamiltonianCurvature_const_mul_le` for the constant `β z`, plus the
-terms `|∂_s β| |K_t| + |∂_t β| |K_s|` coming from the derivative of the cutoff. -/
+/-- *Curvature bound for a cut-off perturbation.* Where the cutoff {lean}`β` takes values in
+$`[0, 1]`, the curvature of $`\beta K` is bounded by $`|R_K| + |\{K_s, K_t\}| / 4`, the bound
+{name}`TauCeti.SmoothTwoForm.abs_hamiltonianCurvature_const_mul_le` for the constant {lean}`β z`,
+plus the terms $`|\partial_s \beta| |K_t| + |\partial_t \beta| |K_s|` coming from the derivative of
+the cutoff. -/
 theorem abs_hamiltonianCurvature_mul_le (ω : SmoothTwoForm I M) {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ}
     {x : M} (hβ : DifferentiableAt ℝ β z) (hβz : β z ∈ Icc (0 : ℝ) 1)
     (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z) (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z) :
@@ -220,7 +233,7 @@ end TauCeti.SmoothTwoForm
 /-! ### Symplectic vector spaces
 
 The statements for a symplectic vector space are the case of the constant form
-`TauCeti.SymplecticForm.constSmooth`. -/
+{name}`TauCeti.SymplecticForm.constSmooth`. -/
 
 namespace TauCeti.SymplecticForm
 
@@ -229,16 +242,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 section Scaling
 
-/-- **Curvature of a scaled perturbation.** Scaling the perturbation `K = K_s ds + K_t dt` by a
-constant `ρ` gives curvature `R_{ρK} = ρ R_K + (ρ - ρ²) {K_s, K_t}`. -/
+/-- *Curvature of a scaled perturbation.* Scaling the perturbation $`K = K_s ds + K_t dt` by a
+constant {lean}`ρ` gives curvature $`R_{\rho K} = \rho R_K + (\rho - \rho^2) \{K_s, K_t\}`. -/
 theorem hamiltonianCurvature_const_mul (ω : SymplecticForm V) (ρ : ℝ) (z : ℝ × ℝ) (x : V) :
     ω.hamiltonianCurvature (fun w y ↦ ρ * Ks w y) (fun w y ↦ ρ * Kt w y) z x =
       ρ * ω.hamiltonianCurvature Ks Kt z x + (ρ - ρ ^ 2) * ω.poissonBracket (Ks z) (Kt z) x := by
   simpa only [hamiltonianCurvature_constSmooth, poissonBracket_constSmooth] using
     ω.constSmooth.hamiltonianCurvature_const_mul ρ z x
 
-/-- **Uniform pointwise curvature bound for scaled perturbations.** For every `ρ ∈ [0, 1]`, the
-curvature of `ρ K` is bounded by `|R_K| + |{K_s, K_t}| / 4`. -/
+/-- *Uniform pointwise curvature bound for scaled perturbations.* For every $`\rho \in [0, 1]`, the
+curvature of $`\rho K` is bounded by $`|R_K| + |\{K_s, K_t\}| / 4`. -/
 theorem abs_hamiltonianCurvature_const_mul_le (ω : SymplecticForm V) {ρ : ℝ}
     (hρ : ρ ∈ Icc (0 : ℝ) 1) (z : ℝ × ℝ) (x : V) :
     |ω.hamiltonianCurvature (fun w y ↦ ρ * Ks w y) (fun w y ↦ ρ * Kt w y) z x| ≤
@@ -246,10 +259,10 @@ theorem abs_hamiltonianCurvature_const_mul_le (ω : SymplecticForm V) {ρ : ℝ}
   simpa only [hamiltonianCurvature_constSmooth, poissonBracket_constSmooth] using
     ω.constSmooth.abs_hamiltonianCurvature_const_mul_le hρ z x
 
-/-- **Uniform integrated curvature bound for scaled perturbations.** Let `M` and `P` bound the
-curvature `R_K` and the Poisson bracket `{K_s, K_t}` along a map `u` over a measurable set `s` of
-the domain. Then for every `ρ ∈ [0, 1]`, the integrated curvature of `ρ K` along `u` over `s` is
-at most `∫ (M + P / 4)`. -/
+/-- *Uniform integrated curvature bound for scaled perturbations.* Let {lean}`M` and {lean}`P` bound
+the curvature $`R_K` and the Poisson bracket $`\{K_s, K_t\}` along a map {lean}`u` over a measurable
+set {lean}`s` of the domain. Then for every $`\rho \in [0, 1]`, the integrated curvature of
+$`\rho K` along {lean}`u` over {lean}`s` is at most $`\int (M + P / 4)`. -/
 theorem integral_abs_hamiltonianCurvature_const_mul_le (ω : SymplecticForm V) {ρ : ℝ}
     (hρ : ρ ∈ Icc (0 : ℝ) 1) (u : ℝ × ℝ → V) {s : Set (ℝ × ℝ)} (hs : MeasurableSet s)
     {M P : ℝ × ℝ → ℝ} (hM : ∀ z ∈ s, |ω.hamiltonianCurvature Ks Kt z (u z)| ≤ M z)
@@ -262,11 +275,12 @@ theorem integral_abs_hamiltonianCurvature_const_mul_le (ω : SymplecticForm V) {
       (fun z hz ↦ by simpa only [hamiltonianCurvature_constSmooth] using hM z hz)
       (fun z hz ↦ by simpa only [poissonBracket_constSmooth] using hP z hz) hMi hPi
 
-/-- **Uniform energy estimate for scaled perturbations.** Let `K` and the map `u` be `C¹` over an
-open neighbourhood `U` of the rectangle `[a₁, b₁] × [a₂, b₂]`, and let `M` and `P` bound `|R_K|`
-and `|{K_s, K_t}|` along `u` over the rectangle. Then for every `ρ ∈ [0, 1]`, the Floer energy of
-`u` for the perturbation `ρ K` differs from its symplectic area plus `ρ` times the boundary
-integral of the pulled-back one-form `K(u)` by at most `∫ (M + P / 4)` over the rectangle. -/
+/-- *Uniform energy estimate for scaled perturbations.* Let $`K` and the map {lean}`u` be $`C^1`
+over an open neighbourhood {lean}`U` of the rectangle $`[a_1, b_1] \times [a_2, b_2]`, and let
+{lean}`M` and {lean}`P` bound $`|R_K|` and $`|\{K_s, K_t\}|` along {lean}`u` over the rectangle.
+Then for every $`\rho \in [0, 1]`, the Floer energy of {lean}`u` for the perturbation $`\rho K`
+differs from its symplectic area plus {lean}`ρ` times the boundary integral of the pulled-back
+one-form $`K(u)` by at most $`\int (M + P / 4)` over the rectangle. -/
 theorem abs_integral_floerEnergyDensity_const_mul_sub_le (ω : SymplecticForm V) {ρ : ℝ}
     (hρ : ρ ∈ Icc (0 : ℝ) 1) {U : Set (ℝ × ℝ)} (hU : IsOpen U) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 1 u U) (hKs : ContDiffOn ℝ 1 (uncurry Ks) (U ×ˢ univ))
@@ -296,9 +310,10 @@ end Scaling
 
 section Cutoff
 
-/-- **Curvature of a cut-off perturbation.** Multiplying the perturbation `K = K_s ds + K_t dt` by
-a function `β` on the domain gives curvature
-`R_{βK} = β R_K + (β - β²) {K_s, K_t} + (∂_s β) K_t - (∂_t β) K_s`. -/
+/-- *Curvature of a cut-off perturbation.* Multiplying the perturbation $`K = K_s ds + K_t dt` by a
+function {lean}`β` on the domain gives curvature
+$`R_{\beta K} = \beta R_K + (\beta - \beta^2) \{K_s, K_t\} + (\partial_s \beta) K_t - (\partial_t \beta) K_s`.
+-/
 theorem hamiltonianCurvature_mul (ω : SymplecticForm V) {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {x : V}
     (hβ : DifferentiableAt ℝ β z) (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z)
     (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z) :
@@ -309,10 +324,11 @@ theorem hamiltonianCurvature_mul (ω : SymplecticForm V) {β : ℝ × ℝ → �
   simpa only [hamiltonianCurvature_constSmooth, poissonBracket_constSmooth] using
     ω.constSmooth.hamiltonianCurvature_mul hβ hKs hKt
 
-/-- **Curvature bound for a cut-off perturbation.** Where the cutoff `β` takes values in `[0, 1]`,
-the curvature of `β K` is bounded by `|R_K| + |{K_s, K_t}| / 4`, the bound
-`TauCeti.SymplecticForm.abs_hamiltonianCurvature_const_mul_le` for the constant `β z`, plus the
-terms `|∂_s β| |K_t| + |∂_t β| |K_s|` coming from the derivative of the cutoff. -/
+/-- *Curvature bound for a cut-off perturbation.* Where the cutoff {lean}`β` takes values in
+$`[0, 1]`, the curvature of $`\beta K` is bounded by $`|R_K| + |\{K_s, K_t\}| / 4`, the bound
+{name}`TauCeti.SymplecticForm.abs_hamiltonianCurvature_const_mul_le` for the constant {lean}`β z`,
+plus the terms $`|\partial_s \beta| |K_t| + |\partial_t \beta| |K_s|` coming from the derivative of
+the cutoff. -/
 theorem abs_hamiltonianCurvature_mul_le (ω : SymplecticForm V) {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ}
     {x : V} (hβ : DifferentiableAt ℝ β z) (hβz : β z ∈ Icc (0 : ℝ) 1)
     (hKs : DifferentiableAt ℝ (fun w ↦ Ks w x) z) (hKt : DifferentiableAt ℝ (fun w ↦ Kt w x) z) :

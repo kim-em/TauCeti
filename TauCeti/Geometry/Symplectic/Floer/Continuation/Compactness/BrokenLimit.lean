@@ -14,69 +14,80 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking continuation cylinders in a closed manifold converge to chains of levels at both ends
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `H₀`, `H₁` be Hamiltonians of period one in time. A continuation cylinder from `H₀` to `H₁`
-is a map `u : ℝ × ℝ → M` of period one in `t` solving the Floer equation
-`∂ₛu + J_z(u) (∂ₜu - X_{H_z}(u)) = 0` for the continuation homotopy
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` (`TauCeti.Floer.continuationHomotopy`), with structures
-`J_z` equal to `J(0, t)` for `s ≤ 0` and to `J(1, t)` for `s ≥ 1`. Continuation cylinders define
-the continuation maps between Floer complexes, and the broken configurations described here are
-the limits that compactify their moduli spaces.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`H_0`, $`H_1` be Hamiltonians of period one in time. A continuation cylinder from
+$`H_0` to $`H_1` is a map $`u : \mathbb{R} \times \mathbb{R} \to M` of period one in $`t` solving
+the Floer equation $`\partial_s u + J_z(u) (\partial_t u - X_{H_z}(u)) = 0` for the continuation
+homotopy $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))`
+({name}`TauCeti.Floer.continuationHomotopy`), with structures $`J_z` equal to $`J(0, t)` for
+$`s \le 0` and to $`J(1, t)` for $`s \ge 1`. Continuation cylinders define the continuation maps
+between Floer complexes, and the broken configurations described here are the limits that compactify
+their moduli spaces.
 
-Let `uₖ` be continuation cylinders of energy at most `E₀`, running from an orbit `x₀` of `H₀` at
-`s → -∞` to an orbit `x₁` of `H₁` at `s → ∞`. This file proves that along a subsequence they
-converge to a broken continuation cylinder, up to the sphere bubbles:
+Let $`u_k` be continuation cylinders of energy at most $`E_0`, running from an orbit $`x_0` of
+$`H_0` at $`s \to -\infty` to an orbit $`x_1` of $`H_1` at $`s \to \infty`. This file proves that
+along a subsequence they converge to a broken continuation cylinder, up to the sphere bubbles:
 
-* **The positive end.** On `s ≥ 1` the `uₖ` are Floer half-cylinders of `H₁(t) dt` and `J(1, t)`.
-  Along a subsequence there are finitely many heights escaping along the end and drifting apart,
-  where the energy concentrates, and the translates of the `uₖ` at these heights converge, off
-  finitely many bubbling points, to Floer cylinders of `H₁` forming a chain of levels between
-  orbits `γ 0, …, γ m = x₁` of `H₁`; the chain starts at the end orbit of any limit of the `uₖ`
-  far out along the end (`exists_pos_forall_exists_strictMono_levels_continuationHomotopy`).
-* **The negative end.** The point reflection `(s, t) ↦ (-s, -t)` turns the negative end into a
-  positive one: the reflected cylinders `w ↦ uₖ(-w)` are, on `s ≥ 0`, Floer half-cylinders of the
-  reflected Hamiltonian `-H₀(-t)` and the structures `J(0, -t)`
-  (`TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection`). Read in these coordinates, the
-  negative end breaks into a chain of levels of `-H₀(-t)` ending at the reversed orbit
-  `t ↦ x₀(-t)` (`exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy`). Reflected
-  back, each level `v` gives the Floer cylinder `w ↦ v(-w)` of `H₀` and `J(0, t)`, and the chain
-  runs, in the original coordinates, from `x₀` up to the limit.
-* **The broken limit.** Along one subsequence the `uₖ` converge off finitely many bubbling points
-  to a continuation cylinder `v` of finite energy, which runs from an orbit `y₀` of `H₀` to an orbit
-  `y₁` of `H₁`, the chain along the positive end runs from `y₁` to `x₁`, and the chain along the
-  negative end runs, in the reflected coordinates, from the reversed orbit `t ↦ y₀(-t)` to
-  `t ↦ x₀(-t)`; that is, from `x₀` to `y₀`. The heights of both chains keep the window conditions
-  of the ends: energy at least `δ` at each height, and less than `δ` far from all heights
-  (`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`).
+* *The positive end.* On $`s \ge 1` the $`u_k` are Floer half-cylinders of $`H_1(t) dt` and
+  $`J(1, t)`. Along a subsequence there are finitely many heights escaping along the end and
+  drifting apart, where the energy concentrates, and the translates of the $`u_k` at these heights
+  converge, off finitely many bubbling points, to Floer cylinders of $`H_1` forming a chain of
+  levels between orbits $`\gamma 0, \ldots, \gamma m = x_1` of $`H_1`; the chain starts at the end
+  orbit of any limit of the $`u_k` far out along the end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_continuationHomotopy`).
+* *The negative end.* The point reflection $`(s, t) \mapsto (-s, -t)` turns the negative end into a
+  positive one: the reflected cylinders $`w \mapsto u_k(-w)` are, on $`s \ge 0`, Floer
+  half-cylinders of the reflected Hamiltonian $`-H_0(-t)` and the structures $`J(0, -t)`
+  ({module}`TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection`). Read in these coordinates, the
+  negative end breaks into a chain of levels of $`-H_0(-t)` ending at the reversed orbit
+  $`t \mapsto x_0(-t)`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy`).
+  Reflected back, each level $`v` gives the Floer cylinder $`w \mapsto v(-w)` of $`H_0` and
+  $`J(0, t)`, and the chain runs, in the original coordinates, from $`x_0` up to the limit.
+* *The broken limit.* Along one subsequence the $`u_k` converge off finitely many bubbling points to
+  a continuation cylinder $`v` of finite energy, which runs from an orbit $`y_0` of $`H_0` to an
+  orbit $`y_1` of $`H_1`, the chain along the positive end runs from $`y_1` to $`x_1`, and the chain
+  along the negative end runs, in the reflected coordinates, from the reversed orbit
+  $`t \mapsto y_0(-t)` to $`t \mapsto x_0(-t)`; that is, from $`x_0` to $`y_0`. The heights of both
+  chains keep the window conditions of the ends: energy at least $`\delta` at each height, and less
+  than $`\delta` far from all heights
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`).
 
 The ends are instances of the breaking of Floer half-cylinders into chains of levels,
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`,
-applied through `floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one` and
-`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero`. The limit and
-its end orbits are those of `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`,
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit` and
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.LimitOrbit`. The end orbits of the
-limit and the starts of the chains agree because the limit is approximated far out along each end,
-away from its finitely many bubbling points (`TauCeti.eq_of_forall_fract_snd_notMem_tendsto` and
-`TauCeti.eq_comp_neg_of_forall_fract_snd_notMem_tendsto`).
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`,
+applied through
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one)}`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_Ici_one`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero)}`floer_and_integrableOn_and_setIntegral_le_continuationHomotopy_comp_neg_Ici_zero`.
+The limit and its end orbits are those of
+{module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Regularity`,
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit` and
+{module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.LimitOrbit`. The end orbits of
+the limit and the starts of the chains agree because the limit is approximated far out along each
+end, away from its finitely many bubbling points
+({name}`TauCeti.eq_of_forall_fract_snd_notMem_tendsto` and
+{name}`TauCeti.eq_comp_neg_of_forall_fract_snd_notMem_tendsto`).
 
-As in `TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Breaking`, the orbits along the
-negative end are assumed nondegenerate in the reflected form: every one-periodic orbit of
-`-H₀(-t)` is nondegenerate. Only the end Hamiltonians and the end structures need to be regular;
-nothing is assumed of `J` between the ends beyond tameness and smoothness. Sphere bubbles are
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Breaking`, the orbits
+along the negative end are assumed nondegenerate in the reflected form: every one-periodic orbit of
+$`-H_0(-t)` is nondegenerate. Only the end Hamiltonians and the end structures need to be regular;
+nothing is assumed of $`J` between the ends beyond tameness and smoothness. Sphere bubbles are
 allowed at the bubbling points; their bubble trees are attached in
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Tree`. All results are in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.Tree`. All results are
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and compactness up to breaking.
 -/
 
@@ -95,28 +106,32 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {e : M → F}
   {H₀ H₁ : ℝ → M → ℝ} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Breaking continuation cylinders in a closed manifold converge to a chain of levels along
-their positive end.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`,
-let `H₀` and `H₁` be Hamiltonians, `H₁` of period one in time and `C⁴`, all of whose one-periodic
-orbits are nondegenerate, and let `J(z, x)` be almost complex structures on the tangent spaces of
-`M`, tamed by `ω` and equal to `J(1, t)` for `s ≥ 1`, where the end structures `J(1, t)` are of
-period one in `t` and `C³` in the charts of `M`. Let `e : M → F` be a `C¹` injective map with
-injective differential into a finite-dimensional normed space, such as a Whitney embedding. There
-are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property.
+/-- *Breaking continuation cylinders in a closed manifold converge to a chain of levels along their
+positive end.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, let {lean}`H₀` and {lean}`H₁` be Hamiltonians, {lean}`H₁` of period one in time and
+$`C^4`, all of whose one-periodic orbits are nondegenerate, and let $`J(z, x)` be almost complex
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and equal to $`J(1, t)` for
+$`s \ge 1`, where the end structures $`J(1, t)` are of period one in $`t` and $`C^3` in the charts
+of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with injective differential into a
+finite-dimensional normed space, such as a Whitney embedding. There are $`\delta > 0`,
+$`\mathcal{l} > 0` and $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of period one in `t`, with integrable
-energy density over the strip `ℝ × [0, 1)` and energy at most `E₀` there, converging at `t = 0` to
-a one-periodic orbit `x₁` of `H₁` as `s → ∞`, measured through `e`. Then along a subsequence `φ`
-there are heights `σ i n`, `i < m`, all above `1`, escaping along the end and drifting apart, such
-that every window `(σ i n, σ i n + ℓ)` carries energy at least `δ` for `H₁(t) dt`, and every window
-`(s, s + ℓ)` far from the base `s = 1` and from all heights carries energy less than `δ`. There are
-one-periodic orbits `γ 0, …, γ m = x₁` of `H₁`, finite sets `Z i` of the strip with
-`#(Z i) * κ ≤ E₀`, and levels `v i`, Floer cylinders of `H₁(t) dt` and `J(1, t)` off the
-translates of `Z i`, of energy at most `E₀`, to which the translates `z ↦ u_(φ n)(z + (σ i n, 0))`
-converge off the translates of `Z i`, locally uniformly after `e`, and which run from `γ i` to
-`γ (i + 1)`. The chain starts at the end orbit of the limit: along every further subsequence `χ`,
-if the `u_(φ (χ n))` converge at `t = 0`, far out along the end, to a map `g` whose loops at `t = 0`
-converge to a one-periodic orbit `x` of `H₁` as `s → ∞`, then `γ 0 = x`. -/
+Let $`u_k` be smooth continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`,
+with integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and energy at most $`E_0`
+there, converging at $`t = 0` to a one-periodic orbit $`x_1` of {lean}`H₁` as $`s \to \infty`,
+measured through {lean}`e`. Then along a subsequence $`\varphi` there are heights $`\sigma i n`,
+$`i < m`, all above $`1`, escaping along the end and drifting apart, such that every window
+$`(\sigma i n, \sigma i n + \mathcal{l})` carries energy at least $`\delta` for $`H_1(t) dt`, and
+every window $`(s, s + \mathcal{l})` far from the base $`s = 1` and from all heights carries energy
+less than $`\delta`. There are one-periodic orbits $`\gamma 0, \ldots, \gamma m = x_1` of
+{lean}`H₁`, finite sets $`Z i` of the strip with $`\#(Z i) \kappa \le E_0`, and levels $`v i`, Floer
+cylinders of $`H_1(t) dt` and $`J(1, t)` off the translates of $`Z i`, of energy at most $`E_0`, to
+which the translates $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))` converge off the translates of
+$`Z i`, locally uniformly after {lean}`e`, and which run from $`\gamma i` to $`\gamma (i + 1)`. The
+chain starts at the end orbit of the limit: along every further subsequence $`\chi`, if the
+$`u_{\varphi (\chi n)}` converge at $`t = 0`, far out along the end, to a map $`g` whose loops at
+$`t = 0` converge to a one-periodic orbit $`x` of {lean}`H₁` as $`s \to \infty`, then
+$`\gamma 0 = x`. -/
 theorem exists_pos_forall_exists_strictMono_levels_continuationHomotopy (hω : ω.IsNondegenerate)
     (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₁)) (hH₁per : Periodic H₁ 1)
     (hJ₁s : ∀ α, ContDiffOn ℝ 3 (almostComplexInChartAt I α fun z : ℝ × ℝ ↦ J (1, z.2))
@@ -182,25 +197,26 @@ theorem exists_pos_forall_exists_strictMono_levels_continuationHomotopy (hω : �
   exact h zero_lt_one (fun k ↦ (hu k).contMDiffOn) hper (fun k ↦ (hend k).1)
     (fun k ↦ (hend k).2.1) (fun k ↦ (hend k).2.2) hx₁ hux₁
 
-/-- **Breaking continuation cylinders in a closed manifold converge to a chain of levels along
-their negative end.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`,
-let `H₀` and `H₁` be Hamiltonians of period one in time, `H₀` of class `C⁴`, and let `J(z, x)` be
-almost complex structures on the tangent spaces of `M`, tamed by `ω` and equal to `J(0, t)` for
-`s ≤ 0`, where the end structures `J(0, t)` are of period one in `t` and `C³` in the charts of `M`.
-Let every one-periodic orbit of the reflected Hamiltonian `-H₀(-t)` be nondegenerate. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, such as a Whitney embedding. There are `δ > 0`, `ℓ > 0` and `κ > 0` with the following
-property.
+/-- *Breaking continuation cylinders in a closed manifold converge to a chain of levels along their
+negative end.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, let {lean}`H₀` and {lean}`H₁` be Hamiltonians of period one in time, {lean}`H₀` of class
+$`C^4`, and let $`J(z, x)` be almost complex structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` and equal to $`J(0, t)` for $`s \le 0`, where the end structures $`J(0, t)` are of period
+one in $`t` and $`C^3` in the charts of {lean}`M`. Let every one-periodic orbit of the reflected
+Hamiltonian $`-H_0(-t)` be nondegenerate. Let $`e : M \to F` be a $`C^1` injective map with
+injective differential into a finite-dimensional normed space, such as a Whitney embedding. There
+are $`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of period one in `t`, with integrable
-energy density over the strip `ℝ × [0, 1)` and energy at most `E₀` there, converging at `t = 0` to
-a one-periodic orbit `x₀` of `H₀` as `s → -∞`, measured through `e`. Read the negative end in the
-reflected coordinates `w ↦ -w`, in which it is a positive end. Then the conclusions of
-`exists_pos_forall_exists_strictMono_levels_continuationHomotopy` hold for the reflected
-cylinders `w ↦ uₖ(-w)`, with base `s = 0`, for the reflected Hamiltonian `-H₀(-t)` and the
-structures `J(0, -t)`, and with the chain ending at the reversed orbit `t ↦ x₀(-t)`. Each level
-`v i` reflects back to the Floer cylinder `w ↦ v i (-w)` of `H₀` and `J(0, t)`, running from the
-reversed orbit of `γ (i + 1)` to that of `γ i`. -/
+Let $`u_k` be smooth continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`,
+with integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and energy at most $`E_0`
+there, converging at $`t = 0` to a one-periodic orbit $`x_0` of {lean}`H₀` as $`s \to -\infty`,
+measured through {lean}`e`. Read the negative end in the reflected coordinates $`w \mapsto -w`, in
+which it is a positive end. Then the conclusions of
+{name}`exists_pos_forall_exists_strictMono_levels_continuationHomotopy` hold for the reflected
+cylinders $`w \mapsto u_k(-w)`, with base $`s = 0`, for the reflected Hamiltonian $`-H_0(-t)` and
+the structures $`J(0, -t)`, and with the chain ending at the reversed orbit $`t \mapsto x_0(-t)`.
+Each level $`v i` reflects back to the Floer cylinder $`w \mapsto v i (-w)` of {lean}`H₀` and
+$`J(0, t)`, running from the reversed orbit of $`\gamma (i + 1)` to that of $`\gamma i`. -/
 theorem exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))
     (hH₀per : Periodic H₀ 1) (hH₁per : Periodic H₁ 1)
@@ -285,11 +301,11 @@ theorem exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy
   exact ⟨φ, hφ, m, σ, hσ, htop, hb, hheavy,
     ⟨D, fun n s hs ↦ hlight n s (by rwa [zero_add])⟩, hlev⟩
 
-/-- **The limit of continuation cylinders and its end orbits.** Under the hypotheses of
-`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`, along a
+/-- *The limit of continuation cylinders and its end orbits.* Under the hypotheses of
+{forward}`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`, along a
 subsequence the cylinders converge off the translates of finitely many bubbling points to a
-continuation cylinder of energy at most `E₀`, whose loops converge to an orbit of `H₀` as `s → -∞`
-and to an orbit of `H₁` as `s → ∞`. -/
+continuation cylinder of energy at most $`E_0`, whose loops converge to an orbit of {lean}`H₀` as
+$`s \to -\infty` and to an orbit of {lean}`H₁` as $`s \to \infty`. -/
 private theorem exists_pos_forall_exists_strictMono_and_mem_periodicSolutions_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))
     (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₁)) (hH₀per : Periodic H₀ 1)
@@ -357,46 +373,50 @@ private theorem exists_pos_forall_exists_strictMono_and_mem_periodicSolutions_co
     (le_add_of_nonneg_right (Finset.sum_nonneg fun z hz ↦ hκ.le.trans (hμ z hz))).trans hsum,
     hy₀, hconv₀, hpt₀, hy₁, hconv₁, hpt₁⟩
 
-/-- **Breaking continuation cylinders in a closed manifold converge to a broken continuation
-cylinder.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, let `H₀`
-and `H₁` be `C⁴` Hamiltonians of period one in time, and let `J(z, x)` be almost complex structures
-on the tangent spaces of `M`, tamed by `ω`, `C²` in the charts of `M`, of period one in `t`, and
-equal to `J(0, t)` for `s ≤ 0` and to `J(1, t)` for `s ≥ 1`, with end structures `C³` in the
-charts. Let every one-periodic orbit of `H₁` and of the reflected Hamiltonian `-H₀(-t)` be
-nondegenerate, and let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, such as a Whitney embedding. There are `δ > 0` and `ℓ > 0` for the
-positive end, `δ' > 0` and `ℓ' > 0` for the negative end, and a quantum `κ > 0` with the following
-property.
+/-- *Breaking continuation cylinders in a closed manifold converge to a broken continuation
+cylinder.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`,
+let {lean}`H₀` and {lean}`H₁` be $`C^4` Hamiltonians of period one in time, and let $`J(z, x)` be
+almost complex structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω`, $`C^2` in the
+charts of {lean}`M`, of period one in $`t`, and equal to $`J(0, t)` for $`s \le 0` and to $`J(1, t)`
+for $`s \ge 1`, with end structures $`C^3` in the charts. Let every one-periodic orbit of {lean}`H₁`
+and of the reflected Hamiltonian $`-H_0(-t)` be nondegenerate, and let $`e : M \to F` be a $`C^1`
+injective map with injective differential into a finite-dimensional normed space, such as a Whitney
+embedding. There are $`\delta > 0` and $`\mathcal{l} > 0` for the positive end, $`\delta' > 0` and
+$`\mathcal{l}' > 0` for the negative end, and a quantum $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of period one in `t`, with integrable
-energy density over the strip `ℝ × [0, 1)` and energy at most `E₀` there, converging at `t = 0` to
-a one-periodic orbit `x₀` of `H₀` as `s → -∞` and to a one-periodic orbit `x₁` of `H₁` as `s → ∞`,
-measured through `e`. Then along a subsequence `φ`:
+Let $`u_k` be smooth continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`,
+with integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and energy at most $`E_0`
+there, converging at $`t = 0` to a one-periodic orbit $`x_0` of {lean}`H₀` as $`s \to -\infty` and
+to a one-periodic orbit $`x_1` of {lean}`H₁` as $`s \to \infty`, measured through {lean}`e`. Then
+along a subsequence $`\varphi`:
 
-* **the limit:** the `u_(φ n)` converge, off the translates `Z + (0, n)` of a finite set `Z` of the
-  strip with `#Z * κ ≤ E₀`, pointwise and locally uniformly after `e`, to a map `v` of period one in
-  `t`, `C¹` off these translates and solving the continuation equation there, of energy at most
-  `E₀`, whose loops converge to a one-periodic orbit `y₀` of `H₀` as `s → -∞` and to a one-periodic
-  orbit `y₁` of `H₁` as `s → ∞`;
-* **the positive end:** there are heights `σ i n > 1`, `i < m`, escaping along the end and drifting
-  apart, such that every window `(σ i n, σ i n + ℓ)` carries energy at least `δ` for `H₁(t) dt` and
-  every window `(s, s + ℓ)` far from the base `s = 1` and from all heights carries energy less than
-  `δ`, and one-periodic orbits `y₁ = γ 0, …, γ m = x₁` of `H₁`, such that the translates
-  `z ↦ u_(φ n)(z + (σ i n, 0))` converge off the translates of finite sets `Z i`, with
-  `#(Z i) * κ ≤ E₀`, to Floer cylinders `v i` of `H₁(t) dt` and `J(1, t)` of energy at most `E₀`,
-  each running from `γ i` to `γ (i + 1)`;
-* **the negative end,** read in the reflected coordinates `w ↦ -w`: there are heights `σ' i n > 0`,
-  `i < m'`, escaping and drifting apart, with the same window conditions for `δ'`, `ℓ'`, the base
-  `s = 0` and the energy of the reflected cylinders for `-H₀(-t) dt`, and one-periodic orbits
-  `(t ↦ y₀(-t)) = γ' 0, …, γ' m' = (t ↦ x₀(-t))` of `-H₀(-t)`, such that the reflected translates
-  `z ↦ u_(φ n)(-(z + (σ' i n, 0)))` converge off the translates of finite sets `Z' i`, with
-  `#(Z' i) * κ ≤ E₀`, to Floer cylinders `v' i` of `-H₀(-t) dt` and `J(0, -t)` of energy at most
-  `E₀`, each running from `γ' i` to `γ' (i + 1)`. Reflected back, `w ↦ v' i (-w)` is a Floer
-  cylinder of `H₀` and `J(0, t)`, and these levels run from `x₀` to `y₀`.
+* *the limit:* the $`u_{\varphi n}` converge, off the translates $`Z + (0, n)` of a finite set $`Z`
+  of the strip with $`\# Z \kappa \le E_0`, pointwise and locally uniformly after {lean}`e`, to a
+  map $`v` of period one in $`t`, $`C^1` off these translates and solving the continuation equation
+  there, of energy at most $`E_0`, whose loops converge to a one-periodic orbit $`y_0` of {lean}`H₀`
+  as $`s \to -\infty` and to a one-periodic orbit $`y_1` of {lean}`H₁` as $`s \to \infty`;
+* *the positive end:* there are heights $`\sigma i n > 1`, $`i < m`, escaping along the end and
+  drifting apart, such that every window $`(\sigma i n, \sigma i n + \mathcal{l})` carries energy at
+  least $`\delta` for $`H_1(t) dt` and every window $`(s, s + \mathcal{l})` far from the base
+  $`s = 1` and from all heights carries energy less than $`\delta`, and one-periodic orbits
+  $`y_1 = \gamma 0, \ldots, \gamma m = x_1` of {lean}`H₁`, such that the translates
+  $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))` converge off the translates of finite sets $`Z i`,
+  with $`\#(Z i) \kappa \le E_0`, to Floer cylinders $`v i` of $`H_1(t) dt` and $`J(1, t)` of energy
+  at most $`E_0`, each running from $`\gamma i` to $`\gamma (i + 1)`;
+* *the negative end,* read in the reflected coordinates $`w \mapsto -w`: there are heights
+  $`\sigma' i n > 0`, $`i < m'`, escaping and drifting apart, with the same window conditions for
+  $`\delta'`, $`\mathcal{l}'`, the base $`s = 0` and the energy of the reflected cylinders for
+  $`-H_0(-t) dt`, and one-periodic orbits
+  $`(t \mapsto y_0(-t)) = \gamma' 0, \ldots, \gamma' m' = (t \mapsto x_0(-t))` of $`-H_0(-t)`, such
+  that the reflected translates $`z \mapsto u_{\varphi n}(-(z + (\sigma' i n, 0)))` converge off the
+  translates of finite sets $`Z' i`, with $`\#(Z' i) \kappa \le E_0`, to Floer cylinders $`v' i` of
+  $`-H_0(-t) dt` and $`J(0, -t)` of energy at most $`E_0`, each running from $`\gamma' i` to
+  $`\gamma' (i + 1)`. Reflected back, $`w \mapsto v' i (-w)` is a Floer cylinder of {lean}`H₀` and
+  $`J(0, t)`, and these levels run from $`x_0` to $`y_0`.
 
-So the limit configuration is a chain of Floer cylinders of `H₀` from `x₀` to `y₀`, the
-continuation cylinder `v` from `y₀` to `y₁`, and a chain of Floer cylinders of `H₁` from `y₁` to
-`x₁`, up to the sphere bubbles at the bubbling points. -/
+So the limit configuration is a chain of Floer cylinders of {lean}`H₀` from $`x_0` to $`y_0`, the
+continuation cylinder $`v` from $`y_0` to $`y_1`, and a chain of Floer cylinders of {lean}`H₁` from
+$`y_1` to $`x_1`, up to the sphere bubbles at the bubbling points. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))
     (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₁)) (hH₀per : Periodic H₀ 1)

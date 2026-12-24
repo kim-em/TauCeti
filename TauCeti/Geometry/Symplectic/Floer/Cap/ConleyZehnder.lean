@@ -9,108 +9,121 @@ public import TauCeti.Geometry.Symplectic.Complex.ImInner.Maslov
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Chern
 public import TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder
 import TauCeti.Geometry.Symplectic.WittExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The recapping law for the Conley–Zehnder index of a capped loop
 
-Let `γ` be a loop in a symplectic manifold `(M, σ)` based at `x`, for instance a contractible
-one-periodic orbit of a Hamiltonian, and `Φ(t) : T_(γ 0) M ≃ T_(γ t) M` a continuous family of
-linear maps preserving `σ`, such as the linearized flow along the orbit. The Conley–Zehnder index
-of `Φ` along the capped loop `(γ, u)` is read in a symplectic frame of the tangent bundle along `γ`
-that extends over the cap `u` (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex`); it does not depend
-on the frame over the cap (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_comp_eq`). This file
-proves how it changes when the cap is changed: for two smooth based caps `u`, `u'` of `γ`, whose raw
-caps differ by the sphere `D' -ᵥ D ∈ π₂(M, x)`,
+Let $`\gamma` be a loop in a symplectic manifold $`(M, \sigma)` based at $`x`, for instance a
+contractible one-periodic orbit of a Hamiltonian, and
+$`\Phi(t) : T_{\gamma 0} M \simeq T_{\gamma t} M` a continuous family of linear maps preserving
+$`\sigma`, such as the linearized flow along the orbit. The Conley–Zehnder index of $`\Phi` along
+the capped loop $`(\gamma, u)` is read in a symplectic frame of the tangent bundle along $`\gamma`
+that extends over the cap $`u` ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex`); it does not
+depend on the frame over the cap ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_comp_eq`).
+This file proves how it changes when the cap is changed: for two smooth based caps $`u`, $`u'` of
+$`\gamma`, whose raw caps differ by the sphere $`D' -_v D \in \pi_2(M, x)`,
 
-`CZ(Φ; γ, u') = CZ(Φ; γ, u) - 2 c₁(D' -ᵥ D)`
+$`\operatorname{CZ}(\Phi; \gamma, u') = \operatorname{CZ}(\Phi; \gamma, u) - 2 c_1(D' -_v D)`
 
-(`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`), with
-`c₁` the first Chern number `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom` of an almost
-complex structure tamed by `σ`. Replacing the cap `D` by `D'` also lowers the capped action by the
-area `σ(D' -ᵥ D)` (`TauCeti.Floer.RawCap.action_vadd`), so the index moves with the action: this is
-the recapping law of the grading of capped Hamiltonian Floer theory, which in the sign convention
-of `TauCeti.SymplecticForm.conleyZehnderIndex` is the index itself
-(`TauCeti.Floer.SphericalCapClass.grading`).
+({forward}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`),
+with $`c_1` the first Chern number {name}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom` of an
+almost complex structure tamed by $`\sigma`. Replacing the cap $`D` by $`D'` also lowers the capped
+action by the area $`\sigma(D' -_v D)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Action")}`TauCeti.Floer.RawCap.action_vadd`),
+so the index moves with the action: this is the recapping law of the grading of capped Hamiltonian
+Floer theory, which in the sign convention of {name}`TauCeti.SymplecticForm.conleyZehnderIndex` is
+the index itself
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Grading")}`TauCeti.Floer.SphericalCapClass.grading`).
 
-The frames are taken complex linear for `J` over the caps, constant on the three edges of the
-square where the caps sit at the base point, and symplectic along `γ`, where they are therefore
-unitary. Such frames exist over every smooth based cap when `J` is compatible with `σ`
-(`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`), and their restriction to the
-loop is a symplectic frame along it
-(`TauCeti.Floer.IsSmoothBasedCap.isSymplecticFrame_apply_zero`).
+The frames are taken complex linear for $`J` over the caps, constant on the three edges of the
+square where the caps sit at the base point, and symplectic along $`\gamma`, where they are
+therefore unitary. Such frames exist over every smooth based cap when $`J` is compatible with
+$`\sigma` ({name}`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`), and their
+restriction to the loop is a symplectic frame along it
+({forward}`TauCeti.Floer.IsSmoothBasedCap.isSymplecticFrame_apply_zero`).
 
-The proof combines three facts. Along `γ` the two frames differ by a loop `k` of unitary maps of
-the model `G`. The index read in the second frame is the index read in the first plus twice the
-Maslov index of `k⁻¹` (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_add_maslovIndex`). The
-Maslov index of a loop of unitary maps is minus the winding number of its complex determinant
-(`TauCeti.SymplecticForm.maslovIndex_imInnerSymplecticForm_mul_two_pi_eq`), and the winding
-number of the determinant of `k` is minus the first Chern number of the sphere glued from the two
+The proof combines three facts. Along $`\gamma` the two frames differ by a loop $`k` of unitary maps
+of the model $`G`. The index read in the second frame is the index read in the first plus twice the
+Maslov index of $`k^{-1}`
+({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_add_maslovIndex`). The Maslov index of a
+loop of unitary maps is minus the winding number of its complex determinant
+({name}`TauCeti.SymplecticForm.maslovIndex_imInnerSymplecticForm_mul_two_pi_eq`), and the winding
+number of the determinant of $`k` is minus the first Chern number of the sphere glued from the two
 caps, by clutching
-(`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`).
+({name}`TauCeti.Floer.IsSmoothBasedCap.firstChernHom_homotopyClass_vsub_homotopyClass_mul_two_pi_eq`).
 
 ## The index of a smooth cap
 
-The index along a capped loop does not depend on the frame over the cap. Let `χ` and `χ'` be
-symplectic frames of the tangent bundle along a smooth based cap `u`, with any symplectic models,
-both constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square. Their change of
-frame is then defined on the whole square and is a loop on each segment `s = const`, so it is a
-homotopy through loops from the change of frame along `γ` to a constant loop, which has Maslov
-index zero (`TauCeti.SymplecticForm.maslovIndex_eq_of_homotopy`). Hence the two frames give the
-same index along `γ` (`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_loop_eq`).
-Consequently the **Conley–Zehnder index of a smooth cap**,
-`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`, is well defined for a fiberwise nondegenerate
-two-form, as the index read in any such frame
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`), and the recapping law holds for it
-without reference to frames or to an almost complex structure
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom`). When `Φ`
-starts at the identity and ends at a map `P` without the eigenvalue `1`, as the linearized flow
-along a nondegenerate periodic orbit, the index of a smooth cap is an integer
-(`TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq`), with parity given by
-`sign det (1 - P)`
-(`TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq_and_negOnePow_eq`).
-Its descent to raw caps and cap classes is in `TauCeti/Geometry/Symplectic/Floer/Cap/Grading.lean`.
+The index along a capped loop does not depend on the frame over the cap. Let $`\chi` and $`\chi'` be
+symplectic frames of the tangent bundle along a smooth based cap $`u`, with any symplectic models,
+both constant on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the unit square. Their change of
+frame is then defined on the whole square and is a loop on each segment $`s = \text{const}`, so it
+is a homotopy through loops from the change of frame along $`\gamma` to a constant loop, which has
+Maslov index zero ({name}`TauCeti.SymplecticForm.maslovIndex_eq_of_homotopy`). Hence the two frames
+give the same index along $`\gamma`
+({forward}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_loop_eq`). Consequently the
+*Conley–Zehnder index of a smooth cap*,
+{forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`, is well defined for a fiberwise
+nondegenerate two-form, as the index read in any such frame
+({forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`), and the recapping law holds for
+it without reference to frames or to an almost complex structure
+({forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom`). When
+$`\Phi` starts at the identity and ends at a map $`P` without the eigenvalue $`1`, as the linearized
+flow along a nondegenerate periodic orbit, the index of a smooth cap is an integer
+({forward}`TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq`), with parity given by
+$`\operatorname{sign} \det (1 - P)`
+({forward}`TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq_and_negOnePow_eq`). Its
+descent to raw caps and cap classes is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Grading`.
 
-Reflecting the loop direction of a cap, `(s, t) ↦ u (s, -t)`, gives a smooth based cap of the
-reversed loop (`TauCeti.Floer.IsSmoothBasedCap.comp_prodMap_neg`). Along it the family
-`Φ'(t) = Φ(1 - t) Φ(1)⁻¹`, the linearized flow of the reflected Hamiltonian `H∨_t = -H_{-t}` along
-the reflected orbit when `Φ` is that of `H`, has the opposite index
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_comp_prodMap_neg`): read in the reflected frame,
-it is the reflected path `t ↦ Ψ(1 - t) Ψ(1)⁻¹` of the path `Ψ` read along `γ`
-(`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_of_apply_apply_eq`). This is the index identity
-`CZ(H∨, reflected cap) = -CZ(H, cap)` by which capped Floer theories of `H` and `H∨` are compared.
+Reflecting the loop direction of a cap, $`(s, t) \mapsto u (s, -t)`, gives a smooth based cap of the
+reversed loop ({name}`TauCeti.Floer.IsSmoothBasedCap.comp_prodMap_neg`). Along it the family
+$`\Phi'(t) = \Phi(1 - t) \Phi(1)^{-1}`, the linearized flow of the reflected Hamiltonian
+$`H^\vee_t = -H_{-t}` along the reflected orbit when $`\Phi` is that of $`H`, has the opposite index
+({forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_comp_prodMap_neg`): read in the
+reflected frame, it is the reflected path $`t \mapsto \Psi(1 - t) \Psi(1)^{-1}` of the path $`\Psi`
+read along $`\gamma` ({name}`TauCeti.SymplecticForm.conleyZehnderIndex_eq_neg_of_apply_apply_eq`).
+This is the index identity
+$`\operatorname{CZ}(H^\vee, \text{reflected cap}) = -\operatorname{CZ}(H, \text{cap})` by which
+capped Floer theories of $`H` and $`H\lor` are compared.
 
 ## Main definitions
 
-* `TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`: the Conley–Zehnder index of a capped loop
-  with a smooth based cap.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex`: the Conley–Zehnder index of a capped
+  loop with a smooth based cap.
 
 ## Main results
 
-* `TauCeti.Floer.IsSmoothBasedCap.isSymplecticFrame_apply_zero`: a frame over a cap that is
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.isSymplecticFrame_apply_zero`: a frame over a cap that is
   symplectic along the loop restricts to a symplectic frame along the loop.
-* `TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`: the
-  recapping law for the Conley–Zehnder index of a capped loop.
-* `TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_loop_eq`: symplectic frames over a cap
-  that are constant on its three other edges give the same index along the loop.
-* `TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`,
-  `TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom`: the index of a
-  smooth cap in any such frame, and its recapping law.
-* `TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_const`: along the constant cap of a loop that
-  stays at its base point `x`, the index is the index of `Φ` on the single tangent space `T_x M`.
-* `TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_comp_prodMap_neg`: along the reflected cap,
-  a family `Φ'` with `Φ'(t) Φ(1) = Φ(1 - t)` has the opposite index; for linearized flows this is
-  the reflection identity `CZ(H∨, reflected cap) = -CZ(H, cap)`.
-* `TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq`: the index along a
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`:
+  the recapping law for the Conley–Zehnder index of a capped loop.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_loop_eq`: symplectic frames over
+  a cap that are constant on its three other edges give the same index along the loop.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`,
+  {forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom`: the
+  index of a smooth cap in any such frame, and its recapping law.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_const`: along the constant cap of a
+  loop that stays at its base point $`x`, the index is the index of $`\Phi` on the single tangent
+  space $`T_x M`.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_comp_prodMap_neg`: along the reflected
+  cap, a family $`\Phi'` with $`\Phi'(t) \Phi(1) = \Phi(1 - t)` has the opposite index; for
+  linearized flows this is the reflection identity
+  $`\operatorname{CZ}(H^\vee, \text{reflected cap}) = -\operatorname{CZ}(H, \text{cap})`.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq`: the index along a
   nondegenerate orbit is an integer.
-* `TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq_and_negOnePow_eq`: its parity
-  is the sign of `det (1 - P)` for the end value `P` of `Φ`.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq_and_negOnePow_eq`: its
+  parity is the sign of $`\det (1 - P)` for the end value $`P` of $`\Phi`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index of a capped periodic orbit and
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index of a capped periodic orbit and
   its change under recapping).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Section 12.1 (the grading of capped periodic orbits) and Appendix C.1 (the first Chern number by
   clutching).
 -/
@@ -135,10 +148,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {x : M} {γ : Ω M x} {u u' : ℝ × ℝ → M}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The restriction of a frame over a cap to the loop.** Let `χ` be a frame of the tangent
-bundle along a smooth based cap `u` of a loop `γ`, continuous into the tangent bundle, which
-carries the symplectic form `ω₀` of the model `W` to `σ` along the edge `s = 0`, where `u` runs
-along `γ`. Then `t ↦ χ (0, t)` is a symplectic frame along `γ`. -/
+/-- *The restriction of a frame over a cap to the loop.* Let {lean}`χ` be a frame of the tangent
+bundle along a smooth based cap {lean}`u` of a loop {lean}`γ`, continuous into the tangent bundle,
+which carries the symplectic form {lean}`ω₀` of the model {lean}`W` to {lean}`σ` along the edge
+$`s = 0`, where {lean}`u` runs along {lean}`γ`. Then $`t \mapsto \chi (0, t)` is a symplectic frame
+along {lean}`γ`. -/
 theorem IsSmoothBasedCap.isSymplecticFrame_apply_zero (hu : IsSmoothBasedCap I γ u)
     {χ : ∀ z, W ≃L[ℝ] TangentSpace I (u z)}
     (hχ : Continuous fun q : (ℝ × ℝ) × W ↦ (⟨u q.1, χ q.1 q.2⟩ : TangentBundle I M))
@@ -149,16 +163,18 @@ theorem IsSmoothBasedCap.isSymplecticFrame_apply_zero (hu : IsSmoothBasedCap I �
   rw [← hσ t v w, hu.apply_zero t]
 
 omit [FiniteDimensional ℝ E] in
-/-- A symplectic frame of the tangent bundle along a smooth based cap `u` of `γ` restricts, along
-the edge `s = 0` where `u` runs along `γ`, to a symplectic frame along `γ`. -/
+/-- A symplectic frame of the tangent bundle along a smooth based cap {lean}`u` of {lean}`γ`
+restricts, along the edge $`s = 0` where {lean}`u` runs along {lean}`γ`, to a symplectic frame along
+{lean}`γ`. -/
 theorem IsSmoothBasedCap.isSymplecticFrame_apply_zero_of_isSymplecticFrame
     (hu : IsSmoothBasedCap I γ u) {χ : ∀ z, W ≃L[ℝ] TangentSpace I (u z)}
     (hχ : IsSymplecticFrame σ ω₀ u χ) : IsSymplecticFrame σ ω₀ γ fun t ↦ χ (0, t) :=
   hu.isSymplecticFrame_apply_zero hχ.continuous fun t ↦ hχ.apply_apply (0, t)
 
 omit [FiniteDimensional ℝ E] in
-/-- A frame along `f`, continuous into the tangent bundle, which carries `Im ⟪·, ·⟫_ℂ` on `G` to
-`σ` is a symplectic frame with model `(G, Im ⟪·, ·⟫_ℂ)`. -/
+/-- A frame along {lean}`f`, continuous into the tangent bundle, which carries
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` on {lean}`G` to {lean}`σ` is a
+symplectic frame with model $`(G, \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}})`. -/
 private theorem isSymplecticFrame_imInnerSymplecticForm {Y : Type*} [TopologicalSpace Y]
     {f : Y → M} {χ : ∀ y, G ≃L[ℝ] TangentSpace I (f y)}
     (hχ : Continuous fun q : Y × G ↦ (⟨f q.1, χ q.1 q.2⟩ : TangentBundle I M))
@@ -169,10 +185,10 @@ private theorem isSymplecticFrame_imInnerSymplecticForm {Y : Type*} [Topological
 variable [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)] [T2Space M]
   [SigmaCompactSpace M] {J : SmoothAlmostComplexStructure I M}
 
-/-- **The recapping law, for frames along the loop.** The statement of
-`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`, for
-symplectic frames `φ`, `φ'` along `γ` which agree with the frames `χ`, `χ'` over the caps along the
-edge `s = 0`. -/
+/-- *The recapping law, for frames along the loop.* The statement of
+{forward}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`, for
+symplectic frames {lean}`φ`, {lean}`φ'` along {lean}`γ` which agree with the frames {lean}`χ`,
+{lean}`χ'` over the caps along the edge $`s = 0`. -/
 private theorem IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom_aux
     (h : σ.IsNondegenerate) (hJ : σ.Tames J) (hu : IsSmoothBasedCap I γ u)
     (hu' : IsSmoothBasedCap I γ u')
@@ -227,15 +243,17 @@ private theorem IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChe
   refine mul_right_cancel₀ (by positivity : (2 * Real.pi : ℝ) ≠ 0) ?_
   linear_combination hm + 2 * hc
 
-/-- **The recapping law for the Conley–Zehnder index.** Let `u` and `u'` be smooth based caps of a
-loop `γ` at `x`, in a manifold with a fiberwise nondegenerate two-form `σ` taming an almost complex
-structure `J`. Let `χ` and `χ'` be real frames of the tangent bundle along `u` and `u'` with model a
-complex inner product space `G`, continuous into the tangent bundle, complex linear for `J`,
-constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square where the caps are at
-`x`, and carrying `Im ⟪·, ·⟫_ℂ` to `σ` along the loop. Then for every continuous family `Φ` of
-linear maps along `γ` preserving `σ`, the Conley–Zehnder index of `Φ` read in `χ'` is its index
-read in `χ` minus twice the first Chern number of the sphere `D' -ᵥ D` by which the raw caps of
-`u'` and `u` differ. -/
+/-- *The recapping law for the Conley–Zehnder index.* Let {lean}`u` and {lean}`u'` be smooth based
+caps of a loop {lean}`γ` at {lean}`x`, in a manifold with a fiberwise nondegenerate two-form
+{lean}`σ` taming an almost complex structure {lean}`J`. Let {lean}`χ` and {lean}`χ'` be real frames
+of the tangent bundle along {lean}`u` and {lean}`u'` with model a complex inner product space
+{lean}`G`, continuous into the tangent bundle, complex linear for {lean}`J`, constant on the three
+edges $`s = 1`, $`t = 0`, $`t = 1` of the unit square where the caps are at {lean}`x`, and carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to {lean}`σ` along the loop. Then for
+every continuous family {lean}`Φ` of linear maps along {lean}`γ` preserving {lean}`σ`, the
+Conley–Zehnder index of {lean}`Φ` read in {lean}`χ'` is its index read in {lean}`χ` minus twice the
+first Chern number of the sphere $`D' -_v D` by which the raw caps of {lean}`u'` and {lean}`u`
+differ. -/
 theorem IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom
     (h : σ.IsNondegenerate) (hJ : σ.Tames J) (hu : IsSmoothBasedCap I γ u)
     (hu' : IsSmoothBasedCap I γ u')
@@ -270,10 +288,10 @@ section SmoothCap
 variable [FiniteDimensional ℝ W] [FiniteDimensional ℝ W']
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- Two symplectic frames with the same model along a map `u` of the plane, both constant on the
-three edges `s = 1`, `t = 0`, `t = 1` of the unit square, give the same Conley–Zehnder index along
-`γ`, read in frames `φ`, `φ'` along `γ` that agree with them on the edge `s = 0`: their change of
-frame along `γ` is contracted through loops over the square. -/
+/-- Two symplectic frames with the same model along a map {lean}`u` of the plane, both constant on
+the three edges $`s = 1`, $`t = 0`, $`t = 1` of the unit square, give the same Conley–Zehnder index
+along {lean}`γ`, read in frames {lean}`φ`, {lean}`φ'` along {lean}`γ` that agree with them on the
+edge $`s = 0`: their change of frame along {lean}`γ` is contracted through loops over the square. -/
 private theorem frameConleyZehnderIndex_eq_of_eq_on_edges_aux
     {χ χ' : ∀ z, W ≃L[ℝ] TangentSpace I (u z)}
     (hχ : IsSymplecticFrame σ ω₀ u χ) (hχ' : IsSymplecticFrame σ ω₀ u χ')
@@ -310,12 +328,12 @@ private theorem frameConleyZehnderIndex_eq_of_eq_on_edges_aux
     (fun t ↦ (hedge 1 t (Or.inl rfl)).trans (hedge 1 0 (Or.inl rfl)).symm) hΦ hΦσ
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- **The index over a cap does not depend on the frame.** Let `χ` and `χ'` be symplectic frames
-of the tangent bundle along a smooth based cap `u` of `γ`, with any two symplectic models
-`(W, ω₀)` and `(W', ω')`, each constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit
-square, where `u` is at the base point. Then for every continuous family `Φ` of linear maps along
-`γ` preserving `σ`, the Conley–Zehnder indices of `Φ` read in the restrictions of `χ` and `χ'` to
-`γ` agree. -/
+/-- *The index over a cap does not depend on the frame.* Let {lean}`χ` and {lean}`χ'` be symplectic
+frames of the tangent bundle along a smooth based cap {lean}`u` of {lean}`γ`, with any two
+symplectic models $`(W, \omega_0)` and $`(W', \omega')`, each constant on the three edges $`s = 1`,
+$`t = 0`, $`t = 1` of the unit square, where {lean}`u` is at the base point. Then for every
+continuous family {lean}`Φ` of linear maps along {lean}`γ` preserving {lean}`σ`, the Conley–Zehnder
+indices of {lean}`Φ` read in the restrictions of {lean}`χ` and {lean}`χ'` to {lean}`γ` agree. -/
 theorem IsSmoothBasedCap.frameConleyZehnderIndex_loop_eq (hu : IsSmoothBasedCap I γ u)
     {χ : ∀ z, W ≃L[ℝ] TangentSpace I (u z)} {χ' : ∀ z, W' ≃L[ℝ] TangentSpace I (u z)}
     (hχ : IsSymplecticFrame σ ω₀ u χ) (hχ' : IsSymplecticFrame σ ω' u χ')
@@ -347,10 +365,10 @@ theorem IsSmoothBasedCap.frameConleyZehnderIndex_loop_eq (hu : IsSmoothBasedCap 
     hΦσ
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- For `σ` compatible with `J`, there is a unitary frame over a smooth based cap, complex linear
-for `J` and constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square
-(`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`), read as a symplectic frame
-with model `(G, Im ⟪·, ·⟫_ℂ)`. -/
+/-- For {lean}`σ` compatible with {lean}`J`, there is a unitary frame over a smooth based cap,
+complex linear for {lean}`J` and constant on the three edges $`s = 1`, $`t = 0`, $`t = 1` of the
+unit square ({name}`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`), read as a
+symplectic frame with model $`(G, \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}})`. -/
 theorem IsSmoothBasedCap.exists_unitary_isSymplecticFrame_eq_on_edges (hJ : σ.Compatible J)
     (hu : IsSmoothBasedCap I γ u) :
     ∃ χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z),
@@ -361,11 +379,12 @@ theorem IsSmoothBasedCap.exists_unitary_isSymplecticFrame_eq_on_edges (hJ : σ.C
   obtain ⟨χ, hχ, hχJ, hσ, hχ₀⟩ := hu.exists_unitary_frame_eq_on_edges (K := G) hJ
   exact ⟨χ, isSymplecticFrame_imInnerSymplecticForm hχ hσ, hχJ, hχ₀⟩
 
-/-- Along every smooth based cap `u` of a loop at `x`, for a fiberwise nondegenerate two-form `σ`,
-there is a symplectic frame of the tangent bundle with model `(G, Im ⟪·, ·⟫_ℂ)`, for any complex
-inner product space `G` of the right dimension, that is constant on the three edges `s = 1`,
-`t = 0`, `t = 1` of the unit square: a unitary frame for an almost complex structure compatible
-with `σ` (`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`). -/
+/-- Along every smooth based cap {lean}`u` of a loop at {lean}`x`, for a fiberwise nondegenerate
+two-form {lean}`σ`, there is a symplectic frame of the tangent bundle with model
+$`(G, \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}})`, for any complex inner product
+space {lean}`G` of the right dimension, that is constant on the three edges $`s = 1`, $`t = 0`,
+$`t = 1` of the unit square: a unitary frame for an almost complex structure compatible with
+{lean}`σ` ({name}`TauCeti.Floer.IsSmoothBasedCap.exists_unitary_frame_eq_on_edges`). -/
 private theorem IsSmoothBasedCap.exists_isSymplecticFrame_eq_on_edges (h : σ.IsNondegenerate)
     (hu : IsSmoothBasedCap I γ u) :
     ∃ χ : ∀ z, G ≃L[ℝ] TangentSpace I (u z), IsSymplecticFrame σ (imInnerSymplecticForm G) u χ ∧
@@ -374,12 +393,13 @@ private theorem IsSmoothBasedCap.exists_isSymplecticFrame_eq_on_edges (h : σ.Is
   (hu.exists_unitary_isSymplecticFrame_eq_on_edges h.exists_compatible.choose_spec).imp
     fun _ h ↦ ⟨h.1, h.2.2⟩
 
-/-- The **Conley–Zehnder index of a capped loop with a smooth cap.** For a smooth based cap `u` of
-a loop `γ` in a manifold with a fiberwise nondegenerate two-form `σ`, and a continuous family `Φ` of
-linear maps along `γ` preserving `σ`, such as the linearized flow along a periodic orbit, this is
-the Conley–Zehnder index of `Φ` read in a symplectic frame along `γ` that extends over `u` and is
-constant on the three edges `s = 1`, `t = 0`, `t = 1` of the unit square. It does not depend on
-that frame (`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`). -/
+/-- The *Conley–Zehnder index of a capped loop with a smooth cap.* For a smooth based cap {lean}`u`
+of a loop {lean}`γ` in a manifold with a fiberwise nondegenerate two-form {lean}`σ`, and a
+continuous family {lean}`Φ` of linear maps along {lean}`γ` preserving {lean}`σ`, such as the
+linearized flow along a periodic orbit, this is the Conley–Zehnder index of {lean}`Φ` read in a
+symplectic frame along {lean}`γ` that extends over {lean}`u` and is constant on the three edges
+$`s = 1`, $`t = 0`, $`t = 1` of the unit square. It does not depend on that frame
+({forward}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq`). -/
 def IsSmoothBasedCap.conleyZehnderIndex (h : σ.IsNondegenerate) (hu : IsSmoothBasedCap I γ u)
     {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}
     (hΦ : Continuous fun q : unitInterval × TangentSpace I (γ 0) ↦
@@ -391,10 +411,10 @@ def IsSmoothBasedCap.conleyZehnderIndex (h : σ.IsNondegenerate) (hu : IsSmoothB
     (hu.isSymplecticFrame_apply_zero_of_isSymplecticFrame (hu.exists_isSymplecticFrame_eq_on_edges
       (G := EuclideanSpace ℂ (Fin (finrank ℝ E / 2))) h).choose_spec.1) hΦ hΦσ
 
-/-- **The index of a smooth cap in any frame.** The Conley–Zehnder index of a capped loop with a
-smooth based cap `u` is the Conley–Zehnder index of `Φ` read in any symplectic frame along `u`,
-with any symplectic model `(W, ω₀)`, that is constant on the three edges `s = 1`, `t = 0`, `t = 1`
-of the unit square, restricted to `γ`. -/
+/-- *The index of a smooth cap in any frame.* The Conley–Zehnder index of a capped loop with a
+smooth based cap {lean}`u` is the Conley–Zehnder index of {lean}`Φ` read in any symplectic frame
+along {lean}`u`, with any symplectic model $`(W, \omega_0)`, that is constant on the three edges
+$`s = 1`, $`t = 0`, $`t = 1` of the unit square, restricted to {lean}`γ`. -/
 theorem IsSmoothBasedCap.conleyZehnderIndex_eq (h : σ.IsNondegenerate)
     (hu : IsSmoothBasedCap I γ u) {χ : ∀ z, W ≃L[ℝ] TangentSpace I (u z)}
     (hχ : IsSymplecticFrame σ ω₀ u χ)
@@ -412,12 +432,12 @@ theorem IsSmoothBasedCap.conleyZehnderIndex_eq (h : σ.IsNondegenerate)
     (G := EuclideanSpace ℂ (Fin (finrank ℝ E / 2))) h).choose_spec
   hu.frameConleyZehnderIndex_loop_eq hχ hχ'.1 hχ₀ hχ'.2 hΦ hΦσ
 
-/-- **The index of a constant cap.** Let `u` be the constant cap of a loop `γ` that stays at its
-base point `x`, such as the loop of a constant periodic orbit. Along it the tangent bundle is framed
-by the identity of `T_x M`, so the Conley–Zehnder index of `Φ` along `(γ, u)` is the
-Conley–Zehnder index of the path `t ↦ Φ(t)` of linear symplectic maps of the single symplectic
-vector space `(T_x M, σ_x)`, read on the model space `E` of `T_x M` as any path `Ψ` with
-`Ψ(t) = Φ(t)`. -/
+/-- *The index of a constant cap.* Let $`u` be the constant cap of a loop {lean}`γ` that stays at
+its base point {lean}`x`, such as the loop of a constant periodic orbit. Along it the tangent bundle
+is framed by the identity of $`T_x M`, so the Conley–Zehnder index of {lean}`Φ` along $`(\gamma, u)`
+is the Conley–Zehnder index of the path $`t \mapsto \Phi(t)` of linear symplectic maps of the single
+symplectic vector space $`(T_x M, \sigma_x)`, read on the model space {lean}`E` of $`T_x M` as any
+path {lean}`Ψ` with $`\Psi(t) = \Phi(t)`. -/
 theorem IsSmoothBasedCap.conleyZehnderIndex_const (h : σ.IsNondegenerate)
     (hu : IsSmoothBasedCap I γ fun _ ↦ x)
     {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}
@@ -441,9 +461,10 @@ theorem IsSmoothBasedCap.conleyZehnderIndex_const (h : σ.IsNondegenerate)
       (SymplecticForm.conleyZehnderIndex_congr _ _ _ _ fun t ↦
         ContinuousLinearMap.ext fun v ↦ (framePath_apply _ _ t v).trans (hΨΦ t v).symm))
 
-/-- **The recapping law for smooth caps.** For two smooth based caps `u` and `u'` of a loop `γ`,
-the Conley–Zehnder index of `Φ` along `(γ, u')` is its index along `(γ, u)` minus twice the first
-Chern number of the sphere `D' -ᵥ D` by which their raw caps differ. -/
+/-- *The recapping law for smooth caps.* For two smooth based caps {lean}`u` and {lean}`u'` of a
+loop {lean}`γ`, the Conley–Zehnder index of {lean}`Φ` along $`(\gamma, u')` is its index along
+$`(\gamma, u)` minus twice the first Chern number of the sphere $`D' -_v D` by which their raw caps
+differ. -/
 theorem IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom (h : σ.IsNondegenerate)
     (hu : IsSmoothBasedCap I γ u) (hu' : IsSmoothBasedCap I γ u')
     {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}
@@ -464,14 +485,16 @@ theorem IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom (h : σ
     hχ'.continuous hχJ hχJ' hχ₀ hχ₀' (fun t ↦ hχ.apply_apply (0, t))
     (fun t ↦ hχ'.apply_apply (0, t)) hΦ hΦσ
 
-/-- **The reflection identity for capped loops.** Let `u` be a smooth based cap of a loop `γ`, and
-`Φ` a family of linear maps along `γ` preserving `σ` which starts at the identity, such as the
-linearized flow of a Hamiltonian `H` along a one-periodic orbit. The reflected cap
-`(s, t) ↦ u (s, -t)` caps the reversed loop `γ.symm`, `t ↦ γ (1 - t)`
-(`TauCeti.Floer.IsSmoothBasedCap.comp_prodMap_neg`). Along it, a family `Φ'` with
-`Φ'(t) ∘ Φ(1) = Φ(1 - t)`, that is `Φ'(t) = Φ(1 - t) Φ(1)⁻¹`, such as the linearized flow of the
-reflected Hamiltonian `H∨_t = -H_{-t}` along the reflected orbit `t ↦ γ (-t)`, has the opposite
-Conley–Zehnder index: `CZ(H∨, reflected cap) = -CZ(H, cap)`. -/
+/-- *The reflection identity for capped loops.* Let {lean}`u` be a smooth based cap of a loop
+{lean}`γ`, and {lean}`Φ` a family of linear maps along {lean}`γ` preserving {lean}`σ` which starts
+at the identity, such as the linearized flow of a Hamiltonian {lean}`H` along a one-periodic orbit.
+The reflected cap $`(s, t) \mapsto u (s, -t)` caps the reversed loop {lean}`γ.symm`,
+$`t \mapsto \gamma (1 - t)` ({name}`TauCeti.Floer.IsSmoothBasedCap.comp_prodMap_neg`). Along it, a
+family {lean}`Φ'` with $`\Phi'(t) \circ \Phi(1) = \Phi(1 - t)`, that is
+$`\Phi'(t) = \Phi(1 - t) \Phi(1)^{-1}`, such as the linearized flow of the reflected Hamiltonian
+$`H^\vee_t = -H_{-t}` along the reflected orbit $`t \mapsto \gamma (-t)`, has the opposite
+Conley–Zehnder index:
+$`\operatorname{CZ}(H^\vee, \text{reflected cap}) = -\operatorname{CZ}(H, \text{cap})`. -/
 theorem IsSmoothBasedCap.conleyZehnderIndex_comp_prodMap_neg (h : σ.IsNondegenerate)
     (hu : IsSmoothBasedCap I γ u) {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}
     (hΦ : Continuous fun q : unitInterval × TangentSpace I (γ 0) ↦
@@ -504,10 +527,10 @@ theorem IsSmoothBasedCap.conleyZehnderIndex_comp_prodMap_neg (h : σ.IsNondegene
   exact frameConleyZehnderIndex_comp_symm (hu.isSymplecticFrame_apply_zero_of_isSymplecticFrame hχ)
     hΦ hΦσ hΦ₀ hΦ' hΦ'σ hΦ'Φ
 
-/-- **The index of a smooth cap of a nondegenerate orbit is an integer.** If the family `Φ` starts
-at the identity and its endpoint `Φ(1)` fixes no nonzero vector, as the linearized flow along a
-nondegenerate periodic orbit does, the Conley–Zehnder index of `Φ` along the capped loop `(γ, u)` is
-an integer. -/
+/-- *The index of a smooth cap of a nondegenerate orbit is an integer.* If the family {lean}`Φ`
+starts at the identity and its endpoint $`\Phi(1)` fixes no nonzero vector, as the linearized flow
+along a nondegenerate periodic orbit does, the Conley–Zehnder index of {lean}`Φ` along the capped
+loop $`(\gamma, u)` is an integer. -/
 theorem IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq (h : σ.IsNondegenerate)
     (hu : IsSmoothBasedCap I γ u) {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}
     (hΦ : Continuous fun q : unitInterval × TangentSpace I (γ 0) ↦
@@ -522,12 +545,13 @@ theorem IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq (h : σ.IsNondegenerat
   exact exists_int_frameConleyZehnderIndex_eq _
     (apply_zero_eq_apply_one_of_eq_on_edges hχ₀) hΦ hΦσ hΦ₀ hΦ₁
 
-/-- **The parity of the index of a smooth cap.** Let `u` be a smooth based cap of a loop `γ` in a
-manifold of dimension `2 n` with a fiberwise nondegenerate two-form `σ`, and let `Φ` be a
-continuous family of linear maps along `γ` preserving `σ`, starting at the identity, whose end
-value is an endomorphism `P` of `T_(γ 0) M` without the eigenvalue `1`, such as the linearized
-flow along a nondegenerate periodic orbit. Then the Conley–Zehnder index of `Φ` along the capped
-loop `(γ, u)` is an integer `k` with `(-1) ^ (n - k) = sign det (1 - P)`. -/
+/-- *The parity of the index of a smooth cap.* Let {lean}`u` be a smooth based cap of a loop
+{lean}`γ` in a manifold of dimension $`2 n` with a fiberwise nondegenerate two-form {lean}`σ`, and
+let {lean}`Φ` be a continuous family of linear maps along {lean}`γ` preserving {lean}`σ`, starting
+at the identity, whose end value is an endomorphism {lean}`P` of $`T_{\gamma 0} M` without the
+eigenvalue $`1`, such as the linearized flow along a nondegenerate periodic orbit. Then the
+Conley–Zehnder index of {lean}`Φ` along the capped loop $`(\gamma, u)` is an integer $`k` with
+$`(-1)^{n - k} = \operatorname{sign} \det (1 - P)`. -/
 theorem IsSmoothBasedCap.exists_int_conleyZehnderIndex_eq_and_negOnePow_eq
     (h : σ.IsNondegenerate) (hu : IsSmoothBasedCap I γ u)
     {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}

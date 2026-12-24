@@ -14,49 +14,58 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary mean-value inequality for Floer half-discs
 
-Let `V` be a real inner product space, `J : V → (V →L[ℝ] V)` an almost complex structure and
-`X : V → (ℂ →L[ℝ] V)` a Hamiltonian one-form, both independent of the domain point, and `L ⊆ V`
-a closed subspace. For a real number `ε` consider the Floer equation of the one-form `ε X`,
+Let $`V` be a real inner product space, $`J`, sending each point of $`V` to a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V`, an almost complex structure and $`X`, sending each point
+of $`V` to a continuous $`\mathbb{R}`-linear map from $`\mathbb{C}` to $`V`, a Hamiltonian one-form,
+both independent of the domain point, and $`L \subseteq V` a closed subspace. For a real number
+$`\varepsilon` consider the Floer equation of the one-form $`\varepsilon X`,
 
-`∂ₜu - ε X(u) i = J(u) (∂ₛu - ε X(u) 1)`,
+$`\partial_t u - \varepsilon X(u)(i) = J(u)(\partial_s u - \varepsilon X(u)(1))`,
 
-on a half-disc `{0 ≤ im y} ∩ B_r(x₀)` of the closed upper half-plane, with the boundary condition
-`u(y) ∈ L` on the real axis. Derivatives are taken within the closed upper half-plane.
+on a half-disc $`\{0 \le \operatorname{im} y\} \cap B_r(x_0)` of the closed upper half-plane, with
+the boundary condition $`u(y) \in L` on the real axis. Derivatives are taken within the closed upper
+half-plane.
 
-Suppose that along `L` the structure `J` maps `L` into `Lᗮ` and the one-form satisfies
-`X(x) i - J(x) X(x) 1 ∈ Lᗮ`. For the Floer equation `∂ₛu + J (∂ₜu - X_H(u)) = 0` of a constant
-compatible structure and a Hamiltonian `H` this says that `L` is isotropic and that the gradient
-of `H` is tangent to `L` along `L`, as for the zero section of a cotangent space and a function
-of the base. Then the graph `w ↦ (ε w, u w)` is a holomorphic half-disc in `ℂ × V` for Gromov's
-structure `TauCeti.Floer.graphStructure` of `J` and `X`, which does not depend on `ε`, with
-boundary on `ℝ × L`; and `ℝ × L` satisfies the same orthogonality condition. So the boundary
-mean-value inequality for holomorphic half-discs
-(`TauCeti.pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`) applies
-to the graph, whose energy is `ε²` times the area of the half-disc plus the energy of `u`.
+Suppose that along $`L` the structure $`J` maps $`L` into $`L^{\perp}` and the one-form satisfies
+$`X(x)(i) - J(x)(X(x)(1)) \in L^{\perp}`. For the Floer equation
+$`\partial_s u + J(\partial_t u - X_H(u)) = 0` of a constant compatible structure and a Hamiltonian
+$`H` this says that $`L` is isotropic and that the gradient of $`H` is tangent to $`L` along $`L`,
+as for the zero section of a cotangent space and a function of the base. Then the graph
+$`w \mapsto (\varepsilon w, u w)` is a holomorphic half-disc in $`\mathbb{C} \times V` for Gromov's
+structure {name}`TauCeti.Floer.graphStructure` of $`J` and $`X`, which does not depend on
+$`\varepsilon`, with boundary on $`\mathbb{R} \times L`; and $`\mathbb{R} \times L` satisfies the
+same orthogonality condition. So the boundary mean-value inequality for holomorphic half-discs
+({name}`TauCeti.pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`)
+applies to the graph, whose energy is $`\varepsilon^2` times the area of the half-disc plus the
+energy of $`u`.
 
 The result
-(`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_small_energy`) is a
-threshold `δ > 0`, uniform over `|ε| ≤ 1` and over solutions with image in a compact set `K`,
-such that if `π r² + ∫ ‖∂ₛu‖² < δ` over the half-disc, then
+({forward}`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_small_energy`)
+is a threshold $`\delta > 0`, uniform over $`|\varepsilon| \le 1` and over solutions with image in a
+compact set $`K`, such that if $`\pi r^2 + \int \|\partial_s u\|^2 < \delta` over the half-disc,
+then
 
-`π ρ² ‖∂ₛu(z)‖² ≤ 16 (π r² + ∫_{{0 ≤ im y} ∩ B_r(x₀)} ‖∂ₛu‖²)`
+$`\pi \rho^2 \|\partial_s u(z)\|^2 \le 16 \left(\pi r^2 + \int_{\{0 \le \operatorname{im} y\} \cap B_r(x_0)} \|\partial_s u\|^2\right)`
 
-at every point `z` of the closed upper half-plane with `B_ρ(z) ⊆ B_r(x₀)`. This is the boundary
-counterpart of
-`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy`, and
-bounds the derivative of Floer strips of small energy with Lagrangian boundary conditions up to the
-boundary. The uniformity in `ε` is what the comparison of the Floer strips of a small
-multiple `ε H` with the gradient lines of `H` needs, and the sign of `ε` changes when the strip is
-turned upside down to treat its upper edge.
+at every point $`z` of the closed upper half-plane with $`B_{\rho}(z) \subseteq B_r(x_0)`. This is
+the boundary counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Basic")}`TauCeti.Floer.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_of_small_energy`,
+and bounds the derivative of Floer strips of small energy with Lagrangian boundary conditions up to
+the boundary. The uniformity in $`\varepsilon` is what the comparison of the Floer strips of a small
+multiple $`\varepsilon H` with the gradient lines of $`H` needs, and the sign of $`\varepsilon`
+changes when the strip is turned upside down to treat its upper edge.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.3 (the mean-value inequality and its boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.3 (the mean-value inequality and its boundary
   version) and Section 8.1 (the graph construction for the inhomogeneous equation).
 -/
 
@@ -73,7 +82,8 @@ section Graph
 
 variable {J : V → V →L[ℝ] V} {X : V → ℂ →L[ℝ] V} {L : Submodule ℝ V}
 
-/-- The boundary condition `ℝ × L` of the graph of a half-disc with boundary on `L`. -/
+/-- The boundary condition $`\mathbb{R} \times L` of the graph of a half-disc with boundary on
+{lean}`L`. -/
 private noncomputable def graphBoundary (L : Submodule ℝ V) : Submodule ℝ (WithLp 2 (ℂ × V)) :=
   ((LinearMap.ker Complex.imLm).prod L).comap (WithLp.linearEquiv 2 ℝ (ℂ × V)).toLinearMap
 
@@ -91,8 +101,9 @@ private theorem isClosed_graphBoundary (hL : IsClosed (L : Set V)) :
   exact ((isClosed_eq continuous_im continuous_const).prod hL).preimage
     (WithLp.prod_continuous_ofLp 2 ℂ V)
 
-/-- Gromov's structure of autonomous data maps `ℝ × L` into its orthogonal complement at a point
-of `ℝ × L`, when `J` maps `L` into `Lᗮ` and `X i - J X 1 ∈ Lᗮ` there. -/
+/-- Gromov's structure of autonomous data maps $`\mathbb{R} \times L` into its orthogonal complement
+at a point of $`\mathbb{R} \times L`, when {lean}`J` maps {lean}`L` into {lean}`Lᗮ` and
+$`X(i) - J(X(1)) \in L^{\perp}` there. -/
 private theorem inner_graphStructure_eq_zero {p : WithLp 2 (ℂ × V)}
     (hJL : ∀ v ∈ L, ∀ w ∈ L, ⟪v, J p.snd w⟫ = 0)
     (hXL : ∀ v ∈ L, ⟪v, X p.snd I - J p.snd (X p.snd 1)⟫ = 0)
@@ -117,8 +128,9 @@ private theorem inner_graphStructure_eq_zero {p : WithLp 2 (ℂ × V)}
   simp only [mul_re, I_re, ofReal_re, I_im, ofReal_im, conj_ofReal]
   linear_combination β * h
 
-/-- Near a point of `ℝ × L` lying over `W`, Gromov's structure maps `ℝ × L` into its orthogonal
-complement, when `J` maps `L` into `Lᗮ` and `X i - J X 1 ∈ Lᗮ` along `L ∩ W`. -/
+/-- Near a point of $`\mathbb{R} \times L` lying over {lean}`W`, Gromov's structure maps
+$`\mathbb{R} \times L` into its orthogonal complement, when {lean}`J` maps {lean}`L` into {lean}`Lᗮ`
+and $`X(i) - J(X(1)) \in L^{\perp}` along $`L \cap W`. -/
 private theorem eventually_inner_graphStructure_eq_zero {W : Set V} (hW : IsOpen W)
     (hJL : ∀ x ∈ (L : Set V) ∩ W, ∀ v ∈ L, ∀ w ∈ L, ⟪v, J x w⟫ = 0)
     (hXL : ∀ x ∈ (L : Set V) ∩ W, ∀ v ∈ L, ⟪v, X x I - J x (X x 1)⟫ = 0)
@@ -131,7 +143,7 @@ private theorem eventually_inner_graphStructure_eq_zero {W : Set V} (hW : IsOpen
   exact fun a ha b hb ↦ inner_graphStructure_eq_zero
     (hJL _ ⟨(mem_graphBoundary.1 hpL).2, hpW⟩) (hXL _ ⟨(mem_graphBoundary.1 hpL).2, hpW⟩) ha hb
 
-/-- A map that is `C¹` on a half-disc is differentiable within the closed upper half-plane at the
+/-- A map that is $`C^1` on a half-disc is differentiable within the closed upper half-plane at the
 points of the half-disc. -/
 private theorem differentiableWithinAt_of_contDiffOn_inter_ball {u : ℂ → V} {x₀ : ℂ} {s : ℝ}
     (hu : ContDiffOn ℝ 1 u ({y | 0 ≤ y.im} ∩ ball x₀ s)) {y : ℂ}
@@ -140,8 +152,8 @@ private theorem differentiableWithinAt_of_contDiffOn_inter_ball {u : ℂ → V} 
   (differentiableWithinAt_inter (isOpen_ball.mem_nhds hy.2)).1
     (hu.differentiableOn one_ne_zero y hy)
 
-/-- The energy of the graph `w ↦ (ε w, u w)`, `|ε| ≤ 1`, over a half-disc of radius `r ≥ 0` is at
-most `π r²` plus the energy of `u`. -/
+/-- The energy of the graph $`w \mapsto (\varepsilon w, u w)`, $`|\varepsilon| \le 1`, over a
+half-disc of radius $`r \ge 0` is at most $`\pi r^2` plus the energy of {lean}`u`. -/
 private theorem setIntegral_norm_fderivWithin_graph_sq_le {u : ℂ → V} {x₀ : ℂ} {r s ε : ℝ}
     (hu : ContDiffOn ℝ 1 u ({y | 0 ≤ y.im} ∩ ball x₀ s)) (hr : 0 ≤ r) (hrs : r ≤ s)
     (hε : |ε| ≤ 1)
@@ -163,8 +175,9 @@ private theorem setIntegral_norm_fderivWithin_graph_sq_le {u : ℂ → V} {x₀ 
   have hε2 : ε ^ 2 ≤ 1 := by nlinarith [abs_nonneg ε, sq_abs ε]
   nlinarith [measureReal_nonneg (μ := volume) (s := {y : ℂ | 0 ≤ y.im} ∩ ball x₀ r)]
 
-/-- Gromov's structure of autonomous `C²` data on `W` is `C²` on `ℂ × W`, and it and its first two
-derivatives are bounded over `ℂ × K` for compact `K ⊆ W`. -/
+/-- Gromov's structure of autonomous $`C^2` data on {lean}`W` is $`C^2` on $`\mathbb{C} \times W`,
+and it and its first two derivatives are bounded over $`\mathbb{C} \times K` for compact
+$`K \subseteq W`. -/
 private theorem exists_bound_iteratedFDeriv_graphStructure {W K : Set V} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W) (hK : IsCompact K) (hKW : K ⊆ W) :
     ContDiffOn ℝ 2 (graphStructure (fun q : ℂ × V ↦ J q.2) (fun q ↦ X q.2))
@@ -185,14 +198,17 @@ private theorem exists_bound_iteratedFDeriv_graphStructure {W K : Set V} (hW : I
   rw [iteratedFDeriv_graphStructure_comp_snd_eq]
   exact hC i hi _ ⟨p.snd, hp, rfl⟩
 
-/-- **The boundary mean-value inequality for the graph, at fixed radii.** Let `C` bound Gromov's
-structure of `J` and `X` and its first two derivatives over `K`, and let `u` be `C³` on a half-disc
-`{0 ≤ im y} ∩ B_s(x₀)` with `r < s`, solving the Floer equation of `ε X`, `|ε| ≤ 1`, on the smaller
-half-disc `{0 ≤ im y} ∩ B_r(x₀)` with image in `K` and boundary values in `L`. If the energy
-`π r² + ∫ ‖∂ₛu‖²` over the smaller half-disc is below `π / (16 A)`, then
-`π ρ² ‖∂ₛu(z)‖² ≤ 16 (π r² + ∫ ‖∂ₛu‖²)` for every `B_ρ(z) ⊆ B_r(x₀)` with `0 ≤ im z`. The graph
-`w ↦ (ε w, u w)` is a holomorphic half-disc with boundary on `ℝ × L`, and its energy is at most
-`π r² + ∫ ‖∂ₛu‖²`. -/
+/-- *The boundary mean-value inequality for the graph, at fixed radii.* Let {lean}`C` bound Gromov's
+structure of {lean}`J` and {lean}`X` and its first two derivatives over {lean}`K`, and let {lean}`u`
+be $`C^3` on a half-disc $`\{0 \le \operatorname{im} y\} \cap B_s(x_0)` with $`r < s`, solving the
+Floer equation of $`\varepsilon X`, $`|\varepsilon| \le 1`, on the smaller half-disc
+$`\{0 \le \operatorname{im} y\} \cap B_r(x_0)` with image in {lean}`K` and boundary values in
+{lean}`L`. If the energy $`\pi r^2 + \int \|\partial_s u\|^2` over the smaller half-disc is below
+$`\pi / (16 A)`, then
+$`\pi \rho^2 \|\partial_s u(z)\|^2 \le 16 \left(\pi r^2 + \int \|\partial_s u\|^2\right)` for every
+$`B_{\rho}(z) \subseteq B_r(x_0)` with {lean}`0 ≤ im z`. The graph $`w \mapsto (\varepsilon w, u w)`
+is a holomorphic half-disc with boundary on $`\mathbb{R} \times L`, and its energy is at most
+$`\pi r^2 + \int \|\partial_s u\|^2`. -/
 private theorem pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_lt {W K : Set V} {C : ℝ}
     (hW : IsOpen W)
     (hG : ContDiffOn ℝ 2 (graphStructure (fun q : ℂ × V ↦ J q.2) (fun q ↦ X q.2))
@@ -276,16 +292,18 @@ private theorem pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_lt {W K : Set V} {C
 
 end Graph
 
-/-- **The boundary mean-value inequality for Floer half-discs.** Let `J` and `X` be `C²` on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a closed
-subspace such that, at every point `x ∈ L ∩ W`, `J(x)` maps `L` into `Lᗮ` and
-`X(x) i - J(x) X(x) 1 ∈ Lᗮ`. There is a threshold `δ > 0` with the following property, for every
-`ε` with `|ε| ≤ 1`. Let `u` be `C³` on the half-disc `{0 ≤ im y} ∩ B_r(x₀)`, for `x₀` in the closed
-upper half-plane, with `‖∂ₛu‖²` integrable there, solving
-`∂ₜu - ε X(u) i = J(u)(∂ₛu - ε X(u) 1)` with image in `K` and mapping the points of the real axis
-into `L`. If `π r² + ∫ ‖∂ₛu‖² < δ` over the half-disc, then every point `z` of the closed upper
-half-plane and every disc `B_ρ(z) ⊆ B_r(x₀)` satisfy
-`π ρ² ‖∂ₛu(z)‖² ≤ 16 (π r² + ∫_{{0 ≤ im y} ∩ B_r(x₀)} ‖∂ₛu‖²)`.
+/-- *The boundary mean-value inequality for Floer half-discs.* Let {lean}`J` and {lean}`X` be $`C^2`
+on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and
+let {lean}`L` be a closed subspace such that, at every point $`x \in L \cap W`, $`J(x)` maps
+{lean}`L` into {lean}`Lᗮ` and $`X(x)(i) - J(x)(X(x)(1)) \in L^{\perp}`. There is a threshold
+$`\delta > 0` with the following property, for every $`\varepsilon` with $`|\varepsilon| \le 1`. Let
+$`u` be $`C^3` on the half-disc $`\{0 \le \operatorname{im} y\} \cap B_r(x_0)`, for $`x_0` in the
+closed upper half-plane, with $`\|\partial_s u\|^2` integrable there, solving
+$`\partial_t u - \varepsilon X(u)(i) = J(u)(\partial_s u - \varepsilon X(u)(1))` with image in
+{lean}`K` and mapping the points of the real axis into {lean}`L`. If
+$`\pi r^2 + \int \|\partial_s u\|^2 < \delta` over the half-disc, then every point $`z` of the
+closed upper half-plane and every disc $`B_{\rho}(z) \subseteq B_r(x_0)` satisfy
+$`\pi \rho^2 \|\partial_s u(z)\|^2 \le 16 \left(\pi r^2 + \int_{\{0 \le \operatorname{im} y\} \cap B_r(x_0)} \|\partial_s u\|^2\right)`.
 Derivatives are taken within the closed upper half-plane. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_of_small_energy
     {J : V → V →L[ℝ] V} {X : V → ℂ →L[ℝ] V} {L : Submodule ℝ V} {W K : Set V}

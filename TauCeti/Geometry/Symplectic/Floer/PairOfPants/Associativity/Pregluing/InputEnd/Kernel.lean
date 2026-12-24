@@ -7,61 +7,68 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.InputEnd.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index and the kernel along the associativity family pre-glued at an input end
 
-The associativity family `K_τ = TauCeti.Floer.associativityPerturbation H Hout G G' L τ` lives on
-spheres with three input ends at the moving punctures `c_i = associativityCenter f τ i`, of scales
-`a_i = associativityScale f τ i` for the plumbing factor `f = e^{-2πL} / 4`, and an output end at
-`∞`. The input end `i` is the end `0` of the pair of pants moved by the affine map
-`A_i(w) = c_i + a_i w`, read in the chart `ψ_i = A_i ∘ φ'_0`
-(`TauCeti.Floer.movingEndChart c a (some i)`). The boundary of the one-dimensional moduli spaces of
-the family, at a fixed parameter `τ`, contains configurations of a member `u` with a Floer cylinder
-`v` broken off at an orbit `x` of the input end `i`. Gluing them starts from the map
-`w_R = preglueAffineEnd c_i a_i 0 x u v R` pre-glued at that input end
-(`TauCeti.Floer.preglueAffineEnd`). The linear input of the regular nonlinear gluing is the
-realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized Floer operator of `K_τ` along the
-pre-glued map `w_R`, on the sphere minus the centers for the weight
-`TauCeti.Floer.movingEndsWeight`: under the hypotheses of that gluing, the index and the kernel of
-`D_{w_R}` are the expected dimension and tangent space of the glued solutions near `w_R`, which
-are not constructed here. This file computes the index and the kernel of `D_{w_R}` from the
-pieces, in the namespace `TauCeti.SymplecticForm`:
+The associativity family
+$`K_{\tau} = \operatorname{associativityPerturbation}(H, \mathit{Hout}, G, G', L, \tau)` lives on
+spheres with three input ends at the moving punctures
+$`c_i = \operatorname{associativityCenter}(f, \tau, i)`, of scales
+$`a_i = \operatorname{associativityScale}(f, \tau, i)` for the plumbing factor
+$`f = e^{-2\pi L} / 4`, and an output end at $`\infty`. The input end $`i` is the end $`0` of the
+pair of pants moved by the affine map $`A_i(w) = c_i + a_i w`, read in the chart
+$`\psi_i = A_i \circ \varphi'_0` ({forward_lean}`TauCeti.Floer.movingEndChart c a (some i)`). The
+boundary of the one-dimensional moduli spaces of the family, at a fixed parameter $`\tau`, contains
+configurations of a member $`u` with a Floer cylinder $`v` broken off at an orbit $`x` of the input
+end $`i`. Gluing them starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` pre-glued at that input end
+({name}`TauCeti.Floer.preglueAffineEnd`). The linear input of the regular nonlinear gluing is the
+realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`K_{\tau}` along the
+pre-glued map $`w_R`, on the sphere minus the centers for the weight
+{name}`TauCeti.Floer.movingEndsWeight`: under the hypotheses of that gluing, the index and the
+kernel of $`D_{w_R}` are the expected dimension and tangent space of the glued solutions near
+$`w_R`, which are not constructed here. This file computes the index and the kernel of $`D_{w_R}`
+from the pieces, in the namespace {name}`TauCeti.SymplecticForm`:
 
-* **The index is additive**: if `D_u` and `D_v` are Fredholm, then so is `D_{w_R}` for every large
-  `R`, and `ind D_{w_R} = ind D_u + ind D_v`, by
-  `eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_associativity`.
-* **The dimension of the kernel is additive** for pieces with bounded right inverses and
+* *The index is additive*: if $`D_u` and $`D_v` are Fredholm, then so is $`D_{w_R}` for every large
+  $`R`, and $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`, by
+  {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_associativity)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_associativity`.
+* *The dimension of the kernel is additive* for pieces with bounded right inverses and
   finite-dimensional kernels
-  (`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associativity`).
-* **The kernel is glued from the kernels of the pieces**: pregluing `ker D_u × ker D_v` at the
-  input end and projecting to the kernel along the range of any right inverse of norm at most `C₁`
-  is a bijection onto `ker D_{w_R}`, for every large `R`, by
-  `eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_associativity`.
-* **A rigid member and an index-one cylinder**: if `D_u` is onto with zero kernel and `D_v` is onto
-  with a one-dimensional kernel, the kernel of `D_{w_R}` is the line spanned by the glued
-  translation of `v`, by
-  `exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_associativity`.
+  ({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associativity)}`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associativity`).
+* *The kernel is glued from the kernels of the pieces*: pregluing $`\ker D_u \times \ker D_v` at the
+  input end and projecting to the kernel along the range of any right inverse of norm at most $`C_1`
+  is a bijection onto $`\ker D_{w_R}`, for every large $`R`, by
+  {forward (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_associativity)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_associativity`.
+* *A rigid member and an index-one cylinder*: if $`D_u` is onto with zero kernel and $`D_v` is onto
+  with a one-dimensional kernel, the kernel of $`D_{w_R}` is the line spanned by the glued
+  translation of $`v`, by
+  {forward (full := TauCeti.SymplecticForm.exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_associativity)}`exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_associativity`.
 
 Each theorem is the matching statement at an input end of a sphere with moving input ends, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.InputEnd.Kernel`, applied to
-the configuration at `τ`: it has nonzero scales, disjoint input discs and centers in the disc
-`|w| ≤ 2 exp (2π)`
-(`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`), the
-family is `C²` off the centers (`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`), and
-beyond the height `2` of the input end `i` it reads as `H_i(t) dt`
-(`TauCeti.Floer.associativityPerturbation_add_mul_comp_mul_eq_smul_endAngularForm`). These are
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.InputEnd.Kernel`,
+applied to the configuration at $`\tau`: it has nonzero scales, disjoint input discs and centers in
+the disc $`|w| \le 2 \exp (2\pi)`
+({name}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`), the
+family is $`C^2` off the centers
+({name}`TauCeti.Floer.contDiffAt_uncurry_associativityPerturbation`), and beyond the height $`2` of
+the input end $`i` it reads as $`H_i(t) dt`
+({name}`TauCeti.Floer.associativityPerturbation_add_mul_comp_mul_eq_smul_endAngularForm`). These are
 the counterparts at the input ends of the results at the output end in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Kernel`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Kernel`.
 
 The target is a symplectic vector space.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the index and the kernel of the linearized operator along a pre-glued curve.
 -/
 
@@ -78,20 +85,22 @@ open Floer ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Fin 3 → ℝ → V → ℝ} {Hout G G' : ℝ → V → ℝ} {L : ℝ}
 
-/-- **The index along the associativity family pre-glued at an input end is additive.**
-Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period one, let `L > 4`, and
-let `K_τ` be the associativity family at the parameter `τ`, on the sphere minus the centers `c_j`,
-with the chart `ψ_i` of the input end `i`. Let `J` be `C¹` on the sphere minus the centers jointly
-with the target point and equal beyond the height `R₁` of `ψ_i` to the `C¹` family `J_i(t)`. Let
-`u` be `C¹` on the sphere minus the centers and solve the Floer equation of `K_τ` beyond the height
-`R₁` of the input end, and let `v` be a `C¹` Floer cylinder for `J_i(t)` and `H_i(t)`, of period
-one in `t`, with bounded coefficients. Suppose that `u ∘ ψ_i` converges in `C¹` at the exponential
-rate `κ > 0` to an orbit `x` of `H_i` as `s → ∞`, and `v` as `s → -∞`, and that the coefficient
-field of `D_u` is essentially bounded. If the realizations `D_u : W^{1,2}_0 → L²`, on the sphere
-minus the centers for the weight `TauCeti.Floer.movingEndsWeight`, and
-`D_v : W^{1,2}(ℝ × S¹) → L²` are Fredholm, then for every large gluing parameter `R` the
-linearized operator `D_{w_R}` of `K_τ` along `w_R = preglueAffineEnd c_i a_i 0 x u v R` is
-Fredholm, and `ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index along the associativity family pre-glued at an input end is additive.* Let the
+Hamiltonians {lean}`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly $`C^2` of period one,
+let $`L > 4`, and let $`K_{\tau}` be the associativity family at the parameter {lean}`τ`, on the
+sphere minus the centers $`c_j`, with the chart $`\psi_i` of the input end {lean}`i`. Let {lean}`J`
+be $`C^1` on the sphere minus the centers jointly with the target point and equal beyond the height
+{lean}`R₁` of $`\psi_i` to the $`C^1` family $`J_i(t)`. Let {lean}`u` be $`C^1` on the sphere minus
+the centers and solve the Floer equation of $`K_{\tau}` beyond the height {lean}`R₁` of the input
+end, and let {lean}`v` be a $`C^1` Floer cylinder for $`J_i(t)` and $`H_i(t)`, of period one in
+$`t`, with bounded coefficients. Suppose that $`u \circ \psi_i` converges in $`C^1` at the
+exponential rate $`\kappa > 0` to an orbit {lean}`x` of $`H_i` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`, and that the coefficient field of $`D_u` is essentially bounded. If the
+realizations $`D_u : W^{1,2}_0 \to L^2`, on the sphere minus the centers for the weight
+{name}`TauCeti.Floer.movingEndsWeight`, and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` are
+Fredholm, then for every large gluing parameter $`R` the linearized operator $`D_{w_R}` of
+$`K_{\tau}` along $`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem
     eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (i : Fin 3) (hH : ∀ i, Periodic (H i) 1)
@@ -212,13 +221,14 @@ theorem
     hx hxp hu (fun ζ hζ ↦ hFin ζ ((le_max_left _ _).trans hζ)) hv hvp hvF hvB hκ hux hdux hvx hdvx
     hM hDu hDv
 
-/-- **The dimension of the kernel along the associativity family pre-glued at an input end.**
-Under the hypotheses of the right-inverse theorem
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_associativity`
-suppose moreover that the kernels of `D_u` and `D_v` are finite-dimensional, as they are along
-regular pieces between nondegenerate orbits. Then for every large gluing parameter `R` the kernel
-of the linearized operator `D_{w_R}` of `K_τ` along `w_R = preglueAffineEnd c_i a_i 0 x u v R` is
-finite-dimensional, and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The dimension of the kernel along the associativity family pre-glued at an input end.* Under
+the hypotheses of the right-inverse theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Linearization")}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_associativity`
+suppose moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along
+regular pieces between nondegenerate orbits. Then for every large gluing parameter $`R` the kernel
+of the linearized operator $`D_{w_R}` of $`K_{\tau}` along
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (i : Fin 3) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -360,17 +370,19 @@ theorem eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associa
     hx hxp hu (fun ζ hζ ↦ hFin ζ ((le_max_left _ _).trans hζ)) hv hvp hvF hvB hκ hux hdux hvx hdvx
     hM hQu hQv
 
-/-- **The kernel along the associativity family pre-glued at an input end is glued from the
-kernels of the pieces.** Under the hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associativity`, for every bound
-`C₁`, every large gluing parameter `R` and every right inverse `Q` of the linearized operator
-`D_{w_R}` of `K_τ` along `w_R = preglueAffineEnd c_i a_i 0 x u v R` with `‖Q‖ ≤ C₁`, the map
-sending `(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to `p - Q (D_{w_R} p)`, where
-`p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the input end `i`
-(`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
-`TauCeti.Floer.movingEndFarTransfer` of the input end `i` of the configuration at `τ`), is a
-bijection onto `ker D_{w_R}`. Right inverses of norm bounded independently of `R` exist, by
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_associativity`
+/-- *The kernel along the associativity family pre-glued at an input end is glued from the kernels
+of the pieces.* Under the hypotheses of
+{name}`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_associativity`, for every
+bound {lean}`C₁`, every large gluing parameter $`R` and every right inverse $`Q` of the linearized
+operator $`D_{w_R}` of $`K_{\tau}` along
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` with $`\|Q\| \le C_1`, the map
+sending $`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to $`p - Q (D_{w_R} p)`, where
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))` is their pregluing at the
+input end {lean}`i` ({name}`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
+{name}`TauCeti.Floer.movingEndFarTransfer` of the input end {lean}`i` of the configuration at
+{lean}`τ`), is a bijection onto $`\ker D_{w_R}`. Right inverses of norm bounded independently of
+$`R` exist, by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Linearization")}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_associativity`
 in this namespace. -/
 theorem
     eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_associativity
@@ -529,27 +541,31 @@ theorem
     hx hxp hu (fun ζ hζ ↦ hFin ζ ((le_max_left _ _).trans hζ)) hv hvp hvF hvB hκ hux hdux hvx hdvx
     hM hQu hQv C₁
 
-/-- **The kernel along a rigid member of the associativity family glued to an index-one cylinder
-at an input end.** Let the Hamiltonians `H i`, `Hout`, `G` and `G'` be jointly `C²` of period
-one, let `L > 4`, and let `K_τ` be the associativity family at the parameter `τ`, on the sphere
-minus the centers `c_j`, with the chart `ψ_i` of the input end `i`. Let `J` be `C¹` on the sphere
-minus the centers jointly with the target point and equal beyond the height `R₁` of `ψ_i` to the
-`C¹` family `J_i(t)`. Let `u` be `C¹` on the sphere minus the centers and solve the Floer equation
-of `K_τ` beyond the height `R₁` of the input end, and let `v` be a `C³` Floer cylinder for
-`J_i(t)` and `H_i(t)`, of period one in `t`, with bounded coefficients. Suppose that `u ∘ ψ_i`
-converges in `C¹` at the exponential rate `κ > 0` to an orbit `x` of `H_i` as `s → ∞`, and `v` as
-`s → -∞`, and that the coefficient field of `D_u` is essentially bounded. Suppose that the
-realizations `D_u : W^{1,2}_0 → L²`, on the sphere minus the centers for the weight
-`TauCeti.Floer.movingEndsWeight`, and `D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses,
-that `D_u` has zero kernel and `D_v` a one-dimensional kernel, that `v` is not stationary,
-`∂s v ≠ 0` somewhere, and that the jet of `∂s v` is square integrable on the cylinder.
+/-- *The kernel along a rigid member of the associativity family glued to an index-one cylinder at
+an input end.* Let the Hamiltonians {lean}`H i`, {lean}`Hout`, {lean}`G` and {lean}`G'` be jointly
+$`C^2` of period one, let $`L > 4`, and let $`K_{\tau}` be the associativity family at the parameter
+{lean}`τ`, on the sphere minus the centers $`c_j`, with the chart $`\psi_i` of the input end
+{lean}`i`. Let {lean}`J` be $`C^1` on the sphere minus the centers jointly with the target point and
+equal beyond the height {lean}`R₁` of $`\psi_i` to the $`C^1` family $`J_i(t)`. Let {lean}`u` be
+$`C^1` on the sphere minus the centers and solve the Floer equation of $`K_{\tau}` beyond the height
+{lean}`R₁` of the input end, and let {lean}`v` be a $`C^3` Floer cylinder for $`J_i(t)` and
+$`H_i(t)`, of period one in $`t`, with bounded coefficients. Suppose that $`u \circ \psi_i`
+converges in $`C^1` at the exponential rate $`\kappa > 0` to an orbit {lean}`x` of $`H_i` as
+$`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the coefficient field of $`D_u` is
+essentially bounded. Suppose that the realizations $`D_u : W^{1,2}_0 \to L^2`, on the sphere minus
+the centers for the weight {name}`TauCeti.Floer.movingEndsWeight`, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses, that $`D_u` has zero
+kernel and $`D_v` a one-dimensional kernel, that {lean}`v` is not stationary, $`\partial s v \ne 0`
+somewhere, and that the jet of $`\partial s v` is square integrable on the cylinder.
 
-Then the class `ξ` of the jet of `∂s v` is a nonzero element of `W^{1,2}`, and for every bound
-`C₁`, every large gluing parameter `R` and every right inverse `Q` of the linearized operator
-`D_{w_R}` of `K_τ` along `w_R = preglueAffineEnd c_i a_i 0 x u v R` with `‖Q‖ ≤ C₁`, the kernel
-of `D_{w_R}` is the line spanned by the glued translation `p - Q (D_{w_R} p)`,
-`p = transfer (β_R ξ(· - 2R, ·))` the pregluing of `(0, ξ)` along the far-end transfer
-`TauCeti.Floer.movingEndFarTransfer` of the input end `i` of the configuration at `τ`. -/
+Then the class $`\xi` of the jet of $`\partial s v` is a nonzero element of $`W^{1,2}`, and for
+every bound $`C_1`, every large gluing parameter $`R` and every right inverse $`Q` of the linearized
+operator $`D_{w_R}` of $`K_{\tau}` along
+$`w_R = \operatorname{preglueAffineEnd}(c_i, a_i, 0, x, u, v, R)` with $`\|Q\| \le C_1`, the kernel
+of $`D_{w_R}` is the line spanned by the glued translation $`p - Q (D_{w_R} p)`,
+$`p = \operatorname{transfer}(\beta_R \xi(\cdot - 2R, \cdot))` the pregluing of $`(0, \xi)` along
+the far-end transfer {name}`TauCeti.Floer.movingEndFarTransfer` of the input end {lean}`i` of the
+configuration at {lean}`τ`. -/
 theorem exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_associativity
     (ω : SymplecticForm V) (hL : 4 < L) (τ : ℝ) (i : Fin 3) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

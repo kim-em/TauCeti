@@ -9,66 +9,73 @@ public import TauCeti.Geometry.Symplectic.Floer.Cap.Asymptotic.PairOfPants
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Sphere.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Reparametrization
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of caps glued along the seamed four-holed sphere of a plumbed map
 
-Composing two pair-of-pants products plumbs the output end of an inserted pair of pants `S'` into
-an input end `q ∈ {0, 1}` of a receiving pair of pants `S` along a neck of length `L`, through the
-plumbing map `ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`; the result is the
-four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`. For a map `u` of `Σ_L` whose loops converge along
-its four ends, `TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Sphere.Basic` cuts `u` along the
-middle circle `s_q = L/2` of the neck into a receiving half and an inserted half, two maps of the
-pair of pants, and glues caps of the three input loops along the resulting seamed four-holed sphere.
-This file computes the area of the glued cap class for a closed `C¹` two-form `σ`: for cap classes
-`q₁`, `q₂`, `q₃` of the input loops it is `area q₁ + area q₂ + area q₃` plus the sum of the
-integrals of `σ` over `u` on the following pieces, which together make up `Σ_L`: the two input
-ends and the core of `S'`, read through `ψ`, the neck, read in the end chart of `q` on
-`[0, L] × [0, 1]`, and the other input end, the core and, with the orientation of its reading
-reversed, the output end of `S`
-(`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft` for `q = 0`, the composition
-`(x₁ x₂) x₃`, and `TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomRight` for `q = 1`,
-the composition `x₁ (x₂ x₃)`). For a smooth two-form, this sum is identified with the integral
-`∫_{Σ_L} u^* σ` over the whole plumbed sphere in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Area`. This is the area term of the
-energy identity of a plumbed four-punctured sphere, the member of the associativity family near
-either end, at cap classes of its four asymptotic orbits; as for one pair of pants
-(`TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom`), it relates the class of `u`
-relative to these cap classes to its energy.
+Composing two pair-of-pants products plumbs the output end of an inserted pair of pants $`S'` into
+an input end $`q \in \{0, 1\}` of a receiving pair of pants $`S` along a neck of length $`L`,
+through the plumbing map {forward_lean}`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`;
+the result is the four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`. For a
+map $`u` of $`\Sigma_L` whose loops converge along its four ends,
+{module}`TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Sphere.Basic` cuts $`u` along the middle
+circle $`s_q = L/2` of the neck into a receiving half and an inserted half, two maps of the pair of
+pants, and glues caps of the three input loops along the resulting seamed four-holed sphere. This
+file computes the area of the glued cap class for a closed $`C^1` two-form $`\sigma`: for cap
+classes $`q_1`, $`q_2`, $`q_3` of the input loops it is
+$`\operatorname{area}(q_1) + \operatorname{area}(q_2) + \operatorname{area}(q_3)` plus the sum of
+the integrals of $`\sigma` over $`u` on the following pieces, which together make up $`\Sigma_L`:
+the two input ends and the core of $`S'`, read through $`\psi`, the neck, read in the end chart of
+$`q` on $`[0, L] \times [0, 1]`, and the other input end, the core and, with the orientation of its
+reading reversed, the output end of $`S`
+({forward}`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft` for $`q = 0`, the
+composition $`(x_1 x_2) x_3`, and
+{forward}`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomRight` for $`q = 1`, the
+composition $`x_1 (x_2 x_3)`). For a smooth two-form, this sum is identified with the integral
+$`\int_{\Sigma_L} u^* \sigma` over the whole plumbed sphere in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Area`. This is the area
+term of the energy identity of a plumbed four-punctured sphere, the member of the associativity
+family near either end, at cap classes of its four asymptotic orbits; as for one pair of pants
+({name}`TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom`), it relates the class of
+$`u` relative to these cap classes to its energy.
 
-* **The halves along the neck.** The receiving half is `u` composed with a radial clamp about the
-  center `c_q` of the end `q`. A radial clamp keeps the angle of the end, so read in the end chart
-  of `q` it reparametrizes the height alone
-  (`TauCeti.Floer.plumbedReceivingMap_endChart_self`): by the clamp height
-  `TauCeti.ThricePuncturedSphere.Puncture.clampHeight`, a smooth function equal to the identity up
-  to `L/2 - 1` and to `L/2` from `L/2` on. By the change
-  of variables in the height (`TauCeti.rectangleIntegral_comp_prodMap_of_contMDiffOn`), the end
-  `q` of the receiving half has the area of `u` on the half `[0, L/2] × [0, 1]` of the neck
-  (`TauCeti.Floer.integrableOn_and_setIntegral_comp_endChart_plumbedReceivingMap`). The plumbing
-  map carries the height `s` of the output end of `S'` to the height `s + L` of the end `q`, so the
-  output end of the inserted half, read with its height reversed
-  (`TauCeti.Floer.plumbedInsertedMap_endChart_inf`), has minus the area of `u` on the other half
-  `[L/2, L] × [0, 1]`
-  (`TauCeti.Floer.integrableOn_and_setIntegral_comp_endChart_inf_plumbedInsertedMap`).
-* **The halves away from the neck.** The clamps move only points near the middle circle, so the
-  other ends and the cores of the halves are those of `u` and of `u ∘ ψ`.
-* **The glued cap.** Gluing caps along the seamed four-holed sphere of `u` is gluing them along the
+* *The halves along the neck.* The receiving half is $`u` composed with a radial clamp about the
+  center $`c_q` of the end $`q`. A radial clamp keeps the angle of the end, so read in the end chart
+  of $`q` it reparametrizes the height alone
+  ({name}`TauCeti.Floer.plumbedReceivingMap_endChart_self`): by the clamp height
+  {name}`TauCeti.ThricePuncturedSphere.Puncture.clampHeight`, a smooth function equal to the
+  identity up to $`L/2 - 1` and to $`L/2` from $`L/2` on. By the change of variables in the height
+  ({name}`TauCeti.rectangleIntegral_comp_prodMap_of_contMDiffOn`), the end $`q` of the receiving
+  half has the area of $`u` on the half $`[0, L/2] \times [0, 1]` of the neck
+  ({forward}`TauCeti.Floer.integrableOn_and_setIntegral_comp_endChart_plumbedReceivingMap`). The
+  plumbing map carries the height $`s` of the output end of $`S'` to the height $`s + L` of the end
+  $`q`, so the output end of the inserted half, read with its height reversed
+  ({name}`TauCeti.Floer.plumbedInsertedMap_endChart_inf`), has minus the area of $`u` on the other
+  half $`[L/2, L] \times [0, 1]`
+  ({forward}`TauCeti.Floer.integrableOn_and_setIntegral_comp_endChart_inf_plumbedInsertedMap`).
+* *The halves away from the neck.* The clamps move only points near the middle circle, so the
+  other ends and the cores of the halves are those of $`u` and of $`u \circ \psi`.
+* *The glued cap.* Gluing caps along the seamed four-holed sphere of $`u` is gluing them along the
   inserted half into a cap class of the neck loop and gluing that along the receiving half
-  (`TauCeti.Floer.SphericalCapClass.glue₃_plumbedSphereHomLeft`), and the area of each gluing is
-  `TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom`. The two halves of the neck add
-  up to the neck (`TauCeti.Floer.rectangleIntegral_neck_add`).
+  ({name}`TauCeti.Floer.SphericalCapClass.glue₃_plumbedSphereHomLeft`), and the area of each gluing
+  is {name}`TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom`. The two halves of the
+  neck add up to the neck ({forward}`TauCeti.Floer.rectangleIntegral_neck_add`).
 
-The hypotheses are those of `TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom` for
-the four ends of `u`, a chart containing the loop of `u` along the middle circle of the neck, which
-is the limit loop of the neck ends of both halves, smooth based caps of that loop and of the loops
-of the halves at height `0`, and `ω` the integral of `σ` over spheres at every base point.
+The hypotheses are those of {name}`TauCeti.Floer.SphericalCapClass.area_pantsGlue_pairOfPantsHom`
+for the four ends of $`u`, a chart containing the loop of $`u` along the middle circle of the neck,
+which is the limit loop of the neck ends of both halves, smooth based caps of that loop and of the
+loops of the halves at height $`0`, and $`\omega` the integral of $`\sigma` over spheres at every
+base point.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes and energies of pairs of pants relative to caps of their asymptotic orbits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product and the energy estimates
   over the four-punctured spheres between its two compositions.
 -/
@@ -98,8 +105,8 @@ variable {q : Puncture} {L : ℝ} {u : ℝ × ℝ → M}
 include hu
 
 omit [IsManifold I 1 M] in
-/-- A map `C¹` on the plumbed sphere `Σ_L`, read in the end chart of `q`, is `C¹` on the
-preimage of `Σ_L`. -/
+/-- A map $`C^1` on the plumbed sphere $`\Sigma_L`, read in the end chart of {lean}`q`, is $`C^1` on
+the preimage of $`\Sigma_L`. -/
 theorem contMDiffOn_comp_endChart :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 (u ∘ endChart q)
       (endChart q ⁻¹' {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
@@ -107,12 +114,12 @@ theorem contMDiffOn_comp_endChart :
         Complex.equivRealProdCLM.symm z ≠ q.plumbingMap L 1}) :=
   hu.comp (contDiff_endChart q 1).contMDiff.contMDiffOn fun _ hz ↦ hz
 
-/-- **The area of the receiving half along the neck.** For a map `u` which is `C¹` on the plumbed
-sphere `Σ_L`, the pullback of a continuous two-form `φ` by the end `q` of the receiving half, read
-in the end chart over the half-cylinder `[0, ∞) × [0, 1]`, is integrable, and its integral is the
-integral of `φ` over `u` read in the end chart on the half `[0, L/2] × [0, 1]` of the neck: the
-clamp reparametrizes the heights in `[0, L/2]` and sends the heights beyond `L/2` to `L/2`, where
-the half is constant in the height. -/
+/-- *The area of the receiving half along the neck.* For a map {lean}`u` which is $`C^1` on the
+plumbed sphere $`\Sigma_L`, the pullback of a continuous two-form {lean}`φ` by the end {lean}`q` of
+the receiving half, read in the end chart over the half-cylinder $`[0, \infty) \times [0, 1]`, is
+integrable, and its integral is the integral of {lean}`φ` over {lean}`u` read in the end chart on
+the half $`[0, L/2] \times [0, 1]` of the neck: the clamp reparametrizes the heights in $`[0, L/2]`
+and sends the heights beyond $`L/2` to $`L/2`, where the half is constant in the height. -/
 theorem integrableOn_and_setIntegral_comp_endChart_plumbedReceivingMap (hφ : IsSmoothForm I 0 φ)
     (hq : q ≠ inf) (hL : 2 < L) :
     IntegrableOn (fun z ↦ φ (plumbedReceivingMap q L u (endChart q z))
@@ -156,14 +163,15 @@ theorem integrableOn_and_setIntegral_comp_endChart_plumbedReceivingMap (hφ : Is
     at key
   exact key
 
-/-- **The area of the inserted half along the neck.** For a map `u` which is `C¹` on the plumbed
-sphere `Σ_L`, the pullback of a continuous two-form `φ` by the output end of the inserted half,
-read with its height `s ≥ 0` growing towards the puncture as `(s, t) ↦ φ_∞(-s, t)` over the
-half-cylinder `[0, ∞) × [0, 1]`, is integrable, and its integral is minus the integral of `φ` over
-`u` read in the end chart of `q` on the half `[L/2, L] × [0, 1]` of the neck: the plumbing map
-sends the height `s` of that reading to the height `L - s` of the end `q`, which the clamp
-reparametrizes on `[L/2, L]` and sends to `L/2` below `L/2`. The sign is that of the reading, which
-reverses the orientation. -/
+/-- *The area of the inserted half along the neck.* For a map {lean}`u` which is $`C^1` on the
+plumbed sphere $`\Sigma_L`, the pullback of a continuous two-form {lean}`φ` by the output end of the
+inserted half, read with its height $`s \ge 0` growing towards the puncture as
+$`(s, t) \mapsto \varphi_{\infty}(-s, t)` over the half-cylinder $`[0, \infty) \times [0, 1]`, is
+integrable, and its integral is minus the integral of {lean}`φ` over {lean}`u` read in the end chart
+of {lean}`q` on the half $`[L/2, L] \times [0, 1]` of the neck: the plumbing map sends the height
+$`s` of that reading to the height $`L - s` of the end {lean}`q`, which the clamp reparametrizes on
+$`[L/2, L]` and sends to $`L/2` below $`L/2`. The sign is that of the reading, which reverses the
+orientation. -/
 theorem integrableOn_and_setIntegral_comp_endChart_inf_plumbedInsertedMap
     (hφ : IsSmoothForm I 0 φ) (hq : q ≠ inf) (hL : 4 < L) :
     IntegrableOn (fun z ↦ φ (plumbedInsertedMap q L u (endChart inf (-z.1, z.2)))
@@ -219,9 +227,10 @@ theorem integrableOn_and_setIntegral_comp_endChart_inf_plumbedInsertedMap
   rw [rectangleIntegral_def]
   exact key
 
-/-- For a map `u` which is `C¹` on the plumbed sphere `Σ_L`, the integrals of a continuous
-two-form `φ` over `u` read in the end chart of `q` on the two halves `[0, L/2] × [0, 1]` and
-`[L/2, L] × [0, 1]` of the neck add up to its integral over the neck `[0, L] × [0, 1]`. -/
+/-- For a map {lean}`u` which is $`C^1` on the plumbed sphere $`\Sigma_L`, the integrals of a
+continuous two-form {lean}`φ` over {lean}`u` read in the end chart of {lean}`q` on the two halves
+$`[0, L/2] \times [0, 1]` and $`[L/2, L] \times [0, 1]` of the neck add up to its integral over the
+neck $`[0, L] \times [0, 1]`. -/
 theorem rectangleIntegral_neck_add (hφ : IsSmoothForm I 0 φ) (hq : q ≠ inf) (hL : 4 < L) :
     rectangleIntegral φ (u ∘ endChart q) (0, 0) (L / 2, 1) +
         rectangleIntegral φ (u ∘ endChart q) (L / 2, 0) (L, 1) =
@@ -243,7 +252,7 @@ section Away
 
 variable {M : Type*} {q : Puncture} {L : ℝ} {u : ℝ × ℝ → M}
 
-/-- Near the core `S₀` of the receiving pair of pants the receiving half is `u`. -/
+/-- Near the core $`S_0` of the receiving pair of pants the receiving half is {lean}`u`. -/
 private theorem eqOn_plumbedReceivingMap (hq : q ≠ inf) (hL : 4 < L) :
     ∃ O : Set (ℝ × ℝ), IsOpen O ∧ Complex.equivRealProdCLM.symm ⁻¹' truncation 0 ⊆ O ∧
       EqOn (plumbedReceivingMap q L u) u O := by
@@ -257,7 +266,7 @@ private theorem eqOn_plumbedReceivingMap (hq : q ≠ inf) (hL : 4 < L) :
   rw [mem_ofPred_eq, ← q.cylindricalEndLift_endCoord hc, norm_cylindricalEndLift_sub_endCenter]
   exact (q.endRadius_lt_endRadius_iff).2 (by linarith)
 
-/-- Near the core `S₀` of the inserted pair of pants the inserted half is `u ∘ ψ`. -/
+/-- Near the core $`S_0` of the inserted pair of pants the inserted half is $`u \circ \psi`. -/
 private theorem eqOn_plumbedInsertedMap (hq : q ≠ inf) (hL : 4 < L) :
     ∃ O : Set (ℝ × ℝ), IsOpen O ∧ Complex.equivRealProdCLM.symm ⁻¹' truncation 0 ⊆ O ∧
       EqOn (plumbedInsertedMap q L u) (u ∘ realChart (q.plumbingMap L)) O := by
@@ -315,12 +324,12 @@ variable {E H M V Vn : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolo
   [NormedAddCommGroup Vn] [NormedSpace ℝ Vn] {σ : RoughForm I M ℝ 2} {q : Puncture} {L : ℝ}
   {u : ℝ × ℝ → M}
 
-/-- **The receiving half along the neck, the output end and the core.** For a smooth map `u` of
-`Σ_L`, along the end `q` the receiving half converges in `C¹` to the neck loop, through a chart
-containing it, and its area there is that of `u` on the half `[0, L/2] × [0, 1]` of the neck. Along
-the output end it converges in `C¹` and is integrable as `u` is, with the same area, and its area
-over the core `S₀` is that of `u`. These are the facts about the receiving half shared by the two
-plumbed spheres. -/
+/-- *The receiving half along the neck, the output end and the core.* For a smooth map {lean}`u` of
+$`\Sigma_L`, along the end {lean}`q` the receiving half converges in $`C^1` to the neck loop,
+through a chart containing it, and its area there is that of {lean}`u` on the half
+$`[0, L/2] \times [0, 1]` of the neck. Along the output end it converges in $`C^1` and is integrable
+as {lean}`u` is, with the same area, and its area over the core $`S_0` is that of {lean}`u`. These
+are the facts about the receiving half shared by the two plumbed spheres. -/
 private theorem plumbedReceivingMap_neck_output_core (hσ : IsSmoothForm I 0 σ) (hq : q ≠ inf)
     (hL : 4 < L) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u
       {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧ Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -419,12 +428,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [NormedAddCommGroup Vn] [NormedSpace ℝ Vn] [FiniteDimensional ℝ Vn]
   {y₁ y₂ y₃ y : M} {γ₁ : Path y₁ y₁} {γ₂ : Path y₂ y₂} {γ₃ : Path y₃ y₃} {γ : Path y y}
 
-/-- **The area of the cap class of the neck loop glued along the inserted half.** Gluing cap classes
-`q₁`, `q₂` of the limits `γ₁`, `γ₂` of the loops of `u ∘ ψ` along the inputs of the inserted pair of
-pants along the seamed pair of pants of the inserted half gives a cap class of the neck loop of
-area `area q₁ + area q₂ + ∫_{end 0'} (u ∘ ψ)^* σ + ∫_{end 1'} (u ∘ ψ)^* σ + ∫_{S₀'} (u ∘ ψ)^* σ`
-plus the integral of `σ` over `u` read in the end chart of `q` on the outer half `[L/2, L] × [0, 1]`
-of the neck. -/
+/-- *The area of the cap class of the neck loop glued along the inserted half.* Gluing cap classes
+{lean}`q₁`, {lean}`q₂` of the limits {lean}`γ₁`, {lean}`γ₂` of the loops of $`u \circ \psi` along
+the inputs of the inserted pair of pants along the seamed pair of pants of the inserted half gives a
+cap class of the neck loop of area
+$`\operatorname{area}(q_1) + \operatorname{area}(q_2) + \int_{\operatorname{end} 0'} (u \circ \psi)^* \sigma + \int_{\operatorname{end} 1'} (u \circ \psi)^* \sigma + \int_{S_0'} (u \circ \psi)^* \sigma`
+plus the integral of {lean}`σ` over {lean}`u` read in the end chart of {lean}`q` on the outer half
+$`[L/2, L] \times [0, 1]` of the neck. -/
 private theorem area_pantsGlue_plumbedInsertedHom {q : Puncture} (hq : q ≠ inf) (hL : 4 < L)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u
       {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧ Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -529,26 +539,27 @@ private theorem area_pantsGlue_plumbedInsertedHom {q : Puncture} (hq : q ≠ inf
   simp only [Function.comp_apply]
   ring
 
-/-- **The area of the cap class glued along the seamed four-holed sphere of a map of the sphere
-plumbed at the input `0`.** Let `u` be a smooth map of the plumbed sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`,
-`ψ` plumbing the output of an inserted pair of pants into the input `0` of a receiving one along a
-neck of length `L > 4`, into a compact manifold, whose loops along the inputs `0` and `1` of the
-inserted pair of pants (read through `ψ`) converge to `γ₁` and `γ₂`, and along the input `1` and
-the output of the receiving pair of pants to `γ₃` and `γ`, each in `C¹` through a chart. Let `σ` be
-a closed `C¹` two-form whose pullbacks by these four ends are integrable over the half-cylinders
-`[0, ∞) × [0, 1]`, and `ω` the homomorphism of its integrals over spheres. Suppose that the loop of
-`u` along the middle circle of the neck lies in the source of a chart. Glue cap classes `q₁`,
-`q₂`, `q₃` of `γ₁`, `γ₂`, `γ₃` along the seamed four-holed sphere of `u`
-(`TauCeti.Floer.plumbedSphereHomLeft`) into a cap class of `γ`. Its area is
+/-- *The area of the cap class glued along the seamed four-holed sphere of a map of the sphere
+plumbed at the input $`0`.* Let {lean}`u` be a smooth map of the plumbed sphere
+$`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, $`\psi` plumbing the output of an inserted
+pair of pants into the input $`0` of a receiving one along a neck of length $`L > 4`, into a compact
+manifold, whose loops along the inputs $`0` and $`1` of the inserted pair of pants (read through
+$`\psi`) converge to {lean}`γ₁` and {lean}`γ₂`, and along the input $`1` and the output of the
+receiving pair of pants to {lean}`γ₃` and {lean}`γ`, each in $`C^1` through a chart. Let {lean}`σ`
+be a closed $`C^1` two-form whose pullbacks by these four ends are integrable over the
+half-cylinders $`[0, \infty) \times [0, 1]`, and {lean}`ω` the homomorphism of its integrals over
+spheres. Suppose that the loop of {lean}`u` along the middle circle of the neck lies in the source
+of a chart. Glue cap classes {lean}`q₁`, {lean}`q₂`, {lean}`q₃` of {lean}`γ₁`, {lean}`γ₂`,
+{lean}`γ₃` along the seamed four-holed sphere of {lean}`u`
+({name}`TauCeti.Floer.plumbedSphereHomLeft`) into a cap class of {lean}`γ`. Its area is
 
-`area q₁ + area q₂ + area q₃ + ∫_{end 0'} (u ∘ ψ)^* σ + ∫_{end 1'} (u ∘ ψ)^* σ + ∫_{S₀'} (u ∘ ψ)^* σ
-  + ∫_{neck} u^* σ + ∫_{end 1} u^* σ + ∫_{S₀} u^* σ - ∫_{end ∞} u^* σ`,
+$`\operatorname{area}(q_1) + \operatorname{area}(q_2) + \operatorname{area}(q_3) + \int_{\operatorname{end} 0'} (u \circ \psi)^* \sigma + \int_{\operatorname{end} 1'} (u \circ \psi)^* \sigma + \int_{S_0'} (u \circ \psi)^* \sigma + \int_{\operatorname{neck}} u^* \sigma + \int_{\operatorname{end} 1} u^* \sigma + \int_{S_0} u^* \sigma - \int_{\operatorname{end} \infty} u^* \sigma`,
 
-where `S₀'` and `S₀` are the cores `TauCeti.ThricePuncturedSphere.truncation 0` of the inserted and
-the receiving pair of pants, the ends are read in their end charts, the output end with the height
-`s ≥ 0` growing towards the puncture, and the neck is read in the end chart of `0` on
-`[0, L] × [0, 1]`. These are the integrals of `u^* σ` over the pieces of `Σ_L`, the last with the
-orientation of its reading reversed. -/
+where $`S_0'` and $`S_0` are the cores {lean}`TauCeti.ThricePuncturedSphere.truncation 0` of the
+inserted and the receiving pair of pants, the ends are read in their end charts, the output end with
+the height $`s \ge 0` growing towards the puncture, and the neck is read in the end chart of $`0` on
+$`[0, L] \times [0, 1]`. These are the integrals of $`u^* \sigma` over the pieces of $`\Sigma_L`,
+the last with the orientation of its reading reversed. -/
 theorem area_glue₃_plumbedSphereHomLeft (hL : 4 < L)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u
       {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧ Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -697,20 +708,19 @@ theorem area_glue₃_plumbedSphereHomLeft (hL : 4 < L)
   rw [hE₁.2, hout, hneckArea, hcore, ← rectangleIntegral_neck_add hu₁ hσ₀ (by decide) hL]
   ring
 
-/-- **The area of the cap class glued along the seamed four-holed sphere of a map of the sphere
-plumbed at the input `1`.** This is
-`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft` for the composition
-`x₁ (x₂ x₃)`: `ψ` plumbs the output of the inserted pair of pants into the input `1` of the
-receiving one, the loops of `u` along the input `0` and the output of the receiving pair
-of pants converge to `γ₁` and `γ`, and those of `u ∘ ψ` along the inputs `0` and `1` of the
-inserted pair of pants to `γ₂` and `γ₃`. Gluing cap classes `q₁`, `q₂`, `q₃` of `γ₁`, `γ₂`, `γ₃`
-along the seamed four-holed sphere of `u` (`TauCeti.Floer.plumbedSphereHomRight`) gives a cap class
-of `γ` of area
+/-- *The area of the cap class glued along the seamed four-holed sphere of a map of the sphere
+plumbed at the input $`1`.* This is
+{name}`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft` for the composition
+$`x_1 (x_2 x_3)`: $`\psi` plumbs the output of the inserted pair of pants into the input $`1` of the
+receiving one, the loops of {lean}`u` along the input $`0` and the output of the receiving pair of
+pants converge to {lean}`γ₁` and {lean}`γ`, and those of $`u \circ \psi` along the inputs $`0` and
+$`1` of the inserted pair of pants to {lean}`γ₂` and {lean}`γ₃`. Gluing cap classes {lean}`q₁`,
+{lean}`q₂`, {lean}`q₃` of {lean}`γ₁`, {lean}`γ₂`, {lean}`γ₃` along the seamed four-holed sphere of
+{lean}`u` ({name}`TauCeti.Floer.plumbedSphereHomRight`) gives a cap class of {lean}`γ` of area
 
-`area q₁ + area q₂ + area q₃ + ∫_{end 0} u^* σ + ∫_{end 0'} (u ∘ ψ)^* σ + ∫_{end 1'} (u ∘ ψ)^* σ
-  + ∫_{S₀'} (u ∘ ψ)^* σ + ∫_{neck} u^* σ + ∫_{S₀} u^* σ - ∫_{end ∞} u^* σ`,
+$`\operatorname{area}(q_1) + \operatorname{area}(q_2) + \operatorname{area}(q_3) + \int_{\operatorname{end} 0} u^* \sigma + \int_{\operatorname{end} 0'} (u \circ \psi)^* \sigma + \int_{\operatorname{end} 1'} (u \circ \psi)^* \sigma + \int_{S_0'} (u \circ \psi)^* \sigma + \int_{\operatorname{neck}} u^* \sigma + \int_{S_0} u^* \sigma - \int_{\operatorname{end} \infty} u^* \sigma`,
 
-with the neck read in the end chart of `1` on `[0, L] × [0, 1]`. -/
+with the neck read in the end chart of $`1` on $`[0, L] \times [0, 1]`. -/
 theorem area_glue₃_plumbedSphereHomRight (hL : 4 < L)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u
       {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧ Complex.equivRealProdCLM.symm z ≠ 1) ∧

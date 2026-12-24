@@ -11,72 +11,80 @@ import TauCeti.Algebra.Order.ToIntervalMod
 import TauCeti.Geometry.Symplectic.Floer.Stationary
 import TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.FirstVariation
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The levels of the action along a Floer cylinder
 
-Let `ω` be a nondegenerate weakly exact two-form on a Hausdorff boundaryless manifold `M` modelled
-on a finite-dimensional space, `H` a `C¹` time-dependent Hamiltonian and `u : ℝ × ℝ → M` a `C²`
-Floer cylinder, `1`-periodic in `t`, solving `∂_s u + J_t (∂_t u - X_{H_t}(u)) = 0` with the
-convention `ι_{X_H} ω = dH`, for an `s`-independent family `J_t` of almost complex structures
-tamed by `ω`, one loop of which has a cap. The action `A_H(u(s, ·))` of its loops
-(`TauCeti.contractibleLoopAction`) is antitone in `s`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.antitone_contractibleLoopAction`), since its drop over
-`[a, b]` is the energy of `u` over `[a, b] × [0, 1]`. This file shows that it is strictly
-antitone unless `u` is stationary, and that it then runs through every value strictly between
-its limits at the two ends exactly once.
+Let $`\omega` be a nondegenerate weakly exact two-form on a Hausdorff boundaryless manifold $`M`
+modelled on a finite-dimensional space, $`H` a $`C^1` time-dependent Hamiltonian and
+$`u : \mathbb{R} \times \mathbb{R} \to M` a $`C^2` Floer cylinder, $`1`-periodic in $`t`, solving
+$`\partial_s u + J_t (\partial_t u - X_{H_t}(u)) = 0` with the convention
+$`\iota_{X_H} \omega = dH`, for an $`s`-independent family $`J_t` of almost complex structures tamed
+by $`\omega`, one loop of which has a cap. The action $`A_H(u(s, \cdot))` of its loops
+({name}`TauCeti.contractibleLoopAction`) is antitone in $`s`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.antitone_contractibleLoopAction`), since its drop over
+$`[a, b]` is the energy of $`u` over $`[a, b] \times [0, 1]`. This file shows that it is strictly
+antitone unless $`u` is stationary, and that it then runs through every value strictly between its
+limits at the two ends exactly once.
 
-* **Continuity.** The action is differentiable, hence continuous, in `s` along any `C²` cylinder
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.differentiable_contractibleLoopAction`). This needs
+* *Continuity.* The action is differentiable, hence continuous, in $`s` along any $`C^2` cylinder
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.differentiable_contractibleLoopAction`). This needs
   neither the Floer equation nor the almost complex structures.
-* **Strictness.** If the action takes the same value at `a < b`, the energy of `u` over
-  `[a, b] × [0, 1]` vanishes, so `∂_s u = 0` there
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_contractibleLoopAction_eq`) and
-  `u (s + c, t) = u (s, t)` on an open rectangle for every `0 < c < b - a`. The translate of `u`
-  by `c` solves the same Floer equation, as the data do not depend on `s`, so by unique
-  continuation it agrees with `u` everywhere
-  (`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`). A map
-  invariant under every small translation in `s` does not depend on `s`
-  (`Function.apply_eq_of_forall_periodic_Ioo`), so `u` is stationary
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`). So the
-  action is strictly antitone exactly when `u` is not stationary
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.strictAnti_contractibleLoopAction_iff`). Unique
-  continuation is where the regularity of `J` and of the Hamiltonian vector fields, read in the
-  charts of `M`, enters.
-* **Levels.** If the action of a nonstationary Floer cylinder tends to `L₀` as `s → -∞` and to
-  `L₁` as `s → ∞`, as it does for finite energy
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atBot_and_atTop`),
-  then its values are exactly the open interval `(L₁, L₀)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.range_contractibleLoopAction`), and each of them is the
-  action of exactly one loop of `u`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.existsUnique_contractibleLoopAction_eq`).
+* *Strictness.* If the action takes the same value at $`a < b`, the energy of $`u` over
+  $`[a, b] \times [0, 1]` vanishes, so $`\partial_s u = 0` there
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_contractibleLoopAction_eq`) and
+  $`u(s + c, t) = u(s, t)` on an open rectangle for every $`0 < c < b - a`. The translate of $`u` by
+  $`c` solves the same Floer equation, as the data do not depend on $`s`, so by unique continuation
+  it agrees with $`u` everywhere
+  ({name}`TauCeti.SmoothTwoForm.periodic_of_isComplexLinearMap_perturbedMFDeriv_of_eqOn`). A map
+  invariant under every small translation in $`s` does not depend on $`s`
+  ({name}`Function.apply_eq_of_forall_periodic_Ioo`), so $`u` is stationary
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`).
+  So the action is strictly antitone exactly when $`u` is not stationary
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.strictAnti_contractibleLoopAction_iff`). Unique
+  continuation is where the regularity of $`J` and of the Hamiltonian vector fields, read in the
+  charts of $`M`, enters.
+* *Levels.* If the action of a nonstationary Floer cylinder tends to $`L_0` as $`s \to -\infty` and
+  to $`L_1` as $`s \to \infty`, as it does for finite energy
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_contractibleLoopAction_atBot_and_atTop`),
+  then its values are exactly the open interval $`(L_1, L_0)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.range_contractibleLoopAction`), and each of them
+  is the action of exactly one loop of $`u`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.existsUnique_contractibleLoopAction_eq`).
 
-So a nonstationary Floer cylinder from `x₀` to `x₁` can be parametrized by the action instead of
-`s`: the loop of `u` at action `A_H(x₀) - ℓ`, for `ℓ ∈ (0, A_H(x₀) - A_H(x₁))`, is well defined.
-This is the parametrization of Barraud and Cornea under which a Floer trajectory becomes a Moore
-path in the free loop space of length `A_H(x₀) - A_H(x₁)`, independent of the translations
-`(s, t) ↦ (s + c, t)`, which only shift `s`.
+So a nonstationary Floer cylinder from $`x_0` to $`x_1` can be parametrized by the action instead of
+$`s`: the loop of $`u` at action $`A_H(x_0) - \mathcal{l}`, for
+$`\mathcal{l} \in (0, A_H(x_0) - A_H(x_1))`, is well defined. This is the parametrization of Barraud
+and Cornea under which a Floer trajectory becomes a Moore path in the free loop space of length
+$`A_H(x_0) - A_H(x_1)`, independent of the translations $`(s, t) \mapsto (s + c, t)`, which only
+shift $`s`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.apply_eq_of_contractibleLoopAction_eq`: a Floer cylinder does not depend on `s`
-  over an interval at whose ends the action takes the same value.
-* `IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`: a Floer cylinder along which the
-  action takes the same value twice is stationary.
-* `IsNondegenerate.strictAnti_contractibleLoopAction_iff`: the action is strictly antitone along a
-  Floer cylinder exactly when the cylinder is not stationary.
-* `IsNondegenerate.range_contractibleLoopAction`: along a nonstationary Floer cylinder the action
-  takes exactly the values strictly between its limits at the two ends.
-* `IsNondegenerate.existsUnique_contractibleLoopAction_eq`: each of these values is the action of
-  exactly one loop.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_contractibleLoopAction_eq)}`IsNondegenerate.apply_eq_of_contractibleLoopAction_eq`:
+  a Floer cylinder does not depend on $`s` over an interval at whose ends the action takes the same
+  value.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq)}`IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`:
+  a Floer cylinder along which the action takes the same value twice is stationary.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.strictAnti_contractibleLoopAction_iff)}`IsNondegenerate.strictAnti_contractibleLoopAction_iff`:
+  the action is strictly antitone along a Floer cylinder exactly when the cylinder is not
+  stationary.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.range_contractibleLoopAction)}`IsNondegenerate.range_contractibleLoopAction`:
+  along a nonstationary Floer cylinder the action takes exactly the values strictly between its
+  limits at the two ends.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.existsUnique_contractibleLoopAction_eq)}`IsNondegenerate.existsUnique_contractibleLoopAction_eq`:
+  each of these values is the action of exactly one loop.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), §1.4 (the action decreases along Floer cylinders).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722 (Floer trajectories as paths parametrized by the action).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.3 (the evaluation maps of the Floer
@@ -98,13 +106,14 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   {H : ℝ → M → ℝ} {u : ℝ × ℝ → M}
 
 omit [I.Boundaryless] in
-/-- **A Floer cylinder does not move where the action is constant.** Let `ω` be a nondegenerate
-weakly exact two-form, `H` a jointly `C¹` Hamiltonian and `u` a `C²` map, of period one in `t`,
-one loop of which has a cap, solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on
-the rectangle `[a, b] × [0, 1]` for almost complex structures `J z` along `u` tamed by `ω` there.
-If the loops `u(a, ·)` and `u(b, ·)` have the same action, then `u (s, t)` does not depend on
-`s ∈ [a, b]`, for `t ∈ [0, 1]`: the energy of `u` over `[a, b] × [0, 1]`, which is the drop of the
-action, vanishes. -/
+/-- *A Floer cylinder does not move where the action is constant.* Let {lean}`ω` be a nondegenerate
+weakly exact two-form, {lean}`H` a jointly $`C^1` Hamiltonian and {lean}`u` a $`C^2` map, of period
+one in {lean}`t`, one loop of which has a cap, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on the rectangle $`[a, b] \times [0, 1]` for
+almost complex structures $`J(z)` along {lean}`u` tamed by {lean}`ω` there. If the loops
+$`u(a, \cdot)` and $`u(b, \cdot)` have the same action, then {lean}`u (s, t)` does not depend on
+$`s \in [a, b]`, for $`t \in [0, 1]`: the energy of {lean}`u` over $`[a, b] \times [0, 1]`, which is
+the drop of the action, vanishes. -/
 theorem IsNondegenerate.apply_eq_of_contractibleLoopAction_eq (hω : ω.IsNondegenerate)
     (hωe : IsWeaklyExact ω.val) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u) (hper : ∀ s t, u (s, t + 1) = u (s, t)) {a b : ℝ}
@@ -149,15 +158,16 @@ theorem IsNondegenerate.apply_eq_of_contractibleLoopAction_eq (hω : ω.IsNondeg
       Ioo_subset_Icc_self (by rw [closure_Ioo hab.ne])
   exact (hEq hs).trans (hEq hs').symm
 
-/-- **A Floer cylinder along which the action takes the same value twice is stationary.** Let `ω`
-be a nondegenerate weakly exact two-form, `H` a jointly `C¹` Hamiltonian and `u` a `C²` map, of
-period one in `t`, solving the Floer equation `∂_s u + J_t (∂_t u - X_{H_t}(u)) = 0` everywhere
-for almost complex structures `J_t` tamed by `ω`, one loop of which has a cap. Suppose moreover
-that `J` and the Hamiltonian vector fields of `H`, read in every chart of `M`, are `C¹`. If the
-loops `u(a, ·)` and `u(b, ·)` with `a < b` have the same action, then `u` does not depend on `s` at
-all: it agrees with its translates by small `c > 0` on an open rectangle
-(`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_contractibleLoopAction_eq`), hence everywhere
-by unique continuation. -/
+/-- *A Floer cylinder along which the action takes the same value twice is stationary.* Let
+{lean}`ω` be a nondegenerate weakly exact two-form, {lean}`H` a jointly $`C^1` Hamiltonian and
+{lean}`u` a $`C^2` map, of period one in {lean}`t`, solving the Floer equation
+$`\partial_s u + J_t (\partial_t u - X_{H_t}(u)) = 0` everywhere for almost complex structures
+$`J_t` tamed by {lean}`ω`, one loop of which has a cap. Suppose moreover that {lean}`J` and the
+Hamiltonian vector fields of {lean}`H`, read in every chart of {lean}`M`, are $`C^1`. If the loops
+$`u(a, \cdot)` and $`u(b, \cdot)` with $`a < b` have the same action, then {lean}`u` does not depend
+on {lean}`s` at all: it agrees with its translates by small $`c > 0` on an open rectangle
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_contractibleLoopAction_eq`), hence
+everywhere by unique continuation. -/
 theorem IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq (hω : ω.IsNondegenerate)
     (hωe : IsWeaklyExact ω.val) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -192,10 +202,10 @@ theorem IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq (hω : ω.I
   exact Function.apply_eq_of_forall_periodic_Ioo (f := fun s ↦ u (s, t)) (sub_pos.2 hab)
     (fun c hc s ↦ by simpa using hperiodic hc.1 hc.2 (s, t)) s 0
 
-/-- **The action is strictly antitone along a nonstationary Floer cylinder.** Under the hypotheses
-of `TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`, the
-actions of the loops `u(s, ·)` form a strictly antitone function of `s` exactly when `u` depends on
-`s`. -/
+/-- *The action is strictly antitone along a nonstationary Floer cylinder.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`, the
+actions of the loops $`u(s, \cdot)` form a strictly antitone function of $`s` exactly when {lean}`u`
+depends on $`s`. -/
 theorem IsNondegenerate.strictAnti_contractibleLoopAction_iff (hω : ω.IsNondegenerate)
     (hωe : IsWeaklyExact ω.val) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -225,10 +235,11 @@ theorem IsNondegenerate.strictAnti_contractibleLoopAction_iff (hω : ω.IsNondeg
   · exact hst (hω.forall_apply_eq_of_contractibleLoopAction_eq hωe hH hJt hJ hX hu hper hfl hcap
       hab hA.symm s t)
 
-/-- **The values of the action along a nonstationary Floer cylinder.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`, if `u`
-depends on `s` and the actions of its loops tend to `L₀` as `s → -∞` and to `L₁` as `s → ∞`, then
-the actions of the loops of `u` are exactly the reals strictly between `L₁` and `L₀`. -/
+/-- *The values of the action along a nonstationary Floer cylinder.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.forall_apply_eq_of_contractibleLoopAction_eq`, if
+{lean}`u` depends on $`s` and the actions of its loops tend to {lean}`L₀` as $`s \to -\infty` and to
+{lean}`L₁` as $`s \to \infty`, then the actions of the loops of {lean}`u` are exactly the reals
+strictly between {lean}`L₁` and {lean}`L₀`. -/
 theorem IsNondegenerate.range_contractibleLoopAction (hω : ω.IsNondegenerate)
     (hωe : IsWeaklyExact ω.val) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -251,9 +262,10 @@ theorem IsNondegenerate.range_contractibleLoopAction (hω : ω.IsNondegenerate)
       ((h₁.eventually (gt_mem_nhds hy.1)).exists.imp fun _ ↦ le_of_lt)
       ((h₀.eventually (lt_mem_nhds hy.2)).exists.imp fun _ ↦ le_of_lt)
 
-/-- **Each level of the action is crossed once.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.range_contractibleLoopAction`, every real strictly between
-the limits `L₁` and `L₀` of the action is the action of exactly one loop `u(s, ·)`. -/
+/-- *Each level of the action is crossed once.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.range_contractibleLoopAction`, every real strictly
+between the limits {lean}`L₁` and {lean}`L₀` of the action is the action of exactly one loop
+$`u(s, \cdot)`. -/
 theorem IsNondegenerate.existsUnique_contractibleLoopAction_eq (hω : ω.IsNondegenerate)
     (hωe : IsWeaklyExact ω.val) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

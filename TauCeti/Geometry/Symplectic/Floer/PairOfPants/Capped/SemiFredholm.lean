@@ -9,51 +9,58 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Capped
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Sphere
 import TauCeti.Analysis.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm property along the capped comparison family
 
 The comparison between the pair-of-pants product and the quantum product attaches a
 Piunikhin–Salamon–Schwarz plane to each of the three ends of a pair of pants. The domains of the
-resulting one-parameter family of Floer problems are spheres with three poles, `0`, `1` and `∞` in
-the coordinate `w` of `ℂ`, with the Hamiltonian data `K_R`
-(`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures `J_R`
-(`TauCeti.Floer.cappedComparisonAlmostComplex`). Both are unperturbed near the poles: `K_R`
-vanishes and `J_R` is the base structure `J₀` outside a compact truncation of the pair of pants.
-Near the pole `∞` this holds outside one disc uniformly over a compact set of members, because
-the neck lengths of these members are bounded (in the namespace `TauCeti.SymplecticForm`,
-`exists_pos_forall_cappedComparison_eq_of_lt_norm`, and in the plane chart
-`exists_forall_cappedComparison_eq_base`).
+resulting one-parameter family of Floer problems are spheres with three poles, $`0`, $`1` and
+$`\infty` in the coordinate $`w` of $`\mathbb{C}`, with the Hamiltonian data $`K_R`
+({name}`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures $`J_R`
+({name}`TauCeti.Floer.cappedComparisonAlmostComplex`). Both are unperturbed near the poles: $`K_R`
+vanishes and $`J_R` is the base structure $`J_0` outside a compact truncation of the pair of pants.
+Near the pole $`\infty` this holds outside one disc uniformly over a compact set of members, because
+the neck lengths of these members are bounded (in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_cappedComparison_eq_of_lt_norm)}`exists_pos_forall_cappedComparison_eq_of_lt_norm`,
+and in the plane chart
+{forward (full := TauCeti.SymplecticForm.exists_forall_cappedComparison_eq_base)}`exists_forall_cappedComparison_eq_base`).
 
-This file records, for every member `R` of the family and every `C¹` map `u` of the plane chart
-`ℝ × ℝ ≅ ℂ` into a symplectic vector space, the a priori estimate behind the Fredholm property of
-the linearized operator `D_u` on the closed sphere: there are `R'` and `C ≥ 0` such that
+This file records, for every member $`R` of the family and every $`C^1` map $`u` of the plane chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` into a symplectic vector space, the a priori
+estimate behind the Fredholm property of the linearized operator $`D_u` on the closed sphere: there
+are $`R'` and $`C \ge 0` such that
 
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ R'} ‖ξ‖²)`,  `ρ(w) = (1 + |w|²)⁻²`,
+$`\int \left(\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2\right) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le R'} \|\xi\|^2\right)`,
+$`\rho(w) = (1 + |w|^2)^{-2}`,
 
-for every compactly supported `C²` section `ξ`
-(`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, in the namespace
-`TauCeti.SymplecticForm`). The left side is the squared `W^{1,2}` norm of `ξ` on the sphere. This
-is the estimate on the sphere with data unperturbed near `∞`,
-`TauCeti.SymplecticForm.exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`;
-the poles `0` and `1` are interior points of the plane chart.
+for every compactly supported $`C^2` section $`\xi`
+({forward (full := TauCeti.SymplecticForm.exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add)}`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`,
+in the namespace {name}`TauCeti.SymplecticForm`). The left side is the squared $`W^{1,2}` norm of
+$`\xi` on the sphere. This is the estimate on the sphere with data unperturbed near $`\infty`,
+{name}`TauCeti.SymplecticForm.exists_forall_integral_le_mul_integral_floerLinearization_add_of_eq_base`;
+the poles $`0` and $`1` are interior points of the plane chart.
 
-The same reduction applies to the realization of `D_u` on the Sobolev space of the sphere,
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.sphereWeight` (`TauCeti.Geometry.Symplectic.Floer.Sobolev.Sphere`). Along every
-member of the family its coefficient field is essentially bounded
-(`memLp_floerConformalJetCoeff_cappedComparison`), so it realizes `D_u` from `W^{1,2}` of the
-sphere to `L²`, and it has finite-dimensional kernel
-(`finiteDimensional_ker_floerConformalSobolevOperator_cappedComparison`) and closed range
-(`isClosed_range_floerConformalSobolevOperator_cappedComparison`), all in the namespace
-`TauCeti.SymplecticForm`. The finiteness of the cokernel is proved in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.Fredholm`, together with the invariance of
-the index along the family.
+The same reduction applies to the realization of $`D_u` on the Sobolev space of the sphere,
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
+{name}`TauCeti.Floer.sphereWeight` ({module}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Sphere`).
+Along every member of the family its coefficient field is essentially bounded
+({forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedComparison)}`memLp_floerConformalJetCoeff_cappedComparison`),
+so it realizes $`D_u` from $`W^{1,2}` of the sphere to $`L^2`, and it has finite-dimensional kernel
+({forward (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_cappedComparison)}`finiteDimensional_ker_floerConformalSobolevOperator_cappedComparison`)
+and closed range
+({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedComparison)}`isClosed_range_floerConformalSobolevOperator_cappedComparison`),
+all in the namespace {name}`TauCeti.SymplecticForm`. The finiteness of the cokernel is proved in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.Fredholm`, together with the
+invariance of the index along the family.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   comparison of the pair-of-pants product with the quantum product.
 -/
 
@@ -70,9 +77,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Puncture → ℝ → V → ℝ} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → V → AlmostComplexStructure V}
 
-/-- Over a compact window `C` of parameters, the data of the capped comparison family are standard
-outside a disc: beyond some radius `T`, for every `R ∈ C`, the perturbation `K_R` vanishes and the
-structures `J_R` are `J₀`. -/
+/-- Over a compact window {lean}`C` of parameters, the data of the capped comparison family are
+standard outside a disc: beyond some radius $`T`, for every $`R \in C`, the perturbation $`K_R`
+vanishes and the structures $`J_R` are {lean}`J₀`. -/
 theorem exists_pos_forall_cappedComparison_eq_of_lt_norm (ω : SymplecticForm V)
     (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x)) {C : Set ℝ} (hC : IsCompact C) :
     ∃ T > 0, ∀ R ∈ C, ∀ w : ℂ, T < ‖w‖ →
@@ -86,11 +93,12 @@ theorem exists_pos_forall_cappedComparison_eq_of_lt_norm (ω : SymplecticForm V)
   exact ⟨cappedPerturbation_eq_zero_of_lt_norm hL hw,
     cappedAlmostComplex_eq_base_of_lt_norm h₀ _ hL hw⟩
 
-/-- **Near the pole `∞` the data of the capped comparison family are unperturbed, uniformly over a
-compact set of members**, in the plane chart: for a compact set `s` of family parameters there is
-`T` such that, for every `R ∈ s`, on `‖z‖ ≥ T` the data of the member `R` are the base structure
-`J₀` and the zero perturbation. This is `exists_pos_forall_cappedComparison_eq_of_lt_norm` read
-in the chart `ℝ × ℝ ≅ ℂ`. -/
+/-- *Near the pole $`\infty` the data of the capped comparison family are unperturbed, uniformly
+over a compact set of members*, in the plane chart: for a compact set {lean}`s` of family parameters
+there is $`T` such that, for every $`R \in s`, on $`\|z\| \ge T` the data of the member $`R` are the
+base structure {lean}`J₀` and the zero perturbation. This is
+{name}`exists_pos_forall_cappedComparison_eq_of_lt_norm` read in the chart
+$`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`. -/
 theorem exists_forall_cappedComparison_eq_base {ω : SymplecticForm V} (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t x, ω.Tames (J q t x)) {s : Set ℝ} (hs : IsCompact s) :
     ∃ T, (∀ R ∈ s, ∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y,
@@ -103,8 +111,8 @@ theorem exists_forall_cappedComparison_eq_base {ω : SymplecticForm V} (h₀ : �
   refine ⟨T + 1, fun R hR z hz y ↦ (h R hR _ (hw z hz)).2 y, fun R hR z hz y v ↦ ?_⟩
   rw [(h R hR _ (hw z hz)).1 y, zero_apply]
 
-/-- Near the pole `∞`, on `‖w‖ ≥ T` in the plane chart, the data of the capped comparison family
-are the base structure `J₀` and the zero perturbation. -/
+/-- Near the pole $`\infty`, on $`\|w\| \ge T` in the plane chart, the data of the capped comparison
+family are the base structure {lean}`J₀` and the zero perturbation. -/
 theorem exists_cappedComparison_eq_base {ω : SymplecticForm V} (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t x, ω.Tames (J q t x)) (R : ℝ) :
     ∃ T, (∀ z : ℝ × ℝ, T ≤ ‖z‖ → ∀ y,
@@ -115,15 +123,17 @@ theorem exists_cappedComparison_eq_base {ω : SymplecticForm V} (h₀ : ω.Compa
     exists_forall_cappedComparison_eq_base (H := H) h₀ hJ (isCompact_singleton (x := R))
   exact ⟨T, hJ₀ R rfl, hK₀ R rfl⟩
 
-/-- **The semi-Fredholm estimate along the capped comparison family.** Let `J₀` be
-`ω`-compatible, let `J_q(t, x)` be period-one `C¹` families of `ω`-compatible structures on the
-three ends, and let `H_q` be period-one `C²` Hamiltonians. For every member `R` of the comparison
-family and every `C¹` map `u` of the plane chart of the three-pole sphere there are `R'` and
-`C ≥ 0` such that every compactly supported `C²` section `ξ` satisfies
+/-- *The semi-Fredholm estimate along the capped comparison family.* Let {lean}`J₀` be
+{lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^1` families of {lean}`ω`-compatible
+structures on the three ends, and let $`H_q` be period-one $`C^2` Hamiltonians. For every member
+{lean}`R` of the comparison family and every $`C^1` map {lean}`u` of the plane chart of the
+three-pole sphere there are $`R'` and $`C \ge 0` such that every compactly supported $`C^2` section
+$`\xi` satisfies
 
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ R'} ‖ξ‖²)`,  `ρ(w) = (1 + |w|²)⁻²`,
+$`\int \left(\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2\right) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le R'} \|\xi\|^2\right)`,
+$`\rho(w) = (1 + |w|^2)^{-2}`,
 
-for the linearized operator `D_u` of the data `K_R` and `J_R` of the family. -/
+for the linearized operator $`D_u` of the data $`K_R` and $`J_R` of the family. -/
 theorem exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -146,12 +156,12 @@ theorem exists_forall_integral_le_mul_integral_floerLinearization_cappedComparis
     (fun z ↦ (contDiff_cappedComparisonPerturbation_equivRealProdCLM hH hHs R I).contDiffAt) hu
     fun z ↦ compatible_cappedComparisonAlmostComplex h₀ hJc R _ _
 
-/-- **The coefficient field along the capped comparison family is bounded.** Under the hypotheses
-of `exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, without the
-compatibility of the structures, the coefficient field of the linearized operator `D_u` of the
-data `K_R` and `J_R` on the conformal jets of the weight of the sphere is essentially bounded on the
-plane, so that `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u` from
-`W^{1,2}` of the sphere to `L²`. -/
+/-- *The coefficient field along the capped comparison family is bounded.* Under the hypotheses of
+{name}`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, without the
+compatibility of the structures, the coefficient field of the linearized operator $`D_u` of the data
+$`K_R` and $`J_R` on the conformal jets of the weight of the sphere is essentially bounded on the
+plane, so that {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u` from
+$`W^{1,2}` of the sphere to $`L^2`. -/
 theorem memLp_floerConformalJetCoeff_cappedComparison (ω : SymplecticForm V)
     (h₀ : ω.Compatible J₀)
     (hJ : ∀ q t x, ω.Tames (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -172,11 +182,11 @@ theorem memLp_floerConformalJetCoeff_cappedComparison (ω : SymplecticForm V)
     (fun z ↦ (contDiff_cappedComparisonPerturbation_equivRealProdCLM hH hHs R 1).contDiffAt)
     (fun z ↦ (contDiff_cappedComparisonPerturbation_equivRealProdCLM hH hHs R I).contDiffAt) hu
 
-/-- **The linearized operator along the capped comparison family has finite-dimensional kernel on
-`W^{1,2}`.** Under the hypotheses of
-`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, the realization
-of the linearized operator `D_u` of the data `K_R` and `J_R` from `W^{1,2}` of the sphere to `L²`
-has finite-dimensional kernel. -/
+/-- *The linearized operator along the capped comparison family has finite-dimensional kernel on
+$`W^{1,2}`.* Under the hypotheses of
+{name}`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, the
+realization of the linearized operator $`D_u` of the data $`K_R` and $`J_R` from $`W^{1,2}` of the
+sphere to $`L^2` has finite-dimensional kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -196,11 +206,11 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_cappedComparison
     (fun z ↦ (contDiff_cappedComparisonPerturbation_equivRealProdCLM hH hHs R I).contDiffAt) hu
     fun z ↦ compatible_cappedComparisonAlmostComplex h₀ hJc R _ _
 
-/-- **The linearized operator along the capped comparison family has closed range on
-`W^{1,2}`.** Under the hypotheses of
-`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, the realization
-of the linearized operator `D_u` of the data `K_R` and `J_R` from `W^{1,2}` of the sphere to `L²`
-has closed range. -/
+/-- *The linearized operator along the capped comparison family has closed range on $`W^{1,2}`.*
+Under the hypotheses of
+{name}`exists_forall_integral_le_mul_integral_floerLinearization_cappedComparison_add`, the
+realization of the linearized operator $`D_u` of the data $`K_R` and $`J_R` from $`W^{1,2}` of the
+sphere to $`L^2` has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature control for independent perturbations on the compact core
@@ -16,7 +19,7 @@ on its cylindrical tails. Adding an independently chosen Hamiltonian one-form su
 interior of the core preserves those tails. Its curvature adds to the canonical curvature
 without mixed Poisson-bracket terms, since the two one-forms have disjoint domain supports.
 
-For a jointly `C¹` family of such core perturbations, the integrated curvature is bounded
+For a jointly $`C^1` family of such core perturbations, the integrated curvature is bounded
 uniformly on compact parameter and target windows. The bound is the existing sum of the three
 end-Hamiltonian bounds plus one finite core allowance. It holds over the entire punctured
 surface, independently of truncation, and along arbitrary maps whose core images lie in the
@@ -25,38 +28,46 @@ allowance uniform over a compact family.
 
 The bound is stated for a finite-dimensional manifold target with a nondegenerate two-form, such
 as a closed symplectic manifold, where the curvature of the core family is continuous because the
-Hamiltonian vector fields of a jointly `C¹` family are jointly continuous. The statement for a
+Hamiltonian vector fields of a jointly $`C^1` family are jointly continuous. The statement for a
 symplectic vector space target is its specialization to the constant form
-`SymplecticForm.constSmooth`.
+{name (full := TauCeti.SymplecticForm.constSmooth)}`SymplecticForm.constSmooth`.
 
 ## Main results
 
-* `Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`: a perturbation supported in the core
-  leaves the datum `H_q(t) dt` beyond the height `2` on an end `q` whose longitudinal coordinate is
-  at most `1` on the support.
-* `Floer.exists_eq_pairOfPantsPerturbation_add`: the perturbed datum `K + δ` as a one-form on `ℂ`,
-  equal to `H_q(t) dt` beyond the height `2` on such an end.
-* `Floer.exists_forall_eq_pairOfPantsPerturbation_add`: the same for a family of core
-  perturbations vanishing off a common set, beyond any height `T ≥ 2`.
-* `Floer.exists_forall_eq_pairOfPantsPerturbation_add_of_forall_puncture`: the same for a
-  parameter family vanishing off a common set for the parameters of a window, on all three ends.
-* `Floer.contMDiffAt_pairOfPantsPerturbation_add`: the perturbed datum `K + δ` is `C^n` on `S × M`
-  when the Hamiltonians and the perturbation are.
-* `SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`: for a
-  single perturbation supported in the core, on any manifold target, the curvature allowance of
-  the sum is at most `B₀ + B₁ + B_∞` plus the curvature allowance of the core perturbation.
-* `SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add`:
-  for a manifold target, the curvature of the sum is integrable over `S` along every map
-  continuous on `S`.
-* `exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`, in the namespace
-  `SmoothTwoForm.IsNondegenerate` for a manifold target and in `SymplecticForm` for a vector-space
+* {forward (full := TauCeti.Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm)}`Floer.pairOfPantsPerturbation_add_eq_smul_endAngularForm`:
+  a perturbation supported in the core leaves the datum $`H_q(t) dt` beyond the height $`2` on an
+  end $`q` whose longitudinal coordinate is at most $`1` on the support.
+* {forward (full := TauCeti.Floer.exists_eq_pairOfPantsPerturbation_add)}`Floer.exists_eq_pairOfPantsPerturbation_add`:
+  the perturbed datum $`K + \delta` as a one-form on $`\mathbb{C}`, equal to $`H_q(t) dt` beyond the
+  height $`2` on such an end.
+* {forward (full := TauCeti.Floer.exists_forall_eq_pairOfPantsPerturbation_add)}`Floer.exists_forall_eq_pairOfPantsPerturbation_add`:
+  the same for a family of core perturbations vanishing off a common set, beyond any height
+  $`T \ge 2`.
+* {forward (full := TauCeti.Floer.exists_forall_eq_pairOfPantsPerturbation_add_of_forall_puncture)}`Floer.exists_forall_eq_pairOfPantsPerturbation_add_of_forall_puncture`:
+  the same for a parameter family vanishing off a common set for the parameters of a window, on all
+  three ends.
+* {forward (full := TauCeti.Floer.contMDiffAt_pairOfPantsPerturbation_add)}`Floer.contMDiffAt_pairOfPantsPerturbation_add`:
+  the perturbed datum $`K + \delta` is $`C^n` on $`S \times M` when the Hamiltonians and the
+  perturbation are.
+* {forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`:
+  for a single perturbation supported in the core, on any manifold target, the curvature allowance
+  of the sum is at most $`B_0 + B_1 + B_{\infty}` plus the curvature allowance of the core
+  perturbation.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add)}`SmoothTwoForm.IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add`:
+  for a manifold target, the curvature of the sum is integrable over $`S` along every map continuous
+  on $`S`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le)}`exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`,
+  in the namespace
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`SmoothTwoForm.IsNondegenerate` for a
+  manifold target and in
+  {forward_lean (ns := TauCeti.SmoothTwoForm.IsNondegenerate)}`SymplecticForm` for a vector-space
   target: the uniform bound for a compact family of core perturbations.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   for localized Hamiltonian variations and curvature in the inhomogeneous equation.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8, for perturbation
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8, for perturbation
   data fixed on cylindrical ends.
 -/
 
@@ -68,9 +79,10 @@ open TauCeti.ThricePuncturedSphere
 
 namespace TauCeti.Floer
 
-/-- **A core perturbation leaves the ends untouched.** If `δ = δ_s ds + δ_t dt` vanishes off a set
-`D` on which the signed longitudinal coordinate of the end `q` is at most `1`, then beyond the
-height `2` on the end `q` the perturbed datum `K + δ` is still `H_q(t) dt`. -/
+/-- *A core perturbation leaves the ends untouched.* If $`\delta = \delta_s ds + \delta_t dt`
+vanishes off a set {lean}`D` on which the signed longitudinal coordinate of the end {lean}`q` is at
+most $`1`, then beyond the height $`2` on the end {lean}`q` the perturbed datum $`K + \delta` is
+still $`H_q(t) dt`. -/
 theorem pairOfPantsPerturbation_add_eq_smul_endAngularForm {M : Type*}
     {H : Puncture → ℝ → M → ℝ} {δs δt : ℝ × ℝ → M → ℝ} {D : Set (ℝ × ℝ)} {q : Puncture}
     (hcore : ∀ z ∈ D, (positiveEndCoord q z).1 ≤ 1)
@@ -86,10 +98,11 @@ theorem pairOfPantsPerturbation_add_eq_smul_endAngularForm {M : Type*}
   simp only [congrFun (hs _ hwD) x, congrFun (ht _ hwD) x, Pi.zero_apply, zero_smul, add_zero,
     pairOfPantsPerturbation_eq_smul_endAngularForm hw]
 
-/-- **A core-perturbed datum as a one-form.** If `δ = δ_s ds + δ_t dt` vanishes off a set `D` on
-which the signed longitudinal coordinate of the end `q` is at most `1`, then `K + δ` is a one-form
-on `ℂ` whose `ds` and `dt` components are `K_s + δ_s` and `K_t + δ_t` in the real coordinates of
-`S`, and which beyond the height `2` on the end `q` is `H_q(t) dt`. -/
+/-- *A core-perturbed datum as a one-form.* If $`\delta = \delta_s ds + \delta_t dt` vanishes off a
+set {lean}`D` on which the signed longitudinal coordinate of the end {lean}`q` is at most $`1`, then
+$`K + \delta` is a one-form on $`\mathbb{C}` whose $`ds` and $`dt` components are $`K_s + \delta_s`
+and $`K_t + \delta_t` in the real coordinates of $`S`, and which beyond the height $`2` on the end
+{lean}`q` is $`H_q(t) dt`. -/
 theorem exists_eq_pairOfPantsPerturbation_add {M : Type*} {H : Puncture → ℝ → M → ℝ}
     {δs δt : ℝ × ℝ → M → ℝ} {D : Set (ℝ × ℝ)} {q : Puncture}
     (hcore : ∀ z ∈ D, (positiveEndCoord q z).1 ≤ 1)
@@ -108,11 +121,12 @@ theorem exists_eq_pairOfPantsPerturbation_add {M : Type*} {H : Puncture → ℝ 
     by funext z x; simp, by funext z x; simp,
     fun _ x hw ↦ pairOfPantsPerturbation_add_eq_smul_endAngularForm hcore hs ht hw x⟩
 
-/-- **A family of core-perturbed data as one-forms.** If the core perturbations
-`δᵢ = δ_{s,i} ds + δ_{t,i} dt` all vanish off the same set `D` on which the signed longitudinal
-coordinate of the end `q` is at most `1`, then the data `K + δᵢ` are one-forms on `ℂ` whose `ds`
-and `dt` components are `K_s + δ_{s,i}` and `K_t + δ_{t,i}` in the real coordinates of `S`, and
-which beyond any height `T ≥ 2` on the end `q` are `H_q(t) dt`. -/
+/-- *A family of core-perturbed data as one-forms.* If the core perturbations
+$`\delta_i = \delta_{s,i} ds + \delta_{t,i} dt` all vanish off the same set {lean}`D` on which the
+signed longitudinal coordinate of the end {lean}`q` is at most $`1`, then the data $`K + \delta_i`
+are one-forms on $`\mathbb{C}` whose $`ds` and $`dt` components are $`K_s + \delta_{s,i}` and
+$`K_t + \delta_{t,i}` in the real coordinates of $`S`, and which beyond any height $`T \ge 2` on the
+end {lean}`q` are $`H_q(t) dt`. -/
 theorem exists_forall_eq_pairOfPantsPerturbation_add {ι M : Type*} {H : Puncture → ℝ → M → ℝ}
     {δs δt : ι → ℝ × ℝ → M → ℝ} {D : Set (ℝ × ℝ)} {q : Puncture} {T : ℝ} (hT : 2 ≤ T)
     (hcore : ∀ z ∈ D, (positiveEndCoord q z).1 ≤ 1)
@@ -128,12 +142,12 @@ theorem exists_forall_eq_pairOfPantsPerturbation_add {ι M : Type*} {H : Punctur
   choose K hK1 hKI hKH using fun i ↦ exists_eq_pairOfPantsPerturbation_add hcore (hs i) (ht i)
   exact ⟨K, hK1, hKI, fun i w x hw ↦ hKH i w x (hT.trans hw)⟩
 
-/-- **A parameter family of core-perturbed data as one-forms, on every end.** If the core
-perturbations `δ_p = δ_{s,p} ds + δ_{t,p} dt` with `p ∈ A` all vanish off the same set `D` on which
-the signed longitudinal coordinate of every end is at most `1`, then the data `K + δ_p` are
-one-forms on `ℂ`, for every parameter `p`, whose `ds` and `dt` components are `K_s + δ_{s,p}` and
-`K_t + δ_{t,p}` in the real coordinates of `S`, and which for `p ∈ A` are `H_q(t) dt` beyond the
-height `2` of every end `q`. -/
+/-- *A parameter family of core-perturbed data as one-forms, on every end.* If the core
+perturbations $`\delta_p = \delta_{s,p} ds + \delta_{t,p} dt` with $`p \in A` all vanish off the
+same set {lean}`D` on which the signed longitudinal coordinate of every end is at most $`1`, then
+the data $`K + \delta_p` are one-forms on $`\mathbb{C}`, for every parameter $`p`, whose $`ds` and
+$`dt` components are $`K_s + \delta_{s,p}` and $`K_t + \delta_{t,p}` in the real coordinates of
+$`S`, and which for $`p \in A` are $`H_q(t) dt` beyond the height $`2` of every end $`q`. -/
 theorem exists_forall_eq_pairOfPantsPerturbation_add_of_forall_puncture {P M : Type*}
     {H : Puncture → ℝ → M → ℝ} {δs δt : P → ℝ × ℝ → M → ℝ} {A : Set P} {D : Set (ℝ × ℝ)}
     (hcore : ∀ z ∈ D, ∀ q : Puncture, (positiveEndCoord q z).1 ≤ 1)
@@ -151,9 +165,10 @@ theorem exists_forall_eq_pairOfPantsPerturbation_add_of_forall_puncture {P M : T
     fun p hp q _ x hw ↦ pairOfPantsPerturbation_add_eq_smul_endAngularForm
       (fun z hz ↦ hcore z hz q) (hs p hp) (ht p hp) hw x⟩
 
-/-- **A core-perturbed datum is smooth.** For Hamiltonians of period one which are `C^n` on
-`ℝ × M` and a perturbation `δ = δ_s ds + δ_t dt` whose components are `C^n` on `(ℝ × ℝ) × M`, the
-datum `K + δ`, as a one-form on `ℂ`, is `C^n` on `S × M`. -/
+/-- *A core-perturbed datum is smooth.* For Hamiltonians of period one which are $`C^n` on
+$`\mathbb{R} \times M` and a perturbation $`\delta = \delta_s ds + \delta_t dt` whose components are
+$`C^n` on $`(\mathbb{R} \times \mathbb{R}) \times M`, the datum $`K + \delta`, as a one-form on
+$`\mathbb{C}`, is $`C^n` on $`S \times M`. -/
 theorem contMDiffAt_pairOfPantsPerturbation_add {E G M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M]
     [ChartedSpace G M] {n : ℕ∞} {H : Puncture → ℝ → M → ℝ} (hH : ∀ q, Function.Periodic (H q) 1)
@@ -182,10 +197,11 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {ω : SmoothTwoForm I M} {H : Puncture → ℝ → M → ℝ} {B : Puncture → ℝ}
 
-/-- Adding a perturbation supported in the core adds its curvature allowance to that of the
-pair of pants. The open set `U` lies in the zero region of the canonical datum and contains the
-closed support `D` of both components of the perturbation `δ`. Then along every map `u`, the
-integral of `|R_(K + δ)(u)|` is at most `B₀ + B₁ + B_∞` plus the integral of `|R_δ(u)|`. -/
+/-- Adding a perturbation supported in the core adds its curvature allowance to that of the pair of
+pants. The open set {lean}`U` lies in the zero region of the canonical datum and contains the closed
+support {lean}`D` of both components of the perturbation $`\delta`. Then along every map {lean}`u`,
+the integral of $`|R_{K + \delta}(u)|` is at most $`B_0 + B_1 + B_{\infty}` plus the integral of
+$`|R_{\delta}(u)|`. -/
 theorem lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -213,11 +229,11 @@ variable [FiniteDimensional ℝ E]
   {E' G' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace G']
   {J : ModelWithCorners ℝ E' G'} [TopologicalSpace N] [ChartedSpace G' N] [IsManifold J 1 N]
 
-/-- The curvature of the pair-of-pants perturbation plus a `C¹` perturbation supported in a compact
-set `D` of the core is integrable over `S` along every map continuous on `S`, for a
+/-- The curvature of the pair-of-pants perturbation plus a $`C^1` perturbation supported in a
+compact set {lean}`D` of the core is integrable over $`S` along every map continuous on $`S`, for a
 finite-dimensional manifold target with a nondegenerate two-form. As in
-`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`, the open set
-`U` lies in the zero region of the canonical datum and contains `D`. -/
+{name}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le`, the open
+set {lean}`U` lies in the zero region of the canonical datum and contains {lean}`D`. -/
 theorem IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbation_add
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) {δs δt : ℝ × ℝ → M → ℝ}
@@ -245,11 +261,11 @@ theorem IsNondegenerate.integrableOn_hamiltonianCurvature_pairOfPantsPerturbatio
   exact (integrableOn_hamiltonianCurvature_pairOfPantsPerturbation ω hH hHs hu).add
     (hω.integrable_hamiltonianCurvature_of_isCompact hδs hδt hD hs ht (hu.mono hDS)).integrableOn
 
-/-- Independent `C¹` core variations preserve a uniform integrated curvature bound for the
-pair of pants with a finite-dimensional manifold target carrying a nondegenerate two-form. The
-open set `U` lies in the zero region of the canonical datum and contains the common compact
-support `D` of both variation components. Only the images of `D`, not of the whole punctured
-surface, must lie in the compact target window `Q`. -/
+/-- Independent $`C^1` core variations preserve a uniform integrated curvature bound for the pair of
+pants with a finite-dimensional manifold target carrying a nondegenerate two-form. The open set
+{lean}`U` lies in the zero region of the canonical datum and contains the common compact support
+{lean}`D` of both variation components. Only the images of {lean}`D`, not of the whole punctured
+surface, must lie in the compact target window {lean}`Q`. -/
 theorem IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le
     (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -283,10 +299,10 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- Independent `C¹` core variations preserve a uniform integrated curvature bound for the
-pair of pants. The open set `U` lies in the zero region of the canonical datum and contains the
-common compact support `D` of both variation components. Only the images of `D`, not of the
-whole punctured surface, must lie in the compact target window `Q`. -/
+/-- Independent $`C^1` core variations preserve a uniform integrated curvature bound for the pair of
+pants. The open set {lean}`U` lies in the zero region of the canonical datum and contains the common
+compact support {lean}`D` of both variation components. Only the images of {lean}`D`, not of the
+whole punctured surface, must lie in the compact target window {lean}`Q`. -/
 theorem exists_lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_add_le
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))

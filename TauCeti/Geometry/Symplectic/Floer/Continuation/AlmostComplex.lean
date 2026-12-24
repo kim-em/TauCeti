@@ -8,54 +8,60 @@ module
 public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation homotopy of almost complex structures
 
 A Floer continuation cylinder, or a continuation neck inserted into the end of a Floer domain,
-carries an `s`-dependent family of Hamiltonians `TauCeti.Floer.continuationHomotopy` and a matching
-family of almost complex structures interpolating between those of its two ends. This file
-constructs that family.
+carries an $`s`-dependent family of Hamiltonians
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Continuation")}`TauCeti.Floer.continuationHomotopy`
+and a matching family of almost complex structures interpolating between those of its two ends. This
+file constructs that family.
 
-Fix an `ω`-compatible base structure `J₀`. The Cayley transform at `J₀` identifies the `ω`-tame
-structures with the convex Cayley ball, and the `ω`-compatible ones with the convex compatible
-Cayley ball. Given families `J₁ t x` and `J₂ t x` of tame structures, the *continuation homotopy*
-`TauCeti.Floer.continuationAlmostComplex` is the structure whose Cayley coordinate at `(s, t)` is
+Fix an $`\omega`-compatible base structure $`J_0`. The Cayley transform at $`J_0` identifies the
+$`\omega`-tame structures with the convex Cayley ball, and the $`\omega`-compatible ones with the
+convex compatible Cayley ball. Given families $`J_1 t x` and $`J_2 t x` of tame structures, the
+_continuation homotopy_ {forward}`TauCeti.Floer.continuationAlmostComplex` is the structure whose
+Cayley coordinate at $`(s, t)` is
 
-`(1 - β(s)) • cayley (J₁ t x) + β(s) • cayley (J₂ t x)`,
+$`(1 - \beta(s)) \cdot \operatorname{cayley}(J_1(t, x)) + \beta(s) \cdot \operatorname{cayley}(J_2(t, x))`,
 
-where `β` is the smooth transition from `0` on `(-∞, 0]` to `1` on `[1, ∞)`. It is `J₁` for
-`s ≤ 0` and `J₂` for `s ≥ 1`, tame, compatible when `J₁` and `J₂` are, has period one in `t` when
-`J₁` and `J₂` do, and is smooth jointly in `(s, t)` and the external point `x` when they are. It is
-the almost complex structure of a continuation cylinder, just as
-`TauCeti.Floer.continuationHomotopy` is its Hamiltonian.
+where $`\beta` is the smooth transition from $`0` on $`(-\infty, 0]` to $`1` on $`[1, \infty)`. It
+is $`J_1` for $`s \le 0` and $`J_2` for $`s \ge 1`, tame, compatible when $`J_1` and $`J_2` are, has
+period one in $`t` when $`J_1` and $`J_2` do, and is smooth jointly in $`(s, t)` and the external
+point $`x` when they are. It is the almost complex structure of a continuation cylinder, just as
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Continuation")}`TauCeti.Floer.continuationHomotopy`
+is its Hamiltonian.
 
-The structures act on a fixed symplectic vector space `(V, ω)`; the external point may be a target
-point (for a vector space target, `M = V`).
+The structures act on a fixed symplectic vector space $`(V, \omega)`; the external point may be a
+target point (for a vector space target, $`M = V`).
 
 ## Main definitions
 
-* `TauCeti.Floer.continuationAlmostComplex`: the continuation homotopy of almost complex
+* {forward}`TauCeti.Floer.continuationAlmostComplex`: the continuation homotopy of almost complex
   structures.
 
 ## Main results
 
-* `TauCeti.Floer.cayley_continuationAlmostComplex`: its Cayley coordinate.
-* `TauCeti.Floer.tames_continuationAlmostComplex`,
-  `TauCeti.Floer.compatible_continuationAlmostComplex`: tameness and compatibility.
-* `TauCeti.Floer.continuationAlmostComplex_of_nonpos`,
-  `TauCeti.Floer.continuationAlmostComplex_of_one_le`: its two ends.
-* `TauCeti.Floer.contMDiff_continuationAlmostComplex`,
-  `TauCeti.Floer.contDiff_continuationAlmostComplex`: joint smoothness, over a manifold and over a
-  normed space of external points, with the pointwise forms
-  `TauCeti.Floer.contMDiffAt_continuationAlmostComplex` and
-  `TauCeti.Floer.contDiffAt_continuationAlmostComplex`.
+* {forward}`TauCeti.Floer.cayley_continuationAlmostComplex`: its Cayley coordinate.
+* {forward}`TauCeti.Floer.tames_continuationAlmostComplex`,
+  {forward}`TauCeti.Floer.compatible_continuationAlmostComplex`: tameness and compatibility.
+* {forward}`TauCeti.Floer.continuationAlmostComplex_of_nonpos`,
+  {forward}`TauCeti.Floer.continuationAlmostComplex_of_one_le`: its two ends.
+* {forward}`TauCeti.Floer.contMDiff_continuationAlmostComplex`,
+  {forward}`TauCeti.Floer.contDiff_continuationAlmostComplex`: joint smoothness, over a manifold and
+  over a normed space of external points, with the pointwise forms
+  {forward}`TauCeti.Floer.contMDiffAt_continuationAlmostComplex` and
+  {forward}`TauCeti.Floer.contDiffAt_continuationAlmostComplex`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Section 2.5, on the
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Section 2.5, on the
   Cayley transform and the convexity of the spaces of tame and compatible structures.
 -/
 
@@ -75,11 +81,13 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 variable {J₁ J₂ : ℝ → M → AlmostComplexStructure V} {hJ₁ : ∀ t x, ω.Tames (J₁ t x)}
   {hJ₂ : ∀ t x, ω.Tames (J₂ t x)}
 
-/-- The continuation homotopy of almost complex structures from the family `J₁ t x` to the family
-`J₂ t x` of `ω`-tame structures, relative to an `ω`-compatible base structure `J₀`. At
-`z = (s, t)` and `x ∈ M` it is the inverse Cayley transform, relative to `J₀`, of
-`(1 - β(s)) • cayley (J₁ t x) + β(s) • cayley (J₂ t x)`, where `β` is the smooth transition
-function. It is `J₁ t x` for `s ≤ 0` and `J₂ t x` for `s ≥ 1`. -/
+/-- The continuation homotopy of almost complex structures from the family $`J_1 t x` to the family
+$`J_2 t x` of {lean}`ω`-tame structures, relative to an {lean}`ω`-compatible base structure
+{lean}`J₀`. At $`z = (s, t)` and $`x \in M` it is the inverse Cayley transform, relative to
+{lean}`J₀`, of
+$`(1 - \beta(s)) \cdot \operatorname{cayley}(J_1(t, x)) + \beta(s) \cdot \operatorname{cayley}(J_2(t, x))`,
+where $`\beta` is the smooth transition function. It is $`J_1 t x` for $`s \le 0` and $`J_2 t x` for
+$`s \ge 1`. -/
 def continuationAlmostComplex (h₀ : ω.Compatible J₀) (J₁ J₂ : ℝ → M → AlmostComplexStructure V)
     (hJ₁ : ∀ t x, ω.Tames (J₁ t x)) (hJ₂ : ∀ t x, ω.Tames (J₂ t x)) (z : ℝ × ℝ) (x : M) :
     AlmostComplexStructure V :=
@@ -90,14 +98,14 @@ def continuationAlmostComplex (h₀ : ω.Compatible J₀) (J₁ J₂ : ℝ → M
         (h₀.cayley_mem_cayleyBall (hJ₂ z.2 x)) (sub_nonneg.2 (smoothTransition.le_one _))
         (smoothTransition.nonneg _) (sub_add_cancel _ _)⟩
 
-/-- The continuation homotopy is tamed by `ω`. -/
+/-- The continuation homotopy is tamed by {lean}`ω`. -/
 theorem tames_continuationAlmostComplex (h₀ : ω.Compatible J₀) (z : ℝ × ℝ) (x : M) :
     ω.Tames (continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ z x) :=
   (h₀.cayleyEquiv.symm _).property
 
-/-- The Cayley transform of the continuation homotopy, relative to `J₀`, at `z = (s, t)` is
-`(1 - β(s)) • cayley (J₁ t x) + β(s) • cayley (J₂ t x)`. This characterizes the structure, since
-the Cayley transform is injective on tame structures. -/
+/-- The Cayley transform of the continuation homotopy, relative to {lean}`J₀`, at $`z = (s, t)` is
+$`(1 - \beta(s)) \cdot \operatorname{cayley}(J_1(t, x)) + \beta(s) \cdot \operatorname{cayley}(J_2(t, x))`.
+This characterizes the structure, since the Cayley transform is injective on tame structures. -/
 @[simp]
 theorem cayley_continuationAlmostComplex (h₀ : ω.Compatible J₀) (z : ℝ × ℝ) (x : M) :
     J₀.cayley (continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ z x) =
@@ -105,8 +113,8 @@ theorem cayley_continuationAlmostComplex (h₀ : ω.Compatible J₀) (z : ℝ ×
         smoothTransition z.1 • J₀.cayley (J₂ z.2 x) := by
   rw [continuationAlmostComplex, ← h₀.cayleyEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- The continuation homotopy is `ω`-compatible at `(z, x)` when the two families are
-`ω`-compatible at `(z.2, x)`. -/
+/-- The continuation homotopy is {lean}`ω`-compatible at $`(z, x)` when the two families are
+{lean}`ω`-compatible at {lean}`(z.2, x)`. -/
 theorem compatible_continuationAlmostComplex (h₀ : ω.Compatible J₀) {z : ℝ × ℝ} {x : M}
     (hJ₁c : ω.Compatible (J₁ z.2 x)) (hJ₂c : ω.Compatible (J₂ z.2 x)) :
     ω.Compatible (continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ z x) := by
@@ -117,33 +125,33 @@ theorem compatible_continuationAlmostComplex (h₀ : ω.Compatible J₀) {z : �
     ((h₀.cayley_mem_compatibleCayleyBall_iff (hJ₂ z.2 x)).mpr hJ₂c)
     (sub_nonneg.2 (smoothTransition.le_one _)) (smoothTransition.nonneg _) (sub_add_cancel _ _)
 
-/-- The continuation homotopy is `J₁ t x` for `s ≤ 0`. -/
+/-- The continuation homotopy is $`J_1 t x` for $`s \le 0`. -/
 @[simp]
 theorem continuationAlmostComplex_of_nonpos (h₀ : ω.Compatible J₀) {z : ℝ × ℝ} (hz : z.1 ≤ 0)
     (x : M) : continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ z x = J₁ z.2 x :=
   h₀.eq_of_cayley_eq (tames_continuationAlmostComplex h₀ z x) (hJ₁ z.2 x) (by
     simp [smoothTransition.zero_of_nonpos hz])
 
-/-- The continuation homotopy is `J₂ t x` for `s ≥ 1`. -/
+/-- The continuation homotopy is $`J_2 t x` for $`s \ge 1`. -/
 @[simp]
 theorem continuationAlmostComplex_of_one_le (h₀ : ω.Compatible J₀) {z : ℝ × ℝ} (hz : 1 ≤ z.1)
     (x : M) : continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ z x = J₂ z.2 x :=
   h₀.eq_of_cayley_eq (tames_continuationAlmostComplex h₀ z x) (hJ₂ z.2 x) (by
     simp [smoothTransition.one_of_one_le hz])
 
-/-- Where the two families agree, the continuation homotopy is their common value, at every `s`. -/
+/-- Where the two families agree, the continuation homotopy is their common value, at every $`s`. -/
 theorem continuationAlmostComplex_of_eq (h₀ : ω.Compatible J₀) {z : ℝ × ℝ} {x : M}
     (h : J₁ z.2 x = J₂ z.2 x) : continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ z x = J₁ z.2 x :=
   h₀.eq_of_cayley_eq (tames_continuationAlmostComplex h₀ z x) (hJ₁ z.2 x) (by
     rw [cayley_continuationAlmostComplex, h, ← add_smul, sub_add_cancel, one_smul])
 
-/-- The continuation homotopy from a family to itself is that family at every `s`. -/
+/-- The continuation homotopy from a family to itself is that family at every $`s`. -/
 @[simp]
 theorem continuationAlmostComplex_self (h₀ : ω.Compatible J₀) (z : ℝ × ℝ) (x : M) :
     continuationAlmostComplex h₀ J₁ J₁ hJ₁ hJ₁ z x = J₁ z.2 x :=
   continuationAlmostComplex_of_eq h₀ rfl
 
-/-- The continuation homotopy of two families of period one in `t` has period one in `t`. -/
+/-- The continuation homotopy of two families of period one in $`t` has period one in $`t`. -/
 theorem periodic_continuationAlmostComplex (h₀ : ω.Compatible J₀) (hJ₁p : Periodic J₁ 1)
     (hJ₂p : Periodic J₂ 1) (s : ℝ) (x : M) :
     Periodic (fun t => continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ (s, t) x) 1 := fun t =>
@@ -159,7 +167,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
 
 /-- The Cayley transform of the continuation homotopy, as a continuous endomorphism, is the
-`β`-weighted combination of the Cayley transforms of the two families. -/
+$`\beta`-weighted combination of the Cayley transforms of the two families. -/
 theorem toContinuousLinearMap_cayley_continuationAlmostComplex (h₀ : ω.Compatible J₀)
     {J₁ J₂ : ℝ → M → AlmostComplexStructure V} {hJ₁ : ∀ t x, ω.Tames (J₁ t x)}
     {hJ₂ : ∀ t x, ω.Tames (J₂ t x)} (z : ℝ × ℝ) (x : M) :
@@ -171,9 +179,9 @@ theorem toContinuousLinearMap_cayley_continuationAlmostComplex (h₀ : ω.Compat
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The continuation homotopy is smooth at a point.** For families `J₁ t x` and `J₂ t x` of
-`ω`-tame structures which are `C^n` on `ℝ × M` at `(t, x)`, the continuation homotopy is `C^n`
-jointly in `z = (s, t)` and `x` at `((s, t), x)`. -/
+/-- *The continuation homotopy is smooth at a point.* For families $`J_1 t x` and $`J_2 t x` of
+{lean}`ω`-tame structures which are $`C^n` on $`\mathbb{R} \times M` at $`(t, x)`, the continuation
+homotopy is $`C^n` jointly in $`z = (s, t)` and $`x` at $`((s, t), x)`. -/
 theorem contMDiffAt_continuationAlmostComplex (h₀ : ω.Compatible J₀)
     {J₁ J₂ : ℝ → M → AlmostComplexStructure V} {hJ₁ : ∀ t x, ω.Tames (J₁ t x)}
     {hJ₂ : ∀ t x, ω.Tames (J₂ t x)} {n : ℕ∞} {p : (ℝ × ℝ) × M}
@@ -200,9 +208,9 @@ theorem contMDiffAt_continuationAlmostComplex (h₀ : ω.Compatible J₀)
     (hJ₂ p.1.2 p.2) hJ₂s).comp p hst.contMDiffAt
   exact ((contMDiffAt_const.sub hβ.contMDiffAt).smul h₁).add (hβ.contMDiffAt.smul h₂)
 
-/-- **The continuation homotopy is smooth.** For families `J₁ t x` and `J₂ t x` of `ω`-tame
-structures which are `C^n` on `ℝ × M`, the continuation homotopy is `C^n` jointly in
-`z = (s, t)` and `x`. -/
+/-- *The continuation homotopy is smooth.* For families $`J_1 t x` and $`J_2 t x` of {lean}`ω`-tame
+structures which are $`C^n` on $`\mathbb{R} \times M`, the continuation homotopy is $`C^n` jointly
+in $`z = (s, t)` and {lean}`x`. -/
 theorem contMDiff_continuationAlmostComplex (h₀ : ω.Compatible J₀)
     {J₁ J₂ : ℝ → M → AlmostComplexStructure V} {hJ₁ : ∀ t x, ω.Tames (J₁ t x)}
     {hJ₂ : ∀ t x, ω.Tames (J₂ t x)} {n : ℕ∞}
@@ -216,10 +224,10 @@ theorem contMDiff_continuationAlmostComplex (h₀ : ω.Compatible J₀)
           (continuationAlmostComplex h₀ J₁ J₂ hJ₁ hJ₂ p.1 p.2).toLinearMap) := fun _ =>
   contMDiffAt_continuationAlmostComplex h₀ (hJ₁s _) (hJ₂s _)
 
-/-- **The continuation homotopy over a vector space is smooth at a point.** For families `J₁ t x`
-and `J₂ t x` of `ω`-tame structures depending on a point `x` of a normed space `F`, which are `C^n`
-on `ℝ × F` at `(t, x)`, the continuation homotopy is `C^n` jointly in `z = (s, t)` and `x` at
-`((s, t), x)`. -/
+/-- *The continuation homotopy over a vector space is smooth at a point.* For families $`J_1 t x`
+and $`J_2 t x` of {lean}`ω`-tame structures depending on a point $`x` of a normed space {lean}`F`,
+which are $`C^n` on $`\mathbb{R} \times F` at $`(t, x)`, the continuation homotopy is $`C^n` jointly
+in $`z = (s, t)` and $`x` at $`((s, t), x)`. -/
 theorem contDiffAt_continuationAlmostComplex {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (h₀ : ω.Compatible J₀) {J₁ J₂ : ℝ → F → AlmostComplexStructure V}
     {hJ₁ : ∀ t x, ω.Tames (J₁ t x)} {hJ₂ : ∀ t x, ω.Tames (J₂ t x)} {n : ℕ∞} {p : (ℝ × ℝ) × F}
@@ -234,9 +242,10 @@ theorem contDiffAt_continuationAlmostComplex {F : Type*} [NormedAddCommGroup F]
     at hJ₁s hJ₂s ⊢
   exact contMDiffAt_continuationAlmostComplex h₀ hJ₁s hJ₂s
 
-/-- **The continuation homotopy over a vector space is smooth.** For families `J₁ t x` and
-`J₂ t x` of `ω`-tame structures depending on a point `x` of a normed space `F`, which are `C^n`
-on `ℝ × F`, the continuation homotopy is `C^n` jointly in `z = (s, t)` and `x`. -/
+/-- *The continuation homotopy over a vector space is smooth.* For families $`J_1 t x` and
+$`J_2 t x` of {lean}`ω`-tame structures depending on a point $`x` of a normed space {lean}`F`, which
+are $`C^n` on $`\mathbb{R} \times F`, the continuation homotopy is $`C^n` jointly in $`z = (s, t)`
+and $`x`. -/
 theorem contDiff_continuationAlmostComplex {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (h₀ : ω.Compatible J₀) {J₁ J₂ : ℝ → F → AlmostComplexStructure V}
     {hJ₁ : ∀ t x, ω.Tames (J₁ t x)} {hJ₂ : ∀ t x, ω.Tames (J₂ t x)} {n : ℕ∞}

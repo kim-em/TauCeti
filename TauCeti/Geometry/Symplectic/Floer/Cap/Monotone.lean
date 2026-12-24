@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of capped coefficients is pinned by the index on monotone targets
 
-A pair `(ω, c)` of an area and a first Chern number on spherical classes is *spherically
-monotone* with constant `τ` if `ω = τ c` on spherical classes; it is *positively* monotone when
-`τ > 0`. On the period group `Γ = PeriodGroup ω c` this reads `area = τ · chern`
-(`TauCeti.Floer.PeriodGroup.area_eq_mul_chern`).
+A pair $`(\omega, c)` of an area and a first Chern number on spherical classes is *spherically
+monotone* with constant $`\tau` if $`\omega = \tau c` on spherical classes; it is _positively_
+monotone when $`\tau > 0`. On the period group $`\Gamma = \operatorname{PeriodGroup}(\omega, c)`
+this reads $`\operatorname{area} = \tau \cdot \operatorname{chern}`
+({name}`TauCeti.Floer.PeriodGroup.area_eq_mul_chern`).
 
-Let `a` and `m` be an action and a grading on the caps of an orbit, that is, functions on a torsor
-`C` under `Γ` obeying the recapping laws `a (γ +ᵥ D) = area γ + a D` and
-`m (γ +ᵥ D) = 2 chern γ + m D`. On a monotone target both change in proportion under recapping, so
-`a D - (τ / 2) m D` is the same for every cap `D` of the orbit
-(`TauCeti.Floer.sub_eq_div_two_mul_sub_of_area_eq_mul_chern`). In other words the action of a capped
-orbit is `τ / 2` times its grading plus a constant depending only on the orbit
-(`TauCeti.Floer.eq_div_two_mul_add_sub_of_area_eq_mul_chern`).
+Let $`a` and $`m` be an action and a grading on the caps of an orbit, that is, functions on a torsor
+$`C` under $`\Gamma` obeying the recapping laws
+$`a(\gamma +_v D) = \operatorname{area}(\gamma) + a(D)` and
+$`m(\gamma +_v D) = 2 \operatorname{chern}(\gamma) + m(D)`. On a monotone target both change in
+proportion under recapping, so $`a D - (\tau / 2) m D` is the same for every cap $`D` of the orbit
+({forward}`TauCeti.Floer.sub_eq_div_two_mul_sub_of_area_eq_mul_chern`). In other words the action of
+a capped orbit is $`\tau / 2` times its grading plus a constant depending only on the orbit
+({forward}`TauCeti.Floer.eq_div_two_mul_add_sub_of_area_eq_mul_chern`).
 
-For a coefficient of the pair-of-pants product with input caps `D₁`, `D₂`, output cap `D₀` and
-class `A` (`TauCeti.Floer.productClass`), the topological energy and the index are
+For a coefficient of the pair-of-pants product with input caps $`D_1`, $`D_2`, output cap $`D_0` and
+class $`A` ({name}`TauCeti.Floer.productClass`), the topological energy and the index are
 
-`E(A) = a₁ D₁ + a₂ D₂ - a₀ D₀ + ω(A)` and `I(A) = m₁ D₁ + m₂ D₂ - m₀ D₀ + 2 c₁(A)`.
+$`E(A) = a_1 D_1 + a_2 D_2 - a_0 D_0 + \omega(A)` and
+$`I(A) = m_1 D_1 + m_2 D_2 - m_0 D_0 + 2 c_1(A)`.
 
-The energy identity of a Floer pair of pants `u` in class `A` says that its analytic energy is
-`E(A)` minus the integrated curvature of the perturbation, and its Fredholm index is `I(A) - n`
-on a target of dimension `2n`. On a monotone target the topological energy is determined by the
+The energy identity of a Floer pair of pants $`u` in class $`A` says that its analytic energy is
+$`E(A)` minus the integrated curvature of the perturbation, and its Fredholm index is $`I(A) - n`
+on a target of dimension $`2n`. On a monotone target the topological energy is determined by the
 index and the three uncapped orbits:
 
-`E(A) = (τ / 2) I(A) + (a₁ r₁ - (τ / 2) m₁ r₁) + (a₂ r₂ - (τ / 2) m₂ r₂) - (a₀ r₀ - (τ / 2) m₀ r₀)`
+$`E(A) = (\tau / 2) I(A) + (a_1 r_1 - (\tau / 2) m_1 r_1) + (a_2 r_2 - (\tau / 2) m_2 r_2) - (a_0 r_0 - (\tau / 2) m_0 r_0)`
 
-for any reference caps `rᵢ`
-(`TauCeti.Floer.add_sub_add_area_eq_div_two_mul_add_of_area_eq_mul_chern`).
-With finitely many orbits the difference `E(A) - (τ / 2) I(A)` is therefore bounded uniformly over
-all caps and classes (`TauCeti.Floer.exists_forall_abs_sub_div_two_mul_le_of_area_eq_mul_chern`),
-and on a positively monotone target the topological energy of every coefficient whose index is
-at most a fixed budget `N` is bounded above by one constant
-(`TauCeti.Floer.exists_forall_add_sub_add_area_le_of_area_eq_mul_chern`). Since the rigid counts
-of the product and the one-dimensional moduli spaces of its chain-level identities live in a
+for any reference caps $`r_i`
+({forward}`TauCeti.Floer.add_sub_add_area_eq_div_two_mul_add_of_area_eq_mul_chern`). With finitely
+many orbits the difference $`E(A) - (\tau / 2) I(A)` is therefore bounded uniformly over all caps
+and classes ({forward}`TauCeti.Floer.exists_forall_abs_sub_div_two_mul_le_of_area_eq_mul_chern`),
+and on a positively monotone target the topological energy of every coefficient whose index is at
+most a fixed budget $`N` is bounded above by one constant
+({forward}`TauCeti.Floer.exists_forall_add_sub_add_area_le_of_area_eq_mul_chern`). Since the rigid
+counts of the product and the one-dimensional moduli spaces of its chain-level identities live in a
 bounded range of indices, this is the energy ceiling of the positively monotone branch: below it,
 compactness and gluing are needed only up to one fixed energy. On a target where the first Chern
 number vanishes on spheres instead, the index does not see the class at all, and no such ceiling
@@ -54,9 +60,9 @@ symplectic manifold, their gradings and the energy identity are not used.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on the monotone case.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1 (Floer homology of monotone symplectic manifolds).
 -/
 
@@ -72,10 +78,10 @@ section Torsor
 
 variable {C : Type*} [AddTorsor (PeriodGroup ω c) C] {a : C → ℝ} {m : C → ℤ}
 
-/-- **On a monotone target the action changes by `τ / 2` times the grading.** If the area of
-every spherical class is `τ` times its first Chern number, an action `a` and a grading `m` obeying
-the recapping laws for area and twice the first Chern number satisfy
-`a D - a D' = (τ / 2) (m D - m D')` for any two caps `D`, `D'`. -/
+/-- *On a monotone target the action changes by $`\tau / 2` times the grading.* If the area of every
+spherical class is {lean}`τ` times its first Chern number, an action {lean}`a` and a grading
+{lean}`m` obeying the recapping laws for area and twice the first Chern number satisfy
+$`a D - a D' = (\tau / 2) (m D - m D')` for any two caps {lean}`D`, {lean}`D'`. -/
 theorem sub_eq_div_two_mul_sub_of_area_eq_mul_chern (h : ∀ s, ω s = τ * c s)
     (ha : ∀ (γ : PeriodGroup ω c) (D : C), a (γ +ᵥ D) = area ω c γ + a D)
     (hm : ∀ (γ : PeriodGroup ω c) (D : C), m (γ +ᵥ D) = 2 * chern ω c γ + m D) (D D' : C) :
@@ -87,10 +93,10 @@ theorem sub_eq_div_two_mul_sub_of_area_eq_mul_chern (h : ∀ s, ω s = τ * c s)
   have hchern' : (m D : ℝ) = 2 * chern ω c (D -ᵥ D') + m D' := by exact_mod_cast hchern
   linear_combination harea - τ / 2 * hchern'
 
-/-- **On a monotone target the action is determined by the grading.** If the area of every
-spherical class is `τ` times its first Chern number, then for an action `a` and a grading `m`
-obeying the recapping laws, `a D = (τ / 2) m D + (a r - (τ / 2) m r)` for every cap `D` and any
-reference cap `r`. -/
+/-- *On a monotone target the action is determined by the grading.* If the area of every spherical
+class is {lean}`τ` times its first Chern number, then for an action {lean}`a` and a grading
+{lean}`m` obeying the recapping laws, $`a D = (\tau / 2) m D + (a r - (\tau / 2) m r)` for every cap
+{lean}`D` and any reference cap {lean}`r`. -/
 theorem eq_div_two_mul_add_sub_of_area_eq_mul_chern (h : ∀ s, ω s = τ * c s)
     (ha : ∀ (γ : PeriodGroup ω c) (D : C), a (γ +ᵥ D) = area ω c γ + a D)
     (hm : ∀ (γ : PeriodGroup ω c) (D : C), m (γ +ᵥ D) = 2 * chern ω c γ + m D) (D r : C) :
@@ -105,12 +111,14 @@ variable {C₁ C₂ C₀ : Type*} [AddTorsor (PeriodGroup ω c) C₁] [AddTorsor
   [AddTorsor (PeriodGroup ω c) C₀] {a₁ : C₁ → ℝ} {a₂ : C₂ → ℝ} {a₀ : C₀ → ℝ}
   {m₁ : C₁ → ℤ} {m₂ : C₂ → ℤ} {m₀ : C₀ → ℤ}
 
-/-- **On a monotone target the topological energy of a product coefficient is pinned by its
-index.** If the area of every spherical class is `τ` times its first Chern number, and the
-actions `aᵢ` and gradings `mᵢ` of the two inputs and the output obey the recapping laws, then for
-caps `Dᵢ` and a class `γ`, such as the product class `productClass glue D₁ D₂ D₀`, the topological
-energy `a₁ D₁ + a₂ D₂ - a₀ D₀ + ω(γ)` is `τ / 2` times the index
-`m₁ D₁ + m₂ D₂ - m₀ D₀ + 2 c₁(γ)` plus a constant computed from any reference caps `rᵢ`. -/
+/-- *On a monotone target the topological energy of a product coefficient is pinned by its index.*
+If the area of every spherical class is {lean}`τ` times its first Chern number, and the actions
+$`a_i` and gradings $`m_i` of the two inputs and the output obey the recapping laws, then for caps
+$`D_i` and a class {lean}`γ`, such as the product class {name}`TauCeti.Floer.productClass` glue D₁
+D₂ D₀, that is $`\operatorname{productClass}(\mathrm{glue}, D_1, D_2, D_0)`, the topological energy
+$`a_1 D_1 + a_2 D_2 - a_0 D_0 + \omega(\gamma)` is $`\tau / 2` times the index
+$`m_1 D_1 + m_2 D_2 - m_0 D_0 + 2 c_1(\gamma)` plus a constant computed from any reference caps
+$`r_i`. -/
 theorem add_sub_add_area_eq_div_two_mul_add_of_area_eq_mul_chern (h : ∀ s, ω s = τ * c s)
     (ha₁ : ∀ (γ : PeriodGroup ω c) (D : C₁), a₁ (γ +ᵥ D) = area ω c γ + a₁ D)
     (hm₁ : ∀ (γ : PeriodGroup ω c) (D : C₁), m₁ (γ +ᵥ D) = 2 * chern ω c γ + m₁ D)
@@ -138,12 +146,12 @@ variable {ι₁ ι₂ ι₀ : Type*} [Finite ι₁] [Finite ι₂] [Finite ι₀
   {a₁ : ∀ i, C₁ i → ℝ} {a₂ : ∀ j, C₂ j → ℝ} {a₀ : ∀ k, C₀ k → ℝ}
   {m₁ : ∀ i, C₁ i → ℤ} {m₂ : ∀ j, C₂ j → ℤ} {m₀ : ∀ k, C₀ k → ℤ}
 
-/-- **With finitely many orbits the energy is the index up to a uniform constant.** On a monotone
-target with constant `τ`, let the caps of finitely many input orbits `i`, `j` and output orbits
-`k` carry actions and gradings obeying the recapping laws. Then the topological energy
-`a₁ D₁ + a₂ D₂ - a₀ D₀ + ω(γ)` of a capped triple and a class `γ` differs from `τ / 2` times its
-index `m₁ D₁ + m₂ D₂ - m₀ D₀ + 2 c₁(γ)` by at most one constant `C`, for all orbits, caps and
-classes. -/
+/-- *With finitely many orbits the energy is the index up to a uniform constant.* On a monotone
+target with constant {lean}`τ`, let the caps of finitely many input orbits $`i`, $`j` and output
+orbits $`k` carry actions and gradings obeying the recapping laws. Then the topological energy
+$`a_1 D_1 + a_2 D_2 - a_0 D_0 + \omega(\gamma)` of a capped triple and a class $`\gamma` differs
+from $`\tau / 2` times its index $`m_1 D_1 + m_2 D_2 - m_0 D_0 + 2 c_1(\gamma)` by at most one
+constant $`C`, for all orbits, caps and classes. -/
 theorem exists_forall_abs_sub_div_two_mul_le_of_area_eq_mul_chern (h : ∀ s, ω s = τ * c s)
     (ha₁ : ∀ i (γ : PeriodGroup ω c) (D : C₁ i), a₁ i (γ +ᵥ D) = area ω c γ + a₁ i D)
     (hm₁ : ∀ i (γ : PeriodGroup ω c) (D : C₁ i), m₁ i (γ +ᵥ D) = 2 * chern ω c γ + m₁ i D)
@@ -168,11 +176,12 @@ theorem exists_forall_abs_sub_div_two_mul_le_of_area_eq_mul_chern (h : ∀ s, ω
     (ha₀ k) (hm₀ k) D₁ (r₁ i) D₂ (r₂ j) D₀ (r₀ k) γ, add_sub_cancel_left]
   exact hC ⟨(i, j, k), rfl⟩
 
-/-- **The energy ceiling of a positively monotone target.** On a target with `ω = τ c` on
-spherical classes and `τ ≥ 0`, let the caps of finitely many input orbits `i`, `j` and output
-orbits `k` carry actions and gradings obeying the recapping laws. For every index budget `N` there
-is one constant `C` bounding the topological energy `a₁ D₁ + a₂ D₂ - a₀ D₀ + ω(γ)` of every
-capped triple and class `γ` whose index `m₁ D₁ + m₂ D₂ - m₀ D₀ + 2 c₁(γ)` is at most `N`. -/
+/-- *The energy ceiling of a positively monotone target.* On a target with $`\omega = \tau c` on
+spherical classes and $`\tau \ge 0`, let the caps of finitely many input orbits $`i`, $`j` and
+output orbits $`k` carry actions and gradings obeying the recapping laws. For every index budget
+{lean}`N` there is one constant $`C` bounding the topological energy
+$`a_1 D_1 + a_2 D_2 - a_0 D_0 + \omega(\gamma)` of every capped triple and class $`\gamma` whose
+index $`m_1 D_1 + m_2 D_2 - m_0 D_0 + 2 c_1(\gamma)` is at most {lean}`N`. -/
 theorem exists_forall_add_sub_add_area_le_of_area_eq_mul_chern (h : ∀ s, ω s = τ * c s)
     (hτ : 0 ≤ τ)
     (ha₁ : ∀ i (γ : PeriodGroup ω c) (D : C₁ i), a₁ i (γ +ᵥ D) = area ω c γ + a₁ i D)

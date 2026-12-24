@@ -14,79 +14,89 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Chart
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Topology.MetricSpace.Annulus
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annuli of small energy for Floer solutions in a closed manifold
 
-In Gromov–Floer compactness a bubble is joined to the rest of the limit through *necks*: annuli
-`a ≤ |w - w₀| ≤ b` of the domain, read in the complex coordinate `w` of `ℝ × ℝ`
-(`Complex.equivRealProdCLM`), carrying little energy, whose moduli `b / a` may be unbounded. For
-Floer solutions whose necks are mapped into one chart, the neck estimates are
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Chart`. In a closed manifold a long neck is
-not a priori in one chart. This file proves that a neck of small energy and small size is mapped
-into one chart, and from there the neck estimates in a closed manifold, for solutions `u` of the
-Floer equation `(du - X_K)^{0,1} = 0` for perturbations `K = K_s ds + K_t dt` and domain-dependent
-structures `J(z, x)`, with the Floer energy density `ρ = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})`.
+In Gromov–Floer compactness a bubble is joined to the rest of the limit through _necks_: annuli
+$`a \le |w - w_0| \le b` of the domain, read in the complex coordinate $`w` of
+$`\mathbb{R} \times \mathbb{R}` ({name}`Complex.equivRealProdCLM`), carrying little energy, whose
+moduli $`b / a` may be unbounded. For Floer solutions whose necks are mapped into one chart, the
+neck estimates are {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Annulus.Chart`. In a
+closed manifold a long neck is not a priori in one chart. This file proves that a neck of small
+energy and small size is mapped into one chart, and from there the neck estimates in a closed
+manifold, for solutions $`u` of the Floer equation $`(du - X_K)^{0,1} = 0` for perturbations
+$`K = K_s ds + K_t dt` and domain-dependent structures $`J(z, x)`, with the Floer energy density
+$`\rho = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in `M` are measured through an
-injective differentiable map `e : M → F`, such as a Whitney embedding, with the structures uniformly
-tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards
-`d e (X_{K_s})`, `d e (X_{K_t})` at most `B`, on a compact window `D` of the domain. In the first
-two results the data may also depend on a parameter in a compact window.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F`, such as a Whitney embedding, with the
+structures uniformly tame with respect to $`e`, $`c \|de(v)\|^2 \le \omega(v, J v)` with $`c > 0`,
+and the pushforwards $`d e (X_{K_s})`, $`d e (X_{K_t})` at most $`B`, on a compact window $`D` of
+the domain. In the first two results the data may also depend on a parameter in a compact window.
 
-* **Small scaled energy density on annuli**
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus`, in the namespace
-  `TauCeti.SmoothTwoForm`). For every `η > 0` there is `δ > 0` such that if the annulus
-  `a / 4 ≤ |w - w₀| ≤ 2b` has energy less than `δ` and `b² < δ`, then `|w - w₀|² ρ(w) < η` on the
-  annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2`. The disc of radius `|w - w₀| / 8` about `w`, in the sup norm
-  of `ℝ × ℝ`, lies in the larger annulus, and small energy on a small disc bounds the scaled energy
-  density at its centre
-  (`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt`).
-* **The circles of an annulus of small energy have small image**
-  (`IsNondegenerate.exists_pos_forall_dist_lt_circle_of_annulus`). For every `ε > 0` there is
-  `δ > 0` such that, under the energy and radius bounds above, every circle `|w - w₀| = t` with
-  `a / 2 ≤ t ≤ 3b / 2` has image of diameter less than `ε` through `e`. On such a circle
-  `|w - w₀|² ρ(w) ≤ η` bounds the diameter of the image by `2π (√(η / c) + B t)`
-  (`IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`).
+* *Small scaled energy density on annuli*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`). For every $`\eta > 0` there is $`\delta > 0` such
+  that if the annulus $`a / 4 \le |w - w_0| \le 2b` has energy less than $`\delta` and
+  $`b^2 < \delta`, then $`|w - w_0|^2 \rho(w) < \eta` on the annulus
+  $`a / 2 \le |w - w_0| \le 3b / 2`. The disc of radius $`|w - w_0| / 8` about $`w`, in the sup norm
+  of $`\mathbb{R} \times \mathbb{R}`, lies in the larger annulus, and small energy on a small disc
+  bounds the scaled energy density at its centre
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt`).
+* *The circles of an annulus of small energy have small image*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_dist_lt_circle_of_annulus)}`IsNondegenerate.exists_pos_forall_dist_lt_circle_of_annulus`).
+  For every $`\varepsilon > 0` there is $`\delta > 0` such that, under the energy and radius bounds
+  above, every circle $`|w - w_0| = t` with $`a / 2 \le t \le 3b / 2` has image of diameter less
+  than $`\varepsilon` through $`e`. On such a circle $`|w - w_0|^2 \rho(w) \le \eta` bounds the
+  diameter of the image by $`2\pi (\sqrt{\eta / c} + B t)`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle)}`IsNondegenerate.dist_le_of_sq_mul_floerEnergyDensity_le_circle`).
 
-For data `J(z, x)`, `K_s(z)`, `K_t(z)` depending on the domain point only, `C²` in charts over an
-open set `O ⊇ D` on which `J` is tamed by `ω`, the neck estimates follow:
+For data $`J(z, x)`, $`K_s(z)`, $`K_t(z)` depending on the domain point only, $`C^2` in charts over
+an open set $`O \supseteq D` on which $`J` is tamed by $`\omega`, the neck estimates follow:
 
-* **Small image** (`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`). For every
-  `ε > 0` there is `δ > 0` such that if `u` is defined on the annulus `a / 4 ≤ |w - w₀| ≤ 2b` with
-  energy less than `δ` there and `b² < δ`, then the annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2` has image of
-  diameter less than `ε` through `e`.
-* **Collar control** (`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq`).
-  There are `δ > 0` and `C` such that, under the same hypotheses and `0 < a ≤ b`, the energy of the
-  neck `a ≤ |w - w₀| ≤ b` is at most `C (E_a + E_b + b²)`, where `E_a`, `E_b` are the energies of
-  its collars `a / 2 ≤ |w - w₀| ≤ 3a / 2` and `b / 2 ≤ |w - w₀| ≤ 3b / 2`.
-* **No energy lost in the necks, and the middles shrink**
-  (`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto`,
-  `IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto`). There is `δ > 0`
-  such that, along a filter, for annuli `a / 4 ≤ |w - w₀| ≤ 2b` with `0 < a ≤ b` and of energy
-  eventually less than `δ`, if the energies of the collars and the outer radii tend to `0`, so do
-  the energies of the necks, and the images of their middles `2a ≤ |w - w₀| ≤ 3b / 4` have
-  diameters tending to `0`. These are the statements used in the bubbling analysis of
-  Gromov–Floer compactness: no energy remains in the necks between a bubble and its bubbling
-  point, and the bubble is attached at the limit of the necks.
+* *Small image*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt)}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`).
+  For every $`\varepsilon > 0` there is $`\delta > 0` such that if $`u` is defined on the annulus
+  $`a / 4 \le |w - w_0| \le 2b` with energy less than $`\delta` there and $`b^2 < \delta`, then the
+  annulus $`a / 2 \le |w - w_0| \le 3b / 2` has image of diameter less than $`\varepsilon` through
+  $`e`.
+* *Collar control*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq)}`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq`).
+  There are $`\delta > 0` and $`C` such that, under the same hypotheses and $`0 < a \le b`, the
+  energy of the neck $`a \le |w - w_0| \le b` is at most $`C (E_a + E_b + b^2)`, where $`E_a`,
+  $`E_b` are the energies of its collars $`a / 2 \le |w - w_0| \le 3a / 2` and
+  $`b / 2 \le |w - w_0| \le 3b / 2`.
+* *No energy lost in the necks, and the middles shrink*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto)}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto)}`IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto`).
+  There is $`\delta > 0` such that, along a filter, for annuli $`a / 4 \le |w - w_0| \le 2b` with
+  $`0 < a \le b` and of energy eventually less than $`\delta`, if the energies of the collars and
+  the outer radii tend to $`0`, so do the energies of the necks, and the images of their middles
+  $`2a \le |w - w_0| \le 3b / 4` have diameters tending to $`0`. These are the statements used in
+  the bubbling analysis of Gromov–Floer compactness: no energy remains in the necks between a bubble
+  and its bubbling point, and the bubble is attached at the limit of the necks.
 
-The thresholds do not depend on the modulus `b / a`. The proofs go by contradiction through
-sequences of solutions with energies and outer radii tending to `0`
-(`IsNondegenerate.exists_strictMono_annulus_of_lt_one_div`), as for pseudoholomorphic maps in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Neck`, where the energy density is scale invariant
-and no condition on `b` is imposed. Along a subsequence a point of the inner circle converges in
-the domain and its image converges to a point `q` of `M`. In the chart at `q` the inner circles,
-of small image, lie near its centre, and an induction on the outer radius
-(`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`) keeps the whole annulus in a compact ball of
-the chart: an annulus mapped into the ball has small image in the chart
-(`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`). There the
-collar estimate in a chart applies
-(`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`).
+The thresholds do not depend on the modulus $`b / a`. The proofs go by contradiction through
+sequences of solutions with energies and outer radii tending to $`0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_annulus_of_lt_one_div`), as for
+pseudoholomorphic maps in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Neck`,
+where the energy density is scale invariant and no condition on $`b` is imposed. Along a subsequence
+a point of the inner circle converges in the domain and its image converges to a point $`q` of $`M`.
+In the chart at $`q` the inner circles, of small image, lie near its centre, and an induction on the
+outer radius ({name}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`) keeps the whole annulus in
+a compact ball of the chart: an annulus mapped into the ball has small image in the chart
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt)}`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`).
+There the collar estimate in a chart applies
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt)}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (long cylinders of small energy in the proof
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (long cylinders of small energy in the proof
   that bubbles connect) and Section 8.1 (the inhomogeneous Cauchy–Riemann equation).
 -/
 
@@ -109,15 +119,16 @@ variable [I.Boundaryless] [CompactSpace M] {P : Type*} [NormedAddCommGroup P] [N
   [FiniteDimensional ℝ P] {Ks Kt : P → ℝ × ℝ → M → ℝ}
   {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Small energy on an annulus bounds the scaled energy density of Floer solutions in its
-middle.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt` in the
-namespace `TauCeti.SmoothTwoForm`, for every `η > 0` there is `δ > 0` with the following property.
-Let `u` be a `C³` solution of the Floer equation `(du - X_{K_p})^{0,1} = 0` for `J_p(z, u)` on an
-open set `Ω ⊆ D`, for a parameter `p ∈ C`, and let `Ω` contain the annulus
-`a / 4 ≤ |w - w₀| ≤ 2b`, read in the complex coordinate `w`. If the energy of the annulus is less
-than `δ` and `b² < δ`, then `|w - w₀|² ρ(w) < η` on the annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2`, for the
-Floer energy density `ρ`. The threshold does not depend on the modulus `b / a`. -/
+/-- *Small energy on an annulus bounds the scaled energy density of Floer solutions in its middle.*
+Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_of_sq_add_setIntegral_lt` in
+the namespace {name}`TauCeti.SmoothTwoForm`, for every $`\eta > 0` there is $`\delta > 0` with the
+following property. Let $`u` be a $`C^3` solution of the Floer equation $`(du - X_{K_p})^{0,1} = 0`
+for $`J_p(z, u)` on an open set $`\Omega \subseteq D`, for a parameter $`p \in C`, and let $`\Omega`
+contain the annulus $`a / 4 \le |w - w_0| \le 2b`, read in the complex coordinate $`w`. If the
+energy of the annulus is less than $`\delta` and $`b^2 < \delta`, then $`|w - w_0|^2 \rho(w) < \eta`
+on the annulus $`a / 2 \le |w - w_0| \le 3b / 2`, for the Floer energy density $`\rho`. The
+threshold does not depend on the modulus $`b / a`. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -180,14 +191,15 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus
     _ < 64 * (η / 64) := by gcongr
     _ = η := by ring
 
-/-- **The circles of an annulus of small energy have small image.** Under the hypotheses of
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus` in the namespace
-`TauCeti.SmoothTwoForm`, for every `ε > 0` there is `δ > 0` with the following property. Let `u`
-be a `C³` solution of the Floer equation `(du - X_{K_p})^{0,1} = 0` for `J_p(z, u)` on an open set
-`Ω ⊆ D`, for a parameter `p ∈ C`, and let `Ω` contain the annulus `a / 4 ≤ |w - w₀| ≤ 2b`, read in
-the complex coordinate `w`. If the energy of the annulus is less than `δ` and `b² < δ`, then for
-every `t > 0` with `a / 2 ≤ t ≤ 3b / 2`, any two points of the circle `|w - w₀| = t` have images
-within `ε` of each other through `e`. The threshold does not depend on the modulus `b / a`. -/
+/-- *The circles of an annulus of small energy have small image.* Under the hypotheses of
+{name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_lt_annulus` in the namespace
+{name}`TauCeti.SmoothTwoForm`, for every $`\varepsilon > 0` there is $`\delta > 0` with the
+following property. Let $`u` be a $`C^3` solution of the Floer equation $`(du - X_{K_p})^{0,1} = 0`
+for $`J_p(z, u)` on an open set $`\Omega \subseteq D`, for a parameter $`p \in C`, and let $`\Omega`
+contain the annulus $`a / 4 \le |w - w_0| \le 2b`, read in the complex coordinate $`w`. If the
+energy of the annulus is less than $`\delta` and $`b^2 < \delta`, then for every $`t > 0` with
+$`a / 2 \le t \le 3b / 2`, any two points of the circle $`|w - w_0| = t` have images within
+{lean}`ε` of each other through {lean}`e`. The threshold does not depend on the modulus $`b / a`. -/
 theorem IsNondegenerate.exists_pos_forall_dist_lt_circle_of_annulus
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} (hW : IsOpen W)
@@ -259,11 +271,12 @@ section Neck
 variable [I.Boundaryless] [CompactSpace M] {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- The two estimates above for Floer data `J`, `K_s`, `K_t` depending only on the domain point:
-for every `η, m > 0` there is `δ > 0` such that, on an annulus `a / 4 ≤ |w - w₀| ≤ 2b` of energy
-less than `δ`, with `b² < δ`, the scaled energy density is less than `η` on the annulus
-`a / 2 ≤ |w - w₀| ≤ 3b / 2`, and the circles of that annulus have images of diameter less than
-`m` through `e`. They are the case of a one-point parameter window. -/
+/-- The two estimates above for Floer data {lean}`J`, $`K_s`, $`K_t` depending only on the domain
+point: for every $`\eta, m > 0` there is $`\delta > 0` such that, on an annulus
+$`a / 4 \le |w - w_0| \le 2b` of energy less than $`\delta`, with $`b^2 < \delta`, the scaled energy
+density is less than {lean}`η` on the annulus $`a / 2 \le |w - w_0| \le 3b / 2`, and the circles of
+that annulus have images of diameter less than {lean}`m` through {lean}`e`. They are the case of a
+one-point parameter window. -/
 private theorem IsNondegenerate.exists_pos_forall_sq_mul_lt_and_dist_lt_circle
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {O D : Set (ℝ × ℝ)} (hO : IsOpen O) (hD : IsCompact D) (hDO : D ⊆ O)
@@ -314,14 +327,15 @@ private theorem IsNondegenerate.exists_pos_forall_sq_mul_lt_and_dist_lt_circle
       (hb.trans_le (min_le_right _ _))⟩⟩
 
 omit [CompactSpace M] in
-/-- **The estimates in a chart with a common radius.** Under the hypotheses on `ω`, `J`, `K_s`,
-`K_t` and `O` of `IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, let `q ∈ M` and
-`z₁ ∈ O`. There is `r > 0`, with the closed ball of radius `r` about `φ q` in the target of the
-chart `φ` at `q`, for which both the small-image estimate
-(`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`) and the
+/-- *The estimates in a chart with a common radius.* Under the hypotheses on {lean}`ω`, {lean}`J`,
+$`K_s`, $`K_t` and {lean}`O` of
+{forward}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, let $`q \in M` and
+$`z_1 \in O`. There is $`r > 0`, with the closed ball of radius $`r` about $`\varphi q` in the
+target of the chart $`\varphi` at {lean}`q`, for which both the small-image estimate
+({name}`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`) and the
 collar control
-(`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`) hold
-for annuli within `r` of `z₁` mapped into the chart within `r` of `φ q`. -/
+({name}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`) hold
+for annuli within $`r` of {lean}`z₁` mapped into the chart within $`r` of $`\varphi q`. -/
 private theorem IsNondegenerate.exists_pos_estimates_inChartAt (hω : ω.IsNondegenerate)
     {O : Set (ℝ × ℝ)} (hO : IsOpen O)
     (hJ : ∀ α, ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J) (O ×ˢ (extChartAt I α).target))
@@ -398,20 +412,22 @@ private theorem IsNondegenerate.exists_pos_estimates_inChartAt (hω : ω.IsNonde
     (fun w hw ↦ ⟨(hAU w hw).1, closedBall_subset_closedBall hrr₁ (hAU w hw).2⟩)
     fun w hw ↦ ⟨(hAK hw).1, closedBall_subset_closedBall hrr₁ (hAK hw).2⟩⟩
 
-/-- **A neck whose inner circle is mapped near the centre of a chart lies in the chart.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, let `φ` be the chart
-at `q ∈ M`, let `r > 0` with the closed ball of radius `r` about `φ q` in its target, and let the
-small-image estimate in the chart hold for annuli within `r` of `z₁` mapped within `r` of `φ q`,
-as given by `IsNondegenerate.exists_pos_estimates_inChartAt`. For every `ε > 0` there is `δ > 0`
-with the following property. Let `u` be a `C³` solution of the Floer equation on an open set
-`Ω ⊆ D` containing the annulus `a / 4 ≤ |w - w₀| ≤ 2b`, `0 < a`, within `r` of `z₁`, and let
-`u` map the point `w₀ + a / 2` into the chart within `r / 8` of `φ q`. If the energy of the annulus
-is less than `δ` and `b < δ`, then `u` maps the annulus `a / 2 ≤ |w - w₀| ≤ 3b / 2` into the chart,
-within `r` of `φ q`, to a set of diameter less than `ε`.
+/-- *A neck whose inner circle is mapped near the centre of a chart lies in the chart.* Under the
+hypotheses of {forward}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, let $`\varphi`
+be the chart at $`q \in M`, let $`r > 0` with the closed ball of radius {lean}`r` about $`\varphi q`
+in its target, and let the small-image estimate in the chart hold for annuli within {lean}`r` of
+{lean}`z₁` mapped within {lean}`r` of $`\varphi q`, as given by
+{name}`IsNondegenerate.exists_pos_estimates_inChartAt`. For every $`\varepsilon > 0` there is
+$`\delta > 0` with the following property. Let $`u` be a $`C^3` solution of the Floer equation on an
+open set $`\Omega \subseteq D` containing the annulus $`a / 4 \le |w - w_0| \le 2b`, $`0 < a`,
+within {lean}`r` of {lean}`z₁`, and let $`u` map the point $`w_0 + a / 2` into the chart within
+$`r / 8` of $`\varphi q`. If the energy of the annulus is less than $`\delta` and $`b < \delta`,
+then $`u` maps the annulus $`a / 2 \le |w - w_0| \le 3b / 2` into the chart, within {lean}`r` of
+$`\varphi q`, to a set of diameter less than {lean}`ε`.
 
-The inner circle has small image, hence lies within `r / 4` of `φ q`, and an induction on the outer
-radius (`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`) keeps the annulus in the chart, since
-an annulus mapped into the ball has small image there. -/
+The inner circle has small image, hence lies within $`r / 4` of $`\varphi q`, and an induction on
+the outer radius ({name}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`) keeps the annulus in
+the chart, since an annulus mapped into the ball has small image there. -/
 private theorem IsNondegenerate.exists_pos_forall_mapsTo_and_norm_sub_lt_annulus
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {O D : Set (ℝ × ℝ)} (hO : IsOpen O) (hD : IsCompact D) (hDO : D ⊆ O)
@@ -510,7 +526,7 @@ private theorem IsNondegenerate.exists_pos_forall_mapsTo_and_norm_sub_lt_annulus
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
 /-- If the energies of a sequence of annuli and the squares of their outer scale parameters
-are bounded above by `1 / (n + 1)`, the energies and scales tend to zero. Tameness and the Floer
+are bounded above by $`1 / (n + 1)`, the energies and scales tend to zero. Tameness and the Floer
 equation give nonnegativity without regularity assumptions. -/
 private theorem IsNondegenerate.tendsto_setIntegral_annulus_and_tendsto_of_floer
     (hω : ω.IsNondegenerate) {V : Set (ℝ × ℝ)}
@@ -533,8 +549,8 @@ private theorem IsNondegenerate.tendsto_setIntegral_annulus_and_tendsto_of_floer
   exact Real.tendsto_sq_nhds_zero_iff.mp (squeeze_zero (fun n ↦ sq_nonneg (b n))
     (fun n ↦ (hb n).le) tendsto_one_div_add_atTop_nhds_zero_nat)
 
-/-- Along a subsequence the images of the marked points `w₀ₙ + aₙ / 2` converge, and the
-whole annuli shrink to a single point of `D`. No regularity of the maps is needed. -/
+/-- Along a subsequence the images of the marked points $`w_{0n} + a_n / 2` converge, and the
+whole annuli shrink to a single point of {lean}`D`. No regularity of the maps is needed. -/
 private theorem exists_strictMono_tendsto_of_shrinking_annuli {X : Type*} [TopologicalSpace X]
     [SeqCompactSpace X] (u : ℕ → ℝ × ℝ → X) {D : Set (ℝ × ℝ)} (hD : IsCompact D)
     {w₀ : ℕ → ℂ} {a b : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hab : ∀ n, a n ≤ 4 * b n)
@@ -565,23 +581,25 @@ private theorem exists_strictMono_tendsto_of_shrinking_annuli {X : Type*} [Topol
   simp only [Function.comp_apply] at hw
   linarith [hw.2, hab (τ (φ k))]
 
-/-- **The neck estimates along a sequence.** Under the hypotheses on `ω`, `e`, `J`, `K_s`, `K_t`,
-`O` and `D` of `IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, let `uₙ` be `C³`
-solutions of the Floer equation on open sets `Ωₙ ⊆ D` containing the annuli
-`aₙ / 4 ≤ |w - w₀ₙ| ≤ 2bₙ`, `0 < aₙ ≤ 3bₙ`, whose energies and `bₙ²` are less than `1 / (n + 1)`,
-as in the contradiction arguments of the statements below. Then along a
-subsequence the images of the annuli `aₙ / 2 ≤ |w - w₀ₙ| ≤ 3bₙ / 2` have diameters through `e`
-tending to `0`, and there is a constant `K` such that eventually, if `aₙ ≤ bₙ`, the energy of the
-neck `aₙ ≤ |w - w₀ₙ| ≤ bₙ` is at most `K` times the sum of the energies of its collars
-`aₙ / 2 ≤ |w - w₀ₙ| ≤ 3aₙ / 2` and `bₙ / 2 ≤ |w - w₀ₙ| ≤ 3bₙ / 2` and of `bₙ²`.
+/-- *The neck estimates along a sequence.* Under the hypotheses on {lean}`ω`, {lean}`e`, {lean}`J`,
+$`K_s`, $`K_t`, {lean}`O` and {lean}`D` of
+{forward}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, let $`u_n` be $`C^3`
+solutions of the Floer equation on open sets $`\Omega_n \subseteq D` containing the annuli
+$`a_n / 4 \le |w - w_{0n}| \le 2b_n`, $`0 < a_n \le 3b_n`, whose energies and $`b_n^2` are less than
+$`1 / (n + 1)`, as in the contradiction arguments of the statements below. Then along a subsequence
+the images of the annuli $`a_n / 2 \le |w - w_{0n}| \le 3b_n / 2` have diameters through {lean}`e`
+tending to $`0`, and there is a constant $`K` such that eventually, if $`a_n \le b_n`, the energy of
+the neck $`a_n \le |w - w_{0n}| \le b_n` is at most $`K` times the sum of the energies of its
+collars $`a_n / 2 \le |w - w_{0n}| \le 3a_n / 2` and $`b_n / 2 \le |w - w_{0n}| \le 3b_n / 2` and of
+$`b_n^2`.
 
-The subsequence is chosen so that the points `pₙ = w₀ₙ + aₙ / 2` converge in the domain, to a
-point `z₁ ∈ D`, and their images converge to a point `q`. In the chart at `q`, the annuli are
-eventually mapped into a fixed ball (`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`): the
-inner circles have small image, and an annulus mapped into the ball has small image in the chart
-(`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`). There the
-collar estimate in a chart applies
-(`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`). -/
+The subsequence is chosen so that the points $`p_n = w_{0n} + a_n / 2` converge in the domain, to a
+point $`z_1 \in D`, and their images converge to a point $`q`. In the chart at $`q`, the annuli are
+eventually mapped into a fixed ball ({name}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`):
+the inner circles have small image, and an annulus mapped into the ball has small image in the chart
+({name}`IsNondegenerate.exists_pos_forall_exists_pos_forall_norm_sub_lt_annulus_inChartAt`). There
+the collar estimate in a chart applies
+({name}`IsNondegenerate.exists_pos_exists_pos_exists_forall_setIntegral_annulus_le_inChartAt`). -/
 private theorem IsNondegenerate.exists_strictMono_annulus_of_lt_one_div
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {O D : Set (ℝ × ℝ)} (hO : IsOpen O) (hD : IsCompact D) (hDO : D ⊆ O)
@@ -667,20 +685,23 @@ private theorem IsNondegenerate.exists_strictMono_annulus_of_lt_one_div
       ((hle (by linarith) (by linarith)).trans_lt hEk)
       ((hle (by linarith) (by linarith)).trans_lt hEk) hbk).2
 
-/-- **A long annulus of small energy of a Floer solution in a closed manifold has small image.**
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, and let `e : M → F` be
-an injective differentiable map into a normed space, such as a Whitney embedding. Let the
-structures `J(z, x)` and the Hamiltonian vector fields of `K_s`, `K_t`, read in every chart, be
-`C²` on `O × (chart target)` for an open set `O ⊆ ℝ × ℝ` of domain points, with `J(z, x)` tamed by
-`ω` for `z ∈ O`, and over a compact window `D ⊆ O` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, with `‖d e (X_{K_s})‖, ‖d e (X_{K_t})‖ ≤ B`. For every
-`ε > 0` there is `δ > 0` with the following property. Let `u` be a `C³` solution of the Floer
-equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `Ω ⊆ D` containing the annulus
-`a / 4 ≤ |w - w₀| ≤ 2b`, `a > 0`, read in the complex coordinate `w` of `ℝ × ℝ`. If the energy of
-this annulus is less than `δ` and `b² < δ`, then any two points of the annulus
-`a / 2 ≤ |w - w₀| ≤ 3b / 2` have images within `ε` of each other through `e`. The threshold does
-not depend on the modulus `b / a`: a long neck of small energy and small size has small image, so
-it lies in a single chart. -/
+/-- *A long annulus of small energy of a Floer solution in a closed manifold has small image.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, and let
+$`e : M \to F` be an injective differentiable map into a normed space, such as a Whitney embedding.
+Let the structures $`J(z, x)` and the Hamiltonian vector fields of $`K_s`, $`K_t`, read in every
+chart, be $`C^2` on $`O \times (\text{chart target})` for an open set
+$`O \subseteq \mathbb{R} \times \mathbb{R}` of domain points, with $`J(z, x)` tamed by {lean}`ω` for
+$`z \in O`, and over a compact window $`D \subseteq O` uniformly tame with respect to {lean}`e`,
+$`c \|de(v)\|^2 \le \omega(v, J v)` with $`c > 0`, with
+$`\|d e (X_{K_s})\|, \|d e (X_{K_t})\| \le B`. For every $`\varepsilon > 0` there is $`\delta > 0`
+with the following property. Let $`u` be a $`C^3` solution of the Floer equation
+$`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set $`\Omega \subseteq D` containing the annulus
+$`a / 4 \le |w - w_0| \le 2b`, $`a > 0`, read in the complex coordinate $`w` of
+$`\mathbb{R} \times \mathbb{R}`. If the energy of this annulus is less than $`\delta` and
+$`b^2 < \delta`, then any two points of the annulus $`a / 2 \le |w - w_0| \le 3b / 2` have images
+within {lean}`ε` of each other through {lean}`e`. The threshold does not depend on the modulus
+$`b / a`: a long neck of small energy and small size has small image, so it lies in a single chart.
+-/
 theorem IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {O D : Set (ℝ × ℝ)} (hO : IsOpen O) (hD : IsCompact D) (hDO : D ⊆ O)
@@ -715,14 +736,15 @@ theorem IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt
   obtain ⟨k, hk⟩ := (hdiam ε hε).exists
   exact (hdist (σ k)).not_gt (hk _ (hw₁ _) _ (hw₂ _))
 
-/-- **The energy of a neck of a Floer solution in a closed manifold is controlled by its
-collars.** Under the hypotheses of `IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`,
-there are `δ > 0` and `C` with the following property. Let `u` be a `C³` solution of the Floer
-equation on an open set `Ω ⊆ D` containing the annulus `a / 4 ≤ |w - w₀| ≤ 2b`, `0 < a ≤ b`, read
-in the complex coordinate `w`, with energy less than `δ` there and with `b² < δ`. Then the energy of
-the neck `a ≤ |w - w₀| ≤ b` is at most `C (E_a + E_b + b²)`, where `E_a` and `E_b` are the energies
-of its collars `a / 2 ≤ |w - w₀| ≤ 3a / 2` and `b / 2 ≤ |w - w₀| ≤ 3b / 2`, whatever the modulus
-`b / a` of the neck. -/
+/-- *The energy of a neck of a Floer solution in a closed manifold is controlled by its collars.*
+Under the hypotheses of {name}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, there
+are $`\delta > 0` and $`C` with the following property. Let $`u` be a $`C^3` solution of the Floer
+equation on an open set $`\Omega \subseteq D` containing the annulus $`a / 4 \le |w - w_0| \le 2b`,
+$`0 < a \le b`, read in the complex coordinate $`w`, with energy less than $`\delta` there and with
+$`b^2 < \delta`. Then the energy of the neck $`a \le |w - w_0| \le b` is at most
+$`C (E_a + E_b + b^2)`, where $`E_a` and $`E_b` are the energies of its collars
+$`a / 2 \le |w - w_0| \le 3a / 2` and $`b / 2 \le |w - w_0| \le 3b / 2`, whatever the modulus
+$`b / a` of the neck. -/
 theorem IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {O D : Set (ℝ × ℝ)} (hO : IsOpen O) (hD : IsCompact D) (hDO : D ⊆ O)
@@ -771,14 +793,15 @@ theorem IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq
   have hKσ : K ≤ σ k := (Nat.le_ceil K).trans (by exact_mod_cast hkK.trans (hσ.id_le k))
   exact (hlt (σ k)).not_ge ((hk habk).trans (mul_le_mul_of_nonneg_right hKσ hcol))
 
-/-- **No energy is lost in the necks of Floer solutions in a closed manifold.** Under the
-hypotheses of `IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, there is `δ > 0` with
-the following property. Along a filter `l`, let `u i` be `C³` solutions of the Floer equation on
-open sets `Ω i ⊆ D` containing the annuli `a i / 4 ≤ |w - w₀ i| ≤ 2 b i`, `0 < a i ≤ b i`, with
-energy less than `δ` there. If the energies of the collars `a i / 2 ≤ |w - w₀ i| ≤ 3 a i / 2` and
-`b i / 2 ≤ |w - w₀ i| ≤ 3 b i / 2` and the outer radii `b i` tend to `0`, then the energies of the
-necks `a i ≤ |w - w₀ i| ≤ b i` tend to `0`, whatever their moduli
-(`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq`). In the bubbling
+/-- *No energy is lost in the necks of Floer solutions in a closed manifold.* Under the hypotheses
+of {name}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`, there is $`\delta > 0` with
+the following property. Along a filter $`l`, let $`u(i)` be $`C^3` solutions of the Floer equation
+on open sets $`\Omega i \subseteq D` containing the annuli $`a i / 4 \le |w - w_0 i| \le 2 b i`,
+$`0 < a i \le b i`, with energy less than $`\delta` there. If the energies of the collars
+$`a i / 2 \le |w - w_0 i| \le 3 a i / 2` and $`b i / 2 \le |w - w_0 i| \le 3 b i / 2` and the outer
+radii $`b(i)` tend to $`0`, then the energies of the necks $`a i \le |w - w_0 i| \le b i` tend to
+$`0`, whatever their moduli
+({name}`IsNondegenerate.exists_pos_exists_forall_setIntegral_annulus_le_add_sq`). In the bubbling
 analysis of Gromov–Floer compactness this says that no energy remains in the long necks joining a
 bubble to the rest of the limit. -/
 theorem IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto
@@ -826,14 +849,15 @@ theorem IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto
       with i ha hab hΩ hΩD hu hfl hAΩ hE hb2
     exact hC ha hab hΩ hΩD hu hfl hAΩ hE hb2
 
-/-- **The middles of the necks of Floer solutions in a closed manifold shrink to points.** Under
-the hypotheses of `IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto`, there
-is `δ > 0` such that the images of the middles `2 a i ≤ |w - w₀ i| ≤ 3 b i / 4` of the necks have
-diameters through `e` tending to `0`: for every `ε > 0`, eventually any two of their points have
-images within `ε` of each other. The energies of the necks tend to `0`, and a neck of small energy
-and small size has small image (`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`). In
-the bubbling analysis of Gromov–Floer compactness this is the step showing that the two ends of a
-neck converge to the same point, so that a bubble is attached to the rest of the limit. -/
+/-- *The middles of the necks of Floer solutions in a closed manifold shrink to points.* Under the
+hypotheses of {name}`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_annulus_of_tendsto`,
+there is $`\delta > 0` such that the images of the middles $`2 a i \le |w - w_0 i| \le 3 b i / 4` of
+the necks have diameters through {lean}`e` tending to $`0`: for every $`\varepsilon > 0`, eventually
+any two of their points have images within $`\varepsilon` of each other. The energies of the necks
+tend to $`0`, and a neck of small energy and small size has small image
+({name}`IsNondegenerate.exists_pos_forall_dist_lt_annulus_of_sq_lt`). In the bubbling analysis of
+Gromov–Floer compactness this is the step showing that the two ends of a neck converge to the same
+point, so that a bubble is attached to the rest of the limit. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_dist_lt_annulus_of_tendsto
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {O D : Set (ℝ × ℝ)} (hO : IsOpen O) (hD : IsCompact D) (hDO : D ⊆ O)

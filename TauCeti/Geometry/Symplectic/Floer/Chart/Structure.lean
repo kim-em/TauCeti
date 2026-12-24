@@ -10,29 +10,33 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Geometry.Symplectic.PolarCompatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An almost complex structure read in a chart
 
-Let `J₀` be a smooth almost complex structure on a manifold `M`. This file reads `J₀` in the chart
-`φ` of `M` at a point `q`, written in linear coordinates `L : E ≃L[ℝ] W`
-(`TauCeti.SmoothAlmostComplexStructure.chartStructure`), and collects what the localization
+Let $`J_0` be a smooth almost complex structure on a manifold $`M`. This file reads $`J_0` in the
+chart $`\varphi` of $`M` at a point $`q`, written in linear coordinates $`L`, a continuous
+$`\mathbb{R}`-linear equivalence from $`E` to $`W`
+({forward}`TauCeti.SmoothAlmostComplexStructure.chartStructure`), and collects what the localization
 arguments of Gromov compactness use about it.
 
-* The structure read in the chart squares to `-1` and is smooth on the chart target
-  (`TauCeti.SmoothAlmostComplexStructure.chartStructure_apply_apply`,
-  `TauCeti.SmoothAlmostComplexStructure.contDiffOn_chartStructure`).
-* For suitable linear coordinates `L` on a Euclidean space, its value at the image of `q` is an
-  orthogonal complex structure `J_c`, and on a closed ball about that point it is bounded and tamed
-  with constant `1 / 2` by the constant form `⟪J_c ·, ·⟫`
-  (`TauCeti.SmoothAlmostComplexStructure.exists_chartStructure_tames`).
-* A `J₀`-holomorphic map `u`, read in the chart and in the complex coordinate of its domain, solves
-  `∂ₜv = J(v) ∂ₛv` for the structure `J` read in the chart
-  (`TauCeti.SmoothTwoForm.contDiffAt_and_fderiv_I_eq_chartStructure`).
-* On a compact set of coordinates inside the chart, the energy density `ρ` of a `J₀`-holomorphic
-  map and the squared derivative `‖∂ₛ(L ∘ φ ∘ u)‖²` of its coordinate expression bound each other
-  up to constant factors
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_fderiv_chart_sq_le`).
+* The structure read in the chart squares to $`-1` and is smooth on the chart target
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.chartStructure_apply_apply`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.contDiffOn_chartStructure`).
+* For suitable linear coordinates $`L` on a Euclidean space, its value at the image of $`q` is an
+  orthogonal complex structure $`J_c`, and on a closed ball about that point it is bounded and tamed
+  with constant $`1 / 2` by the constant form $`\langle J_c \cdot, \cdot \rangle`
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.exists_chartStructure_tames`).
+* A $`J_0`-holomorphic map $`u`, read in the chart and in the complex coordinate of its domain,
+  solves $`\partial_t v = J(v) \, \partial_s v` for the structure $`J` read in the chart
+  ({forward}`TauCeti.SmoothTwoForm.contDiffAt_and_fderiv_I_eq_chartStructure`).
+* On a compact set of coordinates inside the chart, the energy density $`\rho` of a
+  $`J_0`-holomorphic map and the squared derivative $`\|\partial_s(L \circ \varphi \circ u)\|^2` of
+  its coordinate expression bound each other up to constant factors
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_fderiv_chart_sq_le`).
 -/
 
 public section
@@ -48,9 +52,10 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace G] {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M]
 
-/-- The structure `J₀` read in the chart of `M` at `q`, at the chart coordinate `L⁻¹ y`, and
-written in the linear coordinates `L : E ≃L[ℝ] W`. Outside the chart, that is when
-`L⁻¹ y ∉ (extChartAt I q).target`, the value is junk. -/
+/-- The structure {lean}`J₀` read in the chart of {lean}`M` at {lean}`q`, at the chart coordinate
+$`L^{-1} y`, and written in the linear coordinates {lean}`L : E ≃L[ℝ] W`. Outside the chart, that is
+when $`L^{-1} y \notin \operatorname{target}(\operatorname{extChartAt}(I, q))`, the value is junk.
+-/
 def chartStructure (J₀ : SmoothAlmostComplexStructure I M) (q : M) {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] (L : E ≃L[ℝ] W) (y : W) : W →L[ℝ] W :=
   (L : E →L[ℝ] W) ∘L Floer.almostComplexInChartAt I q
@@ -67,7 +72,7 @@ theorem chartStructure_apply (y v : W) :
       (fun (_ : ℝ × ℝ) x ↦ J₀.almostComplexStructureAt x) (0, L.symm y) (L.symm v)) :=
   (rfl)
 
-/-- Inside the chart, the structure read in the chart squares to `-1`. -/
+/-- Inside the chart, the structure read in the chart squares to $`-1`. -/
 theorem chartStructure_apply_apply {y : W} (hy : L.symm y ∈ (extChartAt I q).target) (v : W) :
     J₀.chartStructure q L y (J₀.chartStructure q L y v) = -v := by
   simp only [chartStructure_apply, L.symm_apply_apply,
@@ -82,11 +87,11 @@ theorem contDiffOn_chartStructure {n : ℕ∞} :
 
 end ChartStructure
 
-/-- **A chart in which `J₀` is tamed by a constant form.** Around every point `q` of a manifold,
-the structure `J₀`, read in the chart at `q` and in suitable linear coordinates `L` on a Euclidean
-space, is at the image of `q` an orthogonal complex structure `J_c`. On a closed ball about that
-point, inside the chart, it is bounded and tamed with constant `1 / 2` by the constant form
-`⟪J_c ·, ·⟫`. -/
+/-- *A chart in which {lean}`J₀` is tamed by a constant form.* Around every point {lean}`q` of a
+manifold, the structure {lean}`J₀`, read in the chart at {lean}`q` and in suitable linear
+coordinates $`L` on a Euclidean space, is at the image of {lean}`q` an orthogonal complex structure
+$`J_c`. On a closed ball about that point, inside the chart, it is bounded and tamed with constant
+$`1 / 2` by the constant form $`\langle J_c \cdot, \cdot \rangle`. -/
 theorem exists_chartStructure_tames [I.Boundaryless]
     (J₀ : SmoothAlmostComplexStructure I M) (q : M) :
     ∃ (Jc : AlmostComplexStructure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
@@ -134,11 +139,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 open SmoothAlmostComplexStructure
 
 omit [FiniteDimensional ℝ E] in
-/-- **A pseudoholomorphic map read in a chart, in the complex coordinate.** Let `u` be `C³` and
-`J₀`-holomorphic on an open set `U` of `ℝ × ℝ`, and let `w ∈ ℂ` have real coordinates in `U`, with
-`u` there in the source of the chart at `q`. Then the coordinate expression
-`v = L ∘ φ ∘ u ∘ equivRealProdCLM` of `u`, for the chart `φ` at `q` and linear coordinates `L`, is
-`C³` at `w` and solves `∂ₜv = J(v) ∂ₛv` there, for the structure `J = chartStructure J₀ q L`. -/
+/-- *A pseudoholomorphic map read in a chart, in the complex coordinate.* Let {lean}`u` be $`C^3`
+and {lean}`J₀`-holomorphic on an open set {lean}`U` of $`\mathbb{R} \times \mathbb{R}`, and let
+$`w \in \mathbb{C}` have real coordinates in {lean}`U`, with {lean}`u` there in the source of the
+chart at {lean}`q`. Then the coordinate expression {forward_lean}`v = L ∘ φ ∘ u ∘ equivRealProdCLM`
+of {lean}`u`, for the chart $`\varphi` at {lean}`q` and linear coordinates {lean}`L`, is $`C^3` at
+{lean}`w` and solves $`\partial_t v = J(v) \, \partial_s v` there, for the structure
+$`J = \operatorname{chartStructure}(J_0, q, L)`. -/
 theorem contDiffAt_and_fderiv_I_eq_chartStructure [FiniteDimensional ℝ E] {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] (ω : SmoothTwoForm I M)
     (J₀ : SmoothAlmostComplexStructure I M) (q : M) (L : E ≃L[ℝ] W) {u : ℝ × ℝ → M}
@@ -174,9 +181,10 @@ theorem contDiffAt_and_fderiv_I_eq_chartStructure [FiniteDimensional ℝ E] {W :
     rw [Function.comp_apply, Floer.almostComplexInChartAt_const _ _ (0 : ℝ × ℝ)] at h
     exact congrArg L h
 
-/-- **The energy density in a chart.** On a compact set `K` of linear coordinates `L` inside the
-chart `φ` at `q`, the energy density `ρ` of a `J₀`-holomorphic map `u` and the squared derivative
-`‖∂ₛ(L ∘ φ ∘ u)‖²` of its coordinate expression bound each other up to constant factors. -/
+/-- *The energy density in a chart.* On a compact set {lean}`K` of linear coordinates {lean}`L`
+inside the chart $`\varphi` at {lean}`q`, the energy density $`\rho` of a {lean}`J₀`-holomorphic map
+$`u` and the squared derivative $`\|\partial_s(L \circ \varphi \circ u)\|^2` of its coordinate
+expression bound each other up to constant factors. -/
 theorem IsNondegenerate.exists_pos_forall_mul_norm_fderiv_chart_sq_le
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)
     (hJ₀ : ∀ x, (hω.symplecticFormAt x).Tames (J₀.almostComplexStructureAt x)) (q : M)

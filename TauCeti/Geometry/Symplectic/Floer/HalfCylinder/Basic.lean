@@ -16,84 +16,90 @@ import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic orbits at the ends of finite-energy Floer half-cylinders
 
-Let `(V, ω)` be a symplectic vector space, `H : ℝ → V → ℝ` a `C¹` Hamiltonian, `1`-periodic in
-time, and `u` a solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on the
-half-cylinder `s > a`, for the cylindrical perturbation `K = H_t dt`, with `1`-periodic loops
-`t ↦ u(s, t)` in a compact set. The almost complex structures `J z` may depend on the domain point
-and are uniformly tame: `c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` with `c > 0`. This is the
-situation on a cylindrical end of a punctured Floer domain, such as an input end of a pair of
-pants, after the target has been localized to a coordinate chart.
+Let $`(V, \omega)` be a symplectic vector space, $`H : \mathbb{R} \to V \to \mathbb{R}` a $`C^1`
+Hamiltonian, $`1`-periodic in time, and $`u` a solution of the Floer equation
+$`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` on the half-cylinder $`s > a`, for the
+cylindrical perturbation $`K = H_t dt`, with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact
+set. The almost complex structures $`J(z)` may depend on the domain point and are uniformly tame:
+$`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` with $`c > 0`. This is the situation
+on a cylindrical end of a punctured Floer domain, such as an input end of a pair of pants, after the
+target has been localized to a coordinate chart.
 
-On such an end, the defect `∂_t u - X_{H_t}(u)` of the loops from Hamilton's equation is the
-`∂_t` component of the perturbed derivative `du - X_K`, so its squared `L²` norm over the
-half-cylinder is bounded by `(1 + M²) / c` times the energy
-(`TauCeti.SymplecticForm.lintegral_norm_sq_sliceDefect_le`). Consequently, if the energy is finite:
+On such an end, the defect $`\partial_t u - X_{H_t}(u)` of the loops from Hamilton's equation is the
+$`\partial_t` component of the perturbed derivative $`du - X_K`, so its squared $`L^2` norm over the
+half-cylinder is bounded by $`(1 + M^2) / c` times the energy
+({forward}`TauCeti.SymplecticForm.lintegral_norm_sq_sliceDefect_le`). Consequently, if the energy is
+finite:
 
-* there are `s_n → ∞`, with `s_n > a`, such that the loops `t ↦ u(s_n, t)` converge uniformly to
-  a `1`-periodic orbit `x` of the Hamiltonian vector field, `x' = X_{H_t}(x)`
-  (`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer`);
-* if `u` is `C²`, the actions `A_H(u(s, ·))` of the loops increase with `s` on any open interval
-  where `u` solves the equation
-  (`TauCeti.SymplecticForm.monotoneOn_hamiltonianAction_of_floer`), and they tend to the action
-  `A_H(x)` of such an orbit as `s → ∞`
-  (`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer`), since
-  the actions of loops with vanishing defect converge to the action of their limit
-  (`TauCeti.SymplecticForm.tendsto_hamiltonianAction_of_tendsto_integral_norm_sq_sliceDefect`);
-* the energy of `u` over `[b, ∞) × [0, 1]` is then `A_H(x) - A_H(u(b, ·))`
-  (`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction`).
+* there are $`s_n \to \infty`, with $`s_n > a`, such that the loops $`t \mapsto u(s_n, t)` converge
+  uniformly to a $`1`-periodic orbit $`x` of the Hamiltonian vector field, $`x' = X_{H_t}(x)`
+  ({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer`);
+* if $`u` is $`C^2`, the actions $`A_H(u(s, \cdot))` of the loops increase with $`s` on any open
+  interval where $`u` solves the equation
+  ({name}`TauCeti.SymplecticForm.monotoneOn_hamiltonianAction_of_floer`), and they tend to the
+  action $`A_H(x)` of such an orbit as $`s \to \infty`
+  ({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer`),
+  since the actions of loops with vanishing defect converge to the action of their limit
+  ({forward}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_of_tendsto_integral_norm_sq_sliceDefect`);
+* the energy of $`u` over $`[b, \infty) \times [0, 1]` is then $`A_H(x) - A_H(u(b, \cdot))`
+  ({forward}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction`).
 
-The same holds at the negative end of a `C²` solution on the half-cylinder `s < a`, with
-`s → -∞`
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_atBot_of_floer`).
-Reflecting `s` does not change the loops or their defects
-(`TauCeti.setLIntegral_norm_sq_sliceDefect_comp_neg_fst`), so the orbit comes from the reflected
-statement for loops with square-integrable defect
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_Iio_ne_top`), while the
-actions, which increase with `s` on any interval of `s`-values, converge as `s → -∞`.
+The same holds at the negative end of a $`C^2` solution on the half-cylinder $`s < a`, with
+$`s \to -\infty`
+({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_atBot_of_floer`).
+Reflecting $`s` does not change the loops or their defects
+({name}`TauCeti.setLIntegral_norm_sq_sliceDefect_comp_neg_fst`), so the orbit comes from the
+reflected statement for loops with square-integrable defect
+({name}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_Iio_ne_top`), while the
+actions, which increase with $`s` on any interval of $`s`-values, converge as $`s \to -\infty`.
 
 These are the asymptotic orbits through which the actions of the generators enter the energy
-identity `E = A₁ + A₂ - A₀ + ω(A) - ∫ R_K` of a pair of pants, and the first step of Floer
-breaking at an end. For these statements no nondegeneracy of the orbits, and no bound on the
-derivative of `u`, is assumed; accordingly the orbit is obtained along a sequence, while the limit
+identity $`E = A_1 + A_2 - A_0 + \omega(A) - \int R_K` of a pair of pants, and the first step of
+Floer breaking at an end. For these statements no nondegeneracy of the orbits, and no bound on the
+derivative of $`u`, is assumed; accordingly the orbit is obtained along a sequence, while the limit
 of the actions holds along the whole end.
 
-Under further assumptions, the loops converge for all `s → ∞`. Suppose that the derivative of
-`u` is bounded on the half-cylinder, that the suspension of the Hamiltonian vector field is
-globally Lipschitz, so that its evolution is defined, and that every `1`-periodic orbit in `K` is
-nondegenerate, meaning that its initial point is a nondegenerate fixed point of the time-one map
-of the Hamiltonian evolution. Then the loops `t ↦ u(s, t)` converge uniformly to a single
-`1`-periodic orbit as `s → ∞`
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_floer`). This is the
-asymptotic condition `u(s, ·) → x` at the ends of the Floer trajectories and pairs of pants which
-are counted in the Floer complex and its product. Nondegenerate fixed points of the time-one map
-are isolated (`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`), and periodic solutions
-through isolated fixed points are isolated among the periodic solutions
-(`TauCeti.exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt`), so nondegenerate orbits are
-isolated (`TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt`). So the
-statement is an
-instance of the convergence theorem `TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`
-for loops with square-integrable defect.
+Under further assumptions, the loops converge for all $`s \to \infty`. Suppose that the derivative
+of $`u` is bounded on the half-cylinder, that the suspension of the Hamiltonian vector field is
+globally Lipschitz, so that its evolution is defined, and that every $`1`-periodic orbit in $`K` is
+nondegenerate, meaning that its initial point is a nondegenerate fixed point of the time-one map of
+the Hamiltonian evolution. Then the loops $`t \mapsto u(s, t)` converge uniformly to a single
+$`1`-periodic orbit as $`s \to \infty`
+({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_floer`). This
+is the asymptotic condition $`u(s, \cdot) \to x` at the ends of the Floer trajectories and pairs of
+pants which are counted in the Floer complex and its product. Nondegenerate fixed points of the
+time-one map are isolated ({name}`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`), and
+periodic solutions through isolated fixed points are isolated among the periodic solutions
+({name (scope := "TauCeti.Dynamics.Flow.Periodic.Basic")}`TauCeti.exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt`),
+so nondegenerate orbits are isolated
+({name}`TauCeti.SymplecticForm.exists_pos_forall_eq_of_isNondegenerateFixedPt`). So the statement is
+an instance of the convergence theorem
+{name}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop` for loops with square-integrable
+defect.
 
-**The negative end.** Under the same assumptions, the loops of a solution on a half-cylinder
-`s < a` converge uniformly to a single `1`-periodic orbit as `s → -∞`
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_atBot_of_floer`), the negative
-end of a Floer trajectory and the output end of a pair of pants; without them they accumulate at
-a periodic orbit along a sequence
-(`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer_Iio`). Both follow
-from the reflected convergence theorems for loops with square-integrable defect. If `u` is `C²`
-and the actions tend to `L` as `s → -∞`, then for `b < a` the energy of `u` over
-`(-∞, b] × [0, 1]` is `A_H(u(b, ·)) - L`
-(`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_hamiltonianAction`).
+*The negative end.* Under the same assumptions, the loops of a solution on a half-cylinder $`s < a`
+converge uniformly to a single $`1`-periodic orbit as $`s \to -\infty`
+({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_atBot_of_floer`), the
+negative end of a Floer trajectory and the output end of a pair of pants; without them they
+accumulate at a periodic orbit along a sequence
+({forward}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer_Iio`). Both
+follow from the reflected convergence theorems for loops with square-integrable defect. If $`u` is
+$`C^2` and the actions tend to $`L` as $`s \to -\infty`, then for $`b < a` the energy of $`u` over
+$`(-\infty, b] \times [0, 1]` is $`A_H(u(b, \cdot)) - L`
+({forward}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_hamiltonianAction`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology.
 -/
 
@@ -108,19 +114,20 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {u : ℝ × ℝ → V} {J : ℝ × ℝ → AlmostComplexStructure V}
   {a c M : ℝ} {K : Set V}
 
-/-- The defect of the loops of `u` from Hamilton's equation `x' = X_{H_t}(x)` is the `∂_t`
-component `∂_t u - X_{H_t}(u)` of the perturbed derivative for the cylindrical perturbation
-`K = H_t dt`. -/
+/-- The defect of the loops of {lean}`u` from Hamilton's equation $`x' = X_{H_t}(x)` is the
+$`\partial_t` component $`\partial_t u - X_{H_t}(u)` of the perturbed derivative for the cylindrical
+perturbation $`K = H_t dt`. -/
 theorem sliceDefect_hamiltonianVectorField (ω : SymplecticForm V) (H : ℝ → V → ℝ)
     (u : ℝ × ℝ → V) (z : ℝ × ℝ) :
     sliceDefect (fun t ↦ ω.hamiltonianVectorField (H t)) u z =
       ω.perturbedFDeriv (fun _ _ ↦ 0) (fun w ↦ H w.2) u z stdComplexLineImag := by
   rw [perturbedFDeriv_apply_stdComplexLineImag, sliceDefect_def, stdComplexLineImag_eq]
 
-/-- **The energy controls the defect.** For a solution of the Floer equation for the cylindrical
-perturbation `K = H_t dt` on a measurable set `U`, with almost complex structures satisfying
-`c ‖v‖² ≤ ω(v, J z v)` and `‖J z v‖ ≤ M ‖v‖` there, the integral of `‖∂_t u - X_{H_t}(u)‖²` over
-`U` is at most `(1 + M²) / c` times the energy over `U`. -/
+/-- *The energy controls the defect.* For a solution of the Floer equation for the cylindrical
+perturbation $`K = H_t dt` on a measurable set {lean}`U`, with almost complex structures satisfying
+$`c \|v\|^2 \le \omega(v, J z v)` and $`\|J z v\| \le M \|v\|` there, the integral of
+$`\|\partial_t u - X_{H_t}(u)\|^2` over {lean}`U` is at most $`(1 + M^2) / c` times the energy over
+{lean}`U`. -/
 theorem lintegral_norm_sq_sliceDefect_le {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) (hc : 0 < c)
     (hJc : ∀ z ∈ U, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J z v)) (hJM : ∀ z ∈ U, ∀ v, ‖J z v‖ ≤ M * ‖v‖)
     (hfloer : ∀ z ∈ U, IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z)
@@ -134,9 +141,9 @@ theorem lintegral_norm_sq_sliceDefect_le {U : Set (ℝ × ℝ)} (hU : Measurable
   rw [sliceDefect_hamiltonianVectorField]
   exact le_add_of_nonneg_left (sq_nonneg _)
 
-/-- **Finite energy gives a square-integrable defect.** Under the hypotheses of
-`TauCeti.SymplecticForm.lintegral_norm_sq_sliceDefect_le`, if the energy over `U` is finite, then
-so is the integral of `‖∂_t u - X_{H_t}(u)‖²` over `U`. -/
+/-- *Finite energy gives a square-integrable defect.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.lintegral_norm_sq_sliceDefect_le`, if the energy over {lean}`U` is
+finite, then so is the integral of $`\|\partial_t u - X_{H_t}(u)\|^2` over {lean}`U`. -/
 theorem lintegral_norm_sq_sliceDefect_ne_top {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) (hc : 0 < c)
     (hJc : ∀ z ∈ U, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J z v)) (hJM : ∀ z ∈ U, ∀ v, ‖J z v‖ ≤ M * ‖v‖)
     (hfloer : ∀ z ∈ U, IsComplexLinearMap (AlmostComplexStructure.product ℝ) (J z)
@@ -148,13 +155,14 @@ theorem lintegral_norm_sq_sliceDefect_ne_top {U : Set (ℝ × ℝ)} (hU : Measur
   ((lintegral_norm_sq_sliceDefect_le hU hc hJc hJM hfloer).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hE.lt_top)).ne
 
-/-- **Periodic orbits at the end of a finite-energy Floer half-cylinder.** Let `H` be a `C¹`
-Hamiltonian, `1`-periodic in time, and let `u` be `C¹` on the half-cylinder `s > a`, with
-`1`-periodic loops `t ↦ u(s, t)` in a compact set `K`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(a, ∞) × [0, 1]` for uniformly tame almost complex
-structures `J z`. If the energy of `u` over `(a, ∞) × [0, 1]` is finite, then there are
-`s_n → ∞`, with `s_n > a`, such that the loops `t ↦ u(s_n, t)` converge uniformly to a
-`1`-periodic orbit `x` of the Hamiltonian vector field. -/
+/-- *Periodic orbits at the end of a finite-energy Floer half-cylinder.* Let {lean}`H` be a $`C^1`
+Hamiltonian, $`1`-periodic in time, and let {lean}`u` be $`C^1` on the half-cylinder $`s > a`, with
+$`1`-periodic loops $`t \mapsto u(s, t)` in a compact set {lean}`K`, solving the Floer equation
+$`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` on $`(a, \infty) \times [0, 1]` for uniformly
+tame almost complex structures $`J(z)`. If the energy of {lean}`u` over $`(a, \infty) \times [0, 1]`
+is finite, then there are $`s_n \to \infty`, with $`s_n > a`, such that the loops
+$`t \mapsto u(s_n, t)` converge uniformly to a $`1`-periodic orbit $`x` of the Hamiltonian vector
+field. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_of_floer (hH : ContDiff ℝ 1 (uncurry H))
     (hHper : Periodic H 1) (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K)
@@ -176,10 +184,10 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_of_floer (hH : ContDiff ℝ 
         hJM hfloer hE)
   exact ⟨x, hxper, hx, φ, hφa, hφ, hux⟩
 
-/-- **The energy of a Floer half-cylinder.** Let `u` be a `C²` solution of the Floer equation on
-`(a, ∞) × [0, 1]` with `1`-periodic loops and tame almost complex structures. If the actions
-`A_H(u(s, ·))` tend to `L` as `s → ∞`, then for `b > a` the energy of `u` over `[b, ∞) × [0, 1]` is
-`L - A_H(u(b, ·))`. -/
+/-- *The energy of a Floer half-cylinder.* Let {lean}`u` be a $`C^2` solution of the Floer equation
+on $`(a, \infty) \times [0, 1]` with $`1`-periodic loops and tame almost complex structures. If the
+actions $`A_H(u(s, \cdot))` tend to {lean}`L` as $`s \to \infty`, then for $`b > a` the energy of
+{lean}`u` over $`[b, \infty) \times [0, 1]` is $`L - A_H(u(b, \cdot))`. -/
 theorem setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction
     (hH : ContDiff ℝ 1 (uncurry H)) (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ))
     (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
@@ -195,10 +203,11 @@ theorem setLIntegral_floerEnergyDensity_Ici_eq_of_tendsto_hamiltonianAction
     (fun _ _ hs₁ h ↦ ω.integral_symplecticForm_deriv_eq_of_eqOn h fun s hs ↦ by
       simpa using hper s (hs₁.trans_le hs.1) 0) hJ hfloer hb hL
 
-/-- **The action along loops with vanishing defect.** Let `H` be a `C¹` Hamiltonian and let `u` be
-`C¹` on the half-cylinder `s > a`, with loops in a compact set `K`. If the loops at `s_i > a`
-converge pointwise to a solution `x` of `x' = X_{H_t}(x)` and the `L²` norms of their defects
-`∂_t u - X_{H_t}(u)` tend to `0`, then their actions tend to the action of `x`. -/
+/-- *The action along loops with vanishing defect.* Let {lean}`H` be a $`C^1` Hamiltonian and let
+{lean}`u` be $`C^1` on the half-cylinder $`s > a`, with loops in a compact set {lean}`K`. If the
+loops at $`s_i > a` converge pointwise to a solution {lean}`x` of $`x' = X_{H_t}(x)` and the $`L^2`
+norms of their defects $`\partial_t u - X_{H_t}(u)` tend to $`0`, then their actions tend to the
+action of {lean}`x`. -/
 theorem tendsto_hamiltonianAction_of_tendsto_integral_norm_sq_sliceDefect
     (hH : ContDiff ℝ 1 (uncurry H)) (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hK : IsCompact K)
     (huK : ∀ s, a < s → ∀ t, u (s, t) ∈ K) {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
@@ -252,11 +261,11 @@ theorem tendsto_hamiltonianAction_of_tendsto_integral_norm_sq_sliceDefect
   simp only [hamiltonianAction_def, loopArea_def, hderiv, map_add,
     intervalIntegral.integral_add hi₁ hi₂, uncurry_apply_pair]
 
-/-- **The asymptotic action of a finite-energy Floer half-cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer`, if `u` is moreover
-`C²`, then there is a `1`-periodic orbit `x` of the Hamiltonian vector field such that the loops
-`t ↦ u(s_n, t)` converge uniformly to `x` along some `s_n → ∞` with `s_n > a`, and the actions
-`A_H(u(s, ·))` tend to the action `A_H(x)` as `s → ∞`. -/
+/-- *The asymptotic action of a finite-energy Floer half-cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer`, if {lean}`u` is
+moreover $`C^2`, then there is a $`1`-periodic orbit $`x` of the Hamiltonian vector field such that
+the loops $`t \mapsto u(s_n, t)` converge uniformly to $`x` along some $`s_n \to \infty` with
+$`s_n > a`, and the actions $`A_H(u(s, \cdot))` tend to the action $`A_H(x)` as $`s \to \infty`. -/
 theorem exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hu : ContDiffOn ℝ 2 u (Ioi a ×ˢ univ))
     (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K)
@@ -294,13 +303,14 @@ theorem exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer
   refine (tendsto_congr' hAeq).1 ((tendsto_iff_tendsto_subseq_of_monotone hAmono hφ).2 ?_)
   exact hseq.congr' (hφ.eventually hAeq.symm)
 
-/-- **Convergence of a finite-energy Floer half-cylinder to a nondegenerate orbit.** Under the
-hypotheses of `TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer`, suppose
-moreover that the derivative of `u` is bounded on the half-cylinder, that the suspension of the
-Hamiltonian vector field is globally Lipschitz, so that its evolution `φ` is defined, and that every
-`1`-periodic orbit `x` of the Hamiltonian vector field in `K` is nondegenerate: `x(0)` is a
-nondegenerate fixed point of the time-one map `φ(0, 1)`. Then the loops `t ↦ u(s, t)` converge
-uniformly, as `s → ∞`, to a single `1`-periodic orbit. -/
+/-- *Convergence of a finite-energy Floer half-cylinder to a nondegenerate orbit.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer`,
+suppose moreover that the derivative of {lean}`u` is bounded on the half-cylinder, that the
+suspension of the Hamiltonian vector field is globally Lipschitz, so that its evolution $`\varphi`
+is defined, and that every $`1`-periodic orbit $`x` of the Hamiltonian vector field in {lean}`K` is
+nondegenerate: $`x(0)` is a nondegenerate fixed point of the time-one map $`\varphi(0, 1)`. Then the
+loops $`t \mapsto u(s, t)` converge uniformly, as $`s \to \infty`, to a single $`1`-periodic orbit.
+-/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_floer
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1)
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
@@ -328,19 +338,20 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_floer
 
 /-! ### The negative end
 
-On the half-cylinder `s < a`, the negative end of a Floer trajectory or the output end of a pair
-of pants, the loops of a finite-energy solution approach periodic orbits as `s → -∞`. The defect
-`∂_t u - X_{H_t}(u)` does not see the direction of `s`, so the accumulation and convergence of the
-loops follow from the reflected statements for loops with square-integrable defect; the actions
-of the loops decrease to the action of the limiting orbit. -/
+On the half-cylinder $`s < a`, the negative end of a Floer trajectory or the output end of a pair of
+pants, the loops of a finite-energy solution approach periodic orbits as $`s \to -\infty`. The
+defect $`\partial_t u - X_{H_t}(u)` does not see the direction of $`s`, so the accumulation and
+convergence of the loops follow from the reflected statements for loops with square-integrable
+defect; the actions of the loops decrease to the action of the limiting orbit. -/
 
-/-- **Periodic orbits at the negative end of a finite-energy Floer half-cylinder.** Let `H` be a
-`C¹` Hamiltonian, `1`-periodic in time, and let `u` be `C¹` on the half-cylinder `s < a`, with
-`1`-periodic loops `t ↦ u(s, t)` in a compact set `K`, solving the Floer equation
-`∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(-∞, a) × [0, 1]` for uniformly tame almost complex
-structures `J z`. If the energy of `u` over `(-∞, a) × [0, 1]` is finite, then there are
-`s_n → -∞`, with `s_n < a`, such that the loops `t ↦ u(s_n, t)` converge uniformly to a
-`1`-periodic orbit `x` of the Hamiltonian vector field. -/
+/-- *Periodic orbits at the negative end of a finite-energy Floer half-cylinder.* Let {lean}`H` be a
+$`C^1` Hamiltonian, $`1`-periodic in time, and let {lean}`u` be $`C^1` on the half-cylinder
+$`s < a`, with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact set {lean}`K`, solving the
+Floer equation $`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` on $`(-\infty, a) \times [0, 1]`
+for uniformly tame almost complex structures $`J(z)`. If the energy of {lean}`u` over
+$`(-\infty, a) \times [0, 1]` is finite, then there are $`s_n \to -\infty`, with $`s_n < a`, such
+that the loops $`t \mapsto u(s_n, t)` converge uniformly to a $`1`-periodic orbit $`x` of the
+Hamiltonian vector field. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_of_floer_Iio (hH : ContDiff ℝ 1 (uncurry H))
     (hHper : Periodic H 1) (hu : ContDiffOn ℝ 1 u (Iio a ×ˢ univ))
     (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K)
@@ -362,10 +373,10 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_of_floer_Iio (hH : ContDiff 
         hJM hfloer hE)
   exact ⟨x, hxper, hx, φ, hφa, hφ, hux⟩
 
-/-- **The energy of a Floer half-cylinder at the negative end.** Let `u` be a `C²` solution of
-the Floer equation on `(-∞, a) × [0, 1]` with `1`-periodic loops and tame almost complex
-structures. If the actions `A_H(u(s, ·))` tend to `L` as `s → -∞`, then for `b < a` the energy of
-`u` over `(-∞, b] × [0, 1]` is `A_H(u(b, ·)) - L`. -/
+/-- *The energy of a Floer half-cylinder at the negative end.* Let {lean}`u` be a $`C^2` solution of
+the Floer equation on $`(-\infty, a) \times [0, 1]` with $`1`-periodic loops and tame almost complex
+structures. If the actions $`A_H(u(s, \cdot))` tend to {lean}`L` as $`s \to -\infty`, then for
+$`b < a` the energy of {lean}`u` over $`(-\infty, b] \times [0, 1]` is $`A_H(u(b, \cdot)) - L`. -/
 theorem setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_hamiltonianAction
     (hH : ContDiff ℝ 1 (uncurry H)) (hu : ContDiffOn ℝ 2 u (Iio a ×ˢ univ))
     (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1)
@@ -388,13 +399,14 @@ theorem setLIntegral_floerEnergyDensity_Iic_eq_of_tendsto_hamiltonianAction
       hH (isOpen_Iio.prod isOpen_univ) hu (sub_le_self b n.cast_nonneg) (hRU n)
       (fun s h ↦ by simpa using hper s (h.2.trans_lt hb) 0) fun z hz ↦ hfloer z (hRsub n hz)) hL
 
-/-- **The negative end of a finite-energy Floer half-cylinder.** The counterpart of
-`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer` for the
-half-cylinder `s < a`: if `u` is a `C²` solution of the Floer equation on `(-∞, a) × [0, 1]` with
-`1`-periodic loops in a compact set, uniformly tame almost complex structures and finite energy,
-then there is a `1`-periodic orbit `x` of the Hamiltonian vector field such that the loops
-`t ↦ u(s_n, t)` converge uniformly to `x` along some `s_n → -∞` with `s_n < a`, and the actions
-`A_H(u(s, ·))` tend to the action `A_H(x)` as `s → -∞`. -/
+/-- *The negative end of a finite-energy Floer half-cylinder.* The counterpart of
+{name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_of_floer` for the
+half-cylinder $`s < a`: if {lean}`u` is a $`C^2` solution of the Floer equation on
+$`(-\infty, a) \times [0, 1]` with $`1`-periodic loops in a compact set, uniformly tame almost
+complex structures and finite energy, then there is a $`1`-periodic orbit $`x` of the Hamiltonian
+vector field such that the loops $`t \mapsto u(s_n, t)` converge uniformly to $`x` along some
+$`s_n \to -\infty` with $`s_n < a`, and the actions $`A_H(u(s, \cdot))` tend to the action $`A_H(x)`
+as $`s \to -\infty`. -/
 theorem exists_periodic_hasDerivAt_tendsto_hamiltonianAction_atBot_of_floer
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1) (hu : ContDiffOn ℝ 2 u (Iio a ×ˢ univ))
     (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K)
@@ -440,13 +452,13 @@ theorem exists_periodic_hasDerivAt_tendsto_hamiltonianAction_atBot_of_floer
       (hseq.congr' (hφ'.eventually hAeq.symm)))
   simpa [Function.comp_def] using htop.comp tendsto_neg_atBot_atTop
 
-/-- **Convergence at the negative end of a finite-energy Floer half-cylinder.** Under the
-hypotheses of `TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer_Iio`,
-suppose moreover that the derivative of `u` is bounded on the half-cylinder, that the suspension
-of the Hamiltonian vector field is globally Lipschitz, so that its evolution `φ` is defined, and
-that every `1`-periodic orbit `x` of the Hamiltonian vector field in `K` is nondegenerate: `x(0)`
-is a nondegenerate fixed point of the time-one map `φ(0, 1)`. Then the loops `t ↦ u(s, t)`
-converge uniformly, as `s → -∞`, to a single `1`-periodic orbit. -/
+/-- *Convergence at the negative end of a finite-energy Floer half-cylinder.* Under the hypotheses
+of {name}`TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_of_floer_Iio`, suppose
+moreover that the derivative of {lean}`u` is bounded on the half-cylinder, that the suspension of
+the Hamiltonian vector field is globally Lipschitz, so that its evolution $`\varphi` is defined, and
+that every $`1`-periodic orbit $`x` of the Hamiltonian vector field in {lean}`K` is nondegenerate:
+$`x(0)` is a nondegenerate fixed point of the time-one map $`\varphi(0, 1)`. Then the loops
+$`t \mapsto u(s, t)` converge uniformly, as $`s \to -\infty`, to a single $`1`-periodic orbit. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_atBot_of_floer
     (hH : ContDiff ℝ 1 (uncurry H)) (hHper : Periodic H 1)
     (hu : ContDiffOn ℝ 1 u (Iio a ×ˢ univ)) (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1)

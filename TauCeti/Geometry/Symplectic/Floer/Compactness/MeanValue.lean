@@ -8,51 +8,59 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean-value inequality for Floer solutions in a chart
 
-Gromov–Floer compactness for Floer solutions in a closed manifold `M` uses an a priori bound on
+Gromov–Floer compactness for Floer solutions in a closed manifold $`M` uses an a priori bound on
 small discs of small energy, the mean-value inequality. For solutions of the coordinate Floer
-equation `∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` in a finite-dimensional normed space
-`F`, on balls of `ℝ × ℝ`, which are squares for its sup norm, there are `δ > 0` and `C` such that a
-solution on `B_r(z₀)` with `r² + ∫_{B_r(z₀)} ‖∂ₛu‖² < δ` satisfies
-`r² ‖∂ₛu(z₀)‖² ≤ C (r² + ∫_{B_r(z₀)} ‖∂ₛu‖²)`
-(`TauCeti.Floer.exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional`).
+equation $`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` in a
+finite-dimensional normed space $`F`, on balls of $`\mathbb{R} \times \mathbb{R}`, which are squares
+for its sup norm, there are $`\delta > 0` and $`C` such that a solution on $`B_r(z_0)` with
+$`r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2 < \delta` satisfies
+$`r^2 \|\partial_s u(z_0)\|^2 \le C (r^2 + \int_{B_r(z_0)} \|\partial_s u\|^2)`
+({name}`TauCeti.Floer.exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional`).
 This file states it for solutions in a chart of a manifold.
 
-For a solution `u : ℝ × ℝ → M` of `(du - X_K)^{0,1} = 0` with values in a chart, the same
-inequality holds for the intrinsic Floer energy density `e(u) = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})`:
-if `r² + ∫_{B_r(z₀)} e(u) < δ`, then `r² e(u)(z₀) ≤ C (r² + ∫_{B_r(z₀)} e(u))` (in the namespace
-`TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy`). On a compact
-window of the chart, `e(u)` and `‖∂ₛv‖²` for the coordinate expression `v` of `u` bound each other
-up to constants (`IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le` and
-`exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq`), and the square `B_r(z₀)`
-has area `4 r²` (`Real.volume_real_ball_prod`), so a pointwise bound between the densities
-integrates over it (`TauCeti.setIntegral_le_mul_measureReal_add_setIntegral_of_le`).
+For a solution $`u : \mathbb{R} \times \mathbb{R} \to M` of $`(du - X_K)^{0,1} = 0` with values in a
+chart, the same inequality holds for the intrinsic Floer energy density
+$`e(u) = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})`: if
+$`r^2 + \int_{B_r(z_0)} e(u) < \delta`, then $`r^2 e(u)(z_0) \le C (r^2 + \int_{B_r(z_0)} e(u))` (in
+the namespace {name}`TauCeti.SmoothTwoForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy`).
+On a compact window of the chart, $`e(u)` and $`\|\partial_s v\|^2` for the coordinate expression
+$`v` of $`u` bound each other up to constants
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le)}`IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_sq_le`
+and
+{name (full := TauCeti.SmoothTwoForm.exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq)}`exists_forall_floerEnergyDensity_le_norm_fderiv_extChartAt_comp_sq`),
+and the square $`B_r(z_0)` has area $`4 r^2` ({name}`Real.volume_real_ball_prod`), so a pointwise
+bound between the densities integrates over it
+({name}`TauCeti.setIntegral_le_mul_measureReal_add_setIntegral_of_le`).
 
-The threshold and the constant are uniform over a compact window of parameters `p` in a
-finite-dimensional normed space, for families `J_p`, `K_p` read in the chart that are jointly `C²`
-in the parameter
-(`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric`):
+The threshold and the constant are uniform over a compact window of parameters $`p` in a
+finite-dimensional normed space, for families $`J_p`, $`K_p` read in the chart that are jointly
+$`C^2` in the parameter
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric)}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric`):
 both comparisons of densities hold with constants uniform over the window, and so does the
-coordinate inequality (in the namespace `TauCeti.Floer`,
-`exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric`).
+coordinate inequality (in the namespace TauCeti.Floer,
+{name (full := TauCeti.Floer.exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric)}`exists_pos_forall_sq_mul_norm_fderiv_sq_le_of_small_energy_of_finiteDimensional_parametric`).
 The inequality for a single datum is the case of a one-point window.
 
-So a disc of radius `r` and small energy has energy density at most `C (1 + ∫ e(u) / r²)` at its
-centre. Contrapositively, a disc on which `r² e(u)` is large at the centre carries at least a fixed
-amount of energy: this is the lower bound for the energy concentrating at a point where the energy
-densities of a sequence of solutions blow up, once the discs about the centres chosen by
-`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv` are known to lie in a
-chart. That localization of small discs into charts, and the resulting energy concentration and
-compactness off finitely many bubbling points, are in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`.
+So a disc of radius $`r` and small energy has energy density at most $`C (1 + \int e(u) / r^2)` at
+its centre. Contrapositively, a disc on which $`r^2 e(u)` is large at the centre carries at least a
+fixed amount of energy: this is the lower bound for the energy concentrating at a point where the
+energy densities of a sequence of solutions blow up, once the discs about the centres chosen by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Manifold")}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`
+are known to lie in a chart. That localization of small discs into charts, and the resulting energy
+concentration and compactness off finitely many bubbling points, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.3
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.3
   (the mean-value inequality) and Section 8.1 (inhomogeneous equations).
 -/
 
@@ -71,9 +79,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- The arithmetic closing the mean-value inequality in a chart: the energy density `f₀` at the
-centre is at most `A' g₀ + B'` for the coordinate density `g₀`, which the coordinate mean-value
-inequality bounds by the coordinate energy `G`, in turn at most `κ` times the Floer energy `I`. -/
+/-- The arithmetic closing the mean-value inequality in a chart: the energy density {lean}`f₀` at
+the centre is at most $`A' g_0 + B'` for the coordinate density {lean}`g₀`, which the coordinate
+mean-value inequality bounds by the coordinate energy {lean}`G`, in turn at most {lean}`κ` times the
+Floer energy {name}`I`. -/
 private theorem sq_mul_le_of_le_mul_add {f₀ g₀ r A' B' C κ G I : ℝ} (hA' : 0 ≤ A') (hB' : 0 ≤ B')
     (hC : 0 ≤ C) (hI : 0 ≤ I) (hf₀ : f₀ ≤ A' * g₀ + B') (hmv : r ^ 2 * g₀ ≤ C * (r ^ 2 + G))
     (hG : r ^ 2 + G ≤ κ * (r ^ 2 + I)) :
@@ -85,22 +94,26 @@ private theorem sq_mul_le_of_le_mul_add {f₀ g₀ r A' B' C κ G I : ℝ} (hA' 
           (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hI) hB')
     _ = (A' * C * κ + B') * (r ^ 2 + I) := by ring
 
-/-- **The mean-value inequality for Floer solutions in a chart of a manifold, over a compact
-parameter window.** Let `ω` be a nondegenerate two-form on `M` and `α` a point of `M`. Let the
-structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}`, read in the
-chart at `α`, depend on a parameter `p` of a finite-dimensional normed space `P` and be jointly
-`C²` on an open set `W ⊆ (P × (ℝ × ℝ)) × E` containing `(C × D) × K`, for compact `C ⊆ P`,
-`D ⊆ ℝ × ℝ` and a compact set `K` of chart coordinates, and let `J_p(z, x)` be tamed by `ω` there.
-There are a threshold `δ > 0` and a constant `C'`, the same for every parameter `p ∈ C`, with the
-following property. Let `u` solve the Floer equation `(du - X_{K_p})^{0,1} = 0` for `J_p(z, u)` on a
-ball `B_r(z₀) ⊆ D` of `ℝ × ℝ`, with values in the chart source and chart coordinates in `K`, let `u`
-be `C³` on the ball, and let `∂ₛ` of its coordinate expression `extChartAt I α ∘ u` be continuous on
-the closed ball. If the Floer energy density `e(u) = ω(∂ₛu - X_{K_{s,p}}, ∂ₜu - X_{K_{t,p}})` is
-integrable on the ball and `r² + ∫_{B_r(z₀)} e(u) < δ`, then
+/-- *The mean-value inequality for Floer solutions in a chart of a manifold, over a compact
+parameter window.* Let {lean}`ω` be a nondegenerate two-form on {lean}`M` and {lean}`α` a point of
+{lean}`M`. Let the structures $`J_p(z, x)` and the Hamiltonian vector fields of $`K_{s,p}` and
+$`K_{t,p}`, read in the chart at {lean}`α`, depend on a parameter $`p` of a finite-dimensional
+normed space {lean}`P` and be jointly $`C^2` on an open set
+$`W \subseteq (P \times (\mathbb{R} \times \mathbb{R})) \times E` containing
+$`(C \times D) \times K`, for compact $`C \subseteq P`, $`D \subseteq \mathbb{R} \times \mathbb{R}`
+and a compact set {lean}`K` of chart coordinates, and let $`J_p(z, x)` be tamed by {lean}`ω` there.
+There are a threshold $`\delta > 0` and a constant $`C'`, the same for every parameter $`p \in C`,
+with the following property. Let $`u` solve the Floer equation $`(du - X_{K_p})^{0,1} = 0` for
+$`J_p(z, u)` on a ball $`B_r(z_0) \subseteq D` of $`\mathbb{R} \times \mathbb{R}`, with values in
+the chart source and chart coordinates in {lean}`K`, let $`u` be $`C^3` on the ball, and let
+$`\partial_s` of its coordinate expression $`\operatorname{extChartAt}(I, \alpha) \circ u` be
+continuous on the closed ball. If the Floer energy density
+$`e(u) = \omega(\partial_s u - X_{K_{s,p}}, \partial_t u - X_{K_{t,p}})` is integrable on the ball
+and $`r^2 + \int_{B_r(z_0)} e(u) < \delta`, then
 
-`r² e(u)(z₀) ≤ C' (r² + ∫_{B_r(z₀)} e(u))`.
+$`r^2 e(u)(z_0) \le C' (r^2 + \int_{B_r(z_0)} e(u))`.
 
-Balls of `ℝ × ℝ` are squares for its sup norm. -/
+Balls of $`\mathbb{R} \times \mathbb{R}` are squares for its sup norm. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -174,25 +187,27 @@ theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_
   exact sq_mul_le_of_le_mul_add hA'0 hB'0 hC0 hIf0 (hrev hp (hrD hz₀) (hus hz₀) (huK hz₀).2
     (hdiff hz₀) (hfl z₀ hz₀)) hmv hIgκ
 
-/-- **The mean-value inequality for Floer solutions in a chart of a manifold.** Let `ω` be a
-nondegenerate two-form on `M` and `α` a point of `M`. Let the structures `J(z, x)` and the
-Hamiltonian vector fields of `K_s` and `K_t`, read in the chart at `α`, be `C²` on an open set
-`W ⊆ (ℝ × ℝ) × E` containing `D × K`, for compact `D ⊆ ℝ × ℝ` and a compact set `K` of chart
-coordinates, and let `J(z, x)` be tamed by `ω` on `D × K`. There are a threshold `δ > 0` and a
-constant `C` with the following property. Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0`
-for `J(z, u)` on a ball `B_r(z₀) ⊆ D` of `ℝ × ℝ`, with values in the chart source and chart
-coordinates in `K`, let `u` be `C³` on the ball, and let `∂ₛ` of its coordinate expression
-`extChartAt I α ∘ u` be continuous on the closed ball. If the Floer energy density
-`e(u) = ω(∂ₛu - X_{K_s}, ∂ₜu - X_{K_t})` is integrable on the ball and
-`r² + ∫_{B_r(z₀)} e(u) < δ`, then
+/-- *The mean-value inequality for Floer solutions in a chart of a manifold.* Let {lean}`ω` be a
+nondegenerate two-form on {lean}`M` and {lean}`α` a point of {lean}`M`. Let the structures
+$`J(z, x)` and the Hamiltonian vector fields of $`K_s` and $`K_t`, read in the chart at {lean}`α`,
+be $`C^2` on an open set $`W \subseteq (\mathbb{R} \times \mathbb{R}) \times E` containing
+$`D \times K`, for compact $`D \subseteq \mathbb{R} \times \mathbb{R}` and a compact set {lean}`K`
+of chart coordinates, and let $`J(z, x)` be tamed by {lean}`ω` on $`D \times K`. There are a
+threshold $`\delta > 0` and a constant $`C` with the following property. Let $`u` solve the Floer
+equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on a ball $`B_r(z_0) \subseteq D` of
+$`\mathbb{R} \times \mathbb{R}`, with values in the chart source and chart coordinates in {lean}`K`,
+let $`u` be $`C^3` on the ball, and let $`\partial_s` of its coordinate expression
+$`\operatorname{extChartAt}(I, \alpha) \circ u` be continuous on the closed ball. If the Floer
+energy density $`e(u) = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` is integrable on the
+ball and $`r^2 + \int_{B_r(z_0)} e(u) < \delta`, then
 
-`r² e(u)(z₀) ≤ C (r² + ∫_{B_r(z₀)} e(u))`.
+$`r^2 e(u)(z_0) \le C (r^2 + \int_{B_r(z_0)} e(u))`.
 
-So a small disc of small energy has energy density at its centre at most `C / r²` times the
-energy plus `C`. Balls of `ℝ × ℝ` are squares for its sup norm. This is the case of a one-point
-parameter window of
-`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric` in the
-namespace `TauCeti.SmoothTwoForm`. -/
+So a small disc of small energy has energy density at its centre at most $`C / r^2` times the energy
+plus $`C`. Balls of $`\mathbb{R} \times \mathbb{R}` are squares for its sup norm. This is the case
+of a one-point parameter window of
+{name}`IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy_parametric` in
+the namespace {name}`TauCeti.SmoothTwoForm`. -/
 theorem IsNondegenerate.exists_pos_forall_sq_mul_floerEnergyDensity_le_of_small_energy
     (hω : ω.IsNondegenerate) (α : M) {W : Set ((ℝ × ℝ) × E)} {D : Set (ℝ × ℝ)} {K : Set E}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α J) W)

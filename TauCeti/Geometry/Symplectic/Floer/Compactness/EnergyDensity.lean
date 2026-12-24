@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold
 import TauCeti.Geometry.Manifold.ExtChartAt.ClosedBall
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Floer energy densities
@@ -16,13 +19,13 @@ In coordinates the Floer energy density is the two-form applied to the two pertu
 Consequently, local uniform convergence of the maps through an embedding of their compact image
 set, together with local uniform convergence of their derivatives in charts, gives local uniform
 convergence of their energy densities. The maps themselves need only be differentiable, and the
-limit is assumed to be `C¹`.
+limit is assumed to be $`C^1`.
 
-`TauCeti.SmoothTwoForm.tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric` allows
-the Hamiltonian perturbations to vary along a convergent sequence of parameters. The fixed-data
-version specializes to a one-point parameter space. On a compact manifold,
-`TauCeti.SmoothTwoForm.IsNondegenerate.tendstoLocallyUniformlyOn_floerEnergyDensity_of_contMDiffAt`
-applies to jointly `C¹` Hamiltonians.
+{forward}`TauCeti.SmoothTwoForm.tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric`
+allows the Hamiltonian perturbations to vary along a convergent sequence of parameters. The
+fixed-data version specializes to a one-point parameter space. On a compact manifold,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tendstoLocallyUniformlyOn_floerEnergyDensity_of_contMDiffAt`
+applies to jointly $`C^1` Hamiltonians.
 -/
 
 public section
@@ -38,13 +41,13 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ} {e : M → F}
   {U : Set (ℝ × ℝ)} {K : Set M}
 
-/-- **The energy density is a continuous function of the parameter and the jet in a chart.** Let
-`K_{s,p}` and `K_{t,p}` be perturbations depending on a parameter `p`, whose Hamiltonian vector
-fields read in the chart at `α` are continuous on `W × (extChartAt I α).target`. There is a function
-`G`, continuous at every `((p, z), y, L)` at which `W × (extChartAt I α).target` is a neighbourhood
-of `((p, z), y)`, such that the Floer energy density for `K_p` of every map `w` differentiable at
-`z`, with `w z` in the chart source, is `G ((p, z), χ (w z), d (χ ∘ w) z)` for
-`χ = extChartAt I α`. -/
+/-- *The energy density is a continuous function of the parameter and the jet in a chart.* Let
+$`K_{s,p}` and $`K_{t,p}` be perturbations depending on a parameter $`p`, whose Hamiltonian vector
+fields read in the chart at {lean}`α` are continuous on {lean}`W × (extChartAt I α).target`. There
+is a function $`G`, continuous at every $`((p, z), y, L)` at which
+{lean}`W × (extChartAt I α).target` is a neighbourhood of $`((p, z), y)`, such that the Floer energy
+density for $`K_p` of every map $`w` differentiable at $`z`, with $`w(z)` in the chart source, is
+$`G((p, z), \chi(w(z)), d(\chi \circ w)(z))` for $`\chi = \operatorname{extChartAt}(I, \alpha)`. -/
 private theorem exists_forall_continuousAt_and_floerEnergyDensity_eq {P : Type*}
     [TopologicalSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ} {W : Set (P × (ℝ × ℝ))} {α : M}
     (hXs : ContinuousOn (ω.hamiltonianVectorFieldInChartAt α (uncurry Ks))
@@ -86,16 +89,18 @@ private theorem exists_forall_continuousAt_and_floerEnergyDensity_eq {P : Type*}
     simp only [Xs, Xt, ω.hamiltonianVectorFieldInChartAt_uncurry]
     exact (ContinuousAlternatingMap.flatL_apply_apply _ _ _).symm
 
-/-- **The energy densities converge where maps converge in `C¹`, over converging parameters.** Let
-`K_{s,p}` and `K_{t,p}` be perturbations depending on a parameter `p` in a topological space, whose
-Hamiltonian vector fields read in the chart at every point of a compact set `K ⊆ M` are continuous
-on `W × (extChartAt I x).target`, and let `e : M → F` be continuous and injective on `K`. Let
-`pₙ → p₀`, with `W` a neighbourhood of `(p₀, z)` for every `z` in an open set `S`. Let `uₙ` be
-differentiable and `v` be `C¹` on `S`, with values in `K`, such that `uₙ → v` on `S` locally
-uniformly through `e`, and such that for every `α ∈ K` the derivatives of the coordinate
-expressions `extChartAt I α ∘ uₙ` converge to that of `extChartAt I α ∘ v` locally uniformly where
-`v` lies in the chart source. Then the Floer energy densities of the `uₙ` for `K_{pₙ}` converge to
-that of `v` for `K_{p₀}` locally uniformly on `S`. No Floer equation is assumed. -/
+/-- *The energy densities converge where maps converge in $`C^1`, over converging parameters.* Let
+$`K_{s,p}` and $`K_{t,p}` be perturbations depending on a parameter {lean}`p` in a topological
+space, whose Hamiltonian vector fields read in the chart at every point of a compact set
+$`K \subseteq M` are continuous on {lean}`W` times the target of $`\operatorname{extChartAt}(I, x)`,
+and let $`e : M \to F` be continuous and injective on {lean}`K`. Let $`p_n \to p_0`, with {lean}`W`
+a neighbourhood of $`(p_0, z)` for every $`z` in an open set {lean}`S`. Let $`u_n` be differentiable
+and {lean}`v` be $`C^1` on {lean}`S`, with values in {lean}`K`, such that $`u_n \to v` on {lean}`S`
+locally uniformly through {lean}`e`, and such that for every $`\alpha \in K` the derivatives of the
+coordinate expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge to that of
+$`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly where {lean}`v` lies in the chart
+source. Then the Floer energy densities of the $`u_n` for $`K_{p_n}` converge to that of {lean}`v`
+for $`K_{p_0}` locally uniformly on {lean}`S`. No Floer equation is assumed. -/
 theorem tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric {P : Type*}
     [TopologicalSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ} {W : Set (P × (ℝ × ℝ))} (hK : IsCompact K)
     (hXs : ∀ x ∈ K, ContinuousOn (ω.hamiltonianVectorFieldInChartAt x (uncurry Ks))
@@ -143,15 +148,17 @@ theorem tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric {P : T
     (hS.mem_nhds (hBS hq))) (hsrc _ hq).1).symm
     (hG ((hu (q.1 + N)).mdifferentiableAt (hS.mem_nhds (hBS hq))) ((hsrc _ hq).2 q.1)).symm
 
-/-- **The energy densities converge where maps converge in `C¹`.** Let the Hamiltonian vector
-fields of `K_s` and `K_t`, read in the chart at every point of a compact set `K ⊆ M`, be continuous
-on `U × (extChartAt I x).target`, and let `e : M → F` be continuous and injective on `K`. Let `uₙ`
-be differentiable and `v` be `C¹` on an open set `S ⊆ U`, with values in `K`, such that `uₙ → v` on
-`S` locally uniformly through `e`, and such that for every `α ∈ K` the derivatives of the
-coordinate expressions `extChartAt I α ∘ uₙ` converge to that of `extChartAt I α ∘ v` locally
-uniformly where `v` lies in the chart source. Then the Floer energy densities `ρ(uₙ)` converge to
-`ρ(v)` locally uniformly on `S`. No Floer equation is assumed. This is the case of a one-point
-parameter space of `tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric`. -/
+/-- *The energy densities converge where maps converge in $`C^1`.* Let the Hamiltonian vector fields
+of $`K_s` and $`K_t`, read in the chart at every point of a compact set $`K \subseteq M`, be
+continuous on {lean}`U` times the target of $`\operatorname{extChartAt}(I, x)`, and let
+$`e : M \to F` be continuous and injective on {lean}`K`. Let $`u_n` be differentiable and {lean}`v`
+be $`C^1` on an open set $`S \subseteq U`, with values in {lean}`K`, such that $`u_n \to v` on
+{lean}`S` locally uniformly through {lean}`e`, and such that for every $`\alpha \in K` the
+derivatives of the coordinate expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge
+to that of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly where {lean}`v` lies in
+the chart source. Then the Floer energy densities $`\rho(u_n)` converge to $`\rho(v)` locally
+uniformly on {lean}`S`. No Floer equation is assumed. This is the case of a one-point parameter
+space of {name}`tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo_parametric`. -/
 theorem tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo (hK : IsCompact K)
     (hXs : ∀ x ∈ K,
       ContinuousOn (ω.hamiltonianVectorFieldInChartAt x Ks) (U ×ˢ (extChartAt I x).target))
@@ -183,15 +190,17 @@ namespace IsNondegenerate
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The energy densities converge where maps into a closed manifold converge in `C¹`.** For a
-nondegenerate two-form `ω` on a compact manifold `M` and perturbation components `K_s`, `K_t`
-which are `C¹` jointly at every point of `U × M`, let `e : M → F` be continuous and
-injective. Let `uₙ` be differentiable and `v` be `C¹` on an open set `S ⊆ U`, such that `uₙ → v`
-on `S` locally uniformly through `e`, and such that for every `α ∈ M` the derivatives of the
-coordinate expressions `extChartAt I α ∘ uₙ` converge to that of `extChartAt I α ∘ v` locally
-uniformly where `v` lies in the chart source. Then the Floer energy densities `ρ(uₙ)` converge to
-`ρ(v)` locally uniformly on `S`. This is `tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo`
-for `K = M`, with the Hamiltonian vector fields continuous in every chart. -/
+/-- *The energy densities converge where maps into a closed manifold converge in $`C^1`.* For a
+nondegenerate two-form {lean}`ω` on a compact manifold {lean}`M` and perturbation components $`K_s`,
+$`K_t` which are $`C^1` jointly at every point of $`U \times M`, let $`e : M \to F` be continuous
+and injective. Let $`u_n` be differentiable and {lean}`v` be $`C^1` on an open set $`S \subseteq U`,
+such that $`u_n \to v` on {lean}`S` locally uniformly through {lean}`e`, and such that for every
+$`\alpha \in M` the derivatives of the coordinate expressions
+$`\operatorname{extChartAt}(I, \alpha) \circ u_n` converge to that of
+$`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly where {lean}`v` lies in the chart
+source. Then the Floer energy densities $`\rho(u_n)` converge to $`\rho(v)` locally uniformly on
+{lean}`S`. This is {name}`tendstoLocallyUniformlyOn_floerEnergyDensity_of_mapsTo` for $`K = M`, with
+the Hamiltonian vector fields continuous in every chart. -/
 theorem tendstoLocallyUniformlyOn_floerEnergyDensity_of_contMDiffAt [CompactSpace M]
     (hω : ω.IsNondegenerate)
     (hKs : ∀ z ∈ U, ∀ x, ContMDiffAt (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) 1 (uncurry Ks) (z, x))

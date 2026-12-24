@@ -14,63 +14,69 @@ import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders of small energy in a closed manifold stay near a single orbit
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, `H : ℝ → M → ℝ` a Hamiltonian, `1`-periodic in time, and `J_t` almost complex
-structures on the tangent spaces of `M`. When a sequence of Floer cylinders
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` breaks, its energy concentrates at finitely many levels,
-and between two consecutive levels it runs along a *neck*: a long window `(a, b) × ℝ` of the
-cylinder carrying little energy. This file proves that a neck stays uniformly close to a single
-`1`-periodic orbit, which is how the levels of the broken limit are joined at orbits. The
-vector-space version is `TauCeti.Geometry.Symplectic.Floer.LowEnergyNeck.Basic`.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, $`H : \mathbb{R} \to M \to \mathbb{R}` a Hamiltonian, $`1`-periodic in time,
+and $`J_t` almost complex structures on the tangent spaces of $`M`. When a sequence of Floer
+cylinders $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` breaks, its energy concentrates
+at finitely many levels, and between two consecutive levels it runs along a _neck_: a long window
+$`(a, b) \times \mathbb{R}` of the cylinder carrying little energy. This file proves that a neck
+stays uniformly close to a single $`1`-periodic orbit, which is how the levels of the broken limit
+are joined at orbits. The vector-space version is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.LowEnergyNeck.Basic`.
 
-Distances in `M` are measured through a `C¹` map `e : M → F` into a finite-dimensional normed
-space, injective and with injective differential, such as a Whitney embedding of `M`
-(`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`), and the structures are uniformly
-tame with respect to `e`: `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+Distances in $`M` are measured through a $`C^1` map $`e : M \to F` into a finite-dimensional normed
+space, injective and with injective differential, such as a Whitney embedding of $`M`
+({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean")}`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`),
+and the structures are uniformly tame with respect to $`e`: $`c \|d e\, v\|^2 \le \omega(v, J_t v)`
+with $`c > 0`.
 
-* **Necks with bounded derivative.** Let the `1`-periodic orbits in a compact set `K` be isolated.
-  For every `C` and `ε > 0` there are `δ > 0` and `η > 0` such that every Floer cylinder `u` on a
-  window `(a, b) × ℝ` with `a + η ≤ b - η`, with loops in `K`, `‖d (e ∘ u)‖ ≤ C` and energy less
-  than `δ` over `(a, b) × [0, 1]`, stays within `ε` of a single `1`-periodic orbit `x` in `K`,
-  measured through `e`, on `[a + η, b - η] × ℝ`, by the theorem
-  `exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_isCompact` in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
-  The pushforward `d e (X_{H_t})` extends to a continuous field `Y` on `F`, the energy bounds the
-  squared `L²` defect of the loops of `e ∘ u` from `y' = Y(t, y)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`), the periodic
-  solutions of `y' = Y(t, y)` in `e(K)` are the images of the orbits in `K` and are isolated
-  (`TauCeti.exists_pos_forall_eq_of_forall_dist_lt_of_mem_image`), and loops with bounded
-  derivative and small defect stay near one of them
-  (`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt`).
-* **No bubbling on necks.** On a closed manifold, small energy over a window bounds the energy
-  density, and hence the derivative of `e ∘ u`, away from the ends of the window
-  (`IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le`). If not, the
-  densities of cylinders of energies at most `δ` would blow up at points which, after translating
-  in `s` and using the periodicity in `t`, converge in `{0} × [0, 1]`. Energy at least a fixed
-  threshold then concentrates near the limit point
-  (`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`), while
-  the energy of the translates over `(-1, 1) × (-1/2, 3/2)` is at most `3 δ`.
-* **Necks in a closed manifold.** If every `1`-periodic orbit is isolated at `t = 0`, as
-  nondegenerate orbits are, the two combine:
-  for every `ε > 0` there are `δ > 0` and `η > 0` such that every Floer cylinder on a window
-  `(a, b) × ℝ` with `a + η ≤ b - η` and energy less than `δ` over `(a, b) × [0, 1]` stays within
-  `ε` of a single `1`-periodic orbit on `[a + η, b - η] × ℝ`
-  (`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`).
-  The constants depend neither on `u` nor on the length of the window.
+* *Necks with bounded derivative.* Let the $`1`-periodic orbits in a compact set $`K` be isolated.
+  For every $`C` and $`\varepsilon > 0` there are $`\delta > 0` and $`\eta > 0` such that every
+  Floer cylinder $`u` on a window $`(a, b) \times \mathbb{R}` with $`a + \eta \le b - \eta`, with
+  loops in $`K`, $`\|d (e \circ u)\| \le C` and energy less than $`\delta` over
+  $`(a, b) \times [0, 1]`, stays within $`\varepsilon` of a single $`1`-periodic orbit $`x` in $`K`,
+  measured through $`e`, on $`[a + \eta, b - \eta] \times \mathbb{R}`, by the theorem
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_isCompact)}`exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_isCompact`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`. The pushforward $`d e (X_{H_t})`
+  extends to a continuous field $`Y` on $`F`, the energy bounds the squared $`L^2` defect of the
+  loops of $`e \circ u` from $`y' = Y(t, y)`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_norm_sq_sliceDefect_comp_le`), the
+  periodic solutions of $`y' = Y(t, y)` in $`e(K)` are the images of the orbits in $`K` and are
+  isolated ({name}`TauCeti.exists_pos_forall_eq_of_forall_dist_lt_of_mem_image`), and loops with
+  bounded derivative and small defect stay near one of them
+  ({name}`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt`).
+* *No bubbling on necks.* On a closed manifold, small energy over a window bounds the energy
+  density, and hence the derivative of $`e \circ u`, away from the ends of the window
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le)}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le`).
+  If not, the densities of cylinders of energies at most $`\delta` would blow up at points which,
+  after translating in $`s` and using the periodicity in $`t`, converge in $`\{0\} \times [0, 1]`.
+  Energy at least a fixed threshold then concentrates near the limit point
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball)}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`),
+  while the energy of the translates over $`(-1, 1) \times (-1/2, 3/2)` is at most $`3 \delta`.
+* *Necks in a closed manifold.* If every $`1`-periodic orbit is isolated at $`t = 0`, as
+  nondegenerate orbits are, the two combine: for every $`\varepsilon > 0` there are $`\delta > 0`
+  and $`\eta > 0` such that every Floer cylinder on a window $`(a, b) \times \mathbb{R}` with
+  $`a + \eta \le b - \eta` and energy less than $`\delta` over $`(a, b) \times [0, 1]` stays within
+  $`\varepsilon` of a single $`1`-periodic orbit on $`[a + \eta, b - \eta] \times \mathbb{R}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer)}`IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer`).
+  The constants depend neither on $`u` nor on the length of the window.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, the structures and the Hamiltonian
-vector fields are assumed `C²` in the charts of `M`. The results are in the namespace
-`TauCeti.SmoothTwoForm`.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, the structures and the
+Hamiltonian vector fields are assumed $`C^2` in the charts of $`M`. The results are in the namespace
+{name}`TauCeti.SmoothTwoForm`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the compactness of the moduli spaces of Floer trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6,
   on bubbling off finitely many points.
 -/
 
@@ -88,18 +94,21 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 
 namespace IsNondegenerate
 
-/-- **A Floer cylinder of small energy and bounded derivative stays near a single orbit.** Let `ω`
-be a nondegenerate two-form on a manifold `M`, `H` a `C¹` Hamiltonian, `1`-periodic in time, `K`
-a compact set and `e : M → F` a `C¹` map, injective on `K` and with injective differential at the
-points of `K`. Suppose that the `1`-periodic orbits in `K` are isolated: for each such orbit `x`,
-every orbit in `K` starting close enough to `x 0` is `x`. Let `c > 0` and `C` be constants.
+/-- *A Floer cylinder of small energy and bounded derivative stays near a single orbit.* Let
+{lean}`ω` be a nondegenerate two-form on a manifold {lean}`M`, {lean}`H` a $`C^1` Hamiltonian,
+$`1`-periodic in time, {lean}`K` a compact set and $`e : M \to F` a $`C^1` map, injective on
+{lean}`K` and with injective differential at the points of {lean}`K`. Suppose that the $`1`-periodic
+orbits in {lean}`K` are isolated: for each such orbit $`x`, every orbit in {lean}`K` starting close
+enough to $`x(0)` is $`x`. Let $`c > 0` and {lean}`C` be constants.
 
-Then for every `ε > 0` there are `δ > 0` and `η > 0` with the following property. Let `u` be `C¹`
-on a window `(a, b) × ℝ` with `a + η ≤ b - η`, with `1`-periodic loops `t ↦ u(s, t)` in `K`,
-solving the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on `(a, b) × [0, 1]` for structures
-with `c ‖d e v‖² ≤ ω(v, J z v)`, and with `‖d (e ∘ u)‖ ≤ C` on the window. If the energy of `u`
-over `(a, b) × [0, 1]` is less than `δ`, then there is a `1`-periodic orbit `x` in `K` such that
-`e(u(s, t))` is within `ε` of `e(x(t))` for all `s ∈ [a + η, b - η]` and all `t`. -/
+Then for every $`\varepsilon > 0` there are $`\delta > 0` and $`\eta > 0` with the following
+property. Let $`u` be $`C^1` on a window $`(a, b) \times \mathbb{R}` with $`a + \eta \le b - \eta`,
+with $`1`-periodic loops $`t \mapsto u(s, t)` in {lean}`K`, solving the Floer equation
+$`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0` on $`(a, b) \times [0, 1]` for structures with
+$`c \|d e\, v\|^2 \le \omega(v, J(z) v)`, and with $`\|d (e \circ u)\| \le C` on the window. If the
+energy of $`u` over $`(a, b) \times [0, 1]` is less than $`\delta`, then there is a $`1`-periodic
+orbit $`x` in {lean}`K` such that $`e(u(s, t))` is within {lean}`ε` of $`e(x(t))` for all
+$`s \in [a + \eta, b - \eta]` and all $`t`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_of_isCompact
     (hω : ω.IsNondegenerate) (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H))
     (hHper : Periodic H 1) (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K)
@@ -160,15 +169,15 @@ theorem exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer_o
 end IsNondegenerate
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The pushforward by `e` of the Hamiltonian vector field of the zero Hamiltonian is bounded by
-`max B 0`, for every `B`. -/
+/-- The pushforward by {lean}`e` of the Hamiltonian vector field of the zero Hamiltonian is bounded
+by {lean}`max B 0`, for every {lean}`B`. -/
 private theorem norm_mvfderiv_hamiltonianVectorField_zero_le (B : ℝ) (x : M) :
     ‖mvfderiv I e x (ω.hamiltonianVectorField (fun _ ↦ 0) x)‖ ≤ max B 0 :=
   (norm_mvfderiv_hamiltonianVectorField_zero_le_zero ω e x).trans (le_max_right B 0)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I (⊤ : ℕ∞) M] in
-/-- For `s₀ ∈ [a + 1, b - 1]`, the translation by `(s₀, 0)` maps the window
-`(-1, 1) × (-1/2, 3/2)` into `(a, b) × [-1, 2]`. -/
+/-- For $`s_0 \in [a + 1, b - 1]`, the translation by $`(s_0, 0)` maps the window
+$`(-1, 1) \times (-1/2, 3/2)` into $`(a, b) \times [-1, 2]`. -/
 private theorem mapsTo_add_ball {a b s₀ : ℝ} (hs₀ : s₀ ∈ Icc (a + 1) (b - 1)) :
     MapsTo (· + (s₀, (0 : ℝ))) (ball ((0 : ℝ), (1 / 2 : ℝ)) 1) (Ioo a b ×ˢ Icc (-1) 2) := by
   rintro ⟨s, t⟩ hz
@@ -178,9 +187,9 @@ private theorem mapsTo_add_ball {a b s₀ : ℝ} (hs₀ : s₀ ∈ Icc (a + 1) (
   exact ⟨⟨by linarith [hs₀.1], by linarith [hs₀.2]⟩, by linarith, by linarith⟩
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The Floer energy of the translate `(s, t) ↦ u(s + s₀, t)` of a map of period one in `t` on
-`(a, b) × ℝ` over the window `(-1, 1) × (-1/2, 3/2)` is at most three times the energy of `u` over
-`(a, b) × [0, 1]`, when `s₀ ∈ [a + 1, b - 1]`. -/
+/-- The Floer energy of the translate $`(s, t) \mapsto u(s + s_0, t)` of a map of period one in $`t`
+on $`(a, b) \times \mathbb{R}` over the window $`(-1, 1) \times (-1/2, 3/2)` is at most three times
+the energy of {lean}`u` over $`(a, b) \times [0, 1]`, when $`s_0 \in [a + 1, b - 1]`. -/
 private theorem lintegral_ball_floerEnergyDensity_comp_add_le (hHper : Periodic H 1)
     {u : ℝ × ℝ → M} {a b s₀ : ℝ} (hper : ∀ s ∈ Ioo a b, Periodic (fun t ↦ u (s, t)) 1)
     (hs₀ : s₀ ∈ Icc (a + 1) (b - 1)) :
@@ -217,8 +226,9 @@ private theorem lintegral_ball_floerEnergyDensity_comp_add_le (hHper : Periodic 
         rw [setLIntegral_indicator hmeas, prod_inter_prod, univ_inter, inter_univ]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The translate `w ↦ u(w + (s₀, 0))` of a `C³` Floer cylinder `u` on `(a, b) × ℝ`, with
-`s₀ ∈ [a + 1, b - 1]`, is a `C³` Floer cylinder on the window `(-1, 1) × (-1/2, 3/2)`. -/
+/-- The translate $`w \mapsto u(w + (s_0, 0))` of a $`C^3` Floer cylinder {lean}`u` on
+$`(a, b) \times \mathbb{R}`, with $`s_0 \in [a + 1, b - 1]`, is a $`C^3` Floer cylinder on the
+window $`(-1, 1) \times (-1/2, 3/2)`. -/
 private theorem contMDiffOn_and_isComplexLinearMap_perturbedMFDeriv_comp_add
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {u : ℝ × ℝ → M} {a b s₀ : ℝ}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u (Ioo a b ×ˢ univ))
@@ -239,10 +249,10 @@ private theorem contMDiffOn_and_isComplexLinearMap_perturbedMFDeriv_comp_add
   exact ω.isComplexLinearMap_perturbedMFDeriv_comp_add_right rfl (by simp) h
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The Floer energy density of the translate `w ↦ u(w + (s₀, 0))` of a `C³` Floer cylinder `u` on
-`(a, b) × ℝ`, of period one in `t` there, with `s₀ ∈ [a + 1, b - 1]`, is integrable on the window
-`(-1, 1) × (-1/2, 3/2)`, with integral at most three times the energy of `u` over
-`(a, b) × [0, 1]`. -/
+/-- The Floer energy density of the translate $`w \mapsto u(w + (s_0, 0))` of a $`C^3` Floer
+cylinder {lean}`u` on $`(a, b) \times \mathbb{R}`, of period one in $`t` there, with
+$`s_0 \in [a + 1, b - 1]`, is integrable on the window $`(-1, 1) \times (-1/2, 3/2)`, with integral
+at most three times the energy of {lean}`u` over $`(a, b) \times [0, 1]`. -/
 private theorem IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_comp_add_le
     (hω : ω.IsNondegenerate) (hHper : Periodic H 1)
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -275,17 +285,19 @@ private theorem IsNondegenerate.integrableOn_and_setIntegral_floerEnergyDensity_
       measurableSet_ball) hnonneg subset_rfl (by positivity) hint
 
 omit [FiniteDimensional ℝ F] in
-/-- **Floer cylinders of small energy in a closed manifold have bounded energy density.** Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M`, `H` a Hamiltonian, `1`-periodic
-in time, and `J_t` almost complex structures, with `J_t` and the Hamiltonian vector fields `X_{H_t}`
-`C²` in the charts of `M`. Let `e : M → F` be a differentiable injective map with injective
-differential, with the structures uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`, and the pushforwards `d e (X_{H_t})` at most `B`.
+/-- *Floer cylinders of small energy in a closed manifold have bounded energy density.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, {lean}`H` a
+Hamiltonian, $`1`-periodic in time, and $`J_t` almost complex structures, with $`J_t` and the
+Hamiltonian vector fields $`X_{H_t}` $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be a
+differentiable injective map with injective differential, with the structures uniformly tame with
+respect to {lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J_t v)` with $`c > 0`, and the pushforwards
+$`d e (X_{H_t})` at most {lean}`B`.
 
-There are `δ > 0` and `A` with the following property. Let `u` be `C³` on a window `(a, b) × ℝ`,
-of period one in `t` there, solving the Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0`
-there. If the energy of `u` over `(a, b) × [0, 1]` is at most `δ`, then the Floer energy density
-of `u` is at most `A` at every point `(s, t)` with `s ∈ [a + 1, b - 1]`. -/
+There are $`\delta > 0` and $`A` with the following property. Let $`u` be $`C^3` on a window
+$`(a, b) \times \mathbb{R}`, of period one in $`t` there, solving the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` there. If the energy of $`u` over
+$`(a, b) \times [0, 1]` is at most $`\delta`, then the Floer energy density of $`u` is at most $`A`
+at every point $`(s, t)` with $`s \in [a + 1, b - 1]`. -/
 theorem IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le
     [CompactSpace M] [I.Boundaryless] (hω : ω.IsNondegenerate) (hHper : Periodic H 1)
     {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -362,21 +374,23 @@ theorem IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_
       (hint (φ n)).2
   linarith
 
-/-- **A Floer cylinder of small energy in a closed manifold stays near a single orbit.** Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M`, `H` a `C²` Hamiltonian,
-`1`-periodic in time, all of whose `1`-periodic orbits `x` are isolated at `t = 0`: no other
-`1`-periodic orbit starts close to `x 0`, as nondegenerate orbits are
-(`IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq`). Let `J_t`
-be almost complex structures, with `J_t` and the Hamiltonian vector fields `X_{H_t}` `C²` in the
-charts of `M`. Let `e : M → F` be a `C¹` injective map with injective differential into a
-finite-dimensional normed space, such as a Whitney embedding, with the structures uniformly tame
-with respect to `e`: `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+/-- *A Floer cylinder of small energy in a closed manifold stays near a single orbit.* Let {lean}`ω`
+be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, {lean}`H` a $`C^2`
+Hamiltonian, $`1`-periodic in time, all of whose $`1`-periodic orbits $`x` are isolated at $`t = 0`:
+no other $`1`-periodic orbit starts close to $`x(0)`, as nondegenerate orbits are
+({name}`IsNondegenerate.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq`). Let
+$`J_t` be almost complex structures, with $`J_t` and the Hamiltonian vector fields $`X_{H_t}` $`C^2`
+in the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with injective differential
+into a finite-dimensional normed space, such as a Whitney embedding, with the structures uniformly
+tame with respect to {lean}`e`: $`c \|d e\, v\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-Then for every `ε > 0` there are `δ > 0` and `η > 0` with the following property. Let `u` be `C³`
-on a window `(a, b) × ℝ` with `a + η ≤ b - η`, of period one in `t` there, solving the Floer
-equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there. If the energy of `u` over
-`(a, b) × [0, 1]` is less than `δ`, then there is a `1`-periodic orbit `x` such that `e(u(s, t))`
-is within `ε` of `e(x(t))` for all `s ∈ [a + η, b - η]` and all `t`. -/
+Then for every $`\varepsilon > 0` there are $`\delta > 0` and $`\eta > 0` with the following
+property. Let $`u` be $`C^3` on a window $`(a, b) \times \mathbb{R}` with $`a + \eta \le b - \eta`,
+of period one in $`t` there, solving the Floer equation
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` there. If the energy of $`u` over
+$`(a, b) \times [0, 1]` is less than $`\delta`, then there is a $`1`-periodic orbit $`x` such that
+$`e(u(s, t))` is within {lean}`ε` of $`e(x(t))` for all $`s \in [a + \eta, b - \eta]` and all $`t`.
+-/
 theorem IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_forall_dist_lt_of_floer
     [CompactSpace M] [I.Boundaryless] (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H)) (hHper : Periodic H 1)

@@ -11,31 +11,35 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity over a rectangle of a change of coordinates
 
-Let `φ` be an orientation-preserving change of coordinates of the plane, `C²` on an open set
-containing a closed rectangle `[a₁, b₁] × [t₀, t₁]`, along which a Hamiltonian datum `K` pulls
-back to the continuation datum `P(s) H(t) dt`, as on a cylindrical end of a punctured surface in
-the end coordinates. Over the image under `φ` of the half-open rectangle `[a₁, b₁] × [t₀, t₁)`,
-on which `φ` is injective, this file gives the energy identity for a map into a manifold with a
-nondegenerate two-form, and the integrability of the curvature.
+Let $`\varphi` be an orientation-preserving change of coordinates of the plane, $`C^2` on an open
+set containing a closed rectangle $`[a_1, b_1] \times [t_0, t_1]`, along which a Hamiltonian datum
+$`K` pulls back to the continuation datum $`P(s) H(t) \, dt`, as on a cylindrical end of a punctured
+surface in the end coordinates. Over the image under $`\varphi` of the half-open rectangle
+$`[a_1, b_1] \times [t_0, t_1)`, on which $`\varphi` is injective, this file gives the energy
+identity for a map into a manifold with a nondegenerate two-form, and the integrability of the
+curvature.
 
 ## Main results
 
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback`: the
-  energy is the symplectic area, plus the boundary terms of the two sides `s = a₁` and `s = b₁`,
-  minus the integrated curvature.
-* `SmoothTwoForm.integrableOn_hamiltonianCurvature_image_of_perturbationPullback`: the curvature
-  is integrable over the image of the half-open rectangle as soon as the map is continuous on a
-  set containing the image of the closed rectangle.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback`:
+  the energy is the symplectic area, plus the boundary terms of the two sides $`s = a_1` and
+  $`s = b_1`, minus the integrated curvature.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_image_of_perturbationPullback)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_image_of_perturbationPullback`:
+  the curvature is integrable over the image of the half-open rectangle as soon as the map is
+  continuous on a set containing the image of the closed rectangle.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   on Hamiltonian perturbations, curvature, and the energy identity.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 8.
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Section 8.
 -/
 
 public noncomputable section
@@ -55,9 +59,10 @@ open Floer MeasureTheory Set Filter Topology
 
 variable {φ : ℝ × ℝ → ℝ × ℝ} {P : ℝ → ℝ} {Hφ : ℝ → M → ℝ} {U V : Set (ℝ × ℝ)}
 
-/-- Let `K` be a datum whose pullback along `φ` is `P(s) H(t) dt` on an open set `U`, with `P` and
-`H` of class `C¹`. Along a map `u` continuous on `V`, the curvature of the pullback, in the
-coordinates of `φ`, is continuous on every `S ⊆ U` on which `φ` is continuous with `φ(S) ⊆ V`. -/
+/-- Let $`K` be a datum whose pullback along {lean}`φ` is $`P(s) H(t) \, dt` on an open set
+{lean}`U`, with {lean}`P` and {lean}`H` of class $`C^1`. Along a map {lean}`u` continuous on
+{lean}`V`, the curvature of the pullback, in the coordinates of {lean}`φ`, is continuous on every
+$`S \subseteq U` on which {lean}`φ` is continuous with $`\varphi(S) \subseteq V`. -/
 private theorem continuousOn_hamiltonianCurvature_perturbationPullback (ω : SmoothTwoForm I M)
     {S : Set (ℝ × ℝ)} (hUo : IsOpen U) (hSU : S ⊆ U) (hφ : ContinuousOn φ S) (hSV : MapsTo φ S V)
     (hu : ContinuousOn u V)
@@ -74,13 +79,14 @@ private theorem continuousOn_hamiltonianCurvature_perturbationPullback (ω : Smo
       (hP.differentiable one_ne_zero _)
       ((hH.curry_left (y := _)).contDiff.differentiable one_ne_zero _)
 
-/-- **The curvature over the image of a rectangle is integrable.** Let `φ` be an
-orientation-preserving change of coordinates, `C²` on an open set `U` containing the closed
-rectangle `[a₁, b₁] × [t₀, t₁]`, and `K` a datum, jointly differentiable over `φ(U)`, whose
-pullback along `φ` is the continuation datum `P(s) H(t) dt` on `U`, with `P` and `H` of class
-`C¹`. Let `u` be continuous on a set `V` containing the image of the closed rectangle. Then the
-curvature `R_K(u)` is integrable over the image under `φ` of the rectangle `[a₁, b₁] × [t₀, t₁)`,
-on which `φ` is injective. -/
+/-- *The curvature over the image of a rectangle is integrable.* Let {lean}`φ` be an
+orientation-preserving change of coordinates, $`C^2` on an open set {lean}`U` containing the closed
+rectangle $`[a_1, b_1] \times [t_0, t_1]`, and $`K` a datum, jointly differentiable over
+$`\varphi(U)`, whose pullback along {lean}`φ` is the continuation datum $`P(s) H(t) \, dt` on
+{lean}`U`, with {lean}`P` and {lean}`H` of class $`C^1`. Let {lean}`u` be continuous on a set
+{lean}`V` containing the image of the closed rectangle. Then the curvature $`R_K(u)` is integrable
+over the image under {lean}`φ` of the rectangle $`[a_1, b_1] \times [t_0, t_1)`, on which {lean}`φ`
+is injective. -/
 theorem integrableOn_hamiltonianCurvature_image_of_perturbationPullback (ω : SmoothTwoForm I M)
     {a₁ b₁ t₀ t₁ : ℝ} (hUo : IsOpen U) (hφ : ContDiffOn ℝ 2 φ U)
     (hdet : ∀ w ∈ U, 0 ≤ (fderiv ℝ φ w).det) (hUV : MapsTo φ (Icc a₁ b₁ ×ˢ Icc t₀ t₁) V)
@@ -111,16 +117,18 @@ theorem integrableOn_hamiltonianCurvature_image_of_perturbationPullback (ω : Sm
     (hKt w hwU _).curry_left.differentiableAt (hKs w hwU _).curry_right
     (hKt w hwU _).curry_right]
 
-/-- **The energy identity over the image of a rectangle, for a manifold target.** Let `φ` be an
-orientation-preserving change of coordinates of the plane, `C²` on an open set `U` containing the
-closed rectangle `[a₁, b₁] × [t₀, t₁]`, and `K` a datum, jointly differentiable over `φ(U)`, whose
-pullback along `φ` is the continuation datum `P(s) H(t) dt` on `U`, with `P` and `H` of class
-`C¹`, as on a cylindrical end of a punctured surface in the end coordinates. Let `u` be `C¹` on an
-open set `V ⊇ φ(U)`, for a nondegenerate two-form on a
-finite-dimensional manifold. Over the image under `φ` of the rectangle `[a₁, b₁] × [t₀, t₁)`, on
-which `φ` is injective, the Floer energy is the symplectic area, plus the boundary term
-`P(b₁) ∫ H(t, u(φ(b₁, t))) dt - P(a₁) ∫ H(t, u(φ(a₁, t))) dt` of the two sides `s = b₁` and
-`s = a₁`, minus the integrated curvature. The densities are integrable automatically. -/
+/-- *The energy identity over the image of a rectangle, for a manifold target.* Let {lean}`φ` be an
+orientation-preserving change of coordinates of the plane, $`C^2` on an open set {lean}`U`
+containing the closed rectangle $`[a_1, b_1] \times [t_0, t_1]`, and $`K` a datum, jointly
+differentiable over $`\varphi(U)`, whose pullback along {lean}`φ` is the continuation datum
+$`P(s) H(t) \, dt` on {lean}`U`, with {lean}`P` and {lean}`H` of class $`C^1`, as on a cylindrical
+end of a punctured surface in the end coordinates. Let {lean}`u` be $`C^1` on an open set
+$`V \supseteq \varphi(U)`, for a nondegenerate two-form on a finite-dimensional manifold. Over the
+image under {lean}`φ` of the rectangle $`[a_1, b_1] \times [t_0, t_1)`, on which {lean}`φ` is
+injective, the Floer energy is the symplectic area, plus the boundary term
+$`P(b_1) \int H(t, u(\varphi(b_1, t))) \, dt - P(a_1) \int H(t, u(\varphi(a_1, t))) \, dt` of the
+two sides $`s = b_1` and $`s = a_1`, minus the integrated curvature. The densities are integrable
+automatically. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_image_of_perturbationPullback
     [FiniteDimensional ℝ E] (hω : ω.IsNondegenerate) (hUo : IsOpen U) (hVo : IsOpen V)
     (hφ : ContDiffOn ℝ 2 φ U) (hdet : ∀ w ∈ U, 0 ≤ (fderiv ℝ φ w).det) (hUV : MapsTo φ U V)

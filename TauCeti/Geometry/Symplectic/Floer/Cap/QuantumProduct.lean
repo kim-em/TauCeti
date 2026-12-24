@@ -8,60 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CoefficientComparison
 public import TauCeti.RingTheory.NovikovModule.Bilinear
 public import TauCeti.RingTheory.NovikovSeries.TrilinearProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantum product on capped generators
 
-Let `Ω = ∑_A q^A Ω_A` be a Novikov series of trilinear forms over a class group `G` with area
-`ωG`, and `p` a perfect pairing, so that `Ω` defines the product `a ⋆ b` of Novikov series
-(`TauCeti.NovikovSeries.trilinearProduct`). For the three-point Gromov–Witten forms of a closed
-symplectic manifold and its Poincaré pairing this is the small quantum product, on series with
-coefficients in the rational cohomology. Fix finite bases `bV`, `bW`, `bM` of the coefficient
-modules, indexed by the generators of three capped complexes, with capped generators `Tₗ` and
-reference generators `sₗ`, torsors under the period group `Γ = PeriodGroup ω c`. On the Morse
-side of the PSS comparison these are the critical points of three Morse functions. Critical points
-index a basis of cohomology only when the Morse differential vanishes, as for a perfect Morse
-function; then each critical point represents a cohomology class, matched with a basis vector by
-the Morse–singular comparison and Poincaré duality.
+Let $`\Omega = \sum_A q^A \Omega_A` be a Novikov series of trilinear forms over a class group $`G`
+with area $`\omega_G`, and $`p` a perfect pairing, so that $`\Omega` defines the product
+$`a \star b` of Novikov series ({name}`TauCeti.NovikovSeries.trilinearProduct`). For the three-point
+Gromov–Witten forms of a closed symplectic manifold and its Poincaré pairing this is the small
+quantum product, on series with coefficients in the rational cohomology. Fix finite bases
+$`\operatorname{bV}`, $`\operatorname{bW}`, $`\operatorname{bM}` of the coefficient modules, indexed
+by the generators of three capped complexes, with capped generators $`T_l` and reference generators
+$`s_l`, torsors under the period group $`\Gamma = \operatorname{PeriodGroup}(\omega, c)`. On the
+Morse side of the PSS comparison these are the critical points of three Morse functions. Critical
+points index a basis of cohomology only when the Morse differential vanishes, as for a perfect Morse
+function; then each critical point represents a cohomology class, matched with a basis vector by the
+Morse–singular comparison and Poincaré duality.
 
-A Novikov series `a` with coefficients in the module of `bV` has the coordinate series
-`basisCoords bV a i` over `G`. Carried to the Floer Novikov ring by the coefficient comparison
-`q^A ↦ e^(-q A)` (`TauCeti.Floer.coefficientComparison`) and placed on the generator `i` with
-reference `s₁ i`, they give a completed combination of capped generators: the series with these
-coordinates. This file proves that the quantum product goes over to the product of class-indexed
-counts given by its structure constants:
+A Novikov series $`a` with coefficients in the module of $`\operatorname{bV}` has the coordinate
+series $`\operatorname{basisCoords}(\operatorname{bV}, a, i)` over $`G`. Carried to the Floer
+Novikov ring by the coefficient comparison $`q^A \mapsto e^{-q A}`
+({name}`TauCeti.Floer.coefficientComparison`) and placed on the generator $`i` with reference
+$`s_1 i`, they give a completed combination of capped generators: the series with these coordinates.
+This file proves that the quantum product goes over to the product of class-indexed counts given by
+its structure constants:
 
-* **The quantum product on capped generators.** The combination of the product `a ⋆ b` is the
-  product `TauCeti.NovikovModule.novikovProductOfMatrix` of the combinations of `a` and `b`, for
-  the matrix of the compared structure constants
-  `TauCeti.NovikovSeries.trilinearProductMatrix`
-  (`TauCeti.Floer.coordinates_symm_coefficientComparison_basisCoords_trilinearProduct`). So the
-  counts `M` of the Morse quantum product of `TauCeti.Geometry.Symplectic.Floer.Cap.Comparison`
-  compute the quantum product when they are its structure constants, which needs critical points
-  indexing cohomology bases as above; in the left dual basis of a basis `e`, the coefficient of
-  `q^A` in the `(i, j, k)` constant is
-  `Ω_A(bV i, bW j, e_k)` (`TauCeti.NovikovSeries.coeff_trilinearProductMatrix_leftDualBasis`), the
-  formula of the quantum product through left Poincaré duals.
-* **The index condition.** If the basis vectors `bV i`, `bW j` and `e l` have degrees given by the
-  cochain degrees `n - ν` of the reference generators and a degree `dP`, if `Ω_A` has degree
-  `m + degree (q A)` on them, and the pairing degree `m` matches `n - ν₀(s₀ k) + dP k`, then the
-  structure constants in the left dual basis of `e` satisfy the index condition of rigid product
-  counts, `ν₀(s₀ k) - degree (q A) = ν₁(s₁ i) + ν₂(s₂ j) - n`
-  (`TauCeti.Floer.sub_degree_eq_of_mem_support_trilinearProductMatrix_leftDualBasis`), the
-  hypothesis on the product counts of `TauCeti.Floer.cohomologyGRingOfCounts`. For a closed
-  symplectic manifold of dimension `2n`, `m = 2n` is the degree of the Poincaré pairing and
-  `degree (q A) = 2 c₁(A)` is the degree axiom of the three-point classes.
+* *The quantum product on capped generators.* The combination of the product $`a \star b` is the
+  product {name}`TauCeti.NovikovModule.novikovProductOfMatrix` of the combinations of $`a` and $`b`,
+  for the matrix of the compared structure constants
+  {name}`TauCeti.NovikovSeries.trilinearProductMatrix`
+  ({forward}`TauCeti.Floer.coordinates_symm_coefficientComparison_basisCoords_trilinearProduct`). So
+  the counts $`M` of the Morse quantum product of
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Comparison` compute the quantum product
+  when they are its structure constants, which needs critical points indexing cohomology bases as
+  above; in the left dual basis of a basis $`e`, the coefficient of $`q^A` in the $`(i, j, k)`
+  constant is $`\Omega_A(\operatorname{bV}(i), \operatorname{bW}(j), e_k)`
+  ({name}`TauCeti.NovikovSeries.coeff_trilinearProductMatrix_leftDualBasis`), the formula of the
+  quantum product through left Poincaré duals.
+* *The index condition.* If the basis vectors $`\operatorname{bV}(i)`, $`\operatorname{bW}(j)` and
+  $`e(l)` have degrees given by the cochain degrees $`n - \nu` of the reference generators and a
+  degree $`\operatorname{dP}`, if $`\Omega_A` has degree $`m + \operatorname{degree}(q(A))` on them,
+  and the pairing degree $`m` matches $`n - \nu_0(s_0(k)) + \operatorname{dP}(k)`, then the
+  structure constants in the left dual basis of $`e` satisfy the index condition of rigid product
+  counts, $`\nu_0(s_0(k)) - \operatorname{degree}(q(A)) = \nu_1(s_1(i)) + \nu_2(s_2(j)) - n`
+  ({forward}`TauCeti.Floer.sub_degree_eq_of_mem_support_trilinearProductMatrix_leftDualBasis`), the
+  hypothesis on the product counts of
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Ring")}`TauCeti.Floer.cohomologyGRingOfCounts`.
+  For a closed symplectic manifold of dimension $`2n`, $`m = 2n` is the degree of the Poincaré
+  pairing and $`\operatorname{degree}(q(A)) = 2 c_1(A)` is the degree axiom of the three-point
+  classes.
 
-No Gromov–Witten form, Morse count or comparison is constructed here: `Ω`, `p` and the bases are
-arbitrary, and the identification of the Morse counts with the structure constants is the input
+No Gromov–Witten form, Morse count or comparison is constructed here: $`\Omega`, $`p` and the bases
+are arbitrary, and the identification of the Morse counts with the structure constants is the input
 that the Morse quantum operation is to supply.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200,
   Section 5.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 11.1, on the quantum product, and Section 12.1, on the
   Piunikhin–Salamon–Schwarz isomorphism.
 -/
@@ -94,12 +103,13 @@ variable [∀ i, AddTorsor (PeriodGroup ω c) (T₁ i)] [∀ j, AddTorsor (Perio
   (hG₂ : ∀ j γ (D : T₂ j), G₂ ⟨j, γ +ᵥ D⟩ = G₂ ⟨j, D⟩ - (-area ω c) γ)
   (hG₀ : ∀ k γ (D : T₀ k), G₀ ⟨k, γ +ᵥ D⟩ = G₀ ⟨k, D⟩ - (-area ω c) γ)
 
-/-- **The quantum product on capped generators.** Place the coordinate series of Novikov series
-with coefficients in modules with finite bases on capped generators, through the coefficient
-comparison `q^A ↦ e^(-q A)` and reference generators. Then the combination of the product
-`a ⋆ b` of a Novikov series of trilinear forms is the product of the combinations of `a` and `b`
+/-- *The quantum product on capped generators.* Place the coordinate series of Novikov series with
+coefficients in modules with finite bases on capped generators, through the coefficient comparison
+$`q^A \mapsto e^{-q A}` and reference generators. Then the combination of the product $`a \star b`
+of a Novikov series of trilinear forms is the product of the combinations of {lean}`a` and {lean}`b`
 for the matrix of compared structure constants: in reference coordinates,
-`(a ⋆ b)ₖ = ∑ᵢ ∑ⱼ aᵢ bⱼ Mᵢⱼₖ`. -/
+$`(a \star b)_k = \sum_i \sum_j a_i b_j M_{ijk}`.
+-/
 theorem coordinates_symm_coefficientComparison_basisCoords_trilinearProduct
     (a : NovikovSeries V G ωG) (b : NovikovSeries W G ωG) :
     (coordinates hG₀ s₀).symm
@@ -125,14 +135,17 @@ section Index
 variable [Finite ι₀] [DecidableEq ι₀]
   {ν₁ : (Σ i, T₁ i) → ℤ} {ν₂ : (Σ j, T₂ j) → ℤ} {ν₀ : (Σ k, T₀ k) → ℤ}
 
-/-- **The index condition of the structure constants.** Let the basis vectors `bV i` and `bW j`
-have the cochain degrees `n - ν₁(s₁ i)` and `n - ν₂(s₂ j)` of the reference generators, and the
-basis vectors `e l` of `P` a degree `dP l`, with `n - ν₀(s₀ l) + dP l = m`, the degree of the
-pairing. If `Ω_A(bV i, bW j, e l)` vanishes unless the degrees add up to `m + degree (q A)`, then
-the structure constants in the left dual basis of `e` are supported on the classes `A` with
-`ν₀(s₀ k) - degree (q A) = ν₁(s₁ i) + ν₂(s₂ j) - n`: the index condition of rigid product counts.
-For the three-point forms of a closed symplectic manifold of dimension `2n` and its Poincaré
-pairing, `m = 2n` and `degree (q A) = 2 c₁(A)` is the degree axiom. -/
+/-- *The index condition of the structure constants.* Let the basis vectors {lean}`bV i` and
+{lean}`bW j` have the cochain degrees $`n - \nu_1(s_1 i)` and $`n - \nu_2(s_2 j)` of the reference
+generators, and the basis vectors $`e(l)` of {lean}`P` a degree $`\operatorname{dP}(l)`, with
+$`n - \nu_0(s_0(l)) + \operatorname{dP}(l) = m`, the degree of the pairing. If
+$`\Omega_A(\operatorname{bV}(i), \operatorname{bW}(j), e(l))` vanishes unless the degrees add up to
+$`m + \operatorname{degree}(q(A))`, then the structure constants in the left dual basis of {lean}`e`
+are supported on the classes {lean}`A` with
+$`\nu_0(s_0(k)) - \operatorname{degree}(q(A)) = \nu_1(s_1(i)) + \nu_2(s_2(j)) - n`: the index
+condition of rigid product counts. For the three-point forms of a closed symplectic manifold of
+dimension $`2n` and its Poincaré pairing, $`m = 2n` and $`\operatorname{degree}(q(A)) = 2 c_1(A)` is
+the degree axiom. -/
 theorem sub_degree_eq_of_mem_support_trilinearProductMatrix_leftDualBasis {n m : ℤ}
     {dP : ι₀ → ℤ} (e : Module.Basis ι₀ R P) (hdP : ∀ l, n - ν₀ ⟨l, s₀ l⟩ + dP l = m)
     (hΩ : ∀ A i j l, Ω.coeff A (bV i) (bW j) (e l) ≠ 0 →

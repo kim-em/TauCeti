@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capped.SemiFredholm
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.ConstantData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm property along the capped comparison family
 
 The comparison between the pair-of-pants product and the quantum product attaches a
 Piunikhin–Salamon–Schwarz plane to each of the three ends of a pair of pants. The domains of the
-resulting one-parameter family of Floer problems are spheres with three poles, `0`, `1` and `∞` in
-the coordinate `w` of `ℂ`, with the Hamiltonian data `K_R`
-(`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures `J_R`
-(`TauCeti.Floer.cappedComparisonAlmostComplex`), unperturbed near the poles.
+resulting one-parameter family of Floer problems are spheres with three poles, $`0`, $`1` and
+$`\infty` in the coordinate $`w` of $`\mathbb{C}`, with the Hamiltonian data $`K_R`
+({name}`TauCeti.Floer.cappedComparisonPerturbation`) and the almost complex structures $`J_R`
+({name}`TauCeti.Floer.cappedComparisonAlmostComplex`), unperturbed near the poles.
 
-This file proves that for every member `R` of the family and every `C³` map `u` of the plane chart
-into a symplectic inner product space, the realization of the linearized operator `D_u` from
-`W^{1,2}` of the sphere to `L²` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedComparison`), for `C³`
-families of compatible structures and `C⁴` Hamiltonians on the ends. This is
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base` for the
-data of the family, which are the base structure and the zero perturbation near `∞`.
+This file proves that for every member $`R` of the family and every $`C^3` map $`u` of the plane
+chart into a symplectic inner product space, the realization of the linearized operator $`D_u` from
+$`W^{1,2}` of the sphere to $`L^2` is Fredholm
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedComparison`), for
+$`C^3` families of compatible structures and $`C^4` Hamiltonians on the ends. This is
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_sphereWeight_of_eq_base` for
+the data of the family, which are the base structure and the zero perturbation near $`\infty`.
 
-Its index is the index of the Cauchy–Riemann operator `∂s + J₀ ∂t` of the unperturbed data `J₀`
-and `0` along `u`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedComparison_eq_const`), by the
-invariance of the index on the sphere under a change of the data
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_const`). In particular
-it does not depend on the member `R`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedComparison_eq`). Its value is
-`dim V` (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedComparison_eq_finrank`):
+Its index is the index of the Cauchy–Riemann operator $`\partial s + J_0 \partial t` of the
+unperturbed data $`J_0` and $`0` along $`u`
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedComparison_eq_const`),
+by the invariance of the index on the sphere under a change of the data
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_eq_const`). In
+particular it does not depend on the member $`R`
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedComparison_eq`). Its
+value is $`\dim V`
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedComparison_eq_finrank`):
 the operator of the unperturbed data is onto and its kernel is the space of constant sections
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_const`). This is the
-Riemann–Roch index of the trivial bundle `S² × V`, whose first Chern number vanishes.
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_sphereWeight_const`). This is the
+Riemann–Roch index of the trivial bundle $`S^2 \times V`, whose first Chern number vanishes.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   comparison of the pair-of-pants product with the quantum product.
 -/
 
@@ -57,12 +61,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Puncture → ℝ → V → ℝ} {J₀ : AlmostComplexStructure V}
   {J : Puncture → ℝ → V → AlmostComplexStructure V}
 
-/-- **The linearized operator along the capped comparison family is Fredholm.** Let `J₀` be
-`ω`-compatible, let `J_q(t, x)` be period-one `C³` families of `ω`-compatible structures on the
-three ends, and let `H_q` be period-one `C⁴` Hamiltonians. For every member `R` of the comparison
-family and every `C³` map `u` of the plane chart of the three-pole sphere, the realization of the
-linearized operator `D_u` of the data `K_R` and `J_R` from `W^{1,2}` of the sphere to `L²` is
-Fredholm. -/
+/-- *The linearized operator along the capped comparison family is Fredholm.* Let {lean}`J₀` be
+{lean}`ω`-compatible, let $`J_q(t, x)` be period-one $`C^3` families of {lean}`ω`-compatible
+structures on the three ends, and let $`H_q` be period-one $`C^4` Hamiltonians. For every member
+{lean}`R` of the comparison family and every $`C^3` map {lean}`u` of the plane chart of the
+three-pole sphere, the realization of the linearized operator $`D_u` of the data $`K_R` and $`J_R`
+from $`W^{1,2}` of the sphere to $`L^2` is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_cappedComparison
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -82,12 +86,12 @@ theorem isFredholm_floerConformalSobolevOperator_cappedComparison
     (fun z ↦ (contDiff_cappedComparisonPerturbation_equivRealProdCLM hH hHs R I).contDiffAt) hu
     fun z ↦ compatible_cappedComparisonAlmostComplex h₀ hJc R _ _
 
-/-- **The index along the capped comparison family is that of the unperturbed sphere.** Under the
-hypotheses of `isFredholm_floerConformalSobolevOperator_cappedComparison`, for every member `R` of
-the comparison family and every `C³` map `u` of the plane chart of the three-pole sphere, the
-realization of the linearized operator `D_u` of the data `K_R` and `J_R` from `W^{1,2}` of the
-sphere to `L²` has the index of the realization of the Cauchy–Riemann operator `∂s + J₀ ∂t` of the
-constant data `J₀` and `0` along `u`. -/
+/-- *The index along the capped comparison family is that of the unperturbed sphere.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_cappedComparison`, for every member
+{lean}`R` of the comparison family and every $`C^3` map {lean}`u` of the plane chart of the
+three-pole sphere, the realization of the linearized operator $`D_u` of the data $`K_R` and $`J_R`
+from $`W^{1,2}` of the sphere to $`L^2` has the index of the realization of the Cauchy–Riemann
+operator $`\partial s + J_0 \partial t` of the constant data {lean}`J₀` and $`0` along {lean}`u`. -/
 theorem index_floerConformalSobolevOperator_cappedComparison_eq_const
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -113,11 +117,12 @@ theorem index_floerConformalSobolevOperator_cappedComparison_eq_const
     (fun z ↦ (contDiff_cappedComparisonPerturbation_equivRealProdCLM hH hHs R I).contDiffAt)
     (fun z y ↦ (hc z y).tames) hu fun z ↦ hc z (u z)
 
-/-- **The index along the capped comparison family does not depend on the member.** Under the
-hypotheses of `isFredholm_floerConformalSobolevOperator_cappedComparison`, for every `C³` map `u`
-of the plane chart of the three-pole sphere and any two members `R` and `R'` of the comparison
-family, the realizations of the linearized operators `D_u` of the data `K_R`, `J_R` and of the
-data `K_{R'}`, `J_{R'}` from `W^{1,2}` of the sphere to `L²` have the same index. -/
+/-- *The index along the capped comparison family does not depend on the member.* Under the
+hypotheses of {name}`isFredholm_floerConformalSobolevOperator_cappedComparison`, for every $`C^3`
+map {lean}`u` of the plane chart of the three-pole sphere and any two members {lean}`R` and
+{lean}`R'` of the comparison family, the realizations of the linearized operators $`D_u` of the data
+$`K_R`, $`J_R` and of the data $`K_{R'}`, $`J_{R'}` from $`W^{1,2}` of the sphere to $`L^2` have the
+same index. -/
 theorem index_floerConformalSobolevOperator_cappedComparison_eq
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)
@@ -138,13 +143,14 @@ theorem index_floerConformalSobolevOperator_cappedComparison_eq
     hu, ω.index_floerConformalSobolevOperator_cappedComparison_eq_const h₀ hJ hJc hJp hJs hH hHs R
     hu]
 
-/-- **The index along the capped comparison family is `dim V`.** Under the hypotheses of
-`isFredholm_floerConformalSobolevOperator_cappedComparison`, for every member `R` of the comparison
-family and every `C³` map `u` of the plane chart of the three-pole sphere, the realization of the
-linearized operator `D_u` of the data `K_R` and `J_R` from `W^{1,2}` of the sphere to `L²` has
-index `dim V`. It has the index of the Cauchy–Riemann operator `∂s + J₀ ∂t` of the unperturbed data
-(`index_floerConformalSobolevOperator_cappedComparison_eq_const`), which is onto with the constant
-sections as kernel (`index_floerConformalSobolevOperator_sphereWeight_const`). -/
+/-- *The index along the capped comparison family is $`\dim V`.* Under the hypotheses of
+{name}`isFredholm_floerConformalSobolevOperator_cappedComparison`, for every member {lean}`R` of the
+comparison family and every $`C^3` map {lean}`u` of the plane chart of the three-pole sphere, the
+realization of the linearized operator $`D_u` of the data $`K_R` and $`J_R` from $`W^{1,2}` of the
+sphere to $`L^2` has index $`\dim V`. It has the index of the Cauchy–Riemann operator
+$`\partial s + J_0 \partial t` of the unperturbed data
+({name}`index_floerConformalSobolevOperator_cappedComparison_eq_const`), which is onto with the
+constant sections as kernel ({name}`index_floerConformalSobolevOperator_sphereWeight_const`). -/
 theorem index_floerConformalSobolevOperator_cappedComparison_eq_finrank
     (ω : SymplecticForm V) (h₀ : ω.Compatible J₀) (hJ : ∀ q t x, ω.Tames (J q t x))
     (hJc : ∀ q t x, ω.Compatible (J q t x)) (hJp : ∀ q, Periodic (J q) 1)

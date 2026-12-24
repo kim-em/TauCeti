@@ -10,98 +10,109 @@ public import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator
 import TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Estimate
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator on a cylindrical end
 
-Let `(V, ω)` be a symplectic vector space, `H_t` a time-dependent Hamiltonian and `J_t(y)` a
+Let $`(V, \omega)` be a symplectic vector space, $`H_t` a time-dependent Hamiltonian and $`J_t(y)` a
 family of almost complex structures. On a cylindrical end of a punctured Floer domain the
-perturbation is `K = H_t dt`, and the linearized Floer operator along a map `u` is
+perturbation is $`K = H_t dt`, and the linearized Floer operator along a map $`u` is
 
-`D_u ξ = ∂s ξ + J_t(u) (∂t ξ - dX_{H_t}(u) ξ) + (dJ_t(u) ξ) (∂t u - X_{H_t}(u))`
+$`D_u \xi = \partial s \xi + J_t(u) (\partial t \xi - dX_{H_t}(u) \xi) + (dJ_t(u) \xi) (\partial t u - X_{H_t}(u))`
 
-(`TauCeti.SymplecticForm.floerLinearization` with `Ks = 0`, `Kt = H_t`). At the stationary cylinder
-over an orbit `x` this is the translation-invariant operator
-`D_x ξ = ∂s ξ + J_t(x) (∂t ξ - dX_{H_t}(x) ξ)`, which is `∂s + A` for the asymptotic operator `A`
-(`TauCeti.Floer.stationaryCylinderOperator`). This file shows that along a map `u` whose loops
-converge to a loop `x` while the slice defect `∂t u - X_{H_t}(u)` tends to zero, `D_u` converges to
-`D_x`, with coefficients converging uniformly in `t` on compact sets: for every `ε > 0`, eventually
-along the end
+({name}`TauCeti.SymplecticForm.floerLinearization` with $`Ks = 0`, $`Kt = H_t`). At the stationary
+cylinder over an orbit $`x` this is the translation-invariant operator
+$`D_x \xi = \partial s \xi + J_t(x) (\partial t \xi - dX_{H_t}(x) \xi)`, which is $`\partial s + A`
+for the asymptotic operator $`A` ({name}`TauCeti.Floer.stationaryCylinderOperator`). This file shows
+that along a map $`u` whose loops converge to a loop $`x` while the slice defect
+$`\partial t u - X_{H_t}(u)` tends to zero, $`D_u` converges to $`D_x`, with coefficients converging
+uniformly in $`t` on compact sets: for every $`\varepsilon > 0`, eventually along the end
 
-`‖D_u ξ (s, t) - D_x ξ (s, t)‖ ≤ ε (‖∂t ξ (s, t)‖ + ‖ξ (s, t)‖)`
+$`\|D_u \xi (s, t) - D_x \xi (s, t)\| \le \varepsilon (\|\partial t \xi (s, t)\| + \|\xi (s, t)\|)`
 
-for every `ξ`
-(`TauCeti.SymplecticForm.eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le`).
-Thus on a far enough end, `D_u` is `D_x` plus an operator that is small relative to the `W^{1,p}`
-norm. The same holds for the weighted operators: on maps `e^{-δ s} ξ` the operator `D_u` acts as
-`D_u - δ` (`TauCeti.SymplecticForm.floerLinearization_exp_smul`), and `D_u - δ` converges in the
-same sense to `∂s + A - δ`, the stationary cylinder operator of `dX_{H_t}(x) - δ J_t(x)`
-(`SymplecticForm.eventually_norm_floerLinearization_sub_smul_sub_stationaryCylinderOperator_le`).
-This is the form in which the Fredholm theory of operators `∂s + A(s)` with invertible limits
-applies to the linearized operator at a Floer solution asymptotic to nondegenerate orbits.
+for every $`\xi`
+({forward}`TauCeti.SymplecticForm.eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le`).
+Thus on a far enough end, $`D_u` is $`D_x` plus an operator that is small relative to the $`W^{1,p}`
+norm. The same holds for the weighted operators: on maps $`e^{-\delta s} \xi` the operator $`D_u`
+acts as $`D_u - \delta` ({name}`TauCeti.SymplecticForm.floerLinearization_exp_smul`), and
+$`D_u - \delta` converges in the same sense to $`\partial s + A - \delta`, the stationary cylinder
+operator of $`dX_{H_t}(x) - \delta J_t(x)`
+({forward (full := TauCeti.SymplecticForm.eventually_norm_floerLinearization_sub_smul_sub_stationaryCylinderOperator_le)}`SymplecticForm.eventually_norm_floerLinearization_sub_smul_sub_stationaryCylinderOperator_le`).
+This is the form in which the Fredholm theory of operators $`\partial s + A(s)` with invertible
+limits applies to the linearized operator at a Floer solution asymptotic to nondegenerate orbits.
 
 The comparison is pointwise
-(`TauCeti.SymplecticForm.norm_floerLinearization_sub_stationaryCylinderOperator_le`): the
-difference is bounded by the change of `J`, the change of `J dX_H`, and the term `dJ` applied to
-the slice defect. No differentiability of `u` or `x`, and no periodicity, is needed. The
-convergence of the coefficients uses only continuity of `J`, `dJ` and `dX_H` in `(t, y)`, uniformly
-over the compact set of values of `(t, x(t))`.
+({forward}`TauCeti.SymplecticForm.norm_floerLinearization_sub_stationaryCylinderOperator_le`): the
+difference is bounded by the change of $`J`, the change of $`J dX_H`, and the term $`dJ` applied to
+the slice defect. No differentiability of $`u` or $`x`, and no periodicity, is needed. The
+convergence of the coefficients uses only continuity of $`J`, $`dJ` and $`dX_H` in $`(t, y)`,
+uniformly over the compact set of values of $`(t, x(t))`.
 
-For a solution of the Floer equation `∂s u + J_t(u)(∂t u - X_{H_t}(u)) = 0` the slice defect is
-`J_t(u) ∂s u`, so it tends to zero uniformly whenever `∂s u` does
-(`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_of_floerOperator_eq_zero`). If the loops
-of `u` converge to an orbit `x` of two Hamiltonians `H` and `H'`, the slice defects for `H` and for
-`H'` tend to zero together, since `X_H` and `X_{H'}` agree along `x`
-(`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`).
+For a solution of the Floer equation $`\partial s u + J_t(u)(\partial t u - X_{H_t}(u)) = 0` the
+slice defect is $`J_t(u) \partial s u`, so it tends to zero uniformly whenever $`\partial s u` does
+({forward}`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_of_floerOperator_eq_zero`). If the
+loops of $`u` converge to an orbit $`x` of two Hamiltonians $`H` and $`H'`, the slice defects for
+$`H` and for $`H'` tend to zero together, since $`X_H` and $`X_{H'}` agree along $`x`
+({forward}`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`).
 
-At a nondegenerate orbit `x` this gives the `L²` estimate of `D_u` on the far part of the end
-(`TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization`):
-there is a set `U` of slices, a neighbourhood of the end, and a constant `C` such that every `C²`
-map `ξ` of period one in `t` vanishing on two slices `s = a`, `s = b` with `[a, b] ⊆ U` satisfies
+At a nondegenerate orbit $`x` this gives the $`L^2` estimate of $`D_u` on the far part of the end
+({forward}`TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization`):
+there is a set $`U` of slices, a neighbourhood of the end, and a constant $`C` such that every
+$`C^2` map $`\xi` of period one in $`t` vanishing on two slices $`s = a`, $`s = b` with
+$`[a, b] \subseteq U` satisfies
 
-`∫ (|∂s ξ|² + |∂t ξ - S ξ|² + |ξ|²) ≤ C ∫ |D_u ξ|²`
+$`\int (|\partial s \xi|^2 + |\partial t \xi - S \xi|^2 + |\xi|^2) \le C \int |D_u \xi|^2`
 
-over `[a, b] × [0, 1]`, in the norms `g_t = ω(·, J_t(x(t)) ·)`, uniformly in `a`, `b` and `ξ`. It
-follows from the estimate of the stationary cylinder operator
-(`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`),
-which survives perturbations that are small relative to `‖∂t ξ‖ + ‖ξ‖`. Since the `g_t` are
-uniformly equivalent to the norm of `V` and `‖∂t ξ‖² ≤ 2 ‖∂t ξ - S ξ‖² + 2 ‖S‖² ‖ξ‖²`, the same
-estimate holds for `∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C ∫ ‖D_u ξ‖²` in the norm of `V`
-(`SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`).
+over $`[a, b] \times [0, 1]`, in the norms $`g_t = \omega(\cdot, J_t(x(t)) \cdot)`, uniformly in
+$`a`, $`b` and $`\xi`. It follows from the estimate of the stationary cylinder operator
+({name}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator`),
+which survives perturbations that are small relative to $`\|\partial t \xi\| + \|\xi\|`. Since the
+$`g_t` are uniformly equivalent to the norm of $`V` and
+$`\|\partial t \xi\|^2 \le 2 \|\partial t \xi - S \xi\|^2 + 2 \|S\|^2 \|\xi\|^2`, the same estimate
+holds for $`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \int \|D_u \xi\|^2`
+in the norm of $`V`
+({forward (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq)}`SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`).
 Together with an interior estimate on the compact part of the domain, this is the estimate on the
-ends behind the Fredholm property of `D_u`; the Sobolev completion and the Fredholm property
-itself are not treated here.
+ends behind the Fredholm property of $`D_u`; the Sobolev completion and the Fredholm property itself
+are not treated here.
 
-The same holds in the `L²` norms with exponential weight `e^{δ s}`, for every `δ` close enough to
-`0`. The weighted stationary operator `∂s + A - δ` is the stationary cylinder operator of
-`S_t - δ J_t`, which stays nondegenerate for small `δ`, so its finite-strip estimate
-(`eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`)
-again survives the passage to `D_u - δ`
-(`eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`; the
-unweighted estimate is its case `δ = 0`). More generally the estimate of `D_u - δ` holds at every
-fixed weight `δ` for which `S_t - δ J_t` has a nondegenerate return map, however large `δ` is;
-for one-periodic data this says that `δ` is not an eigenvalue of the asymptotic operator
-(`exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`, and
-`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq` in the norm
-of `V`). Undoing the conjugation by `e^{δ s}`
-(`TauCeti.Floer.setIntegral_exp_mul_associatedBilinForm_le`) gives the weighted estimate
+The same holds in the $`L^2` norms with exponential weight $`e^{\delta s}`, for every $`\delta`
+close enough to $`0`. The weighted stationary operator $`\partial s + A - \delta` is the stationary
+cylinder operator of $`S_t - \delta J_t`, which stays nondegenerate for small $`\delta`, so its
+finite-strip estimate
+({name}`TauCeti.SymplecticForm.eventually_exists_forall_setIntegral_le_mul_setIntegral_stationaryCylinderOperator_sub_smul`)
+again survives the passage to $`D_u - \delta`
+({forward (full := TauCeti.SymplecticForm.eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul)}`eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`;
+the unweighted estimate is its case $`\delta = 0`). More generally the estimate of $`D_u - \delta`
+holds at every fixed weight $`\delta` for which $`S_t - \delta J_t` has a nondegenerate return map,
+however large $`\delta` is; for one-periodic data this says that $`\delta` is not an eigenvalue of
+the asymptotic operator
+({forward (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul)}`exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`,
+and
+{forward (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq`
+in the norm of $`V`). Undoing the conjugation by $`e^{\delta s}`
+({name}`TauCeti.Floer.setIntegral_exp_mul_associatedBilinForm_le`) gives the weighted estimate
 
-`∫ e^{2 δ s} (|∂s η|² + |∂t η - S η|² + |η|²) ≤ C ∫ e^{2 δ s} |D_u η|²`
+$`\int e^{2 \delta s} (|\partial s \eta|^2 + |\partial t \eta - S \eta|^2 + |\eta|^2) \le C \int e^{2 \delta s} |D_u \eta|^2`
 
-on the far part of the end, uniformly in the window `[a, b]`, at every such fixed weight
-(`exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization`), and so for every
-`δ` close enough to `0` at a nondegenerate orbit
-(`eventually_exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization`).
-For `δ > 0` on a positive end, or `δ < 0` on a negative end, the weight penalizes maps that do not
-decay like `e^{-|δ s|}` along the end; these weighted norms are the ones in which the Fredholm and
-gluing theory of the linearized operator at a Floer solution between nondegenerate orbits is set.
+on the far part of the end, uniformly in the window $`[a, b]`, at every such fixed weight
+({forward (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization)}`exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization`),
+and so for every $`\delta` close enough to $`0` at a nondegenerate orbit
+({forward (full := TauCeti.SymplecticForm.eventually_exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization)}`eventually_exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization`).
+For $`\delta > 0` on a positive end, or $`\delta < 0` on a negative end, the weight penalizes maps
+that do not decay like $`e^{-|\delta s|}` along the end; these weighted norms are the ones in which
+the Fredholm and gluing theory of the linearized operator at a Floer solution between nondegenerate
+orbits is set.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the linearized operator `∂s + J ∂t + S(s, t)` with
-  `S(s, t) → S^±(t)` along a Floer trajectory.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 3.1 on the
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the linearized operator $`\partial s + J \partial t + S(s, t)`
+  with $`S(s, t) \to S^{\pm}(t)` along a Floer trajectory.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 3.1 on the
   linearized operator, and the chapter on Floer homology.
 -/
 
@@ -114,14 +125,14 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Pointwise comparison with the stationary cylinder operator.** At a point `z = (s, t)`, the
-linearized Floer operator along `u` for the cylindrical datum `K = H_t dt` differs from the
-stationary cylinder operator of a loop `x` by at most
+/-- *Pointwise comparison with the stationary cylinder operator.* At a point $`z = (s, t)`, the
+linearized Floer operator along {lean}`u` for the cylindrical datum $`K = H_t dt` differs from the
+stationary cylinder operator of a loop {lean}`x` by at most
 
-`‖J_t(u) - J_t(x)‖ ‖∂t ξ‖ + (‖J_t(u) dX_{H_t}(u) - J_t(x) dX_{H_t}(x)‖ + ‖dJ_t(u)‖ ‖δ‖) ‖ξ‖`,
+$`\|J_t(u) - J_t(x)\| \|\partial t \xi\| + (\|J_t(u) dX_{H_t}(u) - J_t(x) dX_{H_t}(x)\| + \|dJ_t(u)\| \|\delta\|) \|\xi\|`,
 
-where all coefficients are evaluated at `u(z)` and `x(t)`, and `δ = ∂t u - X_{H_t}(u)` is the slice
-defect of `u` at `z`. -/
+where all coefficients are evaluated at $`u(z)` and $`x(t)`, and
+$`\delta = \partial t u - X_{H_t}(u)` is the slice defect of {lean}`u` at {lean}`z`. -/
 theorem norm_floerLinearization_sub_stationaryCylinderOperator_le (ω : SymplecticForm V)
     (J : ℝ → V → AlmostComplexStructure V) (H : ℝ → V → ℝ) (u ξ : ℝ × ℝ → V) (x : ℝ → V)
     (z : ℝ × ℝ) :
@@ -167,14 +178,16 @@ theorem norm_floerLinearization_sub_stationaryCylinderOperator_le (ω : Symplect
         · exact le_opNorm₂ _ _ _
     _ = _ := by ring
 
-/-- **The linearized Floer operator on an end converges to the stationary cylinder operator.**
-Let `J_t(y)` be a `C¹` family of almost complex structures and `H_t(y)` a `C²` Hamiltonian, and let
-`u` be a map whose loops `u(s, ·)` converge uniformly on a compact set `T` of times, along a filter
-`l` of `s` such as `atTop` for a positive end, to a loop `x` continuous on `T`, while the slice
-defect `∂t u - X_{H_t}(u)` converges uniformly to zero on `T`. Then for every `ε > 0`, eventually
-along `l`, at every `t ∈ T` and for every `ξ`, the linearized Floer operator along `u` for the
-datum `K = H_t dt` differs from the stationary cylinder operator `∂s + J_t(x) (∂t - dX_{H_t}(x))` by
-at most `ε (‖∂t ξ‖ + ‖ξ‖)`. -/
+/-- *The linearized Floer operator on an end converges to the stationary cylinder operator.* Let
+$`J_t(y)` be a $`C^1` family of almost complex structures and $`H_t(y)` a $`C^2` Hamiltonian, and
+let {lean}`u` be a map whose loops $`u(s, \cdot)` converge uniformly on a compact set {lean}`T` of
+times, along a filter {lean}`l` of $`s` such as {name}`atTop` for a positive end, to a loop
+{lean}`x` continuous on {lean}`T`, while the slice defect $`\partial t u - X_{H_t}(u)` converges
+uniformly to zero on {lean}`T`. Then for every $`\varepsilon > 0`, eventually along {lean}`l`, at
+every $`t \in T` and for every $`\xi`, the linearized Floer operator along {lean}`u` for the datum
+$`K = H_t dt` differs from the stationary cylinder operator
+$`\partial s + J_t(x) (\partial t - dX_{H_t}(x))` by at most
+$`\varepsilon (\|\partial t \xi\| + \|\xi\|)`. -/
 theorem eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le
     (ω : SymplecticForm V) {J : ℝ → V → AlmostComplexStructure V} {H : ℝ → V → ℝ}
     (hJ : ContDiff ℝ 1 fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -221,11 +234,12 @@ theorem eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le
       _ = ε / 2 := by field_simp
   nlinarith [norm_nonneg (fderiv ℝ ξ (s, t) stdComplexLineImag), norm_nonneg (ξ (s, t))]
 
-/-- **The weighted linearized operator on an end.** Under the hypotheses of
-`eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le`, the operator
-`D_u - δ`, which is `D_u` conjugated by the weight `e^{δ s}` (`floerLinearization_exp_smul`),
-differs eventually by at most `ε (‖∂t ξ‖ + ‖ξ‖)` from the stationary cylinder operator
-`∂s + A - δ` of the linearized field `dX_{H_t}(x) - δ J_t(x)`. -/
+/-- *The weighted linearized operator on an end.* Under the hypotheses of
+{name}`eventually_norm_floerLinearization_sub_stationaryCylinderOperator_le`, the operator
+$`D_u - \delta`, which is $`D_u` conjugated by the weight $`e^{\delta s}`
+({name}`floerLinearization_exp_smul`), differs eventually by at most
+$`\varepsilon (\|\partial t \xi\| + \|\xi\|)` from the stationary cylinder operator
+$`\partial s + A - \delta` of the linearized field $`dX_{H_t}(x) - \delta J_t(x)`. -/
 theorem eventually_norm_floerLinearization_sub_smul_sub_stationaryCylinderOperator_le
     (ω : SymplecticForm V) {J : ℝ → V → AlmostComplexStructure V} {H : ℝ → V → ℝ}
     (hJ : ContDiff ℝ 1 fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -247,11 +261,11 @@ theorem eventually_norm_floerLinearization_sub_smul_sub_stationaryCylinderOperat
   rw [Floer.stationaryCylinderOperator_sub_smul, sub_sub_sub_cancel_right]
   exact hs t ht ξ
 
-/-- **The slice defect of a Floer solution.** On a cylindrical end with datum `K = H_t dt`, a
-solution of `∂s u + J_t(u) (∂t u - X_{H_t}(u)) = 0` has slice defect
-`∂t u - X_{H_t}(u) = J_t(u) ∂s u`. Hence, if its loops converge uniformly on a compact set `T` of
-times to a loop continuous on `T`, and `∂s u` converges uniformly to zero on `T`, then so does the
-slice defect. -/
+/-- *The slice defect of a Floer solution.* On a cylindrical end with datum $`K = H_t dt`, a
+solution of $`\partial s u + J_t(u) (\partial t u - X_{H_t}(u)) = 0` has slice defect
+$`\partial t u - X_{H_t}(u) = J_t(u) \partial s u`. Hence, if its loops converge uniformly on a
+compact set {lean}`T` of times to a loop continuous on {lean}`T`, and $`\partial s u` converges
+uniformly to zero on {lean}`T`, then so does the slice defect. -/
 theorem tendstoUniformlyOn_sliceDefect_of_floerOperator_eq_zero (ω : SymplecticForm V)
     {J : ℝ → V → AlmostComplexStructure V} {H : ℝ → V → ℝ}
     (hJ : Continuous fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -289,10 +303,10 @@ theorem tendstoUniformlyOn_sliceDefect_of_floerOperator_eq_zero (ω : Symplectic
     _ < (|C| + 1) * (ε / (|C| + 1)) := by gcongr
     _ = ε := by field_simp
 
-/-- If a loop `x` is an orbit of two time-dependent Hamiltonians `H` and `H'` with jointly `C¹`
-Hamiltonians, the loops of `u` converge uniformly to `x` and the slice defect
-`∂t u - X_{H_t}(u)` tends uniformly to zero, then so does the slice defect `∂t u - X_{H'_t}(u)`:
-the vector fields `X_H` and `X_{H'}` agree along `x`. -/
+/-- If a loop {lean}`x` is an orbit of two time-dependent Hamiltonians {lean}`H` and {lean}`H'` with
+jointly $`C^1` Hamiltonians, the loops of {lean}`u` converge uniformly to {lean}`x` and the slice
+defect $`\partial t u - X_{H_t}(u)` tends uniformly to zero, then so does the slice defect
+$`\partial t u - X_{H'_t}(u)`: the vector fields $`X_H` and $`X_{H'}` agree along {lean}`x`. -/
 theorem tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt
     (ω : SymplecticForm V) {H H' : ℝ → V → ℝ} (hH : ContDiff ℝ 1 (Function.uncurry H))
     (hH' : ContDiff ℝ 1 (Function.uncurry H')) {x : ℝ → V}
@@ -310,8 +324,8 @@ theorem tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt
     (continuous_iff_continuousAt.2 fun t ↦ (hx t).continuousAt)
     (fun t ↦ (hx' t).unique (hx t)) hux hδ
 
-/-- The linearized Hamiltonian vector field `S_t = dX_{H_t}(x(t))` along a continuous loop `x`,
-shifted by a weight to `S_t - δ J_t(x(t))`, is continuous in `t`. -/
+/-- The linearized Hamiltonian vector field $`S_t = dX_{H_t}(x(t))` along a continuous loop
+{lean}`x`, shifted by a weight to $`S_t - \delta J_t(x(t))`, is continuous in $`t`. -/
 private theorem continuous_fderiv_hamiltonianVectorField_sub_smul (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (Function.uncurry H)) {x : ℝ → V} (hxc : Continuous x)
     {J : ℝ → V → AlmostComplexStructure V}
@@ -321,8 +335,8 @@ private theorem continuous_fderiv_hamiltonianVectorField_sub_smul (ω : Symplect
   (ω.continuous_fderiv_hamiltonianVectorField_comp hH hxc).sub
     ((hJ.continuous.comp (continuous_id.prodMk hxc)).const_smul δ)
 
-/-- The weighted linearized operator `D_u ξ - δ ξ` of the datum `K = H_t dt` is continuous at `z`
-when `u` is `C¹` at `z` and `ξ` is `C²`. -/
+/-- The weighted linearized operator $`D_u \xi - \delta \xi` of the datum $`K = H_t dt` is
+continuous at {lean}`z` when {lean}`u` is $`C^1` at {lean}`z` and {lean}`ξ` is $`C^2`. -/
 private theorem continuousAt_floerLinearization_sub_smul (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : ContDiff ℝ 2 (Function.uncurry H)) {J : ℝ → V → AlmostComplexStructure V}
     (hJ : ContDiff ℝ 1 fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -336,23 +350,24 @@ private theorem continuousAt_floerLinearization_sub_smul (ω : SymplecticForm V)
     contDiffAt_const (hH.comp (contDiff_fst.snd.prodMk contDiff_snd)).contDiffAt
     hu (hξ.contDiffAt.of_le one_le_two)).sub (hξ.continuous.continuousAt.const_smul δ)
 
-/-- **The weighted `L²` estimate of the linearized operator on an end, at a fixed weight.** Let `x`
-be a continuous loop, `H` a jointly `C²` Hamiltonian and `J_t(y)` a `C¹` family of almost complex
-structures that are `ω`-compatible along `x`, and let `δ` be a weight for which the shifted field
-`S_δ = dX_{H_t}(x(t)) - δ J_t(x(t))` has a nondegenerate return map: `ζ' = S_δ ζ` has no nonzero
-solution with `ζ(1) = ζ(0)`. Let `u` be a map that is `C¹` on the slices `s` eventually along a
-filter `l`, whose loops converge uniformly to `x` along `l` while its slice defect
-`∂t u - X_{H_t}(u)` tends uniformly to zero. Then there are a constant `C ≥ 0` and a set
-`U ∈ l` of slices such that every `C²` map `ξ` of period one in `t`, vanishing on the slices
-`s = a` and `s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The weighted $`L^2` estimate of the linearized operator on an end, at a fixed weight.* Let
+{lean}`x` be a continuous loop, {lean}`H` a jointly $`C^2` Hamiltonian and $`J_t(y)` a $`C^1` family
+of almost complex structures that are {lean}`ω`-compatible along {lean}`x`, and let {lean}`δ` be a
+weight for which the shifted field $`S_{\delta} = dX_{H_t}(x(t)) - \delta J_t(x(t))` has a
+nondegenerate return map: $`\zeta' = S_{\delta} \zeta` has no nonzero solution with
+$`\zeta(1) = \zeta(0)`. Let {lean}`u` be a map that is $`C^1` on the slices $`s` eventually along a
+filter {lean}`l`, whose loops converge uniformly to {lean}`x` along {lean}`l` while its slice defect
+$`\partial t u - X_{H_t}(u)` tends uniformly to zero. Then there are a constant $`C \ge 0` and a set
+$`U \in l` of slices such that every $`C^2` map $`\xi` of period one in $`t`, vanishing on the
+slices $`s = a` and $`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S_δ ξ, ∂t ξ - S_δ ξ) + g(ξ, ξ)) ≤ C ∫ g(D_u ξ - δ ξ, D_u ξ - δ ξ)`
+$`\int (g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S_{\delta} \xi, \partial t \xi - S_{\delta} \xi) + g(\xi, \xi)) \le C \int g(D_u \xi - \delta \xi, D_u \xi - \delta \xi)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt` and
-`g_t = ω(·, J_t(x(t)) ·)`. The weight need not be small. When `H`, `J` and `x` are one-periodic
-in `t`, the hypothesis says that `δ` is not an eigenvalue of the asymptotic operator
-`TauCeti.Floer.asymptoticOperator` at `x`
-(`TauCeti.Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero`). -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`
+and $`g_t = \omega(\cdot, J_t(x(t)) \cdot)`. The weight need not be small. When {lean}`H`, {lean}`J`
+and {lean}`x` are one-periodic in $`t`, the hypothesis says that {lean}`δ` is not an eigenvalue of
+the asymptotic operator {name}`TauCeti.Floer.asymptoticOperator` at {lean}`x`
+({name}`TauCeti.Floer.exists_ne_zero_asymptoticOperator_eq_zero_iff_det_eq_zero`). -/
 theorem exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (Function.uncurry H)) {x : ℝ → V}
     (hxc : Continuous x) {J : ℝ → V → AlmostComplexStructure V}
@@ -405,23 +420,25 @@ theorem exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_
   exact (ω.continuousAt_floerLinearization_sub_smul hH hJ ((hU hz.1).2 z.2 hz.2) hξ
     δ).continuousWithinAt
 
-/-- **The weighted `L²` estimate of the linearized operator on an end, conjugated form.** Let `x`
-be an orbit of a jointly `C²` Hamiltonian `H` whose suspended vector field is globally Lipschitz,
-with `x(0)` a nondegenerate fixed point of the time-one map, as for a nondegenerate one-periodic
-orbit of a one-periodic Hamiltonian; let `J_t(y)` be a `C¹` family of almost complex structures
-that are `ω`-compatible along `x`, and let `u` be a map that is `C¹` on the slices `s` eventually
-along a filter `l`, whose loops converge uniformly to `x` along `l` while its slice defect
-`∂t u - X_{H_t}(u)` tends uniformly to zero, as for a Floer solution on a positive end
-(`l = atTop`) or a negative end (`l = atBot`) asymptotic to `x`. Then for every weight `δ` close
-enough to `0` there are a constant `C ≥ 0` and a set `U ∈ l` of slices such that every `C²` map
-`ξ` of period one in `t`, vanishing on the slices `s = a` and `s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The weighted $`L^2` estimate of the linearized operator on an end, conjugated form.* Let
+{lean}`x` be an orbit of a jointly $`C^2` Hamiltonian {lean}`H` whose suspended vector field is
+globally Lipschitz, with $`x(0)` a nondegenerate fixed point of the time-one map, as for a
+nondegenerate one-periodic orbit of a one-periodic Hamiltonian; let $`J_t(y)` be a $`C^1` family of
+almost complex structures that are {lean}`ω`-compatible along {lean}`x`, and let {lean}`u` be a map
+that is $`C^1` on the slices $`s` eventually along a filter {lean}`l`, whose loops converge
+uniformly to {lean}`x` along {lean}`l` while its slice defect $`\partial t u - X_{H_t}(u)` tends
+uniformly to zero, as for a Floer solution on a positive end ({lean}`l = atTop`) or a negative end
+({lean}`l = atBot`) asymptotic to {lean}`x`. Then for every weight $`\delta` close enough to $`0`
+there are a constant $`C \ge 0` and a set $`U \in l` of slices such that every $`C^2` map $`\xi` of
+period one in $`t`, vanishing on the slices $`s = a` and $`s = b` with $`[a, b] \subseteq U`,
+satisfies
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S_δ ξ, ∂t ξ - S_δ ξ) + g(ξ, ξ)) ≤ C ∫ g(D_u ξ - δ ξ, D_u ξ - δ ξ)`
+$`\int (g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S_{\delta} \xi, \partial t \xi - S_{\delta} \xi) + g(\xi, \xi)) \le C \int g(D_u \xi - \delta \xi, D_u \xi - \delta \xi)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`,
-`S_δ = dX_{H_t}(x(t)) - δ J_t(x(t))` and `g_t = ω(·, J_t(x(t)) ·)`. By
-`floerLinearization_exp_smul`, `D_u - δ` is `D_u` conjugated by the weight `e^{δ s}`. The constant
-does not depend on `a`, `b` or `ξ`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`,
+$`S_{\delta} = dX_{H_t}(x(t)) - \delta J_t(x(t))` and $`g_t = \omega(\cdot, J_t(x(t)) \cdot)`. By
+{name}`floerLinearization_exp_smul`, $`D_u - \delta` is $`D_u` conjugated by the weight
+$`e^{\delta s}`. The constant does not depend on $`a`, $`b` or $`\xi`. -/
 theorem eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -462,17 +479,17 @@ theorem eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLineari
   exact ω.exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul hH hxc hJ hJx
     hdet hu hux hδ
 
-/-- **The `L²` estimate of the linearized operator on an end.** Under the hypotheses of
-`eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`, as for
-a Floer solution on an end asymptotic to a nondegenerate orbit `x`, there are a constant `C ≥ 0`
-and a set `U ∈ l` of slices such that every `C²` map `ξ` of period one in `t`, vanishing on the
-slices `s = a` and `s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The $`L^2` estimate of the linearized operator on an end.* Under the hypotheses of
+{name}`eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`, as
+for a Floer solution on an end asymptotic to a nondegenerate orbit {lean}`x`, there are a constant
+$`C \ge 0` and a set $`U \in l` of slices such that every $`C^2` map $`\xi` of period one in $`t`,
+vanishing on the slices $`s = a` and $`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ (g(∂s ξ, ∂s ξ) + g(∂t ξ - S ξ, ∂t ξ - S ξ) + g(ξ, ξ)) ≤ C ∫ g(D_u ξ, D_u ξ)`
+$`\int (g(\partial s \xi, \partial s \xi) + g(\partial t \xi - S \xi, \partial t \xi - S \xi) + g(\xi, \xi)) \le C \int g(D_u \xi, D_u \xi)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`,
-`S_t = dX_{H_t}(x(t))` and `g_t = ω(·, J_t(x(t)) ·)`. The constant does not depend on `a`, `b`
-or `ξ`. This is the case `δ = 0` of the weighted estimate. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`,
+$`S_t = dX_{H_t}(x(t))` and $`g_t = \omega(\cdot, J_t(x(t)) \cdot)`. The constant does not depend on
+$`a`, $`b` or $`\xi`. This is the case $`\delta = 0` of the weighted estimate. -/
 theorem exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -506,20 +523,21 @@ theorem exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization
     (eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul ω hX hH
       hx hnd hJ hJx hu hux hδ).self_of_nhds
 
-/-- **The weighted `L²` estimate of the linearized operator on an end, at a fixed weight.** Under
-the hypotheses of `exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`
-(a continuous loop `x`, `J_t` compatible along `x`, and a weight `δ` for which
-`S_δ = dX_{H_t}(x(t)) - δ J_t(x(t))` has a nondegenerate return map), there are a constant `C ≥ 0`
-and a set `U ∈ l` of slices such that every `C²` map `η` of period one in `t`, vanishing on the
-slices `s = a` and `s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The weighted $`L^2` estimate of the linearized operator on an end, at a fixed weight.* Under
+the hypotheses of
+{name}`exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul` (a continuous
+loop {lean}`x`, $`J_t` compatible along {lean}`x`, and a weight {lean}`δ` for which
+$`S_{\delta} = dX_{H_t}(x(t)) - \delta J_t(x(t))` has a nondegenerate return map), there are a
+constant $`C \ge 0` and a set $`U \in l` of slices such that every $`C^2` map $`\eta` of period one
+in $`t`, vanishing on the slices $`s = a` and $`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ e^{2 δ s} (g(∂s η, ∂s η) + g(∂t η - S η, ∂t η - S η) + g(η, η)) ≤ C ∫ e^{2 δ s} g(D_u η, D_u η)`
+$`\int e^{2 \delta s} (g(\partial s \eta, \partial s \eta) + g(\partial t \eta - S \eta, \partial t \eta - S \eta) + g(\eta, \eta)) \le C \int e^{2 \delta s} g(D_u \eta, D_u \eta)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`,
-`S_t = dX_{H_t}(x(t))` and `g_t = ω(·, J_t(x(t)) ·)`. This is the estimate of `D_u` in the
-`L²` norm with weight `e^{δ s}`; the weight need not be small. For `δ > 0` on a positive end
-(`l = atTop`), or `δ < 0` on a negative end (`l = atBot`), the weight forces exponential decay.
-The constant does not depend on `a`, `b` or `η`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`,
+$`S_t = dX_{H_t}(x(t))` and $`g_t = \omega(\cdot, J_t(x(t)) \cdot)`. This is the estimate of $`D_u`
+in the $`L^2` norm with weight $`e^{\delta s}`; the weight need not be small. For $`\delta > 0` on a
+positive end ({lean}`l = atTop`), or $`\delta < 0` on a negative end ({lean}`l = atBot`), the weight
+forces exponential decay. The constant does not depend on $`a`, $`b` or $`\eta`. -/
 theorem exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (Function.uncurry H)) {x : ℝ → V}
     (hxc : Continuous x) {J : ℝ → V → AlmostComplexStructure V}
@@ -591,21 +609,21 @@ theorem exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearizat
         (D ξ z - δ • ξ z) (D ξ z - δ • ξ z)) := by gcongr
     _ = _ := by rw [hRHS, mul_assoc]
 
-/-- **The weighted `L²` estimate of the linearized operator on an end.** Under the hypotheses of
-`eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`, for
-every weight `δ` close enough to `0` there are a constant `C ≥ 0` and a
-set `U ∈ l` of slices such that every `C²` map `η` of period one in `t`, vanishing on the slices
-`s = a` and `s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The weighted $`L^2` estimate of the linearized operator on an end.* Under the hypotheses of
+{name}`eventually_exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul`, for
+every weight $`\delta` close enough to $`0` there are a constant $`C \ge 0` and a set $`U \in l` of
+slices such that every $`C^2` map $`\eta` of period one in $`t`, vanishing on the slices $`s = a`
+and $`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ e^{2 δ s} (g(∂s η, ∂s η) + g(∂t η - S η, ∂t η - S η) + g(η, η)) ≤ C ∫ e^{2 δ s} g(D_u η, D_u η)`
+$`\int e^{2 \delta s} (g(\partial s \eta, \partial s \eta) + g(\partial t \eta - S \eta, \partial t \eta - S \eta) + g(\eta, \eta)) \le C \int e^{2 \delta s} g(D_u \eta, D_u \eta)`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`,
-`S_t = dX_{H_t}(x(t))` and `g_t = ω(·, J_t(x(t)) ·)`. This is the estimate of `D_u` in the
-`L²` norm with weight `e^{δ s}`; for `δ > 0` on a positive end (`l = atTop`), or `δ < 0` on a
-negative end (`l = atBot`), the weight forces exponential decay. The constant does not depend on
-`a`, `b` or `η`. This is
-`exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization` at the weights `δ`
-near `0`, where the return map of `S_t - δ J_t` stays nondegenerate. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`,
+$`S_t = dX_{H_t}(x(t))` and $`g_t = \omega(\cdot, J_t(x(t)) \cdot)`. This is the estimate of $`D_u`
+in the $`L^2` norm with weight $`e^{\delta s}`; for $`\delta > 0` on a positive end
+({lean}`l = atTop`), or $`\delta < 0` on a negative end ({lean}`l = atBot`), the weight forces
+exponential decay. The constant does not depend on $`a`, $`b` or $`\eta`. This is
+{name}`exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization` at the weights
+$`\delta` near $`0`, where the return map of $`S_t - \delta J_t` stays nondegenerate. -/
 theorem eventually_exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floerLinearization
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))
@@ -646,16 +664,17 @@ theorem eventually_exists_mem_forall_setIntegral_exp_mul_le_mul_setIntegral_floe
     hdet hu hux hδ
 
 open MeasureTheory in
-/-- **The weighted end estimate in the norm of `V`.** Under the hypotheses of
-`exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul` (a continuous loop
-`x`, `J_t` compatible along `x`, and a weight `δ` for which `S_δ = dX_{H_t}(x(t)) - δ J_t(x(t))`
-has a nondegenerate return map), there are a constant `C ≥ 0` and a set `U ∈ l` of slices such
-that every `C²` map `ξ` of period one in `t`, vanishing on the slices `s = a` and `s = b` with
-`[a, b] ⊆ U`, satisfies
+/-- *The weighted end estimate in the norm of {lean}`V`.* Under the hypotheses of
+{name}`exists_mem_forall_setIntegral_le_mul_setIntegral_floerLinearization_sub_smul` (a continuous
+loop {lean}`x`, $`J_t` compatible along {lean}`x`, and a weight {lean}`δ` for which
+$`S_{\delta} = dX_{H_t}(x(t)) - \delta J_t(x(t))` has a nondegenerate return map), there are a
+constant $`C \ge 0` and a set $`U \in l` of slices such that every $`C^2` map $`\xi` of period one
+in $`t`, vanishing on the slices $`s = a` and $`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C ∫ ‖D_u ξ - δ ξ‖²`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \int \|D_u \xi - \delta \xi\|^2`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`.
+-/
 theorem exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : ContDiff ℝ 2 (Function.uncurry H)) {x : ℝ → V}
     (hxc : Continuous x) {J : ℝ → V → AlmostComplexStructure V}
@@ -694,20 +713,21 @@ theorem exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization
       δ).continuousWithinAt
   exact hconv (hξ.of_le one_le_two) hD hC₁ (hest hξ hper hab (fun s hs ↦ (hUab hs).1) ha hb)
 
-/-- **The end estimate in the norm of `V`.** Let `x` be an orbit of a jointly `C²` Hamiltonian
-`H` whose suspended vector field is globally Lipschitz, with `x(0)` a nondegenerate fixed point of
-the time-one map, as for a nondegenerate one-periodic orbit of a one-periodic Hamiltonian; let
-`J_t(y)` be a `C¹` family of almost complex structures that are `ω`-compatible along `x`, and let
-`u` be a map that is `C¹` on the slices `s` eventually along a filter `l`, whose loops
-converge uniformly to `x` along `l` while its slice defect `∂t u - X_{H_t}(u)` tends uniformly to
-zero. Then there are a constant `C ≥ 0` and a set `U ∈ l` of slices such that every `C²` map `ξ`
-of period one in `t`, vanishing on the slices `s = a` and `s = b` with `[a, b] ⊆ U`, satisfies
+/-- *The end estimate in the norm of {lean}`V`.* Let {lean}`x` be an orbit of a jointly $`C^2`
+Hamiltonian {lean}`H` whose suspended vector field is globally Lipschitz, with $`x(0)` a
+nondegenerate fixed point of the time-one map, as for a nondegenerate one-periodic orbit of a
+one-periodic Hamiltonian; let $`J_t(y)` be a $`C^1` family of almost complex structures that are
+{lean}`ω`-compatible along {lean}`x`, and let {lean}`u` be a map that is $`C^1` on the slices $`s`
+eventually along a filter {lean}`l`, whose loops converge uniformly to {lean}`x` along {lean}`l`
+while its slice defect $`\partial t u - X_{H_t}(u)` tends uniformly to zero. Then there are a
+constant $`C \ge 0` and a set $`U \in l` of slices such that every $`C^2` map $`\xi` of period one
+in $`t`, vanishing on the slices $`s = a` and $`s = b` with $`[a, b] \subseteq U`, satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C ∫ ‖D_u ξ‖²`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \int \|D_u \xi\|^2`
 
-over `[a, b] × [0, 1]`, for the linearized Floer operator `D_u` of the datum `K = H_t dt`. This is
-the case `δ = 0` of
-`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq`. -/
+over $`[a, b] \times [0, 1]`, for the linearized Floer operator $`D_u` of the datum $`K = H_t dt`.
+This is the case $`\delta = 0` of
+{name}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sub_smul_sq`. -/
 theorem exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} {K : ℝ≥0}
     (hX : LipschitzWith K (ω.timeDependentHamiltonianSuspension H))

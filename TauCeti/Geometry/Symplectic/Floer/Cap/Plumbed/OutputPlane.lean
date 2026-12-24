@@ -8,102 +8,111 @@ module
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.Clamp
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Plane
 public import TauCeti.Geometry.Symplectic.Floer.Cap.ThricePuncturedSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pair of pants capped by a positive plane at its output
 
-The comparison between the pair-of-pants product and the quantum product caps the output end of
-the pair of pants `S = ℂ ∖ {0, 1}` with a positive PSS plane: the plane `ℂ` with its pole at `0`
-and an input end at `∞`, whose end loops `t ↦ v(exp (2π (s + i t)))` converge as `s → +∞`. In the
-coordinate `w` of `ℂ` the result is `S ∪ {∞}`, and the pole of the plane is the point `∞`, an
-ordinary point. The inversion `w ↦ 2 / w` (`TauCeti.ThricePuncturedSphere.Puncture.coordInv`)
-carries the end lift of the plane onto that of the output end of `S`, circle by circle and angle by
-angle (`TauCeti.Floer.PSSPlane.coordInv_inf_cylindricalEndLift_positive`). This file cuts a map
-`u` of `S ∪ {∞}` along the circle `s_∞ = h` of the output end into its two halves, and constructs
-the seamed pair of pants of the first and the cap of the second, as
-`TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Plane` does for a negative plane in an input end.
+The comparison between the pair-of-pants product and the quantum product caps the output end of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with a positive PSS plane: the plane
+$`\mathbb{C}` with its pole at $`0` and an input end at $`\infty`, whose end loops
+$`t \mapsto v(\exp(2\pi (s + i t)))` converge as $`s \to +\infty`. In the coordinate $`w` of
+$`\mathbb{C}` the result is $`S \cup \{\infty\}`, and the pole of the plane is the point $`\infty`,
+an ordinary point. The inversion $`w \mapsto 2 / w`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.coordInv`) carries the end lift of the plane onto
+that of the output end of $`S`, circle by circle and angle by angle
+({name}`TauCeti.Floer.PSSPlane.coordInv_inf_cylindricalEndLift_positive`). This file cuts a map $`u`
+of $`S \cup \{\infty\}` along the circle $`s_{\infty} = h` of the output end into its two halves,
+and constructs the seamed pair of pants of the first and the cap of the second, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Plane` does for a negative plane in
+an input end.
 
-The map `u` is continuous on `S` and tends to a point `y` at `∞`, along the cocompact filter.
+The map $`u` is continuous on $`S` and tends to a point $`y` at $`\infty`, along the cocompact
+filter.
 
-* **The receiving half** `TauCeti.Floer.outputReceivingMap` is `u` with the outside of the circle
-  `s_∞ = h` pushed onto that circle by a radial clamp about `0`. It is `u` on the disc bounded by
-  the circle `s_∞ = h + 1` (`TauCeti.Floer.outputReceivingMap_eq_of_le`), which contains the parts
-  `s ≥ 0` of both input ends for `h ≤ -1`, and beyond the circle `s_∞ = h` it takes the values of
-  `u` on that circle (`TauCeti.Floer.outputReceivingMap_endChart_of_le`). So it is a map of the
-  pair of pants whose input loops are those of `u` and whose output loop is the **neck loop**
-  `t ↦ u(φ_∞(h, t))` (`TauCeti.Floer.outputNeckLoop`), with its seamed pair of pants
-  (`TauCeti.Floer.outputReceivingHom`, an instance of `TauCeti.Floer.pairOfPantsHom`).
-* **The plane half** `TauCeti.Floer.outputPlaneMap` is `u` with the inside of the circle
-  `s_∞ = h` pushed onto that circle, read through the inversion `w ↦ 2 / w`, and set to `y` at the
-  pole `0`. It is continuous on the whole plane (`TauCeti.Floer.continuous_outputPlaneMap`), and
-  its end loops as a positive plane are the neck loop from the height `h` on
-  (`TauCeti.Floer.endLoopMap_positive_outputPlaneMap_of_le`). So it is a positive plane asymptotic
-  to the neck loop, with its raw cap `TauCeti.Floer.outputPlaneCap`
-  (`TauCeti.Floer.PSSPlane.rawCap`).
+* *The receiving half* {forward}`TauCeti.Floer.outputReceivingMap` is $`u` with the outside of the
+  circle $`s_{\infty} = h` pushed onto that circle by a radial clamp about $`0`. It is $`u` on the
+  disc bounded by the circle $`s_{\infty} = h + 1`
+  ({forward}`TauCeti.Floer.outputReceivingMap_eq_of_le`), which contains the parts $`s \ge 0` of
+  both input ends for $`h \le -1`, and beyond the circle $`s_{\infty} = h` it takes the values of
+  $`u` on that circle ({forward}`TauCeti.Floer.outputReceivingMap_endChart_of_le`). So it is a map
+  of the pair of pants whose input loops are those of $`u` and whose output loop is the *neck loop*
+  $`t \mapsto u(\varphi_{\infty}(h, t))` ({forward}`TauCeti.Floer.outputNeckLoop`), with its seamed
+  pair of pants ({forward}`TauCeti.Floer.outputReceivingHom`, an instance of
+  {name}`TauCeti.Floer.pairOfPantsHom`).
+* *The plane half* {forward}`TauCeti.Floer.outputPlaneMap` is $`u` with the inside of the circle
+  $`s_{\infty} = h` pushed onto that circle, read through the inversion $`w \mapsto 2 / w`, and set
+  to $`y` at the pole $`0`. It is continuous on the whole plane
+  ({forward}`TauCeti.Floer.continuous_outputPlaneMap`), and its end loops as a positive plane are
+  the neck loop from the height $`h` on
+  ({forward}`TauCeti.Floer.endLoopMap_positive_outputPlaneMap_of_le`). So it is a positive plane
+  asymptotic to the neck loop, with its raw cap {forward}`TauCeti.Floer.outputPlaneCap`
+  ({name}`TauCeti.Floer.PSSPlane.rawCap`).
 
 These are the pieces from which the class of the receiving half with the plane at its output is
-formed: relative to cap classes `q₀`, `q₁` of the inputs, the difference
-`[outputPlaneCap] -ᵥ pantsGlue (outputReceivingHom) (transport (outputReceivingSeam ..) q₀)
-(transport (outputReceivingSeam ..) q₁)` of the cap class of the plane half and the cap class
-glued along the receiving half from `q₀` and `q₁`, first moved along the seams
-`TauCeti.Floer.outputReceivingSeam` of the inputs, both cap classes of the neck loop.
-On a path-connected target it is the `TauCeti.Floer.productClass` of the gluing along
-`TauCeti.Floer.outputReceivingHom`, with the cap class of `TauCeti.Floer.outputPlaneCap` as its
-output cap class.
+formed: relative to cap classes $`q_0`, $`q_1` of the inputs, the difference
+$`[\operatorname{outputPlaneCap}] -_{v} \operatorname{pantsGlue}(\operatorname{outputReceivingHom}, \operatorname{transport}(\operatorname{outputReceivingSeam}(\ldots), q_0), \operatorname{transport}(\operatorname{outputReceivingSeam}(\ldots), q_1))`
+of the cap class of the plane half and the cap class glued along the receiving half from $`q_0` and
+$`q_1`, first moved along the seams {forward}`TauCeti.Floer.outputReceivingSeam` of the inputs, both
+cap classes of the neck loop. On a path-connected target it is the
+{name}`TauCeti.Floer.productClass` of the gluing along {forward}`TauCeti.Floer.outputReceivingHom`,
+with the cap class of {forward}`TauCeti.Floer.outputPlaneCap` as its output cap class.
 
-**Continuous families.** The class does not change along a continuous family of maps `u μ`,
-`μ ∈ [0, 1]`, continuous jointly in `μ` and the point and tending to `y μ` at `∞`, with `y`
-continuous, whose loops along the inputs converge to fixed loops locally uniformly in `μ`, as along
-a path in a moduli space of the comparison family
-(`TauCeti.Floer.SphericalCapClass.mk_outputPlaneCap_vsub_pantsGlue_eq_of_continuous`). The neck
-loops, the caps of the plane halves and the receiving halves all move with `μ`, and no loop at an
-end of the receiving halves other than the inputs is fixed. So the two cap classes are compared at
-the core loops of the receiving halves instead, a continuous family of loops: there the input caps,
-lifted along the input ends and glued side by side, and the caps of the plane halves, lifted back
-along the core and output ends of the receiving halves, are the classes of two continuous families
-of paths of loops, and such families differ by a constant class
-(`TauCeti.Floer.SphericalCapClass.mk_vsub_mk_eq_of_continuous`). The halves of the family are
-continuous families (`TauCeti.Floer.continuousOn_outputReceivingMap_family`,
-`TauCeti.Floer.continuous_outputPlaneMap_family`) converging along their ends locally uniformly in
-the member. The class is identified with the class of `u` itself relative to the trivial cap at
-`∞`, and so shown not to depend on `h`, in
-`TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.CutHeight`; it is not combined here with the input
-planes of `TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Plane`.
+*Continuous families.* The class does not change along a continuous family of maps $`u \mu`,
+$`\mu \in [0, 1]`, continuous jointly in $`\mu` and the point and tending to $`y \mu` at $`\infty`,
+with $`y` continuous, whose loops along the inputs converge to fixed loops locally uniformly in
+$`\mu`, as along a path in a moduli space of the comparison family
+({forward}`TauCeti.Floer.SphericalCapClass.mk_outputPlaneCap_vsub_pantsGlue_eq_of_continuous`). The
+neck loops, the caps of the plane halves and the receiving halves all move with $`\mu`, and no loop
+at an end of the receiving halves other than the inputs is fixed. So the two cap classes are
+compared at the core loops of the receiving halves instead, a continuous family of loops: there the
+input caps, lifted along the input ends and glued side by side, and the caps of the plane halves,
+lifted back along the core and output ends of the receiving halves, are the classes of two
+continuous families of paths of loops, and such families differ by a constant class
+({name}`TauCeti.Floer.SphericalCapClass.mk_vsub_mk_eq_of_continuous`). The halves of the family are
+continuous families ({forward}`TauCeti.Floer.continuousOn_outputReceivingMap_family`,
+{forward}`TauCeti.Floer.continuous_outputPlaneMap_family`) converging along their ends locally
+uniformly in the member. The class is identified with the class of $`u` itself relative to the
+trivial cap at $`\infty`, and so shown not to depend on $`h`, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.CutHeight`; it is not combined here
+with the input planes of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Plumbed.Plane`.
 
 ## Main definitions
 
-* `TauCeti.Floer.outputReceivingMap`, `TauCeti.Floer.outputPlaneMap`: the two halves of a map of
-  the pair of pants capped at its output.
-* `TauCeti.Floer.outputNeckLoop`: the loop of the map along the circle `s_∞ = h`.
-* `TauCeti.Floer.outputReceivingHom`: the seamed pair of pants of the receiving half.
-* `TauCeti.Floer.outputPlaneCap`: the raw cap of the neck loop swept by the plane half, read as a
-  positive plane.
+* {forward}`TauCeti.Floer.outputReceivingMap`, {forward}`TauCeti.Floer.outputPlaneMap`: the two
+  halves of a map of the pair of pants capped at its output.
+* {forward}`TauCeti.Floer.outputNeckLoop`: the loop of the map along the circle $`s_{\infty} = h`.
+* {forward}`TauCeti.Floer.outputReceivingHom`: the seamed pair of pants of the receiving half.
+* {forward}`TauCeti.Floer.outputPlaneCap`: the raw cap of the neck loop swept by the plane half,
+  read as a positive plane.
 
 ## Main results
 
-* `TauCeti.Floer.outputReceivingMap_endChart_of_nonneg`: for `h ≤ -1` the receiving half is `u`
-  on the parts `s ≥ 0` of the input ends.
-* `TauCeti.Floer.continuousOn_outputReceivingMap`,
-  `TauCeti.Floer.tendsto_outputReceivingMap_endChart`,
-  `TauCeti.Floer.tendsto_outputReceivingMap_endChart_inf`: the receiving half is a map of the pair
-  of pants with the input loops of `u` and the neck loop at its output.
-* `TauCeti.Floer.continuous_outputPlaneMap`,
-  `TauCeti.Floer.tendsto_endLoopMap_positive_outputPlaneMap`: the plane half is a continuous map
-  of the plane whose end loops converge to the neck loop.
-* `TauCeti.Floer.endLoopMap_positive_outputPlaneMap`: the end loops of the plane half are the loops
-  of `u` along the output end at the clamp heights.
-* `TauCeti.Floer.continuousOn_outputReceivingMap_family`,
-  `TauCeti.Floer.continuous_outputPlaneMap_family`,
-  `TauCeti.Floer.continuous_outputNeckLoop_family`: the halves and the neck loops of a continuous
-  family of maps form continuous families.
-* `TauCeti.Floer.SphericalCapClass.mk_outputPlaneCap_vsub_pantsGlue_eq_of_continuous`: the class
-  of a map capped by a positive plane at its output, relative to cap classes of its inputs, is
+* {forward}`TauCeti.Floer.outputReceivingMap_endChart_of_nonneg`: for $`h \le -1` the receiving half
+  is $`u` on the parts $`s \ge 0` of the input ends.
+* {forward}`TauCeti.Floer.continuousOn_outputReceivingMap`,
+  {forward}`TauCeti.Floer.tendsto_outputReceivingMap_endChart`,
+  {forward}`TauCeti.Floer.tendsto_outputReceivingMap_endChart_inf`: the receiving half is a map of
+  the pair of pants with the input loops of $`u` and the neck loop at its output.
+* {forward}`TauCeti.Floer.continuous_outputPlaneMap`,
+  {forward}`TauCeti.Floer.tendsto_endLoopMap_positive_outputPlaneMap`: the plane half is a
+  continuous map of the plane whose end loops converge to the neck loop.
+* {forward}`TauCeti.Floer.endLoopMap_positive_outputPlaneMap`: the end loops of the plane half are
+  the loops of $`u` along the output end at the clamp heights.
+* {forward}`TauCeti.Floer.continuousOn_outputReceivingMap_family`,
+  {forward}`TauCeti.Floer.continuous_outputPlaneMap_family`,
+  {forward}`TauCeti.Floer.continuous_outputNeckLoop_family`: the halves and the neck loops of a
+  continuous family of maps form continuous families.
+* {forward}`TauCeti.Floer.SphericalCapClass.mk_outputPlaneCap_vsub_pantsGlue_eq_of_continuous`: the
+  class of a map capped by a positive plane at its output, relative to cap classes of its inputs, is
   constant along a continuous family of maps with fixed asymptotic input loops.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   positive planes of the inverse PSS map and the comparison of the pair-of-pants product with the
   quantum product.
 -/
@@ -126,17 +135,18 @@ section Halves
 
 variable {X : Type*} [TopologicalSpace X] {h : ℝ} {u : ℝ × ℝ → X}
 
-/-- The **receiving half** of a map `u` of the pair of pants capped at its output, as a map of the
-pair of pants `S = ℂ ∖ {0, 1}`: `u` composed with the radial clamp about `0` which pulls the outside
-of the circle `s_∞ = h` of the output end onto that circle and is the identity inside the circle
-`s_∞ = h + 1`, in real coordinates. -/
+/-- The *receiving half* of a map {lean}`u` of the pair of pants capped at its output, as a map of
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`: {lean}`u` composed with the radial clamp
+about $`0` which pulls the outside of the circle $`s_{\infty} = h` of the output end onto that
+circle and is the identity inside the circle $`s_{\infty} = h + 1`, in real coordinates. -/
 def outputReceivingMap (h : ℝ) (u : ℝ × ℝ → X) : ℝ × ℝ → X :=
   u ∘ realChart (radialClamp inf.endCenter (inf.endRadius h) (inf.endRadius (h + 1)))
 
-/-- The **plane half** of a map `u` of the pair of pants capped at its output, with the value `y`
-at the point `∞`, as a map of the plane: `u` composed with the radial clamp about `0` which pushes
-the inside of the circle `s_∞ = h` of the output end onto that circle and is the identity outside
-the circle `s_∞ = h - 1`, read through the inversion `w ↦ 2 / w`, and `y` at the pole `0`. -/
+/-- The *plane half* of a map {lean}`u` of the pair of pants capped at its output, with the value
+{lean}`y` at the point $`\infty`, as a map of the plane: {lean}`u` composed with the radial clamp
+about $`0` which pushes the inside of the circle $`s_{\infty} = h` of the output end onto that
+circle and is the identity outside the circle $`s_{\infty} = h - 1`, read through the inversion
+$`w \mapsto 2 / w`, and {lean}`y` at the pole $`0`. -/
 def outputPlaneMap (h : ℝ) (u : ℝ × ℝ → X) (y : X) : ℝ × ℝ → X :=
   Function.update (u ∘ realChart (radialClamp inf.endCenter (inf.endRadius h)
     (inf.endRadius (h - 1))) ∘ realChart inf.coordInv) 0 y
@@ -148,21 +158,22 @@ theorem outputReceivingMap_apply (h : ℝ) (u : ℝ × ℝ → X) (z : ℝ × �
   (rfl)
 
 omit [TopologicalSpace X] in
-/-- The plane half takes the value `y` at the pole. -/
+/-- The plane half takes the value {lean}`y` at the pole. -/
 @[simp]
 theorem outputPlaneMap_zero (h : ℝ) (u : ℝ × ℝ → X) (y : X) : outputPlaneMap h u y 0 = y :=
   Function.update_self _ _ _
 
 omit [TopologicalSpace X] in
-/-- Off the pole, the plane half is `u` composed with the clamp, read through the inversion. -/
+/-- Off the pole, the plane half is {lean}`u` composed with the clamp, read through the inversion.
+-/
 theorem outputPlaneMap_of_ne_zero (u : ℝ × ℝ → X) (y : X) {z : ℝ × ℝ} (hz : z ≠ 0) :
     outputPlaneMap h u y z = u (realChart (radialClamp inf.endCenter (inf.endRadius h)
       (inf.endRadius (h - 1))) (realChart inf.coordInv z)) :=
   Function.update_of_ne hz _ _
 
 omit [TopologicalSpace X] in
-/-- **The receiving half is `u` inside the clamp annulus**: it agrees with `u` at the points of `ℂ`
-within the radius of the circle `s_∞ = h + 1` of `0`. -/
+/-- *The receiving half is {lean}`u` inside the clamp annulus*: it agrees with {lean}`u` at the
+points of $`\mathbb{C}` within the radius of the circle $`s_{\infty} = h + 1` of $`0`. -/
 theorem outputReceivingMap_eq_of_le {z : ℝ × ℝ}
     (hz : ‖Complex.equivRealProdCLM.symm z‖ ≤ inf.endRadius (h + 1)) :
     outputReceivingMap h u z = u z := by
@@ -174,8 +185,8 @@ theorem outputReceivingMap_eq_of_le {z : ℝ × ℝ}
     ContinuousLinearEquiv.apply_symm_apply]
 
 omit [TopologicalSpace X] in
-/-- **The receiving half beyond the circle `s_∞ = h`**: at the height `s ≤ h` of the output end it
-takes the value of `u` at the height `h`, at the same angle. -/
+/-- *The receiving half beyond the circle $`s_{\infty} = h`*: at the height $`s \le h` of the output
+end it takes the value of {lean}`u` at the height {lean}`h`, at the same angle. -/
 theorem outputReceivingMap_endChart_of_le {s : ℝ} (hs : s ≤ h) (t : ℝ) :
     outputReceivingMap h u (endChart inf (s, t)) = u (endChart inf (h, t)) := by
   rw [outputReceivingMap_apply, endChart_eq_realChart,
@@ -185,8 +196,8 @@ theorem outputReceivingMap_endChart_of_le {s : ℝ} (hs : s ≤ h) (t : ℝ) :
     (sub_nonpos.2 ((inf.endRadius_le_endRadius_iff).2 (by linarith)))
 
 omit [TopologicalSpace X] in
-/-- **The receiving half on the input ends**: for `h ≤ -1` it is `u` on the parts `s ≥ 0` of the
-input ends, which lie within distance `3/2` of `0`. -/
+/-- *The receiving half on the input ends*: for $`h \le -1` it is {lean}`u` on the parts $`s \ge 0`
+of the input ends, which lie within distance $`3/2` of $`0`. -/
 theorem outputReceivingMap_endChart_of_nonneg (hh : h ≤ -1) {q : Puncture} (hq : q ≠ inf) {s : ℝ}
     (hs : 0 ≤ s) (t : ℝ) : outputReceivingMap h u (endChart q (s, t)) = u (endChart q (s, t)) := by
   refine outputReceivingMap_eq_of_le ?_
@@ -202,11 +213,12 @@ theorem outputReceivingMap_endChart_of_nonneg (hh : h ≤ -1) {q : Puncture} (hq
   linarith
 
 omit [TopologicalSpace X] in
-/-- **The end loops of the plane half at every height**: at the height `s` of the plane they take
-the values of `u` at the clamp height of `s` (`TauCeti.ThricePuncturedSphere.Puncture.clampHeight`)
-on the output end, at the same angle. That height is `h` from the height `h` on
-(`TauCeti.Floer.endLoopMap_positive_outputPlaneMap_of_le`) and `s` up to the height `h - 1`
-(`TauCeti.ThricePuncturedSphere.Puncture.clampHeight_eq_self_of_le`). -/
+/-- *The end loops of the plane half at every height*: at the height $`s` of the plane they take the
+values of {lean}`u` at the clamp height of $`s`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.clampHeight`) on the output end, at the same angle.
+That height is {lean}`h` from the height {lean}`h` on
+({forward}`TauCeti.Floer.endLoopMap_positive_outputPlaneMap_of_le`) and $`s` up to the height
+$`h - 1` ({name}`TauCeti.ThricePuncturedSphere.Puncture.clampHeight_eq_self_of_le`). -/
 theorem endLoopMap_positive_outputPlaneMap (y : X) (z : ℝ × ℝ) :
     PSSPlane.positive.endLoopMap (outputPlaneMap h u y) z =
       u (endChart inf (inf.clampHeight (inf.endRadius h) (inf.endRadius (h - 1)) z.1, z.2)) := by
@@ -220,16 +232,17 @@ theorem endLoopMap_positive_outputPlaneMap (y : X) (z : ℝ × ℝ) :
   simp
 
 omit [TopologicalSpace X] in
-/-- **The end loops of the plane half from the height `h` on**: at the height `s ≥ h` of the plane
-they take the value of `u` at the height `h` of the output end, at the same angle. -/
+/-- *The end loops of the plane half from the height {lean}`h` on*: at the height $`s \ge h` of the
+plane they take the value of {lean}`u` at the height {lean}`h` of the output end, at the same angle.
+-/
 theorem endLoopMap_positive_outputPlaneMap_of_le (y : X) {s : ℝ} (hs : h ≤ s) (t : ℝ) :
     PSSPlane.positive.endLoopMap (outputPlaneMap h u y) (s, t) = u (endChart inf (h, t)) := by
   rw [endLoopMap_positive_outputPlaneMap, clampHeight_eq_of_ge (by linarith) hs]
 
 omit [TopologicalSpace X] in
 /-- Near the pole and off it, the clamp of the plane half is the identity: the inversion
-`w ↦ 2 / w` carries the points of the punctured ball of radius `2 / R` about `0`, for the radius
-`R` of the circle `s_∞ = h - 1`, outside that circle. -/
+$`w \mapsto 2 / w` carries the points of the punctured ball of radius $`2 / R` about $`0`, for the
+radius $`R` of the circle $`s_{\infty} = h - 1`, outside that circle. -/
 private theorem realChart_radialClamp_realChart_coordInv_of_norm_lt {w : ℝ × ℝ} (hw : w ≠ 0)
     (hwr : ‖Complex.equivRealProdCLM.symm w‖ < 2 / inf.endRadius (h - 1)) :
     realChart (radialClamp inf.endCenter (inf.endRadius h) (inf.endRadius (h - 1)))
@@ -247,8 +260,8 @@ private theorem realChart_radialClamp_realChart_coordInv_of_norm_lt {w : ℝ × 
   linarith
 
 omit [TopologicalSpace X] in
-/-- Off the pole, the clamp of the plane half moves `2 / w` at least the radius `≥ 2` of the circle
-`s_∞ = h` away from `0`, into the pair of pants. -/
+/-- Off the pole, the clamp of the plane half moves $`2 / w` at least the radius $`\ge 2` of the
+circle $`s_{\infty} = h` away from $`0`, into the pair of pants. -/
 private theorem realChart_radialClamp_realChart_coordInv_mem (hh : h ≤ 0) {w : ℝ × ℝ}
     (hw : w ≠ 0) :
     realChart (radialClamp inf.endCenter (inf.endRadius h) (inf.endRadius (h - 1)))
@@ -306,22 +319,22 @@ variable {Λ : Type*} [TopologicalSpace Λ] {u : Λ → ℝ × ℝ → X}
   (hU : ContinuousOn (fun z : Λ × ℝ × ℝ ↦ u z.1 z.2) (univ ×ˢ thricePuncturedSphereReal))
 include hU
 
-/-- The loops `t ↦ u μ (φ_∞(h, t))` of a continuous family of maps along the circle `s_∞ = h ≤ 0`
-are continuous jointly in the member and the angle. -/
+/-- The loops $`t \mapsto u \mu (\varphi_{\infty}(h, t))` of a continuous family of maps along the
+circle $`s_{\infty} = h \le 0` are continuous jointly in the member and the angle. -/
 private theorem continuous_apply_endChart_inf_family (hh : h ≤ 0) :
     Continuous fun w : Λ × ℝ ↦ u w.1 (endChart inf (h, w.2)) :=
   hU.comp_continuous (continuous_fst.prodMk ((contDiff_endChart inf 0).continuous.comp
     (by fun_prop))) fun _ ↦ ⟨mem_univ _, endChart_mem_thricePuncturedSphereReal (by simp; linarith)⟩
 
-/-- Along any filter of heights, the loops of a continuous family of maps at the height `h` of the
-output end converge to the loop of the member `μ`, locally uniformly in the member. -/
+/-- Along any filter of heights, the loops of a continuous family of maps at the height {lean}`h` of
+the output end converge to the loop of the member {lean}`μ`, locally uniformly in the member. -/
 private theorem tendsto_apply_endChart_inf_family (hh : h ≤ 0) (μ : Λ) (l : Filter ℝ) (t : ℝ) :
     Tendsto (fun z : Λ × ℝ × ℝ ↦ u z.1 (endChart inf (h, z.2.2))) (𝓝 μ ×ˢ (l ×ˢ 𝓝 t))
       (𝓝 (u μ (endChart inf (h, t)))) :=
   ((continuous_apply_endChart_inf_family hU hh).tendsto (μ, t)).comp
     (tendsto_fst.prodMk_nhds (tendsto_snd.comp tendsto_snd))
 
-/-- **The receiving halves of a continuous family of maps** of the pair of pants capped at its
+/-- *The receiving halves of a continuous family of maps* of the pair of pants capped at its
 output form a continuous family of maps of the pair of pants. -/
 theorem continuousOn_outputReceivingMap_family (hh : h ≤ -1) :
     ContinuousOn (fun z : Λ × ℝ × ℝ ↦ outputReceivingMap h (u z.1) z.2)
@@ -331,9 +344,9 @@ theorem continuousOn_outputReceivingMap_family (hh : h ≤ -1) :
     fun _ hz ↦ ⟨mem_univ _, mapsTo_realChart_radialClamp_receiving hh hz.2⟩
 
 omit hU [TopologicalSpace Λ] in
-/-- **The receiving halves along an input end, for a family.** If the loops of a family of maps
-along the input end `q` converge to `γ` along a filter of members, so do those of the receiving
-halves: on the part `s ≥ 0` of that end they are the maps themselves. -/
+/-- *The receiving halves along an input end, for a family.* If the loops of a family of maps along
+the input end {lean}`q` converge to {lean}`γ` along a filter of members, so do those of the
+receiving halves: on the part $`s \ge 0` of that end they are the maps themselves. -/
 theorem tendsto_outputReceivingMap_endChart_family (hh : h ≤ -1) {q : Puncture} (hq : q ≠ inf)
     {l : Filter Λ} {y : X} {γ : Path y y} {t : I}
     (Hγ : Tendsto (fun z : Λ × ℝ × ℝ ↦ u z.1 (endChart q z.2)) (l ×ˢ (atTop ×ˢ 𝓝 (t : ℝ)))
@@ -344,7 +357,7 @@ theorem tendsto_outputReceivingMap_endChart_family (hh : h ≤ -1) {q : Puncture
   filter_upwards [((eventually_ge_atTop (0 : ℝ)).prod_inl (𝓝 (t : ℝ))).prod_inr l] with z hz
   exact (outputReceivingMap_endChart_of_nonneg hh hq hz z.2.2).symm
 
-/-- **The receiving halves along the output end, for a family**: their loops converge to the neck
+/-- *The receiving halves along the output end, for a family*: their loops converge to the neck
 loops, locally uniformly in the member. -/
 theorem tendsto_outputReceivingMap_endChart_inf_family (hh : h ≤ 0) (μ : Λ) (t : ℝ) :
     Tendsto (fun z : Λ × ℝ × ℝ ↦ outputReceivingMap h (u z.1) (endChart inf z.2))
@@ -354,10 +367,10 @@ theorem tendsto_outputReceivingMap_endChart_inf_family (hh : h ≤ 0) (μ : Λ) 
   exact (outputReceivingMap_endChart_of_le hz z.2.2).symm
 
 omit hU in
-/-- At the pole, the plane halves of a family of maps tending to `y μ` at `∞`, locally uniformly in
-the member, with `y` continuous, are continuous jointly in the member and the point: the values at
-the pole are `y`, and near it, off it, the plane halves are the maps read through the inversion,
-which sends the punctured neighbourhoods of `0` to `∞`. -/
+/-- At the pole, the plane halves of a family of maps tending to {lean}`y μ` at $`\infty`, locally
+uniformly in the member, with {lean}`y` continuous, are continuous jointly in the member and the
+point: the values at the pole are {lean}`y`, and near it, off it, the plane halves are the maps read
+through the inversion, which sends the punctured neighbourhoods of $`0` to $`\infty`. -/
 private theorem continuousAt_outputPlaneMap_family_zero {y : Λ → X} (hy : Continuous y)
     (HY : ∀ μ, Tendsto (fun z : Λ × ℝ × ℝ ↦ u z.1 z.2) (𝓝 μ ×ˢ cocompact (ℝ × ℝ)) (𝓝 (y μ)))
     (μ : Λ) : ContinuousAt (fun z : Λ × ℝ × ℝ ↦ outputPlaneMap h (u z.1) (y z.1) z.2) (μ, 0) := by
@@ -413,11 +426,11 @@ private theorem continuousAt_outputPlaneMap_family_of_ne_zero (hh : h ≤ 0) (y 
     with z hz
   exact (outputPlaneMap_of_ne_zero _ _ hz).symm
 
-/-- **The plane halves of a continuous family of maps** of the pair of pants capped at its output
-form a continuous family of maps of the plane. If the maps `u μ`, continuous jointly in `μ` and the
-point of the pair of pants, tend to `y μ` at `∞` locally uniformly in the member, and `y` is
-continuous, then the plane halves of `u μ` with the values `y μ` at the pole are continuous jointly
-in `μ` and the point of the plane, the pole included. -/
+/-- *The plane halves of a continuous family of maps* of the pair of pants capped at its output form
+a continuous family of maps of the plane. If the maps $`u \mu`, continuous jointly in $`\mu` and the
+point of the pair of pants, tend to $`y \mu` at $`\infty` locally uniformly in the member, and
+{lean}`y` is continuous, then the plane halves of $`u \mu` with the values $`y \mu` at the pole are
+continuous jointly in $`\mu` and the point of the plane, the pole included. -/
 theorem continuous_outputPlaneMap_family {y : Λ → X} (hy : Continuous y)
     (HY : ∀ μ, Tendsto (fun z : Λ × ℝ × ℝ ↦ u z.1 z.2) (𝓝 μ ×ˢ cocompact (ℝ × ℝ)) (𝓝 (y μ)))
     (hh : h ≤ 0) : Continuous fun z : Λ × ℝ × ℝ ↦ outputPlaneMap h (u z.1) (y z.1) z.2 := by
@@ -426,8 +439,8 @@ theorem continuous_outputPlaneMap_family {y : Λ → X} (hy : Continuous y)
   · exact continuousAt_outputPlaneMap_family_zero hy HY μ
   · exact continuousAt_outputPlaneMap_family_of_ne_zero hU hh y μ hw
 
-/-- **The end loops of the plane halves of a family converge to the neck loops**, locally
-uniformly in the member: from the height `h` on they are the neck loops. -/
+/-- *The end loops of the plane halves of a family converge to the neck loops*, locally
+uniformly in the member: from the height {lean}`h` on they are the neck loops. -/
 theorem tendsto_endLoopMap_positive_outputPlaneMap_family (hh : h ≤ 0) (y : Λ → X) (μ : Λ)
     (t : ℝ) :
     Tendsto (fun z : Λ × ℝ × ℝ ↦
@@ -442,9 +455,9 @@ end Family
 variable (hu : ContinuousOn u thricePuncturedSphereReal)
 include hu
 
-/-- The **neck loop** of a map `u` of the pair of pants capped at its output: the loop
-`t ↦ u(φ_∞(h, t))` of `u` along the circle `s_∞ = h` of the output end, where it is cut into its
-receiving half and its plane half. -/
+/-- The *neck loop* of a map {lean}`u` of the pair of pants capped at its output: the loop
+$`t \mapsto u(\varphi_{\infty}(h, t))` of {lean}`u` along the circle $`s_{\infty} = h` of the output
+end, where it is cut into its receiving half and its plane half. -/
 def outputNeckLoop (hh : h ≤ 0) :
     Path (u (endChart inf (h, 0))) (u (endChart inf (h, 0))) where
   toFun t := u (endChart inf (h, t))
@@ -458,7 +471,7 @@ theorem outputNeckLoop_apply (hh : h ≤ 0) (t : I) :
   (rfl)
 
 omit hu in
-/-- **The neck loops of a continuous family of maps** of the pair of pants capped at its output
+/-- *The neck loops of a continuous family of maps* of the pair of pants capped at its output
 form a continuous family of loops. -/
 theorem continuous_outputNeckLoop_family {Λ : Type*} [TopologicalSpace Λ] {u : Λ → ℝ × ℝ → X}
     (hU : ContinuousOn (fun z : Λ × ℝ × ℝ ↦ u z.1 z.2) (univ ×ˢ thricePuncturedSphereReal))
@@ -474,8 +487,9 @@ theorem continuousOn_outputReceivingMap (hh : h ≤ -1) :
   hu.comp continuousOn_realChart_radialClamp_receiving (mapsTo_realChart_radialClamp_receiving hh)
 
 omit hu in
-/-- **The receiving half along an input end.** If the loops of `u` along the input end `q` converge
-to `γ`, so do those of the receiving half: on the part `s ≥ 0` of that end it is `u`. -/
+/-- *The receiving half along an input end.* If the loops of {lean}`u` along the input end {lean}`q`
+converge to {lean}`γ`, so do those of the receiving half: on the part $`s \ge 0` of that end it is
+{lean}`u`. -/
 theorem tendsto_outputReceivingMap_endChart (hh : h ≤ -1) {q : Puncture} (hq : q ≠ inf) {y : X}
     {γ : Path y y} {t : I} (hγ : Tendsto (u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
     Tendsto (outputReceivingMap h u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)) := by
@@ -483,8 +497,8 @@ theorem tendsto_outputReceivingMap_endChart (hh : h ≤ -1) {q : Puncture} (hq :
   filter_upwards [(eventually_ge_atTop (0 : ℝ)).prod_inl (𝓝 (t : ℝ))] with z hz
   exact (outputReceivingMap_endChart_of_nonneg hh hq hz z.2).symm
 
-/-- **The receiving half along the output end converges to the neck loop**: beyond the circle
-`s_∞ = h` its loops are the neck loop. -/
+/-- *The receiving half along the output end converges to the neck loop*: beyond the circle
+$`s_{\infty} = h` its loops are the neck loop. -/
 theorem tendsto_outputReceivingMap_endChart_inf (hh : h ≤ 0) (t : I) :
     Tendsto (outputReceivingMap h u ∘ endChart inf) (atBot ×ˢ 𝓝 (t : ℝ))
       (𝓝 (outputNeckLoop hu hh t)) := by
@@ -494,9 +508,10 @@ theorem tendsto_outputReceivingMap_endChart_inf (hh : h ≤ 0) (t : I) :
   rw [Function.comp_apply, Function.comp_apply, outputReceivingMap_endChart_of_le (u := u) hz]
 
 omit hu in
-/-- **The plane half of a map of the pair of pants capped at its output is a continuous map of the
-plane.** If `u` is continuous on the pair of pants and tends to `y` at `∞`, then the plane half of
-`u` with the value `y` at the pole is continuous on all of `ℂ`, the pole included. -/
+/-- *The plane half of a map of the pair of pants capped at its output is a continuous map of the
+plane.* If {lean}`u` is continuous on the pair of pants and tends to {lean}`y` at $`\infty`, then
+the plane half of {lean}`u` with the value {lean}`y` at the pole is continuous on all of
+$`\mathbb{C}`, the pole included. -/
 theorem continuous_outputPlaneMap (hu : ContinuousOn u thricePuncturedSphereReal) {y : X}
     (hy : Tendsto u (cocompact (ℝ × ℝ)) (𝓝 y)) (hh : h ≤ 0) :
     Continuous (outputPlaneMap h u y) :=
@@ -504,8 +519,8 @@ theorem continuous_outputPlaneMap (hu : ContinuousOn u thricePuncturedSphereReal
     (hu.comp continuousOn_snd mapsTo_snd_prod) continuous_const (fun _ ↦ hy.comp tendsto_snd)
     hh).comp ((continuous_const (y := ())).prodMk continuous_id)
 
-/-- **The end loops of the plane half converge to the neck loop**: from the height `h` on they are
-the neck loop. -/
+/-- *The end loops of the plane half converge to the neck loop*: from the height {lean}`h` on they
+are the neck loop. -/
 theorem tendsto_endLoopMap_positive_outputPlaneMap (hh : h ≤ 0) (y : X) (t : I) :
     Tendsto (PSSPlane.positive.endLoopMap (outputPlaneMap h u y)) (atTop ×ˢ 𝓝 (t : ℝ))
       (𝓝 (outputNeckLoop hu hh t)) := by
@@ -514,9 +529,9 @@ theorem tendsto_endLoopMap_positive_outputPlaneMap (hh : h ≤ 0) (y : X) (t : I
   filter_upwards [(eventually_ge_atTop h).prod_inl (𝓝 (t : ℝ))] with z hz
   rw [Function.comp_apply, endLoopMap_positive_outputPlaneMap_of_le (u := u) y hz]
 
-/-- **The cap of the plane half.** For a map `u` of the pair of pants capped at its output, tending
-to `y` at `∞`, the raw cap of the neck loop swept by the plane half of `u`, read as a positive
-plane (`TauCeti.Floer.PSSPlane.rawCap`). -/
+/-- *The cap of the plane half.* For a map {lean}`u` of the pair of pants capped at its output,
+tending to {lean}`y` at $`\infty`, the raw cap of the neck loop swept by the plane half of
+{lean}`u`, read as a positive plane ({name}`TauCeti.Floer.PSSPlane.rawCap`). -/
 def outputPlaneCap {y : X} (hy : Tendsto u (cocompact (ℝ × ℝ)) (𝓝 y)) (hh : h ≤ 0) :
     RawCap (outputNeckLoop hu hh) :=
   PSSPlane.positive.rawCap (continuous_outputPlaneMap hu hy hh)
@@ -538,9 +553,9 @@ variable {X : Type*} [TopologicalSpace X] {h : ℝ} {u : ℝ × ℝ → X}
   (hu : ContinuousOn u thricePuncturedSphereReal) (hh : h ≤ -1)
   {y₀ y₁ : X} {γ₀ : Path y₀ y₀} {γ₁ : Path y₁ y₁}
 
-/-- The **seam of an input** of a map `u` of the pair of pants capped at its output, at the input
-`q` along which the loops of `u` converge to `γ₀`: the seam of the receiving half
-(`TauCeti.Floer.pairOfPantsSeam`) from `γ₀` to its output loop, the neck loop. -/
+/-- The *seam of an input* of a map {lean}`u` of the pair of pants capped at its output, at the
+input {lean}`q` along which the loops of {lean}`u` converge to {lean}`γ₀`: the seam of the receiving
+half ({name}`TauCeti.Floer.pairOfPantsSeam`) from {lean}`γ₀` to its output loop, the neck loop. -/
 @[expose]
 def outputReceivingSeam {q : Puncture} (hq : q ≠ inf)
     (hγ₀ : ∀ t : I, Tendsto (u ∘ endChart q) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₀ t))) :
@@ -557,10 +572,11 @@ theorem outputReceivingSeam_def {q : Puncture} (hq : q ≠ inf)
         (tendsto_outputReceivingMap_endChart_inf hu (by linarith)) :=
   (rfl)
 
-/-- The **seamed pair of pants of the receiving half** of a map `u` of the pair of pants capped at
-its output, whose loops along the inputs `0` and `1` converge to `γ₀` and `γ₁`: the seamed pair of
-pants (`TauCeti.Floer.pairOfPantsHom`) of `TauCeti.Floer.outputReceivingMap`, from the neck loop to
-the concatenation of `γ₀` and `γ₁` conjugated along their seams. -/
+/-- The *seamed pair of pants of the receiving half* of a map {lean}`u` of the pair of pants capped
+at its output, whose loops along the inputs $`0` and $`1` converge to {lean}`γ₀` and {lean}`γ₁`: the
+seamed pair of pants ({name}`TauCeti.Floer.pairOfPantsHom`) of
+{name}`TauCeti.Floer.outputReceivingMap`, from the neck loop to the concatenation of {lean}`γ₀` and
+{lean}`γ₁` conjugated along their seams. -/
 def outputReceivingHom
     (hγ₀ : ∀ t : I, Tendsto (u ∘ endChart zero) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₀ t)))
     (hγ₁ : ∀ t : I, Tendsto (u ∘ endChart one) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₁ t))) :
@@ -686,17 +702,18 @@ private theorem exists_continuous_transportAlong_symm_outputPlaneCap {Λ : Type*
   refine ⟨g, hg.comp (f := fun x : Λ × I × I ↦ ((x.1, x.2.1), x.2.2)) (by fun_prop), fun μ ↦ ?_⟩
   rw [outputPlaneCap_def, hE μ, hG μ]
 
-/-- **The class of a map capped by a positive plane at its output is constant along a continuous
-family of maps** with fixed asymptotic input loops. Let `u μ`, for `μ ∈ [0, 1]`, be maps of the
-pair of pants `S = ℂ ∖ {0, 1}`, continuous jointly in `μ` and the point, tending to points `y μ` at
-`∞` locally uniformly in `μ`, with `y` continuous, so that they extend to continuous maps of
-`S ∪ {∞}`, and whose loops along the inputs `0` and `1` converge to `γ₀` and `γ₁`, jointly with the
-angular coordinate and locally uniformly in `μ`, as along a path in a moduli space of the
-comparison family. Cut each `u μ` along the circle `s_∞ = h` of the output end into its receiving
-half and its plane half. Then the class of the receiving half relative to cap classes `q₀` and
-`q₁` of the inputs and to the cap class of the plane half at its output is the same for `u 0`
-and `u 1`. The neck loop, the cap of the plane half and the receiving half all move with `μ`; only
-the class is constant. -/
+/-- *The class of a map capped by a positive plane at its output is constant along a continuous
+family of maps* with fixed asymptotic input loops. Let $`u \mu`, for $`\mu \in [0, 1]`, be maps of
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, continuous jointly in $`\mu` and the point,
+tending to points $`y \mu` at $`\infty` locally uniformly in $`\mu`, with {lean}`y` continuous, so
+that they extend to continuous maps of $`S \cup \{\infty\}`, and whose loops along the inputs $`0`
+and $`1` converge to {lean}`γ₀` and {lean}`γ₁`, jointly with the angular coordinate and locally
+uniformly in $`\mu`, as along a path in a moduli space of the comparison family. Cut each $`u \mu`
+along the circle $`s_{\infty} = h` of the output end into its receiving half and its plane half.
+Then the class of the receiving half relative to cap classes {lean}`q₀` and {lean}`q₁` of the inputs
+and to the cap class of the plane half at its output is the same for {lean}`u 0` and {lean}`u 1`.
+The neck loop, the cap of the plane half and the receiving half all move with $`\mu`; only the class
+is constant. -/
 theorem mk_outputPlaneCap_vsub_pantsGlue_eq_of_continuous {u : I → ℝ × ℝ → X} {y : I → X}
     (hU : ContinuousOn (fun z : I × ℝ × ℝ ↦ u z.1 z.2) (univ ×ˢ thricePuncturedSphereReal))
     (hy : Continuous y)

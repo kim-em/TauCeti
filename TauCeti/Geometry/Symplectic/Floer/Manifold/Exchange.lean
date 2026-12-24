@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exchange `w ↦ 1 - w` preserves the Floer equation
+# The exchange $`w \mapsto 1 - w` preserves the Floer equation
 
-The exchange `σ'(z) = (1, 0) - z` of the plane, which is `w ↦ 1 - w` in the real coordinates
-`ℝ × ℝ ≃ ℂ`, is holomorphic, and a datum `P` on `ℂ` pulls back along it to `-P` at `1 - w`
-(`TauCeti.Floer.perturbationPullback_one_sub`). So by the naturality of the perturbed derivative
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_perturbationPullback`), composing a
-solution of the Floer equation for `P` with `σ'` gives a solution for the datum `w ↦ -P (1 - w)`.
+The exchange $`\sigma'(z) = (1, 0) - z` of the plane, which is $`w \mapsto 1 - w` in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, is holomorphic, and a datum $`P` on
+$`\mathbb{C}` pulls back along it to $`-P` at $`1 - w`
+({name}`TauCeti.Floer.perturbationPullback_one_sub`). So by the naturality of the perturbed
+derivative ({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_perturbationPullback`),
+composing a solution of the Floer equation for $`P` with $`\sigma'` gives a solution for the datum
+$`w \mapsto -P (1 - w)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_one_sub`: the exchange preserves
-  the Floer equation with a manifold target.
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_one_sub`: the exchange
+  preserves the Floer equation with a manifold target.
 -/
 
 public noncomputable section
@@ -35,12 +40,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
   {u : ℝ × ℝ → M} {w : ℝ × ℝ}
 
-/-- **The exchange `w ↦ 1 - w` preserves the Floer equation.** Let `σ'(z) = (1, 0) - z` be the
-exchange in the real coordinates `ℝ × ℝ ≃ ℂ`, and let data `P` and `P'` on `ℂ` satisfy
-`P' w = -P (1 - w)`, so that `P'` is the pullback of `P` along `σ'`
-(`TauCeti.Floer.perturbationPullback_one_sub`). If `P` is differentiable in the target point and
-`u` solves the Floer equation for `P` at `σ'(z)` for an almost complex structure `J`, then
-`u ∘ σ'` solves the Floer equation for `P'` at `z`. -/
+/-- *The exchange $`w \mapsto 1 - w` preserves the Floer equation.* Let $`\sigma'(z) = (1, 0) - z`
+be the exchange in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let
+data {lean}`P` and {lean}`P'` on $`\mathbb{C}` satisfy {lean}`∀ w, P' w = -P (1 - w)`, so that
+{lean}`P'` is the pullback of {lean}`P` along $`\sigma'`
+({name}`TauCeti.Floer.perturbationPullback_one_sub`). If {lean}`P` is differentiable in the target
+point and {lean}`u` solves the Floer equation for {lean}`P` at $`\sigma'(z)` for an almost complex
+structure {lean}`J`, then $`u \circ \sigma'` solves the Floer equation for {lean}`P'` at $`z`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_one_sub (ω : SmoothTwoForm I M)
     {P P' : ℂ → M → ℂ →L[ℝ] ℝ} (hP : ∀ w x, P' w x = -P (1 - w) x)
     {J : AlmostComplexStructure (TangentSpace I (u ((1, 0) - w)))}

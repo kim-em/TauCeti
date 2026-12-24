@@ -9,86 +9,97 @@ public import TauCeti.Algebra.Homology.LinearHomComplex.ExactPairing
 public import TauCeti.Algebra.Homology.Monoidal.TwistedPairing
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cap pairing and its sewing coevaluation
 
-Let `o` be the orientation line of a capped orbit, of degree `μ`, with a dual `o'`, and let `λ`
-be a fixed line of degree `n` with a second line `λ'` paired with it into a line `V` of degree
-`2n`, the complex orientation line of a tangent space of a symplectic manifold of dimension `2n`.
-The **cap lines** of the orbit are
+Let $`o` be the orientation line of a capped orbit, of degree $`\mu`, with a dual $`o'`, and let
+$`\lambda` be a fixed line of degree $`n` with a second line $`\lambda'` paired with it into a line
+$`V` of degree $`2n`, the complex orientation line of a tangent space of a symplectic manifold of
+dimension $`2n`. The *cap lines* of the orbit are
 
-`C⁺ = o ⊗ λ` and `C⁻ = λ' ⊗ o'`,
+$`C^+ = o \otimes \lambda` and $`C^- = \lambda' \otimes o'`,
 
-of degrees `n + μ` and `n - μ`. This file constructs the **cap pairing** `γ : C⁺ ⊗ C⁻ ⟶ V` and its
-**sewing coevaluation** `q : V ⟶ C⁻ ⊗ C⁺`, and proves their zigzag identities: `(C⁻, C⁺)` is a
-pairing twisted by `V` (`TauCeti.Floer.capPairing`, a `TauCeti.TwistedPairing`). The data are any
-exact pairing of `o` and `o'` and any pairing `P` of `λ` and `λ'` twisted by `V`, with evaluation
-`λ' ⊗ λ ⟶ V`, in a symmetric monoidal category; for orientation lines, `λ'` is the bidual of `λ`
-and `o'` the dual complex of `o`.
+of degrees $`n + \mu` and $`n - \mu`. This file constructs the *cap pairing*
+$`\gamma : C^+ \otimes C^- \longrightarrow V` and its *sewing coevaluation*
+$`q : V \longrightarrow C^- \otimes C^+`, and proves their zigzag identities: $`(C^-, C^+)` is a
+pairing twisted by $`V` ({forward}`TauCeti.Floer.capPairing`, a {name}`TauCeti.TwistedPairing`). The
+data are any exact pairing of $`o` and $`o'` and any pairing $`P` of $`\lambda` and $`\lambda'`
+twisted by $`V`, with evaluation $`\lambda' \otimes \lambda \longrightarrow V`, in a symmetric
+monoidal category; for orientation lines, $`\lambda'` is the bidual of $`\lambda` and $`o'` the dual
+complex of $`o`.
 
 The construction has two steps.
 
-* **The negative-first evaluation** `C⁻ ⊗ C⁺ ⟶ V` contracts `o' ⊗ o` by the evaluation of `o` and
-  then pairs `λ' ⊗ λ` into `V` by `P`. Together with the coevaluation that expands `o ⊗ o'` around
-  the coevaluation `V ⟶ λ ⊗ λ'` of `P`, it makes `(C⁺, C⁻)` a pairing twisted by `V`
-  (`TauCeti.TwistedPairing.tensor`). For `o'` the dual complex of a complex of modules `o`, the
-  evaluation of `o` is the unsigned evaluation `φ ⊗ a ↦ φ(a)`
-  (`TauCeti.linearHomComplexEvaluation`, the evaluation of `TauCeti.exactPairingLinearHomComplex`),
-  and no braiding enters the negative-first evaluation.
-* **The cap pairing** is the braided swap of that pairing
-  (`TauCeti.TwistedPairing.swap`): its evaluation `γ` is the Koszul interchange of `C⁺` and `C⁻`
-  followed by the negative-first evaluation (`TauCeti.Floer.capPairing_evaluation`), and its
-  coevaluation `q` is the coevaluation of the negative-first evaluation followed by the same
-  interchange (`TauCeti.Floer.capPairing_coevaluation`).
+* *The negative-first evaluation* $`C^- \otimes C^+ \longrightarrow V` contracts $`o' \otimes o` by
+  the evaluation of $`o` and then pairs $`\lambda' \otimes \lambda` into $`V` by $`P`. Together with
+  the coevaluation that expands $`o \otimes o'` around the coevaluation
+  $`V \longrightarrow \lambda \otimes \lambda'` of $`P`, it makes $`(C^+, C^-)` a pairing twisted by
+  $`V` ({name}`TauCeti.TwistedPairing.tensor`). For $`o'` the dual complex of a complex of modules
+  $`o`, the evaluation of $`o` is the unsigned evaluation $`\varphi \otimes a \mapsto \varphi(a)`
+  ({name}`TauCeti.linearHomComplexEvaluation`, the evaluation of
+  {name}`TauCeti.exactPairingLinearHomComplex`), and no braiding enters the negative-first
+  evaluation.
+* *The cap pairing* is the braided swap of that pairing ({name}`TauCeti.TwistedPairing.swap`): its
+  evaluation $`\gamma` is the Koszul interchange of $`C^+` and $`C^-` followed by the negative-first
+  evaluation ({forward}`TauCeti.Floer.capPairing_evaluation`), and its coevaluation $`q` is the
+  coevaluation of the negative-first evaluation followed by the same interchange
+  ({forward}`TauCeti.Floer.capPairing_coevaluation`).
 
 For cochain complexes of modules with the Koszul braiding, the interchange of factors of degrees
-`p` and `q` carries the sign `(-1)^(p q)`, so on the summand `C⁺_p ⊗ C⁻_q` the cap pairing is
-`(-1)^(p q)` times the negative-first evaluation after the unsigned flip
-(`TauCeti.Floer.ιTensorObj_capPairing_evaluation_f`, from the general
-`TauCeti.TwistedPairing.ιTensorObj_swap_evaluation_f`). In cochain degrees the cap lines of
-homological degrees `n + μ` and `n - μ` sit in degrees `-(n + μ)` and `μ - n`, and the sign is
-`(-1)^(μ + n)` (`TauCeti.Floer.ιTensorObj_capPairing_evaluation_f_of_eq`): the cap pairing and the
-negative-first evaluation differ exactly when `μ + n` is odd, and they agree at the complex minimum
-of a quadratic Hamiltonian, where `μ = -n`. Since `q` is followed by the same interchange, it
-carries the same coefficient: where the coevaluation of the negative-first evaluation lands in the
-summand `C⁺_p ⊗ C⁻_q`, the sewing coevaluation is `(-1)^(p q)` times it followed by the unsigned
-flip (`TauCeti.Floer.capPairing_coevaluation_f`), and `(-1)^(μ + n)` times it on the cap lines
-(`TauCeti.Floer.capPairing_coevaluation_f_of_eq`).
+$`p` and $`q` carries the sign $`(-1)^{p q}`, so on the summand $`C^+_p \otimes C^-_q` the cap
+pairing is $`(-1)^{p q}` times the negative-first evaluation after the unsigned flip
+({forward}`TauCeti.Floer.ιTensorObj_capPairing_evaluation_f`, from the general
+{name}`TauCeti.TwistedPairing.ιTensorObj_swap_evaluation_f`). In cochain degrees the cap lines of
+homological degrees $`n + \mu` and $`n - \mu` sit in degrees $`-(n + \mu)` and $`\mu - n`, and the
+sign is $`(-1)^{\mu + n}` ({forward}`TauCeti.Floer.ιTensorObj_capPairing_evaluation_f_of_eq`): the
+cap pairing and the negative-first evaluation differ exactly when $`\mu + n` is odd, and they agree
+at the complex minimum of a quadratic Hamiltonian, where $`\mu = -n`. Since $`q` is followed by the
+same interchange, it carries the same coefficient: where the coevaluation of the negative-first
+evaluation lands in the summand $`C^+_p \otimes C^-_q`, the sewing coevaluation is $`(-1)^{p q}`
+times it followed by the unsigned flip ({forward}`TauCeti.Floer.capPairing_coevaluation_f`), and
+$`(-1)^{\mu + n}` times it on the cap lines
+({forward}`TauCeti.Floer.capPairing_coevaluation_f_of_eq`).
 
 Every morphism here is a morphism of complexes, so the cap pairing and its coevaluation commute
 with the differentials.
 
 ## Main definitions
 
-* `TauCeti.Floer.capPairing`: the cap pairing and its sewing coevaluation, as a pairing of
-  `C⁻ = λ' ⊗ o'` and `C⁺ = o ⊗ λ` twisted by `V`.
+* {forward}`TauCeti.Floer.capPairing`: the cap pairing and its sewing coevaluation, as a pairing of
+  $`C^- = \lambda' \otimes o'` and $`C^+ = o \otimes \lambda` twisted by $`V`.
 
 ## Main results
 
-* `TauCeti.Floer.capPairing_evaluation` and `TauCeti.Floer.capPairing_coevaluation`: the cap
-  pairing and its coevaluation are the negative-first evaluation and its coevaluation composed
-  with the interchange of `C⁺` and `C⁻`.
-* `TauCeti.Floer.ιTensorObj_capPairing_evaluation_f` and
-  `TauCeti.Floer.ιTensorObj_capPairing_evaluation_f_of_eq`: the Koszul sign of the cap pairing on
-  complexes of modules, `(-1)^(μ + n)` on the cap lines.
-* `TauCeti.Floer.capPairing_coevaluation_f` and `TauCeti.Floer.capPairing_coevaluation_f_of_eq`:
-  the same Koszul sign for the sewing coevaluation.
-* `TauCeti.Floer.associator_inv_comp_capPairing_evaluation_whiskerRight_comp`: the cap pairing
-  followed by a contraction `κ : V ⊗ W ⟶ 𝟙` factors through the right evaluation of `o`, after
-  contracting `λ ⊗ (λ' ⊗ W)` by `P` and `κ`. Both sides feed the same inputs, in the same order,
-  to the evaluation of `o`, to `P` and to `κ`, and the symmetric structure identifies them.
-* `TauCeti.Floer.capPairing_evaluation_exactPairingCongrRight` and
-  `TauCeti.Floer.capPairing_coevaluation_exactPairingCongrRight`: changing the dual of `o` along an
-  isomorphism changes the cap pairing and its coevaluation by that isomorphism on the factor of
-  `C⁻`. The cap pairing of the line regraded into the cochain grading of a Floer complex is
-  computed from this in `TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.Regrade`.
+* {forward}`TauCeti.Floer.capPairing_evaluation` and
+  {forward}`TauCeti.Floer.capPairing_coevaluation`: the cap pairing and its coevaluation are the
+  negative-first evaluation and its coevaluation composed with the interchange of $`C^+` and $`C^-`.
+* {forward}`TauCeti.Floer.ιTensorObj_capPairing_evaluation_f` and
+  {forward}`TauCeti.Floer.ιTensorObj_capPairing_evaluation_f_of_eq`: the Koszul sign of the cap
+  pairing on complexes of modules, $`(-1)^{\mu + n}` on the cap lines.
+* {forward}`TauCeti.Floer.capPairing_coevaluation_f` and
+  {forward}`TauCeti.Floer.capPairing_coevaluation_f_of_eq`: the same Koszul sign for the sewing
+  coevaluation.
+* {forward}`TauCeti.Floer.associator_inv_comp_capPairing_evaluation_whiskerRight_comp`: the cap
+  pairing followed by a contraction $`\kappa : V \otimes W \longrightarrow 𝟙` factors through the
+  right evaluation of $`o`, after contracting $`\lambda \otimes (\lambda' \otimes W)` by $`P` and
+  $`\kappa`. Both sides feed the same inputs, in the same order, to the evaluation of $`o`, to $`P`
+  and to $`\kappa`, and the symmetric structure identifies them.
+* {forward}`TauCeti.Floer.capPairing_evaluation_exactPairingCongrRight` and
+  {forward}`TauCeti.Floer.capPairing_coevaluation_exactPairingCongrRight`: changing the dual of $`o`
+  along an isomorphism changes the cap pairing and its coevaluation by that isomorphism on the
+  factor of $`C^-`. The cap pairing of the line regraded into the cochain grading of a Floer complex
+  is computed from this in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.OrientationLine.Regrade`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix A.2, on determinant lines.
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Section 2.10, on exact pairings and the zigzag identities.
 -/
 
@@ -104,28 +115,32 @@ section Symmetric
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C]
 
-/-- The **cap pairing** of the cap lines `C⁺ = o ⊗ λ` and `C⁻ = λ' ⊗ o'`, for an exact pairing of
-`o` and `o'` and a pairing `P` of `λ` and `λ'` twisted by `V`: the pairing of `C⁻` and `C⁺` twisted
-by `V` whose evaluation `C⁺ ⊗ C⁻ ⟶ V` is the interchange of `C⁺` and `C⁻` followed by the
-negative-first evaluation, and whose coevaluation `V ⟶ C⁻ ⊗ C⁺` is the sewing map. It is the swap
-of the tensor product of the pairing of `o` and `o'` with `P`. -/
+/-- The *cap pairing* of the cap lines $`C^+ = o \otimes \lambda` and $`C^- = \lambda' \otimes o'`,
+for an exact pairing of {lean}`o` and {lean}`o'` and a pairing {lean}`P` of $`\lambda` and
+$`\lambda'` twisted by {lean}`V`: the pairing of $`C^-` and $`C^+` twisted by {lean}`V` whose
+evaluation $`C^+ \otimes C^- \longrightarrow V` is the interchange of $`C^+` and $`C^-` followed by
+the negative-first evaluation, and whose coevaluation $`V \longrightarrow C^- \otimes C^+` is the
+sewing map. It is the swap of the tensor product of the pairing of {lean}`o` and {lean}`o'` with
+{lean}`P`. -/
 def capPairing (o o' : C) [ExactPairing o o'] {l l' V : C} (P : TwistedPairing l l' V) :
     TwistedPairing (l' ⊗ o') (o ⊗ l) V :=
   (P.tensor o o').swap
 
 variable (o o' : C) [ExactPairing o o'] {l l' V : C} (P : TwistedPairing l l' V)
 
-/-- The cap pairing `C⁺ ⊗ C⁻ ⟶ V` is the interchange of `C⁺` and `C⁻` followed by the
-negative-first evaluation `C⁻ ⊗ C⁺ ⟶ V`, which contracts `o' ⊗ o` and then pairs `λ' ⊗ λ`. -/
+/-- The cap pairing $`C^+ \otimes C^- \longrightarrow V` is the interchange of $`C^+` and $`C^-`
+followed by the negative-first evaluation $`C^- \otimes C^+ \longrightarrow V`, which contracts
+$`o' \otimes o` and then pairs $`\lambda' \otimes \lambda`. -/
 @[simp]
 theorem capPairing_evaluation :
     (capPairing o o' P).evaluation =
       (β_ (o ⊗ l) (l' ⊗ o')).hom ≫ 𝟙 _ ⊗≫ l' ◁ (ε_ o o' ▷ l) ⊗≫ P.evaluation := by
   rw [capPairing, TwistedPairing.swap_evaluation, TwistedPairing.tensor_evaluation]
 
-/-- The sewing coevaluation `V ⟶ C⁻ ⊗ C⁺` of the cap pairing is the coevaluation of the
-negative-first evaluation, which expands `V` into `λ ⊗ λ'` inside `o ⊗ o'`, followed by the
-interchange of `C⁺` and `C⁻`. -/
+/-- The sewing coevaluation $`V \longrightarrow C^- \otimes C^+` of the cap pairing is the
+coevaluation of the negative-first evaluation, which expands {lean}`V` into
+$`\lambda \otimes \lambda'` inside $`o \otimes o'`, followed by the interchange of $`C^+` and
+$`C^-`. -/
 @[simp]
 theorem capPairing_coevaluation :
     (capPairing o o' P).coevaluation =
@@ -134,9 +149,11 @@ theorem capPairing_coevaluation :
   rw [capPairing, TwistedPairing.swap_coevaluation, TwistedPairing.tensor_coevaluation,
     ← SymmetricCategory.braiding_swap_eq_inv_braiding (l' ⊗ o') (o ⊗ l)]
 
-/-- **Changing the dual.** If the dual `o''` of `o` is identified with `o'` by `i : o'' ≅ o'`, with
-the exact pairing `CategoryTheory.exactPairingCongrRight i`, then the cap pairing of
-`C⁻ = λ' ⊗ o''` is that of `λ' ⊗ o'` after `i` on the dual factor. -/
+/-- *Changing the dual.* If the dual {lean}`o''` of {lean}`o` is identified with {lean}`o'` by
+$`i : o'' \cong o'`, with the exact pairing
+{lean}`(CategoryTheory.exactPairingCongrRight i : ExactPairing o o'')`, then the cap pairing of
+$`C^- = \lambda' \otimes o''` is that of $`\lambda' \otimes o'` after {lean}`i` on the dual factor.
+-/
 theorem capPairing_evaluation_exactPairingCongrRight {o'' : C} (i : o'' ≅ o') :
     (@capPairing C _ _ _ o o'' (exactPairingCongrRight i) _ _ _ P).evaluation =
       (o ⊗ l) ◁ (l' ◁ i.hom) ≫ (capPairing o o' P).evaluation := by
@@ -145,9 +162,11 @@ theorem capPairing_evaluation_exactPairingCongrRight {o'' : C} (i : o'' ≅ o') 
   congr 1
   monoidal
 
-/-- **Changing the dual.** If the dual `o''` of `o` is identified with `o'` by `i : o'' ≅ o'`, with
-the exact pairing `CategoryTheory.exactPairingCongrRight i`, then the sewing coevaluation into
-`C⁻ = λ' ⊗ o''` is that into `λ' ⊗ o'` followed by `i⁻¹` on the dual factor. -/
+/-- *Changing the dual.* If the dual {lean}`o''` of {lean}`o` is identified with {lean}`o'` by
+$`i : o'' \cong o'`, with the exact pairing
+{lean}`(CategoryTheory.exactPairingCongrRight i : ExactPairing o o'')`, then the sewing coevaluation
+into $`C^- = \lambda' \otimes o''` is that into $`\lambda' \otimes o'` followed by $`i^{-1}` on the
+dual factor. -/
 theorem capPairing_coevaluation_exactPairingCongrRight {o'' : C} (i : o'' ≅ o') :
     (@capPairing C _ _ _ o o'' (exactPairingCongrRight i) _ _ _ P).coevaluation =
       (capPairing o o' P).coevaluation ≫ (l' ◁ i.inv) ▷ (o ⊗ l) := by
@@ -169,11 +188,13 @@ theorem capPairing_coevaluation_exactPairingCongrRight {o'' : C} (i : o'' ≅ o'
         rw [braiding_naturality_right]
         monoidal
 
-/-- **The cap pairing followed by a contraction of `V`.** For an exact pairing of `o` and `o'`, a
-pairing `P` of `λ` and `λ'` twisted by `V`, and a morphism `κ : V ⊗ W ⟶ 𝟙`, the cap pairing
-`C⁺ ⊗ C⁻ ⟶ V` on `C⁺ ⊗ (C⁻ ⊗ W)` followed by `κ` moves `o'` past `W`, contracts
-`λ ⊗ (λ' ⊗ W)` by interchanging `λ` and `λ'`, evaluating `P` and applying `κ`, and then takes the
-right evaluation `o ⊗ o' ⟶ 𝟙` of `o`. -/
+/-- *The cap pairing followed by a contraction of {lean}`V`.* For an exact pairing of {lean}`o` and
+{lean}`o'`, a pairing {lean}`P` of $`\lambda` and $`\lambda'` twisted by {lean}`V`, and a morphism
+$`\kappa : V \otimes W \longrightarrow 𝟙`, the cap pairing $`C^+ \otimes C^- \longrightarrow V` on
+$`C^+ \otimes (C^- \otimes W)` followed by {lean}`κ` moves {lean}`o'` past {lean}`W`, contracts
+$`\lambda \otimes (\lambda' \otimes W)` by interchanging $`\lambda` and $`\lambda'`, evaluating
+{lean}`P` and applying {lean}`κ`, and then takes the right evaluation
+$`o \otimes o' \longrightarrow 𝟙` of {lean}`o`. -/
 theorem associator_inv_comp_capPairing_evaluation_whiskerRight_comp {W : C}
     (κ : V ⊗ W ⟶ 𝟙_ C) :
     (α_ (o ⊗ l) (l' ⊗ o') W).inv ≫ (capPairing o o' P).evaluation ▷ W ≫ κ =
@@ -233,16 +254,16 @@ section Complexes
 variable {R : Type v} [CommRing R] (O O' : CochainComplex (ModuleCat.{v} R) ℤ)
   [ExactPairing O O'] {L L' V : CochainComplex (ModuleCat.{v} R) ℤ} (P : TwistedPairing L L' V)
 
-/-- On the cap lines, in cochain degrees `p = -(n + μ)` and `q = μ - n`, the Koszul sign
-`(-1)^(p q)` is `(-1)^(μ + n)`. -/
+/-- On the cap lines, in cochain degrees $`p = -(n + \mu)` and $`q = \mu - n`, the Koszul sign
+$`(-1)^{p q}` is $`(-1)^{\mu + n}`. -/
 private theorem negOnePow_mul_eq_negOnePow_add (μ n p q : ℤ) (hp : p = -(n + μ))
     (hq : q = μ - n) : (p * q).negOnePow = (μ + n).negOnePow := by
   have hpq : p * q = n * n - μ * μ := by subst hp hq; ring
   rw [hpq, Int.negOnePow_mul_self_sub_mul_self, add_comm]
 
-/-- **The Koszul sign of the cap pairing.** For cochain complexes of modules, on the summand
-`C⁺_p ⊗ C⁻_q` of degree `j = p + q`, the cap pairing is `(-1)^(p q)` times the unsigned flip into
-`C⁻_q ⊗ C⁺_p` followed by the negative-first evaluation. -/
+/-- *The Koszul sign of the cap pairing.* For cochain complexes of modules, on the summand
+$`C^+_p \otimes C^-_q` of degree $`j = p + q`, the cap pairing is $`(-1)^{p q}` times the unsigned
+flip into $`C^-_q \otimes C^+_p` followed by the negative-first evaluation. -/
 @[reassoc]
 theorem ιTensorObj_capPairing_evaluation_f (p q j : ℤ) (h : p + q = j) :
     HomologicalComplex.ιTensorObj (O ⊗ L) (L' ⊗ O') p q j h ≫
@@ -252,9 +273,9 @@ theorem ιTensorObj_capPairing_evaluation_f (p q j : ℤ) (h : p + q = j) :
           (P.tensor O O').evaluation.f j) :=
   TwistedPairing.ιTensorObj_swap_evaluation_f _ p q j h
 
-/-- **The coefficient `(-1)^(μ + n)` of the cap pairing.** On the cap lines of homological degrees
-`n + μ` and `n - μ`, which sit in cochain degrees `-(n + μ)` and `μ - n`, the cap pairing is
-`(-1)^(μ + n)` times the unsigned flip followed by the negative-first evaluation. -/
+/-- *The coefficient $`(-1)^{\mu + n}` of the cap pairing.* On the cap lines of homological degrees
+$`n + \mu` and $`n - \mu`, which sit in cochain degrees $`-(n + \mu)` and $`\mu - n`, the cap
+pairing is $`(-1)^{\mu + n}` times the unsigned flip followed by the negative-first evaluation. -/
 @[reassoc]
 theorem ιTensorObj_capPairing_evaluation_f_of_eq (μ n p q j : ℤ) (hp : p = -(n + μ))
     (hq : q = μ - n) (h : p + q = j) :
@@ -265,10 +286,10 @@ theorem ιTensorObj_capPairing_evaluation_f_of_eq (μ n p q j : ℤ) (hp : p = -
           (P.tensor O O').evaluation.f j) := by
   rw [ιTensorObj_capPairing_evaluation_f, negOnePow_mul_eq_negOnePow_add μ n p q hp hq]
 
-/-- **The Koszul sign of the sewing coevaluation.** For cochain complexes of modules, if the
-coevaluation of the negative-first evaluation in degree `j` is `g` followed by the inclusion of the
-summand `C⁺_p ⊗ C⁻_q`, then the sewing coevaluation in degree `j` is `(-1)^(p q)` times `g`
-followed by the unsigned flip into `C⁻_q ⊗ C⁺_p`. -/
+/-- *The Koszul sign of the sewing coevaluation.* For cochain complexes of modules, if the
+coevaluation of the negative-first evaluation in degree {lean}`j` is {lean}`g` followed by the
+inclusion of the summand $`C^+_p \otimes C^-_q`, then the sewing coevaluation in degree {lean}`j` is
+$`(-1)^{p q}` times {lean}`g` followed by the unsigned flip into $`C^-_q \otimes C^+_p`. -/
 theorem capPairing_coevaluation_f (p q j : ℤ) (h : p + q = j)
     (g : V.X j ⟶ (O ⊗ L).X p ⊗ (L' ⊗ O').X q)
     (hg : (P.tensor O O').coevaluation.f j =
@@ -278,9 +299,9 @@ theorem capPairing_coevaluation_f (p q j : ℤ) (h : p + q = j)
         HomologicalComplex.ιTensorObj (L' ⊗ O') (O ⊗ L) q p j (by omega)) :=
   TwistedPairing.swap_coevaluation_f_of_coevaluation_f_eq _ p q j h g hg
 
-/-- **The coefficient `(-1)^(μ + n)` of the sewing coevaluation.** If the coevaluation of the
-negative-first evaluation lands in the cap lines, in cochain degrees `-(n + μ)` and `μ - n`, then
-the sewing coevaluation is `(-1)^(μ + n)` times it followed by the unsigned flip. -/
+/-- *The coefficient $`(-1)^{\mu + n}` of the sewing coevaluation.* If the coevaluation of the
+negative-first evaluation lands in the cap lines, in cochain degrees $`-(n + \mu)` and $`\mu - n`,
+then the sewing coevaluation is $`(-1)^{\mu + n}` times it followed by the unsigned flip. -/
 theorem capPairing_coevaluation_f_of_eq (μ n p q j : ℤ) (hp : p = -(n + μ)) (hq : q = μ - n)
     (h : p + q = j) (g : V.X j ⟶ (O ⊗ L).X p ⊗ (L' ⊗ O').X q)
     (hg : (P.tensor O O').coevaluation.f j =

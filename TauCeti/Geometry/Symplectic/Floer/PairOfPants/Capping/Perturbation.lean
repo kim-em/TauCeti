@@ -11,106 +11,111 @@ import TauCeti.Analysis.Complex.ThricePuncturedSphere.Exchange
 import TauCeti.Geometry.Manifold.ContMDiff.Pi
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbation data for capping with PSS planes
 
-The Piunikhin–Salamon–Schwarz map from Morse to Floer theory counts *negative planes*: maps from
-the plane `ℂ` with a Morse incidence at the pole `0` and a negative (output) cylindrical end at
-`∞`, solving the perturbed Cauchy–Riemann equation for a perturbation one-form that vanishes on a
-disc about the pole and equals `H(t) dt` far out on the end. Its value on the fundamental cycle is
-the unit of the pair-of-pants product, and the unit property is proved with *capping families*: a
-negative plane is glued into an input `q ∈ {0, 1}` of the pair of pants along a neck of length
-`L`, and the result is a cylinder with the remaining input and the output as its two ends.
+The Piunikhin–Salamon–Schwarz map from Morse to Floer theory counts _negative planes_: maps from the
+plane $`\mathbb{C}` with a Morse incidence at the pole $`0` and a negative (output) cylindrical end
+at $`\infty`, solving the perturbed Cauchy–Riemann equation for a perturbation one-form that
+vanishes on a disc about the pole and equals $`H(t)\,dt` far out on the end. Its value on the
+fundamental cycle is the unit of the pair-of-pants product, and the unit property is proved with
+_capping families_: a negative plane is glued into an input $`q \in \{0, 1\}` of the pair of pants along
+a neck of length $`L`, and the result is a cylinder with the remaining input and the output as its
+two ends.
 
-This file constructs the perturbation data of these domains. The negative plane uses the
-cylindrical end at `∞` of the thrice-punctured sphere `ℂ ∖ {0, 1}`, with end lift
-`z ↦ 2 exp (-2πz)` on the half-plane `Re z < 0`, so that the plumbing maps
-`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` glue it into the input ends of the pair of
-pants. Its perturbation is `TauCeti.Floer.negativePlanePerturbation H`, which is
-`β(-s - 1) H(t) dt` in the end coordinates `(s, t)` and vanishes off the part `-s > 1` of the end.
-It is the pair-of-pants perturbation whose two input Hamiltonians are zero
-(`TauCeti.Floer.pairOfPantsPerturbation_single_inf`).
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping` uses this identification to transfer the
-curvature estimates and the energy identity of the pair of pants to the plane.
+This file constructs the perturbation data of these domains. The negative plane uses the cylindrical
+end at $`\infty` of the thrice-punctured sphere $`\mathbb{C} \setminus \{0, 1\}`, with end lift $`z \mapsto 2 \exp(-2\pi z)` on
+the half-plane $`\operatorname{Re} z < 0`, so that the plumbing maps
+{name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` glue it into the input ends of the pair
+of pants. Its perturbation is {forward_lean}`TauCeti.Floer.negativePlanePerturbation H`, which is
+$`\beta(-s - 1) H(t) dt` in the end coordinates $`(s, t)` and vanishes off the part $`-s > 1` of the
+end. It is the pair-of-pants perturbation whose two input Hamiltonians are zero
+({forward}`TauCeti.Floer.pairOfPantsPerturbation_single_inf`).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Capping` uses this identification to
+transfer the curvature estimates and the energy identity of the pair of pants to the plane.
 
-The capping family at the input `q` is the plumbed perturbation
+The capping family at the input $`q` is the plumbed perturbation
 `TauCeti.Floer.plumbedPerturbation (Pi.single inf (Hb q)) Hb q L`, which inserts the negative plane
-with Hamiltonian `Hb q` into the end `q` of the pair of pants with Hamiltonians `Hb`. Since the
+with Hamiltonian $`\mathit{Hb}(q)` into the end $`q` of the pair of pants with Hamiltonians $`\mathit{Hb}`. Since the
 plane datum vanishes on its pole disc, the capped datum vanishes on the image of that disc, the
-disc of radius `exp (-2π(L - 1)) / 2` about the capped puncture `c_q`. It is therefore smooth
-across `c_q` and across the image of the point `1` of the plane, on the cylinder `ℂ ∖ {c_q'}`,
-where `q'` is the other input.
+disc of radius $`\exp (-2\pi(L - 1)) / 2` about the capped puncture $`c_q`. It is therefore smooth
+across $`c_q` and across the image of the point $`1` of the plane, on the cylinder $`\mathbb{C} \setminus \{c_{q'}\}`,
+where $`q'` is the other input.
 
-Dually, the Floer-to-Morse direction of the PSS comparison counts *positive planes*, with a
-positive (input) cylindrical end and a Morse incidence at the pole. The positive plane here uses
-the input end at `0` of the thrice-punctured sphere, with end lift `z ↦ exp (-2πz) / 2` on
-`Re z > 0`, and its pole is `∞`. Its perturbation `TauCeti.Floer.positivePlanePerturbation H` is
-`β(s - 1) H(t) dt` in the end coordinates and vanishes off the disc `‖w‖ < exp (-2π) / 2`, so it
-extends by zero across the pole. It is the pair-of-pants perturbation whose only nonzero
-Hamiltonian is the input Hamiltonian at `0` (`TauCeti.Floer.pairOfPantsPerturbation_single_zero`).
-Gluing a positive plane to the output of the pair of pants is the plumbed perturbation
-`TauCeti.Floer.plumbedPerturbation Ha (Pi.single zero (Ha inf)) zero L`, which inserts the pair
-of pants with Hamiltonians `Ha` into the input end of the positive plane with Hamiltonian `Ha ∞`.
-The result is a datum on the sphere with the two input punctures `0` and `ψ(1)` of the pair of
-pants, which vanishes on a neighbourhood of the pole `∞`. This is the output piece of the comparison
-between the pair-of-pants product and the quantum product, in which both inputs are capped by
-negative planes and the output by a positive plane.
+Dually, the Floer-to-Morse direction of the PSS comparison counts _positive planes_, with a positive
+(input) cylindrical end and a Morse incidence at the pole. The positive plane here uses the input
+end at $`0` of the thrice-punctured sphere, with end lift $`z \mapsto \exp(-2\pi z) / 2` on
+$`\operatorname{Re} z > 0`, and its pole is $`\infty`. Its perturbation
+{forward_lean}`TauCeti.Floer.positivePlanePerturbation H` is $`\beta(s - 1) H(t) dt` in the end
+coordinates and vanishes off the disc $`\|w\| < \exp (-2\pi) / 2`, so it extends by zero across the
+pole. It is the pair-of-pants perturbation whose only nonzero Hamiltonian is the input Hamiltonian
+at $`0` ({forward}`TauCeti.Floer.pairOfPantsPerturbation_single_zero`). Gluing a positive plane to
+the output of the pair of pants is the plumbed perturbation
+`TauCeti.Floer.plumbedPerturbation Ha (Pi.single zero (Ha inf)) zero L`, which inserts the pair of
+pants with Hamiltonians $`\mathit{Ha}` into the input end of the positive plane with Hamiltonian $`\mathit{Ha}(\infty)`. The
+result is a datum on the sphere with the two input punctures $`0` and $`\psi(1)` of the pair of
+pants, which vanishes on a neighbourhood of the pole $`\infty`. This is the output piece of the
+comparison between the pair-of-pants product and the quantum product, in which both inputs are
+capped by negative planes and the output by a positive plane.
 
 ## Main definitions
 
-* `TauCeti.Floer.negativePlanePerturbation H`: the perturbation of the negative plane with
-  output Hamiltonian `H`.
-* `TauCeti.Floer.positivePlanePerturbation H`: the perturbation of the positive plane with
-  input Hamiltonian `H`.
+* {forward_lean}`TauCeti.Floer.negativePlanePerturbation H`: the perturbation of the negative plane
+  with output Hamiltonian $`H`.
+* {forward_lean}`TauCeti.Floer.positivePlanePerturbation H`: the perturbation of the positive plane
+  with input Hamiltonian $`H`.
 
 ## Main results
 
-* `TauCeti.Floer.pairOfPantsPerturbation_eq_update_inf_add_negativePlanePerturbation`: the
+* {forward}`TauCeti.Floer.pairOfPantsPerturbation_eq_update_inf_add_negativePlanePerturbation`: the
   pair-of-pants datum is its input part plus the plane datum of its output Hamiltonian.
-* `TauCeti.Floer.negativePlanePerturbation_neg`: the half turn `w ↦ -w` pulls the plane datum of
-  the half-period rotation of `H` back to the plane datum of `H`.
-* `TauCeti.Floer.negativePlanePerturbation_eq_zero_of_norm_le`: the plane datum vanishes on the
-  pole disc `‖w‖ ≤ 2 exp (2π)`.
-* `TauCeti.Floer.negativePlanePerturbation_cylindricalEndLift`: far out on the end it is
-  `H(t) dt`.
-* `TauCeti.Floer.contMDiff_negativePlanePerturbation`: for a period-one Hamiltonian of class
-  `C^n`, the plane datum is of class `C^n` on all of `ℂ × M`, including the pole;
-  `TauCeti.Floer.contMDiff_negativePlanePerturbation_apply` is the same for its components in real
-  coordinates.
-* `TauCeti.Floer.plumbedPerturbation_single_inf_eq_zero`: the capped datum vanishes on the disc of
-  radius `exp (-2π(L - 1)) / 2` about the capped puncture.
-* `TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`: beyond the height `L` of
-  each end of `ℂ ∖ {0, 1}`, the capped datum is cylindrical, with the Hamiltonian of the capped end
-  set to `0`.
-* `TauCeti.Floer.perturbationPullback_realChart_plumbedPerturbation_single_inf`: read in the
-  inserted plane through the plumbing chart, the capped datum is the negative plane datum, outside
-  the circle `s_∞ = -L/2` of the end of the plane and including its pole.
-* `TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_inf_family`: for `L > 4` the capped datum
-  is of class `C^n` on the cylinder obtained by capping, jointly with the neck length;
-  `TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_inf` is the statement at a fixed length,
-  and `TauCeti.Floer.mdifferentiableAt_plumbedPerturbation_single_inf` its consequence that the
-  datum is differentiable in the target point.
-* `TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation_single_inf_family`,
-  `TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation_single_inf`: the same for a vector space
-  target, in real coordinates on the domain.
-* `TauCeti.Floer.positivePlanePerturbation_eq_zero_of_le_norm`: the positive plane datum vanishes
-  off the disc `‖w‖ < exp (-2π) / 2`, in particular near its pole `∞`.
-* `TauCeti.Floer.positivePlanePerturbation_cylindricalEndLift`: far out on the end it is
-  `H(t) dt`.
-* `TauCeti.Floer.contMDiffAt_positivePlanePerturbation`: for a period-one Hamiltonian of class
-  `C^n`, the positive plane datum is of class `C^n` on `(ℂ ∖ {0}) × M`.
-* `TauCeti.Floer.plumbedPerturbation_single_zero_eq_zero`: the output-capped datum vanishes off the
-  disc `‖w‖ < exp (-2π) / 2`.
-* `TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_zero`: for `L > 4` the output-capped datum
-  is of class `C^n` off the two input punctures.
+* {forward}`TauCeti.Floer.negativePlanePerturbation_neg`: the half turn $`w \mapsto -w` pulls the
+  plane datum of the half-period rotation of $`H` back to the plane datum of $`H`.
+* {forward}`TauCeti.Floer.negativePlanePerturbation_eq_zero_of_norm_le`: the plane datum vanishes on
+  the pole disc $`\|w\| \le 2 \exp (2\pi)`.
+* {forward}`TauCeti.Floer.negativePlanePerturbation_cylindricalEndLift`: far out on the end it is
+  $`H(t)\,dt`.
+* {forward}`TauCeti.Floer.contMDiff_negativePlanePerturbation`: for a period-one Hamiltonian of
+  class $`C^n`, the plane datum is of class $`C^n` on all of $`\mathbb{C} \times M`, including the
+  pole; {forward}`TauCeti.Floer.contMDiff_negativePlanePerturbation_apply` is the same for its
+  components in real coordinates.
+* {forward}`TauCeti.Floer.plumbedPerturbation_single_inf_eq_zero`: the capped datum vanishes on the
+  disc of radius $`\exp (-2\pi(L - 1)) / 2` about the capped puncture.
+* {forward}`TauCeti.Floer.plumbedPerturbation_single_inf_eq_smul_endAngularForm`: beyond the height
+  $`L` of each end of $`\mathbb{C} \setminus \{0, 1\}`, the capped datum is cylindrical, with the Hamiltonian of the
+  capped end set to $`0`.
+* {forward}`TauCeti.Floer.perturbationPullback_realChart_plumbedPerturbation_single_inf`: read in
+  the inserted plane through the plumbing chart, the capped datum is the negative plane datum,
+  outside the circle $`s_{\infty} = -L/2` of the end of the plane and including its pole.
+* {forward}`TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_inf_family`: for $`L > 4` the
+  capped datum is of class $`C^n` on the cylinder obtained by capping, jointly with the neck length;
+  {forward}`TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_inf` is the statement at a fixed
+  length, and {forward}`TauCeti.Floer.mdifferentiableAt_plumbedPerturbation_single_inf` its
+  consequence that the datum is differentiable in the target point.
+* {forward}`TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation_single_inf_family`,
+  {forward}`TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation_single_inf`: the same for a vector
+  space target, in real coordinates on the domain.
+* {forward}`TauCeti.Floer.positivePlanePerturbation_eq_zero_of_le_norm`: the positive plane datum
+  vanishes off the disc $`\|w\| < \exp (-2\pi) / 2`, in particular near its pole $`\infty`.
+* {forward}`TauCeti.Floer.positivePlanePerturbation_cylindricalEndLift`: far out on the end it is
+  $`H(t)\,dt`.
+* {forward}`TauCeti.Floer.contMDiffAt_positivePlanePerturbation`: for a period-one Hamiltonian of
+  class $`C^n`, the positive plane datum is of class $`C^n` on $`(\mathbb{C} \setminus \{0\}) \times M`.
+* {forward}`TauCeti.Floer.plumbedPerturbation_single_zero_eq_zero`: the output-capped datum vanishes
+  off the disc $`\|w\| < \exp (-2\pi) / 2`.
+* {forward}`TauCeti.Floer.contMDiffAt_plumbedPerturbation_single_zero`: for $`L > 4` the
+  output-capped datum is of class $`C^n` off the two input punctures.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   perturbed planes of the PSS maps and the unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on capping inputs of the pair of pants and gluing perturbation data.
 -/
 
@@ -124,11 +129,12 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {H : ℝ → M → ℝ}
 
-/-- The Hamiltonian perturbation one-form on the negative PSS plane with output Hamiltonian `H`.
-At `w ∈ ℂ` and `x ∈ M` it is the covector `β(-s(w) - 1) H(t(w), x) dt`, where `(s, t)` are the
-coordinates of the end at `∞` of the thrice-punctured sphere, with end lift `z ↦ 2 exp (-2πz)`
-on `Re z < 0`, and `β = smoothTransition` is the smooth transition from `0` on `(-∞, 0]` to `1` on
-`[1, ∞)`. -/
+/-- The Hamiltonian perturbation one-form on the negative PSS plane with output Hamiltonian
+{lean}`H`. At $`w \in \mathbb{C}` and $`x \in M` it is the covector
+$`\beta(-s(w) - 1) H(t(w), x) dt`, where $`(s, t)` are the coordinates of the end at $`\infty` of
+the thrice-punctured sphere, with end lift $`z \mapsto 2 \exp(-2\pi z)` on $`\operatorname{Re} z < 0`, and
+{forward_lean}`β = smoothTransition` is the smooth transition from $`0` on $`(-\infty, 0]` to $`1`
+on $`[1, \infty)`. -/
 def negativePlanePerturbation (H : ℝ → M → ℝ) (w : ℂ) (x : M) : ℂ →L[ℝ] ℝ :=
   (smoothTransition (-(inf.endCoord w).re - 1) * H (inf.endCoord w).im x) • inf.endAngularForm w
 
@@ -145,9 +151,9 @@ theorem negativePlanePerturbation_zero (w : ℂ) (x : M) :
   ext v
   simp [negativePlanePerturbation_def]
 
-/-- **The plane is a pair of pants with zero inputs.** The pair-of-pants perturbation whose input
-Hamiltonians vanish and whose output Hamiltonian is `H` is the negative plane perturbation of
-`H`. -/
+/-- *The plane is a pair of pants with zero inputs.* The pair-of-pants perturbation whose input
+Hamiltonians vanish and whose output Hamiltonian is {lean}`H` is the negative plane perturbation of
+{lean}`H`. -/
 @[simp]
 theorem pairOfPantsPerturbation_single_inf (H : ℝ → M → ℝ) :
     pairOfPantsPerturbation (Pi.single inf H) = negativePlanePerturbation H := by
@@ -156,19 +162,19 @@ theorem pairOfPantsPerturbation_single_inf (H : ℝ → M → ℝ) :
     simp [Pi.single_eq_of_ne hq]]
   simp [negativePlanePerturbation_def]
 
-/-- **The pair-of-pants datum splits into its input part and a plane datum.** The pair-of-pants
-datum of `H` is the datum of its input Hamiltonians, with the output Hamiltonian replaced by zero,
-plus the negative plane datum of the output Hamiltonian `H_∞`. -/
+/-- *The pair-of-pants datum splits into its input part and a plane datum.* The pair-of-pants datum
+of {lean}`H` is the datum of its input Hamiltonians, with the output Hamiltonian replaced by zero,
+plus the negative plane datum of the output Hamiltonian $`H_{\infty}`. -/
 theorem pairOfPantsPerturbation_eq_update_inf_add_negativePlanePerturbation
     (H : Puncture → ℝ → M → ℝ) (w : ℂ) (x : M) :
     pairOfPantsPerturbation H w x =
       pairOfPantsPerturbation (update H inf 0) w x + negativePlanePerturbation (H inf) w x := by
   simp [pairOfPantsPerturbation_def, negativePlanePerturbation_def, Puncture.sum_univ]
 
-/-- **The half turn of the negative plane.** The half turn `ρ(w) = -w` rotates the end at `∞` by
-half a period, so it pulls the negative plane datum of the rotated Hamiltonian
-`t ↦ H(t + 1/2)` back to the negative plane datum of `H`: since `dρ = -1`, this is the identity
-`K_{H(· + 1/2)}(-w) = -K_H(w)`. -/
+/-- *The half turn of the negative plane.* The half turn $`\rho(w) = -w` rotates the end at
+$`\infty` by half a period, so it pulls the negative plane datum of the rotated Hamiltonian
+$`t \mapsto H(t + 1/2)` back to the negative plane datum of {lean}`H`: since $`d\rho = -1`, this is the
+identity $`K_{H(\cdot + 1/2)}(-w) = -K_H(w)`. -/
 theorem negativePlanePerturbation_neg (hH : Periodic H 1) (w : ℂ) (x : M) :
     negativePlanePerturbation (fun t => H (t + 1 / 2)) (-w) x =
       -negativePlanePerturbation H w x := by
@@ -179,14 +185,14 @@ theorem negativePlanePerturbation_neg (hH : Periodic H 1) (w : ℂ) (x : M) :
   · simp only [negativePlanePerturbation_def, re_endCoord_inf_neg, endAngularForm_inf_neg,
       apply_im_endCoord_inf_neg_add_half hH hw, smul_neg]
 
-/-- **The pole disc.** The negative plane perturbation vanishes on the disc `‖w‖ ≤ 2 exp (2π)`
-about the pole, where the signed longitudinal coordinate `-s` of the end is at most `1`. -/
+/-- *The pole disc.* The negative plane perturbation vanishes on the disc $`\|w\| \le 2 \exp (2\pi)`
+about the pole, where the signed longitudinal coordinate $`-s` of the end is at most $`1`. -/
 theorem negativePlanePerturbation_eq_zero_of_norm_le {w : ℂ} (hw : ‖w‖ ≤ 2 * Real.exp (2 * π))
     (x : M) : negativePlanePerturbation H w x = 0 := by
   rw [negativePlanePerturbation_def, smoothTransition_neg_endCoord_inf_eq_zero_of_norm_le hw,
     zero_mul, zero_smul]
 
-/-- Near a point of the open pole disc `‖w‖ < 2 exp (2π)`, the negative plane perturbation
+/-- Near a point of the open pole disc $`\|w\| < 2 \exp (2\pi)`, the negative plane perturbation
 vanishes. -/
 theorem eventually_negativePlanePerturbation_eq_zero {w : ℂ}
     (hw : ‖w‖ < 2 * Real.exp (2 * π)) :
@@ -194,9 +200,11 @@ theorem eventually_negativePlanePerturbation_eq_zero {w : ℂ}
   filter_upwards [continuous_norm.continuousAt.eventually (gt_mem_nhds hw)] with w' hw'
   exact funext (negativePlanePerturbation_eq_zero_of_norm_le hw'.le)
 
-/-- **The perturbation on the end.** The pullback of the negative plane perturbation along the end
-lift `φ` is the continuation datum `β(-s - 1) H(t) dt`: it sends a tangent vector `v` of the
-cylinder to `Im v · β(-Re z - 1) H(Im z)`. On the half-plane `Re z ≥ 0` both sides vanish. -/
+/-- *The perturbation on the end.* The pullback of the negative plane perturbation along the end
+lift $`\varphi` is the continuation datum $`\beta(-s - 1) H(t) dt`: it sends a tangent vector
+{lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot \beta(-\operatorname{Re} z - 1) H(\operatorname{Im} z)`. On the
+half-plane $`\operatorname{Re} z \ge 0` both sides vanish. -/
 theorem negativePlanePerturbation_cylindricalEndLift_apply (hH : Periodic H 1) (z : ℂ) (x : M)
     (v : ℂ) :
     negativePlanePerturbation H (inf.cylindricalEndLift z) x (deriv inf.cylindricalEndLift z * v) =
@@ -215,9 +223,10 @@ theorem negativePlanePerturbation_cylindricalEndLift_apply (hH : Periodic H 1) (
     rw [negativePlanePerturbation_eq_zero_of_norm_le hw, smoothTransition.zero_of_nonpos
       (by linarith), zero_mul, mul_zero, zero_apply]
 
-/-- **The perturbation is `H(t) dt` far out on the end.** On the half-plane `Re z ≤ -2`, the
-pullback of the negative plane perturbation along the end lift sends a tangent vector `v` of the
-cylinder to `Im v · H(Im z)`. -/
+/-- *The perturbation is $`H(t)\,dt` far out on the end.* On the half-plane
+$`\operatorname{Re} z \le -2`, the pullback of the negative plane perturbation along the end lift
+sends a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot H(\operatorname{Im} z)`. -/
 theorem negativePlanePerturbation_cylindricalEndLift (hH : Periodic H 1) {z : ℂ}
     (hz : z.re ≤ -2) (x : M) (v : ℂ) :
     negativePlanePerturbation H (inf.cylindricalEndLift z) x (deriv inf.cylindricalEndLift z * v) =
@@ -227,12 +236,13 @@ theorem negativePlanePerturbation_cylindricalEndLift (hH : Periodic H 1) {z : �
 
 /-! ### The positive plane -/
 
-/-- The Hamiltonian perturbation one-form on the positive PSS plane with input Hamiltonian `H`.
-At `w ∈ ℂ` and `x ∈ M` it is the covector `β(s(w) - 1) H(t(w), x) dt`, where `(s, t)` are the
-coordinates of the input end at `0` of the thrice-punctured sphere, with end lift
-`z ↦ exp (-2πz) / 2` on `Re z > 0`, and `β = smoothTransition` is the smooth transition from `0`
-on `(-∞, 0]` to `1` on `[1, ∞)`. It vanishes off the disc `‖w‖ < exp (-2π) / 2`, so it extends by
-zero across `∞`, the pole of the plane. -/
+/-- The Hamiltonian perturbation one-form on the positive PSS plane with input Hamiltonian
+{lean}`H`. At $`w \in \mathbb{C}` and $`x \in M` it is the covector
+$`\beta(s(w) - 1) H(t(w), x) dt`, where $`(s, t)` are the coordinates of the input end at $`0` of
+the thrice-punctured sphere, with end lift $`z \mapsto \exp(-2\pi z) / 2` on $`\operatorname{Re} z > 0`, and
+{forward_lean}`β = smoothTransition` is the smooth transition from $`0` on $`(-\infty, 0]` to $`1`
+on $`[1, \infty)`. It vanishes off the disc $`\|w\| < \exp (-2\pi) / 2`, so it extends by zero
+across $`\infty`, the pole of the plane. -/
 def positivePlanePerturbation (H : ℝ → M → ℝ) (w : ℂ) (x : M) : ℂ →L[ℝ] ℝ :=
   (smoothTransition ((zero.endCoord w).re - 1) * H (zero.endCoord w).im x) • zero.endAngularForm w
 
@@ -242,9 +252,9 @@ theorem positivePlanePerturbation_def (H : ℝ → M → ℝ) (w : ℂ) (x : M) 
         zero.endAngularForm w :=
   (rfl)
 
-/-- **The positive plane is a pair of pants with one input.** The pair-of-pants perturbation
-whose input Hamiltonian at `0` is `H` and whose other two Hamiltonians vanish is the positive plane
-perturbation of `H`. -/
+/-- *The positive plane is a pair of pants with one input.* The pair-of-pants perturbation whose
+input Hamiltonian at $`0` is {lean}`H` and whose other two Hamiltonians vanish is the positive plane
+perturbation of {lean}`H`. -/
 @[simp]
 theorem pairOfPantsPerturbation_single_zero (H : ℝ → M → ℝ) :
     pairOfPantsPerturbation (Pi.single zero H) = positivePlanePerturbation H := by
@@ -253,36 +263,38 @@ theorem pairOfPantsPerturbation_single_zero (H : ℝ → M → ℝ) :
     simp [Pi.single_eq_of_ne hq]]
   simp [positivePlanePerturbation_def]
 
-/-- The radius `exp (-2π) / 2` of the support disc of the positive plane datum is less than `1`. -/
+/-- The radius $`\exp (-2\pi) / 2` of the support disc of the positive plane datum is less than
+$`1`. -/
 private theorem exp_neg_two_mul_pi_div_two_lt_one : Real.exp (-(2 * π)) / 2 < 1 := by
   rw [div_lt_one two_pos]
   exact (Real.exp_lt_one_iff.2 (by linarith [Real.pi_pos])).trans one_lt_two
 
-/-- **The pole disc.** The positive plane perturbation vanishes off the disc `‖w‖ < exp (-2π) / 2`,
-where the longitudinal coordinate `s` of the end at `0` is at most `1`. In particular it vanishes
-on a neighbourhood of `∞`, the pole of the plane. -/
+/-- *The pole disc.* The positive plane perturbation vanishes off the disc
+$`\|w\| < \exp (-2\pi) / 2`, where the longitudinal coordinate $`s` of the end at $`0` is at most
+$`1`. In particular it vanishes on a neighbourhood of $`\infty`, the pole of the plane. -/
 theorem positivePlanePerturbation_eq_zero_of_le_norm {w : ℂ}
     (hw : Real.exp (-(2 * π)) / 2 ≤ ‖w‖) (x : M) : positivePlanePerturbation H w x = 0 := by
   rw [positivePlanePerturbation_def, smoothTransition_endCoord_zero_eq_zero_of_le_norm hw, zero_mul,
     zero_smul]
 
-/-- Near a point outside the closed disc `‖w‖ ≤ exp (-2π) / 2`, the positive plane perturbation
-vanishes. -/
+/-- Near a point outside the closed disc $`\|w\| \le \exp (-2\pi) / 2`, the positive plane
+perturbation vanishes. -/
 theorem eventually_positivePlanePerturbation_eq_zero {w : ℂ}
     (hw : Real.exp (-(2 * π)) / 2 < ‖w‖) :
     ∀ᶠ w' in 𝓝 w, positivePlanePerturbation H w' = fun _ ↦ 0 := by
   filter_upwards [continuous_norm.continuousAt.eventually (lt_mem_nhds hw)] with w' hw'
   exact funext (positivePlanePerturbation_eq_zero_of_le_norm hw'.le)
 
-/-- The positive plane perturbation vanishes near the point `1`. -/
+/-- The positive plane perturbation vanishes near the point $`1`. -/
 private theorem eventually_positivePlanePerturbation_eq_zero_one :
     ∀ᶠ w in 𝓝 (1 : ℂ), positivePlanePerturbation H w = fun _ ↦ 0 :=
   eventually_positivePlanePerturbation_eq_zero (by simpa using exp_neg_two_mul_pi_div_two_lt_one)
 
-/-- **The perturbation on the end.** The pullback of the positive plane perturbation along the end
-lift `φ` of the end at `0` is the continuation datum `β(s - 1) H(t) dt`: it sends a tangent vector
-`v` of the cylinder to `Im v · β(Re z - 1) H(Im z)`. On the half-plane `Re z ≤ 0` both sides
-vanish. -/
+/-- *The perturbation on the end.* The pullback of the positive plane perturbation along the end
+lift $`\varphi` of the end at $`0` is the continuation datum $`\beta(s - 1) H(t) dt`: it sends a
+tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot \beta(\operatorname{Re} z - 1) H(\operatorname{Im} z)`. On the
+half-plane $`\operatorname{Re} z \le 0` both sides vanish. -/
 theorem positivePlanePerturbation_cylindricalEndLift_apply (hH : Periodic H 1) (z : ℂ) (x : M)
     (v : ℂ) :
     positivePlanePerturbation H (zero.cylindricalEndLift z) x
@@ -304,9 +316,10 @@ theorem positivePlanePerturbation_cylindricalEndLift_apply (hH : Periodic H 1) (
     rw [positivePlanePerturbation_eq_zero_of_le_norm hw, smoothTransition.zero_of_nonpos
       (by linarith), zero_mul, mul_zero, zero_apply]
 
-/-- **The perturbation is `H(t) dt` far out on the end.** On the half-plane `Re z ≥ 2`, the
-pullback of the positive plane perturbation along the end lift of the end at `0` sends a tangent
-vector `v` of the cylinder to `Im v · H(Im z)`. -/
+/-- *The perturbation is $`H(t)\,dt` far out on the end.* On the half-plane
+$`\operatorname{Re} z \ge 2`, the pullback of the positive plane perturbation along the end lift of
+the end at $`0` sends a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot H(\operatorname{Im} z)`. -/
 theorem positivePlanePerturbation_cylindricalEndLift (hH : Periodic H 1) {z : ℂ}
     (hz : 2 ≤ z.re) (x : M) (v : ℂ) :
     positivePlanePerturbation H (zero.cylindricalEndLift z) x
@@ -318,9 +331,10 @@ theorem positivePlanePerturbation_cylindricalEndLift (hH : Periodic H 1) {z : �
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The plane perturbation is smooth.** For a Hamiltonian of period one which is `C^n` on
-`ℝ × M`, the negative plane perturbation is `C^n` on `ℂ × M`. Off the open pole disc it is the
-pair-of-pants perturbation with zero inputs, and on that disc it vanishes. -/
+/-- *The plane perturbation is smooth.* For a Hamiltonian of period one which is $`C^n` on
+$`\mathbb{R} \times M`, the negative plane perturbation is $`C^n` on $`\mathbb{C} \times M`. Off the
+open pole disc it is the pair-of-pants perturbation with zero inputs, and on that disc it vanishes.
+-/
 theorem contMDiff_negativePlanePerturbation {n : ℕ∞} (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry H)) :
     ContMDiff (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -346,9 +360,10 @@ theorem contMDiff_negativePlanePerturbation {n : ℕ∞} (hH : Periodic H 1)
       (hH.piSingle_apply inf)
       (hHs.uncurry_piSingle_apply inf) ⟨w, hw₀, hw₁⟩ x
 
-/-- For a period-one Hamiltonian of class `C^n` on `ℝ × M`, the components of the negative plane
-perturbation in real coordinates are `C^n` jointly in the domain point and the target point, on the
-whole plane. The vector-space case is `contDiff_negativePlanePerturbation_apply`. -/
+/-- For a period-one Hamiltonian of class $`C^n` on $`\mathbb{R} \times M`, the components of the
+negative plane perturbation in real coordinates are $`C^n` jointly in the domain point and the
+target point, on the whole plane. The vector-space case is
+{forward}`contDiff_negativePlanePerturbation_apply`. -/
 theorem contMDiff_negativePlanePerturbation_apply {n : ℕ∞} (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry H)) (v : ℂ) :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) n
@@ -357,8 +372,8 @@ theorem contMDiff_negativePlanePerturbation_apply {n : ℕ∞} (hH : Periodic H 
     ((Complex.equivRealProdCLM.symm.contDiff.contMDiff.comp contMDiff_fst).prodMk
       contMDiff_snd)).clm_apply contMDiff_const
 
-/-- For a period-one `C¹` Hamiltonian, each component `x ↦ K_z(v)` of the negative plane
-perturbation at a point `z` of the plane, in real coordinates, is differentiable in the target
+/-- For a period-one $`C^1` Hamiltonian, each component $`x \mapsto K_z(v)` of the negative plane
+perturbation at a point {lean}`z` of the plane, in real coordinates, is differentiable in the target
 point. -/
 theorem mdifferentiableAt_negativePlanePerturbation_apply (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) (z : ℝ × ℝ) (v : ℂ) (x : M) :
@@ -367,8 +382,8 @@ theorem mdifferentiableAt_negativePlanePerturbation_apply (hH : Periodic H 1)
   (((contMDiff_negativePlanePerturbation_apply hH hHs v).comp
     (contMDiff_const.prodMk contMDiff_id)).mdifferentiable one_ne_zero) x
 
-/-- For a period-one Hamiltonian of class `C^n`, the components of the negative plane perturbation
-in real coordinates are `C^n` jointly in the domain point and the target point, on the whole
+/-- For a period-one Hamiltonian of class $`C^n`, the components of the negative plane perturbation
+in real coordinates are $`C^n` jointly in the domain point and the target point, on the whole
 plane. -/
 theorem contDiff_negativePlanePerturbation_apply {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {H : ℝ → V → ℝ} {n : ℕ∞} (hH : Periodic H 1)
@@ -378,11 +393,11 @@ theorem contDiff_negativePlanePerturbation_apply {V : Type*} [NormedAddCommGroup
   (contMDiff_prod_modelWithCornersSelf_iff.1 (contMDiff_negativePlanePerturbation_apply hH
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) v)).contDiff
 
-/-- **The positive plane perturbation is smooth.** For a Hamiltonian of period one which is `C^n`
-on `ℝ × M`, the positive plane perturbation is `C^n` at every point of `(ℂ ∖ {0}) × M`. Off the
-point `1` it is the pair-of-pants perturbation with one nonzero input, and near `1` it vanishes.
-Since it also vanishes on a neighbourhood of `∞`, it is a smooth datum on the plane
-`ℂP¹ ∖ {0}`. -/
+/-- *The positive plane perturbation is smooth.* For a Hamiltonian of period one which is $`C^n` on
+$`\mathbb{R} \times M`, the positive plane perturbation is $`C^n` at every point of $`(\mathbb{C} \setminus \{0\}) \times M`.
+Off the point $`1` it is the pair-of-pants perturbation with one nonzero input, and near $`1` it
+vanishes. Since it also vanishes on a neighbourhood of $`\infty`, it is a smooth datum on the plane
+$`\mathbb{CP}^1 \setminus \{0\}`. -/
 theorem contMDiffAt_positivePlanePerturbation {n : ℕ∞} (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry H)) {w : ℂ} (hw : w ≠ 0) (x : M) :
     ContMDiffAt (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -404,10 +419,10 @@ theorem contMDiffAt_positivePlanePerturbation {n : ℕ∞} (hH : Periodic H 1)
 variable {Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- **The capped disc.** Plumb a negative plane into the input end `q` of a pair of pants with
-Hamiltonians `Hb`, along a neck of length `L > 2`. The capped datum vanishes on the disc of radius
-`exp (-2π(L - 1)) / 2` about the capped puncture `c_q`, the image under the plumbing map of the
-pole disc of the plane. -/
+/-- *The capped disc.* Plumb a negative plane into the input end {lean}`q` of a pair of pants with
+Hamiltonians {lean}`Hb`, along a neck of length $`L > 2`. The capped datum vanishes on the disc of
+radius $`\exp (-2\pi(L - 1)) / 2` about the capped puncture $`c_q`, the image under the plumbing map
+of the pole disc of the plane. -/
 theorem plumbedPerturbation_single_inf_eq_zero (hq : q ≠ inf) (hL : 2 < L) {w : ℂ}
     (hw : ‖w - q.endCenter‖ ≤ Real.exp (-(2 * π * (L - 1))) / 2) (x : M) :
     plumbedPerturbation (Pi.single inf H) Hb q L w x = 0 := by
@@ -424,11 +439,11 @@ theorem plumbedPerturbation_single_inf_eq_zero (hq : q ≠ inf) (hL : 2 < L) {w 
       ContinuousLinearMap.zero_comp]
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- **The capped datum is cylindrical on the three ends.** For `L > 2`, beyond the height `L` of
-each end `r` of `ℂ ∖ {0, 1}`, the datum obtained by plumbing the negative plane with Hamiltonian
-`Hb q` into the input end `q` is `H_r(t) dt` for the Hamiltonians `Hb` with the end `q` set to `0`:
-it vanishes on the capped end `q`, and it is the pair-of-pants datum `Hb r (t) dt` on the two other
-ends. -/
+/-- *The capped datum is cylindrical on the three ends.* For $`L > 2`, beyond the height {lean}`L`
+of each end {lean}`r` of $`\mathbb{C} \setminus \{0, 1\}`, the datum obtained by plumbing the negative plane with
+Hamiltonian {lean}`Hb q` into the input end {lean}`q` is $`H_r(t) dt` for the Hamiltonians
+{lean}`Hb` with the end {lean}`q` set to $`0`: it vanishes on the capped end {lean}`q`, and it is
+the pair-of-pants datum $`\mathit{Hb}(r)(t)\,dt` on the two other ends. -/
 theorem plumbedPerturbation_single_inf_eq_smul_endAngularForm (hq : q ≠ inf) (hL : 2 < L)
     (r : Puncture) {w : ℂ} (hw : L ≤ r.endSign * (r.endCoord w).re) (x : M) :
     plumbedPerturbation (Pi.single inf (Hb q)) Hb q L w x =
@@ -447,10 +462,10 @@ theorem plumbedPerturbation_single_inf_eq_smul_endAngularForm (hq : q ≠ inf) (
     exact plumbedPerturbation_eq_smul_endAngularForm_of_ne hq (by linarith) hrq (by linarith) x
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- **The capped datum read in the inserted plane.** For neck length `L > 4`, the pullback of the
-capped datum along the plumbing chart `ψ_L` is the negative plane datum of `Hb q`, at every point of
-the plane outside the circle `s_∞ = -L/2` of its end, including the pole `0` and the point `1`,
-which the capping fills in. -/
+/-- *The capped datum read in the inserted plane.* For neck length $`L > 4`, the pullback of the
+capped datum along the plumbing chart $`\psi_L` is the negative plane datum of {lean}`Hb q`, at
+every point of the plane outside the circle $`s_{\infty} = -L/2` of its end, including the pole $`0`
+and the point $`1`, which the capping fills in. -/
 theorem perturbationPullback_realChart_plumbedPerturbation_single_inf (hq : q ≠ inf) (hL : 4 < L)
     {w : ℝ × ℝ}
     (hwL : inf.endSign * (inf.endCoord (Complex.equivRealProdCLM.symm w)).re ≤ L / 2)
@@ -473,12 +488,12 @@ theorem perturbationPullback_realChart_plumbedPerturbation_single_inf (hq : q �
         (hwL.trans (by linarith)),
       pairOfPantsPerturbation_single_inf]
 
-/-- **The capped datum is smooth along the capping family.** For period-one Hamiltonians `Hb` of
-class `C^n` on `ℝ × M`, the perturbation obtained by plumbing the negative plane with Hamiltonian
-`Hb q` into the input end `q` of the pair of pants with Hamiltonians `Hb` is `C^n` jointly in the
-neck length `L > 4`, the domain point and the target point, at every domain point which is the
-capped puncture `c_q` or a point of `ℂ ∖ {0, 1}`: it is smooth on the capped cylinder
-`ℂ ∖ {c_q'}`, where `q'` is the other input. -/
+/-- *The capped datum is smooth along the capping family.* For period-one Hamiltonians {lean}`Hb` of
+class $`C^n` on $`\mathbb{R} \times M`, the perturbation obtained by plumbing the negative plane
+with Hamiltonian {lean}`Hb q` into the input end {lean}`q` of the pair of pants with Hamiltonians
+{lean}`Hb` is $`C^n` jointly in the neck length $`L > 4`, the domain point and the target point, at
+every domain point which is the capped puncture $`c_q` or a point of $`\mathbb{C} \setminus \{0, 1\}`: it is smooth on
+the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}`, where $`q'` is the other input. -/
 theorem contMDiffAt_plumbedPerturbation_single_inf_family {n : ℕ∞} (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Hb r))) (hL : 4 < L) {w : ℂ}
@@ -502,11 +517,12 @@ theorem contMDiffAt_plumbedPerturbation_single_inf_family {n : ℕ∞} (hq : q �
       ((hHbs q).uncurry_piSingle_apply inf) hHbs (by simp) hL
       (mem_plumbedSphere_of_le_norm_sub_endCenter hw hge) x
 
-/-- **The capped datum is smooth.** For period-one Hamiltonians `Hb` of class `C^n` on `ℝ × M` and
-neck length `L > 4`, the perturbation obtained by plumbing the negative plane with Hamiltonian
-`Hb q` into the input end `q` of the pair of pants with Hamiltonians `Hb` is `C^n` at every point
-of `ℂ × M` whose domain point is the capped puncture `c_q` or a point of `ℂ ∖ {0, 1}`: it is
-smooth on the capped cylinder `ℂ ∖ {c_q'}`, where `q'` is the other input. -/
+/-- *The capped datum is smooth.* For period-one Hamiltonians {lean}`Hb` of class $`C^n` on
+$`\mathbb{R} \times M` and neck length $`L > 4`, the perturbation obtained by plumbing the negative
+plane with Hamiltonian {lean}`Hb q` into the input end {lean}`q` of the pair of pants with
+Hamiltonians {lean}`Hb` is $`C^n` at every point of $`\mathbb{C} \times M` whose domain point is the
+capped puncture $`c_q` or a point of $`\mathbb{C} \setminus \{0, 1\}`: it is smooth on the capped cylinder $`\mathbb{C} \setminus \{c_{q'}\}`,
+where $`q'` is the other input. -/
 theorem contMDiffAt_plumbedPerturbation_single_inf {n : ℕ∞} (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Hb r))) (hL : 4 < L) {w : ℂ}
@@ -516,7 +532,7 @@ theorem contMDiffAt_plumbedPerturbation_single_inf {n : ℕ∞} (hq : q ≠ inf)
   (contMDiffAt_plumbedPerturbation_single_inf_family hq hHb hHbs hL hw x).comp (w, x)
     (contMDiffAt_const.prodMk contMDiffAt_id)
 
-/-- At the capped puncture `c_q` and at every point of `ℂ ∖ {0, 1}`, the capped datum evaluated at
+/-- At the capped puncture $`c_q` and at every point of $`\mathbb{C} \setminus \{0, 1\}`, the capped datum evaluated at
 a fixed direction is differentiable in the target point. -/
 theorem mdifferentiableAt_plumbedPerturbation_single_inf (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -527,11 +543,11 @@ theorem mdifferentiableAt_plumbedPerturbation_single_inf (hq : q ≠ inf)
     (contMDiffAt_const.prodMk contMDiffAt_id)).clm_apply contMDiffAt_const).mdifferentiableAt
     one_ne_zero
 
-/-- **The components of the capping family in real coordinates.** For period-one Hamiltonians `Hb`
-of class `C^n` on `ℝ × M`, every component of the datum obtained by plumbing the negative plane with
-Hamiltonian `Hb q` into the input end `q` is `C^n` jointly in the neck length `L > 4`, the domain
-point in real coordinates and the target point, at every domain point which is the capped puncture
-`c_q` or a point of `ℂ ∖ {0, 1}`. -/
+/-- *The components of the capping family in real coordinates.* For period-one Hamiltonians
+{lean}`Hb` of class $`C^n` on $`\mathbb{R} \times M`, every component of the datum obtained by
+plumbing the negative plane with Hamiltonian {lean}`Hb q` into the input end {lean}`q` is $`C^n`
+jointly in the neck length $`L > 4`, the domain point in real coordinates and the target point, at
+every domain point which is the capped puncture $`c_q` or a point of $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem contMDiffAt_uncurry_plumbedPerturbation_single_inf_apply {n : ℕ∞} (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Hb r))) (v : ℂ)
@@ -549,12 +565,12 @@ section VectorSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {Hb : Puncture → ℝ → V → ℝ}
 
-/-- **The capped datum is smooth along the capping family**, for a vector space target, in real
-coordinates. For period-one Hamiltonians `Hb` of class `C^n` on `ℝ × V`, every component of the
-perturbation obtained by plumbing the negative plane with Hamiltonian `Hb q` into the input end
-`q` of the pair of pants with Hamiltonians `Hb` is `C^n` jointly in the neck length `L > 4`, the
-domain point and the target point, at every point whose domain point is the capped puncture `c_q`
-or a point of `ℂ ∖ {0, 1}`. -/
+/-- *The capped datum is smooth along the capping family*, for a vector space target, in real
+coordinates. For period-one Hamiltonians {lean}`Hb` of class $`C^n` on $`\mathbb{R} \times V`, every
+component of the perturbation obtained by plumbing the negative plane with Hamiltonian {lean}`Hb q`
+into the input end {lean}`q` of the pair of pants with Hamiltonians {lean}`Hb` is $`C^n` jointly in
+the neck length $`L > 4`, the domain point and the target point, at every point whose domain point
+is the capped puncture $`c_q` or a point of $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem contDiffAt_uncurry_plumbedPerturbation_single_inf_family {n : ℕ∞} (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ n (uncurry (Hb r))) (hL : 4 < L)
     {y : ℝ × ℝ} (hw : Complex.equivRealProdCLM.symm y = q.endCenter ∨
@@ -567,11 +583,11 @@ theorem contDiffAt_uncurry_plumbedPerturbation_single_inf_family {n : ℕ∞} (h
       (L, y, x) contMDiff_prodMap_id_prodMap_equivRealProdCLM_symm.contMDiffAt).contDiffAt.clm_apply
     contDiffAt_const
 
-/-- **The capped datum is smooth**, for a vector space target, in real coordinates. For period-one
-Hamiltonians `Hb` of class `C^n` on `ℝ × V` and neck length `L > 4`, every component of the
-perturbation obtained by plumbing the negative plane with Hamiltonian `Hb q` into the input end
-`q` of the pair of pants with Hamiltonians `Hb` is `C^n` at every point whose domain point is the
-capped puncture `c_q` or a point of `ℂ ∖ {0, 1}`. -/
+/-- *The capped datum is smooth*, for a vector space target, in real coordinates. For period-one
+Hamiltonians {lean}`Hb` of class $`C^n` on $`\mathbb{R} \times V` and neck length $`L > 4`, every
+component of the perturbation obtained by plumbing the negative plane with Hamiltonian {lean}`Hb q`
+into the input end {lean}`q` of the pair of pants with Hamiltonians {lean}`Hb` is $`C^n` at every
+point whose domain point is the capped puncture $`c_q` or a point of $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem contDiffAt_uncurry_plumbedPerturbation_single_inf {n : ℕ∞} (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ n (uncurry (Hb r))) (hL : 4 < L)
     {y : ℝ × ℝ} (hw : Complex.equivRealProdCLM.symm y = q.endCenter ∨
@@ -589,10 +605,10 @@ end VectorSpace
 variable {Ha : Puncture → ℝ → M → ℝ}
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- **The capped exterior.** Plumb the output end of a pair of pants with Hamiltonians `Ha` into
-the input end `0` of the positive plane with Hamiltonian `Ha ∞`, along a neck of length `L ≥ 2`.
-The capped datum vanishes off the disc `‖w‖ < exp (-2π) / 2`, where it is the positive plane
-datum; in particular it vanishes on a neighbourhood of the pole `∞` of the plane. -/
+/-- *The capped exterior.* Plumb the output end of a pair of pants with Hamiltonians {lean}`Ha` into
+the input end $`0` of the positive plane with Hamiltonian $`\mathit{Ha}(\infty)`, along a neck of length $`L \ge 2`.
+The capped datum vanishes off the disc $`\|w\| < \exp (-2\pi) / 2`, where it is the positive plane
+datum; in particular it vanishes on a neighbourhood of the pole $`\infty` of the plane. -/
 theorem plumbedPerturbation_single_zero_eq_zero (hL : 2 ≤ L) {w : ℂ}
     (hw : Real.exp (-(2 * π)) / 2 ≤ ‖w‖) (x : M) :
     plumbedPerturbation Ha (Pi.single zero (Ha inf)) zero L w x = 0 := by
@@ -600,8 +616,8 @@ theorem plumbedPerturbation_single_zero_eq_zero (hL : 2 ≤ L) {w : ℂ}
     pairOfPantsPerturbation_single_zero, positivePlanePerturbation_eq_zero_of_le_norm hw]
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- For neck length `L ≥ 2`, the output-capped datum vanishes near the point `1`, which lies
-outside the disc `‖w‖ < exp (-2π) / 2`. -/
+/-- For neck length $`L \ge 2`, the output-capped datum vanishes near the point $`1`, which lies
+outside the disc $`\|w\| < \exp (-2\pi) / 2`. -/
 private theorem eventually_plumbedPerturbation_single_zero_eq_zero_one (hL : 2 ≤ L) :
     ∀ᶠ w in 𝓝 (1 : ℂ), plumbedPerturbation Ha (Pi.single zero (Ha inf)) zero L w = fun _ ↦ 0 := by
   have h : Real.exp (-(2 * π)) / 2 < ‖(1 : ℂ)‖ := by
@@ -609,12 +625,12 @@ private theorem eventually_plumbedPerturbation_single_zero_eq_zero_one (hL : 2 �
   filter_upwards [continuous_norm.continuousAt.eventually (lt_mem_nhds h)] with w hw
   exact funext (plumbedPerturbation_single_zero_eq_zero hL hw.le)
 
-/-- **The output-capped datum is smooth.** For period-one Hamiltonians `Ha` of class `C^n` on
-`ℝ × M` and neck length `L > 4`, the perturbation obtained by plumbing the output end of the pair
-of pants with Hamiltonians `Ha` into the positive plane with Hamiltonian `Ha ∞` is `C^n` at every
-point of `ℂ × M` whose domain point is neither `0` nor `ψ(1)`, the two remaining input punctures,
-where `ψ` is the plumbing map of the end at `0`. Since it vanishes near `∞`, it is a smooth datum
-on the sphere with two input punctures. -/
+/-- *The output-capped datum is smooth.* For period-one Hamiltonians {lean}`Ha` of class $`C^n` on
+$`\mathbb{R} \times M` and neck length $`L > 4`, the perturbation obtained by plumbing the output
+end of the pair of pants with Hamiltonians {lean}`Ha` into the positive plane with Hamiltonian
+$`\mathit{Ha}(\infty)` is $`C^n` at every point of $`\mathbb{C} \times M` whose domain point is neither $`0` nor
+$`\psi(1)`, the two remaining input punctures, where $`\psi` is the plumbing map of the end at $`0`.
+Since it vanishes near $`\infty`, it is a smooth datum on the sphere with two input punctures. -/
 theorem contMDiffAt_plumbedPerturbation_single_zero {n : ℕ∞} (hHa : ∀ r, Periodic (Ha r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Ha r))) (hL : 4 < L) {w : ℂ}
     (hw : w ≠ 0 ∧ w ≠ zero.plumbingMap L 1) (x : M) :

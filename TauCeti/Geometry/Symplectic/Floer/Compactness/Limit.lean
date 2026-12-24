@@ -11,86 +11,96 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Symplectic.Floer.ParameterAugmentation
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Floer solutions off the bubbling points
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `K = K_s ds + K_t dt` a
-perturbation and `J(z, x)` a family of `ω`-tame almost complex structures on `V`, depending on the
-domain point `z ∈ ℝ × ℝ`. The compactness theorem for Floer solutions
-(`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`) extracts
-from a sequence `uₖ` of solutions of `(du - X_K)^{0,1} = 0` with image in a compact set and energy
-at most `E` a subsequence converging locally uniformly to a continuous map `v` off a finite set `Z`
-of bubbling points. This file shows that, for smooth solutions, `v` is a Floer solution on the
-complement of `Z` and the convergence holds in `C¹`:
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`K = K_s ds + K_t dt` a
+perturbation and $`J(z, x)` a family of $`\omega`-tame almost complex structures on $`V`, depending
+on the domain point $`z \in \mathbb{R} \times \mathbb{R}`. The compactness theorem for Floer
+solutions
+({name}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`)
+extracts from a sequence $`u_k` of solutions of $`(du - X_K)^{0,1} = 0` with image in a compact set
+and energy at most $`E` a subsequence converging locally uniformly to a continuous map $`v` off a
+finite set $`Z` of bubbling points. This file shows that, for smooth solutions, $`v` is a Floer
+solution on the complement of $`Z` and the convergence holds in $`C^1`:
 
-* `v` is `C¹` on `Ω \ Z`, the derivatives `duₖ` converge to `dv` locally uniformly on `Ω \ Z`,
-  and `v` solves `(dv - X_K)^{0,1} = 0` at every point of `Ω \ Z`;
-* the energy of `v` over `Ω \ Z` is finite and at most `E`.
+* $`v` is $`C^1` on $`\Omega \setminus Z`, the derivatives $`du_k` converge to $`dv` locally
+  uniformly on $`\Omega \setminus Z`, and $`v` solves $`(dv - X_K)^{0,1} = 0` at every point of
+  $`\Omega \setminus Z`;
+* the energy of $`v` over $`\Omega \setminus Z` is finite and at most $`E`.
 
 This is the statement of Gromov–Floer convergence away from the bubbling points: the limit is a
-component of the limiting configuration, to which the bubbles at the points of `Z` and the
+component of the limiting configuration, to which the bubbles at the points of $`Z` and the
 cylinders breaking off at the ends are to be attached.
 
-The first point is the `C¹` convergence theorem for the coordinate equation
-`∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)`
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`), read in the coordinate
-`Complex.equivRealProdCLM` of the domain. For the equation
-`∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` on `ℝ × ℝ`, with `C¹` data `J` and `X`, where
-`J² = -1` along the solutions, and a finite-dimensional normed target, it is
-`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub`; this form also applies
-to the coordinate expressions of Floer solutions in a chart of a manifold. When the data also depend
-on a parameter `pₙ → p₀` in a finite-dimensional normed space, as do the data
-`J(cₙ + εₙ z, x)` and `εₙ X(cₙ + εₙ z, x)` of rescaled solutions, the derivatives converge to a
-solution of the equation at `p₀`
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`, by adjoining
-the parameter to the target); this is the form used for rescaled solutions. In the form of the Floer
-equation used here it is `TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_fderiv_of_floer`. The
-Floer equation is the coordinate equation for the Hamiltonian one-form `X = X_K`
-(`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_iff_fderiv_stdComplexLineImag_sub`).
+The first point is the $`C^1` convergence theorem for the coordinate equation
+$`\partial_t u - X(z, u)\, i = J(z, u)(\partial_s u - X(z, u)\, 1)`
+({name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer`), read in the coordinate
+{name}`Complex.equivRealProdCLM` of the domain. For the equation
+$`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` on
+$`\mathbb{R} \times \mathbb{R}`, with $`C^1` data $`J` and $`X`, where $`J^2 = -1` along the
+solutions, and a finite-dimensional normed target, it is
+{forward}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub`; this form also
+applies to the coordinate expressions of Floer solutions in a chart of a manifold. When the data
+also depend on a parameter $`p_n \to p_0` in a finite-dimensional normed space, as do the data
+$`J(c_n + \varepsilon_n z, x)` and $`\varepsilon_n X(c_n + \varepsilon_n z, x)` of rescaled
+solutions, the derivatives converge to a solution of the equation at $`p_0`
+({forward}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`, by
+adjoining the parameter to the target); this is the form used for rescaled solutions. In the form of
+the Floer equation used here it is
+{forward}`TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_fderiv_of_floer`. The Floer equation is
+the coordinate equation for the Hamiltonian one-form $`X = X_K`
+({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_iff_fderiv_stdComplexLineImag_sub`).
 The second point comes from the accounting of the energy at the bubbling points below.
 
 The energy that the limit loses is accounted for at the bubbling points. The energy densities
-converge to that of `v` locally uniformly on `Ω \ Z`
-(`TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_floerEnergyDensity`), so along a further
-subsequence every bubbling point `z` carries a mass `m z ≥ δ`: for small `ε > 0` the energies of
-the discs `B_ε(z)` converge to `m z` plus the energy of `v` on the punctured disc. Moreover
-`∫_{Ω \ Z} e(v) + ∑ m z ≤ E`
-(`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`,
+converge to that of $`v` locally uniformly on $`\Omega \setminus Z`
+({name}`TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_floerEnergyDensity`), so along a further
+subsequence every bubbling point $`z` carries a mass $`m z \ge \delta`: for small $`\varepsilon > 0`
+the energies of the discs $`B_{\varepsilon}(z)` converge to $`m z` plus the energy of $`v` on the
+punctured disc. Moreover $`\int_{\Omega \setminus Z} e(v) + \sum m z \le E`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset)}`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`,
 from
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`).
-The mass of `z` is the energy available to the bubbles at `z`: the area of a bubble obtained by
-rescaling at `z` is at most the lower limit of the energies of every disc about `z`
-(`TauCeti.SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`). Since the
-masses are at least `δ`, this accounting also gives the bound `∫_{Ω \ Z} e(v) ≤ E` of the `C¹`
-theorem, which is read off from it.
+{name}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`).
+The mass of $`z` is the energy available to the bubbles at $`z`: the area of a bubble obtained by
+rescaling at $`z` is at most the lower limit of the energies of every disc about $`z`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Basic")}`TauCeti.SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`).
+Since the masses are at least $`\delta`, this accounting also gives the bound
+$`\int_{\Omega \setminus Z} e(v) \le E` of the $`C^1` theorem, which is read off from it.
 
 The same holds for solutions in a symplectic chart of a manifold, in the namespace
-`TauCeti.SmoothTwoForm` of `TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`:
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset` and
-`IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`.
+{name (scope := "TauCeti.Geometry.Manifold.TwoForm.Basic")}`TauCeti.SmoothTwoForm` of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold`:
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`.
 
 ## Main results
 
-* `TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub`: smooth solutions of
-  the coordinate Floer equation on `ℝ × ℝ` with locally bounded derivatives converging pointwise
-  converge in `C¹` to a solution.
-* `TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`: the same
-  `C¹` convergence over converging parameters `pₙ → p₀`, for a finite-dimensional normed target,
-  by adjoining the parameter.
-* `TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_fderiv_of_floer`: smooth Floer solutions
-  with locally bounded derivatives converging pointwise converge in `C¹` to a Floer solution.
-* `TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`:
-  smooth Floer solutions of bounded energy converge in `C¹` off finitely many bubbling points to a
-  Floer solution of energy at most `E`.
-* `SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`:
-  along a further subsequence every bubbling point carries an energy mass of at least `δ`, and the
-  energy of the limit and the masses together are at most `E`.
+* {forward}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub`: smooth
+  solutions of the coordinate Floer equation on $`\mathbb{R} \times \mathbb{R}` with locally bounded
+  derivatives converging pointwise converge in $`C^1` to a solution.
+* {forward}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`:
+  the same $`C^1` convergence over converging parameters $`p_n \to p_0`, for a finite-dimensional
+  normed target, by adjoining the parameter.
+* {forward}`TauCeti.SymplecticForm.tendstoLocallyUniformlyOn_fderiv_of_floer`: smooth Floer
+  solutions with locally bounded derivatives converging pointwise converge in $`C^1` to a Floer
+  solution.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`:
+  smooth Floer solutions of bounded energy converge in $`C^1` off finitely many bubbling points to a
+  Floer solution of energy at most $`E`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset)}`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`:
+  along a further subsequence every bubbling point carries an energy mass of at least $`\delta`, and
+  the energy of the limit and the masses together are at most $`E`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Section 4.6 (convergence away from the bubbling points) and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Section 4.6 (convergence away from the bubbling points) and
   Section 8.1 (inhomogeneous equations).
 -/
 
@@ -102,14 +112,16 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The derivatives of solutions of the coordinate Floer equation converge.** Let `J` and `X` be
-`C¹` on an open set `W ⊆ (ℝ × ℝ) × V`, and let `Ω ⊆ ℝ × ℝ` be open. Let `uₙ` be smooth solutions of
-`∂ₜu - X(z, u)(0, 1) = J(z, u)(∂ₛu - X(z, u)(1, 0))` on `Ω`, along which `J² = -1`, whose
-derivatives are bounded on each compact subset of `Ω` uniformly in `n`, and which converge
-pointwise on `Ω` to a map `v` whose graph over `Ω` lies in `W`. Then `v` is `C¹` on `Ω`,
-`duₙ → dv` locally uniformly on `Ω`, and `v` solves the equation on `Ω`. This is
-`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer` read in the coordinate
-`Complex.equivRealProdCLM` of the domain. -/
+/-- *The derivatives of solutions of the coordinate Floer equation converge.* Let {lean}`J` and
+{lean}`X` be $`C^1` on an open set $`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V`, and let
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}` be open. Let $`u_n` be smooth solutions of
+$`\partial_t u - X(z, u)(0, 1) = J(z, u)(\partial_s u - X(z, u)(1, 0))` on {lean}`Ω`, along which
+$`J^2 = -1`, whose derivatives are bounded on each compact subset of {lean}`Ω` uniformly in $`n`,
+and which converge pointwise on {lean}`Ω` to a map {lean}`v` whose graph over {lean}`Ω` lies in
+{lean}`W`. Then {lean}`v` is $`C^1` on {lean}`Ω`, $`du_n \to dv` locally uniformly on {lean}`Ω`, and
+{lean}`v` solves the equation on {lean}`Ω`. This is
+{name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_floer` read in the coordinate
+{name}`Complex.equivRealProdCLM` of the domain. -/
 theorem tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub
     {J : (ℝ × ℝ) × V → V →L[ℝ] V} {X : (ℝ × ℝ) × V → ℝ × ℝ →L[ℝ] V}
     {W : Set ((ℝ × ℝ) × V)} {Ω : Set (ℝ × ℝ)} (hW : IsOpen W) (hJ : ContDiffOn ℝ 1 J W)
@@ -164,16 +176,19 @@ theorem tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub
       (u := v) (y := e.symm z)).1 (heq' (e.symm z) (hmaps hz))
     rwa [show equivRealProdCLM (e.symm z) = z from e.apply_symm_apply z] at h
 
-/-- **The derivatives of solutions of the coordinate Floer equation converge over converging
-parameters.** Let `J` and `X` depend on a parameter `p` of a finite-dimensional normed space `P` as
-well as on the domain point `z ∈ ℝ × ℝ` and the target point `x ∈ V`, jointly `C¹` on an open set
-`W ⊆ (P × (ℝ × ℝ)) × V`, and let `Ω ⊆ ℝ × ℝ` be open. Let `uₙ` be smooth solutions of
-`∂ₜu - X((pₙ, z), u)(0, 1) = J((pₙ, z), u)(∂ₛu - X((pₙ, z), u)(1, 0))` on `Ω`, along which
-`J² = -1`, whose derivatives are bounded on each compact subset of `Ω` uniformly in `n`. If
-`pₙ → p₀` and `uₙ → v` pointwise on `Ω`, with `((p₀, z), v z) ∈ W` for `z ∈ Ω`, then `v` is `C¹`
-on `Ω`, `duₙ → dv` locally uniformly on `Ω`, and `v` solves the equation for `p₀` on `Ω`. This
-applies for instance to rescaled solutions, whose data `J(cₙ + εₙ z, x)` and `εₙ X(cₙ + εₙ z, x)`
-depend on the parameter `(cₙ, εₙ)`. -/
+/-- *The derivatives of solutions of the coordinate Floer equation converge over converging
+parameters.* Let {lean}`J` and {lean}`X` depend on a parameter {lean}`p` of a finite-dimensional
+normed space {lean}`P` as well as on the domain point $`z \in \mathbb{R} \times \mathbb{R}` and the
+target point $`x \in V`, jointly $`C^1` on an open set
+$`W \subseteq (P \times (\mathbb{R} \times \mathbb{R})) \times V`, and let
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}` be open. Let $`u_n` be smooth solutions of
+$`\partial_t u - X((p_n, z), u)(0, 1) = J((p_n, z), u)(\partial_s u - X((p_n, z), u)(1, 0))` on
+{lean}`Ω`, along which $`J^2 = -1`, whose derivatives are bounded on each compact subset of
+{lean}`Ω` uniformly in $`n`. If $`p_n \to p_0` and $`u_n \to v` pointwise on {lean}`Ω`, with
+$`((p_0, z), v z) \in W` for $`z \in \Omega`, then {lean}`v` is $`C^1` on {lean}`Ω`, $`du_n \to dv`
+locally uniformly on {lean}`Ω`, and {lean}`v` solves the equation for {lean}`p₀` on {lean}`Ω`. This
+applies for instance to rescaled solutions, whose data $`J(c_n + \varepsilon_n z, x)` and
+$`\varepsilon_n X(c_n + \varepsilon_n z, x)` depend on the parameter $`(c_n, \varepsilon_n)`. -/
 theorem tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {J : (P × (ℝ × ℝ)) × V → V →L[ℝ] V} {X : (P × (ℝ × ℝ)) × V → ℝ × ℝ →L[ℝ] V}
@@ -235,12 +250,14 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Ks Kt : ℝ × ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
 
-/-- **The derivatives of Floer solutions converge.** Let `K = K_s ds + K_t dt` be `C²` and `J(z, x)`
-be `C¹` on an open set `W ⊆ (ℝ × ℝ) × V`, and let `Ω ⊆ ℝ × ℝ` be open. Let `uₙ` be smooth solutions
-of the Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on `Ω`, whose derivatives are bounded on
-each compact subset of `Ω` uniformly in `n`, and which converge pointwise on `Ω` to a map `v` whose
-graph over `Ω` lies in `W`. Then `v` is `C¹` on `Ω`, `duₙ → dv` locally uniformly on `Ω`, and `v`
-solves the Floer equation on `Ω`. -/
+/-- *The derivatives of Floer solutions converge.* Let $`K = K_s ds + K_t dt` be $`C^2` and
+$`J(z, x)` be $`C^1` on an open set $`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V`, and let
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}` be open. Let $`u_n` be smooth solutions of the
+Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on {lean}`Ω`, whose derivatives are bounded on
+each compact subset of {lean}`Ω` uniformly in $`n`, and which converge pointwise on {lean}`Ω` to a
+map {lean}`v` whose graph over {lean}`Ω` lies in {lean}`W`. Then {lean}`v` is $`C^1` on {lean}`Ω`,
+$`du_n \to dv` locally uniformly on {lean}`Ω`, and {lean}`v` solves the Floer equation on {lean}`Ω`.
+-/
 theorem tendstoLocallyUniformlyOn_fderiv_of_floer (ω : SymplecticForm V)
     {W : Set ((ℝ × ℝ) × V)} {Ω : Set (ℝ × ℝ)} (hW : IsOpen W)
     (hKs : ContDiffOn ℝ 2 (uncurry Ks) W) (hKt : ContDiffOn ℝ 2 (uncurry Kt) W)
@@ -267,12 +284,13 @@ theorem tendstoLocallyUniformlyOn_fderiv_of_floer (ω : SymplecticForm V)
     (fun n z hz ↦ (hfl' (u n) z).1 (hfl n z hz)) hbd hlim
   exact ⟨hv, hconv, fun z hz ↦ (hfl' v z).2 (heq z hz)⟩
 
-/-- **The energy of the bubbling points.** In the situation of
-`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`, a
-further subsequence `φ` attaches to every bubbling point `z ∈ Z` a mass `m z ≥ δ`: for every small
-`ε > 0` the Floer energy of `u_{φ n}` over the disc `B_ε(z)` converges to `m z` plus the energy of
-the limit `v` over the punctured disc, and the energy of `v` over `Ω \ Z` together with the masses
-is at most `E`, so no energy is created in the limit. -/
+/-- *The energy of the bubbling points.* In the situation of
+{forward}`TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`,
+a further subsequence $`\varphi` attaches to every bubbling point $`z \in Z` a mass
+$`m z \ge \delta`: for every small $`\varepsilon > 0` the Floer energy of $`u_{\varphi n}` over the
+disc $`B_{\varepsilon}(z)` converges to $`m z` plus the energy of the limit $`v` over the punctured
+disc, and the energy of $`v` over $`\Omega \setminus Z` together with the masses is at most $`E`, so
+no energy is created in the limit. -/
 theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset
     (ω : SymplecticForm V) {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)} {K : Set V}
     (hW : IsOpen W) (hKs : ContDiffOn ℝ 3 (uncurry Ks) W)
@@ -330,17 +348,21 @@ theorem exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off
   exact ⟨φ ∘ ψ, Z, v, m, hφ.comp hψ, hZΩ, hconcψ, hv, hvK, hlim.comp_tendsto hψ.tendsto_atTop,
     hdlim.comp_tendsto hψ.tendsto_atTop, hveq, hint_v, hδm, hm, hmE⟩
 
-/-- **Floer solutions of bounded energy converge in `C¹` off finitely many bubbling points.** Let
-`K = K_s ds + K_t dt` be `C³` and `J(z, x)` be `C²` on an open set `W ⊆ (ℝ × ℝ) × V` containing
-`D × K` for compact `D ⊆ ℝ × ℝ` and `K ⊆ V`, with `J(z, x)` tamed by `ω` on `D × K`. There is a
-threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions of the Floer equation
-`(du - X_K)^{0,1} = 0` for `J(z, u)` on an open set `Ω ⊆ D`, with image in `K` and Floer energy
-`∫_Ω ω(∂ₛuₖ - X_{K_s}, ∂ₜuₖ - X_{K_t}) ≤ E`. Then there are a subsequence `φ`, a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ E`, and a map `v : Ω \ Z → K` such that along `φ` every disc about a point of
-`Z` eventually carries Floer energy at least `δ`, `u_{φ n} → v` and `du_{φ n} → dv` locally
-uniformly on `Ω \ Z`, `v` is a `C¹` solution of the Floer equation on `Ω \ Z`, and the Floer energy
-of `v` over `Ω \ Z` is finite and at most `E`. See also
-`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`
+/-- *Floer solutions of bounded energy converge in $`C^1` off finitely many bubbling points.* Let
+$`K = K_s ds + K_t dt` be $`C^3` and $`J(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V` containing $`D \times K` for compact
+$`D \subseteq \mathbb{R} \times \mathbb{R}` and $`K \subseteq V`, with $`J(z, x)` tamed by {lean}`ω`
+on $`D \times K`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth solutions of the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on an open set
+$`\Omega \subseteq D`, with image in {lean}`K` and Floer energy
+$`\int_\Omega \omega(\partial_s u_k - X_{K_s}, \partial_t u_k - X_{K_t}) \le E`. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a map
+$`v : \Omega \setminus Z \to K` such that along $`\varphi` every disc about a point of $`Z`
+eventually carries Floer energy at least $`\delta`, $`u_{\varphi n} \to v` and
+$`du_{\varphi n} \to dv` locally uniformly on $`\Omega \setminus Z`, $`v` is a $`C^1` solution of
+the Floer equation on $`\Omega \setminus Z`, and the Floer energy of $`v` over $`\Omega \setminus Z`
+is finite and at most $`E`. See also
+{name}`SymplecticForm.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset`
 for the energy masses at the bubbling points. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset
     (ω : SymplecticForm V) {W : Set ((ℝ × ℝ) × V)} {D : Set (ℝ × ℝ)} {K : Set V}

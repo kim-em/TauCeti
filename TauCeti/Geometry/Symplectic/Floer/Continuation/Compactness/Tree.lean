@@ -13,64 +13,71 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking continuation cylinders converge to a broken continuation cylinder with bubble trees
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-let `H₀`, `H₁` be Hamiltonians of period one in time, and let `uₖ` be continuation cylinders from
-`H₀` to `H₁` (`TauCeti.Floer.continuationHomotopy`) of energy at most `E₀`, running from an orbit
-`x₀` of `H₀` to an orbit `x₁` of `H₁`, for almost complex structures `J(z, ·)` equal to `J(0, t)`
-for `s ≤ 0` and to `J(1, t)` for `s ≥ 1`. Along a subsequence they converge to a broken
-continuation cylinder: a chain of Floer cylinders of `H₀` from `x₀` to an orbit `y₀`, a
-continuation cylinder `v` from `y₀` to an orbit `y₁` of `H₁`, and a chain of Floer cylinders of
-`H₁` from `y₁` to `x₁`, each of them the limit off finitely many bubbling points
-(`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, let $`H_0`, $`H_1` be Hamiltonians of period one in time, and let $`u_k` be continuation
+cylinders from $`H_0` to $`H_1` ({name}`TauCeti.Floer.continuationHomotopy`) of energy at most
+$`E_0`, running from an orbit $`x_0` of $`H_0` to an orbit $`x_1` of $`H_1`, for almost complex
+structures $`J(z, \cdot)` equal to $`J(0, t)` for $`s \le 0` and to $`J(1, t)` for $`s \ge 1`. Along
+a subsequence they converge to a broken continuation cylinder: a chain of Floer cylinders of $`H_0`
+from $`x_0` to an orbit $`y_0`, a continuation cylinder $`v` from $`y_0` to an orbit $`y_1` of
+$`H_1`, and a chain of Floer cylinders of $`H_1` from $`y_1` to $`x_1`, each of them the limit off
+finitely many bubbling points
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`).
 
-This file attaches the sphere bubbles. When every frozen structure `J(z, ·)` is a smooth almost
-complex structure, as for the moduli spaces defining continuation maps, one subsequence carries
-the whole configuration at once: every bubbling point of the continuation cylinder `v` and of every
-level of both chains carries a mass `m ≥ κ`, the energy lost there, and a bubble tree of that mass
-(`TauCeti.SmoothTwoForm.IsBubbleTree`) for the structure frozen at that point, built from the
-cylinders themselves at the bubbling points of `v`, and from the cylinders read at the heights of
-the level at the bubbling points of a level. The energy of every component and the masses of its
-bubbling points together are at most `E₀`. All names are in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+This file attaches the sphere bubbles. When every frozen structure $`J(z, \cdot)` is a smooth almost
+complex structure, as for the moduli spaces defining continuation maps, one subsequence carries the
+whole configuration at once: every bubbling point of the continuation cylinder $`v` and of every
+level of both chains carries a mass $`m \ge \kappa`, the energy lost there, and a bubble tree of
+that mass ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`) for the structure frozen at that point, built
+from the cylinders themselves at the bubbling points of $`v`, and from the cylinders read at the
+heights of the level at the bubbling points of a level. The energy of every component and the masses
+of its bubbling points together are at most $`E_0`. All names are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* `exists_pos_forall_exists_strictMono_levels_isBubbleTree_continuationHomotopy`: the chain of
-  levels along the positive end, with a bubble tree at every bubbling point of every level.
-* `exists_pos_forall_exists_strictMono_levels_isBubbleTree_neg_continuationHomotopy`: the same
-  along the negative end, read in the reflected coordinates `w ↦ -w`.
-* `exists_pos_forall_exists_strictMono_levels_and_levels_neg_and_isBubbleTree_continuationHomotopy`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_isBubbleTree_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_isBubbleTree_continuationHomotopy`:
+  the chain of levels along the positive end, with a bubble tree at every bubbling point of every
+  level.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_isBubbleTree_neg_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_isBubbleTree_neg_continuationHomotopy`:
+  the same along the negative end, read in the reflected coordinates $`w \mapsto -w`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_levels_neg_and_isBubbleTree_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_and_levels_neg_and_isBubbleTree_continuationHomotopy`:
   the broken continuation cylinder with all its bubble trees, along one subsequence.
 
 The chains of levels come from
-`exists_pos_forall_exists_strictMono_levels_continuationHomotopy` and its negative counterpart,
-whose levels are limits off finite sets with no record of the energy lost there. Each level is
-extracted again, with its masses and bubble trees, from the cylinders read at its heights, which
-solve the Floer equation of the end data on half-cylinders whose boundaries recede to `s = -∞`
-(`exists_pos_forall_exists_strictMono_forall_isBubbleTree_comp_add_cylindrical`, in
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Tree`); the new limit runs between the
-same orbits, and one extraction serves all the levels. The trees at the bubbling points of `v` are
-those of `exists_pos_forall_exists_isBubbleTree_subseq_off_finset_translates_of_ends`, and its end
-orbits are those of
-`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy`.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_continuationHomotopy)}`exists_pos_forall_exists_strictMono_levels_continuationHomotopy`
+and its negative counterpart, whose levels are limits off finite sets with no record of the energy
+lost there. Each level is extracted again, with its masses and bubble trees, from the cylinders read
+at its heights, which solve the Floer equation of the end data on half-cylinders whose boundaries
+recede to $`s = -\infty`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_isBubbleTree_comp_add_cylindrical)}`exists_pos_forall_exists_strictMono_forall_isBubbleTree_comp_add_cylindrical`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Tree`); the new limit runs
+between the same orbits, and one extraction serves all the levels. The trees at the bubbling points
+of $`v` are those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_isBubbleTree_subseq_off_finset_translates_of_ends)}`exists_pos_forall_exists_isBubbleTree_subseq_off_finset_translates_of_ends`,
+and its end orbits are those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy)}`exists_mem_periodicSolutions_tendstoUniformly_of_floer_off_translates_neg_continuationHomotopy`.
 The chains start at the end orbits of the limit as in
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.BrokenLimit`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Continuation.Compactness.BrokenLimit`.
 
-As recorded in `TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`, a bubble tree does not record
-that no energy is lost on the necks between its levels, and the energy carried by the necks
+As recorded in {module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`, a bubble tree does not
+record that no energy is lost on the necks between its levels, and the energy carried by the necks
 between the continuation cylinder and its levels is not accounted for here either.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking and bubbling.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3, on continuation cylinders and compactness up to breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 and the proof of Theorem 5.3.1, on the bubble
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 and the proof of Theorem 5.3.1, on the bubble
   tree at a point where energy concentrates.
 -/
 
@@ -91,20 +98,23 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 variable [FiniteDimensional ℝ F] {H₀ H₁ : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Breaking continuation cylinders converge to a chain of levels along their positive end, with
-a bubble tree at every bubbling point of every level.** Let `ω`, `H₀`, `H₁`, `J` and `e` be as in
-`exists_pos_forall_exists_strictMono_levels_continuationHomotopy`, and let every frozen end
-structure `J(1, t)` be a smooth almost complex structure. There are `δ > 0`, `ℓ > 0` and `κ > 0`
-with the following property. Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of
-period one in `t`, with energy at most `E₀` over the strip, converging at `t = 0` to a one-periodic
-orbit `x₁` of `H₁` as `s → ∞`. Then along a subsequence `φ` there are heights `σ i n > 1` with the
-window conditions of that theorem, orbits `γ 0, …, γ m = x₁` of `H₁`, and levels `v i`, Floer
-cylinders of `H₁(t) dt` and `J(1, t)` from `γ i` to `γ (i + 1)`, to which the cylinders read at the
-heights, `z ↦ u_(φ n)(z + (σ i n, 0))`, converge off the translates of finite sets `Z i` of the
-strip. Every `z ∈ Z i` carries a mass `μ i z ≥ κ`, the limit of the energies over small discs about
-`z` minus that of `v i`, with `∫_{ℝ × [0, 1)} ρ(v i) + ∑ μ i z ≤ E₀`, and a bubble tree of mass
-`μ i z` along the cylinders read at the heights, for the smooth structure `J(1, t)` frozen at
-`z = (s, t)`. The chain starts at the end orbit of the limit, as in that theorem. -/
+/-- *Breaking continuation cylinders converge to a chain of levels along their positive end, with a
+bubble tree at every bubbling point of every level.* Let {lean}`ω`, {lean}`H₀`, {lean}`H₁`,
+{lean}`J` and {lean}`e` be as in
+{name}`exists_pos_forall_exists_strictMono_levels_continuationHomotopy`, and let every frozen end
+structure $`J(1, t)` be a smooth almost complex structure. There are $`\delta > 0`,
+$`\mathcal{l} > 0` and $`\kappa > 0` with the following property. Let $`u_k` be smooth continuation
+cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, with energy at most $`E_0` over the
+strip, converging at $`t = 0` to a one-periodic orbit $`x_1` of {lean}`H₁` as $`s \to \infty`. Then
+along a subsequence $`\varphi` there are heights $`\sigma i n > 1` with the window conditions of
+that theorem, orbits $`\gamma 0, \ldots, \gamma m = x_1` of {lean}`H₁`, and levels $`v i`, Floer
+cylinders of $`H_1(t) dt` and $`J(1, t)` from $`\gamma i` to $`\gamma (i + 1)`, to which the
+cylinders read at the heights, $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))`, converge off the
+translates of finite sets $`Z i` of the strip. Every $`z \in Z i` carries a mass
+$`\mu i z \ge \kappa`, the limit of the energies over small discs about $`z` minus that of $`v i`,
+with $`\int_{\mathbb{R} \times [0, 1)} \rho(v i) + \sum \mu i z \le E_0`, and a bubble tree of mass
+$`\mu i z` along the cylinders read at the heights, for the smooth structure $`J(1, t)` frozen at
+$`z = (s, t)`. The chain starts at the end orbit of the limit, as in that theorem. -/
 theorem exists_pos_forall_exists_strictMono_levels_isBubbleTree_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₁))
     (hH₁per : Periodic H₁ 1)
@@ -199,19 +209,22 @@ theorem exists_pos_forall_exists_strictMono_levels_isBubbleTree_continuationHomo
     fun i n ↦ hb i (ψ n), fun i n ↦ hheavy i (ψ n), hlight.imp fun _ h n ↦ h (ψ n), γ, Z', v', μ,
     hγm, hγ, hZ', fun χ hχ ↦ hbase (hψ.comp hχ)⟩
 
-/-- **Breaking continuation cylinders converge to a chain of levels along their negative end, with
-a bubble tree at every bubbling point of every level.** Let `ω`, `H₀`, `H₁`, `J` and `e` be as in
-`exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy`, and let every frozen end
-structure `J(0, t)` be a smooth almost complex structure. There are `δ > 0`, `ℓ > 0` and `κ > 0`
-with the following property. Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of
-period one in `t`, with energy at most `E₀` over the strip, converging at `t = 0` to a one-periodic
-orbit `x₀` of `H₀` as `s → -∞`. Read the negative end in the reflected coordinates `w ↦ -w`. Then
-the conclusions of that theorem hold, with levels `v i`, Floer cylinders of `-H₀(-t) dt` and
-`J(0, -t)` from `γ i` to `γ (i + 1)`, limits of the reflected cylinders read at the heights,
-`z ↦ u_(φ n)(-(z + (σ i n, 0)))`, off the translates of finite sets `Z i`. Every `z ∈ Z i` carries a
-mass `μ i z ≥ κ`, with `∫_{ℝ × [0, 1)} ρ(v i) + ∑ μ i z ≤ E₀`, and a bubble tree of mass `μ i z`
-along the reflected cylinders read at the heights, for the smooth structure `J(0, -t)` frozen at
-`z = (s, t)`. -/
+/-- *Breaking continuation cylinders converge to a chain of levels along their negative end, with a
+bubble tree at every bubbling point of every level.* Let {lean}`ω`, {lean}`H₀`, {lean}`H₁`,
+{lean}`J` and {lean}`e` be as in
+{name}`exists_pos_forall_exists_strictMono_levels_neg_continuationHomotopy`, and let every frozen
+end structure $`J(0, t)` be a smooth almost complex structure. There are $`\delta > 0`,
+$`\mathcal{l} > 0` and $`\kappa > 0` with the following property. Let $`u_k` be smooth continuation
+cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`, with energy at most $`E_0` over the
+strip, converging at $`t = 0` to a one-periodic orbit $`x_0` of {lean}`H₀` as $`s \to -\infty`. Read
+the negative end in the reflected coordinates $`w \mapsto -w`. Then the conclusions of that theorem
+hold, with levels $`v i`, Floer cylinders of $`-H_0(-t) dt` and $`J(0, -t)` from $`\gamma i` to
+$`\gamma (i + 1)`, limits of the reflected cylinders read at the heights,
+$`z \mapsto u_{\varphi n}(-(z + (\sigma i n, 0)))`, off the translates of finite sets $`Z i`. Every
+$`z \in Z i` carries a mass $`\mu i z \ge \kappa`, with
+$`\int_{\mathbb{R} \times [0, 1)} \rho(v i) + \sum \mu i z \le E_0`, and a bubble tree of mass
+$`\mu i z` along the reflected cylinders read at the heights, for the smooth structure $`J(0, -t)`
+frozen at $`z = (s, t)`. -/
 theorem exists_pos_forall_exists_strictMono_levels_isBubbleTree_neg_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))
     (hH₀per : Periodic H₀ 1) (hH₁per : Periodic H₁ 1)
@@ -313,12 +326,13 @@ theorem exists_pos_forall_exists_strictMono_levels_isBubbleTree_neg_continuation
     fun i n ↦ hb i (ψ n), fun i n ↦ hheavy i (ψ n), hlight.imp fun _ h n ↦ h (ψ n), γ, Z', v', μ,
     hγm, hγ, hZ', fun χ hχ ↦ hbase (hψ.comp hχ)⟩
 
-/-- **The limit of continuation cylinders, with its end orbits and a bubble tree at every bubbling
-point.** Under the hypotheses of
-`exists_pos_forall_exists_strictMono_levels_and_levels_neg_and_isBubbleTree_continuationHomotopy`,
+/-- *The limit of continuation cylinders, with its end orbits and a bubble tree at every bubbling
+point.* Under the hypotheses of
+{forward}`exists_pos_forall_exists_strictMono_levels_and_levels_neg_and_isBubbleTree_continuationHomotopy`,
 along a subsequence the cylinders converge off the translates of finitely many bubbling points to a
-continuation cylinder whose loops converge to an orbit of `H₀` as `s → -∞` and to an orbit of `H₁`
-as `s → ∞`; every bubbling point carries a mass and a bubble tree of that mass. -/
+continuation cylinder whose loops converge to an orbit of {lean}`H₀` as $`s \to -\infty` and to an
+orbit of {lean}`H₁` as $`s \to \infty`; every bubbling point carries a mass and a bubble tree of
+that mass. -/
 private theorem exists_pos_forall_exists_strictMono_isBubbleTree_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))
     (hH₁ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₁)) (hH₀per : Periodic H₀ 1)
@@ -400,36 +414,41 @@ private theorem exists_pos_forall_exists_strictMono_isBubbleTree_continuationHom
     fun z hz ↦ hemb.isInducing.tendsto_nhds_iff.2 (hconv.tendsto_at hz), hvfl, hvint, hμ, hball,
     hsum, htr, hy₀, hconv₀, hpt₀, hy₁, hconv₁, hpt₁⟩
 
-/-- **Breaking continuation cylinders in a closed manifold converge to a broken continuation
-cylinder with a bubble tree at every bubbling point.** Let `ω`, `H₀`, `H₁`, `J` and `e` be as in
-`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`, and let every
-frozen structure `J(z, ·)` be a smooth almost complex structure. There are `δ > 0` and `ℓ > 0` for
-the positive end, `δ' > 0` and `ℓ' > 0` for the negative end, and a quantum `κ > 0` with the
-following property.
+/-- *Breaking continuation cylinders in a closed manifold converge to a broken continuation cylinder
+with a bubble tree at every bubbling point.* Let {lean}`ω`, {lean}`H₀`, {lean}`H₁`, {lean}`J` and
+{lean}`e` be as in
+{name}`exists_pos_forall_exists_strictMono_levels_and_levels_neg_continuationHomotopy`, and let
+every frozen structure $`J(z, \cdot)` be a smooth almost complex structure. There are $`\delta > 0`
+and $`\mathcal{l} > 0` for the positive end, $`\delta' > 0` and $`\mathcal{l}' > 0` for the negative
+end, and a quantum $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth continuation cylinders from `H₀` to `H₁`, of period one in `t`, with integrable
-energy density over the strip `ℝ × [0, 1)` and energy at most `E₀` there, converging at `t = 0` to
-a one-periodic orbit `x₀` of `H₀` as `s → -∞` and to a one-periodic orbit `x₁` of `H₁` as `s → ∞`,
-measured through `e`. Then along one subsequence `φ`:
+Let $`u_k` be smooth continuation cylinders from {lean}`H₀` to {lean}`H₁`, of period one in $`t`,
+with integrable energy density over the strip $`\mathbb{R} \times [0, 1)` and energy at most $`E_0`
+there, converging at $`t = 0` to a one-periodic orbit $`x_0` of {lean}`H₀` as $`s \to -\infty` and
+to a one-periodic orbit $`x_1` of {lean}`H₁` as $`s \to \infty`, measured through {lean}`e`. Then
+along one subsequence $`\varphi`:
 
-* **the limit:** the conclusions of that theorem on the continuation cylinder `v`, from an orbit
-  `y₀` of `H₀` to an orbit `y₁` of `H₁`, the limit off the translates of a finite set `Z`, and
-  every `z ∈ Z` carries a mass `μ z ≥ κ`, the limit of the energies of `u_(φ n)` over small discs
-  about `z` minus that of `v` over the punctured disc, with `∫_{ℝ × [0, 1)} ρ(v) + ∑ μ z ≤ E₀`, and
-  a bubble tree of mass `μ z` along `u ∘ φ`, for the smooth structure `J(z, ·)` frozen at `z`;
-* **the positive end:** a chain of Floer cylinders of `H₁` from `y₁` to `x₁`, running between the
-  same orbits as in that theorem, but with its levels extracted again, with their masses and trees,
-  from the cylinders read at the heights: the levels are the limits of
-  `z ↦ u_(φ n)(z + (σ i n, 0))` off the translates of finite sets `Z i`, and every point of `Z i`
-  carries a mass at least `κ` and a bubble tree of that mass along the cylinders read at the
-  heights, with the energy of the level and its masses together at most `E₀`;
-* **the negative end,** read in the reflected coordinates `w ↦ -w`: the same for the chain of
-  Floer cylinders of `-H₀(-t)` from the reversed orbit `t ↦ y₀(-t)` to `t ↦ x₀(-t)`, read at the
-  heights through `z ↦ u_(φ n)(-(z + (σ' i n, 0)))`.
+* *the limit:* the conclusions of that theorem on the continuation cylinder $`v`, from an orbit
+  $`y_0` of {lean}`H₀` to an orbit $`y_1` of {lean}`H₁`, the limit off the translates of a finite
+  set $`Z`, and every $`z \in Z` carries a mass $`\mu z \ge \kappa`, the limit of the energies of
+  $`u_{\varphi n}` over small discs about $`z` minus that of $`v` over the punctured disc, with
+  $`\int_{\mathbb{R} \times [0, 1)} \rho(v) + \sum \mu z \le E_0`, and a bubble tree of mass
+  $`\mu z` along $`u \circ \varphi`, for the smooth structure $`J(z, \cdot)` frozen at $`z`;
+* *the positive end:* a chain of Floer cylinders of {lean}`H₁` from $`y_1` to $`x_1`, running
+  between the same orbits as in that theorem, but with its levels extracted again, with their masses
+  and trees, from the cylinders read at the heights: the levels are the limits of
+  $`z \mapsto u_{\varphi n}(z + (\sigma i n, 0))` off the translates of finite sets $`Z i`, and
+  every point of $`Z i` carries a mass at least $`\kappa` and a bubble tree of that mass along the
+  cylinders read at the heights, with the energy of the level and its masses together at most
+  $`E_0`;
+* *the negative end,* read in the reflected coordinates $`w \mapsto -w`: the same for the chain of
+  Floer cylinders of $`-H_0(-t)` from the reversed orbit $`t \mapsto y_0(-t)` to
+  $`t \mapsto x_0(-t)`, read at the heights through
+  $`z \mapsto u_{\varphi n}(-(z + (\sigma' i n, 0)))`.
 
-So the limit configuration is a chain of Floer cylinders of `H₀` from `x₀` to `y₀`, the
-continuation cylinder `v` from `y₀` to `y₁`, and a chain of Floer cylinders of `H₁` from `y₁` to
-`x₁`, with a bubble tree at every bubbling point of each of them. -/
+So the limit configuration is a chain of Floer cylinders of {lean}`H₀` from $`x_0` to $`y_0`, the
+continuation cylinder $`v` from $`y_0` to $`y_1`, and a chain of Floer cylinders of {lean}`H₁` from
+$`y_1` to $`x_1`, with a bubble tree at every bubbling point of each of them. -/
 theorem
     exists_pos_forall_exists_strictMono_levels_and_levels_neg_and_isBubbleTree_continuationHomotopy
     (hω : ω.IsNondegenerate) (hH₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H₀))

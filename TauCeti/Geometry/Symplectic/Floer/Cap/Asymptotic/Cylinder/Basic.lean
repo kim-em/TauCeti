@@ -6,49 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Asymptotic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap classes along translated and cut cylinders
 
-A continuous map `u` of `ℝ × ℝ` with `u(s, 0) = u(s, 1)`, whose loops `t ↦ u(s, t)` converge to
-loops `γ₁` as `s → ∞` and `γ₀` as `s → -∞`, such as a Floer cylinder from an input orbit to an
-output orbit, sweeps out a free homotopy of loops from `γ₁` to `γ₀`
-(`TauCeti.cylinderLoopHomotopy`). Lifting cap classes along it
-(`TauCeti.Floer.SphericalCapClass.transportAlong`) gives the class of the cylinder relative to caps
-of its ends (`TauCeti.Floer.cylinderClass`). This file proves two properties of these classes that
-the counts of capped Floer theory rest on.
+A continuous map $`u` of $`\mathbb{R} \times \mathbb{R}` with $`u(s, 0) = u(s, 1)`, whose loops
+$`t \mapsto u(s, t)` converge to loops $`\gamma_1` as $`s \to \infty` and $`\gamma_0` as
+$`s \to -\infty`, such as a Floer cylinder from an input orbit to an output orbit, sweeps out a free
+homotopy of loops from $`\gamma_1` to $`\gamma_0` ({name}`TauCeti.cylinderLoopHomotopy`). Lifting
+cap classes along it ({name}`TauCeti.Floer.SphericalCapClass.transportAlong`) gives the class of the
+cylinder relative to caps of its ends ({name}`TauCeti.Floer.cylinderClass`). This file proves two
+properties of these classes that the counts of capped Floer theory rest on.
 
-* **Translation invariance.** The translated cylinder `(s, t) ↦ u(s + c, t)` lifts cap classes as
-  `u` does (`TauCeti.Floer.SphericalCapClass.transportAlong_cylinderLoopHomotopy_comp_add`), so it
-  has the class of `u` (`TauCeti.Floer.cylinderClass_transportAlong_cylinderLoopHomotopy_comp_add`).
-  The moduli spaces of Floer cylinders are divided by the translations of `ℝ`, and this is what
-  makes the class of a point of the quotient well defined.
-* **Additivity under cutting.** Cut `u` at the height `L`, whose loop is `γ`, into its upper half
-  `(s, t) ↦ u(max s L, t)`, from `γ₁` to `γ`, and its lower half `(s, t) ↦ u(min s L, t)`, from `γ`
-  to `γ₀`. Lifting a cap class along `u` is lifting it along the upper half and then along the
-  lower half
-  (`TauCeti.Floer.SphericalCapClass.transportAlong_cylinderLoopHomotopy_min_transportAlong_max`),
-  so the class of `u` relative to caps of two orbits is minus the sum of the classes of its two
-  halves relative to any cap class of the loop `γ` at the cut, read on the cap classes of the loops
-  (`TauCeti.Floer.cylinderClass_transportAlong_cylinderLoopHomotopy_eq_neg_add`); the sign is the
-  one relating classes of orbit cap classes to classes of cap classes of loops
-  (`TauCeti.Floer.OrbitCapClass.cylinderClass_transportAlong`). This is the
-  splitting of the class of a cylinder along a long neck, where it is close to a broken trajectory.
+* *Translation invariance.* The translated cylinder $`(s, t) \mapsto u(s + c, t)` lifts cap classes
+  as $`u` does
+  ({forward}`TauCeti.Floer.SphericalCapClass.transportAlong_cylinderLoopHomotopy_comp_add`), so it
+  has the class of $`u`
+  ({forward}`TauCeti.Floer.cylinderClass_transportAlong_cylinderLoopHomotopy_comp_add`). The moduli
+  spaces of Floer cylinders are divided by the translations of $`\mathbb{R}`, and this is what makes
+  the class of a point of the quotient well defined.
+* *Additivity under cutting.* Cut $`u` at the height $`L`, whose loop is $`\gamma`, into its upper
+  half $`(s, t) \mapsto u(\max s L, t)`, from $`\gamma_1` to $`\gamma`, and its lower half
+  $`(s, t) \mapsto u(\min s L, t)`, from $`\gamma` to $`\gamma_0`. Lifting a cap class along $`u` is
+  lifting it along the upper half and then along the lower half
+  ({forward}`TauCeti.Floer.SphericalCapClass.transportAlong_cylinderLoopHomotopy_min_transportAlong_max`),
+  so the class of $`u` relative to caps of two orbits is minus the sum of the classes of its two
+  halves relative to any cap class of the loop $`\gamma` at the cut, read on the cap classes of the
+  loops ({forward}`TauCeti.Floer.cylinderClass_transportAlong_cylinderLoopHomotopy_eq_neg_add`); the
+  sign is the one relating classes of orbit cap classes to classes of cap classes of loops
+  ({name}`TauCeti.Floer.OrbitCapClass.cylinderClass_transportAlong`). This is the splitting of the
+  class of a cylinder along a long neck, where it is close to a broken trajectory.
 
-Both come from the same fact: the free homotopy swept out by `(s, t) ↦ u(φ s, t)` is the one swept
-out by `u` read along the path traced by `s ↦ sigmoid (φ s)`
-(`TauCeti.exists_cylinderLoopHomotopy_comp_add_eq_reparamTime`,
-`TauCeti.exists_cylinderLoopHomotopy_trans_eq_reparamTime`), and a time reparametrization does not
-change transport (`TauCeti.Floer.SphericalCapClass.transportAlong_reparamTime`). The class
+Both come from the same fact: the free homotopy swept out by $`(s, t) \mapsto u(\varphi s, t)` is
+the one swept out by $`u` read along the path traced by
+$`s \mapsto \operatorname{sigmoid}(\varphi(s))`
+({name}`TauCeti.exists_cylinderLoopHomotopy_comp_add_eq_reparamTime`,
+{name}`TauCeti.exists_cylinderLoopHomotopy_trans_eq_reparamTime`), and a time reparametrization does
+not change transport ({name}`TauCeti.Floer.SphericalCapClass.transportAlong_reparamTime`). The class
 additivity then follows since transport preserves differences of cap classes
-(`TauCeti.Floer.SphericalCapClass.transportAlong_vsub_transportAlong`).
+({name}`TauCeti.Floer.SphericalCapClass.transportAlong_vsub_transportAlong`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 12.1, on capped orbits and the classes of Floer
   cylinders.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524, Section 3, on capped orbits.
 -/
 
@@ -73,8 +79,9 @@ namespace SphericalCapClass
 
 variable {a b : M} {γ₀ : Path a a} {γ₁ : Path b b}
 
-/-- **Translating a cylinder does not change transport of cap classes.** Lifting a cap class of
-`γ₁` along the translated cylinder `(s, t) ↦ u(s + s₀, t)` is lifting it along `u`. -/
+/-- *Translating a cylinder does not change transport of cap classes.* Lifting a cap class of
+{lean}`γ₁` along the translated cylinder $`(s, t) \mapsto u(s + s_0, t)` is lifting it along
+{lean}`u`. -/
 theorem transportAlong_cylinderLoopHomotopy_comp_add (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))
@@ -89,9 +96,10 @@ theorem transportAlong_cylinderLoopHomotopy_comp_add (hu : Continuous u)
     exists_cylinderLoopHomotopy_comp_add_eq_reparamTime hu hper h₀ h₁ s₀
   rw [h, transportAlong_reparamTime]
 
-/-- **Cutting a cylinder splits transport of cap classes.** Cut the cylinder `u` at the height `L`,
-whose loop is `γ`. Lifting a cap class of `γ₁` along the upper half `(s, t) ↦ u(max s L, t)` and
-then along the lower half `(s, t) ↦ u(min s L, t)` is lifting it along `u`. -/
+/-- *Cutting a cylinder splits transport of cap classes.* Cut the cylinder {lean}`u` at the height
+{lean}`L`, whose loop is {lean}`γ`. Lifting a cap class of {lean}`γ₁` along the upper half
+$`(s, t) \mapsto u(\max s L, t)` and then along the lower half $`(s, t) \mapsto u(\min s L, t)` is
+lifting it along {lean}`u`. -/
 theorem transportAlong_cylinderLoopHomotopy_min_transportAlong_max
     (hu : Continuous u) (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))
@@ -123,7 +131,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {X : ℝ → (x : M) → TangentSpace I x}
   {x₀ x₁ : contractiblePeriodicSolutions X 1}
 
-/-- **Translating a cylinder between orbits does not change transport of their cap classes.** -/
+/-- *Translating a cylinder between orbits does not change transport of their cap classes.* -/
 theorem OrbitCapClass.transportAlong_cylinderLoopHomotopy_comp_add (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 (orbitLoop x₀).toContinuousMap))
@@ -141,9 +149,9 @@ theorem OrbitCapClass.transportAlong_cylinderLoopHomotopy_comp_add (hu : Continu
 
 variable [PathConnectedSpace M]
 
-/-- **A translated cylinder has the same class.** The class of the translated cylinder
-`(s, t) ↦ u(s + s₀, t)` relative to cap classes `q₁` of the input orbit and `q₀` of the output
-orbit is the class of `u`. -/
+/-- *A translated cylinder has the same class.* The class of the translated cylinder
+$`(s, t) \mapsto u(s + s_0, t)` relative to cap classes {lean}`q₁` of the input orbit and {lean}`q₀`
+of the output orbit is the class of {lean}`u`. -/
 theorem cylinderClass_transportAlong_cylinderLoopHomotopy_comp_add (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 (orbitLoop x₀).toContinuousMap))
@@ -159,13 +167,14 @@ theorem cylinderClass_transportAlong_cylinderLoopHomotopy_comp_add (hu : Continu
   rw [cylinderClass_def, cylinderClass_def,
     OrbitCapClass.transportAlong_cylinderLoopHomotopy_comp_add hu hper h₀ h₁ s₀]
 
-/-- **The class of a cylinder is minus the sum of the classes of its halves.** Cut a cylinder `u`
-from the orbit `x₁` to the orbit `x₀` at the height `L`, whose loop is `γ`, and pick any cap class
-`q` of `γ`. The class of `u` relative to cap classes `q₁` of `x₁` and `q₀` of `x₀` is minus the
-sum of the class `q -ᵥ T₊ q₁` of its upper half `T₊ : (s, t) ↦ u(max s L, t)` and the class
-`q₀ -ᵥ T₋ q` of its lower half `T₋ : (s, t) ↦ u(min s L, t)`, read on the cap classes of the
-loops; the sign is the one relating classes of orbit cap classes to classes of cap classes of loops
-(`TauCeti.Floer.OrbitCapClass.cylinderClass_transportAlong`). -/
+/-- *The class of a cylinder is minus the sum of the classes of its halves.* Cut a cylinder
+{lean}`u` from the orbit {lean}`x₁` to the orbit {lean}`x₀` at the height {lean}`L`, whose loop is
+{lean}`γ`, and pick any cap class {lean}`q` of {lean}`γ`. The class of {lean}`u` relative to cap
+classes {lean}`q₁` of {lean}`x₁` and {lean}`q₀` of {lean}`x₀` is minus the sum of the class
+$`q -_v T_+ q_1` of its upper half $`T_+ : (s, t) \mapsto u(\max s L, t)` and the class
+$`q_0 -_v T_- q` of its lower half $`T_- : (s, t) \mapsto u(\min s L, t)`, read on the cap classes
+of the loops; the sign is the one relating classes of orbit cap classes to classes of cap classes of
+loops ({name}`TauCeti.Floer.OrbitCapClass.cylinderClass_transportAlong`). -/
 theorem cylinderClass_transportAlong_cylinderLoopHomotopy_eq_neg_add (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 (orbitLoop x₀).toContinuousMap))

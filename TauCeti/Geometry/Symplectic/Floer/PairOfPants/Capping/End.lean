@@ -11,32 +11,37 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Basic
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The negative plane datum in the end coordinates of its end at `∞`
+# The negative plane datum in the end coordinates of its end at $`\infty`
 
-The negative plane datum of a period-one Hamiltonian `H`
-(`TauCeti.Floer.negativePlanePerturbation`), used to cap an input end of the pair of pants, is
-read here in the end coordinates `z = (s, t)` of its end at `∞`, through the end chart `φ_∞`
-(`TauCeti.Floer.endChart`).
+The negative plane datum of a period-one Hamiltonian $`H`
+({name}`TauCeti.Floer.negativePlanePerturbation`), used to cap an input end of the pair of pants, is
+read here in the end coordinates $`z = (s, t)` of its end at $`\infty`, through the end chart
+$`\varphi_{\infty}` ({name}`TauCeti.Floer.endChart`).
 
-* **The data.** The negative plane datum of `H` pulls back along `φ_∞` to the datum
-  `β(-s - 1) H(t) dt` of the negative PSS plane in its end coordinates
-  (`TauCeti.Floer.perturbationPullback_endChart_inf_negativePlanePerturbation`, with
-  `TauCeti.Floer.PSSPlane.endComponent`).
-* **The equation.** Since `φ_∞` is holomorphic, a solution of the plane equation read through
-  `φ_∞` solves the equation of these data
-  (`isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation` in the
-  namespace `TauCeti.SmoothTwoForm`).
-* **The energy.** The energy density of the reading is the Jacobian of `φ_∞` times that of the
-  solution (`floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation` in the same
-  namespace), so on a band of angular width one the energy over a region is the energy over its
-  image (`integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation` in the
-  namespace `TauCeti.SmoothTwoForm`).
+* *The data.* The negative plane datum of $`H` pulls back along $`\varphi_{\infty}` to the datum
+  $`\beta(-s - 1) H(t) dt` of the negative PSS plane in its end coordinates
+  ({forward}`TauCeti.Floer.perturbationPullback_endChart_inf_negativePlanePerturbation`, with
+  {name}`TauCeti.Floer.PSSPlane.endComponent`).
+* *The equation.* Since $`\varphi_{\infty}` is holomorphic, a solution of the plane equation read
+  through $`\varphi_{\infty}` solves the equation of these data
+  ({forward (full := TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation)}`isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation`
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
+* *The energy.* The energy density of the reading is the Jacobian of $`\varphi_{\infty}` times that
+  of the solution
+  ({forward (full := TauCeti.SmoothTwoForm.floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation)}`floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation`
+  in the same namespace), so on a band of angular width one the energy over a region is the energy
+  over its image
+  ({forward (full := TauCeti.SmoothTwoForm.integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation)}`integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation`
+  in the namespace {name}`TauCeti.SmoothTwoForm`).
 
 These are used by
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Plane` to read the
-inserted plane of the capping families in end coordinates.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Capping.LongNeck.Plane`
+to read the inserted plane of the capping families in end coordinates.
 -/
 
 public section
@@ -49,10 +54,10 @@ namespace TauCeti.Floer
 
 variable {X : Type*} {H : ℝ → X → ℝ}
 
-/-- **The negative plane datum in end coordinates.** The pullback of the negative plane datum of
-a period-one Hamiltonian `H` along the end chart `φ_∞` of the end at `∞`, evaluated on a tangent
-vector `v`, is the component along `v` of the datum `β(-s - 1) H(t) dt` of the negative PSS plane in
-its end coordinates. -/
+/-- *The negative plane datum in end coordinates.* The pullback of the negative plane datum of a
+period-one Hamiltonian {lean}`H` along the end chart $`\varphi_{\infty}` of the end at $`\infty`,
+evaluated on a tangent vector {lean}`v`, is the component along {lean}`v` of the datum
+$`\beta(-s - 1) H(t) dt` of the negative PSS plane in its end coordinates. -/
 theorem perturbationPullback_endChart_inf_negativePlanePerturbation (hH : Periodic H 1)
     (v : ℝ × ℝ) :
     perturbationPullback (endChart inf)
@@ -75,10 +80,11 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : ℝ → M → ℝ}
 
-/-- **The Floer equation of the negative plane in end coordinates.** If `u` solves the Floer
-equation of the negative plane datum of `H` at the image `φ_∞(z)` of `z` under the end chart of the
-end at `∞`, then `u ∘ φ_∞` solves at `z` the Floer equation of the datum of the negative PSS plane
-in its end coordinates, for the same almost complex structure, because `φ_∞` is holomorphic. -/
+/-- *The Floer equation of the negative plane in end coordinates.* If {lean}`u` solves the Floer
+equation of the negative plane datum of {lean}`H` at the image $`\varphi_{\infty}(z)` of {lean}`z`
+under the end chart of the end at $`\infty`, then $`u \circ \varphi_{\infty}` solves at {lean}`z`
+the Floer equation of the datum of the negative PSS plane in its end coordinates, for the same
+almost complex structure, because $`\varphi_{\infty}` is holomorphic. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePerturbation
     (ω : SmoothTwoForm I M) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {z : ℝ × ℝ} {u : ℝ × ℝ → M}
@@ -100,9 +106,10 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_endChart_inf_negativePlanePertu
     perturbationPullback_endChart_inf_negativePlanePerturbation hH,
     equivRealProdCLM_symm_stdComplexLineReal, equivRealProdCLM_symm_stdComplexLineImag] at h'
 
-/-- **The energy density of the negative plane in end coordinates.** The energy density of
-`u ∘ φ_∞` for the datum of the negative PSS plane in its end coordinates is the Jacobian of the end
-chart `φ_∞` at `z` times the energy density of `u` for the negative plane datum at `φ_∞(z)`. -/
+/-- *The energy density of the negative plane in end coordinates.* The energy density of
+$`u \circ \varphi_{\infty}` for the datum of the negative PSS plane in its end coordinates is the
+Jacobian of the end chart $`\varphi_{\infty}` at {lean}`z` times the energy density of {lean}`u` for
+the negative plane datum at $`\varphi_{\infty}(z)`. -/
 theorem floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     {z : ℝ × ℝ} {u : ℝ × ℝ → M} (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (endChart inf z)) :
@@ -122,10 +129,11 @@ theorem floerEnergyDensity_comp_endChart_inf_negativePlanePerturbation (ω : Smo
     perturbationPullback_endChart_inf_negativePlanePerturbation hH,
     equivRealProdCLM_symm_stdComplexLineReal, equivRealProdCLM_symm_stdComplexLineImag] at h
 
-/-- **The energy of the negative plane in end coordinates.** On a measurable subset `Ω` of a band
-`ℝ × [t₀, t₀ + 1)` of angular width one, the energy of `u` for the negative plane datum of `H` over
-the image `φ_∞(Ω)` under the end chart of the end at `∞` is the energy of `u ∘ φ_∞` over `Ω` for the
-datum of the negative PSS plane in its end coordinates. -/
+/-- *The energy of the negative plane in end coordinates.* On a measurable subset {lean}`Ω` of a
+band $`\mathbb{R} \times [t_0, t_0 + 1)` of angular width one, the energy of {lean}`u` for the
+negative plane datum of {lean}`H` over the image $`\varphi_{\infty}(\Omega)` under the end chart of
+the end at $`\infty` is the energy of $`u \circ \varphi_{\infty}` over {lean}`Ω` for the datum of
+the negative PSS plane in its end coordinates. -/
 theorem integral_floerEnergyDensity_image_endChart_inf_negativePlanePerturbation
     (ω : SmoothTwoForm I M) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {Ω : Set (ℝ × ℝ)} {t₀ : ℝ}

@@ -10,73 +10,80 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Reflection
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No bubbling along a finite-energy cylindrical end in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold, `H : ℝ → M → ℝ` a Hamiltonian, `1`-periodic in time, and `J_t` almost complex
-structures on the tangent spaces of `M`, `1`-periodic in `t`, with `J_t` and the Hamiltonian
-vector fields `X_{H_t}` `C²` in the charts of `M`. Let `u` be a finite-energy solution of the Floer
-equation
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, $`H : \mathbb{R} \to M \to \mathbb{R}` a Hamiltonian, $`1`-periodic in time,
+and $`J_t` almost complex structures on the tangent spaces of $`M`, $`1`-periodic in $`t`, with
+$`J_t` and the Hamiltonian vector fields $`X_{H_t}` $`C^2` in the charts of $`M`. Let $`u` be a
+finite-energy solution of the Floer equation
 
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0`
+$`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`
 
-on a half-cylinder `(a, ∞) × ℝ / ℤ`. This is a cylindrical end of a punctured Floer domain, such as
-an end of a pair of pants or of a PSS plane, on which the Floer data are cylindrical. Sizes in `M`
-are measured through a `C¹` map `e : M → F` into a normed space, injective and with injective
-differential, such as a Whitney embedding of `M`
-(`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`), with respect to which the
-structures are uniformly tame: `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+on a half-cylinder $`(a, \infty) \times \mathbb{R} / \mathbb{Z}`. This is a cylindrical end of a
+punctured Floer domain, such as an end of a pair of pants or of a PSS plane, on which the Floer data
+are cylindrical. Sizes in $`M` are measured through a $`C^1` map $`e : M \to F` into a normed space,
+injective and with injective differential, such as a Whitney embedding of $`M`
+({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean")}`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`),
+with respect to which the structures are uniformly tame: $`c \|d e \, v\|^2 \le \omega(v, J_t v)`
+with $`c > 0`.
 
-The results are in the namespace `TauCeti.SmoothTwoForm`.
+The results are in the namespace {name}`TauCeti.SmoothTwoForm`.
 
-* **No bubbling along the end.** The Floer energy density of `u` is bounded on every half-cylinder
-  `[b, ∞) × ℝ` with `b > a` (`IsNondegenerate.exists_forall_floerEnergyDensity_le_of_floer`), and
-  hence so is the derivative of `e ∘ u`
-  (`IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer`). Far out along the end, every
-  window `(s - 1, s + 1) × [0, 1]` has small energy, because the energy over `(a, ∞) × [0, 1]` is
-  finite (`TauCeti.tendsto_setLIntegral_of_eventually_subset`), and small energy over a window
-  bounds the energy density at its centre
-  (`IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le`). On the remaining
-  compact part of the end the density is continuous, and by periodicity in `t`
-  (`floerEnergyDensity_add_one_of_isOpen`) the strip `[b, ∞) × [0, 1]` controls the whole
-  half-cylinder.
-* **Convergence along the whole end.** If every `1`-periodic orbit of `X_{H_t}` is nondegenerate,
-  the loops `t ↦ u(s, t)` converge as `s → ∞` to a single `1`-periodic orbit, uniformly after
-  applying `e` and pointwise in `M`
-  (`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical`).
-  For a `C¹` Hamiltonian it suffices that every `1`-periodic orbit is isolated
-  (`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated`, in
-  the same namespace). The convergence theorem for finite-energy half-cylinders in a manifold
-  (`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer`) assumes a bound
-  on the derivative of `e ∘ u`; for cylindrical data on a closed manifold the bound above supplies
-  it. This is the asymptotic condition under which Floer cylinders and pairs of pants
-  are counted, with no assumption on the derivative of the solution.
-* **The negative end.** The same holds as `s → -∞` for a finite-energy Floer half-cylinder
-  `(-∞, a) × ℝ / ℤ`
-  (`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_of_cylindrical`).
-  The reflection `v(s, t) = u(-s, -t)` is a finite-energy Floer half-cylinder `(-a, ∞) × ℝ / ℤ` for
-  the reflected data `H∨_t = -H_{-t}` and `J∨_t = J_{-t}`
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`,
-  `TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_neg`), whose `1`-periodic orbits are
-  the reversed orbits of `H`
-  (`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`). The
-  reversed orbits are isolated because the orbits of `H` are nondegenerate
-  (`TauCeti.SmoothTwoForm.forall_mem_periodicSolutions_hamiltonianVectorField_neg_eventually_eq`),
-  which is what the convergence theorem for `v` needs.
+* *No bubbling along the end.* The Floer energy density of $`u` is bounded on every half-cylinder
+  $`[b, \infty) \times \mathbb{R}` with $`b > a`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_floerEnergyDensity_le_of_floer)}`IsNondegenerate.exists_forall_floerEnergyDensity_le_of_floer`),
+  and hence so is the derivative of $`e \circ u`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer)}`IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer`).
+  Far out along the end, every window $`(s - 1, s + 1) \times [0, 1]` has small energy, because the
+  energy over $`(a, \infty) \times [0, 1]` is finite
+  ({name}`TauCeti.tendsto_setLIntegral_of_eventually_subset`), and small energy over a window bounds
+  the energy density at its centre
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le)}`IsNondegenerate.exists_pos_forall_floerEnergyDensity_le_of_setLIntegral_le`).
+  On the remaining compact part of the end the density is continuous, and by periodicity in $`t`
+  ({name (full := TauCeti.SmoothTwoForm.floerEnergyDensity_add_one_of_isOpen)}`floerEnergyDensity_add_one_of_isOpen`)
+  the strip $`[b, \infty) \times [0, 1]` controls the whole half-cylinder.
+* *Convergence along the whole end.* If every $`1`-periodic orbit of $`X_{H_t}` is nondegenerate,
+  the loops $`t \mapsto u(s, t)` converge as $`s \to \infty` to a single $`1`-periodic orbit,
+  uniformly after applying $`e` and pointwise in $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical`).
+  For a $`C^1` Hamiltonian it suffices that every $`1`-periodic orbit is isolated
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated`,
+  in the same namespace). The convergence theorem for finite-energy half-cylinders in a manifold
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer`)
+  assumes a bound on the derivative of $`e \circ u`; for cylindrical data on a closed manifold the
+  bound above supplies it. This is the asymptotic condition under which Floer cylinders and pairs of
+  pants are counted, with no assumption on the derivative of the solution.
+* *The negative end.* The same holds as $`s \to -\infty` for a finite-energy Floer half-cylinder
+  $`(-\infty, a) \times \mathbb{R} / \mathbb{Z}`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_of_cylindrical)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_of_cylindrical`).
+  The reflection $`v(s, t) = u(-s, -t)` is a finite-energy Floer half-cylinder
+  $`(-a, \infty) \times \mathbb{R} / \mathbb{Z}` for the reflected data $`H^\vee_t = -H_{-t}` and
+  $`J^\vee_t = J_{-t}`
+  ({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_neg_iff`,
+  {name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_comp_neg`), whose $`1`-periodic orbits
+  are the reversed orbits of $`H`
+  ({name}`TauCeti.SmoothTwoForm.comp_neg_mem_periodicSolutions_hamiltonianVectorField_iff`). The
+  reversed orbits are isolated because the orbits of $`H` are nondegenerate
+  ({name}`TauCeti.SmoothTwoForm.forall_mem_periodicSolutions_hamiltonianVectorField_neg_eventually_eq`),
+  which is what the convergence theorem for $`v` needs.
 
 In a symplectic vector space the corresponding bound is
-`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_floer`, where bubbling cannot occur at
-all. In a closed manifold bubbles can form, but each carries a fixed quantum of energy, which the
-end of a finite-energy solution does not have.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.CylindricalEnd")}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_floer`,
+where bubbling cannot occur at all. In a closed manifold bubbles can form, but each carries a fixed
+quantum of energy, which the end of a finite-energy solution does not have.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   nondegenerate orbits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6,
   on bubbling off finitely many points.
 -/
 
@@ -93,16 +100,17 @@ variable {E HM M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ} {e : M → F}
   {J : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {u : ℝ × ℝ → M} {a : ℝ}
 
-/-- **Finite-energy Floer half-cylinders in a closed manifold have bounded energy density.** Let
-`ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, `H` a `C¹` Hamiltonian,
-`1`-periodic in time, and `J_t` almost complex structures, with `J_t` and the Hamiltonian vector
-fields `X_{H_t}` `C²` in the charts of `M`. Let `e : M → F` be a `C¹` injective map with injective
-differential, with the structures uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+/-- *Finite-energy Floer half-cylinders in a closed manifold have bounded energy density.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, {lean}`H` a
+$`C^1` Hamiltonian, $`1`-periodic in time, and $`J_t` almost complex structures, with $`J_t` and the
+Hamiltonian vector fields $`X_{H_t}` $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential, with the structures uniformly tame with respect to
+{lean}`e`, $`c \|d e \, v\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-Let `u` be `C³` on the half-cylinder `(a, ∞) × ℝ`, of period one in `t`, solving the Floer equation
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there, with finite energy over `(a, ∞) × [0, 1]`. Then
-for every `b > a` the Floer energy density of `u` is bounded on `[b, ∞) × ℝ`. -/
+Let {lean}`u` be $`C^3` on the half-cylinder $`(a, \infty) \times \mathbb{R}`, of period one in
+$`t`, solving the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` there,
+with finite energy over $`(a, \infty) \times [0, 1]`. Then for every $`b > a` the Floer energy
+density of {lean}`u` is bounded on $`[b, \infty) \times \mathbb{R}`. -/
 theorem exists_forall_floerEnergyDensity_le_of_floer (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ∀ α, ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α fun z : ℝ × ℝ ↦ J z.2)
@@ -161,9 +169,9 @@ theorem exists_forall_floerEnergyDensity_le_of_floer (hω : ω.IsNondegenerate)
   · exact (hA' (mem_image_of_mem ρ (show (z.1, t) ∈ Icc b (max S a + 1) ×ˢ Icc 0 1 from
       ⟨⟨hz, h.le⟩, Ico_subset_Icc_self ht⟩))).trans (le_max_right _ _)
 
-/-- **Finite-energy Floer half-cylinders in a closed manifold have bounded derivative.** Under the
-hypotheses of `exists_forall_floerEnergyDensity_le_of_floer`, for every `b > a` the derivative of
-`e ∘ u` is bounded on `[b, ∞) × ℝ`. -/
+/-- *Finite-energy Floer half-cylinders in a closed manifold have bounded derivative.* Under the
+hypotheses of {name}`exists_forall_floerEnergyDensity_le_of_floer`, for every $`b > a` the
+derivative of $`e \circ u` is bounded on $`[b, \infty) \times \mathbb{R}`. -/
 theorem exists_forall_norm_fderiv_comp_le_of_floer (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hHper : Periodic H 1)
     (hJ : ∀ α, ContDiffOn ℝ 2 (Floer.almostComplexInChartAt I α fun z : ℝ × ℝ ↦ J z.2)
@@ -192,19 +200,20 @@ theorem exists_forall_norm_fderiv_comp_le_of_floer (hω : ω.IsNondegenerate)
     ((norm_mvfderiv_hamiltonianVectorField_zero_le_zero ω e (u z)).trans (le_max_right B 0))
     ((hB z.2 (u z)).trans (le_max_left _ _)) (hfl z hzU) (hA z hz)
 
-/-- **Convergence of a finite-energy Floer half-cylinder in a closed manifold to an isolated orbit,
-for cylindrical data.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`,
-`H` a `C¹` Hamiltonian, `1`-periodic in time, all of whose `1`-periodic orbits `x` are isolated at
-`t = 0`: no other `1`-periodic orbit starts close to `x 0`. Let `J_t` be almost complex structures,
-with `J_t` and the Hamiltonian vector fields `X_{H_t}` `C²` in the charts of `M`. Let `e : M → F`
-be a `C¹` injective map with injective differential into a finite-dimensional normed space, such as
-a Whitney embedding, with the structures uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+/-- *Convergence of a finite-energy Floer half-cylinder in a closed manifold to an isolated orbit,
+for cylindrical data.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, {lean}`H` a $`C^1` Hamiltonian, $`1`-periodic in time, all of whose $`1`-periodic orbits
+$`x` are isolated at $`t = 0`: no other $`1`-periodic orbit starts close to $`x(0)`. Let $`J_t` be
+almost complex structures, with $`J_t` and the Hamiltonian vector fields $`X_{H_t}` $`C^2` in the
+charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective map with injective differential into a
+finite-dimensional normed space, such as a Whitney embedding, with the structures uniformly tame
+with respect to {lean}`e`, $`c \|d e \, v\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-Let `u` be `C³` on the half-cylinder `(a, ∞) × ℝ`, of period one in `t`, solving the Floer equation
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there, with finite energy over `(a, ∞) × [0, 1]`. Then
-the loops `t ↦ u(s, t)` converge, as `s → ∞`, to a single `1`-periodic orbit `x`, pointwise in `M`
-and uniformly after applying `e`. No bound on the derivative of `u` is assumed. -/
+Let {lean}`u` be $`C^3` on the half-cylinder $`(a, \infty) \times \mathbb{R}`, of period one in
+$`t`, solving the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` there,
+with finite energy over $`(a, \infty) \times [0, 1]`. Then the loops $`t \mapsto u(s, t)` converge,
+as $`s \to \infty`, to a single $`1`-periodic orbit $`x`, pointwise in {lean}`M` and uniformly after
+applying {lean}`e`. No bound on the derivative of {lean}`u` is assumed. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical_of_isolated
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry H)) (hHper : Periodic H 1)
@@ -249,18 +258,20 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindri
       fun x hx _ ↦ (hiso x hx).mono fun _ hy x' hx' _ ↦ hy x' hx'
   exact ⟨x, hx, h⟩
 
-/-- **Convergence of a finite-energy Floer half-cylinder in a closed manifold to a nondegenerate
-orbit, for cylindrical data.** Let `ω` be a nondegenerate two-form on a compact boundaryless
-manifold `M`, `H` a `C²` Hamiltonian, `1`-periodic in time, all of whose `1`-periodic orbits are
-nondegenerate, and `J_t` almost complex structures, with `J_t` and the Hamiltonian vector fields
-`X_{H_t}` `C²` in the charts of `M`. Let `e : M → F` be a `C¹` injective map with injective
-differential into a finite-dimensional normed space, such as a Whitney embedding, with the
-structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+/-- *Convergence of a finite-energy Floer half-cylinder in a closed manifold to a nondegenerate
+orbit, for cylindrical data.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless
+manifold {lean}`M`, {lean}`H` a $`C^2` Hamiltonian, $`1`-periodic in time, all of whose
+$`1`-periodic orbits are nondegenerate, and $`J_t` almost complex structures, with $`J_t` and the
+Hamiltonian vector fields $`X_{H_t}` $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space, such as a
+Whitney embedding, with the structures uniformly tame with respect to {lean}`e`,
+$`c \|d e \, v\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-Let `u` be `C³` on the half-cylinder `(a, ∞) × ℝ`, of period one in `t`, solving the Floer equation
-`∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there, with finite energy over `(a, ∞) × [0, 1]`. Then
-the loops `t ↦ u(s, t)` converge, as `s → ∞`, to a single `1`-periodic orbit `x`, pointwise in `M`
-and uniformly after applying `e`. No bound on the derivative of `u` is assumed. -/
+Let {lean}`u` be $`C^3` on the half-cylinder $`(a, \infty) \times \mathbb{R}`, of period one in
+$`t`, solving the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0` there,
+with finite energy over $`(a, \infty) \times [0, 1]`. Then the loops $`t \mapsto u(s, t)` converge,
+as $`s \to \infty`, to a single $`1`-periodic orbit $`x`, pointwise in {lean}`M` and uniformly after
+applying {lean}`e`. No bound on the derivative of {lean}`u` is assumed. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindrical
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H)) (hHper : Periodic H 1)
@@ -290,10 +301,10 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_of_floer_of_cylindri
       hω.eventually_forall_mem_periodicSolutions_hamiltonianVectorField_eq hH hx (hnd x hx)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- The reflection `v(s, t) = u(-s, -t)` of a `C³` finite-energy Floer half-cylinder
-`(-∞, a) × ℝ` for `H_t dt` and `J_t`, of period one in `t`, is a `C³` finite-energy Floer
-half-cylinder `(-a, ∞) × ℝ` of period one in `t`, for the reflected data `H∨_t = -H_{-t}` and
-`J∨_t = J_{-t}`. -/
+/-- The reflection $`v(s, t) = u(-s, -t)` of a $`C^3` finite-energy Floer half-cylinder
+$`(-\infty, a) \times \mathbb{R}` for $`H_t dt` and $`J_t`, of period one in $`t`, is a $`C^3`
+finite-energy Floer half-cylinder $`(-a, \infty) \times \mathbb{R}` of period one in $`t`, for the
+reflected data $`H^\vee_t = -H_{-t}` and $`J^\vee_t = J_{-t}`. -/
 private theorem halfCylinder_comp_neg (hHper : Periodic H 1)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 3 u (Iio a ×ˢ univ))
     (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1)
@@ -333,19 +344,20 @@ private theorem halfCylinder_comp_neg (hHper : Periodic H 1)
   rw [← Measure.volume_eq_prod] at h
   rwa [h]
 
-/-- **Convergence of the negative end of a finite-energy Floer cylinder in a closed manifold to a
-nondegenerate orbit, for cylindrical data.** Let `ω` be a nondegenerate two-form on a compact
-boundaryless manifold `M`, `H` a `C²` Hamiltonian, `1`-periodic in time, all of whose `1`-periodic
-orbits are nondegenerate, and `J_t` almost complex structures, with `J_t` and the Hamiltonian
-vector fields `X_{H_t}` `C²` in the charts of `M`. Let `e : M → F` be a `C¹` injective map with
-injective differential into a finite-dimensional normed space, such as a Whitney embedding, with
-the structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`.
+/-- *Convergence of the negative end of a finite-energy Floer cylinder in a closed manifold to a
+nondegenerate orbit, for cylindrical data.* Let {lean}`ω` be a nondegenerate two-form on a compact
+boundaryless manifold {lean}`M`, {lean}`H` a $`C^2` Hamiltonian, $`1`-periodic in time, all of whose
+$`1`-periodic orbits are nondegenerate, and $`J_t` almost complex structures, with $`J_t` and the
+Hamiltonian vector fields $`X_{H_t}` $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be a
+$`C^1` injective map with injective differential into a finite-dimensional normed space, such as a
+Whitney embedding, with the structures uniformly tame with respect to {lean}`e`,
+$`c \|d e \, v\|^2 \le \omega(v, J_t v)` with $`c > 0`.
 
-Let `u` be `C³` on the negative half-cylinder `(-∞, a) × ℝ`, of period one in `t`, solving the
-Floer equation `∂_s u + J_t(u) (∂_t u - X_{H_t}(u)) = 0` there, with finite energy over
-`(-∞, a) × [0, 1]`. Then the loops `t ↦ u(s, t)` converge, as `s → -∞`, to a single `1`-periodic
-orbit `x`, pointwise in `M` and uniformly after applying `e`. No bound on the derivative of `u` is
-assumed. -/
+Let {lean}`u` be $`C^3` on the negative half-cylinder $`(-\infty, a) \times \mathbb{R}`, of period
+one in $`t`, solving the Floer equation $`\partial_s u + J_t(u) (\partial_t u - X_{H_t}(u)) = 0`
+there, with finite energy over $`(-\infty, a) \times [0, 1]`. Then the loops $`t \mapsto u(s, t)`
+converge, as $`s \to -\infty`, to a single $`1`-periodic orbit $`x`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. No bound on the derivative of {lean}`u` is assumed. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_of_cylindrical
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate)
     (hH : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 2 (uncurry H)) (hHper : Periodic H 1)

@@ -12,112 +12,128 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.MeasureTheory.Integral.Rectangle
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of continuation cylinders
 
 Floer continuation maps, and the cylinders inserted when the end Hamiltonians of a pair of pants
-are changed, count solutions `u : ℝ × [0, 1] → V` of the Floer equation
+are changed, count solutions $`u : \mathbb{R} \times [0, 1] \to V` of the Floer equation
 
-`∂_s u + J_{(s, t)} (∂_t u - X_{H_{(s, t)}}(u)) = 0`
+$`\partial_s u + J_{(s, t)} (\partial_t u - X_{H_{(s, t)}}(u)) = 0`
 
-for an `s`-dependent family of Hamiltonians `H_{(s, t)}`, that is, for the perturbation one-form
-`K = H_{(s, t)} dt`, with domain-dependent almost complex structures `J_{(s, t)}`. Its curvature
-is `R_K = ∂_s H`, so, unlike for a cylindrical perturbation, the energy is no longer the change of
-action. This file proves the energy and action bounds of continuation cylinders in a symplectic
-vector space for the standard interpolation between two Hamiltonians.
+for an $`s`-dependent family of Hamiltonians $`H_{(s, t)}`, that is, for the perturbation one-form
+$`K = H_{(s, t)} dt`, with domain-dependent almost complex structures $`J_{(s, t)}`. Its curvature
+is $`R_K = \partial_s H`, so, unlike for a cylindrical perturbation, the energy is no longer the
+change of action. This file proves the energy and action bounds of continuation cylinders in a
+symplectic vector space for the standard interpolation between two Hamiltonians.
 
-For a map `u` whose loops `t ↦ u(s, t)` are closed, the energy over `[a, b] × [0, 1]` is
+For a map $`u` whose loops $`t \mapsto u(s, t)` are closed, the energy over $`[a, b] \times [0, 1]`
+is
 
-`E = A_{H(b, ·)}(u(b, ·)) - A_{H(a, ·)}(u(a, ·)) - ∫∫ (∂_s H)(s, t, u(s, t))`
+$`E = A_{H(b, \cdot)}(u(b, \cdot)) - A_{H(a, \cdot)}(u(a, \cdot)) - \iint (\partial_s H)(s, t, u(s, t))`
 
-(`SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_sub_integral`, in
-`TauCeti.Geometry.Symplectic.Floer.Action`), where `A_H` is the Hamiltonian action
-`TauCeti.SymplecticForm.hamiltonianAction`. Over the whole cylinder, for a solution with tame `J`
-whose loop actions converge at the two ends, the energy is the difference of the limiting actions
-minus the integral of `∂_s H` along `u`
-(`SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction_sub_integral`).
+({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_sub_integral)}`SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub_sub_integral`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Action`), where $`A_H` is the Hamiltonian action
+{name}`TauCeti.SymplecticForm.hamiltonianAction`. Over the whole cylinder, for a solution with tame
+$`J` whose loop actions converge at the two ends, the energy is the difference of the limiting
+actions minus the integral of $`\partial_s H` along $`u`
+({name (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction_sub_integral)}`SymplecticForm.lintegral_floerEnergyDensity_eq_of_tendsto_hamiltonianAction_sub_integral`).
 
-More generally, for the linear homotopy `H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))`
-(`TauCeti.Floer.linearHomotopy`) with a monotone `C¹` profile `β`, if `H₀ - H₁ ≤ B` along `u`,
-then the energy over `[a, b] × [0, 1]` is at most the change of action plus `(β(b) - β(a)) ∫₀¹ B`
-(`SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le`), so the action drops by at most
-`(β(b) - β(a)) ∫₀¹ B` along a solution with tame `J`
-(`SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy`). For a profile with
-values in `[0, 1]` and `B ≥ 0` this is at most `∫₀¹ B`, uniformly over stretched profiles
-`β(s / λ)`.
+More generally, for the linear homotopy $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))`
+({forward}`TauCeti.Floer.linearHomotopy`) with a monotone $`C^1` profile $`\beta`, if
+$`H_0 - H_1 \le B` along $`u`, then the energy over $`[a, b] \times [0, 1]` is at most the change of
+action plus $`(\beta(b) - \beta(a)) \int_0^1 B`
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le)}`SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le`),
+so the action drops by at most $`(\beta(b) - \beta(a)) \int_0^1 B` along a solution with tame $`J`
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy)}`SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy`).
+For a profile with values in $`[0, 1]` and $`B \ge 0` this is at most $`\int_0^1 B`, uniformly over
+stretched profiles $`\beta(s / \lambda)`.
 
-The standard interpolation from `H₀` to `H₁` is the *continuation homotopy*
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` (`TauCeti.Floer.continuationHomotopy`), the linear
-homotopy with `β` the smooth transition function from `0` on `s ≤ 0` to `1` on `s ≥ 1`. Its
-curvature is `β'(s) (H₁ - H₀)(t)`, so, since `β' ≥ 0` has total integral one, its integrated
-curvature along any map is at most `∫₀¹ h` whenever `|H₁ - H₀| ≤ h`, however long the cylinder
-(`SymplecticForm.integral_abs_hamiltonianCurvature_continuationHomotopy_le`). If only
-`H₀ - H₁ ≤ h`, then the energy is at most the change of action plus `∫₀¹ h`
-(`SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le`). As the energy of a
-solution is nonnegative, the action at the end `s → -∞` of a continuation cylinder exceeds the
-action at the end `s → ∞` by at most `∫₀¹ h`: if `A_{H₀}(u(s, ·)) → A₁` as `s → -∞` and
-`A_{H₁}(u(s, ·)) → A₂` as `s → ∞`, then
+The standard interpolation from $`H_0` to $`H_1` is the _continuation homotopy_
+$`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))` ({forward}`TauCeti.Floer.continuationHomotopy`),
+the linear homotopy with $`\beta` the smooth transition function from $`0` on $`s \le 0` to $`1` on
+$`s \ge 1`. Its curvature is $`\beta'(s) (H_1 - H_0)(t)`, so, since $`\beta' \ge 0` has total
+integral one, its integrated curvature along any map is at most $`\int_0^1 h` whenever
+$`|H_1 - H_0| \le h`, however long the cylinder
+({forward (full := TauCeti.SymplecticForm.integral_abs_hamiltonianCurvature_continuationHomotopy_le)}`SymplecticForm.integral_abs_hamiltonianCurvature_continuationHomotopy_le`).
+If only $`H_0 - H_1 \le h`, then the energy is at most the change of action plus $`\int_0^1 h`
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le)}`SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le`).
+As the energy of a solution is nonnegative, the action at the end $`s \to -\infty` of a continuation
+cylinder exceeds the action at the end $`s \to \infty` by at most $`\int_0^1 h`: if
+$`A_{H_0}(u(s, \cdot)) \to A_1` as $`s \to -\infty` and $`A_{H_1}(u(s, \cdot)) \to A_2` as
+$`s \to \infty`, then
 
-`A₁ ≤ A₂ + ∫₀¹ h`
+$`A_1 \le A_2 + \int_0^1 h`
 
-(`SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy`). When
-`H₀ - H₁` is bounded above, taking `h(t) = sup_x (H₀ - H₁)(t, x)` gives the action shift
-`∫₀¹ sup_x (H₀ - H₁) dt`, the bound by which continuation maps move the action filtration.
+({forward (full := TauCeti.SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy)}`SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy`).
+When $`H_0 - H_1` is bounded above, taking $`h(t) = \sup_x (H_0 - H_1)(t, x)` gives the action shift
+$`\int_0^1 \sup_x (H_0 - H_1) \, dt`, the bound by which continuation maps move the action
+filtration.
 
 These are statements for a symplectic vector space target and maps of the strip whose loops are
-closed. The manifold-target versions are in `TauCeti.Geometry.Symplectic.Floer.CylinderAction`,
-for the contractible action of a weakly exact form, and in
-`TauCeti.Geometry.Symplectic.Floer.Continuation.Manifold`, for the actions of capped loops. The
-existence, compactness and counting of continuation cylinders are not treated here.
+closed. The manifold-target versions are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.CylinderAction`, for the contractible action of
+a weakly exact form, and in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Continuation.Manifold`, for the actions of
+capped loops. The existence, compactness and counting of continuation cylinders are not treated
+here.
 
 ## Main definitions
 
-* `TauCeti.Floer.linearHomotopy β H₀ H₁`: the interpolation `H₀ + β(s) (H₁ - H₀)` with profile
-  `β`.
-* `TauCeti.Floer.continuationHomotopy H₀ H₁`: the linear homotopy with the smooth transition
-  profile.
+* {forward_lean}`TauCeti.Floer.linearHomotopy β H₀ H₁`: the interpolation
+  $`H_0 + \beta(s) (H_1 - H_0)` with profile $`\beta`.
+* {forward_lean}`TauCeti.Floer.continuationHomotopy H₀ H₁`: the linear homotopy with the smooth
+  transition profile.
 
 ## Main results
 
-* `TauCeti.Floer.linearHomotopy_of_eq_zero`, `TauCeti.Floer.linearHomotopy_of_eq_one`: the
-  linear homotopy is `H₀` where `β = 0` and `H₁` where `β = 1`.
-* `TauCeti.Floer.continuationHomotopy_self`: the continuation homotopy from `H` to itself is the
-  cylindrical perturbation `H_t dt`.
-* `TauCeti.Floer.continuationHomotopy_eq_left_of_nonpos`,
-  `TauCeti.Floer.continuationHomotopy_eq_right_of_one_le`: the continuation homotopy is `H₀` for
-  `s ≤ 0` and `H₁` for `s ≥ 1`.
-* `TauCeti.Floer.fderiv_linearHomotopy_stdComplexLineReal`: the `s`-derivative of the linear
-  homotopy with profile `β` is `β'(s) (H₁ - H₀)`.
-* `SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le`,
-  `SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy`: the energy bound
-  and the action shift of a linear homotopy with a monotone profile over a rectangle.
-* `TauCeti.Floer.abs_continuationHomotopy_le`: a common bound for `H₀` and `H₁` bounds the
-  continuation homotopy.
-* `TauCeti.Floer.fderiv_continuationHomotopy_stdComplexLineReal`,
-  `SymplecticForm.hamiltonianCurvature_continuationHomotopy`: the `s`-derivative and the curvature
-  of the continuation homotopy are `β'(s) (H₁ - H₀)`.
-* `SymplecticForm.eqOn_floerOperator_of_continuationHomotopy`: a solution of the Floer equation of
-  the continuation homotopy solves the Floer equation of `H₀(t) dt` where `s ≤ 0`.
-* `SymplecticForm.floerOperator_continuationHomotopy_eq_zero_of_eventuallyEq`: a map that is near
-  `ζ` a translate of such a solution by `c` solves at `ζ` the Floer equation of the continuation
-  homotopy frozen at the height `ζ.1 - c`.
-* `SymplecticForm.integral_abs_hamiltonianCurvature_continuationHomotopy_le`: its integrated
-  curvature is at most `∫₀¹ h` for `|H₁ - H₀| ≤ h`, uniformly in the rectangle.
-* `SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le`,
-  `SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le`: the energy is at most the
-  change of action plus `∫₀¹ h` for `H₀ - H₁ ≤ h`, over a rectangle and over the whole cylinder.
-* `SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_continuationHomotopy`,
-  `SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy`: the action
-  shift of a continuation cylinder, over a rectangle and between the limiting actions.
-* `SymplecticForm.setLIntegral_univ_prod_Icc_floerEnergyDensity_continuationHomotopy_le`: for a
-  cylinder of period one in `t`, the energy bound over every strip `ℝ × [c, c + 1]`.
+* {forward}`TauCeti.Floer.linearHomotopy_of_eq_zero`,
+  {forward}`TauCeti.Floer.linearHomotopy_of_eq_one`: the linear homotopy is $`H_0` where
+  $`\beta = 0` and $`H_1` where $`\beta = 1`.
+* {forward}`TauCeti.Floer.continuationHomotopy_self`: the continuation homotopy from $`H` to itself
+  is the cylindrical perturbation $`H_t dt`.
+* {forward}`TauCeti.Floer.continuationHomotopy_eq_left_of_nonpos`,
+  {forward}`TauCeti.Floer.continuationHomotopy_eq_right_of_one_le`: the continuation homotopy is
+  $`H_0` for $`s \le 0` and $`H_1` for $`s \ge 1`.
+* {forward}`TauCeti.Floer.fderiv_linearHomotopy_stdComplexLineReal`: the $`s`-derivative of the
+  linear homotopy with profile $`\beta` is $`\beta'(s) (H_1 - H_0)`.
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le)}`SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy)}`SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy`:
+  the energy bound and the action shift of a linear homotopy with a monotone profile over a
+  rectangle.
+* {forward}`TauCeti.Floer.abs_continuationHomotopy_le`: a common bound for $`H_0` and $`H_1` bounds
+  the continuation homotopy.
+* {forward}`TauCeti.Floer.fderiv_continuationHomotopy_stdComplexLineReal`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_continuationHomotopy)}`SymplecticForm.hamiltonianCurvature_continuationHomotopy`:
+  the $`s`-derivative and the curvature of the continuation homotopy are $`\beta'(s) (H_1 - H_0)`.
+* {forward (full := TauCeti.SymplecticForm.eqOn_floerOperator_of_continuationHomotopy)}`SymplecticForm.eqOn_floerOperator_of_continuationHomotopy`:
+  a solution of the Floer equation of the continuation homotopy solves the Floer equation of
+  $`H_0(t) dt` where $`s \le 0`.
+* {forward (full := TauCeti.SymplecticForm.floerOperator_continuationHomotopy_eq_zero_of_eventuallyEq)}`SymplecticForm.floerOperator_continuationHomotopy_eq_zero_of_eventuallyEq`:
+  a map that is near $`\zeta` a translate of such a solution by $`c` solves at $`\zeta` the Floer
+  equation of the continuation homotopy frozen at the height $`\zeta_1 - c`.
+* {forward (full := TauCeti.SymplecticForm.integral_abs_hamiltonianCurvature_continuationHomotopy_le)}`SymplecticForm.integral_abs_hamiltonianCurvature_continuationHomotopy_le`:
+  its integrated curvature is at most $`\int_0^1 h` for $`|H_1 - H_0| \le h`, uniformly in the
+  rectangle.
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le)}`SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le`,
+  {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le)}`SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le`:
+  the energy is at most the change of action plus $`\int_0^1 h` for $`H_0 - H_1 \le h`, over a
+  rectangle and over the whole cylinder.
+* {forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_continuationHomotopy)}`SymplecticForm.hamiltonianAction_le_hamiltonianAction_add_of_continuationHomotopy`,
+  {forward (full := TauCeti.SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy)}`SymplecticForm.le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy`:
+  the action shift of a continuation cylinder, over a rectangle and between the limiting actions.
+* {forward (full := TauCeti.SymplecticForm.setLIntegral_univ_prod_Icc_floerEnergyDensity_continuationHomotopy_le)}`SymplecticForm.setLIntegral_univ_prod_Icc_floerEnergyDensity_continuationHomotopy_le`:
+  for a cylinder of period one in $`t`, the energy bound over every strip
+  $`\mathbb{R} \times [c, c + 1]`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps and their energy identity.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
 -/
 
@@ -131,8 +147,9 @@ namespace Floer
 
 variable {V : Type*} {H₀ H₁ : ℝ → V → ℝ}
 
-/-- The **linear homotopy** `H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` from `H₀` to `H₁` with
-profile `β : ℝ → ℝ`. It equals `H₀` where `β = 0` and `H₁` where `β = 1`. -/
+/-- The *linear homotopy* $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))` from {lean}`H₀` to
+{lean}`H₁` with profile $`\beta : \mathbb{R} \to \mathbb{R}`. It equals {lean}`H₀` where
+$`\beta = 0` and {lean}`H₁` where $`\beta = 1`. -/
 def linearHomotopy (β : ℝ → ℝ) (H₀ H₁ : ℝ → V → ℝ) (z : ℝ × ℝ) (x : V) : ℝ :=
   H₀ z.2 x + β z.1 * (H₁ z.2 x - H₀ z.2 x)
 
@@ -140,32 +157,32 @@ theorem linearHomotopy_def (β : ℝ → ℝ) (z : ℝ × ℝ) (x : V) :
     linearHomotopy β H₀ H₁ z x = H₀ z.2 x + β z.1 * (H₁ z.2 x - H₀ z.2 x) :=
   (rfl)
 
-/-- The linear homotopy is `H₀` where the profile vanishes. -/
+/-- The linear homotopy is {lean}`H₀` where the profile vanishes. -/
 @[simp]
 theorem linearHomotopy_of_eq_zero {β : ℝ → ℝ} {z : ℝ × ℝ} (h : β z.1 = 0) (x : V) :
     linearHomotopy β H₀ H₁ z x = H₀ z.2 x := by
   simp [linearHomotopy_def, h]
 
-/-- The linear homotopy is `H₁` where the profile equals `1`. -/
+/-- The linear homotopy is {lean}`H₁` where the profile equals $`1`. -/
 @[simp]
 theorem linearHomotopy_of_eq_one {β : ℝ → ℝ} {z : ℝ × ℝ} (h : β z.1 = 1) (x : V) :
     linearHomotopy β H₀ H₁ z x = H₁ z.2 x := by
   simp [linearHomotopy_def, h]
 
-/-- At a parameter `s` where the profile vanishes, the linear homotopy is the Hamiltonian `H₀`
-at every time `t`. -/
+/-- At a parameter {lean}`s` where the profile vanishes, the linear homotopy is the Hamiltonian
+{lean}`H₀` at every time {lean}`t`. -/
 theorem linearHomotopy_eq_left_of_eq_zero {β : ℝ → ℝ} {s : ℝ} (h : β s = 0) (t : ℝ) :
     linearHomotopy β H₀ H₁ (s, t) = H₀ t :=
   funext (linearHomotopy_of_eq_zero (z := (s, t)) h)
 
-/-- At a parameter `s` where the profile equals `1`, the linear homotopy is the Hamiltonian `H₁`
-at every time `t`. -/
+/-- At a parameter {lean}`s` where the profile equals $`1`, the linear homotopy is the Hamiltonian
+{lean}`H₁` at every time {lean}`t`. -/
 theorem linearHomotopy_eq_right_of_eq_one {β : ℝ → ℝ} {s : ℝ} (h : β s = 1) (t : ℝ) :
     linearHomotopy β H₀ H₁ (s, t) = H₁ t :=
   funext (linearHomotopy_of_eq_one (z := (s, t)) h)
 
-/-- The linear homotopy of two time-dependent Hamiltonians which are `Cⁿ` at `(t, x)`, with a
-profile which is `Cⁿ` at `s`, is `Cⁿ` at `((s, t), x)`. -/
+/-- The linear homotopy of two time-dependent Hamiltonians which are $`C^n` at $`(t, x)`, with a
+profile which is $`C^n` at $`s`, is $`C^n` at $`((s, t), x)`. -/
 theorem contDiffAt_uncurry_linearHomotopy [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ∞}
     {β : ℝ → ℝ} {p : (ℝ × ℝ) × V} (hβ : ContDiffAt ℝ n β p.1.1)
     (hH₀ : ContDiffAt ℝ n (uncurry H₀) (p.1.2, p.2))
@@ -176,7 +193,8 @@ theorem contDiffAt_uncurry_linearHomotopy [NormedAddCommGroup V] [NormedSpace �
   exact (hH₀.comp p hp).add ((hβ.comp p (contDiff_fst.comp contDiff_fst).contDiffAt).mul
     ((hH₁.comp p hp).sub (hH₀.comp p hp)))
 
-/-- The linear homotopy of two `Cⁿ` time-dependent Hamiltonians with a `Cⁿ` profile is `Cⁿ`. -/
+/-- The linear homotopy of two $`C^n` time-dependent Hamiltonians with a $`C^n` profile is $`C^n`.
+-/
 theorem contDiff_uncurry_linearHomotopy [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ∞}
     {β : ℝ → ℝ} (hβ : ContDiff ℝ n β) (hH₀ : ContDiff ℝ n (uncurry H₀))
     (hH₁ : ContDiff ℝ n (uncurry H₁)) :
@@ -184,8 +202,8 @@ theorem contDiff_uncurry_linearHomotopy [NormedAddCommGroup V] [NormedSpace ℝ 
   contDiff_iff_contDiffAt.2 fun _ ↦
     contDiffAt_uncurry_linearHomotopy hβ.contDiffAt hH₀.contDiffAt hH₁.contDiffAt
 
-/-- Where the linear homotopy is differentiable, its `s`-derivative, its derivative along the
-direction `1` of the domain, is `β'(s) (H₁ - H₀)(t)`. -/
+/-- Where the linear homotopy is differentiable, its $`s`-derivative, its derivative along the
+direction $`1` of the domain, is $`\beta'(s) (H_1 - H_0)(t)`. -/
 theorem fderiv_linearHomotopy_stdComplexLineReal_of_differentiableAt {β : ℝ → ℝ} {z : ℝ × ℝ}
     {x : V} (hF : DifferentiableAt ℝ (fun w ↦ linearHomotopy β H₀ H₁ w x) z) :
     fderiv ℝ (fun w ↦ linearHomotopy β H₀ H₁ w x) z stdComplexLineReal =
@@ -202,8 +220,8 @@ theorem fderiv_linearHomotopy_stdComplexLineReal_of_differentiableAt {β : ℝ �
     field_simp
   rw [deriv_const_add, deriv_mul_const hβ]
 
-/-- The `s`-derivative of the linear homotopy `H₀ + β(s) (H₁ - H₀)` with profile `β`, its
-derivative along the direction `1` of the domain, is `β'(s) (H₁ - H₀)(t)`. -/
+/-- The $`s`-derivative of the linear homotopy $`H_0 + \beta(s) (H_1 - H_0)` with profile {lean}`β`,
+its derivative along the direction $`1` of the domain, is $`\beta'(s) (H_1 - H_0)(t)`. -/
 theorem fderiv_linearHomotopy_stdComplexLineReal {β : ℝ → ℝ} {z : ℝ × ℝ} {x : V}
     (hH₀ : DifferentiableAt ℝ (fun t ↦ H₀ t x) z.2)
     (hH₁ : DifferentiableAt ℝ (fun t ↦ H₁ t x) z.2) :
@@ -217,14 +235,15 @@ theorem fderiv_linearHomotopy_stdComplexLineReal {β : ℝ → ℝ} {z : ℝ × 
       ((hH₁.comp z differentiableAt_snd).sub (hH₀.comp z differentiableAt_snd)))) hF
   · rw [deriv_zero_of_not_differentiableAt hβ, zero_mul]
 
-/-- The **continuation homotopy** `H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` from `H₀` to `H₁`,
-the linear homotopy whose profile `β = Real.smoothTransition` increases from `0` on `s ≤ 0` to `1`
-on `s ≥ 1`. As the Hamiltonian of the perturbation `K = H_{(s, t)} dt` of the cylinder, it equals
-`H₀` for `s ≤ 0` and `H₁` for `s ≥ 1`. -/
+/-- The *continuation homotopy* $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))` from {lean}`H₀`
+to {lean}`H₁`, the linear homotopy whose profile {forward_lean}`β = Real.smoothTransition` increases
+from $`0` on $`s \le 0` to $`1` on $`s \ge 1`. As the Hamiltonian of the perturbation
+$`K = H_{(s, t)} dt` of the cylinder, it equals {lean}`H₀` for $`s \le 0` and {lean}`H₁` for
+$`s \ge 1`. -/
 noncomputable def continuationHomotopy (H₀ H₁ : ℝ → V → ℝ) : ℝ × ℝ → V → ℝ :=
   linearHomotopy smoothTransition H₀ H₁
 
-/-- The continuation homotopy is the linear homotopy with profile `Real.smoothTransition`. -/
+/-- The continuation homotopy is the linear homotopy with profile {name}`Real.smoothTransition`. -/
 theorem continuationHomotopy_eq_linearHomotopy :
     continuationHomotopy H₀ H₁ = linearHomotopy smoothTransition H₀ H₁ :=
   (rfl)
@@ -233,16 +252,16 @@ theorem continuationHomotopy_def (z : ℝ × ℝ) (x : V) :
     continuationHomotopy H₀ H₁ z x = H₀ z.2 x + smoothTransition z.1 * (H₁ z.2 x - H₀ z.2 x) :=
   (rfl)
 
-/-- The continuation homotopy from a Hamiltonian to itself is that Hamiltonian at every `s`: its
-perturbation `H_{(s, t)} dt` is the cylindrical perturbation `H_t dt` of Floer cylinders. -/
+/-- The continuation homotopy from a Hamiltonian to itself is that Hamiltonian at every $`s`: its
+perturbation $`H_{(s, t)} dt` is the cylindrical perturbation $`H_t dt` of Floer cylinders. -/
 @[simp]
 theorem continuationHomotopy_self (H : ℝ → V → ℝ) :
     continuationHomotopy H H = fun z ↦ H z.2 := by
   ext z x
   simp [continuationHomotopy_def]
 
-/-- The continuation homotopy from `(a / 2) ‖y‖²` to `(b / 2) ‖y‖²` is the quadratic Hamiltonian
-of the coefficient `a + β(s) (b - a)`. -/
+/-- The continuation homotopy from $`(a / 2) \|y\|^2` to $`(b / 2) \|y\|^2` is the quadratic
+Hamiltonian of the coefficient $`a + \beta(s) (b - a)`. -/
 theorem continuationHomotopy_div_two_mul_norm_sq [Norm V] (a b : ℝ) :
     continuationHomotopy (fun (_ : ℝ) (y : V) ↦ a / 2 * ‖y‖ ^ 2) (fun _ y ↦ b / 2 * ‖y‖ ^ 2) =
       fun z y ↦ (a + smoothTransition z.1 * (b - a)) / 2 * ‖y‖ ^ 2 := by
@@ -250,49 +269,52 @@ theorem continuationHomotopy_div_two_mul_norm_sq [Norm V] (a b : ℝ) :
   rw [continuationHomotopy_def]
   ring
 
-/-- The continuation homotopy is `H₀` for `s ≤ 0`. -/
+/-- The continuation homotopy is {lean}`H₀` for $`s \le 0`. -/
 @[simp]
 theorem continuationHomotopy_of_nonpos {z : ℝ × ℝ} (hz : z.1 ≤ 0) (x : V) :
     continuationHomotopy H₀ H₁ z x = H₀ z.2 x :=
   linearHomotopy_of_eq_zero (smoothTransition.zero_of_nonpos hz) x
 
-/-- The continuation homotopy is `H₁` for `s ≥ 1`. -/
+/-- The continuation homotopy is {lean}`H₁` for $`s \ge 1`. -/
 @[simp]
 theorem continuationHomotopy_of_one_le {z : ℝ × ℝ} (hz : 1 ≤ z.1) (x : V) :
     continuationHomotopy H₀ H₁ z x = H₁ z.2 x :=
   linearHomotopy_of_eq_one (smoothTransition.one_of_one_le hz) x
 
-/-- At a parameter `s ≤ 0` the continuation homotopy is the time-dependent Hamiltonian `H₀`. -/
+/-- At a parameter $`s \le 0` the continuation homotopy is the time-dependent Hamiltonian
+{lean}`H₀`. -/
 theorem continuationHomotopy_eq_left_of_nonpos {s : ℝ} (hs : s ≤ 0) :
     (fun t ↦ continuationHomotopy H₀ H₁ (s, t)) = H₀ :=
   funext fun t ↦ funext (continuationHomotopy_of_nonpos (z := (s, t)) hs)
 
-/-- At a parameter `s ≥ 1` the continuation homotopy is the time-dependent Hamiltonian `H₁`. -/
+/-- At a parameter $`s \ge 1` the continuation homotopy is the time-dependent Hamiltonian
+{lean}`H₁`. -/
 theorem continuationHomotopy_eq_right_of_one_le {s : ℝ} (hs : 1 ≤ s) :
     (fun t ↦ continuationHomotopy H₀ H₁ (s, t)) = H₁ :=
   funext fun t ↦ funext (continuationHomotopy_of_one_le (z := (s, t)) hs)
 
-/-- At a parameter `s ≤ 0` the continuation homotopy is its value at `s = 0`. -/
+/-- At a parameter $`s \le 0` the continuation homotopy is its value at $`s = 0`. -/
 theorem continuationHomotopy_eq_of_nonpos {s : ℝ} (hs : s ≤ 0) (t : ℝ) :
     continuationHomotopy H₀ H₁ (s, t) = continuationHomotopy H₀ H₁ (0, t) :=
   funext fun x ↦ by
     rw [continuationHomotopy_of_nonpos (z := (s, t)) hs,
       continuationHomotopy_of_nonpos (z := (0, t)) le_rfl]
 
-/-- At a parameter `s ≥ 1` the continuation homotopy is its value at `s = 1`. -/
+/-- At a parameter $`s \ge 1` the continuation homotopy is its value at $`s = 1`. -/
 theorem continuationHomotopy_eq_of_one_le {s : ℝ} (hs : 1 ≤ s) (t : ℝ) :
     continuationHomotopy H₀ H₁ (s, t) = continuationHomotopy H₀ H₁ (1, t) :=
   funext fun x ↦ by
     rw [continuationHomotopy_of_one_le (z := (s, t)) hs,
       continuationHomotopy_of_one_le (z := (1, t)) le_rfl]
 
-/-- The continuation homotopy of two Hamiltonians of period one in time has period one in `t`. -/
+/-- The continuation homotopy of two Hamiltonians of period one in time has period one in {lean}`t`.
+-/
 theorem continuationHomotopy_add_one (hH₀ : Periodic H₀ 1) (hH₁ : Periodic H₁ 1) (s t : ℝ) :
     continuationHomotopy H₀ H₁ (s, t + 1) = continuationHomotopy H₀ H₁ (s, t) :=
   funext fun x ↦ by simp [continuationHomotopy_def, hH₀ t, hH₁ t]
 
-/-- The continuation homotopy is a convex combination of `H₀` and `H₁`, so a common bound
-`|H₀|, |H₁| ≤ B` bounds it. -/
+/-- The continuation homotopy is a convex combination of {lean}`H₀` and {lean}`H₁`, so a common
+bound $`|H_0|, |H_1| \le B` bounds it. -/
 theorem abs_continuationHomotopy_le {B : ℝ} {z : ℝ × ℝ} {x : V} (h₀ : |H₀ z.2 x| ≤ B)
     (h₁ : |H₁ z.2 x| ≤ B) : |continuationHomotopy H₀ H₁ z x| ≤ B := by
   have hβ₀ := smoothTransition.nonneg z.1
@@ -302,15 +324,15 @@ theorem abs_continuationHomotopy_le {B : ℝ} {z : ℝ × ℝ} {x : V} (h₀ : |
   obtain ⟨h₁l, h₁u⟩ := abs_le.1 h₁
   constructor <;> nlinarith
 
-/-- The continuation homotopy of two `Cⁿ` time-dependent Hamiltonians is `Cⁿ`. -/
+/-- The continuation homotopy of two $`C^n` time-dependent Hamiltonians is $`C^n`. -/
 theorem contDiff_uncurry_continuationHomotopy [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ∞}
     (hH₀ : ContDiff ℝ n (uncurry H₀)) (hH₁ : ContDiff ℝ n (uncurry H₁)) :
     ContDiff ℝ n (uncurry (continuationHomotopy H₀ H₁)) :=
   contDiff_uncurry_linearHomotopy smoothTransition.contDiff hH₀ hH₁
 
-/-- The continuation homotopy from `H₀_μ` to `H₁_μ`, for families `H₀`, `H₁` of time-dependent
-Hamiltonians that are jointly `Cⁿ` in the parameter `μ`, the time and the point, is jointly `Cⁿ`
-in `μ`, the point of the cylinder and the point. -/
+/-- The continuation homotopy from $`{H_0}_{\mu}` to $`{H_1}_{\mu}`, for families {lean}`H₀`,
+{lean}`H₁` of time-dependent Hamiltonians that are jointly $`C^n` in the parameter $`\mu`, the time
+and the point, is jointly $`C^n` in $`\mu`, the point of the cylinder and the point. -/
 theorem contDiff_uncurry_continuationHomotopy_family [NormedAddCommGroup V] [NormedSpace ℝ V]
     {n : ℕ∞} {H₀ H₁ : ℝ → ℝ → V → ℝ}
     (hH₀ : ContDiff ℝ n fun p : ℝ × ℝ × V ↦ H₀ p.1 p.2.1 p.2.2)
@@ -330,8 +352,8 @@ theorem contDiff_uncurry_continuationHomotopy_family [NormedAddCommGroup V] [Nor
   exact (contDiff_uncurry_continuationHomotopy (V := ℝ × V) (hH₀.comp hswap)
     (hH₁.comp hswap)).comp (contDiff_fst.snd.prodMk (contDiff_fst.fst.prodMk contDiff_snd))
 
-/-- The `s`-derivative of the continuation homotopy, its derivative along the direction `1` of
-the domain, is `β'(s) (H₁ - H₀)(t)`. -/
+/-- The $`s`-derivative of the continuation homotopy, its derivative along the direction $`1` of
+the domain, is $`\beta'(s) (H_1 - H_0)(t)`. -/
 theorem fderiv_continuationHomotopy_stdComplexLineReal {z : ℝ × ℝ} {x : V}
     (hH₀ : DifferentiableAt ℝ (fun t ↦ H₀ t x) z.2)
     (hH₁ : DifferentiableAt ℝ (fun t ↦ H₁ t x) z.2) :
@@ -351,8 +373,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 section ContinuationHomotopy
 
-/-- **The curvature of the continuation homotopy.** The perturbation `K = H_{(s, t)} dt` of the
-continuation homotopy `H = H₀ + β(s) (H₁ - H₀)` has curvature `β'(s) (H₁ - H₀)(t)`. -/
+/-- *The curvature of the continuation homotopy.* The perturbation $`K = H_{(s, t)} dt` of the
+continuation homotopy $`H = H_0 + \beta(s) (H_1 - H_0)` has curvature $`\beta'(s) (H_1 - H_0)(t)`.
+-/
 theorem hamiltonianCurvature_continuationHomotopy (ω : SymplecticForm V) {z : ℝ × ℝ} {x : V}
     (hH₀ : DifferentiableAt ℝ (fun t ↦ H₀ t x) z.2)
     (hH₁ : DifferentiableAt ℝ (fun t ↦ H₁ t x) z.2) :
@@ -360,9 +383,9 @@ theorem hamiltonianCurvature_continuationHomotopy (ω : SymplecticForm V) {z : �
       deriv smoothTransition z.1 * (H₁ z.2 x - H₀ z.2 x) := by
   rw [hamiltonianCurvature_zero_left, fderiv_continuationHomotopy_stdComplexLineReal hH₀ hH₁]
 
-/-- **Below the height `0` a continuation cylinder solves the equation of `H₀`.** A solution of
-the Floer equation of the continuation homotopy from `H₀` to `H₁` solves, at the points `z` with
-`z.1 ≤ 0`, the Floer equation of the cylindrical datum `H₀(t) dt`. -/
+/-- *Below the height $`0` a continuation cylinder solves the equation of {lean}`H₀`.* A solution of
+the Floer equation of the continuation homotopy from {lean}`H₀` to {lean}`H₁` solves, at the points
+$`z` with $`z_1 \le 0`, the Floer equation of the cylindrical datum $`H_0(t) dt`. -/
 theorem eqOn_floerOperator_of_continuationHomotopy (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {v : ℝ × ℝ → V}
     (hvF : ∀ z, ω.floerOperator J (fun _ _ ↦ 0) (continuationHomotopy H₀ H₁) v z = 0) :
@@ -371,11 +394,11 @@ theorem eqOn_floerOperator_of_continuationHomotopy (ω : SymplecticForm V)
   exact ω.floerOperator_congr_data v rfl rfl
     (funext fun y ↦ (continuationHomotopy_of_nonpos hz.1 y).symm)
 
-/-- **A translate of a continuation cylinder solves the frozen continuation equation.** Let `v`
-solve the Floer equation of the continuation homotopy from `H₀` to `H₁` for structures `J_t`
-independent of `s`. If `f` agrees near `ζ` with the translate `y ↦ v (y - (c, 0))`, then at `ζ` the
-Floer operator of `f` vanishes for the cylindrical datum of the continuation homotopy frozen at the
-height `ζ.1 - c`. -/
+/-- *A translate of a continuation cylinder solves the frozen continuation equation.* Let {lean}`v`
+solve the Floer equation of the continuation homotopy from {lean}`H₀` to {lean}`H₁` for structures
+$`J_t` independent of $`s`. If {lean}`f` agrees near {lean}`ζ` with the translate
+$`y \mapsto v (y - (c, 0))`, then at {lean}`ζ` the Floer operator of {lean}`f` vanishes for the
+cylindrical datum of the continuation homotopy frozen at the height {lean}`ζ.1 - c`. -/
 theorem floerOperator_continuationHomotopy_eq_zero_of_eventuallyEq (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {v f : ℝ × ℝ → V}
     (hvF : ∀ z, ω.floerOperator (fun p ↦ J p.2) (fun _ _ ↦ 0) (continuationHomotopy H₀ H₁) v z = 0)
@@ -389,9 +412,10 @@ theorem floerOperator_continuationHomotopy_eq_zero_of_eventuallyEq (ω : Symplec
   -- At `(ζ.1 - c, ζ.2)` the frozen datum is the continuation datum.
   exact ω.floerOperator_congr_data v rfl rfl rfl
 
-/-- **Uniform curvature bound for the continuation homotopy.** Let `h` bound `|H₁ - H₀|` on
-`[c, d]`, uniformly on the target. Over any rectangle `[a, b] × [c, d]`, the integrated curvature of
-the continuation homotopy along any map `u` is at most `∫_c^d h`, independently of `a` and `b`. -/
+/-- *Uniform curvature bound for the continuation homotopy.* Let {lean}`h` bound $`|H_1 - H_0|` on
+$`[c, d]`, uniformly on the target. Over any rectangle $`[a, b] \times [c, d]`, the integrated
+curvature of the continuation homotopy along any map {lean}`u` is at most $`\int_c^d h`,
+independently of {lean}`a` and {lean}`b`. -/
 theorem integral_abs_hamiltonianCurvature_continuationHomotopy_le (ω : SymplecticForm V)
     {c d : ℝ} (u : ℝ × ℝ → V)
     {h : ℝ → ℝ} (hh : ∀ t ∈ Icc c d, ∀ x, |H₁ t x - H₀ t x| ≤ h t)
@@ -434,12 +458,14 @@ theorem integral_abs_hamiltonianCurvature_continuationHomotopy_le (ω : Symplect
         mul_le_mul_of_nonneg_right (smoothTransition.setIntegral_deriv_le_one _) hh0
     _ = ∫ t in Icc c d, h t := one_mul _
 
-/-- **The energy bound of a linear homotopy over a rectangle.** Let `H₀` and `H₁` be `C¹`
-time-dependent Hamiltonians, let `β` be a monotone `C¹` profile, and let `u` be `C²` on an open
-neighbourhood `U` of `[a, b] × [0, 1]`, with `u(s, 1) = u(s, 0)` for `s ∈ [a, b]`. If
-`H₀ - H₁ ≤ B` along `u` for a function `B` integrable on `[0, 1]`, then for the linear homotopy
-`H_{(s, t)} = H₀(t) + β(s) (H₁(t) - H₀(t))` the Floer energy of `u` over the rectangle is at most
-`A_{H(b, ·)}(u(b, ·)) - A_{H(a, ·)}(u(a, ·)) + (β(b) - β(a)) ∫₀¹ B`. -/
+/-- *The energy bound of a linear homotopy over a rectangle.* Let {lean}`H₀` and {lean}`H₁` be
+$`C^1` time-dependent Hamiltonians, let {lean}`β` be a monotone $`C^1` profile, and let {lean}`u` be
+$`C^2` on an open neighbourhood {lean}`U` of $`[a, b] \times [0, 1]`, with $`u(s, 1) = u(s, 0)` for
+$`s \in [a, b]`. If $`H_0 - H_1 \le B` along {lean}`u` for a function {lean}`B` integrable on
+$`[0, 1]`, then for the linear homotopy $`H_{(s, t)} = H_0(t) + \beta(s) (H_1(t) - H_0(t))` the
+Floer energy of {lean}`u` over the rectangle is at most
+$`A_{H(b, \cdot)}(u(b, \cdot)) - A_{H(a, \cdot)}(u(a, \cdot)) + (\beta(b) - \beta(a)) \int_0^1 B`.
+-/
 theorem integral_floerEnergyDensity_linearHomotopy_le (ω : SymplecticForm V)
     (hH₀ : ContDiff ℝ 1 (uncurry H₀)) (hH₁ : ContDiff ℝ 1 (uncurry H₁)) {β : ℝ → ℝ}
     (hβ : ContDiff ℝ 1 β) (hβm : Monotone β) (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
@@ -468,13 +494,14 @@ theorem integral_floerEnergyDensity_linearHomotopy_le (ω : SymplecticForm V)
     hB fun z hz ↦ by linarith [hHB z hz]
   linarith
 
-/-- **The action shift of a linear homotopy over a rectangle.** Under the hypotheses of
-`TauCeti.SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le`, if `u` solves the Floer
-equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` for the linear homotopy on the rectangle, with
-almost complex structures `J_z` tamed by `ω`, then the action of the loop at `s = a` for
-`H(a, ·)` is at most the action of the loop at `s = b` for `H(b, ·)` plus `(β(b) - β(a)) ∫₀¹ B`.
-When `β` takes values in `[0, 1]` and `B ≥ 0`, the error term is at most `∫₀¹ B`, whatever the
-profile `β`; in particular it does not depend on how far the homotopy is stretched. -/
+/-- *The action shift of a linear homotopy over a rectangle.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_linearHomotopy_le`, if {lean}`u` solves
+the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` for the linear homotopy on
+the rectangle, with almost complex structures $`J_z` tamed by {lean}`ω`, then the action of the loop
+at $`s = a` for $`H(a, \cdot)` is at most the action of the loop at $`s = b` for $`H(b, \cdot)` plus
+$`(\beta(b) - \beta(a)) \int_0^1 B`. When {lean}`β` takes values in $`[0, 1]` and $`B \ge 0`, the
+error term is at most $`\int_0^1 B`, whatever the profile {lean}`β`; in particular it does not
+depend on how far the homotopy is stretched. -/
 theorem hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hJ : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ω.Tames (J z))
     (hH₀ : ContDiff ℝ 1 (uncurry H₀)) (hH₁ : ContDiff ℝ 1 (uncurry H₁)) {β : ℝ → ℝ}
@@ -495,11 +522,12 @@ theorem hamiltonianAction_le_hamiltonianAction_add_of_linearHomotopy (ω : Sympl
       (Kt := linearHomotopy β H₀ H₁) (hJ z hz) (hfloer z hz)
   linarith
 
-/-- **The energy bound of a continuation cylinder over a rectangle.** Let `H₀` and `H₁` be `C¹`
-time-dependent Hamiltonians with `H₀ - H₁ ≤ h` on `[0, 1]`, uniformly on the target, and let `u` be
-`C²` on an open neighbourhood `U` of `[a, b] × [0, 1]`, with `a ≤ 0`, `1 ≤ b` and
-`u(s, 1) = u(s, 0)` for `s ∈ [a, b]`. For the continuation homotopy, the Floer energy of `u` over
-the rectangle is at most `A_{H₁}(u(b, ·)) - A_{H₀}(u(a, ·)) + ∫₀¹ h`. -/
+/-- *The energy bound of a continuation cylinder over a rectangle.* Let {lean}`H₀` and {lean}`H₁` be
+$`C^1` time-dependent Hamiltonians with $`H_0 - H_1 \le h` on $`[0, 1]`, uniformly on the target,
+and let {lean}`u` be $`C^2` on an open neighbourhood {lean}`U` of $`[a, b] \times [0, 1]`, with
+$`a \le 0`, $`1 \le b` and $`u(s, 1) = u(s, 0)` for $`s \in [a, b]`. For the continuation homotopy,
+the Floer energy of {lean}`u` over the rectangle is at most
+$`A_{H_1}(u(b, \cdot)) - A_{H_0}(u(a, \cdot)) + \int_0^1 h`. -/
 theorem integral_floerEnergyDensity_continuationHomotopy_le (ω : SymplecticForm V)
     (hH₀ : ContDiff ℝ 1 (uncurry H₀)) (hH₁ : ContDiff ℝ 1 (uncurry H₁)) (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u U) (ha : a ≤ 0) (hb : 1 ≤ b) (hRU : Icc a b ×ˢ Icc 0 1 ⊆ U)
@@ -515,11 +543,11 @@ theorem integral_floerEnergyDensity_continuationHomotopy_le (ω : SymplecticForm
     continuationHomotopy_eq_right_of_one_le hb, smoothTransition.zero_of_nonpos ha,
     smoothTransition.one_of_one_le hb, sub_zero, one_mul] at h
 
-/-- **The action shift of a continuation cylinder over a rectangle.** Under the hypotheses of
-`TauCeti.SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le`, if `u` solves the
-Floer equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` for the continuation homotopy on the
-rectangle, with almost complex structures `J_z` tamed by `ω`, then
-`A_{H₀}(u(a, ·)) ≤ A_{H₁}(u(b, ·)) + ∫₀¹ h`. -/
+/-- *The action shift of a continuation cylinder over a rectangle.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_continuationHomotopy_le`, if {lean}`u`
+solves the Floer equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` for the continuation
+homotopy on the rectangle, with almost complex structures $`J_z` tamed by {lean}`ω`, then
+$`A_{H_0}(u(a, \cdot)) \le A_{H_1}(u(b, \cdot)) + \int_0^1 h`. -/
 theorem hamiltonianAction_le_hamiltonianAction_add_of_continuationHomotopy
     (ω : SymplecticForm V) {J : ℝ × ℝ → AlmostComplexStructure V}
     (hJ : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ω.Tames (J z)) (hH₀ : ContDiff ℝ 1 (uncurry H₀))
@@ -538,13 +566,14 @@ theorem hamiltonianAction_le_hamiltonianAction_add_of_continuationHomotopy
     fun z hz ↦ ω.floerEnergyDensity_zero_left_nonneg (hJ z hz) (hfloer z hz)
   linarith
 
-/-- **The energy bound of a continuation cylinder.** Let `H₀` and `H₁` be `C¹` time-dependent
-Hamiltonians with `H₀ - H₁ ≤ h` on `[0, 1]`, uniformly on the target, and let `u` be `C²` on an
-open neighbourhood `U` of `ℝ × [0, 1]`, with `u(s, 1) = u(s, 0)` for all `s`, solving the Floer
-equation `∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` there for the continuation homotopy, with almost
-complex structures `J_z` tamed by `ω`. If `A_{H₀}(u(s, ·))` tends to `A₁` as `s → -∞` and
-`A_{H₁}(u(s, ·))` tends to `A₂` as `s → ∞`, then the energy of `u` is at most
-`A₂ - A₁ + ∫₀¹ h`. -/
+/-- *The energy bound of a continuation cylinder.* Let {lean}`H₀` and {lean}`H₁` be $`C^1`
+time-dependent Hamiltonians with $`H_0 - H_1 \le h` on $`[0, 1]`, uniformly on the target, and let
+{lean}`u` be $`C^2` on an open neighbourhood {lean}`U` of $`\mathbb{R} \times [0, 1]`, with
+$`u(s, 1) = u(s, 0)` for all $`s`, solving the Floer equation
+$`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` there for the continuation homotopy, with
+almost complex structures $`J_z` tamed by {lean}`ω`. If $`A_{H_0}(u(s, \cdot))` tends to {lean}`A₁`
+as $`s \to -\infty` and $`A_{H_1}(u(s, \cdot))` tends to {lean}`A₂` as $`s \to \infty`, then the
+energy of {lean}`u` is at most $`A_2 - A_1 + \int_0^1 h`. -/
 theorem lintegral_floerEnergyDensity_continuationHomotopy_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hJ : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ω.Tames (J z))
     (hH₀ : ContDiff ℝ 1 (uncurry H₀)) (hH₁ : ContDiff ℝ 1 (uncurry H₁)) (hU : IsOpen U)
@@ -586,11 +615,11 @@ theorem lintegral_floerEnergyDensity_continuationHomotopy_le (ω : SymplecticFor
     (((htop.comp tendsto_natCast_atTop_atTop).sub
       (hbot.comp (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop))).add_const _)
 
-/-- **The action shift of a continuation cylinder.** Under the hypotheses of
-`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le`, the limiting actions
-satisfy `A₁ ≤ A₂ + ∫₀¹ h`: along a continuation cylinder from `H₀` at `s → -∞` to `H₁` at
-`s → ∞`, the action at the end `s → -∞` exceeds the action at the end `s → ∞` by at most
-`∫₀¹ h`. -/
+/-- *The action shift of a continuation cylinder.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_continuationHomotopy_le`, the limiting
+actions satisfy $`A_1 \le A_2 + \int_0^1 h`: along a continuation cylinder from {lean}`H₀` at
+$`s \to -\infty` to {lean}`H₁` at $`s \to \infty`, the action at the end $`s \to -\infty` exceeds
+the action at the end $`s \to \infty` by at most $`\int_0^1 h`. -/
 theorem le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy (ω : SymplecticForm V)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hJ : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ω.Tames (J z))
     (hH₀ : ContDiff ℝ 1 (uncurry H₀)) (hH₁ : ContDiff ℝ 1 (uncurry H₁)) (hU : IsOpen U)
@@ -615,13 +644,14 @@ theorem le_add_integral_of_tendsto_hamiltonianAction_continuationHomotopy (ω : 
     (fun z hz ↦ hJ z (hRsub n hz)) hH₀ hH₁ hU hu (neg_nonpos.2 (zero_le_one.trans hn')) hn'
     ((hRsub n).trans hRU) (fun s _ ↦ hper s) (fun z hz ↦ hfloer z (hRsub n hz)) hh hhi
 
-/-- **The energy bound of a continuation cylinder over every strip of height one.** Let `H₀` and
-`H₁` be `C¹` Hamiltonians of period one in time with `H₀ - H₁ ≤ h` on `[0, 1]`, uniformly on the
-target, and let `u` be a `C²` map of period one in `t` solving the Floer equation
-`∂_s u + J_z (∂_t u - X_{H_z}(u)) = 0` for the continuation homotopy, with almost complex
-structures `J_z` tamed by `ω`. If `A_{H₀}(u(s, ·))` tends to `A₁` as `s → -∞` and
-`A_{H₁}(u(s, ·))` tends to `A₂` as `s → ∞`, then for every real `c` the energy of `u` over the
-strip `ℝ × [c, c + 1]` is at most `A₂ - A₁ + ∫₀¹ h`. -/
+/-- *The energy bound of a continuation cylinder over every strip of height one.* Let {lean}`H₀` and
+{lean}`H₁` be $`C^1` Hamiltonians of period one in time with $`H_0 - H_1 \le h` on $`[0, 1]`,
+uniformly on the target, and let {lean}`u` be a $`C^2` map of period one in $`t` solving the Floer
+equation $`\partial_s u + J_z (\partial_t u - X_{H_z}(u)) = 0` for the continuation homotopy, with
+almost complex structures $`J_z` tamed by {lean}`ω`. If $`A_{H_0}(u(s, \cdot))` tends to {lean}`A₁`
+as $`s \to -\infty` and $`A_{H_1}(u(s, \cdot))` tends to {lean}`A₂` as $`s \to \infty`, then for
+every real {lean}`c` the energy of {lean}`u` over the strip $`\mathbb{R} \times [c, c + 1]` is at
+most $`A_2 - A_1 + \int_0^1 h`. -/
 theorem setLIntegral_univ_prod_Icc_floerEnergyDensity_continuationHomotopy_le
     (ω : SymplecticForm V) {J : ℝ × ℝ → AlmostComplexStructure V}
     (hJ : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ω.Tames (J z)) (hH₀ : ContDiff ℝ 1 (uncurry H₀))

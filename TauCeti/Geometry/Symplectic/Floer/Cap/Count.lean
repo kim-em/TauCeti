@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Cap.Product
 public import TauCeti.RingTheory.NovikovSeries.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Count matrices of the pair-of-pants product from rigid solutions
 
-The pair-of-pants product of `TauCeti.Geometry.Symplectic.Floer.Cap.Product` is built from a
-matrix of Novikov series `Q i j k = ∑_A N_A q^A`, one for each triple of orbits at the ends, and
-takes as hypotheses that each `Q i j k` lies in the period filtration given by the energy bound
+The pair-of-pants product of {module}`TauCeti.Geometry.Symplectic.Floer.Cap.Product` is built from a
+matrix of Novikov series $`Q i j k = \sum_A N_A q^A`, one for each triple of orbits at the ends, and
+takes as hypotheses that each $`Q(i, j, k)` lies in the period filtration given by the energy bound
 and that its support satisfies the index condition. This file produces such a matrix from the
 rigid solutions themselves and derives both hypotheses from properties of individual solutions.
 
-For each triple `(i, j, k)` let `M i j k` be the rigid solutions with input orbits `i`, `j` and
-output orbit `k`, let `A u` be the class of `u` relative to the reference caps and `w u` its
-orientation sign. The matrix entry is the generating series `TauCeti.NovikovSeries.countSeries`
-of the family, whose coefficient at `A` is the signed count of the solutions of class `A`.
+For each triple $`(i, j, k)` let $`M(i, j, k)` be the rigid solutions with input orbits $`i`, $`j`
+and output orbit $`k`, let $`A u` be the class of $`u` relative to the reference caps and $`w u` its
+orientation sign. The matrix entry is the generating series
+{name}`TauCeti.NovikovSeries.countSeries` of the family, whose coefficient at $`A` is the signed
+count of the solutions of class $`A`.
 
-* **Energy cutoff.** The energy of a solution `u` with reference caps is
-  `E u = F₁(r₁) + F₂(r₂) - F₀(r₀) + ω(A u) - ρ u`, where `ρ u = ∫ R_K(u)` is the curvature term
-  of the perturbation. If `ρ u ≥ -C`, a solution of area below `L` has energy below
-  `F₁(r₁) + F₂(r₂) - F₀(r₀) + L + C`. So compactness below each energy level, finitely many
-  rigid solutions there, gives finitely many below each area level, which is what the generating
-  series needs (`TauCeti.Floer.finite_setOf_area_lt_of_energy`).
-* **Lower support bound.** Since `E u ≥ 0`, the same bound `ρ u ≥ -C` gives
-  `ω(A u) ≥ F₀(r₀) - F₁(r₁) - F₂(r₂) - C`, so the generating series lies in the period filtration
-  at this level (`TauCeti.Floer.countSeries_mem_periodFiltration_of_energy`), and the product of
-  the count matrix shifts action cutoffs by `C`
-  (`novikovProductOfMatrix_coefficientComparison_countSeries_mem_potentialFiltration`).
-* **Degree.** If every solution of nonzero sign satisfies the index condition
-  `μ₀(r₀) - 2 c₁(A u) = μ₁(r₁) + μ₂(r₂) - n - ε`, so does every class counted by the generating
-  series, and the product of the count matrix shifts the cochain degree `n - μ` and its residues
-  by `ε`
-  (`novikovProductOfMatrix_coefficientComparison_countSeries_mem_map_cochain_gradeBy_add`).
+* *Energy cutoff.* The energy of a solution $`u` with reference caps is
+  $`E u = F_1(r_1) + F_2(r_2) - F_0(r_0) + \omega(A u) - \rho u`, where $`\rho u = \int R_K(u)` is
+  the curvature term of the perturbation. If $`\rho u \ge -C`, a solution of area below $`L` has
+  energy below $`F_1(r_1) + F_2(r_2) - F_0(r_0) + L + C`. So compactness below each energy level,
+  finitely many rigid solutions there, gives finitely many below each area level, which is what the
+  generating series needs ({forward}`TauCeti.Floer.finite_setOf_area_lt_of_energy`).
+* *Lower support bound.* Since $`E u \ge 0`, the same bound $`\rho u \ge -C` gives
+  $`\omega(A u) \ge F_0(r_0) - F_1(r_1) - F_2(r_2) - C`, so the generating series lies in the period
+  filtration at this level ({forward}`TauCeti.Floer.countSeries_mem_periodFiltration_of_energy`),
+  and the product of the count matrix shifts action cutoffs by $`C`
+  ({forward (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_countSeries_mem_potentialFiltration)}`novikovProductOfMatrix_coefficientComparison_countSeries_mem_potentialFiltration`).
+* *Degree.* If every solution of nonzero sign satisfies the index condition
+  $`\mu_0(r_0) - 2 c_1(A u) = \mu_1(r_1) + \mu_2(r_2) - n - \varepsilon`, so does every class
+  counted by the generating series, and the product of the count matrix shifts the cochain degree
+  $`n - \mu` and its residues by $`\varepsilon`
+  ({forward (full := TauCeti.Floer.novikovProductOfMatrix_coefficientComparison_countSeries_mem_map_cochain_gradeBy_add)}`novikovProductOfMatrix_coefficientComparison_countSeries_mem_map_cochain_gradeBy_add`).
 
 The moduli spaces, their compactness and the orientation signs are the geometric input; they are
 not constructed here.
@@ -45,8 +49,8 @@ not constructed here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on
   Floer homology and the pair-of-pants product.
 -/
 
@@ -62,9 +66,10 @@ section Energy
 
 variable {R G M : Type*} [AddZeroClass G] {ωG : G →+ ℝ} {A : M → G} {E ρ : M → ℝ} {T C : ℝ}
 
-/-- **Energy cutoff.** If each solution `u` of class `A u` has energy
-`E u = T + ω(A u) - ρ u` with curvature term `ρ u ≥ -C`, and only finitely many solutions have
-energy at most each level, then only finitely many solutions have area below each level. -/
+/-- *Energy cutoff.* If each solution $`u` of class $`A u` has energy
+$`E u = T + \omega(A u) - \rho u` with curvature term $`\rho u \ge -C`, and only finitely many
+solutions have energy at most each level, then only finitely many solutions have area below each
+level. -/
 theorem finite_setOf_area_lt_of_energy (hE : ∀ u, E u = T + ωG (A u) - ρ u)
     (hρ : ∀ u, -C ≤ ρ u) (hfin : ∀ L, {u | E u ≤ L}.Finite) (L : ℝ) :
     {u | ωG (A u) < L}.Finite :=
@@ -72,10 +77,10 @@ theorem finite_setOf_area_lt_of_energy (hE : ∀ u, E u = T + ωG (A u) - ρ u)
     rw [Set.mem_ofPred_eq] at hu ⊢
     linarith [hE u, hρ u]
 
-/-- **Lower support bound from the energy.** If each solution `u` of class `A u` has nonnegative
-energy `E u = T + ω(A u) - ρ u` with curvature term `ρ u ≥ -C`, then every solution has area at
-least `-T - C`, so the generating series of the solutions lies in the period filtration at
-`-T - C`. -/
+/-- *Lower support bound from the energy.* If each solution $`u` of class $`A u` has nonnegative
+energy $`E u = T + \omega(A u) - \rho u` with curvature term $`\rho u \ge -C`, then every solution
+has area at least $`-T - C`, so the generating series of the solutions lies in the period filtration
+at $`-T - C`. -/
 theorem countSeries_mem_periodFiltration_of_energy [AddCommGroup R] {w : M → R}
     {hfin : ∀ L : ℝ, {u | w u ≠ 0 ∧ ωG (A u) < L}.Finite} (hE₀ : ∀ u, 0 ≤ E u)
     (hE : ∀ u, E u = T + ωG (A u) - ρ u) (hρ : ∀ u, -C ≤ ρ u) :
@@ -98,11 +103,12 @@ variable {R S : Type*} [AddCommGroup S] {ω : S →+ ℝ} {c : S →+ ℤ}
   (hF₀ : ∀ k γ (D : P₀ k), F₀ ⟨k, γ +ᵥ D⟩ = F₀ ⟨k, D⟩ - (-area ω c) γ)
   {M : ι₁ → ι₂ → ι₀ → Type*} (A : ∀ i j k, M i j k → G)
 
-/-- **The product of the count matrix shifts action cutoffs by the curvature bound.** Let the
-solutions of each triple `(i, j, k)` have nonnegative energies
-`E u = F₁(r₁ i) + F₂(r₂ j) - F₀(r₀ k) + ω(A u) - ρ u` relative to the reference caps, with
-curvature terms `ρ u ≥ -C`. Then the product given by the generating series of the solutions sends
-combinations vanishing above the actions `D₁` and `D₂` to one vanishing above `D₁ + D₂ + C`. -/
+/-- *The product of the count matrix shifts action cutoffs by the curvature bound.* Let the
+solutions of each triple $`(i, j, k)` have nonnegative energies
+$`E u = F_1(r_1 i) + F_2(r_2 j) - F_0(r_0 k) + \omega(A u) - \rho u` relative to the reference caps,
+with curvature terms $`\rho u \ge -C`. Then the product given by the generating series of the
+solutions sends combinations vanishing above the actions {lean}`D₁` and {lean}`D₂` to one vanishing
+above $`D_1 + D_2 + C`. -/
 theorem novikovProductOfMatrix_coefficientComparison_countSeries_mem_potentialFiltration
     [CommRing R]
     (w : ∀ i j k, M i j k → R)
@@ -123,11 +129,12 @@ theorem novikovProductOfMatrix_coefficientComparison_countSeries_mem_potentialFi
         using 2
       ring) ha hb
 
-/-- **The degree of the product of the count matrix from the index of each solution.** If the
-gradings obey the recapping law and every solution of nonzero sign satisfies the index condition
-`μ₀(r₀ k) - 2 c₁(A u) = μ₁(r₁ i) + μ₂(r₂ j) - n - ε`, then the product given by the generating
-series of the solutions sends combinations of degrees `i'` and `j'` in an additive image `f` of the
-cochain degree `n - μ` to one of degree `i' + j' + f ε`. Rigid pairs of pants have `ε = 0`. -/
+/-- *The degree of the product of the count matrix from the index of each solution.* If the gradings
+obey the recapping law and every solution of nonzero sign satisfies the index condition
+$`\mu_0(r_0 k) - 2 c_1(A u) = \mu_1(r_1 i) + \mu_2(r_2 j) - n - \varepsilon`, then the product given
+by the generating series of the solutions sends combinations of degrees {lean}`i'` and {lean}`j'` in
+an additive image {lean}`f` of the cochain degree $`n - \mu` to one of degree {lean}`i' + j' + f ε`.
+Rigid pairs of pants have $`\varepsilon = 0`. -/
 theorem novikovProductOfMatrix_coefficientComparison_countSeries_mem_map_cochain_gradeBy_add
     [CommSemiring R]
     {μ₁ : (Σ i, P₁ i) → ℤ} {μ₂ : (Σ j, P₂ j) → ℤ} {μ₀ : (Σ k, P₀ k) → ℤ}

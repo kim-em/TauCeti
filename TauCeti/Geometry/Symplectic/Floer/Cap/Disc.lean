@@ -13,69 +13,78 @@ import TauCeti.Topology.Homotopy.Path
 import TauCeti.Topology.Path.Map
 import TauCeti.Topology.Path.Segment
 import TauCeti.Topology.PathSpace.Loop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area of the cap swept out by a smooth disc
 
-A free homotopy of loops `F` from the constant loop at a point to a loop `γ` sweeps out a disc
-bounding `γ`, whose centre is that point. Its cap is the trivial cap of the constant loop lifted
-along `F` (`TauCeti.Floer.RawCap.transportAlong F (𝟙 _)`), and its cap class is
-`TauCeti.Floer.SphericalCapClass.ofDisc ω c F`. This is how a PSS plane determines the cap of its
-asymptotic orbit (`TauCeti.Floer.PSSPlane.rawCap`). The lift runs along the seam of `F`, which
-moves from the centre of the disc to the base point of `γ`, so the cap is described through
-conjugations of loops by tails of the seam rather than by a disc based at the base point of `γ`.
-This file computes it, and its area, when `F` is the image of a disc in the plane.
+A free homotopy of loops $`F` from the constant loop at a point to a loop $`\gamma` sweeps out a
+disc bounding $`\gamma`, whose centre is that point. Its cap is the trivial cap of the constant loop
+lifted along $`F` ({name}`TauCeti.Floer.RawCap.transportAlong` applied to $`F` and the identity
+raw cap), and its cap class is {name}`TauCeti.Floer.SphericalCapClass.ofDisc` applied to $`F`. This
+is how a PSS plane determines the cap of its asymptotic orbit
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Plane")}`TauCeti.Floer.PSSPlane.rawCap`).
+The lift runs along the seam of $`F`, which moves from the centre of the disc to the base point of
+$`\gamma`, so the cap is described through conjugations of loops by tails of the seam rather than by
+a disc based at the base point of $`\gamma`. This file computes it, and its area, when $`F` is the
+image of a disc in the plane.
 
-* **The cap of the image of a disc.** Suppose that `F` is the image under a map `v : Z → X` of a
-  free homotopy `G` from a constant loop to a loop `β` in a space `Z` where every disc bounding the
-  constant loop at the base point `b` of `β` is trivial, such as a real vector space, whose loop
-  spaces are contractible (`Path.contractibleSpace_of_module`). Then the cap of `F`
-  is the class of the image under `v` of any disc bounding `β`
-  (`TauCeti.Floer.RawCap.transportAlong_id_eq_mk_of_forall_apply_eq`).
-* **The disc of a smooth based cap.** A smooth based cap `u` of `γ` run backwards,
-  `(s, t) ↦ u (1 - s, t)`, is such a free homotopy
-  (`TauCeti.Floer.IsSmoothBasedCap.freeHomotopy`), and its cap is the raw cap of `u`
-  (`TauCeti.Floer.IsSmoothBasedCap.transportAlong_freeHomotopy`).
-* **Its area.** Let `v` be a smooth map from a real normed space `V`, such as the plane, into a
-  compact manifold `M`, and let `β` be a smooth `1`-periodic curve in `V`. The based cone
-  `(s, t) ↦ (1 - s) • β t + s • β 0` is a smooth based cap of `β`, so its image under `v` is a
-  smooth based cap of `γ` representing the cap of `F`. For a closed `C¹` two-form `φ`, the area of
-  the cap of `F` (`TauCeti.Floer.RawCap.area`) is therefore the integral of `φ` over the image of
-  this cone, and moving its apex from `β 0` to any point `e` of `V` does not change the integral
-  (`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`). The cap is oriented from `γ`
-  to its centre, so this is the integral of `φ` over the cone `(s, t) ↦ v ((1 - s) • β t + s • e)`
-  run from `γ` to `v e`. The same holds for the area of the cap class
-  (`TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq`).
-* **The end disc of a PSS plane.** For `V = ℝ × ℝ`, `β` the circle `ε s = R` of the end of a PSS
-  plane `p`, run through by its end disc `p.endDisc R`, and apex `0`, the cone is the end disc run
-  from its boundary, so the area of the cap is `-ε ∫_{D_R} v^* φ`, minus the sign of the end times
-  the integral of `v^* φ` over the disc `‖w‖ ≤ exp (2πR)`
-  (`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc`,
-  `TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq_endDisc`), by
-  `TauCeti.rectangleIntegral_comp_endDisc`. With discs oriented from their centre, as in the
-  capped action, this is `ε ∫_{D_R} v^* φ`, the area term of the capped action
-  `A_H(ℓ_R, v ∘ endDisc R)` of the boundary loop `ℓ_R` capped by the restriction of the plane to
-  `D_R` (`TauCeti.Geometry.Symplectic.Floer.Plane.CappedAction`).
+* *The cap of the image of a disc.* Suppose that $`F` is the image under a map $`v : Z \to X` of a
+  free homotopy $`G` from a constant loop to a loop $`\beta` in a space $`Z` where every disc
+  bounding the constant loop at the base point $`b` of $`\beta` is trivial, such as a real vector
+  space, whose loop spaces are contractible ({name}`Path.contractibleSpace_of_module`). Then the cap
+  of $`F` is the class of the image under $`v` of any disc bounding $`\beta`
+  ({forward}`TauCeti.Floer.RawCap.transportAlong_id_eq_mk_of_forall_apply_eq`).
+* *The disc of a smooth based cap.* A smooth based cap $`u` of $`\gamma` run backwards,
+  $`(s, t) \mapsto u (1 - s, t)`, is such a free homotopy
+  ({forward}`TauCeti.Floer.IsSmoothBasedCap.freeHomotopy`), and its cap is the raw cap of $`u`
+  ({forward}`TauCeti.Floer.IsSmoothBasedCap.transportAlong_freeHomotopy`).
+* *Its area.* Let $`v` be a smooth map from a real normed space $`V`, such as the plane, into a
+  compact manifold $`M`, and let $`\beta` be a smooth $`1`-periodic curve in $`V`. The based cone
+  $`(s, t) \mapsto (1 - s) \cdot \beta t + s \cdot \beta 0` is a smooth based cap of $`\beta`, so
+  its image under $`v` is a smooth based cap of $`\gamma` representing the cap of $`F`. For a closed
+  $`C^1` two-form $`\varphi`, the area of the cap of $`F` ({name}`TauCeti.Floer.RawCap.area`) is
+  therefore the integral of $`\varphi` over the image of this cone, and moving its apex from
+  $`\beta 0` to any point $`e` of $`V` does not change the integral
+  ({forward}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`). The cap is oriented
+  from $`\gamma` to its centre, so this is the integral of $`\varphi` over the cone
+  $`(s, t) \mapsto v ((1 - s) \cdot \beta t + s \cdot e)` run from $`\gamma` to $`v(e)`. The same
+  holds for the area of the cap class
+  ({forward}`TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq`).
+* *The end disc of a PSS plane.* For $`V = \mathbb{R} \times \mathbb{R}`, $`\beta` the circle
+  $`\varepsilon s = R` of the end of a PSS plane $`p`, run through by its end disc
+  {name}`TauCeti.Floer.PSSPlane.endDisc` of $`p` at $`R`, and apex $`0`, the cone is the end disc
+  run from its boundary, so the area of the cap is $`-\varepsilon \int_{D_R} v^* \varphi`, minus the
+  sign of the end times the integral of $`v^* \varphi` over the disc $`\|w\| \le \exp(2\pi R)`
+  ({forward}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc`,
+  {forward}`TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq_endDisc`), by
+  {name}`TauCeti.rectangleIntegral_comp_endDisc`. With discs oriented from their centre, as in the
+  capped action, this is $`\varepsilon \int_{D_R} v^* \varphi`, the area term of the capped action
+  $`A_H(\mathcal{l}_R, v \circ \operatorname{endDisc}(R))` of the boundary loop $`\mathcal{l}_R`
+  capped by the restriction of the plane to $`D_R`
+  ({module}`TauCeti.Geometry.Symplectic.Floer.Plane.CappedAction`).
 
 ## Main results
 
-* `TauCeti.Floer.RawCap.transportAlong_id_eq_mk_of_forall_apply_eq`: the cap of the image of a
-  disc in a space with unique caps of its constant loops is the image of any disc there.
-* `TauCeti.Floer.IsSmoothBasedCap.transportAlong_freeHomotopy`: the cap of the disc swept out by
-  a smooth based cap is its raw cap.
-* `TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`,
-  `TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq`: the area of the cap of the
-  image of a smooth disc in a real normed space is the integral over the image of a cone.
-* `TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc`,
-  `TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq_endDisc`: for the end disc of a
-  PSS plane, the area is `-ε ∫_{D_R} v^* φ`.
+* {forward}`TauCeti.Floer.RawCap.transportAlong_id_eq_mk_of_forall_apply_eq`: the cap of the image
+  of a disc in a space with unique caps of its constant loops is the image of any disc there.
+* {forward}`TauCeti.Floer.IsSmoothBasedCap.transportAlong_freeHomotopy`: the cap of the disc swept
+  out by a smooth based cap is its raw cap.
+* {forward}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`,
+  {forward}`TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq`: the area of the cap of
+  the image of a smooth disc in a real normed space is the integral over the image of a cone.
+* {forward}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc`,
+  {forward}`TauCeti.Floer.SphericalCapClass.area_ofDisc_of_forall_apply_eq_endDisc`: for the end
+  disc of a PSS plane, the area is $`-\varepsilon \int_{D_R} v^* \varphi`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.1, on the action of paths on higher homotopy groups
-  and the loop-space description of `π₂`.
+* A. Hatcher, _Algebraic Topology_, Section 4.1, on the action of paths on higher homotopy groups
+  and the loop-space description of $`\pi_2`.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   planes of the PSS maps and the caps they give their orbits.
 -/
 
@@ -88,14 +97,16 @@ namespace TauCeti.Floer
 
 namespace RawCap
 
-/-- **The cap swept out by the image of a disc.** Let `F` be a free homotopy of loops in `X` from a
-constant loop to a loop `γ` at `y`, sweeping out a disc bounding `γ`, and suppose that `F` is the
-image under a map `v : Z → X` of a free homotopy `G` in `Z` from a constant loop to a loop `β`, in
-a space `Z` where the constant loop at the base point `b` of `β` has a single raw cap (for
-instance a real vector space, whose loop spaces are contractible, or any space with trivial
-`π₂`). Then the cap obtained by transporting the trivial cap of the constant loop along `F` is the
-class of the image under `v` of any disc `Q'` bounding `β` in `Z`: of any path of loops
-`Q` at `y` from `γ` to the constant loop which is pointwise the image of `Q'` under `v`. -/
+/-- *The cap swept out by the image of a disc.* Let {lean}`F` be a free homotopy of loops in
+{lean}`X` from a constant loop to a loop {lean}`γ` at {lean}`y`, sweeping out a disc bounding
+{lean}`γ`, and suppose that {lean}`F` is the image under a map $`v : Z \to X` of a free homotopy
+{lean}`G` in {lean}`Z` from a constant loop to a loop {lean}`β`, in a space {lean}`Z` where the
+constant loop at the base point {lean}`b` of {lean}`β` has a single raw cap (for instance a real
+vector space, whose loop spaces are contractible, or any space with trivial $`\pi_2`). Then the cap
+obtained by transporting the trivial cap of the constant loop along {lean}`F` is the class of the
+image under {lean}`v` of any disc {lean}`Q'` bounding {lean}`β` in {lean}`Z`: of any path of loops
+{lean}`Q` at {lean}`y` from {lean}`γ` to the constant loop which is pointwise the image of
+{lean}`Q'` under {lean}`v`. -/
 theorem transportAlong_id_eq_mk_of_forall_apply_eq {X Z : Type*} [TopologicalSpace X]
     [TopologicalSpace Z] (v : C(Z, X)) {c b : Z} {β : Ω Z b}
     [Subsingleton (RawCap (Path.refl b))] {x y : X} {γ : Ω X y}
@@ -171,8 +182,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {x : M} {γ : Ω M x} {u : ℝ × ℝ → M}
 
-/-- The free homotopy of loops `(s, t) ↦ u (1 - s, t)` from the constant loop at the centre to `γ`
-swept out by a smooth based cap `u` of `γ` run backwards. -/
+/-- The free homotopy of loops $`(s, t) \mapsto u (1 - s, t)` from the constant loop at the centre
+to {lean}`γ` swept out by a smooth based cap {lean}`u` of {lean}`γ` run backwards. -/
 def freeHomotopy (hu : IsSmoothBasedCap I γ u) :
     HomotopyWith (Path.refl x).toContinuousMap γ.toContinuousMap fun g => g 0 = g 1 where
   toFun q := u (1 - q.1, q.2)
@@ -189,9 +200,9 @@ theorem freeHomotopy_apply (hu : IsSmoothBasedCap I γ u) (q : unitInterval × u
     hu.freeHomotopy q = u (1 - q.1, q.2) :=
   (rfl)
 
-/-- **The raw cap of a smooth based cap is the cap of the disc it sweeps out.** The trivial cap of
-the constant loop lifted along the free homotopy swept out by a smooth based cap `u` run backwards
-is the raw cap of `u`. -/
+/-- *The raw cap of a smooth based cap is the cap of the disc it sweeps out.* The trivial cap of the
+constant loop lifted along the free homotopy swept out by a smooth based cap {lean}`u` run backwards
+is the raw cap of {lean}`u`. -/
 @[simp]
 theorem transportAlong_freeHomotopy (hu : IsSmoothBasedCap I γ u) :
     RawCap.transportAlong hu.freeHomotopy (𝟙 _) = hu.homotopyClass := by
@@ -215,13 +226,15 @@ variable {E H M V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
   [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
   [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **The area of the cap of the image of a smooth disc.** Let `v` be a smooth map from a real
-normed space `V` into a compact manifold `M`, let `β` be a smooth `1`-periodic curve in `V` whose
-restriction to `[0, 1]` is the loop `βl`, and let `F` be a free homotopy of loops in `M` from a
-constant loop to a loop `γ` which is the image under `v` of a free homotopy `G` in `V` from a
-constant loop to `βl`. For a closed `C¹` two-form `φ`, the area of the cap obtained by transporting
-the trivial cap of the constant loop along `F` is the integral of `φ` over the image under `v` of
-the cone `(s, t) ↦ (1 - s) • β t + s • e` over `β` with apex `e`, for every `e`. -/
+/-- *The area of the cap of the image of a smooth disc.* Let {lean}`v` be a smooth map from a real
+normed space {lean}`V` into a compact manifold {lean}`M`, let {lean}`β` be a smooth $`1`-periodic
+curve in {lean}`V` whose restriction to $`[0, 1]` is the loop {lean}`βl`, and let {lean}`F` be a
+free homotopy of loops in {lean}`M` from a constant loop to a loop {lean}`γ` which is the image
+under {lean}`v` of a free homotopy {lean}`G` in {lean}`V` from a constant loop to {lean}`βl`. For a
+closed $`C^1` two-form {lean}`φ`, the area of the cap obtained by transporting the trivial cap of
+the constant loop along {lean}`F` is the integral of {lean}`φ` over the image under {lean}`v` of the
+cone $`(s, t) \mapsto (1 - s) \cdot \beta t + s \cdot e` over {lean}`β` with apex {lean}`e`, for
+every {lean}`e`. -/
 theorem RawCap.area_transportAlong_id_of_forall_apply_eq {φ : RoughForm I M W 2}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {v : V → M}
     (hv : ContMDiff 𝓘(ℝ, V) I ∞ v) {β : ℝ → V} (hβ : ContDiff ℝ ∞ β)
@@ -266,13 +279,14 @@ theorem RawCap.area_transportAlong_id_of_forall_apply_eq {φ : RoughForm I M W 2
     fun s _ c _ ↦ by simp [hβp.eq]
   simpa using this
 
-/-- **The area of the cap of the end disc of a PSS plane.** Let `u` be a smooth map of the plane
-into a compact manifold `M`, and let `F` be a free homotopy of loops in `M` from a constant loop to
-a loop `γ` which is the image under `u` of a free homotopy `G` in the plane from a constant loop to
-the circle `ε s = R` of the end of a PSS plane `pl`, run through by its end disc. For a closed `C¹`
-two-form `φ`, the area of the cap obtained by transporting the trivial cap of the constant loop
-along `F` is `-ε ∫_{D_R} u^* φ`: minus the sign of the end times the integral of `u^* φ` over the
-disc `‖w‖ ≤ exp (2πR)`. -/
+/-- *The area of the cap of the end disc of a PSS plane.* Let {lean}`u` be a smooth map of the plane
+into a compact manifold {lean}`M`, and let {lean}`F` be a free homotopy of loops in {lean}`M` from a
+constant loop to a loop {lean}`γ` which is the image under {lean}`u` of a free homotopy {lean}`G` in
+the plane from a constant loop to the circle $`\varepsilon s = R` of the end of a PSS plane
+{lean}`pl`, run through by its end disc. For a closed $`C^1` two-form {lean}`φ`, the area of the cap
+obtained by transporting the trivial cap of the constant loop along {lean}`F` is
+$`-\varepsilon \int_{D_R} u^* \varphi`: minus the sign of the end times the integral of
+$`u^* \varphi` over the disc $`\|w\| \le \exp(2\pi R)`. -/
 theorem RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc (pl : PSSPlane) (R : ℝ)
     {φ : RoughForm I M W 2} (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ u) {b p₀ : ℝ × ℝ} {βl : Ω (ℝ × ℝ) b}
@@ -317,10 +331,11 @@ variable {E H V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of M) →+ ℤ}
 
-/-- **The area of the cap class of the image of a smooth disc.** Under the hypotheses of
-`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`, the area of the cap class of the
-disc swept out by `F` is the integral of `σ` over the image under `v` of the cone
-`(s, t) ↦ (1 - s) • β t + s • e` over `β` with apex `e`, for every `e`. -/
+/-- *The area of the cap class of the image of a smooth disc.* Under the hypotheses of
+{name}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq`, the area of the cap class of
+the disc swept out by {lean}`F` is the integral of {lean}`σ` over the image under {lean}`v` of the
+cone $`(s, t) \mapsto (1 - s) \cdot \beta t + s \cdot e` over {lean}`β` with apex {lean}`e`, for
+every {lean}`e`. -/
 theorem area_ofDisc_of_forall_apply_eq {v : V → M}
     (hv : ContMDiff 𝓘(ℝ, V) I ((⊤ : ℕ∞) : WithTop ℕ∞) v) {β : ℝ → V}
     (hβ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) β) (hβp : Function.Periodic β 1) {b p₀ : V}
@@ -335,9 +350,9 @@ theorem area_ofDisc_of_forall_apply_eq {v : V → M}
   rw [ofDisc_def, transportAlong_mk, area_mk,
     RawCap.area_transportAlong_id_of_forall_apply_eq hσ hdσ hv hβ hβp hβl G F hF h e]
 
-/-- **The area of the cap class of the end disc of a PSS plane.** Under the hypotheses of
-`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc`, the area of the cap
-class of the disc swept out by `F` is `-ε ∫_{D_R} u^* σ`. -/
+/-- *The area of the cap class of the end disc of a PSS plane.* Under the hypotheses of
+{name}`TauCeti.Floer.RawCap.area_transportAlong_id_of_forall_apply_eq_endDisc`, the area of the cap
+class of the disc swept out by {lean}`F` is $`-\varepsilon \int_{D_R} u^* \sigma`. -/
 theorem area_ofDisc_of_forall_apply_eq_endDisc (pl : PSSPlane) (R : ℝ) {u : ℝ × ℝ → M}
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) u) {b p₀ : ℝ × ℝ}
     {βl : Ω (ℝ × ℝ) b} (hβl : ∀ t : unitInterval, βl t = pl.endDisc R (1, t)) {x y : M}
