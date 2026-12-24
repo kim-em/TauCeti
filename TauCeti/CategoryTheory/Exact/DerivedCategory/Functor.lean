@@ -9,37 +9,40 @@ public import TauCeti.CategoryTheory.Exact.DerivedCategory.Basic
 public import TauCeti.CategoryTheory.Exact.Functor
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Functor
 public import TauCeti.CategoryTheory.Localization.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conflation-exact functors on bounded derived categories
 
-Let `F : C ⥤ D` be a conflation-exact functor between exact categories `E` and `E'`. Applied
-termwise, `F` sends acyclic complexes to acyclic complexes
-(`TauCeti.ExactStructure.IsConflationExact.map_acyclic`), so the induced triangle functor
-`Kᵇ(C) ⥤ Kᵇ(D)` sends `E`-acyclic bounded complexes to `E'`-acyclic ones. It therefore descends
-to a triangle functor `Dᵇ(E) ⥤ Dᵇ(E')` between the bounded derived categories.
+Let $`F : C \to D` be a conflation-exact functor between exact categories $`E` and $`E'`. Applied
+termwise, $`F` sends acyclic complexes to acyclic complexes
+({name}`TauCeti.ExactStructure.IsConflationExact.map_acyclic`), so the induced triangle functor
+$`K^b(C) \to K^b(D)` sends $`E`-acyclic bounded complexes to $`E'`-acyclic ones. It therefore
+descends to a triangle functor $`D^b(E) \to D^b(E')` between the bounded derived categories.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsConflationExact.boundedDerivedLocalizerMorphism`: the functor
-  `Kᵇ(C) ⥤ Kᵇ(D)` as a morphism of localizers for the bounded acyclic complexes.
-* `TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategory`: the induced triangle
-  functor `Dᵇ(E) ⥤ Dᵇ(E')`.
-* `TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategoryFactors`: its composite with
-  the quotient functor `Kᵇ(C) ⥤ Dᵇ(E)` is the image of `F` on bounded homotopy categories
-  followed by the quotient functor, compatibly with shifts.
-* `TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategorySingleFunctorIso`: it
+* {forward}`TauCeti.ExactStructure.IsConflationExact.boundedDerivedLocalizerMorphism`: the functor
+  $`K^b(C) \to K^b(D)` as a morphism of localizers for the bounded acyclic complexes.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategory`: the induced
+  triangle functor $`D^b(E) \to D^b(E')`.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategoryFactors`: its
+  composite with the quotient functor $`K^b(C) \to D^b(E)` is the image of $`F` on bounded homotopy
+  categories followed by the quotient functor, compatibly with shifts.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategorySingleFunctorIso`: it
   commutes with placing an object in a given degree.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsConflationExact.acyclicBounded_le_inverseImage`: a conflation-exact
-  functor preserves bounded acyclic complexes in the bounded homotopy category.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.acyclicBounded_le_inverseImage`: a
+  conflation-exact functor preserves bounded acyclic complexes in the bounded homotopy category.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 10.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 10.
 -/
 
 public section
@@ -60,8 +63,8 @@ namespace IsConflationExact
 variable (hF : E.IsConflationExact E' F)
 include hF
 
-/-- A conflation-exact functor sends bounded acyclic complexes of `Kᵇ(C)` to bounded acyclic
-complexes of `Kᵇ(D)`. -/
+/-- A conflation-exact functor sends bounded acyclic complexes of $`K^b(C)` to bounded acyclic
+complexes of $`K^b(D)`. -/
 theorem acyclicBounded_le_inverseImage :
     E.acyclicBounded ≤ E'.acyclicBounded.inverseImage F.mapHomotopyCategoryBounded := by
   intro X hX
@@ -71,8 +74,8 @@ theorem acyclicBounded_le_inverseImage :
       ⟨F.mapHomotopyCategoryBoundedCompι.app X ≪≫ (F.mapHomotopyCategory (.up ℤ)).mapIso e ≪≫
         (F.mapHomotopyCategoryFactors (.up ℤ)).app K⟩⟩)
 
-/-- The functor `Kᵇ(C) ⥤ Kᵇ(D)` induced by a conflation-exact functor, as a morphism of localizers
-for the bounded acyclic complexes. -/
+/-- The functor $`K^b(C) \to K^b(D)` induced by a conflation-exact functor, as a morphism of
+localizers for the bounded acyclic complexes. -/
 def boundedDerivedLocalizerMorphism :
     LocalizerMorphism E.acyclicBounded.trW E'.acyclicBounded.trW where
   functor := F.mapHomotopyCategoryBounded
@@ -90,7 +93,7 @@ noncomputable instance : hF.boundedDerivedLocalizerMorphism.functor.CommShift �
 instance : hF.boundedDerivedLocalizerMorphism.functor.IsTriangulated :=
   inferInstanceAs F.mapHomotopyCategoryBounded.IsTriangulated
 
-/-- **The triangle functor `Dᵇ(E) ⥤ Dᵇ(E')` induced by a conflation-exact functor.** -/
+/-- *The triangle functor $`D^b(E) \to D^b(E')` induced by a conflation-exact functor.* -/
 noncomputable def mapBoundedDerivedCategory :
     E.BoundedDerivedCategory ⥤ E'.BoundedDerivedCategory :=
   hF.boundedDerivedLocalizerMorphism.localizedFunctor (BoundedDerivedCategory.Q E)
@@ -104,7 +107,8 @@ instance : hF.mapBoundedDerivedCategory.IsTriangulated :=
   LocalizerMorphism.isTriangulated_localizedFunctor _ (BoundedDerivedCategory.Q E)
     (BoundedDerivedCategory.Q E')
 
-/-- The functor `hF.mapBoundedDerivedCategory` is induced by the functor `Kᵇ(C) ⥤ Kᵇ(D)`. -/
+/-- The functor {lean}`hF.mapBoundedDerivedCategory` is induced by the functor $`K^b(C) \to K^b(D)`.
+-/
 noncomputable def mapBoundedDerivedCategoryFactors :
     BoundedDerivedCategory.Q E ⋙ hF.mapBoundedDerivedCategory ≅
       F.mapHomotopyCategoryBounded ⋙ BoundedDerivedCategory.Q E' :=
@@ -131,7 +135,8 @@ theorem mapBoundedDerivedCategoryFactors_hom_naturality {X Y : HomotopyCategory.
         (BoundedDerivedCategory.Q E').map (F.mapHomotopyCategoryBounded.map f) :=
   hF.mapBoundedDerivedCategoryFactors.hom.naturality f
 
-/-- The functor `hF.mapBoundedDerivedCategory` commutes with placing an object in degree `n`. -/
+/-- The functor {lean}`hF.mapBoundedDerivedCategory` commutes with placing an object in degree
+{lean}`n`. -/
 noncomputable def mapBoundedDerivedCategorySingleFunctorIso (n : ℤ) :
     (HomotopyCategory.Bounded.singleFunctor C n ⋙ BoundedDerivedCategory.Q E) ⋙
         hF.mapBoundedDerivedCategory ≅

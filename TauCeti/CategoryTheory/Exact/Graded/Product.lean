@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Exact.Graded.Basic
 public import TauCeti.CategoryTheory.Exact.Product
 
+set_option doc.verso true
+
 /-!
 # Products of graded exact categories
 
@@ -21,8 +23,8 @@ the shift need not fix the chosen zero object definitionally.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Section 5, for conflation-exact functors.
-* Charles A. Weibel, *The K-book*, Chapter II, Sections 6–7, for exact Grothendieck groups.
+* Theo Bühler, _Exact categories_, Section 5, for conflation-exact functors.
+* Charles A. Weibel, _The K-book_, Chapter II, Sections 6–7, for exact Grothendieck groups.
 -/
 
 public section
@@ -121,7 +123,7 @@ noncomputable def sectL :
       ((isZero_zero D).eq_of_src _ _))
 
 /-- The left zero section commutes with the shift by the identity and zero-object preservation.
-The transport identifies the product shift using `GradedExactStructure.prod_shift`. -/
+The transport identifies the product shift using {name}`GradedExactStructure.prod_shift`. -/
 @[simp]
 theorem sectL_commShift_hom_app (X : C) :
     (sectL E E').commShift.hom.app X =
@@ -148,7 +150,7 @@ noncomputable def sectR :
       ((Category.comp_id _).trans (Category.id_comp _).symm))
 
 /-- The right zero section commutes with the shift by zero-object preservation and the identity.
-The transport identifies the product shift using `GradedExactStructure.prod_shift`. -/
+The transport identifies the product shift using {name}`GradedExactStructure.prod_shift`. -/
 @[simp]
 theorem sectR_commShift_hom_app (X : D) :
     (sectR E E').commShift.hom.app X =

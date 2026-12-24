@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective presentations in a projective stable category
 
-Let `E` be an exact structure and let `P` and `Q` be relative injective presentations
-`X ⟶ P.I ⟶ P.K` and `Y ⟶ Q.I ⟶ Q.K`. A morphism `f : X ⟶ Y` extends to the injective middle
-terms and hence induces `InjectivePresentation.cokernelMap` on the cokernel terms. That induced
-morphism depends on a choice, but once `Q.I` is relatively projective the choice disappears in
-the projective stable quotient: any two extensions of `f` induce the same morphism
-`P.K ⟶ Q.K` there.
+Let $`E` be an exact structure and let $`P` and $`Q` be relative injective presentations
+$`X \longrightarrow I_P \longrightarrow K_P` and $`Y \longrightarrow I_Q \longrightarrow K_Q`. A
+morphism $`f : X \longrightarrow Y` extends to the injective middle terms and hence induces
+{name (full := TauCeti.ExactStructure.InjectivePresentation.cokernelMap)}`InjectivePresentation.cokernelMap`
+on the cokernel terms. That induced morphism depends on a choice, but once the middle term $`I_Q` of
+$`Q` is relatively projective the choice disappears in the projective stable quotient: any two
+extensions of $`f` induce the same morphism $`K_P \longrightarrow K_Q` there.
 
 This file records that independence and its consequences. The construction becomes functorial in
 the stable quotient, so two presentations of the same object have canonically isomorphic cokernel
 terms, and a choice of presentation with projective-injective middle term for every object
-produces a functor from `C` to the stable category which is independent, up to a canonical
+produces a functor from $`C` to the stable category which is independent, up to a canonical
 natural isomorphism, of that choice. For a Frobenius exact structure the middle terms are
 automatically projective and this functor is the suspension.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.InjectivePresentation.projectiveStableIso`: the canonical isomorphism
-  between the cokernel terms of two relative injective presentations of the same object, in the
-  projective stable category.
-* `TauCeti.ExactStructure.suspensionToStableOfPresentations`: the functor to the projective
+* {forward}`TauCeti.ExactStructure.InjectivePresentation.projectiveStableIso`: the canonical
+  isomorphism between the cokernel terms of two relative injective presentations of the same object,
+  in the projective stable category.
+* {forward}`TauCeti.ExactStructure.suspensionToStableOfPresentations`: the functor to the projective
   stable category determined by a choice of relative injective presentations with relatively
   projective middle terms.
-* `TauCeti.ExactStructure.suspensionToStableOfPresentationsIso`: the canonical natural
+* {forward}`TauCeti.ExactStructure.suspensionToStableOfPresentationsIso`: the canonical natural
   isomorphism comparing two such choices.
 
 ## Main results
 
-* `TauCeti.ExactStructure.projectiveStableFunctor_map_cokernelMap_eq`: any extension of `f` to the
-  injective middle terms induces the morphism `InjectivePresentation.cokernelMap` on cokernel
-  terms, in the projective stable category.
+* {forward}`TauCeti.ExactStructure.projectiveStableFunctor_map_cokernelMap_eq`: any extension of
+  $`f` to the injective middle terms induces the morphism
+  {name (full := TauCeti.ExactStructure.InjectivePresentation.cokernelMap)}`InjectivePresentation.cokernelMap`
+  on cokernel terms, in the projective stable category.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 -/
 
@@ -64,9 +69,10 @@ namespace ExactStructure
 
 variable {E : ExactStructure C} {X Y Z : C}
 
-/-- Any pair of morphisms `a` and `g` extending `f : X ⟶ Y` across relative injective
-presentations `P` of `X` and `Q` of `Y` induces `InjectivePresentation.cokernelMap` on the
-cokernel terms, once the middle term of `Q` is relatively projective. -/
+/-- Any pair of morphisms {lean}`a` and {lean}`g` extending $`f : X \longrightarrow Y` across
+relative injective presentations {lean}`P` of {lean}`X` and {lean}`Q` of {lean}`Y` induces
+{name}`InjectivePresentation.cokernelMap` on the cokernel terms, once the middle term of {lean}`Q`
+is relatively projective. -/
 theorem projectiveStableFunctor_map_cokernelMap_eq (P : E.InjectivePresentation X)
     (Q : E.InjectivePresentation Y) (hQ : E.isProjective Q.I) (f : X ⟶ Y) (a : P.I ⟶ Q.I)
     (g : P.K ⟶ Q.K) (ha : P.i ≫ a = f ≫ Q.i) (hg : P.p ≫ g = a ≫ Q.p) :
@@ -138,8 +144,8 @@ theorem projectiveStableIso_inv (P Q : E.InjectivePresentation X)
 
 end InjectivePresentation
 
-/-- The comparison isomorphisms between two choices of relative injective presentation are
-natural: they turn the morphism induced by `f` on one choice into the morphism induced by `f` on
+/-- The comparison isomorphisms between two choices of relative injective presentation are natural:
+they turn the morphism induced by {lean}`f` on one choice into the morphism induced by {lean}`f` on
 the other. -/
 theorem projectiveStableIso_hom_naturality (P P' : E.InjectivePresentation X)
     (Q Q' : E.InjectivePresentation Y)

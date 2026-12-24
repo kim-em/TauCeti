@@ -7,14 +7,18 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Bicartesian
 public import TauCeti.CategoryTheory.Exact.Stable.Connecting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cone of a morphism in a Frobenius exact category
 
-Let `E` be a Frobenius exact structure with chosen conflations `X ⟶ I(X) ⟶ ΣX`. The **cone** of
-a morphism `f : X ⟶ Y` is the pushout
+Let $`E` be a Frobenius exact structure with chosen conflations
+$`X \longrightarrow I(X) \longrightarrow \Sigma X`. The *cone* of a morphism
+$`f : X \longrightarrow Y` is the pushout
 
-```text
+```
 X  --i(X)-->  I(X)
 |               |
 -f              |
@@ -22,74 +26,81 @@ v               v
 Y  ------->  cone f
 ```
 
-of the chosen inflation of `X` along `-f`. The sign is what makes the associated conflation of
+of the chosen inflation of $`X` along $`-f`. The sign is what makes the associated conflation of
 the pushout square read
 
-`X --(i(X), f)--> I(X) ⊞ Y --> cone f`,
+{forward_lean}`X --(i(X), f)--> I(X) ⊞ Y --> cone f`,
 
-so that the cone is the cokernel of `(i(X), f)`.
+so that the cone is the cokernel of $`(i(X), f)`.
 
-That conflation is the point of the construction. Since `I(X)` is projective-injective, the
-biproduct inclusion `Y ⟶ I(X) ⊞ Y` becomes an isomorphism in the projective stable category and
-carries `f` to the inflation of the conflation. Thus every morphism of the underlying category
-is, up to a canonical isomorphism of its target in the stable category, the inflation of a
-conflation, and `f` acquires the standard sequence
+That conflation is the point of the construction. Since $`I(X)` is projective-injective, the
+biproduct inclusion $`Y \longrightarrow I(X) \boxplus Y` becomes an isomorphism in the projective
+stable category and carries $`f` to the inflation of the conflation. Thus every morphism of the
+underlying category is, up to a canonical isomorphism of its target in the stable category, the
+inflation of a conflation, and $`f` acquires the standard sequence
 
-`X ⟶ Y ⟶ cone f ⟶ ΣX`
+$`X \longrightarrow Y \longrightarrow \operatorname{cone}(f) \longrightarrow \Sigma X`
 
 whose last map is the connecting morphism of the cone conflation. This file constructs the cone
 together with that sequence, proves that consecutive composites vanish in the stable category,
 and makes the cone act on commutative squares.
 
-The cone extends the construction it is modelled on. When `f` is already the inflation of a
-conflation `X ⟶ Y ⟶ Z`, the cone of `f` is an extension of `Z` by the projective-injective
-`I(X)`, so it represents `Z` in the stable category.
+The cone extends the construction it is modelled on. When $`f` is already the inflation of a
+conflation $`X \longrightarrow Y \longrightarrow Z`, the cone of $`f` is an extension of $`Z` by the
+projective-injective $`I(X)`, so it represents $`Z` in the stable category.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsFrobenius.coneObj`: the cone `cone f` of `f : X ⟶ Y`.
-* `TauCeti.ExactStructure.IsFrobenius.coneInclusion`: the map `Y ⟶ cone f`.
-* `TauCeti.ExactStructure.IsFrobenius.coneInjectiveMap`: the map `I(X) ⟶ cone f`.
-* `TauCeti.ExactStructure.IsFrobenius.coneConnectingMap`: the map `cone f ⟶ ΣX`.
-* `TauCeti.ExactStructure.IsFrobenius.coneSequence`: the conflation
-  `Y ⟶ cone(f) ⟶ ΣX`.
-* `TauCeti.ExactStructure.IsFrobenius.coneMap`: the map of cones induced by a commutative
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneObj`: the cone $`\operatorname{cone}(f)` of
+  $`f : X \longrightarrow Y`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneInclusion`: the map
+  $`Y \longrightarrow \operatorname{cone}(f)`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneInjectiveMap`: the map
+  $`I(X) \longrightarrow \operatorname{cone}(f)`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneConnectingMap`: the map
+  $`\operatorname{cone}(f) \longrightarrow \Sigma X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneSequence`: the conflation
+  $`Y \longrightarrow \operatorname{cone}(f) \longrightarrow \Sigma X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneMap`: the map of cones induced by a commutative
   square.
-* `TauCeti.ExactStructure.IsFrobenius.coneComparison`: the map from the cone of the first map of
-  a short complex to its third term.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.coneComparison`: the map from the cone of the first
+  map of a short complex to its third term.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsFrobenius.isPushout_cone`: the defining pushout square, which
+* {forward}`TauCeti.ExactStructure.IsFrobenius.isPushout_cone`: the defining pushout square, which
   supplies the universal property of the cone.
-* `TauCeti.ExactStructure.IsFrobenius.conflation_cone`: the conflation
-  `X ⟶ I(X) ⊞ Y ⟶ cone f`.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneInflation`: in the stable
-  category, the inflation of the cone conflation is `f` followed by the isomorphism
-  `Y ≅ I(X) ⊞ Y`.
-* `TauCeti.ExactStructure.IsFrobenius.conflation_coneSequence`: the cone sequence is the cobase
-  change of the chosen suspension conflation.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_comp_coneInclusion`,
-  `TauCeti.ExactStructure.IsFrobenius.coneInclusion_comp_coneConnectingMap` and
-  `projectiveStableFunctor_map_coneConnectingMap_comp_cokernelMap`:
-  consecutive composites of `X ⟶ Y ⟶ cone f ⟶ ΣX ⟶ ΣY` vanish in the stable category.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_cone`: the
-  connecting morphism of the cone conflation is `coneConnectingMap f`.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneMap_id` and
-  `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneMap_comp`: cone maps
+* {forward}`TauCeti.ExactStructure.IsFrobenius.conflation_cone`: the conflation
+  $`X \longrightarrow I(X) \boxplus Y \longrightarrow \operatorname{cone}(f)`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneInflation`: in the
+  stable category, the inflation of the cone conflation is $`f` followed by the isomorphism
+  $`Y \cong I(X) \boxplus Y`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.conflation_coneSequence`: the cone sequence is the
+  cobase change of the chosen suspension conflation.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_comp_coneInclusion`,
+  {forward}`TauCeti.ExactStructure.IsFrobenius.coneInclusion_comp_coneConnectingMap` and
+  {forward (full := TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneConnectingMap_comp_cokernelMap)}`projectiveStableFunctor_map_coneConnectingMap_comp_cokernelMap`:
+  consecutive composites of
+  $`X \longrightarrow Y \longrightarrow \operatorname{cone}(f) \longrightarrow \Sigma X \longrightarrow \Sigma Y`
+  vanish in the stable category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_cone`: the
+  connecting morphism of the cone conflation is
+  {forward}`TauCeti.ExactStructure.IsFrobenius.coneConnectingMap` applied to $`f`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneMap_id` and
+  {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_coneMap_comp`: cone maps
   preserve identities and composition in the stable category.
-* `TauCeti.ExactStructure.IsFrobenius.conflation_coneComparison` and
-  `TauCeti.ExactStructure.IsFrobenius.isIso_projectiveStableFunctor_map_coneComparison`: the cone
-  of the inflation of a conflation is an extension of its third term by `I(X)`, and represents
-  that third term in the stable category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.conflation_coneComparison` and
+  {forward}`TauCeti.ExactStructure.IsFrobenius.isIso_projectiveStableFunctor_map_coneComparison`:
+  the cone of the inflation of a conflation is an extension of its third term by $`I(X)`, and
+  represents that third term in the stable category.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
-* Theo Bühler, *Exact Categories*, Expositiones Mathematicae **28** (2010), 1–69,
+* Theo Bühler, _Exact Categories_, Expositiones Mathematicae *28* (2010), 1–69,
   Proposition 2.12.
 -/
 
@@ -108,28 +119,31 @@ namespace ExactStructure.IsFrobenius
 
 variable {E : ExactStructure C} (hE : E.IsFrobenius) {X Y : C}
 
-/-- The pushout defining the cone exists, by Quillen's axiom E2 for the inflation `X ⟶ I(X)`. -/
+/-- The pushout defining the cone exists, by Quillen's axiom E2 for the inflation
+$`X \longrightarrow I(X)`. -/
 private theorem hasPushout_cone (f : X ⟶ Y) :
     HasPushout (hE.suspensionInflation X) (-f) :=
   E.inflations.hasPushout _ (hE.isInflation_suspensionInflation X)
 
-/-- The **cone** of `f : X ⟶ Y`: the pushout of the chosen inflation `X ⟶ I(X)` along `-f`. -/
+/-- The *cone* of $`f : X \longrightarrow Y`: the pushout of the chosen inflation
+$`X \longrightarrow I(X)` along $`-f`. -/
 noncomputable def coneObj (f : X ⟶ Y) : C :=
   haveI := hE.hasPushout_cone f
   pushout (hE.suspensionInflation X) (-f)
 
-/-- The map from the chosen injective object of `X` to the cone of `f : X ⟶ Y`. -/
+/-- The map from the chosen injective object of {lean}`X` to the cone of $`f : X \longrightarrow Y`.
+-/
 noncomputable def coneInjectiveMap (f : X ⟶ Y) : hE.suspensionInjective X ⟶ hE.coneObj f :=
   haveI := hE.hasPushout_cone f
   pushout.inl _ _
 
-/-- The map from the target of `f : X ⟶ Y` to its cone. -/
+/-- The map from the target of $`f : X \longrightarrow Y` to its cone. -/
 noncomputable def coneInclusion (f : X ⟶ Y) : Y ⟶ hE.coneObj f :=
   haveI := hE.hasPushout_cone f
   pushout.inr _ _
 
-/-- The cone of `f` is the pushout of the chosen inflation `X ⟶ I(X)` along `-f`. This is the
-universal property of the cone. -/
+/-- The cone of {lean}`f` is the pushout of the chosen inflation $`X \longrightarrow I(X)` along
+$`-f`. This is the universal property of the cone. -/
 theorem isPushout_cone (f : X ⟶ Y) :
     IsPushout (hE.suspensionInflation X) (-f) (hE.coneInjectiveMap f) (hE.coneInclusion f) :=
   haveI := hE.hasPushout_cone f
@@ -141,11 +155,13 @@ theorem suspensionInflation_comp_coneInjectiveMap (f : X ⟶ Y) :
     hE.suspensionInflation X ≫ hE.coneInjectiveMap f = -(f ≫ hE.coneInclusion f) := by
   simpa using (hE.isPushout_cone f).w
 
-/-- The inflation `(i(X), f) : X ⟶ I(X) ⊞ Y` of the cone conflation of `f`. -/
+/-- The inflation $`(i(X), f) : X \longrightarrow I(X) \boxplus Y` of the cone conflation of
+{lean}`f`. -/
 noncomputable abbrev coneInflation (f : X ⟶ Y) : X ⟶ hE.suspensionInjective X ⊞ Y :=
   biprod.lift (hE.suspensionInflation X) f
 
-/-- The deflation `I(X) ⊞ Y ⟶ cone f` of the cone conflation of `f`. -/
+/-- The deflation $`I(X) \boxplus Y \longrightarrow \operatorname{cone}(f)` of the cone conflation
+of {lean}`f`. -/
 noncomputable abbrev coneDeflation (f : X ⟶ Y) :
     hE.suspensionInjective X ⊞ Y ⟶ hE.coneObj f :=
   biprod.desc (hE.coneInjectiveMap f) (hE.coneInclusion f)
@@ -156,8 +172,8 @@ theorem coneInflation_comp_coneDeflation (f : X ⟶ Y) :
     hE.coneInflation f ≫ hE.coneDeflation f = 0 := by
   simp [hE.suspensionInflation_comp_coneInjectiveMap f]
 
-/-- **The cone conflation of `f : X ⟶ Y`**: the cone is the cokernel of the inflation
-`(i(X), f) : X ⟶ I(X) ⊞ Y`. -/
+/-- *The cone conflation of $`f : X \longrightarrow Y`*: the cone is the cokernel of the inflation
+$`(i(X), f) : X \longrightarrow I(X) \boxplus Y`. -/
 theorem conflation_cone (f : X ⟶ Y) :
     E.Conflation (ShortComplex.mk (hE.coneInflation f) (hE.coneDeflation f)
       (hE.coneInflation_comp_coneDeflation f)) := by
@@ -165,8 +181,9 @@ theorem conflation_cone (f : X ⟶ Y) :
     (hE.isInflation_suspensionInflation X) (hE.isPushout_cone f)
   simpa only [CommSq.shortComplex, neg_neg] using h
 
-/-- The connecting map `cone f ⟶ ΣX` of the cone of `f : X ⟶ Y`, induced by the chosen
-deflation `I(X) ⟶ ΣX` and the zero map on `Y`. -/
+/-- The connecting map $`\operatorname{cone}(f) \longrightarrow \Sigma X` of the cone of
+$`f : X \longrightarrow Y`, induced by the chosen deflation $`I(X) \longrightarrow \Sigma X` and the
+zero map on {lean}`Y`. -/
 noncomputable def coneConnectingMap (f : X ⟶ Y) : hE.coneObj f ⟶ hE.suspensionObj X :=
   (hE.isPushout_cone f).desc (hE.suspensionDeflation X) 0
     (by simp [(hE.suspensionPresentation X).zero])
@@ -178,14 +195,15 @@ theorem coneInjectiveMap_comp_coneConnectingMap (f : X ⟶ Y) :
     hE.coneInjectiveMap f ≫ hE.coneConnectingMap f = hE.suspensionDeflation X :=
   (hE.isPushout_cone f).inl_desc _ _ _
 
-/-- The composite `Y ⟶ cone f ⟶ ΣX` of the cone sequence vanishes. -/
+/-- The composite $`Y \longrightarrow \operatorname{cone}(f) \longrightarrow \Sigma X` of the cone
+sequence vanishes. -/
 @[reassoc (attr := simp), simp]
 theorem coneInclusion_comp_coneConnectingMap (f : X ⟶ Y) :
     hE.coneInclusion f ≫ hE.coneConnectingMap f = 0 :=
   (hE.isPushout_cone f).inr_desc _ _ _
 
-/-- The cone sequence `Y ⟶ cone(f) ⟶ ΣX`. It is the cobase change of the chosen suspension
-presentation of `X` along `-f`. -/
+/-- The cone sequence $`Y \longrightarrow \operatorname{cone}(f) \longrightarrow \Sigma X`. It is
+the cobase change of the chosen suspension presentation of {lean}`X` along $`-f`. -/
 noncomputable abbrev coneSequence (f : X ⟶ Y) : ShortComplex C :=
   ShortComplex.mk (hE.coneInclusion f) (hE.coneConnectingMap f)
     (hE.coneInclusion_comp_coneConnectingMap f)
@@ -239,8 +257,8 @@ theorem conflation_coneSequence (f : X ⟶ Y) : E.Conflation (hE.coneSequence f)
 
 section Stable
 
-/-- In the projective stable category, the inflation of the cone conflation of `f` is `f`
-followed by the isomorphism `Y ≅ I(X) ⊞ Y`. -/
+/-- In the projective stable category, the inflation of the cone conflation of {lean}`f` is
+{lean}`f` followed by the isomorphism $`Y \cong I(X) \boxplus Y`. -/
 @[simp]
 theorem projectiveStableFunctor_map_coneInflation (f : X ⟶ Y) :
     E.projectiveStableFunctor.map (hE.coneInflation f) =
@@ -255,8 +273,8 @@ theorem projectiveStableFunctor_map_coneInflation (f : X ⟶ Y) :
   exact ObjectProperty.factorsThrough_comp E.isProjective
     (hE.isProjective_I (hE.suspensionPresentation X)) _ _
 
-/-- The composite `X ⟶ Y ⟶ cone f` of the cone sequence vanishes in the projective stable
-category: it factors through the injective `I(X)`. -/
+/-- The composite $`X \longrightarrow Y \longrightarrow \operatorname{cone}(f)` of the cone sequence
+vanishes in the projective stable category: it factors through the injective $`I(X)`. -/
 @[simp]
 theorem projectiveStableFunctor_map_comp_coneInclusion (f : X ⟶ Y) :
     E.projectiveStableFunctor.map f ≫
@@ -276,8 +294,9 @@ theorem projectiveStableFunctor_map_connectingMap_cone (f : X ⟶ Y) :
   hE.projectiveStableFunctor_map_connectingMap_eq (hE.conflation_cone f) biprod.fst
     (hE.coneConnectingMap f) (by simp) (by refine biprod.hom_ext' _ _ ?_ ?_ <;> simp)
 
-/-- The composite `cone f ⟶ ΣX ⟶ ΣY` of the cone sequence vanishes in the projective stable
-category: it factors through the injective `I(Y)`. -/
+/-- The composite $`\operatorname{cone}(f) \longrightarrow \Sigma X \longrightarrow \Sigma Y` of the
+cone sequence vanishes in the projective stable category: it factors through the injective $`I(Y)`.
+-/
 @[simp]
 theorem projectiveStableFunctor_map_coneConnectingMap_comp_cokernelMap (f : X ⟶ Y) :
     E.projectiveStableFunctor.map (hE.coneConnectingMap f) ≫
@@ -306,7 +325,7 @@ section Functoriality
 
 variable {X' Y' : C} {f : X ⟶ Y} {f' : X' ⟶ Y'}
 
-/-- The map of cones induced by a commutative square `f ≫ b = a ≫ f'`. -/
+/-- The map of cones induced by a commutative square $`f \gg b = a \gg f'`. -/
 noncomputable def coneMap (a : X ⟶ X') (b : Y ⟶ Y') (w : f ≫ b = a ≫ f') :
     hE.coneObj f ⟶ hE.coneObj f' :=
   (hE.isPushout_cone f).desc
@@ -318,7 +337,7 @@ noncomputable def coneMap (a : X ⟶ X') (b : Y ⟶ Y') (w : f ≫ b = a ≫ f')
         hE.suspensionInflation_comp_coneInjectiveMap, Preadditive.comp_neg, Preadditive.neg_comp,
         neg_inj, ← Category.assoc, ← w, Category.assoc])
 
-/-- The cone map restricts on the injective objects to the map induced by `a` on the chosen
+/-- The cone map restricts on the injective objects to the map induced by {lean}`a` on the chosen
 injective presentations. -/
 @[reassoc (attr := simp), simp]
 theorem coneInjectiveMap_comp_coneMap (a : X ⟶ X') (b : Y ⟶ Y') (w : f ≫ b = a ≫ f') :
@@ -362,8 +381,9 @@ variable {X'' Y'' : C} {f'' : X'' ⟶ Y''}
 before passing to the stable category because the chosen maps between injective presentations need
 not preserve composition strictly.
 
-This is not a `simp` lemma: the left-hand side mentions neither the intermediate morphism `f'`
-nor the two squares `w` and `w'`, so `simp` could never instantiate them. -/
+This is not a {tactic}`simp` lemma: the left-hand side mentions neither the intermediate morphism
+{lean}`f'` nor the two squares {lean}`w` and {lean}`w'`, so {tactic}`simp` could never instantiate
+them. -/
 theorem projectiveStableFunctor_map_coneMap_comp (a : X ⟶ X') (b : Y ⟶ Y')
     (a' : X' ⟶ X'') (b' : Y' ⟶ Y'') (w : f ≫ b = a ≫ f')
     (w' : f' ≫ b' = a' ≫ f'') :
@@ -391,7 +411,7 @@ theorem projectiveStableFunctor_map_coneMap_comp (a : X ⟶ X') (b : Y ⟶ Y')
   exact ObjectProperty.factorsThrough_comp E.isProjective
     (hE.isProjective_I (hE.suspensionPresentation X'')) _ _
 
-/-- The cone map commutes with the connecting maps and the map induced by `a` on the cokernel
+/-- The cone map commutes with the connecting maps and the map induced by {lean}`a` on the cokernel
 terms of the chosen injective presentations. -/
 @[reassoc (attr := simp), simp]
 theorem coneMap_comp_coneConnectingMap (a : X ⟶ X') (b : Y ⟶ Y') (w : f ≫ b = a ≫ f') :
@@ -408,8 +428,9 @@ section Comparison
 
 variable {S : ShortComplex C}
 
-/-- The comparison from the cone of the first map of a short complex `X ⟶ Y ⟶ Z` to its third
-term `Z`, induced by the zero map on `I(X)` and by the second map on `Y`. -/
+/-- The comparison from the cone of the first map of a short complex
+$`X \longrightarrow Y \longrightarrow Z` to its third term $`Z`, induced by the zero map on $`I(X)`
+and by the second map on $`Y`. -/
 noncomputable def coneComparison (S : ShortComplex C) : hE.coneObj S.f ⟶ S.X₃ :=
   (hE.isPushout_cone S.f).desc 0 S.g (by simp [S.zero])
 
@@ -448,8 +469,9 @@ noncomputable def isColimitConeComparison (hkc : IsKernelCokernelPair S) :
     rw [← cancel_epi S.g, hkc.g_desc, ← hE.coneInclusion_comp_coneComparison S,
       Category.assoc, hm']
 
-/-- **The cone of the inflation of a conflation differs from its third term by the chosen
-injective object**: `I(X) ⟶ cone S.f ⟶ Z` is a conflation. -/
+/-- *The cone of the inflation of a conflation differs from its third term by the chosen injective
+object*: $`I(X) \longrightarrow \operatorname{cone}(f) \longrightarrow Z`, with $`f` the first map
+{lean}`S.f` is a conflation. -/
 theorem conflation_coneComparison (hS : E.Conflation S) :
     E.Conflation (ShortComplex.mk (hE.coneInjectiveMap S.f) (hE.coneComparison S)
       (hE.coneInjectiveMap_comp_coneComparison S)) :=
@@ -458,8 +480,8 @@ theorem conflation_coneComparison (hS : E.Conflation S) :
     (E.isStableUnderCobaseChange_inflations.of_isPushout (hE.isPushout_cone S.f)
       (E.isInflation_f hS).neg)
 
-/-- **The cone of the inflation of a conflation represents its third term in the projective
-stable category**, because it differs from it by a projective-injective summand. -/
+/-- *The cone of the inflation of a conflation represents its third term in the projective
+stable category*, because it differs from it by a projective-injective summand. -/
 theorem isIso_projectiveStableFunctor_map_coneComparison (hS : E.Conflation S) :
     IsIso (E.projectiveStableFunctor.map (hE.coneComparison S)) := by
   let sp := E.splittingOfInjective (hE.conflation_coneComparison hS)

@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Homology.ShortComplex.Splitting
 public import TauCeti.CategoryTheory.Exact.Resolution.Unbounded.Basic
 public import TauCeti.CategoryTheory.Exact.Resolution.ConflationRow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unbounded projective horseshoe lemma
@@ -17,15 +20,15 @@ a resolution of its middle term and augmentation-compatible chain maps which spl
 degree. No enough-projectives hypothesis or ambient kernels are needed: the prescribed outer
 resolutions supply every projective used by the construction.
 
-The successive syzygy conflations and linking blocks follow the negative-degree construction
-of `TauCeti.ExactStructure.CompleteResolution.horseshoe`, using only projectives rather than
-projective-injective objects. Transport along a conflation-exact functor preserving projectives
-also transports the horseshoe; this includes internal grading shifts.
+The successive syzygy conflations and linking blocks follow the negative-degree construction of
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.Complete.Horseshoe")}`TauCeti.ExactStructure.CompleteResolution.horseshoe`,
+using only projectives rather than projective-injective objects. Transport along a conflation-exact
+functor preserving projectives also transports the horseshoe; this includes internal grading shifts.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Section 12.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Lemma 2.2.8.
+* Theo Bühler, _Exact categories_, Section 12.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Lemma 2.2.8.
 -/
 
 public section
@@ -47,10 +50,12 @@ private abbrev Block (n : ℕ) :=
 variable {M : C} (f : r₁.Z 0 ⟶ M) (g : M ⟶ r₃.Z 0) (zero : f ≫ g = 0)
   (hS : E.Conflation (ShortComplex.mk f g zero))
 
-/-- Iterate the syzygy conflations starting from the given conflation.
-Reducibility lets the dependent `block` type identify successive choices. At degree zero the
-row is exactly the supplied conflation, so its object and maps reduce to `M`, `f`, and `g`;
-this also justifies the identity `iso` and the augmentation proofs in `horseshoe`. -/
+/-- Iterate the syzygy conflations starting from the given conflation. Reducibility lets the
+dependent {forward (full := TauCeti.ExactStructure.ProjectiveResolution.block)}`block` type identify
+successive choices. At degree zero the row is exactly the supplied conflation, so its object and
+maps reduce to {lean}`M`, {lean}`f`, and {lean}`g`; this also justifies the identity
+{forward (full := TauCeti.ExactStructure.ProjectiveResolution.Horseshoe.iso)}`iso` and the
+augmentation proofs in {forward}`horseshoe`. -/
 @[reducible] private noncomputable def row :
     (n : ℕ) → ConflationRow E (r₁.Z n) (r₃.Z n)
   | 0 => ⟨M, f, g, zero, hS⟩
@@ -94,8 +99,8 @@ private noncomputable def middleπ : (middle r₁ r₃ f g zero hS).complex ⟶ 
       ((block r₁ r₃ f g zero hS (j + 1)).π_w_assoc (r₃.ι j)).symm
 
 variable {r₁ r₃ f g} in
-/-- A projective horseshoe over `f` and `g`, with the prescribed outer resolutions.
-The middle resolution resolves `M`, both chain maps respect the augmentations, and the
+/-- A projective horseshoe over {lean}`f` and {lean}`g`, with the prescribed outer resolutions.
+The middle resolution resolves {lean}`M`, both chain maps respect the augmentations, and the
 resulting short complex splits in each degree. -/
 structure Horseshoe (f : r₁.Z 0 ⟶ M) (g : M ⟶ r₃.Z 0) where
   /-- The middle projective resolution. -/

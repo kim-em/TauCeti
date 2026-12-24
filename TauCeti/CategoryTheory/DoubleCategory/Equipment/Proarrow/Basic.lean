@@ -13,51 +13,63 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.IsoCat
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo double categories from proarrow equipments
 
-Given a pseudofunctor `F : K ⥤ᵖ M` out of a strict bicategory `K`, its framed-cell calculus
-assembles into a pseudo double category `TauCeti.ProarrowDouble F` whose tight category is `K`
-(via `InducedCategory`), whose loose arrows from `a` to `b` are 1-morphisms
-`F.obj a ⟶ F.obj b` in `M`,
-and whose cells `Cell m n f g` are 2-morphisms `m ≫ F.map g ⟶ F.map f ≫ n` in `M`.
+Given a pseudofunctor $`F \colon K \to M` out of a strict bicategory $`K`, its framed-cell calculus
+assembles into a pseudo double category {forward}`TauCeti.ProarrowDouble` $`F` whose tight category
+is $`K` (via {name (full := CategoryTheory.InducedCategory)}`InducedCategory`), whose loose arrows
+from $`a` to $`b` are 1-morphisms $`F(a) \to F(b)` in $`M`, and whose cells
+$`\operatorname{Cell}(m, n, f, g)` are 2-morphisms $`m \gg F(g) \Rightarrow F(f) \gg n` in $`M`.
 
-When `F` is a proarrow equipment (`CategoryTheory.Pseudofunctor.IsProarrowEquipment`), the
-source–target functor `srcTgt (ProarrowDouble F)` is
-both a fibration and an opfibration (`IsFibered` and `.op.IsFibered`), so `ProarrowDouble F` is an
-equipment (`IsEquipment`). The loose bicategory
-`LooseBicat (ProarrowDouble F)` compares strictly with `M` (isomorphic when `F.obj` is bijective),
-and when `F` is locally full and faithful, the tight 2-category `TightBicat (ProarrowDouble F)` is
-strictly isomorphic to `K`.
+When $`F` is a proarrow equipment ({name}`CategoryTheory.Pseudofunctor.IsProarrowEquipment`), the
+source–target functor $`\operatorname{srcTgt}(\operatorname{ProarrowDouble}(F))` is both a fibration
+and an opfibration ({name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` and
+{name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` for the
+{name (full := CategoryTheory.Functor.op)}`op` functor), so {forward}`TauCeti.ProarrowDouble` $`F`
+is an equipment ({forward_lean (ns := TauCeti.ProarrowDouble)}`IsEquipment`). The loose bicategory
+$`\operatorname{LooseBicat}(\operatorname{ProarrowDouble}(F))` compares strictly with $`M`
+(isomorphic when the object map of $`F` is bijective), and when $`F` is locally full and faithful,
+the tight 2-category $`\operatorname{TightBicat}(\operatorname{ProarrowDouble}(F))` is strictly
+isomorphic to $`K`.
 
 ## Main declarations
 
-* `TauCeti.ProarrowDouble`: the object wrapper and `PseudoDoubleCategory` instance induced by a
-  pseudofunctor `F : K ⥤ᵖ M` out of a strict bicategory `K`.
-* `TauCeti.ProarrowDouble.restrictHom` and `TauCeti.ProarrowDouble.extendHom`: strongly cartesian
-  restriction lifts and strongly cocartesian extension lifts, yielding `IsFibered` instances for
-  `srcTgt (ProarrowDouble F)` and `(srcTgt (ProarrowDouble F)).op` whenever every `F.map f` has a
-  right adjoint.
-* `TauCeti.ProarrowDouble.isEquipment_of_isLeftAdjoint` and
-  `TauCeti.ProarrowDouble.instIsEquipment`: `ProarrowDouble F` is an equipment whenever every
-  `F.map f` has a right adjoint (in particular whenever `F.IsProarrowEquipment`).
-* `TauCeti.ProarrowDouble.looseBicatToTarget` and `TauCeti.ProarrowDouble.looseBicatOfTarget`:
-  strict pseudofunctors comparing `LooseBicat (ProarrowDouble F)` with `M`, mutually inverse when
-  `F.obj` is bijective.
-* `TauCeti.ProarrowDouble.tightBicatToDomain` and `TauCeti.ProarrowDouble.tightBicatOfDomain`:
-  mutually inverse strict pseudofunctors comparing `TightBicat (ProarrowDouble F)` with `K` when
-  `F` is locally full and faithful.
-* `TauCeti.ProarrowDouble.full_unit_iff_isLocallyDiscrete`: characterization of when
-  `PseudoDoubleCategory.unit (ProarrowDouble F)` is full.
+* {forward}`TauCeti.ProarrowDouble`: the object wrapper and
+  {forward_lean (ns := TauCeti.ProarrowDouble)}`PseudoDoubleCategory` instance induced by a
+  pseudofunctor $`F \colon K \to M` out of a strict bicategory $`K`.
+* {forward}`TauCeti.ProarrowDouble.restrictHom` and {forward}`TauCeti.ProarrowDouble.extendHom`:
+  strongly cartesian restriction lifts and strongly cocartesian extension lifts, yielding
+  {name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` instances for
+  $`\operatorname{srcTgt}(\operatorname{ProarrowDouble}(F))` and the opposite of
+  $`\operatorname{srcTgt}(\operatorname{ProarrowDouble}(F))` whenever every $`F(f)` has a right
+  adjoint.
+* {forward}`TauCeti.ProarrowDouble.isEquipment_of_isLeftAdjoint` and
+  {forward}`TauCeti.ProarrowDouble.instIsEquipment`: {forward}`TauCeti.ProarrowDouble` $`F` is an
+  equipment whenever every $`F(f)` has a right adjoint (in particular whenever
+  {name}`CategoryTheory.Pseudofunctor.IsProarrowEquipment` holds for $`F`).
+* {forward}`TauCeti.ProarrowDouble.looseBicatToTarget` and
+  {forward}`TauCeti.ProarrowDouble.looseBicatOfTarget`: strict pseudofunctors comparing
+  $`\operatorname{LooseBicat}(\operatorname{ProarrowDouble}(F))` with $`M`, mutually inverse when
+  the object map of $`F` is bijective.
+* {forward}`TauCeti.ProarrowDouble.tightBicatToDomain` and
+  {forward}`TauCeti.ProarrowDouble.tightBicatOfDomain`: mutually inverse strict pseudofunctors
+  comparing $`\operatorname{TightBicat}(\operatorname{ProarrowDouble}(F))` with $`K` when $`F` is
+  locally full and faithful.
+* {forward}`TauCeti.ProarrowDouble.full_unit_iff_isLocallyDiscrete`: characterization of when
+  $`\operatorname{unit}(\operatorname{ProarrowDouble}(F))` is full.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition C.1 and Propositions C.2–C.3.
-* R. J. Wood, *Abstract proarrows I*, Cahiers de Topologie et Géométrie Différentielle
-  Catégoriques **23** (1982), no. 3, 279–290, Axioms 2–4.
+* R. J. Wood, _Abstract proarrows I_, Cahiers de Topologie et Géométrie Différentielle
+  Catégoriques *23* (1982), no. 3, 279–290, Axioms 2–4.
 -/
 
 public section
@@ -68,11 +80,11 @@ namespace TauCeti
 
 open CategoryTheory _root_.CategoryTheory.Bicategory PseudoDoubleCategoryStruct
 
-/-- Object wrapper for the pseudo double category induced by a pseudofunctor `F : K ⥤ᵖ M`. -/
+/-- Object wrapper for the pseudo double category induced by a pseudofunctor {lean}`F : K ⥤ᵖ M`. -/
 @[ext]
 structure ProarrowDouble {K : Type u₁} [Bicategory.{w₁, v₁} K]
     {M : Type u₂} [Bicategory.{w₂, v₂} M] (F : K ⥤ᵖ M) : Type u₁ where
-  /-- The underlying object of the tight bicategory `K`. -/
+  /-- The underlying object of the tight bicategory {lean}`K`. -/
   obj : K
 
 namespace ProarrowDouble
@@ -82,12 +94,12 @@ section PseudoDoubleCategory
 variable {K : Type u₁} [Bicategory.{w₁, v₁} K] {M : Type u₂} [Bicategory.{w₂, v₂} M]
   (F : K ⥤ᵖ M) [Bicategory.Strict K]
 
-/-- The tight category of `ProarrowDouble F`, induced from the strict bicategory `K`. -/
+/-- The tight category of {lean}`ProarrowDouble F`, induced from the strict bicategory {lean}`K`. -/
 instance instCategory : Category.{v₁} (ProarrowDouble F) :=
   inferInstanceAs (Category (InducedCategory K (ProarrowDouble.obj (F := F))))
 
-/-- The pseudo double category operations on `ProarrowDouble F`, using framed cells
-`F.ProarrowCell`. -/
+/-- The pseudo double category operations on {lean}`ProarrowDouble F`, using framed cells
+{lean}`F.ProarrowCell`. -/
 instance instPseudoDoubleCategoryStruct :
     PseudoDoubleCategoryStruct.{u₁, v₁, v₂, w₂} (ProarrowDouble F) where
   Loose a b := F.obj a.obj ⟶ F.obj b.obj
@@ -107,8 +119,8 @@ instance instPseudoDoubleCategoryStruct :
   associator m n p := Pseudofunctor.ProarrowCell.associatorCell F m n p
   associatorInv m n p := Pseudofunctor.ProarrowCell.associatorInvCell F m n p
 
-/-- The pseudo double category on `ProarrowDouble F` constructed from a pseudofunctor out of a
-strict bicategory `K`. -/
+/-- The pseudo double category on {lean}`ProarrowDouble F` constructed from a pseudofunctor out of a
+strict bicategory {lean}`K`. -/
 instance instPseudoDoubleCategory :
     PseudoDoubleCategory.{u₁, v₁, v₂, w₂} (ProarrowDouble F) where
   toPseudoDoubleCategoryStruct := instPseudoDoubleCategoryStruct F
@@ -206,8 +218,8 @@ section Fibration
 variable {K : Type u₁} [Bicategory.{w₁, v₁} K] {M : Type u₂} [Bicategory.{w₂, v₂} M]
   (F : K ⥤ᵖ M) [Bicategory.Strict K]
 
-/-- The cartesian restriction lift in `LooseArrow (ProarrowDouble F)` of `n` along `(f, g)`
-associated to a right adjoint `r_g` of `F.map g.hom`. -/
+/-- The cartesian restriction lift in {lean}`LooseArrow (ProarrowDouble F)` of {lean}`n` along
+$`(f, g)` associated to a right adjoint {lean}`r_g` of {lean}`F.map g.hom`. -/
 -- Dependent projection statements need the object and boundary maps to reduce.
 @[expose]
 def restrictHom {a b c d : ProarrowDouble F} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d)
@@ -277,8 +289,8 @@ instance isStronglyCartesian_restrictHom {a b c d : ProarrowDouble F} (f : a ⟶
         hleft'.symm hright'.symm).heq.trans
           (PseudoDoubleCategory.vcomp_heq_vcomp χ.cell _ _ _ rfl rfl)
 
-/-- If every 1-morphism in the image of `F` has a right adjoint in `M`, then
-`srcTgt (ProarrowDouble F)` is a fibration. -/
+/-- If every 1-morphism in the image of {lean}`F` has a right adjoint in {lean}`M`, then
+$`\operatorname{srcTgt}(\operatorname{ProarrowDouble}(F))` is a fibration. -/
 theorem isFibered_srcTgt_of_isLeftAdjoint
     (h : ∀ {a b : K} (f : a ⟶ b), IsLeftAdjoint (F.map f)) :
     (PseudoDoubleCategory.srcTgt (ProarrowDouble F)).IsFibered :=
@@ -298,22 +310,22 @@ instance isFibered_srcTgt [F.IsProarrowEquipment] :
     (PseudoDoubleCategory.srcTgt (ProarrowDouble F)).IsFibered :=
   isFibered_srcTgt_of_isLeftAdjoint F fun _ => inferInstance
 
-/-- If every `1`-morphism in the image of `F` has a right adjoint in `M`, then `ProarrowDouble F`
-is an equipment. -/
+/-- If every $`1`-morphism in the image of {lean}`F` has a right adjoint in {lean}`M`, then
+{lean}`ProarrowDouble F` is an equipment. -/
 theorem isEquipment_of_isLeftAdjoint
     (h : ∀ {a b : K} (f : a ⟶ b), Bicategory.IsLeftAdjoint (F.map f)) :
     IsEquipment (ProarrowDouble F) :=
   (isEquipment_iff_isFibered_srcTgt (ProarrowDouble F)).mpr
     (ProarrowDouble.isFibered_srcTgt_of_isLeftAdjoint F h)
 
-/-- When `F` is a proarrow equipment out of a strict bicategory, `ProarrowDouble F` is an
-equipment. -/
+/-- When {lean}`F` is a proarrow equipment out of a strict bicategory, {lean}`ProarrowDouble F` is
+an equipment. -/
 instance instIsEquipment [F.IsProarrowEquipment] :
     IsEquipment (ProarrowDouble F) :=
   isEquipment_of_isLeftAdjoint F fun _ => inferInstance
 
-/-- The cocartesian extension lift in `LooseArrow (ProarrowDouble F)` of `m` along `(f, g)`
-associated to a right adjoint `r_f` of `F.map f.hom`. -/
+/-- The cocartesian extension lift in {lean}`LooseArrow (ProarrowDouble F)` of {lean}`m` along
+$`(f, g)` associated to a right adjoint {lean}`r_f` of {lean}`F.map f.hom`. -/
 -- Dependent projection statements need the object and boundary maps to reduce.
 @[expose]
 def extendHom {a b c d : ProarrowDouble F} {f : a ⟶ c} {r_f : F.obj c.obj ⟶ F.obj a.obj}
@@ -383,8 +395,9 @@ instance isStronglyCocartesian_extendHom {a b c d : ProarrowDouble F} {f : a ⟶
         hleft'.symm hright'.symm).heq.trans
           (PseudoDoubleCategory.vcomp_heq_vcomp _ χ.cell _ _ rfl rfl)
 
-/-- If every 1-morphism in the image of `F` has a right adjoint in `M`, then
-`srcTgt (ProarrowDouble F)` is an opfibration (its opposite is fibered). -/
+/-- If every 1-morphism in the image of {lean}`F` has a right adjoint in {lean}`M`, then
+$`\operatorname{srcTgt}(\operatorname{ProarrowDouble}(F))` is an opfibration (its opposite is
+fibered). -/
 theorem isFibered_srcTgt_op_of_isLeftAdjoint
     (h : ∀ {a b : K} (f : a ⟶ b), IsLeftAdjoint (F.map f)) :
     (PseudoDoubleCategory.srcTgt (ProarrowDouble F)).op.IsFibered :=
@@ -411,8 +424,8 @@ section LooseComparison
 variable {K : Type u₁} [Bicategory.{w₁, v₁} K] {M : Type u₂} [Bicategory.{w₂, v₂} M]
   (F : K ⥤ᵖ M) [Bicategory.Strict K]
 
-/-- The strict pseudofunctor from `LooseBicat (ProarrowDouble F)` to `M`, sending `a` to
-`F.obj a.obj.obj`, 1-cells to themselves, and globular cells to their underlying 2-morphisms. -/
+/-- The strict pseudofunctor from {lean}`LooseBicat (ProarrowDouble F)` to {lean}`M`, sending $`a`
+to $`F(a)`, 1-cells to themselves, and globular cells to their underlying 2-morphisms. -/
 -- Dependent projection statements need the object and boundary maps to reduce.
 @[expose]
 def looseBicatToTarget : StrictPseudofunctor (LooseBicat (ProarrowDouble F)) M :=
@@ -474,8 +487,8 @@ theorem looseBicatToTarget_map₂ {a b : LooseBicat (ProarrowDouble F)}
     (looseBicatToTarget F).map₂ (a := a) (b := b) (f := m) (g := n) α =
       Pseudofunctor.ProarrowCell.toHom₂ F α := (rfl)
 
-/-- The inverse hom-category functor `(F.obj a.obj ⟶ F.obj b.obj) ⥤ LooseHom a b` on
-`ProarrowDouble F`. -/
+/-- The inverse hom-category functor {lean}`(F.obj a.obj ⟶ F.obj b.obj) ⥤ LooseHom a b` on
+{lean}`ProarrowDouble F`. -/
 -- Dependent projection statements need the object and boundary maps to reduce.
 @[expose]
 def looseHomOfTarget (a b : ProarrowDouble F) :
@@ -498,7 +511,7 @@ theorem looseHomOfTarget_map (a b : ProarrowDouble F) {m n : F.obj a.obj ⟶ F.o
     (φ : m ⟶ n) :
     (looseHomOfTarget F a b).map φ = Pseudofunctor.ProarrowCell.ofHom₂ F φ := (rfl)
 
-/-- `looseBicatToTarget F` induces a strict isomorphism on every hom-category. -/
+/-- {lean}`looseBicatToTarget F` induces a strict isomorphism on every hom-category. -/
 def looseHomIsoCat (a b : ProarrowDouble F) :
     IsoCat (LooseHom a b) (F.obj a.obj ⟶ F.obj b.obj) where
   functor := (looseBicatToTarget F).mapFunctor ⟨a⟩ ⟨b⟩
@@ -520,14 +533,14 @@ theorem looseBicatToTarget_map₂_bijective {a b : LooseBicat (ProarrowDouble F)
       ((looseBicatToTarget F).map₂ (a := a) (b := b) (f := m) (g := n)) :=
   (Functor.FullyFaithful.ofFullyFaithful ((looseBicatToTarget F).mapFunctor a b)).map_bijective m n
 
-/-- If `M` is a strict bicategory, then `LooseBicat (ProarrowDouble F)` is strict. -/
+/-- If {lean}`M` is a strict bicategory, then {lean}`LooseBicat (ProarrowDouble F)` is strict. -/
 theorem strict_looseBicat_of_strict [Bicategory.Strict M] :
     Bicategory.Strict (LooseBicat (ProarrowDouble F)) :=
   (looseBicatToTarget F).strict_of_injective (fun _ _ _ _ h => h)
 
 section BijectiveObj
 
-/-- When `F.obj` is bijective, `looseBicatToTarget F` is bijective on objects. -/
+/-- When {lean}`F.obj` is bijective, {lean}`looseBicatToTarget F` is bijective on objects. -/
 theorem looseBicatToTarget_obj_bijective (hobj : Function.Bijective F.obj) :
     Function.Bijective (looseBicatToTarget F).obj :=
   ⟨fun a b h => by
@@ -663,7 +676,8 @@ private theorem looseBicatOfTarget_associator (hobj : Function.Surjective F.obj)
     toHom₂_comp, toHom₂_comp, toHom₂_eqToHom, toHom₂_eqToHom]
   simp [LooseBicat.associator_hom, associator_def]
 
-/-- When `F.obj` is surjective, a section strict pseudofunctor `M ⥤ LooseBicat (ProarrowDouble F)`.
+/-- When {lean}`F.obj` is surjective, a section strict pseudofunctor
+{lean}`StrictPseudofunctor M (LooseBicat (ProarrowDouble F))`.
 -/
 noncomputable def looseBicatOfTarget (hobj : Function.Surjective F.obj) :
     StrictPseudofunctor M (LooseBicat (ProarrowDouble F)) :=
@@ -747,7 +761,8 @@ private theorem ofHom₂_castHom₂_heq {a₁ a₂ b₁ b₂ : K} (ha : a₁ = a
   subst ha hb
   rfl
 
-/-- `looseBicatToTarget F` followed by the section for `hobj.surjective` is the identity. -/
+/-- {lean}`looseBicatToTarget F` followed by the section for {lean}`hobj.surjective` is the
+identity. -/
 theorem looseBicatToTarget_comp_looseBicatOfTarget (hobj : Function.Bijective F.obj) :
     (looseBicatToTarget F).comp (looseBicatOfTarget F hobj.surjective) =
       StrictPseudofunctor.id (LooseBicat (ProarrowDouble F)) := by
@@ -769,7 +784,8 @@ theorem looseBicatToTarget_comp_looseBicatOfTarget (hobj : Function.Bijective F.
     exact (ofHom₂_castHom₂_heq F ha hb (Pseudofunctor.ProarrowCell.toHom₂ F α)).trans
       (heq_of_eq (Pseudofunctor.ProarrowCell.ofHom₂_toHom₂ F α))
 
-/-- `looseBicatOfTarget F hobj` followed by `looseBicatToTarget F` is strictly the identity. -/
+/-- {lean}`looseBicatOfTarget F hobj` followed by {lean}`looseBicatToTarget F` is strictly the
+identity. -/
 theorem looseBicatOfTarget_comp_looseBicatToTarget (hobj : Function.Surjective F.obj) :
     (looseBicatOfTarget F hobj).comp (looseBicatToTarget F) = StrictPseudofunctor.id M := by
   refine StrictPseudofunctor.hext (fun x => Classical.choose_spec (hobj x))
@@ -783,7 +799,8 @@ theorem looseBicatOfTarget_comp_looseBicatToTarget (hobj : Function.Surjective F
     dsimp only [looseBicatOfTarget]
     exact (heq_of_eq (Pseudofunctor.ProarrowCell.toHom₂_ofHom₂ F _)).trans (castHom₂_heq _ _ η)
 
-/-- When `F.obj` is surjective, `LooseBicat (ProarrowDouble F)` is strict iff `M` is strict. -/
+/-- When {lean}`F.obj` is surjective, {lean}`LooseBicat (ProarrowDouble F)` is strict iff {lean}`M`
+is strict. -/
 theorem strict_looseBicat_iff (hobj : Function.Surjective F.obj) :
     Bicategory.Strict (LooseBicat (ProarrowDouble F)) ↔ Bicategory.Strict M :=
   ⟨fun _ => (looseBicatOfTarget F hobj).strict_of_comp_eq_id (looseBicatToTarget F)
@@ -801,7 +818,7 @@ variable {K : Type u₁} [Bicategory.{w₁, v₁} K] {M : Type u₂} [Bicategory
   [∀ a b : K, (F.mapFunctor a b).Full] [∀ a b : K, (F.mapFunctor a b).Faithful]
 
 /-- Extracting tight 2-cells preserves vertical composition of 2-cells in
-`TightBicat (ProarrowDouble F)`. -/
+{lean}`TightBicat (ProarrowDouble F)`. -/
 @[simp]
 theorem unitBoundaryCellEquiv_comp₂ {a b : TightBicat (ProarrowDouble F)} {f g h : a ⟶ b}
     (α : f ⟶ g) (β : g ⟶ h) :
@@ -847,8 +864,8 @@ theorem unitBoundaryCellEquiv_whiskerRight {a b c : TightBicat (ProarrowDouble F
   rw [TightBicat.whiskerRight_def, ProarrowDouble.vcomp_def, ProarrowDouble.unitCell_def]
   exact h
 
-/-- The strict pseudofunctor `TightBicat (ProarrowDouble F) ⥤ K` when `F` is locally full and
-faithful. -/
+/-- The strict pseudofunctor {lean}`TightBicat (ProarrowDouble F) ⥤ K` when {lean}`F` is locally
+full and faithful. -/
 -- Dependent projection statements need the object and boundary maps to reduce.
 @[expose]
 noncomputable def tightBicatToDomain :
@@ -938,7 +955,7 @@ private theorem tightBicatOfDomain_map₂_whiskerRight {a b c : K} {f g : a ⟶ 
   bicategory
 
 omit [∀ a b : K, (F.mapFunctor a b).Full] [∀ a b : K, (F.mapFunctor a b).Faithful] in
-/-- The forward strict comparison from `K` to its induced tight 2-category. -/
+/-- The forward strict comparison from {lean}`K` to its induced tight 2-category. -/
 -- Dependent projection statements need the object and boundary maps to reduce.
 @[expose]
 noncomputable def tightBicatOfDomain : StrictPseudofunctor K (TightBicat (ProarrowDouble F)) :=
@@ -991,7 +1008,8 @@ private theorem tightBicatOfDomain_map₂_eq {a b : K} {f g : a ⟶ b} (η : f �
   simp only [tightBicatOfDomain_map₂, Pseudofunctor.ProarrowCell.unitBoundaryCellEquiv_symm_hom]
   rfl
 
-/-- `tightBicatToDomain F` followed by `tightBicatOfDomain F` is strictly the identity. -/
+/-- {lean}`tightBicatToDomain F` followed by {lean}`tightBicatOfDomain F` is strictly the identity.
+-/
 theorem tightBicatToDomain_comp_tightBicatOfDomain :
     (tightBicatToDomain F).comp (tightBicatOfDomain F) =
       StrictPseudofunctor.id (TightBicat (ProarrowDouble F)) := by
@@ -1003,7 +1021,8 @@ theorem tightBicatToDomain_comp_tightBicatOfDomain :
         ((Pseudofunctor.ProarrowCell.unitBoundaryCellEquiv F g.hom.hom f.hom.hom).symm_apply_apply
           α).heq
 
-/-- `tightBicatOfDomain F` followed by `tightBicatToDomain F` is strictly the identity. -/
+/-- {lean}`tightBicatOfDomain F` followed by {lean}`tightBicatToDomain F` is strictly the identity.
+-/
 theorem tightBicatOfDomain_comp_tightBicatToDomain :
     (tightBicatOfDomain F).comp (tightBicatToDomain F) = StrictPseudofunctor.id K :=
   StrictPseudofunctor.hext (fun _ => rfl) (fun _ => HEq.rfl) fun {_ _} {f g} η => by
@@ -1011,8 +1030,8 @@ theorem tightBicatOfDomain_comp_tightBicatToDomain :
       (tightBicatOfDomain_map₂_eq F η)).trans
         ((Pseudofunctor.ProarrowCell.unitBoundaryCellEquiv F g f).apply_symm_apply η))
 
-/-- `tightBicatToDomain F` induces a strict isomorphism on every hom-category of
-`TightBicat (ProarrowDouble F)`. -/
+/-- {lean}`tightBicatToDomain F` induces a strict isomorphism on every hom-category of
+{lean}`TightBicat (ProarrowDouble F)`. -/
 noncomputable def tightHomIsoCat (a b : TightBicat (ProarrowDouble F)) :
     IsoCat (a ⟶ b) (a.obj.obj ⟶ b.obj.obj) where
   functor := (tightBicatToDomain F).mapFunctor a b
@@ -1040,8 +1059,8 @@ theorem tightBicatToDomain_map₂_bijective {a b : TightBicat (ProarrowDouble F)
       ((tightBicatToDomain F).map₂ (a := a) (b := b) (f := f) (g := g)) :=
   (Pseudofunctor.ProarrowCell.unitBoundaryCellEquiv F g.hom.hom f.hom.hom).bijective
 
-/-- When `F` is locally full and faithful, `PseudoDoubleCategory.unit (ProarrowDouble F)` is full
-iff `K` is locally discrete. -/
+/-- When {lean}`F` is locally full and faithful,
+{lean}`PseudoDoubleCategory.unit (ProarrowDouble F)` is full iff {lean}`K` is locally discrete. -/
 theorem full_unit_iff_isLocallyDiscrete :
     (PseudoDoubleCategory.unit (ProarrowDouble F)).Full ↔ Bicategory.IsLocallyDiscrete K := by
   rw [← TightBicat.isLocallyDiscrete_iff_full_unit]
@@ -1069,8 +1088,8 @@ end TightComparison
 
 section Witnesses
 
-/-- For any category `C`, the unit functor of `ProarrowDouble (Core.inclusion C).toPseudofunctor`
-is full. -/
+/-- For any category {lean}`C`, the unit functor of
+{lean}`ProarrowDouble (Core.inclusion C).toPseudofunctor` is full. -/
 theorem full_unit_coreInclusion (C : Type u₁) [Category.{v₁} C] :
     (PseudoDoubleCategory.unit (ProarrowDouble (Core.inclusion C).toPseudofunctor)).Full :=
   (full_unit_iff_isLocallyDiscrete (Core.inclusion C).toPseudofunctor).mpr inferInstance

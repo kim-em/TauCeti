@@ -8,47 +8,61 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Comma
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Flat
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tabulators of loose arrows
 
-A *tabulator* (`TauCeti.Tabulator m`) of a loose arrow `m : Loose a b` in a pseudo double category
-`D` is an object `T` with tight arrows `l : T ⟶ a`, `r : T ⟶ b` and a cell
-`τ : Cell (looseId T) m l r` such that every cell `θ : Cell (looseId h) m f g` factors as
-`vcomp (unitCell u) τ` for a unique tight arrow `u : h ⟶ T` with `u ≫ l = f` and `u ≫ r = g`.
-This is the one-dimensional universal property of a tabulator in the sense of Grandis and Paré.
+A _tabulator_ ({forward}`TauCeti.Tabulator` $`m`) of a loose arrow $`m : \operatorname{Loose}(a, b)`
+in a pseudo double category $`D` is an object $`T` with tight arrows $`l : T \longrightarrow a`,
+$`r : T \longrightarrow b` and a cell
+$`\tau : \operatorname{Cell}(\operatorname{looseId}(T), m, l, r)` such that every cell
+$`\theta : \operatorname{Cell}(\operatorname{looseId}(h), m, f, g)` factors as
+$`\operatorname{vcomp}(\operatorname{unitCell}(u), \tau)` for a unique tight arrow
+$`u : h \longrightarrow T` with $`u \gg l = f` and $`u \gg r = g`. This is the one-dimensional
+universal property of a tabulator in the sense of Grandis and Paré.
 
-Equivalently, a tabulator of `m` is a terminal object of the category of costructured arrows
-from the loose-unit functor `PseudoDoubleCategory.unit D : D ⥤ LooseArrow D` to `m`
-(`Tabulator.isTerminal`, `Tabulator.ofIsTerminal`). Consequently every loose arrow has a
-tabulator (`TauCeti.HasTabulators D`) exactly when the loose-unit functor has a right adjoint
-(`TauCeti.hasTabulators_iff_isLeftAdjoint_unit`). Chosen tabulators assemble into the right
-adjoint `TauCeti.tab D : LooseArrow D ⥤ D` (`TauCeti.tabAdjunction`), whose legs are natural
-transformations to the source and target functors (`TauCeti.tabLeft`, `TauCeti.tabRight`).
+Equivalently, a tabulator of $`m` is a terminal object of the category of costructured arrows from
+the loose-unit functor
+{name (full := TauCeti.PseudoDoubleCategory.unit)}`PseudoDoubleCategory.unit` $`D`, from $`D` to
+{name (full := TauCeti.LooseArrow)}`LooseArrow` $`D`, to $`m`
+({forward (full := TauCeti.Tabulator.isTerminal)}`Tabulator.isTerminal`,
+{forward (full := TauCeti.Tabulator.ofIsTerminal)}`Tabulator.ofIsTerminal`). Consequently every
+loose arrow has a tabulator ({forward}`TauCeti.HasTabulators` $`D`) exactly when the loose-unit
+functor has a right adjoint ({forward}`TauCeti.hasTabulators_iff_isLeftAdjoint_unit`). Chosen
+tabulators assemble into the right adjoint {forward}`TauCeti.tab` $`D`, a functor from
+$`\operatorname{LooseArrow}(D)` to $`D` ({forward}`TauCeti.tabAdjunction`), whose legs are natural
+transformations to the source and target functors ({forward}`TauCeti.tabLeft`,
+{forward}`TauCeti.tabRight`).
 
-Tabulators are bundled with their chosen factorizations, like restrictions and extensions; they
-are extensional in their apex, legs and cell (`Tabulator.ext`) and unique up to unique isomorphism
-compatible with the legs and cells (`Tabulator.uniqueUpToIso`). In a flat pseudo double category
-the legs of a tabulator are jointly monic (`Tabulator.hom_ext_of_isFlat`).
+Tabulators are bundled with their chosen factorizations, like restrictions and extensions; they are
+extensional in their apex, legs and cell ({forward (full := TauCeti.Tabulator.ext)}`Tabulator.ext`)
+and unique up to unique isomorphism compatible with the legs and cells
+({forward (full := TauCeti.Tabulator.uniqueUpToIso)}`Tabulator.uniqueUpToIso`). In a flat pseudo
+double category the legs of a tabulator are jointly monic
+({forward (full := TauCeti.Tabulator.hom_ext_of_isFlat)}`Tabulator.hom_ext_of_isFlat`).
 
 ## Main declarations
 
-* `TauCeti.Tabulator`: a tabulator of a loose arrow, with its factorization `Tabulator.lift`.
-* `TauCeti.Tabulator.homEquiv`: tight arrows into the apex correspond to morphisms from loose
-  units to `m` in `LooseArrow D`.
-* `TauCeti.Tabulator.uniqueUpToIso`: the canonical isomorphism between the apexes of two
+* {forward}`TauCeti.Tabulator`: a tabulator of a loose arrow, with its factorization
+  {forward (full := TauCeti.Tabulator.lift)}`Tabulator.lift`.
+* {forward}`TauCeti.Tabulator.homEquiv`: tight arrows into the apex correspond to morphisms from
+  loose units to $`m` in $`\operatorname{LooseArrow}(D)`.
+* {forward}`TauCeti.Tabulator.uniqueUpToIso`: the canonical isomorphism between the apexes of two
   tabulators of the same loose arrow.
-* `TauCeti.HasTabulators`, `TauCeti.hasTabulators_iff_isLeftAdjoint_unit`, `TauCeti.tab`,
-  `TauCeti.tabAdjunction`.
+* {forward}`TauCeti.HasTabulators`, {forward}`TauCeti.hasTabulators_iff_isLeftAdjoint_unit`,
+  {forward}`TauCeti.tab`, {forward}`TauCeti.tabAdjunction`.
 
 ## References
 
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §5.3.
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*, PhD thesis,
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §5.3.
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_, PhD thesis,
   Dalhousie University, 2018 ([arXiv:1809.06940](https://arxiv.org/abs/1809.06940)),
   Definition 5.1.1.
-* M. Lambert, *Double categories of relations*, Theory and Applications of Categories **38**
+* M. Lambert, _Double categories of relations_, Theory and Applications of Categories *38*
   (2022), no. 33, 1249–1283 ([arXiv:2107.07621](https://arxiv.org/abs/2107.07621)),
   Definition 4.1.
 -/
@@ -66,10 +80,15 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A tabulator of `m : Loose a b`: an apex `pt` with legs `left : pt ⟶ a`, `right : pt ⟶ b` and
-a cell `cell : Cell (looseId pt) m left right` through which every cell
-`θ : Cell (looseId h) m f g` factors as `vcomp (unitCell u) cell` for a unique `u : h ⟶ pt` with
-`u ≫ left = f` and `u ≫ right = g`. The chosen factorization is `lift θ`. -/
+/-- A tabulator of {lean}`m : Loose a b`: an apex {forward (full := TauCeti.Tabulator.pt)}`pt` with
+legs $`\operatorname{left} : pt \longrightarrow a`, $`\operatorname{right} : pt \longrightarrow b`
+and a cell
+$`\operatorname{cell} : \operatorname{Cell}(\operatorname{looseId}(pt), m, \operatorname{left}, \operatorname{right})`
+through which every cell $`\theta : \operatorname{Cell}(\operatorname{looseId}(h), m, f, g)` factors
+as $`\operatorname{vcomp}(\operatorname{unitCell}(u), \operatorname{cell})` for a unique
+$`u : h \longrightarrow pt` with $`u \gg \operatorname{left} = f` and
+$`u \gg \operatorname{right} = g`. The chosen factorization is
+{forward (full := TauCeti.Tabulator.lift)}`lift` θ. -/
 structure Tabulator {a b : D} (m : Loose a b) where
   /-- The apex of the tabulator. -/
   pt : D
@@ -79,7 +98,8 @@ structure Tabulator {a b : D} (m : Loose a b) where
   right : pt ⟶ b
   /-- The universal cell from the loose unit on the apex. -/
   cell : Cell (looseId pt) m left right
-  /-- The factorization of a cell from a loose unit through `cell`. -/
+  /-- The factorization of a cell from a loose unit through
+  {name (full := TauCeti.Tabulator.cell)}`cell`. -/
   lift : ∀ {h : D} {f : h ⟶ a} {g : h ⟶ b}, Cell (looseId h) m f g → (h ⟶ pt)
   lift_left : ∀ {h : D} {f : h ⟶ a} {g : h ⟶ b} (θ : Cell (looseId h) m f g),
     lift θ ≫ left = f
@@ -135,7 +155,7 @@ theorem hom_ext_of_isFlat [IsFlat D] {h : D} {u v : h ⟶ T.pt}
 
 end Tabulator
 
-/-- A pseudo double category *has tabulators* when every loose arrow has a tabulator. -/
+/-- A pseudo double category _has tabulators_ when every loose arrow has a tabulator. -/
 class HasTabulators (D : Type u) [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D] :
     Prop where
   nonempty_tabulator : ∀ {a b : D} (m : Loose a b), Nonempty (Tabulator m)
@@ -171,7 +191,8 @@ theorem lift_cell : T.lift T.cell = 𝟙 T.pt := by
   rw [unitCell_id]
   exact id_vcomp T.cell
 
-/-- The tabulator cell as a morphism from the loose unit on the apex to `m` in `LooseArrow D`. -/
+/-- The tabulator cell as a morphism from the loose unit on the apex to {lean}`m` in
+{lean}`LooseArrow D`. -/
 -- Exposed so that the components of `looseArrowHom` reduce to the legs and the cell, which the
 -- statements of `looseArrowHom_left`, `looseArrowHom_right` and `looseArrowHom_cell` require.
 @[expose]
@@ -187,8 +208,8 @@ theorem looseArrowHom_right : T.looseArrowHom.right = T.right := (rfl)
 @[simp]
 theorem looseArrowHom_cell : T.looseArrowHom.cell = T.cell := (rfl)
 
-/-- Tight arrows into the apex of a tabulator of `m` correspond to morphisms from loose units to
-`m` in `LooseArrow D`, by composition with the tabulator cell. -/
+/-- Tight arrows into the apex of a tabulator of {lean}`m` correspond to morphisms from loose units
+to {lean}`m` in {lean}`LooseArrow D`, by composition with the tabulator cell. -/
 def homEquiv (h : D) : (h ⟶ T.pt) ≃ ((unit D).obj h ⟶ (⟨a, b, m⟩ : LooseArrow D)) where
   toFun u := (unit D).map u ≫ T.looseArrowHom
   invFun φ := T.lift φ.cell
@@ -205,23 +226,23 @@ theorem homEquiv_apply {h : D} (u : h ⟶ T.pt) :
 theorem homEquiv_symm_apply {h : D} (φ : (unit D).obj h ⟶ (⟨a, b, m⟩ : LooseArrow D)) :
     (T.homEquiv h).symm φ = T.lift φ.cell := (rfl)
 
-/-- The bijection `Tabulator.homEquiv` is natural in the domain. -/
+/-- The bijection {name}`Tabulator.homEquiv` is natural in the domain. -/
 theorem homEquiv_comp {h' h : D} (k : h' ⟶ h) (u : h ⟶ T.pt) :
     T.homEquiv h' (k ≫ u) = (unit D).map k ≫ T.homEquiv h u := by
   rw [homEquiv_apply, homEquiv_apply, Functor.map_comp, Category.assoc]
 
-/-- The inverse of `Tabulator.homEquiv` is natural in the domain. -/
+/-- The inverse of {name}`Tabulator.homEquiv` is natural in the domain. -/
 theorem homEquiv_symm_comp {h' h : D} (k : h' ⟶ h)
     (φ : (unit D).obj h ⟶ (⟨a, b, m⟩ : LooseArrow D)) :
     (T.homEquiv h').symm ((unit D).map k ≫ φ) = k ≫ (T.homEquiv h).symm φ :=
   T.lift_unitCell_vcomp k φ.cell rfl rfl
 
-/-- The tabulator cell corresponds to the identity of the apex under `Tabulator.homEquiv`. -/
+/-- The tabulator cell corresponds to the identity of the apex under {name}`Tabulator.homEquiv`. -/
 theorem homEquiv_id : T.homEquiv T.pt (𝟙 T.pt) = T.looseArrowHom := by
   rw [homEquiv_apply, Functor.map_id, Category.id_comp]
 
 /-- A tabulator is a terminal object of the category of costructured arrows from the loose-unit
-functor to `m`. -/
+functor to {lean}`m`. -/
 def isTerminal : IsTerminal (CostructuredArrow.mk T.looseArrowHom) :=
   IsTerminal.ofUniqueHom
     (fun Y => CostructuredArrow.homMk ((T.homEquiv Y.left).symm Y.hom)
@@ -229,7 +250,8 @@ def isTerminal : IsTerminal (CostructuredArrow.mk T.looseArrowHom) :=
     (fun Y φ => CostructuredArrow.hom_ext _ _ <|
       (T.homEquiv Y.left).eq_symm_apply.mpr (CostructuredArrow.w φ))
 
-/-- A terminal costructured arrow from the loose-unit functor to `m` is a tabulator of `m`. -/
+/-- A terminal costructured arrow from the loose-unit functor to {lean}`m` is a tabulator of
+{lean}`m`. -/
 -- Exposed so that the apex and the legs of `ofIsTerminal hc` reduce to those of `c`, which the
 -- statements of `ofIsTerminal_pt` and `ofIsTerminal_looseArrowHom` require.
 @[expose]
@@ -291,7 +313,7 @@ end Tabulator
 
 variable (D) in
 /-- Every loose arrow has a tabulator if and only if the loose-unit functor
-`PseudoDoubleCategory.unit D : D ⥤ LooseArrow D` has a right adjoint. -/
+{lean}`PseudoDoubleCategory.unit D : D ⥤ LooseArrow D` has a right adjoint. -/
 theorem hasTabulators_iff_isLeftAdjoint_unit : HasTabulators D ↔ (unit D).IsLeftAdjoint := by
   rw [isLeftAdjoint_iff_hasTerminal_costructuredArrow]
   refine ⟨fun h X => ?_, fun h => ⟨fun m => ⟨Tabulator.ofIsTerminal terminalIsTerminal⟩⟩⟩
@@ -303,8 +325,8 @@ instance [HasTabulators D] : (unit D).IsLeftAdjoint :=
 variable [HasTabulators D]
 
 variable (D) in
-/-- The tabulator functor `LooseArrow D ⥤ D`, sending a loose arrow to the apex of its chosen
-tabulator. It is right adjoint to the loose-unit functor (`TauCeti.tabAdjunction`). -/
+/-- The tabulator functor {lean}`LooseArrow D ⥤ D`, sending a loose arrow to the apex of its chosen
+tabulator. It is right adjoint to the loose-unit functor ({forward}`TauCeti.tabAdjunction`). -/
 -- Exposed so that `(tab D).obj X` is definitionally the apex of the chosen tabulator of `X`, which
 -- the statements about the legs `tabLeft` and `tabRight` and the counit require.
 @[expose]
@@ -331,8 +353,8 @@ variable (D) in
 noncomputable def tabAdjunction : unit D ⊣ tab D :=
   Adjunction.adjunctionOfEquivRight _ _
 
-/-- The unit of `TauCeti.tabAdjunction` at `h` factors the identity cell of the loose unit on `h`
-through the chosen tabulator of that loose unit. -/
+/-- The unit of {name}`TauCeti.tabAdjunction` at {lean}`h` factors the identity cell of the loose
+unit on {lean}`h` through the chosen tabulator of that loose unit. -/
 @[simp]
 theorem tabAdjunction_unit_app (h : D) :
     (tabAdjunction D).unit.app h = (tabulator (looseId h)).lift (cellId (looseId h)) := by

@@ -8,47 +8,51 @@ module
 public import TauCeti.CategoryTheory.Exact.Equivalence
 public import TauCeti.CategoryTheory.Linear.LinearFunctor
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded exact categories
 
-A *graded exact category* is a Quillen exact category equipped with a chosen internal grading
-shift `{1}`: an autoequivalence of the underlying additive category which is an isomorphism of
+A _graded exact category_ is a Quillen exact category equipped with a chosen internal grading
+shift $`\{1\}`: an autoequivalence of the underlying additive category which is an isomorphism of
 exact categories, that is, whose functor and whose inverse are both conflation-exact.  The shift
 is data, not a property, exactly as a pinning is: it is what gives the Grothendieck group of the
-category its `ℤ`-action `[M] ↦ [M{1}]`.
+category its $`\mathbb{Z}`-action $`[M] \mapsto [M\{1\}]`.
 
-Requiring the inverse to be conflation-exact is not automatic from requiring it of the functor.
-An autoequivalence can enlarge the class of conflations strictly, in which case its inverse does
-not induce the canonical inverse map on `K₀`.  The theorem
-`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations`, proved alongside the
-transport of exact structures, identifies the extra hypothesis with reflection of conflations,
+Requiring the inverse to be conflation-exact is not automatic from requiring it of the functor. An
+autoequivalence can enlarge the class of conflations strictly, in which case its inverse does not
+induce the canonical inverse map on $`K_0`. The theorem
+{name}`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations`, proved alongside
+the transport of exact structures, identifies the extra hypothesis with reflection of conflations,
 which is the form in which it is usually checked.
 
 ## Main definitions
 
-* `TauCeti.GradedExactStructure`: an exact structure together with a conflation-exact
+* {forward}`TauCeti.GradedExactStructure`: an exact structure together with a conflation-exact
   autoequivalence, the grading shift.
-* `TauCeti.GradedExactStructure.split` and `TauCeti.GradedExactStructure.abelian`: the split
-  exact structure and the canonical exact structure of an abelian category are graded by an
-  arbitrary additive autoequivalence, no compatibility being needed in either case.
-* `TauCeti.GradedConflationExact`: a graded conflation-exact functor, namely a conflation-exact
-  functor together with a chosen commutation isomorphism with the two grading shifts.
-* `TauCeti.GradedConflationExact.abelian`: an exact functor between abelian categories commuting
-  with their grading shifts is graded conflation-exact.
-* `TauCeti.GradedExactEquiv`: a graded exact equivalence, namely an equivalence whose functor and
-  whose inverse are conflation-exact, carrying such a commutation isomorphism.
+* {forward}`TauCeti.GradedExactStructure.split` and {forward}`TauCeti.GradedExactStructure.abelian`:
+  the split exact structure and the canonical exact structure of an abelian category are graded by
+  an arbitrary additive autoequivalence, no compatibility being needed in either case.
+* {forward}`TauCeti.GradedConflationExact`: a graded conflation-exact functor, namely a
+  conflation-exact functor together with a chosen commutation isomorphism with the two grading
+  shifts.
+* {forward}`TauCeti.GradedConflationExact.abelian`: an exact functor between abelian categories
+  commuting with their grading shifts is graded conflation-exact.
+* {forward}`TauCeti.GradedExactEquiv`: a graded exact equivalence, namely an equivalence whose
+  functor and whose inverse are conflation-exact, carrying such a commutation isomorphism.
 
 ## Main results
 
-* `TauCeti.GradedExactStructure.conflation_shift_iff`: a short complex is a conflation exactly
-  when its shift is.
+* {forward}`TauCeti.GradedExactStructure.conflation_shift_iff`: a short complex is a conflation
+  exactly when its shift is.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
-  <https://arxiv.org/abs/0811.1480>, Section 2, for the exact structures which the grading shift
-  is required here to preserve and to reflect.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 2, for the exact structures which the grading
+  shift is required here to preserve and to reflect.
 -/
 
 public section
@@ -59,17 +63,17 @@ open CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-/-- A **graded exact structure** on an additive category: a Quillen exact structure together with
-a chosen autoequivalence `{1}`, the *grading shift*, whose functor and whose inverse both preserve
+/-- A *graded exact structure* on an additive category: a Quillen exact structure together with a
+chosen autoequivalence $`\{1\}`, the _grading shift_, whose functor and whose inverse both preserve
 the distinguished conflations.
 
-The shift is data.  Conflation-exactness of both directions supplies mutually inverse maps on
+The shift is data. Conflation-exactness of both directions supplies mutually inverse maps on
 Grothendieck groups induced by the shift and its inverse; see
-`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations` for the reformulation
-of the second hypothesis as reflection of conflations. -/
+{name}`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations` for the
+reformulation of the second hypothesis as reflection of conflations. -/
 structure GradedExactStructure (C : Type u₁) [Category.{v₁} C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] extends ExactStructure C where
-  /-- The grading shift `{1}`, an autoequivalence of the underlying additive category. -/
+  /-- The grading shift $`\{1\}`, an autoequivalence of the underlying additive category. -/
   shift : C ≌ C
   /-- The grading shift is an additive functor. -/
   [shift_additive : shift.functor.Additive]
@@ -98,7 +102,7 @@ theorem shift_inverse_reflectsConflations :
   have : E.shift.symm.functor.Additive := inferInstanceAs E.shift.inverse.Additive
   exact ExactStructure.reflectsConflations_of_isConflationExact_inverse E.shift.symm E.shift_exact
 
-/-- **A short complex is a conflation exactly when its shift is.**  This is the precise sense in
+/-- *A short complex is a conflation exactly when its shift is.*  This is the precise sense in
 which the grading shift is an isomorphism of exact categories. -/
 @[simp]
 theorem conflation_shift_iff (S : ShortComplex C) :
@@ -186,11 +190,11 @@ end Construct
 
 end GradedExactStructure
 
-/-- A **graded conflation-exact functor** between graded exact categories: a conflation-exact
+/-- A *graded conflation-exact functor* between graded exact categories: a conflation-exact
 functor together with a chosen isomorphism commuting it with the two grading shifts.
 
-The commutation isomorphism is data rather than a property, since the induced `ℤ`-equivariance of
-the map on Grothendieck groups is proved from it. -/
+The commutation isomorphism is data rather than a property, since the induced
+$`\mathbb{Z}`-equivariance of the map on Grothendieck groups is proved from it. -/
 structure GradedConflationExact {C : Type u₁} {D : Type u₂}
     [Category.{v₁} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
     [Category.{v₂} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]
@@ -257,9 +261,9 @@ noncomputable def abelian (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
   commShift := σ
 
 /-- The shift-commutation isomorphism of the graded conflation-exact functor induced by an exact
-functor between abelian categories is the chosen one. The grading shifts are identified with `e`
-and `e'` by `TauCeti.GradedExactStructure.abelian_shift`, which is why the components are
-compared up to `eqToHom`. -/
+functor between abelian categories is the chosen one. The grading shifts are identified with
+{lean}`e` and {lean}`e'` by {name}`TauCeti.GradedExactStructure.abelian_shift`, which is why the
+components are compared up to {name}`eqToHom`. -/
 @[simp]
 theorem abelian_commShift_hom_app (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] (σ : e.functor ⋙ F ≅ F ⋙ e'.functor) (X : A) :
@@ -272,14 +276,14 @@ end Abelian
 
 end GradedConflationExact
 
-/-- A **graded exact equivalence** between graded exact categories: an exact equivalence of the
-underlying exact categories (`TauCeti.ExactEquiv`), whose functor and whose inverse are both
+/-- A *graded exact equivalence* between graded exact categories: an exact equivalence of the
+underlying exact categories ({name}`TauCeti.ExactEquiv`), whose functor and whose inverse are both
 conflation-exact, together with a chosen isomorphism commuting the functor with the two grading
 shifts.
 
 Conflation-exactness of the inverse is again an extra hypothesis, for the reason recorded on
-`TauCeti.GradedExactStructure`: it supplies the inverse map on Grothendieck groups induced by the
-inverse functor. -/
+{name}`TauCeti.GradedExactStructure`: it supplies the inverse map on Grothendieck groups induced by
+the inverse functor. -/
 structure GradedExactEquiv {C : Type u₁} {D : Type u₂}
     [Category.{v₁} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
     [Category.{v₂} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]

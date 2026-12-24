@@ -9,38 +9,41 @@ public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import Mathlib.CategoryTheory.Groupoid
 public import TauCeti.CategoryTheory.FiberedCategory.Fiber
 
+set_option doc.verso true
+
 /-!
 # Categories fibred in groupoids
 
-A functor `p : 𝒳 ⥤ 𝒮` makes `𝒳` a category fibred in groupoids over `𝒮` if every morphism of `𝒮`
-has a lift with any prescribed target lying over its codomain, and every morphism of `𝒳` is
-strongly Cartesian over its image (Stacks, Definition 4.35.1 (003T)).
-Equivalently, `p` is a fibered category whose fibers are groupoids (Stacks, Lemma 4.35.2 (003V)).
+A functor $`p \colon \mathcal{X} \to \mathcal{S}` makes $`\mathcal{X}` a category fibred in
+groupoids over $`\mathcal{S}` if every morphism of $`\mathcal{S}` has a lift with any prescribed
+target lying over its codomain, and every morphism of $`\mathcal{X}` is strongly Cartesian over its
+image (Stacks, Definition 4.35.1 (003T)).
+Equivalently, $`p` is a fibered category whose fibers are groupoids (Stacks, Lemma 4.35.2 (003V)).
 
 The Grothendieck construction of a pseudofunctor with groupoid fibers is fibred in groupoids
-(`TauCeti.CategoryTheory.FiberedCategory.Grothendieck`).
+({module -checked}`TauCeti.CategoryTheory.FiberedCategory.Grothendieck`).
 
 ## Main declarations
 
-* `CategoryTheory.Functor.IsFiberedInGroupoids`: the functor `p` makes its source a category
-  fibred in groupoids.
-* `CategoryTheory.Functor.IsFiberedInGroupoids.isFibered`: a category fibred in groupoids is
-  fibered.
-* `CategoryTheory.Functor.IsFiberedInGroupoids.isGroupoid_fiber`: the fibers of a category fibred
-  in groupoids are groupoids.
-* `CategoryTheory.Functor.IsFiberedInGroupoids.of_isGroupoid_fiber`: a fibered category whose
-  fibers are groupoids is fibred in groupoids.
-* `CategoryTheory.Functor.isFiberedInGroupoids_iff`: the two descriptions agree.
-* `CategoryTheory.Functor.isFiberedInGroupoids_iff_isIso`: equivalently, `p` is fibered and every
-  morphism lying over an identity is an isomorphism.
-* `CategoryTheory.Functor.IsFiberedInGroupoids.reflectsIsomorphisms`: the projection of a category
-  fibred in groupoids reflects isomorphisms.
+* {forward}`CategoryTheory.Functor.IsFiberedInGroupoids`: the functor $`p` makes its source a
+  category fibred in groupoids.
+* {forward}`CategoryTheory.Functor.IsFiberedInGroupoids.isFibered`: a category fibred in groupoids
+  is fibered.
+* {forward}`CategoryTheory.Functor.IsFiberedInGroupoids.isGroupoid_fiber`: the fibers of a
+  category fibred in groupoids are groupoids.
+* {forward}`CategoryTheory.Functor.IsFiberedInGroupoids.of_isGroupoid_fiber`: a fibered category
+  whose fibers are groupoids is fibred in groupoids.
+* {forward}`CategoryTheory.Functor.isFiberedInGroupoids_iff`: the two descriptions agree.
+* {forward}`CategoryTheory.Functor.isFiberedInGroupoids_iff_isIso`: equivalently, $`p` is fibered
+  and every morphism lying over an identity is an isomorphism.
+* {forward}`CategoryTheory.Functor.IsFiberedInGroupoids.reflectsIsomorphisms`: the projection of a
+  category fibred in groupoids reflects isomorphisms.
 
 ## References
 
 * [Stacks Project, Section 003S](https://stacks.math.columbia.edu/tag/003S)
-* [A. Vistoli, *Notes on Grothendieck topologies, fibered categories and descent
-  theory*][vistoli2004]
+* {cite "vistoli2004"}[A. Vistoli, _Notes on Grothendieck topologies, fibered categories and
+  descent theory_]
 -/
 
 @[expose] public section
@@ -53,10 +56,10 @@ namespace CategoryTheory
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
-/-- The functor `p : 𝒳 ⥤ 𝒮` makes `𝒳` a category fibred in groupoids over `𝒮`: every morphism of
-`𝒮` has a Cartesian lift with any prescribed target lying over its codomain, and every
-morphism of `𝒳` is strongly Cartesian over every morphism of `𝒮` it lies over (Stacks,
-Definition 4.35.1 (003T)). -/
+/-- The functor {lean}`p : 𝒳 ⥤ 𝒮` makes {lean}`𝒳` a category fibred in groupoids over {lean}`𝒮`:
+every morphism of {lean}`𝒮` has a Cartesian lift with any prescribed target lying over its codomain,
+and every morphism of {lean}`𝒳` is strongly Cartesian over every morphism of {lean}`𝒮` it lies over
+(Stacks, Definition 4.35.1 (003T)). -/
 @[stacks 003T]
 class Functor.IsFiberedInGroupoids (p : 𝒳 ⥤ 𝒮) : Prop extends p.IsPreFibered where
   isStronglyCartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) [p.IsHomLift f φ] :
@@ -90,9 +93,9 @@ variable (p : 𝒳 ⥤ 𝒮) [p.IsFiberedInGroupoids]
 instance isFibered : p.IsFibered where
   comp := by intros; infer_instance
 
-/-- In a category fibred in groupoids, `p` reflects isomorphisms: a morphism lying over an
+/-- In a category fibred in groupoids, {lean}`p` reflects isomorphisms: a morphism lying over an
 isomorphism is strongly Cartesian, hence an isomorphism
-(Mathlib's `Functor.IsStronglyCartesian.isIso_of_base_isIso`). -/
+(Mathlib's {name}`Functor.IsStronglyCartesian.isIso_of_base_isIso`). -/
 instance reflectsIsomorphisms : p.ReflectsIsomorphisms where
   reflects φ _ := IsStronglyCartesian.isIso_of_base_isIso p (p.map φ) φ
 

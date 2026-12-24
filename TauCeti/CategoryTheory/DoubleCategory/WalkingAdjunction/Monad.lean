@@ -7,11 +7,13 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Whiskering
 
+set_option doc.verso true
+
 /-!
 # The bottom-vertex monad under simplex realization
 
 The simplex realization intertwines the monad of freely adjoining a bottom
-vertex with the monad of appending the generating adjoint pair `f,g`.
+vertex with the monad of appending the generating adjoint pair $`f,g`.
 The comparison of their underlying functors also preserves the unit and
 multiplication, including at the empty ordinal. The equations below retain
 all boundary transports as ordinary equalities of cells.
@@ -23,10 +25,10 @@ law gives composition for that extension.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -112,7 +114,7 @@ def plusSimplexMonadComparison :
   eqToIso adjoinBot_forgetBot_comp_plusSimplex
 
 /-- The comparison at an ordinal identifies its realized extension with the
-realized path followed by `f,g`. -/
+realized path followed by $`f,g`. -/
 @[simp]
 theorem plusSimplexMonadComparison_hom_app (X : AugmentedSimplexCategory) :
     plusSimplexMonadComparison.hom.app X = eqToHom (plusSimplex_obj_adjoinBot X) := by

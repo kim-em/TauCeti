@@ -12,21 +12,25 @@ public import TauCeti.CategoryTheory.Exact.Split
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite resolutions in an exact category
 
-Let `E` be an exact structure on an additive category `C` and let `P` be a property of objects
-of `C`. A *finite `P`-resolution* of an object `X` is a finite chain of `E`-conflations
+Let $`E` be an exact structure on an additive category $`C` and let $`P` be a property of objects
+of $`C`. A _finite $`P`-resolution_ of an object $`X` is a finite chain of $`E`-conflations
 
-```text
+```
 K₁ ↪ Q₀ ↠ X,   K₂ ↪ Q₁ ↠ K₁,   …,   Kₙ ↪ Qₙ₋₁ ↠ Kₙ₋₁
 ```
 
-whose resolving terms `Q₀, …, Qₙ₋₁` and whose last syzygy `Kₙ` all satisfy `P`. Equivalently, it
-is a bounded exact augmented complex `0 → Kₙ → Qₙ₋₁ → ⋯ → Q₀ → X → 0` built from conflations.
-`TauCeti.ExactStructure.FiniteResolution` records exactly that chain, as data, by recursion on
-its length.
+whose resolving terms $`Q_0, \ldots, Q_{n-1}` and whose last syzygy $`K_n` all satisfy $`P`.
+Equivalently, it is a bounded exact augmented complex
+$`0 \to K_n \to Q_{n-1} \to \cdots \to Q_0 \to X \to 0` built from conflations.
+{forward}`TauCeti.ExactStructure.FiniteResolution` records exactly that chain, as data, by recursion
+on its length.
 
 This file is the reusable resolution vocabulary in which the resolution theorem is stated. It
 develops the operations a later Euler-class argument needs -- length, syzygies and truncation,
@@ -35,85 +39,91 @@ property, before any projectivity hypothesis is available.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.FiniteResolution E P X`: a finite `P`-resolution of `X`, as data.
-* `TauCeti.ExactStructure.FiniteResolution.length`: the number of conflations in the chain.
-* `TauCeti.ExactStructure.FiniteResolution.foldAlternating`: the alternating fold of a function on
-  the objects satisfying `P` along a resolution, the common shape of the Euler-type invariants of
-  a resolution.
-* `TauCeti.ExactStructure.FiniteResolution.syzygy` and
-  `TauCeti.ExactStructure.FiniteResolution.truncate`: the `n`-th syzygy of a resolution, and the
-  resolution of it obtained by discarding the first `n` conflations.
-* `TauCeti.ExactStructure.FiniteResolution.ofIso`: transport along an isomorphism of the resolved
-  object.
-* `TauCeti.ExactStructure.FiniteResolution.zeroPad` and
-  `TauCeti.ExactStructure.FiniteResolution.pad`: lengthen a resolution by adjoining trivial
-  conflations `0 ↪ Kₙ ↠ Kₙ` at its far end.
-* `TauCeti.ExactStructure.FiniteResolution.biprod`: the componentwise direct sum of two
+* {forward}`TauCeti.ExactStructure.FiniteResolution` applied to $`E`, $`P` and $`X`: a finite
+  $`P`-resolution of $`X`, as data.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.length`: the number of conflations in the chain.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.foldAlternating`: the alternating fold of a
+  function on the objects satisfying $`P` along a resolution, the common shape of the Euler-type
+  invariants of a resolution.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.syzygy` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.truncate`: the $`n`-th syzygy of a resolution,
+  and the resolution of it obtained by discarding the first $`n` conflations.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.ofIso`: transport along an isomorphism of the
+  resolved object.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.zeroPad` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.pad`: lengthen a resolution by adjoining trivial
+  conflations $`0 \hookrightarrow K_n \twoheadrightarrow K_n` at its far end.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.biprod`: the componentwise direct sum of two
   resolutions.
-* `TauCeti.ExactStructure.FiniteResolution.map`: the image of a resolution under a
-  conflation-exact functor carrying `P` into `P'`, a finite `P'`-resolution of the image.
-* `TauCeti.ExactStructure.admitsFiniteResolution`: the object property of admitting some finite
-  `P`-resolution, the object-property presentation of the above data.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.map`: the image of a resolution under a
+  conflation-exact functor carrying $`P` into $`P'`, a finite $`P'`-resolution of the image.
+* {forward}`TauCeti.ExactStructure.admitsFiniteResolution`: the object property of admitting some
+  finite $`P`-resolution, the object-property presentation of the above data.
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.syzygy_truncate` and
-  `TauCeti.ExactStructure.FiniteResolution.syzygy_eq_syzygy_length_of_length_le`: truncating
-  shifts the syzygies, and they stabilise at the last one past the length.
-* `TauCeti.ExactStructure.FiniteResolution.prop_syzygy_length`: the last syzygy of a resolution
-  satisfies `P`; more generally `TauCeti.ExactStructure.FiniteResolution.prop_syzygy` covers
-  every index beyond the length.
-* `TauCeti.ExactStructure.FiniteResolution.length_biprod`: a direct sum of resolutions has the
-  larger of the two lengths, the shorter chain being padded against the longer one.
-* `TauCeti.ExactStructure.exists_conflation_of_exists_finiteResolution_length_le_succ`: a
-  resolution of length at most `n + 1` yields a first conflation `K ↪ Q ↠ X` together with a
-  resolution of `K` of length at most `n`; this is how an induction on the length peels off one
-  step.
-* `TauCeti.ExactStructure.exists_conflation_prop_X₂_admitsFiniteResolution_X₁`: an object admitting
-  a finite resolution has a conflation whose middle term satisfies `P` and whose kernel still
-  admits a finite resolution.
-* `TauCeti.ExactStructure.exists_finiteResolution_X₁_length_le_of_prop_X₃`: kernel closure for `P`
-  preserves the resolution-length bound along a deflation onto an object satisfying `P`.
-* `TauCeti.ExactStructure.admitsFiniteResolution_induction`: the object property of admitting a
-  finite `P`-resolution is the smallest one containing `P` and closed under passing from the
-  subobject of a conflation with resolving middle term to its quotient.
-* `TauCeti.ExactStructure.admitsFiniteResolution_le_inverseImage`: a conflation-exact functor
-  carrying `P` into `P'` carries objects of finite `P`-dimension to objects of finite
-  `P'`-dimension.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.syzygy_truncate` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.syzygy_eq_syzygy_length_of_length_le`:
+  truncating shifts the syzygies, and they stabilise at the last one past the length.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.prop_syzygy_length`: the last syzygy of a
+  resolution satisfies $`P`; more generally
+  {forward}`TauCeti.ExactStructure.FiniteResolution.prop_syzygy` covers every index beyond the
+  length.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.length_biprod`: a direct sum of resolutions has
+  the larger of the two lengths, the shorter chain being padded against the longer one.
+* {forward}`TauCeti.ExactStructure.exists_conflation_of_exists_finiteResolution_length_le_succ`: a
+  resolution of length at most $`n + 1` yields a first conflation
+  $`K \hookrightarrow Q \twoheadrightarrow X` together with a resolution of $`K` of length at most
+  $`n`; this is how an induction on the length peels off one step.
+* {forward}`TauCeti.ExactStructure.exists_conflation_prop_X₂_admitsFiniteResolution_X₁`: an object
+  admitting a finite resolution has a conflation whose middle term satisfies $`P` and whose kernel
+  still admits a finite resolution.
+* {forward}`TauCeti.ExactStructure.exists_finiteResolution_X₁_length_le_of_prop_X₃`: kernel closure
+  for $`P` preserves the resolution-length bound along a deflation onto an object satisfying $`P`.
+* {forward}`TauCeti.ExactStructure.admitsFiniteResolution_induction`: the object property of
+  admitting a finite $`P`-resolution is the smallest one containing $`P` and closed under passing
+  from the subobject of a conflation with resolving middle term to its quotient.
+* {forward}`TauCeti.ExactStructure.admitsFiniteResolution_le_inverseImage`: a conflation-exact
+  functor carrying $`P` into $`P'` carries objects of finite $`P`-dimension to objects of finite
+  $`P'`-dimension.
 
 ## Implementation notes
 
-The recursion is on the *deep* end of the chain: `TauCeti.ExactStructure.FiniteResolution.base`
-is a resolution of length zero of an object already satisfying `P`, and
-`TauCeti.ExactStructure.FiniteResolution.step` prepends one conflation `K ↪ Q ↠ X` to a
-resolution of `K`. This is the presentation in which zero padding is the operation that rewrites
-the `base` leaf. The conflations are stored by their two maps rather than as a
-`CategoryTheory.ShortComplex`, so that the resolved object is a genuine index of the family and
-`FiniteResolution E P X` never needs an equality of objects to be matched on.
+The recursion is on the _deep_ end of the chain:
+{forward}`TauCeti.ExactStructure.FiniteResolution.base` is a resolution of length zero of an object
+already satisfying $`P`, and {forward}`TauCeti.ExactStructure.FiniteResolution.step` prepends one
+conflation $`K \hookrightarrow Q \twoheadrightarrow X` to a resolution of $`K`. This is the
+presentation in which zero padding is the operation that rewrites the
+{forward (full := TauCeti.ExactStructure.FiniteResolution.base)}`base` leaf. The conflations are
+stored by their two maps rather than as a {name}`CategoryTheory.ShortComplex`, so that the resolved
+object is a genuine index of the family and
+{forward_lean (ns := TauCeti.ExactStructure)}`FiniteResolution E P X` never needs an equality of
+objects to be matched on.
 
-Every operation is sealed behind its `@[simp]` equations, with two exceptions.
-`TauCeti.ExactStructure.FiniteResolution.syzygy` is the type index of
-`TauCeti.ExactStructure.FiniteResolution.truncate`, so the statements of the `truncate` equations
-only typecheck when its body is exposed. `TauCeti.ExactStructure.FiniteResolution.map` is exposed
-so that the terms of an image resolution reduce on constructors: the identification
-`TauCeti.ExactStructure.FiniteResolution.termMapIso` of those terms with the images of the
-original terms is defined by recursion along the resolution, and each of its cases only
-typechecks when the image of a constructor unfolds to a constructor.
+Every operation is sealed behind its {attr}`@[simp]` equations, with two exceptions.
+{forward}`TauCeti.ExactStructure.FiniteResolution.syzygy` is the type index of
+{forward}`TauCeti.ExactStructure.FiniteResolution.truncate`, so the statements of the
+{forward (full := TauCeti.ExactStructure.FiniteResolution.truncate)}`truncate` equations only
+typecheck when its body is exposed. {forward}`TauCeti.ExactStructure.FiniteResolution.map` is
+exposed so that the terms of an image resolution reduce on constructors: the identification
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.ChainComplex")}`TauCeti.ExactStructure.FiniteResolution.termMapIso`
+of those terms with the images of the original terms is defined by recursion along the resolution,
+and each of its cases only typechecks when the image of a constructor unfolds to a constructor.
 
-The closure hypotheses on `P` are Mathlib's object-property type classes, and are assumed only
-where they are used: repleteness for `ofIso`, `CategoryTheory.ObjectProperty.ContainsZero` for
-padding, and closure under binary products for direct sums, the last of these reaching
-biproducts through
-`CategoryTheory.ObjectProperty.prop_biprod_of_isClosedUnderBinaryProducts`. The
-resolving-subcategory package,
-which bundles these with extension closure and closure under kernels of deflations, is
-downstream.
+The closure hypotheses on $`P` are Mathlib's object-property type classes, and are assumed only
+where they are used: repleteness for
+{forward (full := TauCeti.ExactStructure.FiniteResolution.ofIso)}`ofIso`,
+{name}`CategoryTheory.ObjectProperty.ContainsZero` for padding, and closure under binary products
+for direct sums, the last of these reaching biproducts through
+{name}`CategoryTheory.ObjectProperty.prop_biprod_of_isClosedUnderBinaryProducts`. The
+resolving-subcategory package, which bundles these with extension closure and closure under kernels
+of deflations, is downstream.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 7,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 7,
   where finite resolutions by a resolving subcategory and the resolution theorem are developed.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Sections
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Sections
   11--12, for resolutions in a Quillen exact category.
 -/
 
@@ -131,19 +141,24 @@ namespace ExactStructure
 
 variable (E : ExactStructure C)
 
-/-- A finite `P`-resolution of an object `X` of an exact category: a finite chain of conflations
+/-- A finite {lean}`P`-resolution of an object $`X` of an exact category: a finite chain of
+conflations
 
-```text
+```
 K₁ ↪ Q₀ ↠ X,   K₂ ↪ Q₁ ↠ K₁,   …,   Kₙ ↪ Qₙ₋₁ ↠ Kₙ₋₁
 ```
 
-whose resolving terms `Qᵢ` satisfy `P`, ending at a syzygy `Kₙ` which satisfies `P` as well.
-The recursion is on the deep end: `base` is the empty chain, available when `X` already
-satisfies `P`, and `step` prepends one conflation to a resolution of its subobject. -/
+whose resolving terms $`Q_i` satisfy {lean}`P`, ending at a syzygy $`K_n` which satisfies {lean}`P`
+as well. The recursion is on the deep end:
+{forward (full := TauCeti.ExactStructure.FiniteResolution.base)}`base` is the empty chain, available
+when $`X` already satisfies {lean}`P`, and
+{forward (full := TauCeti.ExactStructure.FiniteResolution.step)}`step` prepends one conflation to a
+resolution of its subobject. -/
 inductive FiniteResolution (E : ExactStructure C) (P : ObjectProperty C) : C → Type (max u v)
-  /-- An object satisfying `P` is its own resolution, of length zero. -/
+  /-- An object satisfying {lean}`P` is its own resolution, of length zero. -/
   | base {X : C} (hX : P X) : FiniteResolution E P X
-  /-- Prepend a conflation `K ↪ Q ↠ X` with resolving term `Q` to a resolution of `K`. -/
+  /-- Prepend a conflation $`K \hookrightarrow Q \twoheadrightarrow X` with resolving term {lean}`Q`
+  to a resolution of {lean}`K`. -/
   | step {K Q X : C} (hQ : P Q) (i : K ⟶ Q) (p : Q ⟶ X) (zero : i ≫ p = 0)
       (hp : E.Conflation (ShortComplex.mk i p zero)) (r : FiniteResolution E P K) :
       FiniteResolution E P X
@@ -163,12 +178,12 @@ def length : ∀ {X : C}, FiniteResolution E P X → ℕ
     (hp : E.Conflation (ShortComplex.mk i p zero)) (r : FiniteResolution E P K) :
     (step hQ i p zero hp r).length = r.length + 1 := (rfl)
 
-/-- The alternating fold of `f` along a resolution: `f Q₀ - f Q₁ + ⋯ + (-1)ⁿ f Kₙ`, where `f`
-assigns an element of an additive group to every object satisfying `P`.
+/-- The alternating fold of {lean}`f` along a resolution: $`f Q_0 - f Q_1 + \cdots + (-1)^n f K_n`,
+where {lean}`f` assigns an element of an additive group to every object satisfying {lean}`P`.
 
 This is the common shape of the Euler-type invariants of a finite resolution;
-`TauCeti.ExactStructure.FiniteResolution.homEuler` is the alternating Hom dimension obtained
-from it. -/
+{name (scope := "TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Resolution")}`TauCeti.ExactStructure.FiniteResolution.homEuler`
+is the alternating Hom dimension obtained from it. -/
 def foldAlternating {A : Type*} [AddGroup A] (f : ∀ Z : C, P Z → A) :
     ∀ {X : C}, FiniteResolution E P X → A
   | _, .base hX => f _ hX
@@ -182,9 +197,9 @@ def foldAlternating {A : Type*} [AddGroup A] (f : ∀ Z : C, P Z → A) :
     (hp : E.Conflation (ShortComplex.mk i p zero)) (r : FiniteResolution E P K) :
     (step hQ i p zero hp r).foldAlternating f = f Q hQ - r.foldAlternating f := (rfl)
 
-/-- The `n`-th syzygy of a resolution of `X`: the object resolved by what is left after
-discarding the first `n` conflations. It is `X` itself for `n = 0`, and it stabilises at the
-last syzygy once `n` reaches the length. -/
+/-- The $`n`-th syzygy of a resolution of {lean}`X`: the object resolved by what is left after
+discarding the first $`n` conflations. It is {lean}`X` itself for $`n = 0`, and it stabilises at the
+last syzygy once $`n` reaches the length. -/
 @[expose] def syzygy : ∀ {X : C}, FiniteResolution E P X → ℕ → C
   | X, .base _, _ => X
   | X, .step _ _ _ _ _ _, 0 => X
@@ -201,8 +216,8 @@ last syzygy once `n` reaches the length. -/
     (r : FiniteResolution E P K) (n : ℕ) :
     (step hQ i p zero hp r).syzygy (n + 1) = r.syzygy n := rfl
 
-/-- The truncation of a resolution below degree `n`: the chain that remains after discarding the
-first `n` conflations, a resolution of the `n`-th syzygy. -/
+/-- The truncation of a resolution below degree {lean}`n`: the chain that remains after discarding
+the first {lean}`n` conflations, a resolution of the {lean}`n`-th syzygy. -/
 def truncate : ∀ {X : C} (r : FiniteResolution E P X) (n : ℕ),
     FiniteResolution E P (r.syzygy n)
   | _, .base hX, _ => .base hX
@@ -255,7 +270,7 @@ theorem syzygy_eq_syzygy_length_of_length_le {X : C} (r : FiniteResolution E P X
       | zero => simp at hn
       | succ n => simpa using ih (by simpa using hn)
 
-/-- Every syzygy of index at least the length satisfies `P`: the chain has run out. -/
+/-- Every syzygy of index at least the length satisfies {lean}`P`: the chain has run out. -/
 theorem prop_syzygy {X : C} (r : FiniteResolution E P X) {n : ℕ} (hn : r.length ≤ n) :
     P (r.syzygy n) := by
   induction r generalizing n with
@@ -265,7 +280,7 @@ theorem prop_syzygy {X : C} (r : FiniteResolution E P X) {n : ℕ} (hn : r.lengt
       | zero => simp at hn
       | succ n => exact ih (by simpa using hn)
 
-/-- The last syzygy of a resolution satisfies `P`. -/
+/-- The last syzygy of a resolution satisfies {lean}`P`. -/
 theorem prop_syzygy_length {X : C} (r : FiniteResolution E P X) : P (r.syzygy r.length) :=
   r.prop_syzygy le_rfl
 
@@ -327,8 +342,8 @@ section Pad
 
 variable [P.IsClosedUnderIsomorphisms] [P.ContainsZero]
 
-/-- Lengthen a resolution by one, adjoining the trivial conflation `0 ↪ Kₙ ↠ Kₙ` at its last
-syzygy. -/
+/-- Lengthen a resolution by one, adjoining the trivial conflation
+$`0 \hookrightarrow K_n \twoheadrightarrow K_n` at its last syzygy. -/
 noncomputable def zeroPad :
     ∀ {X : C}, FiniteResolution E P X → FiniteResolution E P X
   | X, .base hX =>
@@ -375,7 +390,7 @@ noncomputable def zeroPad :
       | zero => simp at hn
       | succ n => simpa using ih (by simpa using hn)
 
-/-- Lengthen a resolution by `n`, adjoining `n` trivial conflations at its last syzygy. -/
+/-- Lengthen a resolution by $`n`, adjoining $`n` trivial conflations at its last syzygy. -/
 noncomputable def pad {X : C} (r : FiniteResolution E P X) :
     ℕ → FiniteResolution E P X
   | 0 => r
@@ -422,8 +437,8 @@ section Biprod
 
 variable [P.IsClosedUnderIsomorphisms] [P.IsClosedUnderBinaryProducts]
 
-/-- The componentwise direct sum of two finite `P`-resolutions. Where one chain has run out, it
-is padded against the other by the trivial conflation on its last syzygy. -/
+/-- The componentwise direct sum of two finite {lean}`P`-resolutions. Where one chain has run out,
+it is padded against the other by the trivial conflation on its last syzygy. -/
 noncomputable def biprod :
     ∀ {X Y : C}, FiniteResolution E P X → FiniteResolution E P Y →
       FiniteResolution E P (X ⊞ Y)
@@ -499,8 +514,9 @@ section Map
 variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]
   {E' : ExactStructure D} {P' : ObjectProperty D} {F : C ⥤ D} [F.Additive]
 
-/-- The image of a finite `P`-resolution under a conflation-exact functor `F` carrying `P` into
-`P'`: applying `F` to every conflation of the chain gives a finite `P'`-resolution of `F X`. -/
+/-- The image of a finite {lean}`P`-resolution under a conflation-exact functor {lean}`F` carrying
+{lean}`P` into {lean}`P'`: applying {lean}`F` to every conflation of the chain gives a finite
+{lean}`P'`-resolution of $`F(X)`. -/
 @[expose] def map (hF : E.IsConflationExact E' F) (hPP' : P ≤ P'.inverseImage F) :
     ∀ {X : C}, FiniteResolution E P X → FiniteResolution E' P' (F.obj X)
   | _, .base hX => .base ((P'.prop_inverseImage_iff F _).mp (hPP' _ hX))
@@ -531,9 +547,10 @@ end Map
 
 end FiniteResolution
 
-/-- The first step of a finite `P`-resolution of length at most `n + 1`: a conflation
-`K ↪ Q ↠ X` with `P Q`, whose subobject `K` still admits a finite `P`-resolution of length at
-most `n`. A resolution of length zero contributes the trivial conflation `0 ↪ X ↠ X`. -/
+/-- The first step of a finite {lean}`P`-resolution of length at most $`n + 1`: a conflation
+$`K \hookrightarrow Q \twoheadrightarrow X` with $`P(Q)`, whose subobject $`K` still admits a finite
+{lean}`P`-resolution of length at most {lean}`n`. A resolution of length zero contributes the
+trivial conflation $`0 \hookrightarrow X \twoheadrightarrow X`. -/
 theorem exists_conflation_of_exists_finiteResolution_length_le_succ {P : ObjectProperty C}
     [P.IsClosedUnderIsomorphisms] [P.ContainsZero] {X : C} {n : ℕ}
     (h : ∃ r : E.FiniteResolution P X, r.length ≤ n + 1) :
@@ -548,8 +565,8 @@ theorem exists_conflation_of_exists_finiteResolution_length_le_succ {P : ObjectP
 
 variable (P : ObjectProperty C)
 
-/-- The object property of admitting some finite `P`-resolution: the object-property
-presentation of `TauCeti.ExactStructure.FiniteResolution`. -/
+/-- The object property of admitting some finite {lean}`P`-resolution: the object-property
+presentation of {name}`TauCeti.ExactStructure.FiniteResolution`. -/
 def admitsFiniteResolution : ObjectProperty C := fun X => Nonempty (FiniteResolution E P X)
 
 @[simp] theorem admitsFiniteResolution_iff {X : C} :
@@ -559,8 +576,9 @@ section ResolutionCover
 
 variable {E P} [P.IsClosedUnderIsomorphisms] [P.ContainsZero]
 
-/-- An object admitting a finite `P`-resolution is the quotient of a conflation `K ↪ Q ↠ X`
-whose middle term satisfies `P` and whose kernel again admits a finite `P`-resolution. -/
+/-- An object admitting a finite {lean}`P`-resolution is the quotient of a conflation
+$`K \hookrightarrow Q \twoheadrightarrow X` whose middle term satisfies {lean}`P` and whose kernel
+again admits a finite {lean}`P`-resolution. -/
 theorem exists_conflation_prop_X₂_admitsFiniteResolution_X₁ (X : C)
     (hX : E.admitsFiniteResolution P X) :
     ∃ (K Q : C) (i : K ⟶ Q) (p : Q ⟶ X) (hip : i ≫ p = 0), P Q ∧
@@ -577,8 +595,8 @@ section KernelResolution
 variable {E P} [P.IsClosedUnderIsomorphisms]
 
 /-- For a replete property closed under kernels of deflations between its objects, the kernel of a
-deflation from an object of `P`-dimension at most `n` onto an object of `P` has `P`-dimension at
-most `n`. -/
+deflation from an object of {lean}`P`-dimension at most {lean}`n` onto an object of {lean}`P` has
+{lean}`P`-dimension at most {lean}`n`. -/
 theorem exists_finiteResolution_X₁_length_le_of_prop_X₃ {n : ℕ}
     (hkernel : ∀ {T : ShortComplex C}, E.Conflation T → P T.X₂ → P T.X₃ → P T.X₁)
     {S : ShortComplex C} (hS : E.Conflation S) (h₃ : P S.X₃)
@@ -601,20 +619,20 @@ theorem exists_finiteResolution_X₁_length_le_of_prop_X₃ {n : ℕ}
 
 end KernelResolution
 
-/-- An object satisfying `P` admits a finite `P`-resolution, namely the empty chain. -/
+/-- An object satisfying {lean}`P` admits a finite {lean}`P`-resolution, namely the empty chain. -/
 theorem le_admitsFiniteResolution : P ≤ E.admitsFiniteResolution P :=
   fun _ hX => ⟨.base hX⟩
 
-/-- Admitting a finite `P`-resolution passes from the subobject of a conflation with resolving
+/-- Admitting a finite {lean}`P`-resolution passes from the subobject of a conflation with resolving
 middle term to its quotient. -/
 theorem admitsFiniteResolution_of_conflation {K Q X : C} (hQ : P Q) {i : K ⟶ Q} {p : Q ⟶ X}
     {zero : i ≫ p = 0} (hp : E.Conflation (ShortComplex.mk i p zero))
     (hK : E.admitsFiniteResolution P K) : E.admitsFiniteResolution P X :=
   ⟨.step hQ i p zero hp hK.some⟩
 
-/-- **The object-property presentation.** Admitting a finite `P`-resolution is the smallest
-object property containing `P` and closed under passing from the subobject of a conflation with
-resolving middle term to its quotient. -/
+/-- *The object-property presentation.* Admitting a finite {lean}`P`-resolution is the smallest
+object property containing {lean}`P` and closed under passing from the subobject of a conflation
+with resolving middle term to its quotient. -/
 theorem admitsFiniteResolution_induction {motive : ObjectProperty C} (hP : P ≤ motive)
     (hstep : ∀ {K Q X : C}, P Q → ∀ {i : K ⟶ Q} {p : Q ⟶ X} {zero : i ≫ p = 0},
       E.Conflation (ShortComplex.mk i p zero) → motive K → motive X)
@@ -632,7 +650,7 @@ instance [P.IsClosedUnderIsomorphisms] [P.ContainsZero] :
     (E.admitsFiniteResolution P).ContainsZero where
   exists_zero := ⟨0, isZero_zero C, ⟨.base P.prop_zero⟩⟩
 
-/-- Admitting a finite `P`-resolution is closed under binary direct sums. -/
+/-- Admitting a finite {lean}`P`-resolution is closed under binary direct sums. -/
 theorem admitsFiniteResolution_biprod [P.IsClosedUnderIsomorphisms]
     [P.IsClosedUnderBinaryProducts] {X Y : C} (hX : E.admitsFiniteResolution P X)
     (hY : E.admitsFiniteResolution P Y) : E.admitsFiniteResolution P (X ⊞ Y) :=
@@ -643,8 +661,9 @@ instance [P.IsClosedUnderIsomorphisms] [P.IsClosedUnderBinaryProducts] :
   ObjectProperty.isClosedUnderBinaryProducts_of_prop_biprod (E.admitsFiniteResolution P)
     fun _ _ hX hY => E.admitsFiniteResolution_biprod P hX hY
 
-/-- A conflation-exact functor carrying `P` into `P'` carries objects of finite `P`-dimension to
-objects of finite `P'`-dimension, by `TauCeti.ExactStructure.FiniteResolution.map`. -/
+/-- A conflation-exact functor carrying {lean}`P` into {lean}`P'` carries objects of finite
+{lean}`P`-dimension to objects of finite {lean}`P'`-dimension, by
+{name}`TauCeti.ExactStructure.FiniteResolution.map`. -/
 theorem admitsFiniteResolution_le_inverseImage {D : Type u'} [Category.{v'} D] [Preadditive D]
     [HasZeroObject D] [HasBinaryBiproducts D] {E' : ExactStructure D} {P' : ObjectProperty D}
     {F : C ⥤ D} [F.Additive] (hF : E.IsConflationExact E' F) (hPP' : P ≤ P'.inverseImage F) :

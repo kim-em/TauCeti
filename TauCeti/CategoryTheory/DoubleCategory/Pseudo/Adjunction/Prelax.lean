@@ -7,40 +7,56 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Prelax
 public import Mathlib.CategoryTheory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prelax adjunctions of pseudo double categories
 
-A prelax adjunction `PrelaxAdjunction F G` between prelax double functors
-`F : PrelaxDoubleFunctor D E` and `G : PrelaxDoubleFunctor E D` consists of a pair of ordinary
-adjunctions `F.toFunctor ⊣ G.toFunctor` on tight categories and
-`F.mapLooseArrow ⊣ G.mapLooseArrow` on categories of loose arrows, whose units and counits have
-their tight frames given by the tight unit and counit via `src` and `tgt`.
+A prelax adjunction ({forward}`TauCeti.PrelaxAdjunction`) between prelax double functors $`F`, a
+{name}`TauCeti.PrelaxDoubleFunctor` from $`D` to $`E` and $`G`, a
+{name}`TauCeti.PrelaxDoubleFunctor` from $`E` to $`D` consists of a pair of ordinary adjunctions an
+adjunction between the underlying tight functors of $`F` and $`G`
+({name}`TauCeti.PrelaxDoubleFunctor.toFunctor`) on tight categories and an adjunction between the
+loose-arrow functors of $`F` and $`G` ({name}`TauCeti.PrelaxDoubleFunctor.mapLooseArrow`) on
+categories of loose arrows, whose units and counits have their tight frames given by the tight unit
+and counit via
+{name (full := TauCeti.PseudoDoubleCategory.src)}`src` and
+{name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt`.
 
 Such a prelax adjunction packages its unit and counit as prelax tight transformations, induces
 adjunctions on composable pairs and composable triples of loose arrows, and can be reconstructed
 either from prelax tight transformations satisfying the triangle identities or from raw adjunctions
-whose loose-arrow functors commute strictly with `src` and `tgt` and whose units (resp. counits)
-agree with the tight unit (resp. counit) over `src` and `tgt`.
+whose loose-arrow functors commute strictly with
+{name (full := TauCeti.PseudoDoubleCategory.src)}`src` and
+{name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt` and whose units (resp. counits) agree with
+the tight unit (resp. counit) over {name (full := TauCeti.PseudoDoubleCategory.src)}`src` and
+{name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt`.
 
 ## Main declarations
 
-* `TauCeti.PrelaxAdjunction`: compatible tight and loose-arrow adjunctions between prelax double
-  functors, with `unit`, `counit`, and extensionality (`ext`).
-* `TauCeti.PrelaxAdjunction.ofPrelaxTightTrans`: constructor from prelax tight transformations
-  satisfying the tight and loose triangle identities.
-* `TauCeti.PrelaxAdjunction.ofLooseArrowLeft` and `TauCeti.PrelaxAdjunction.ofLooseArrowRight`:
-  constructors from tight and loose-arrow adjunctions strictly commuting with `src` and `tgt`
-  whose units (resp. counits) agree with the tight unit (resp. counit) over `src` and `tgt`.
-* `TauCeti.PrelaxAdjunction.adjPair` and `TauCeti.PrelaxAdjunction.adjTriple`: induced adjunctions
-  on composable pairs and composable triples of loose arrows.
+* {forward}`TauCeti.PrelaxAdjunction`: compatible tight and loose-arrow adjunctions between prelax
+  double functors, with {forward (full := TauCeti.PrelaxAdjunction.unit)}`unit`,
+  {forward (full := TauCeti.PrelaxAdjunction.counit)}`counit`, and extensionality
+  ({forward (full := TauCeti.PrelaxAdjunction.ext)}`ext`).
+* {forward}`TauCeti.PrelaxAdjunction.ofPrelaxTightTrans`: constructor from prelax tight
+  transformations satisfying the tight and loose triangle identities.
+* {forward}`TauCeti.PrelaxAdjunction.ofLooseArrowLeft` and
+  {forward}`TauCeti.PrelaxAdjunction.ofLooseArrowRight`: constructors from tight and loose-arrow
+  adjunctions strictly commuting with {name (full := TauCeti.PseudoDoubleCategory.src)}`src` and
+  {name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt` whose units (resp. counits) agree with the
+  tight unit (resp. counit) over {name (full := TauCeti.PseudoDoubleCategory.src)}`src` and
+  {name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt`.
+* {forward}`TauCeti.PrelaxAdjunction.adjPair` and {forward}`TauCeti.PrelaxAdjunction.adjTriple`:
+  induced adjunctions on composable pairs and composable triples of loose arrows.
 
 ## References
 
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §§3–4.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §§7–8.
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §§3–4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §§7–8.
 -/
 
 public section
@@ -57,9 +73,9 @@ section
 variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
   {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
 
-/-- A prelax adjunction between prelax double functors `F` and `G`: ordinary adjunctions on tight
-categories and on categories of loose arrows whose units and counits have matching tight frames
-under `src` and `tgt`. -/
+/-- A prelax adjunction between prelax double functors {lean}`F` and {lean}`G`: ordinary adjunctions
+on tight categories and on categories of loose arrows whose units and counits have matching tight
+frames under {name}`src` and {name}`tgt`. -/
 structure PrelaxAdjunction (F : PrelaxDoubleFunctor D E) (G : PrelaxDoubleFunctor E D) where
   /-- The adjunction on tight categories. -/
   adj₀ : F.toFunctor ⊣ G.toFunctor
@@ -180,8 +196,8 @@ theorem counit_toLooseArrowNatTrans :
   exact LooseArrow.Hom.ext' (adj.adj₁_counit_app_left Y).symm (adj.adj₁_counit_app_right Y).symm
     (Cell.cast_heq _ _ _)
 
-/-- The left triangle identity on a loose arrow `m : Loose a b` expressed in terms of
-`adj.unit.appLoose` and `adj.counit.appLoose`. -/
+/-- The left triangle identity on a loose arrow {lean}`m : Loose a b` expressed in terms of
+{lean}`adj.unit.appLoose` and {lean}`adj.counit.appLoose`. -/
 theorem left_triangle_appLoose {a b : D} (m : Loose a b) :
     vcomp (F.mapCell (adj.unit.appLoose m)) (adj.counit.appLoose (F.mapLoose m))
       (adj.adj₀.left_triangle_components a) (adj.adj₀.left_triangle_components b) =
@@ -191,8 +207,8 @@ theorem left_triangle_appLoose {a b : D} (m : Loose a b) :
   simp only [PrelaxTightTrans.toLooseArrowNatTrans_app] at h
   exact LooseArrow.vcomp_cell_eq_id_of_comp_eq_id _ _ h
 
-/-- The right triangle identity on a loose arrow `n : Loose c d` expressed in terms of
-`adj.unit.appLoose` and `adj.counit.appLoose`. -/
+/-- The right triangle identity on a loose arrow {lean}`n : Loose c d` expressed in terms of
+{lean}`adj.unit.appLoose` and {lean}`adj.counit.appLoose`. -/
 theorem right_triangle_appLoose {c d : E} (n : Loose c d) :
     vcomp (adj.unit.appLoose (G.mapLoose n)) (G.mapCell (adj.counit.appLoose n))
       (adj.adj₀.right_triangle_components c) (adj.adj₀.right_triangle_components d) =
@@ -204,8 +220,8 @@ theorem right_triangle_appLoose {c d : E} (n : Loose c d) :
 
 end UnitCounit
 
-/-- Construct a prelax adjunction from prelax tight transformations `η` and `ε` satisfying the
-tight and loose triangle identities. -/
+/-- Construct a prelax adjunction from prelax tight transformations {lean}`η` and {lean}`ε`
+satisfying the tight and loose triangle identities. -/
 def ofPrelaxTightTrans (F : PrelaxDoubleFunctor D E) (G : PrelaxDoubleFunctor E D)
     (η : PrelaxDoubleFunctor.id D ⟶ F.comp G)
     (ε : G.comp F ⟶ PrelaxDoubleFunctor.id E)
@@ -330,9 +346,10 @@ private theorem ofLooseArrowRight_counit_app_aux (F : PrelaxDoubleFunctor D E) (
         adj₁.counit.app Y := by
   simp [Adjunction.ofNatIsoRight]
 
-/-- Build a prelax adjunction `ofLooseArrow F₀ F₁ hsrc htgt ⊣ G` from tight and loose-arrow
-adjunctions whose units agree over `src` and `tgt`; counit frame compatibility is derived from
-the triangle identities. -/
+/-- Build a prelax adjunction
+{lean}`PrelaxAdjunction (PrelaxDoubleFunctor.ofLooseArrow F₀ F₁ hsrc htgt) G` from tight and
+loose-arrow adjunctions whose units agree over {name}`src` and {name}`tgt`; counit frame
+compatibility is derived from the triangle identities. -/
 def ofLooseArrowLeft (G : PrelaxDoubleFunctor E D) (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u₁, v₁, w₁, x₁} D ⥤ LooseArrow.{u₂, v₂, w₂, x₂} E)
     (hsrc : F₁ ⋙ PseudoDoubleCategory.src E = PseudoDoubleCategory.src D ⋙ F₀)
@@ -406,7 +423,7 @@ theorem ofLooseArrowLeft_adj₁ (G : PrelaxDoubleFunctor E D) (F₀ : D ⥤ E)
         (PrelaxDoubleFunctor.ofLooseArrow_mapLooseArrow F₀ F₁ hsrc htgt).symm) :=
   (rfl)
 
-/-- Componentwise description of the loose-arrow unit of `ofLooseArrowLeft`. -/
+/-- Componentwise description of the loose-arrow unit of {name}`ofLooseArrowLeft`. -/
 theorem ofLooseArrowLeft_adj₁_unit_app (G : PrelaxDoubleFunctor E D) (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u₁, v₁, w₁, x₁} D ⥤ LooseArrow.{u₂, v₂, w₂, x₂} E)
     (hsrc : F₁ ⋙ PseudoDoubleCategory.src E = PseudoDoubleCategory.src D ⋙ F₀)
@@ -421,9 +438,10 @@ theorem ofLooseArrowLeft_adj₁_unit_app (G : PrelaxDoubleFunctor E D) (F₀ : D
   rw [ofLooseArrowLeft_adj₁]
   exact ofLooseArrowLeft_unit_app_aux G F₀ F₁ hsrc htgt adj₁ X
 
-/-- Build a prelax adjunction `F ⊣ ofLooseArrow G₀ G₁ hsrc htgt` from tight and loose-arrow
-adjunctions whose counits agree over `src` and `tgt`; unit frame compatibility is derived from
-the triangle identities. -/
+/-- Build a prelax adjunction
+{lean}`PrelaxAdjunction F (PrelaxDoubleFunctor.ofLooseArrow G₀ G₁ hsrc htgt)` from tight and
+loose-arrow adjunctions whose counits agree over {name}`src` and {name}`tgt`; unit frame
+compatibility is derived from the triangle identities. -/
 def ofLooseArrowRight (F : PrelaxDoubleFunctor D E) (G₀ : E ⥤ D)
     (G₁ : LooseArrow.{u₂, v₂, w₂, x₂} E ⥤ LooseArrow.{u₁, v₁, w₁, x₁} D)
     (hsrc : G₁ ⋙ PseudoDoubleCategory.src D = PseudoDoubleCategory.src E ⋙ G₀)
@@ -489,7 +507,7 @@ theorem ofLooseArrowRight_adj₁ (F : PrelaxDoubleFunctor D E) (G₀ : E ⥤ D)
         (PrelaxDoubleFunctor.ofLooseArrow_mapLooseArrow G₀ G₁ hsrc htgt).symm) :=
   (rfl)
 
-/-- Componentwise description of the loose-arrow counit of `ofLooseArrowRight`. -/
+/-- Componentwise description of the loose-arrow counit of {name}`ofLooseArrowRight`. -/
 theorem ofLooseArrowRight_adj₁_counit_app (F : PrelaxDoubleFunctor D E) (G₀ : E ⥤ D)
     (G₁ : LooseArrow.{u₂, v₂, w₂, x₂} E ⥤ LooseArrow.{u₁, v₁, w₁, x₁} D)
     (hsrc : G₁ ⋙ PseudoDoubleCategory.src D = PseudoDoubleCategory.src E ⋙ G₀)
@@ -539,7 +557,7 @@ private theorem composablePair_comp_eq_id_of_eq {X Y : LooseArrow.ComposablePair
   subst hφ hψ
   exact LooseArrow.ComposablePair.Hom.ext' hl hm hr hf hs
 
-/-- The induced adjunction `F.mapComposablePair ⊣ G.mapComposablePair` on composable pairs of
+/-- The induced adjunction {lean}`F.mapComposablePair ⊣ G.mapComposablePair` on composable pairs of
 loose arrows. -/
 def adjPair : F.mapComposablePair ⊣ G.mapComposablePair where
   unit := adj.unit.toComposablePairNatTrans

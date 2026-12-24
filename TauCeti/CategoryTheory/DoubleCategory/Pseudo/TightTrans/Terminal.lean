@@ -8,20 +8,27 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Terminal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Pseudo
 public import Mathlib.CategoryTheory.IsoCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight transformations into the terminal pseudo double category
 
-Between any two pseudo double functors into the terminal pseudo double category `Discrete PUnit`,
-there is a unique tight transformation (`PseudoDoubleFunctor.uniqueToTerminalHom`), an instance of
-`PseudoDoubleFunctor.uniqueHomOfUnique` for any target with unique tight arrows and cells. Thus the
-category of pseudo double functors into `Discrete PUnit` is isomorphic to the discrete singleton
-category (`PseudoDoubleFunctor.terminalHomIso`), with independent universes for source and target.
+Between any two pseudo double functors into the terminal pseudo double category
+{lean}`CategoryTheory.Discrete PUnit`, there is a unique tight transformation
+({forward (full := TauCeti.PseudoDoubleFunctor.uniqueToTerminalHom)}`PseudoDoubleFunctor.uniqueToTerminalHom`),
+an instance of
+{forward (full := TauCeti.PseudoDoubleFunctor.uniqueHomOfUnique)}`PseudoDoubleFunctor.uniqueHomOfUnique`
+for any target with unique tight arrows and cells. Thus the category of pseudo double functors into
+{lean}`CategoryTheory.Discrete PUnit` is isomorphic to the discrete singleton category
+({forward (full := TauCeti.PseudoDoubleFunctor.terminalHomIso)}`PseudoDoubleFunctor.terminalHomIso`),
+with independent universes for source and target.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §2 and Proposition 6.17.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §2 and Proposition 6.17.
 -/
 
 public section
@@ -36,8 +43,8 @@ namespace PseudoDoubleFunctor
 
 variable (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- When `E` has unique tight arrows and unique cells, there is exactly one tight transformation
-between any two pseudo double functors into `E`. -/
+/-- When {lean}`E` has unique tight arrows and unique cells, there is exactly one tight
+transformation between any two pseudo double functors into {lean}`E`. -/
 @[instance_reducible]
 def uniqueHomOfUnique {E : Type u'} [Category.{v'} E] [PseudoDoubleCategory.{u', v', w', x'} E]
     [∀ a b : E, Unique (a ⟶ b)]

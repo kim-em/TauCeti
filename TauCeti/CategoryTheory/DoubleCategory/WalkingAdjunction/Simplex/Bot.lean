@@ -9,33 +9,39 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Kleisli
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Monad.Kleisli
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.BotOrdinal
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction.Kleisli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed positive-to-negative hom-category as bottom-preserving simplex maps
 
-Composing the Kleisli presentation of bottom-preserving simplex maps, the
-lifted monad comparison for positive simplex realization, and the Kleisli
-presentation of the mixed hom-category yields a strict isomorphism of categories
-`botSimplexIso : IsoCat BotPreserving (plus ⟶ minus)`. Its forward functor
-`botSimplex` sends `[n]` to `(fg)ⁿf`, and in particular `[0]` to `f`, while
-its strict inverse coincides with the concrete finite-ordinal interpretation
-`botOrdinal`.
+Composing the Kleisli presentation of bottom-preserving simplex maps, the lifted monad comparison
+for positive simplex realization, and the Kleisli presentation of the mixed hom-category yields a
+strict isomorphism of categories
+{forward (full := TauCeti.WalkingAdjunction.botSimplexIso)}`botSimplexIso` of type
+$`\operatorname{IsoCat}(\operatorname{BotPreserving}, \operatorname{plus} \longrightarrow \operatorname{minus})`.
+Its forward functor {forward (full := TauCeti.WalkingAdjunction.botSimplex)}`botSimplex` sends
+$`[n]` to $`(fg)^nf`, and in particular $`[0]` to $`f`, while its strict inverse coincides with the
+concrete finite-ordinal interpretation {forward_lean (ns := TauCeti.WalkingAdjunction)}`botOrdinal`.
 
-Precomposing `botSimplex` with freely adjoining a bottom vertex agrees with
-positive simplex realization followed by postcomposition with `f`; postcomposing
-with `g` agrees with forgetting bottom preservation followed by positive simplex
-realization. Evaluating on the generators `BotPreserving.δ 0 : [0] ⟶ [1]` and
-`BotPreserving.σ 0 : [1] ⟶ [0]` recovers `unit ▷ f` and `f ◁ counit`.
+Precomposing {forward (full := TauCeti.WalkingAdjunction.botSimplex)}`botSimplex` with freely
+adjoining a bottom vertex agrees with positive simplex realization followed by postcomposition with
+$`f`; postcomposing with $`g` agrees with forgetting bottom preservation followed by positive
+simplex realization. Evaluating on the generators
+$`\operatorname{BotPreserving}.\delta_0 : [0] \longrightarrow [1]` and
+$`\operatorname{BotPreserving}.\sigma_0 : [1] \longrightarrow [0]` recovers
+$`\operatorname{unit} \triangleright f` and $`f \triangleleft \operatorname{counit}`.
 
-This file builds on Fernando Chu's strict category isomorphism API `IsoCat` and
+This file builds on Fernando Chu's strict category isomorphism API {name}`CategoryTheory.IsoCat` and
 Wojciech Nawrocki and Bhavik Mehta's Kleisli construction in Mathlib.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -50,7 +56,7 @@ the positive-to-negative hom-category of the walking adjunction. -/
 def botSimplexIso : IsoCat BotPreserving (plus ⟶ minus) :=
   botKleisliIso.symm.trans (plusSimplexKleisliIso.trans mixedKleisliIso)
 
-/-- Realize bottom-preserving simplex maps as cells from `plus` to `minus` in
+/-- Realize bottom-preserving simplex maps as cells from {name}`plus` to {name}`minus` in
 the walking adjunction. -/
 def botSimplex : BotPreserving ⥤ (plus ⟶ minus) :=
   botSimplexIso.functor
@@ -58,12 +64,12 @@ def botSimplex : BotPreserving ⥤ (plus ⟶ minus) :=
 @[simp]
 theorem botSimplexIso_functor : botSimplexIso.functor = botSimplex := (rfl)
 
-/-- Every mixed path and cell from `plus` to `minus` comes uniquely from a
+/-- Every mixed path and cell from {name}`plus` to {name}`minus` comes uniquely from a
 bottom-preserving simplex object and map. -/
 instance : botSimplex.IsIso :=
   botSimplexIso.isIso_functor
 
-/-- Composing the Kleisli presentation of bottom-preserving maps with `botSimplex`
+/-- Composing the Kleisli presentation of bottom-preserving maps with {name}`botSimplex`
 agrees with the lifted monad comparison followed by the mixed Kleisli comparison. -/
 theorem botKleisliIso_functor_comp_botSimplex :
     botKleisliIso.functor ⋙ botSimplex = plusSimplexKleisli ⋙ mixedKleisliIso.functor := by
@@ -72,7 +78,7 @@ theorem botKleisliIso_functor_comp_botSimplex :
     plusSimplexKleisliIso_functor]
 
 /-- Adjoining a bottom vertex before mixed realization agrees with positive
-realization followed by postcomposition with `f`, as an equality of functors. -/
+realization followed by postcomposition with {name}`f`, as an equality of functors. -/
 theorem adjoinBot_comp_botSimplex :
     adjoinBot ⋙ botSimplex = plusSimplex ⋙ postcomp plus f := by
   rw [← adjoinBotAdjunction.toKleisli_comp_kleisliComparison, ← botKleisliIso_functor,
@@ -86,7 +92,7 @@ theorem botSimplex_obj_adjoinBot (X : AugmentedSimplexCategory) :
     botSimplex.obj (adjoinBot.obj X) = plusSimplex.obj X ≫ f :=
   Functor.congr_obj adjoinBot_comp_botSimplex X
 
-/-- The ordinal `[n]` realizes to `(fg)ⁿf`. -/
+/-- The ordinal $`[n]` realizes to $`(fg)^nf`. -/
 @[simp]
 theorem botSimplex_obj_mk (n : ℕ) :
     botSimplex.obj (BotPreserving.mk n) = (f ≫ g).loopPow n ≫ f := by
@@ -94,14 +100,14 @@ theorem botSimplex_obj_mk (n : ℕ) :
   rw [adjoinBot_obj, card_ofCard, plusSimplex_obj_ofCard] at h
   exact h
 
-/-- The one-vertex ordinal `[0]` realizes to the generating left adjoint `f`. -/
+/-- The one-vertex ordinal $`[0]` realizes to the generating left adjoint {name}`f`. -/
 -- Prefer direct normalization over `botSimplex_obj_mk` followed by `loopPow_zero`.
 @[simp high]
 theorem botSimplex_obj_zero : botSimplex.obj (BotPreserving.mk 0) = f := by
   rw [botSimplex_obj_mk, Quiver.Path.loopPow_zero]
   exact Quiver.Path.nil_comp f
 
-/-- The path length of a realized bottom-preserving ordinal is `2 * n + 1`. -/
+/-- The path length of a realized bottom-preserving ordinal is $`2 \cdot n + 1`. -/
 @[simp]
 theorem length_botSimplex_obj (X : BotPreserving) :
     (botSimplex.obj X).length = 2 * X.obj.len + 1 := by
@@ -118,7 +124,7 @@ theorem botSimplex_obj_bijective : Function.Bijective botSimplex.obj :=
   botSimplexIso.isIso_functor.bijective_obj
 
 /-- Realizing an adjoined bottom map is right whiskering the realized augmented
-map by `f`, with explicit boundary transports. -/
+map by {name}`f`, with explicit boundary transports. -/
 theorem botSimplex_map_adjoinBot {X Y : AugmentedSimplexCategory} (α : X ⟶ Y) :
     botSimplex.map (adjoinBot.map α) =
       eqToHom (botSimplex_obj_adjoinBot X) ≫ plusSimplex.map α ▷ f ≫
@@ -141,7 +147,7 @@ theorem botSimplex_obj_comp_g (X : BotPreserving) :
     botSimplex.obj X ≫ g = plusSimplex.obj (forgetBot.obj X) :=
   Functor.congr_obj botSimplex_comp_postcomp_g X
 
-/-- Whiskering a realized mixed cell on the right by `g` realizes the underlying
+/-- Whiskering a realized mixed cell on the right by {name}`g` realizes the underlying
 augmented simplex map, with explicit boundary transports. -/
 theorem whiskerRight_botSimplex_map_g {X Y : BotPreserving} (α : X ⟶ Y) :
     botSimplex.map α ▷ g =
@@ -186,7 +192,7 @@ theorem botOrdinal_obj_botSimplex_obj (X : BotPreserving) :
   Functor.congr_obj botSimplex_comp_botOrdinal X
 
 /-- The strict inverse of bottom-preserving realization is the concrete ordinal
-interpretation `botOrdinal`. -/
+interpretation {name}`botOrdinal`. -/
 @[simp]
 theorem botSimplexIso_inverse_eq_botOrdinal :
     botSimplexIso.inverse = botOrdinal := by
@@ -195,14 +201,14 @@ theorem botSimplexIso_inverse_eq_botOrdinal :
   exact botSimplex_comp_botOrdinal.symm
 
 /-- Realization after concrete ordinal interpretation fixes every mixed path and
-cell from `plus` to `minus`, as an equality of functors. -/
+cell from {name}`plus` to {name}`minus`, as an equality of functors. -/
 @[simp]
 theorem botOrdinal_comp_botSimplex :
     botOrdinal ⋙ botSimplex = 𝟭 (plus ⟶ minus) := by
   rw [← botSimplexIso_inverse_eq_botOrdinal, ← botSimplexIso_functor]
   exact botSimplexIso.counit_eq
 
-/-- Interpreting a mixed path from `plus` to `minus` and realizing its ordinal
+/-- Interpreting a mixed path from {name}`plus` to {name}`minus` and realizing its ordinal
 recovers the original path. -/
 @[simp]
 theorem botSimplex_obj_botOrdinal_obj (p : plus ⟶ minus) :
@@ -252,7 +258,7 @@ theorem botSimplex_map_adjoinBot_obj {X : AugmentedSimplexCategory} {Z : BotPres
   rw [← h', ← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp]
 
 /-- Realizing the counit of the bottom-adjunction gives the counit of postcomposition
-with `f ⊣ g`, with the source path transported by the free/forgetful comparisons. -/
+with {lean}`f ⊣ g`, with the source path transported by the free/forgetful comparisons. -/
 theorem botSimplex_map_adjoinBotAdjunction_counit_app (Z : BotPreserving) :
     botSimplex.map (adjoinBotAdjunction.counit.app Z) =
       eqToHom ((botSimplex_obj_adjoinBot (forgetBot.obj Z)).trans
@@ -270,7 +276,8 @@ theorem botSimplex_map_adjoinBotAdjunction_counit_app (Z : BotPreserving) :
   erw [h1, hsymm, eqToHom_trans_assoc]
   rfl
 
-/-- At `[0]`, the restricted coface `BotPreserving.δ 0 : [0] ⟶ [1]` realizes to `unit ▷ f`. -/
+/-- At $`[0]`, the restricted coface {lean}`BotPreserving.δ 0 : [0] ⟶ [1]` realizes to
+{lean}`unit ▷ f`. -/
 theorem botSimplex_map_δ_zero_zero :
     botSimplex.map (BotPreserving.δ (0 : Fin 1)) =
       eqToHom (by rw [botSimplex_obj_zero]; exact (Strict.id_comp f).symm) ≫
@@ -279,8 +286,8 @@ theorem botSimplex_map_δ_zero_zero :
     (heq_of_eq (congrArg botSimplex.map botOrdinal_map_unit_whiskerRight).symm).trans
       (Functor.hcongr_hom botOrdinal_comp_botSimplex (unit ▷ f))
 
-/-- Restricted cofaces `BotPreserving.δ i` on `[n + 1]` realize to right
-whiskering of positive simplex cofaces by `f`. -/
+/-- Restricted cofaces {lean}`BotPreserving.δ i` on $`[n + 1]` realize to right
+whiskering of positive simplex cofaces by {name}`f`. -/
 theorem botSimplex_map_δ {n : ℕ} (i : Fin (n + 2)) :
     botSimplex.map (BotPreserving.δ (n := n + 1) i) =
       eqToHom (botSimplex_obj_adjoinBot (.of ⦋n⦌)) ≫
@@ -291,8 +298,8 @@ theorem botSimplex_map_δ {n : ℕ} (i : Fin (n + 2)) :
   rw [adjoinBot_map_δ i] at h
   exact h
 
-/-- Successor codegeneracies `BotPreserving.σ i.succ` on `[n + 2]` realize to
-right whiskering of positive simplex codegeneracies by `f`. -/
+/-- Successor codegeneracies {lean}`BotPreserving.σ i.succ` on $`[n + 2]` realize to
+right whiskering of positive simplex codegeneracies by {name}`f`. -/
 theorem botSimplex_map_σ_succ {n : ℕ} (i : Fin (n + 1)) :
     botSimplex.map (BotPreserving.σ (n := n + 1) i.succ) =
       eqToHom (botSimplex_obj_adjoinBot (.of ⦋n + 1⦌)) ≫
@@ -303,8 +310,8 @@ theorem botSimplex_map_σ_succ {n : ℕ} (i : Fin (n + 1)) :
   rw [adjoinBot_map_σ i] at h
   exact h
 
-/-- The initial codegeneracy `BotPreserving.σ 0 : [n + 1] ⟶ [n]` realizes to
-the counit of postcomposition with `f ⊣ g`. -/
+/-- The initial codegeneracy {lean}`BotPreserving.σ 0 : [n + 1] ⟶ [n]` realizes to
+the counit of postcomposition with {lean}`f ⊣ g`. -/
 theorem botSimplex_map_σ_zero (n : ℕ) :
     botSimplex.map (BotPreserving.σ (0 : Fin (n + 1))) =
       eqToHom (by
@@ -320,8 +327,8 @@ theorem botSimplex_map_σ_zero (n : ℕ) :
   exact (eqToHom_comp_heq _ _).trans
     (congr_arg_heq (adjunction.postcomp plus).counit.app (botSimplex_obj_mk n))
 
-/-- At `[1]`, the initial codegeneracy `BotPreserving.σ 0 : [1] ⟶ [0]`
-realizes to `f ◁ counit`. -/
+/-- At $`[1]`, the initial codegeneracy {lean}`BotPreserving.σ 0 : [1] ⟶ [0]`
+realizes to {lean}`f ◁ counit`. -/
 theorem botSimplex_map_σ_zero_zero :
     botSimplex.map (BotPreserving.σ (0 : Fin 1)) =
       eqToHom (by

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Enriched.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enriched categories and enriched functors: transport and lifting
@@ -16,21 +19,28 @@ functors along an enriched functor that is an isomorphism on every hom object.
 
 ## Main definitions
 
-* `CategoryTheory.EnrichedFunctor.lift`: lift an enriched functor `G : EnrichedFunctor V A D` along
-  `F : EnrichedFunctor V C D` with isomorphisms on hom objects, given a prescribed object map
-  `obj : A → C` compatible with `F.obj`.
+* {forward}`CategoryTheory.EnrichedFunctor.lift`: lift an enriched functor
+  $`G : \operatorname{EnrichedFunctor}(V, A, D)` along
+  $`F : \operatorname{EnrichedFunctor}(V, C, D)` with isomorphisms on hom objects, given a
+  prescribed object map $`\operatorname{obj} : A \to C` compatible with
+  {name}`CategoryTheory.EnrichedFunctor.obj` of $`F`.
 
 ## Main results
 
-* `CategoryTheory.eId_comp_eqToHom`, `CategoryTheory.tensorHom_eqToHom_comp_eComp`: compatibility of
-  enriched identities and composition with `eqToHom` transports on hom objects.
-* `CategoryTheory.EnrichedFunctor.map_comp_eqToHom`: compatibility of `F.map` with `eqToHom`
-  transports on hom objects.
-* `CategoryTheory.EnrichedFunctor.lift_obj`, `CategoryTheory.EnrichedFunctor.lift_map`:
-  object and hom-map computation rules for `lift`.
-* `CategoryTheory.EnrichedFunctor.lift_comp`, `CategoryTheory.EnrichedFunctor.lift_unique`:
-  postcomposing `lift` with `F` recovers `G`, and `lift` is the unique lift with the prescribed
-  object map.
+* {forward}`CategoryTheory.eId_comp_eqToHom`,
+  {forward}`CategoryTheory.tensorHom_eqToHom_comp_eComp`: compatibility of enriched identities and
+  composition with {name}`CategoryTheory.eqToHom` transports on hom objects.
+* {forward}`CategoryTheory.EnrichedFunctor.map_comp_eqToHom`: compatibility of
+  {name (full := CategoryTheory.EnrichedFunctor.map)}`map` of $`F` with
+  {name}`CategoryTheory.eqToHom` transports on hom objects.
+* {forward}`CategoryTheory.EnrichedFunctor.lift_obj`,
+  {forward}`CategoryTheory.EnrichedFunctor.lift_map`: object and hom-map computation rules for
+  {forward (full := CategoryTheory.EnrichedFunctor.lift)}`lift`.
+* {forward}`CategoryTheory.EnrichedFunctor.lift_comp`,
+  {forward}`CategoryTheory.EnrichedFunctor.lift_unique`: postcomposing
+  {forward (full := CategoryTheory.EnrichedFunctor.lift)}`lift` with $`F` recovers $`G`, and
+  {forward (full := CategoryTheory.EnrichedFunctor.lift)}`lift` is the unique lift with the
+  prescribed object map.
 -/
 
 public section
@@ -79,9 +89,9 @@ lemma map_comp_eqToHom (F : EnrichedFunctor V C D) {a a' b b' : C}
   subst ha hb
   simp
 
-/-- Lift an enriched functor `G : EnrichedFunctor V A D` along `F : EnrichedFunctor V C D`
-inducing isomorphisms on all hom objects, with a prescribed object map `obj : A → C` satisfying
-`F.obj (obj a) = G.obj a`. -/
+/-- Lift an enriched functor {lean}`G : EnrichedFunctor V A D` along
+{lean}`F : EnrichedFunctor V C D` inducing isomorphisms on all hom objects, with a prescribed object
+map {lean}`obj : A → C` satisfying {lean}`∀ a : A, F.obj (obj a) = G.obj a`. -/
 noncomputable def lift (F : EnrichedFunctor V C D) [∀ a b : C, IsIso (F.map a b)]
     (G : EnrichedFunctor V A D) (obj : A → C) (hobj : ∀ a : A, F.obj (obj a) = G.obj a) :
     EnrichedFunctor V A C where
@@ -106,8 +116,9 @@ lemma lift_obj (F : EnrichedFunctor V C D) [∀ a b : C, IsIso (F.map a b)]
     (lift F G obj hobj).obj a = obj a :=
   (rfl)
 
-/-- The lifted enriched functor acts on hom objects by composing `G.map`, equality transport along
-`hobj`, and the inverse of `F.map`, up to the object identification `lift_obj`. -/
+/-- The lifted enriched functor acts on hom objects by composing {lean}`G.map`, equality transport
+along {lean}`hobj`, and the inverse of {lean}`F.map`, up to the object identification
+{name}`lift_obj`. -/
 @[simp, reassoc]
 lemma lift_map (F : EnrichedFunctor V C D) [∀ a b : C, IsIso (F.map a b)]
     (G : EnrichedFunctor V A D) (obj : A → C) (hobj : ∀ a : A, F.obj (obj a) = G.obj a)
@@ -117,7 +128,7 @@ lemma lift_map (F : EnrichedFunctor V C D) [∀ a b : C, IsIso (F.map a b)]
         eqToHom (by rw [lift_obj, lift_obj]) := by
   simp [lift]
 
-/-- Postcomposing `lift F G obj hobj` with `F` recovers `G`. -/
+/-- Postcomposing {lean}`lift F G obj hobj` with {lean}`F` recovers {lean}`G`. -/
 @[simp]
 lemma lift_comp (F : EnrichedFunctor V C D) [∀ a b : C, IsIso (F.map a b)]
     (G : EnrichedFunctor V A D) (obj : A → C) (hobj : ∀ a : A, F.obj (obj a) = G.obj a) :
@@ -134,7 +145,7 @@ lemma lift_comp (F : EnrichedFunctor V C D) [∀ a b : C, IsIso (F.map a b)]
     ← F.map_comp_eqToHom_assoc (lift_obj F G obj hobj i).symm (lift_obj F G obj hobj j).symm,
     IsIso.inv_hom_id_assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-/-- Uniqueness of the lift of `G` along `F` for a prescribed object map `obj`. -/
+/-- Uniqueness of the lift of {lean}`G` along {lean}`F` for a prescribed object map {name}`obj`. -/
 lemma lift_unique {F : EnrichedFunctor V C D} [∀ a b : C, IsIso (F.map a b)]
     {G : EnrichedFunctor V A D} {obj : A → C} {hobj : ∀ a : A, F.obj (obj a) = G.obj a}
     (H : EnrichedFunctor V A C) (hH_obj : ∀ a : A, H.obj a = obj a)

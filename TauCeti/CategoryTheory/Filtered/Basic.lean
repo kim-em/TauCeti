@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Filtered.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties holding eventually in a cofiltered category
 
-In a cofiltered category, a property of morphisms into a fixed object `i` which is stable under
-precomposition holds *eventually* once it holds for some morphism into `i`. Two such properties
+In a cofiltered category, a property of morphisms into a fixed object $`i` which is stable under
+precomposition holds _eventually_ once it holds for some morphism into $`i`. Two such properties
 which each hold eventually hold together eventually
-(`CategoryTheory.IsCofiltered.exists_and_of_stable`). More generally, a finite family of such
-conditions is realised along a common morphism
-(`CategoryTheory.IsCofiltered.exists_forall_of_stable`). This is how statements about a
+({forward}`CategoryTheory.IsCofiltered.exists_and_of_stable`). More generally, a finite family of
+such conditions is realised along a common morphism
+({forward}`CategoryTheory.IsCofiltered.exists_forall_of_stable`). This is how statements about a
 cofiltered limit, each of which holds at some member of the diagram, are combined at a single
 member.
 -/
@@ -26,8 +29,9 @@ namespace CategoryTheory.IsCofiltered
 
 variable {I : Type*} [Category* I] [IsCofilteredOrEmpty I]
 
-/-- In a cofiltered category, two properties of morphisms to `i` which are stable under
-precomposition and each hold for some morphism to `i` hold together for some morphism to `i`. -/
+/-- In a cofiltered category, two properties of morphisms to {lean}`i` which are stable under
+precomposition and each hold for some morphism to {lean}`i` hold together for some morphism to
+{lean}`i`. -/
 theorem exists_and_of_stable {i : I} {R₁ R₂ : ∀ {k : I}, (k ⟶ i) → Prop}
     (hR₁ : ∀ {k l : I} {g : k ⟶ i} (h : l ⟶ k), R₁ g → R₁ (h ≫ g))
     (hR₂ : ∀ {k l : I} {g : k ⟶ i} (h : l ⟶ k), R₂ g → R₂ (h ≫ g))
@@ -38,7 +42,7 @@ theorem exists_and_of_stable {i : I} {R₁ R₂ : ∀ {k : I}, (k ⟶ i) → Pro
   obtain ⟨l, a₁, a₂, ha⟩ := cospan g₁ g₂
   exact ⟨l, a₁ ≫ g₁, hR₁ a₁ r₁, ha ▸ hR₂ a₂ r₂⟩
 
-/-- A finite family of precomposition-stable properties of arrows to `i`, each realised along
+/-- A finite family of precomposition-stable properties of arrows to {lean}`i`, each realised along
 some arrow, is realised along a single arrow. -/
 theorem exists_forall_of_stable {α : Type*} [Finite α] {i : I}
     {R : α → ∀ {k : I}, (k ⟶ i) → Prop}

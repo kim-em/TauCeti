@@ -11,17 +11,20 @@ public import Mathlib.CategoryTheory.Skeletal
 import TauCeti.CategoryTheory.Functor.LocalEnd
 import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Quotient
 
+set_option doc.verso true
+
 /-!
 # The Auslander–Reiten translate on isomorphism classes
 
-An equivalence `τ : E/𝒫 ≌ E/ℐ` between the quotients by projectively and injectively trivial
-morphisms gives a bijection between the isomorphism classes of indecomposable nonprojectives and
-indecomposable noninjectives in a Krull–Schmidt exact category. For an Auslander–Reiten duality
-whose dualizing module `Q` gives a dual of length one for each simple `R`-module, suppose
-`Ext¹_E(Z, Y)` has finite length for every `Y`. Then the bijection sends the class of `Z` to the
-class of `X` exactly when there is an almost-split conflation with left end `X` and right end `Z`.
+An equivalence $`\tau : E/\mathcal{P} \simeq E/\mathcal{I}` between the quotients by projectively
+and injectively trivial morphisms gives a bijection between the isomorphism classes of
+indecomposable nonprojectives and indecomposable noninjectives in a Krull–Schmidt exact category.
+For an Auslander–Reiten duality whose dualizing module $`Q` gives a dual of length one for each
+simple $`R`-module, suppose $`\operatorname{Ext}^1_E(Z, Y)` has finite length for every $`Y`. Then
+the bijection sends the class of $`Z` to the class of $`X` exactly when there is an almost-split
+conflation with left end $`X` and right end $`Z`.
 
-See Iyama, Nakaoka and Palu, *Auslander–Reiten theory in extriangulated categories*,
+See Iyama, Nakaoka and Palu, _Auslander–Reiten theory in extriangulated categories_,
 arXiv:1805.03776v3, Remark 3.5 for the stable translate over a field and Proposition 3.15(1)
 for the description of the bijection by almost-split extensions.
 -/
@@ -47,10 +50,10 @@ private noncomputable def injectivelyTrivialSkeletonEquiv :=
 
 variable (τ : E.projectivelyTrivialIdeal.Quotient ≌ E.injectivelyTrivialIdeal.Quotient)
 
-/-- An equivalence `τ` between the quotients by projectively and injectively trivial morphisms
+/-- An equivalence {lean}`τ` between the quotients by projectively and injectively trivial morphisms
 induces a bijection between the isomorphism classes of indecomposable nonprojectives and
-indecomposable noninjectives. When `τ` comes from an Auslander–Reiten duality, this bijection is
-the Auslander–Reiten translate on classes. -/
+indecomposable noninjectives. When {lean}`τ` comes from an Auslander–Reiten duality, this bijection
+is the Auslander–Reiten translate on classes. -/
 noncomputable def skeletonEquivOfQuotientEquiv :
     Skeleton (ObjectProperty.FullSubcategory fun Z ↦ Indecomposable Z ∧ ¬ E.isProjective Z) ≃
       Skeleton (ObjectProperty.FullSubcategory fun X ↦ Indecomposable X ∧ ¬ E.isInjective X) :=
@@ -59,9 +62,9 @@ noncomputable def skeletonEquivOfQuotientEquiv :
     (τ.congrLocalEndFullSubcategory.skeletonIsoCat.objEquiv.trans
       E.injectivelyTrivialSkeletonEquiv.symm)
 
-/-- The bijection induced by `τ` sends the class of `Z` to the class of `X` exactly when `τ`
-sends the projectively trivial quotient image of `Z` to an object isomorphic to the
-injectively trivial quotient image of `X`. -/
+/-- The bijection induced by {lean}`τ` sends the class of {lean}`Z` to the class of {lean}`X`
+exactly when {lean}`τ` sends the projectively trivial quotient image of {lean}`Z` to an object
+isomorphic to the injectively trivial quotient image of {lean}`X`. -/
 theorem skeletonEquivOfQuotientEquiv_apply_eq_iff {Z X : C}
     (hZ : Indecomposable Z) (hZp : ¬ E.isProjective Z)
     (hX : Indecomposable X) (hXi : ¬ E.isInjective X) :
@@ -103,8 +106,8 @@ noncomputable def translateEquiv :
       Skeleton (ObjectProperty.FullSubcategory fun X ↦ Indecomposable X ∧ ¬ E.isInjective X) :=
   E.skeletonEquivOfQuotientEquiv A.functor.asEquivalence
 
-/-- The translate sends the class of `Z` to the class of `X` exactly when `τ Z` is isomorphic to
-`X` in the quotient by injectively trivial morphisms. -/
+/-- The translate sends the class of {lean}`Z` to the class of {lean}`X` exactly when $`\tau Z` is
+isomorphic to {lean}`X` in the quotient by injectively trivial morphisms. -/
 theorem translateEquiv_apply_eq_iff {Z X : C}
     (hZ : Indecomposable Z) (hZp : ¬ E.isProjective Z)
     (hX : Indecomposable X) (hXi : ¬ E.isInjective X) :
@@ -117,10 +120,10 @@ variable [Module.Injective R Q] [Small.{w} R]
   (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1)
 
 include hQ in
-/-- For an Auslander–Reiten duality whose module `Q` gives a dual of length one for each simple
-`R`-module (`hQ`), assume `Ext¹_E(Z, Y)` has finite length for every `Y`. The translate sends
-the class of `Z` to the class of `X` exactly when there is an almost-split conflation with left
-end `X` and right end `Z`. -/
+/-- For an Auslander–Reiten duality whose module {lean}`Q` gives a dual of length one for each
+simple {lean}`R`-module ({lean}`hQ`), assume $`\operatorname{Ext}^1_E(Z, Y)` has finite length for
+every $`Y`. The translate sends the class of {lean}`Z` to the class of {lean}`X` exactly when there
+is an almost-split conflation with left end {lean}`X` and right end {lean}`Z`. -/
 theorem translateEquiv_apply_eq_iff_exists_isAlmostSplit {Z X : C}
     (hZ : Indecomposable Z) (hZp : ¬ E.isProjective Z) (hX : Indecomposable X)
     (hXi : ¬ E.isInjective X) (hfin : ∀ Y, IsFiniteLength R (E.Ext1 Z Y)) :

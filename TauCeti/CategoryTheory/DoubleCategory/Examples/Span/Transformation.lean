@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Pseudo
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight transformations between span double functors
@@ -18,16 +21,17 @@ Its component at a span is the component of the original natural transformation 
 This gives the hom-category action needed to transport units and counits of ordinary adjunctions
 to span double categories.
 
-`fullyFaithfulMapFunctor` proves the existing oplax action fully faithful.
-`mapPseudoFunctor` packages its restriction to the full subcategory of pullback-preserving functors
-as a fully faithful action on pseudo span double functors. In either case, naturality against the
-identity-apex cell from a unit span to an arbitrary span forces every loose component to be its
-tight component at the apex.
+{forward (full := TauCeti.SpanDbl.fullyFaithfulMapFunctor)}`fullyFaithfulMapFunctor` proves the
+existing oplax action fully faithful.
+{forward (full := TauCeti.SpanDbl.mapPseudoFunctor)}`mapPseudoFunctor` packages its restriction to
+the full subcategory of pullback-preserving functors as a fully faithful action on pseudo span
+double functors. In either case, naturality against the identity-apex cell from a unit span to an
+arbitrary span forces every loose component to be its tight component at the apex.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Examples 6.4 and 6.20.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Examples 6.4 and 6.20.
 -/
 
 public section

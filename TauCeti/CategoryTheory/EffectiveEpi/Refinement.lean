@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.EffectiveEpi.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining a cover in descent data
 
-A descent datum relative to `p : S' ⟶ S` pulls back along a morphism `q : T ⟶ S'` to a
-descent datum relative to `q ≫ p`. If all base changes of `q` are effective epimorphisms,
-effectivity can be checked after this refinement. This permits replacing a cover by an
-affine cover of its source before constructing the descended object. In particular,
-`refineHomEquiv` gives full faithfulness and
-`exists_baseChange_hom_isIso_iff_refine` preserves each possible descended model.
+A descent datum relative to $`p : S' \longrightarrow S` pulls back along a morphism
+$`q : T \longrightarrow S'` to a descent datum relative to $`q \gg p`. If all base changes of $`q`
+are effective epimorphisms, effectivity can be checked after this refinement. This permits replacing
+a cover by an affine cover of its source before constructing the descended object. In particular,
+{forward (full := TauCeti.DescentDatum.refineHomEquiv)}`refineHomEquiv` gives full faithfulness and
+{forward (full := TauCeti.DescentDatum.exists_baseChange_hom_isIso_iff_refine)}`exists_baseChange_hom_isIso_iff_refine`
+preserves each possible descended model.
 
-The construction uses the action form of `TauCeti.DescentDatum` and the universal property of
-`TauCeti.descendHom`. The comparison with canonical data uses Mathlib's
-`CategoryTheory.Limits.pullbackLeftPullbackSndIso`.
+The construction uses the action form of {name}`TauCeti.DescentDatum` and the universal property of
+{name}`TauCeti.descendHom`. The comparison with canonical data uses Mathlib's
+{name}`CategoryTheory.Limits.pullbackLeftPullbackSndIso`.
 
 ## References
 
@@ -57,8 +61,8 @@ theorem refineActionComparison_snd (X : Over S') :
       pullback.snd _ _ ≫ pullback.fst X.hom q :=
   pullback.lift_snd _ _ _
 
-/-- Refine a descent datum along `q : T ⟶ S'`: the action sends `(t, (x, t₀))` to
-`(q(t) · x, t)`. -/
+/-- Refine a descent datum along $`q : T \longrightarrow S'`: the action sends $`(t, (x, t_0))` to
+$`(q(t) \cdot x, t)`. -/
 noncomputable def refine (D : DescentDatum p X) :
     DescentDatum (q ≫ p) ((Over.pullback q).obj X) where
   act := pullback.lift (refineActionComparison (p := p) q X ≫ D.act) (pullback.fst _ _) (by simp)
@@ -100,7 +104,7 @@ theorem refine_act_snd (D : DescentDatum p X) :
     (D.refine q).act ≫ pullback.snd X.hom q = pullback.fst _ _ :=
   pullback.lift_snd _ _ _
 
-/-- Refinement acts on morphisms of descent data by pullback along `q`. -/
+/-- Refinement acts on morphisms of descent data by pullback along {lean}`q`. -/
 noncomputable def Hom.refine {D : DescentDatum p X} {E : DescentDatum p Y} (f : Hom D E) :
     Hom (D.refine q) (E.refine q) where
   hom := (Over.pullback q).map f.hom

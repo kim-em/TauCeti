@@ -11,25 +11,29 @@ public import TauCeti.CategoryTheory.Bicategory.Path.Adjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.FullyFaithful
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # The walking adjunction in represented implicit 2-categories and general bicategories
 
-When an implicit 2-category admits a horizontal representation `R`, generator-preserving
-strict 2-functors out of `TauCeti.WalkingAdjunction.implicitTwoCategory` correspond
-bijectively to specified adjunctions between generators in `R.GeneratorBicategory`.
+When an implicit 2-category admits a horizontal representation $`R`, generator-preserving strict
+2-functors out of {name}`TauCeti.WalkingAdjunction.implicitTwoCategory` correspond bijectively to
+specified adjunctions between generators in
+{name (scope := "TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory")}`TauCeti.HorizontalRepresentation.GeneratorBicategory`
+of $`R`.
 
 Specializing to the canonical horizontal representation on
-`TauCeti.Bicategory.Paths.implicitDoubleCategory B` for an arbitrary (non-strict) bicategory `B`
-shows that specified adjunctions in `B`—with their full units and counits—correspond bijectively
-to generator-preserving strict 2-functors from the walking adjunction into
-`TauCeti.Bicategory.Paths.implicitDoubleCategory B`.
+{name}`TauCeti.Bicategory.Paths.implicitDoubleCategory` applied to $`B` for an arbitrary
+(non-strict) bicategory $`B` shows that specified adjunctions in $`B`—with their full units and
+counits—correspond bijectively to generator-preserving strict 2-functors from the walking adjunction
+into {name}`TauCeti.Bicategory.Paths.implicitDoubleCategory` applied to $`B`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1, 3.1, and Propositions 2.5, 2.7.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1, 3.1, and Propositions 2.5, 2.7.
 -/
 
 public section
@@ -122,10 +126,11 @@ section GeneralBicategory
 
 variable (B : Type u) [CategoryTheory.Bicategory.{w, v} B]
 
-/-- For an arbitrary (not necessarily strict) bicategory `B`, specified adjunctions in `B`
-correspond bijectively to generator-preserving strict 2-functors from the walking adjunction
-into the implicit path double presentation `TauCeti.Bicategory.Paths.implicitDoubleCategory B`.
-Its body is exposed so object and generator projections compute in dependent 2-cell types. -/
+/-- For an arbitrary (not necessarily strict) bicategory {lean}`B`, specified adjunctions in
+{lean}`B` correspond bijectively to generator-preserving strict 2-functors from the walking
+adjunction into the implicit path double presentation
+{lean}`TauCeti.Bicategory.Paths.implicitDoubleCategory B`. Its body is exposed so object and
+generator projections compute in dependent 2-cell types. -/
 @[expose]
 def pathsAdjunctionEquiv :
     (Σ a b : B, Adj.Hom a b) ≃
@@ -292,7 +297,8 @@ private theorem pathCellEquiv_eqToHom_comp_eqToHom_heq
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   exact HEq.rfl
 
-/-- Evaluating `pathsAdjunctionEquiv` on the generating unit recovers `h.adj.unit` in `B`. -/
+/-- Evaluating {name}`pathsAdjunctionEquiv` on the generating unit recovers {lean}`h.adj.unit` in
+{lean}`B`. -/
 @[simp]
 theorem pathCellEquiv_pathsAdjunctionEquiv_map₂_unit {a b : B} (h : Adj.Hom a b) :
     TauCeti.Bicategory.Paths.pathCellEquiv _ _
@@ -313,7 +319,8 @@ theorem pathCellEquiv_pathsAdjunctionEquiv_map₂_unit {a b : B} (h : Adj.Hom a 
     ((pathCellEquiv_eqToHom_comp_eqToHom_heq _ _ A.unit).trans
       (heq_of_eq (pathCellEquiv_singleton_unit h)))))
 
-/-- Evaluating `pathsAdjunctionEquiv` on the generating counit recovers `h.adj.counit` in `B`. -/
+/-- Evaluating {name}`pathsAdjunctionEquiv` on the generating counit recovers {lean}`h.adj.counit`
+in {lean}`B`. -/
 @[simp]
 theorem pathCellEquiv_pathsAdjunctionEquiv_map₂_counit {a b : B} (h : Adj.Hom a b) :
     TauCeti.Bicategory.Paths.pathCellEquiv _ _
@@ -350,7 +357,8 @@ private theorem eqToHom_pathEvaluation_map₂_eqToHom
   exact eq_of_heq hα
 
 /-- Precomposing with the inclusion of the walking adjunction and postcomposing with
-`pathEvaluation B` turns `pathsAdjunctionEquiv B ⟨a, b, h⟩` into `h.adj.toPaths.walkingExtension`.
+$`\operatorname{pathEvaluation}(B)` turns {lean}`pathsAdjunctionEquiv B ⟨a, b, h⟩` into
+{lean}`h.adj.toPaths.walkingExtension`.
 -/
 theorem inclusion_comp_pathsAdjunctionEquiv_comp_pathEvaluation {a b : B} (h : Adj.Hom a b) :
     ((GlobularDouble.inclusion WalkingAdjunction).comp

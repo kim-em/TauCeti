@@ -9,52 +9,55 @@ public import TauCeti.CategoryTheory.Exact.Acyclic
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 public import TauCeti.CategoryTheory.Triangulated.VerdierLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded derived category of an exact category
 
-Let `E` be an exact structure on an additive category `C`. A complex in the homotopy category is
-**bounded acyclic** when it is isomorphic to the homotopy class of a bounded complex which is
-acyclic for `E` (`TauCeti.ExactStructure.acyclic`). By Neeman's lemma
-(`TauCeti.ExactStructure.acyclic_mappingCone`), and since bounded and acyclic complexes are stable
-under shifts, these objects form a triangulated subcategory of the homotopy category, and so of
-the bounded homotopy category `Kᵇ(C)`. The **bounded derived category** `Dᵇ(E)` is the Verdier
-quotient of `Kᵇ(C)` by it, with its localized triangulated structure (Bühler, Section 10;
-Neeman).
+Let $`E` be an exact structure on an additive category $`C`. A complex in the homotopy category is
+*bounded acyclic* when it is isomorphic to the homotopy class of a bounded complex which is acyclic
+for $`E` ({name}`TauCeti.ExactStructure.acyclic`). By Neeman's lemma
+({name}`TauCeti.ExactStructure.acyclic_mappingCone`), and since bounded and acyclic complexes are
+stable under shifts, these objects form a triangulated subcategory of the homotopy category, and so
+of the bounded homotopy category $`K^b(C)`. The *bounded derived category* $`D^b(E)` is the Verdier
+quotient of $`K^b(C)` by it, with its localized triangulated structure (Bühler, Section 10; Neeman).
 
 The subcategory is defined as the closure under isomorphisms of the classes of bounded acyclic
-complexes. When `C` is not idempotent complete, a complex homotopy equivalent to an acyclic one
+complexes. When $`C` is not idempotent complete, a complex homotopy equivalent to an acyclic one
 need not itself be acyclic, so this closure is the subcategory used for the localization, and
 it does not change the quotient (Bühler, Remark 10.5).
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.homotopyAcyclic`: the objects of the homotopy category isomorphic to the
-  class of an acyclic complex, with no boundedness condition. They form a triangulated
-  subcategory, and `TauCeti.ExactStructure.homotopyAcyclic_trW_quotient_map` shows that a map of
-  complexes with acyclic mapping cone is in its `trW`.
-* `TauCeti.ExactStructure.boundedAcyclic`: the bounded acyclic objects of the homotopy category,
-  characterized by `TauCeti.ExactStructure.boundedAcyclic_iff`.
-* `TauCeti.ExactStructure.acyclicBounded`: the same objects in `Kᵇ(C)`
-  (`TauCeti.ExactStructure.acyclicBounded_iff`).
-* `TauCeti.ExactStructure.BoundedDerivedCategory`: the bounded derived category `Dᵇ(E)`, with
-  the quotient functor `TauCeti.ExactStructure.BoundedDerivedCategory.Q`.
+* {forward}`TauCeti.ExactStructure.homotopyAcyclic`: the objects of the homotopy category isomorphic
+  to the class of an acyclic complex, with no boundedness condition. They form a triangulated
+  subcategory, and {forward}`TauCeti.ExactStructure.homotopyAcyclic_trW_quotient_map` shows that a
+  map of complexes with acyclic mapping cone is in its {name}`CategoryTheory.ObjectProperty.trW`.
+* {forward}`TauCeti.ExactStructure.boundedAcyclic`: the bounded acyclic objects of the homotopy
+  category, characterized by {forward}`TauCeti.ExactStructure.boundedAcyclic_iff`.
+* {forward}`TauCeti.ExactStructure.acyclicBounded`: the same objects in $`K^b(C)`
+  ({forward}`TauCeti.ExactStructure.acyclicBounded_iff`).
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory`: the bounded derived category $`D^b(E)`,
+  with the quotient functor {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.Q`.
 
 ## Main results
 
 * The bounded acyclic objects form a triangulated subcategory, and
-  `TauCeti.ExactStructure.acyclicBounded_trW_iff` describes the morphisms it inverts; a map of
-  bounded complexes with acyclic mapping cone is one of them
-  (`TauCeti.ExactStructure.acyclicBounded_trW_homMk_quotient_map`).
-* `Dᵇ(E)` is a triangulated category and `Q` is a triangulated functor.
-* Bounded acyclic complexes become zero in `Dᵇ(E)`, by the general
-  `ObjectProperty.TrWLocalization.isZero_obj`.
+  {forward}`TauCeti.ExactStructure.acyclicBounded_trW_iff` describes the morphisms it inverts; a map
+  of bounded complexes with acyclic mapping cone is one of them
+  ({forward}`TauCeti.ExactStructure.acyclicBounded_trW_homMk_quotient_map`).
+* $`D^b(E)` is a triangulated category and
+  {forward (full := TauCeti.ExactStructure.BoundedDerivedCategory.Q)}`Q` is a triangulated functor.
+* Bounded acyclic complexes become zero in $`D^b(E)`, by the general
+  {name (full := CategoryTheory.ObjectProperty.TrWLocalization.isZero_obj)}`ObjectProperty.TrWLocalization.isZero_obj`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 10.
-* Amnon Neeman, *The derived category of an exact category*, J. Algebra **135** (1990),
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 10.
+* Amnon Neeman, _The derived category of an exact category_, J. Algebra *135* (1990),
   388--394.
 -/
 
@@ -165,8 +168,8 @@ instance : E.homotopyAcyclic.IsTriangulatedClosed₃ where
 instance : E.homotopyAcyclic.IsTriangulated where
   toIsTriangulatedClosed₂ := .of_isTriangulatedClosed₃
 
-/-- **A map of complexes with acyclic mapping cone is inverted in the derived category**: its class
-in the homotopy category lies in `E.homotopyAcyclic.trW`. -/
+/-- *A map of complexes with acyclic mapping cone is inverted in the derived category*: its class
+in the homotopy category lies in {lean}`E.homotopyAcyclic.trW`. -/
 theorem homotopyAcyclic_trW_quotient_map {K L : CochainComplex C ℤ} (f : K ⟶ L)
     (hf : E.acyclic (CochainComplex.mappingCone f)) :
     E.homotopyAcyclic.trW ((HomotopyCategory.quotient C (.up ℤ)).map f) :=
@@ -175,11 +178,11 @@ theorem homotopyAcyclic_trW_quotient_map {K L : CochainComplex C ℤ} (f : K ⟶
       (E.homotopyAcyclic_quotient_obj hf)
 
 /-- The bounded acyclic complexes, as a triangulated subcategory of the bounded homotopy category
-`Kᵇ(C)`. -/
+$`K^b(C)`. -/
 def acyclicBounded : ObjectProperty (HomotopyCategory.Bounded C) :=
   E.boundedAcyclic.inverseImage (HomotopyCategory.Bounded.ι C)
 
-/-- An object of `Kᵇ(C)` is acyclic exactly when its image in the homotopy category is. -/
+/-- An object of $`K^b(C)` is acyclic exactly when its image in the homotopy category is. -/
 @[simp]
 theorem acyclicBounded_iff (X : HomotopyCategory.Bounded C) :
     E.acyclicBounded X ↔ E.boundedAcyclic ((HomotopyCategory.Bounded.ι C).obj X) :=
@@ -193,15 +196,15 @@ instance : E.acyclicBounded.IsTriangulated := by
   dsimp only [acyclicBounded]
   infer_instance
 
-/-- A morphism of `Kᵇ(C)` is in `E.acyclicBounded.trW` exactly when its image in the homotopy
-category is in `E.boundedAcyclic.trW`. -/
+/-- A morphism of $`K^b(C)` is in {lean}`E.acyclicBounded.trW` exactly when its image in the
+homotopy category is in {lean}`E.boundedAcyclic.trW`. -/
 theorem acyclicBounded_trW_iff {X Y : HomotopyCategory.Bounded C} (f : X ⟶ Y) :
     E.acyclicBounded.trW f ↔ E.boundedAcyclic.trW f.hom :=
   ObjectProperty.inverseImage_trW_iff _ _ f
 
-/-- **A map of bounded complexes with acyclic mapping cone is inverted in `Dᵇ(E)`**: the class in
-`Kᵇ(C)` of a map `g` between the underlying complexes of two objects lies in
-`E.acyclicBounded.trW`. -/
+/-- *A map of bounded complexes with acyclic mapping cone is inverted in $`D^b(E)`*: the class in
+$`K^b(C)` of a map {lean}`g` between the underlying complexes of two objects lies in
+{lean}`E.acyclicBounded.trW`. -/
 theorem acyclicBounded_trW_homMk_quotient_map {X Y : HomotopyCategory.Bounded C}
     (g : X.obj.as ⟶ Y.obj.as) (hg : E.acyclic (CochainComplex.mappingCone g)) :
     E.acyclicBounded.trW
@@ -213,14 +216,14 @@ theorem acyclicBounded_trW_homMk_quotient_map {X Y : HomotopyCategory.Bounded C}
         ((TauCeti.HomotopyCategory.bounded_quotient_obj_iff X.obj.as).1 X.property)
         ((TauCeti.HomotopyCategory.bounded_quotient_obj_iff Y.obj.as).1 Y.property)) hg)
 
-/-- The **bounded derived category** `Dᵇ(E)` of an exact category: the Verdier quotient of the
+/-- The *bounded derived category* $`D^b(E)` of an exact category: the Verdier quotient of the
 bounded homotopy category by the bounded acyclic complexes. -/
 abbrev BoundedDerivedCategory :=
   E.acyclicBounded.trW.Localization
 
 namespace BoundedDerivedCategory
 
-/-- The Verdier quotient functor `Kᵇ(C) ⥤ Dᵇ(E)`. -/
+/-- The Verdier quotient functor $`K^b(C) \to D^b(E)`. -/
 noncomputable def Q : HomotopyCategory.Bounded C ⥤ E.BoundedDerivedCategory :=
   E.acyclicBounded.trW.Q
 

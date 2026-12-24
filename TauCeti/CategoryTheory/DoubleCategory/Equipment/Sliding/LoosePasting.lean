@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Restriction.LooseComp
 
+set_option doc.verso true
+
 /-!
 # Loose pasting for restriction and extension sliding
 
@@ -21,8 +23,8 @@ there is no global equipment assumption, and no invertibility of the comparisons
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Proposition 5.5 and Appendix C.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Proposition 5.5 and Appendix C.
 -/
 
 public section

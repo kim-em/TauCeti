@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Injective
 
+set_option doc.verso true
+
 /-!
 # Relative projectives and injectives in full subcategories
 

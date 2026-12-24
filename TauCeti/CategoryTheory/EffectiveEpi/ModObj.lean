@@ -8,54 +8,60 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.EffectiveEpi.Descent
 public import TauCeti.CategoryTheory.Monoidal.Mod.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of actions and pseudo-torsors along effective epimorphisms
 
-Let `p : S' ⟶ S` be a morphism in a category with pullbacks, all of whose base changes are
-effective epimorphisms, and let `S'' = S' ×_S S'`. An action over `S` of a monoid object `G` over
-`S`, such as a constant finite group or a group scheme, on an object `X` over `S` is an action in
-the cartesian monoidal category `Over S`, whose product is the fibre product over `S`. For `X` over
-`S` write `X' = X ×_S S'`, the image of `X` under the base change functor `Over.pullback p`; then
-`G'` acts on `X'` by the base change of the action (`CategoryTheory.Functor.modObjObj`).
+Let $`p : S' \longrightarrow S` be a morphism in a category with pullbacks, all of whose base
+changes are effective epimorphisms, and let $`S'' = S' \times_S S'`. An action over $`S` of a monoid
+object $`G` over $`S`, such as a constant finite group or a group scheme, on an object $`X` over
+$`S` is an action in the cartesian monoidal category $`\operatorname{Over}(S)`, whose product is the
+fibre product over $`S`. For $`X` over $`S` write $`X' = X \times_S S'`, the image of $`X` under the
+base change functor {name}`CategoryTheory.Over.pullback` along $`p`; then $`G'` acts on $`X'` by the
+base change of the action ({name}`CategoryTheory.Functor.modObjObj`).
 
-This file descends actions on objects which have already been descended. Let `G` be a monoid
-object and `X` an object over `S`, and suppose that `G'` acts on `X'` over `S'`. If the action
-morphism `G' ×_{S'} X' ⟶ X'` satisfies the descent condition of `TauCeti.descendHom`, namely that
-its two pullbacks to `S''` agree, then it descends to a morphism `G ×_S X ⟶ X` over `S`. This is
-the action morphism of the unique action of `G` on `X` whose base change is the given action.
-Equivariant morphisms satisfying the descent condition descend to equivariant morphisms.
+This file descends actions on objects which have already been descended. Let $`G` be a monoid object
+and $`X` an object over $`S`, and suppose that $`G'` acts on $`X'` over $`S'`. If the action
+morphism $`G' \times_{S'} X' \longrightarrow X'` satisfies the descent condition of
+{name}`TauCeti.descendHom`, namely that its two pullbacks to $`S''` agree, then it descends to a
+morphism $`G \times_S X \longrightarrow X` over $`S`. This is the action morphism of the unique
+action of $`G` on $`X` whose base change is the given action. Equivariant morphisms satisfying the
+descent condition descend to equivariant morphisms.
 
-Base change along `p` reflects isomorphisms (`TauCeti.reflectsIsomorphisms_pullback`), so the
-pseudo-torsor condition descends as well: the morphism `G ×_S X ⟶ X ×_S X`,
-`(g, x) ↦ (g • x, x)`, of the descended action is an isomorphism exactly when that of the given
-action is.
+Base change along $`p` reflects isomorphisms ({name}`TauCeti.reflectsIsomorphisms_pullback`), so the
+pseudo-torsor condition descends as well: the morphism $`G \times_S X \longrightarrow X \times_S X`,
+$`(g, x) \mapsto (g \cdot x, x)`, of the descended action is an isomorphism exactly when that of the
+given action is.
 
-The base change functor is faithful and monoidal, so the action axioms on `X` follow from those on
-`X'` (`CategoryTheory.Functor.modObjOfFaithful`); descent of morphisms supplies the action
-morphism itself. For schemes, Mathlib shows that a flat surjective morphism which is
-quasi-compact, or locally of finite presentation, is an effective epimorphism, and that these
-properties are stable under base change (`Mathlib.AlgebraicGeometry.Sites.Fpqc`), so the results
-apply to fpqc and fppf descent of actions of group schemes and of finite groups.
+The base change functor is faithful and monoidal, so the action axioms on $`X` follow from those on
+$`X'` ({name}`CategoryTheory.Functor.modObjOfFaithful`); descent of morphisms supplies the action
+morphism itself. For schemes, Mathlib shows that a flat surjective morphism which is quasi-compact,
+or locally of finite presentation, is an effective epimorphism, and that these properties are stable
+under base change ({module -checked}`Mathlib.AlgebraicGeometry.Sites.Fpqc`), so the results apply to
+fpqc and fppf descent of actions of group schemes and of finite groups.
 
 ## Main definitions
 
-* `TauCeti.descendModObj`: the action of `G` on `X` descended from an action of `G ×_S S'` on
-  `X ×_S S'` whose action morphism satisfies the descent condition.
+* {forward}`TauCeti.descendModObj`: the action of $`G` on $`X` descended from an action of
+  $`G \times_S S'` on $`X \times_S S'` whose action morphism satisfies the descent condition.
 
 ## Main statements
 
-* `TauCeti.modObjObj_descendModObj`: the base change of the descended action is the given one.
-* `TauCeti.eq_descendModObj`: uniqueness of the descended action.
-* `TauCeti.isModHom_descendHom`: an equivariant morphism satisfying the descent condition descends
-  to an equivariant morphism.
-* `TauCeti.isIso_lift_smul_snd_descendModObj_iff`: the descended action satisfies the
+* {forward}`TauCeti.modObjObj_descendModObj`: the base change of the descended action is the given
+  one.
+* {forward}`TauCeti.eq_descendModObj`: uniqueness of the descended action.
+* {forward}`TauCeti.isModHom_descendHom`: an equivariant morphism satisfying the descent condition
+  descends to an equivariant morphism.
+* {forward}`TauCeti.isIso_lift_smul_snd_descendModObj_iff`: the descended action satisfies the
   pseudo-torsor condition exactly when the given one does.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -78,10 +84,12 @@ section ModObj
 
 variable (X : Over S) [ModObj ((Over.pullback p).obj G) ((Over.pullback p).obj X)]
 
-/-- **Descent of an action.** Let `G` be a monoid object and `X` an object over `S` such that
-`G ×_S S'` acts on `X ×_S S'` over `S'`. If the action morphism satisfies the descent condition of
-`TauCeti.descendHom` (its two pullbacks to `S' ×_S S'` agree), then it descends to an action of `G`
-on `X` over `S` (`modObjObj_descendModObj`). -/
+/-- *Descent of an action.* Let {lean}`G` be a monoid object and {lean}`X` an object over {lean}`S`
+such that $`G \times_S S'` acts on $`X \times_S S'` over {lean}`S'`. If the action morphism
+satisfies the descent condition of {name}`TauCeti.descendHom` (its two pullbacks to
+$`S' \times_S S'` agree), then it descends to an action of {lean}`G` on {lean}`X` over {lean}`S`
+({forward}`modObjObj_descendModObj`).
+-/
 noncomputable abbrev descendModObj
     (h_smul : pullback.mapSnd (G ⊗ X).hom p _ (pullback.fst p p) rfl ≫
         (Functor.OplaxMonoidal.δ (Over.pullback p) G X ≫
@@ -101,7 +109,7 @@ variable
         (Functor.OplaxMonoidal.δ (Over.pullback p) G X ≫
           γ[(Over.pullback p).obj G,(Over.pullback p).obj X]).left ≫ pullback.fst X.hom p}
 
-/-- **Effectiveness of descent of actions.** The base change of the descended action is the given
+/-- *Effectiveness of descent of actions.* The base change of the descended action is the given
 one. -/
 theorem modObjObj_descendModObj :
     letI := descendModObj p G X h_smul
@@ -109,18 +117,19 @@ theorem modObjObj_descendModObj :
       ‹ModObj ((Over.pullback p).obj G) ((Over.pullback p).obj X)› :=
   (Over.pullback p).modObjObj_modObjOfFaithful G X _ _
 
-/-- **Uniqueness of descended actions.** An action of `G` on `X` whose base change is the given
-action is the descended action. -/
+/-- *Uniqueness of descended actions.* An action of {lean}`G` on {lean}`X` whose base change is the
+given action is the descended action. -/
 theorem eq_descendModObj (h : ModObj G X)
     (e : (Over.pullback p).modObjObj G X =
       ‹ModObj ((Over.pullback p).obj G) ((Over.pullback p).obj X)›) :
     h = descendModObj p G X h_smul :=
   (Over.pullback p).modObjObj_injective G X <| e.trans (modObjObj_descendModObj p G X).symm
 
-/-- **Descent of the pseudo-torsor condition.** The morphism `G ×_S X ⟶ X ×_S X`,
-`(g, x) ↦ (g • x, x)`, of the descended action is an isomorphism if and only if that of the given
-action of `G ×_S S'` on `X ×_S S'` is. In particular, if `G ×_S S'` acts on `X ×_S S'` as a
-pseudo-torsor, so does `G` on `X`. -/
+/-- *Descent of the pseudo-torsor condition.* The morphism
+$`G \times_S X \longrightarrow X \times_S X`, $`(g, x) \mapsto (g \cdot x, x)`, of the descended
+action is an isomorphism if and only if that of the given action of $`G \times_S S'` on
+$`X \times_S S'` is. In particular, if $`G \times_S S'` acts on $`X \times_S S'` as a pseudo-torsor,
+so does {lean}`G` on {lean}`X`. -/
 theorem isIso_lift_smul_snd_descendModObj_iff :
     letI := descendModObj p G X h_smul
     IsIso (lift γ[G,X] (snd G X)) ↔
@@ -131,9 +140,10 @@ theorem isIso_lift_smul_snd_descendModObj_iff :
 
 end ModObj
 
-/-- **Descent of equivariant morphisms.** Let `G` act on `X` and `Y` over `S`. A morphism
-`φ : X ×_S S' ⟶ Y ×_S S'` which is equivariant for the base-changed actions of `G ×_S S'` and whose
-two pullbacks to `S' ×_S S'` agree descends to an equivariant morphism `X ⟶ Y`. -/
+/-- *Descent of equivariant morphisms.* Let {lean}`G` act on {lean}`X` and {lean}`Y` over {lean}`S`.
+A morphism $`\varphi : X \times_S S' \longrightarrow Y \times_S S'` which is equivariant for the
+base-changed actions of $`G \times_S S'` and whose two pullbacks to $`S' \times_S S'` agree descends
+to an equivariant morphism $`X \longrightarrow Y`. -/
 theorem isModHom_descendHom {X Y : Over S} [ModObj G X] [ModObj G Y]
     (φ : (Over.pullback p).obj X ⟶ (Over.pullback p).obj Y)
     (hφ : letI := (Over.pullback p).modObjObj G X

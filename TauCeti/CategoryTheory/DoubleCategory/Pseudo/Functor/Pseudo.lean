@@ -9,40 +9,61 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Oplax
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo double functors, strict pseudo double functors, and double isomorphisms
 
-A pseudo double functor `F : PseudoDoubleFunctor D E` between pseudo double categories is a
-prelax double functor whose unit and composition comparison cells `mapUnit` and `mapComp` are
-globular isomorphisms satisfying the lax naturality and coherence axioms. It canonically induces:
+A pseudo double functor $`F` (a {forward}`TauCeti.PseudoDoubleFunctor` from $`D` to $`E`) between
+pseudo double categories is a prelax double functor whose unit and composition comparison cells
+{forward (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit` and
+{forward (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp` are globular isomorphisms
+satisfying the lax naturality and coherence axioms. It canonically induces:
 
-* an underlying normal lax double functor `toLax : LaxDoubleFunctor D E`;
-* an underlying normal oplax double functor `toOplax : OplaxDoubleFunctor D E`;
-* a pseudofunctor `toPseudofunctor : LooseBicat D ⥤ᵖ LooseBicat E` on loose bicategories.
+* an underlying normal lax double functor
+  {forward (full := TauCeti.PseudoDoubleFunctor.toLax)}`toLax`, a {name}`TauCeti.LaxDoubleFunctor`
+  from $`D` to $`E`;
+* an underlying normal oplax double functor
+  {forward (full := TauCeti.PseudoDoubleFunctor.toOplax)}`toOplax`, an
+  {name}`TauCeti.OplaxDoubleFunctor` from $`D` to $`E`;
+* a pseudofunctor
+  {forward (full := TauCeti.PseudoDoubleFunctor.toPseudofunctor)}`toPseudofunctor`, a
+  {name}`CategoryTheory.Pseudofunctor` from {name}`TauCeti.LooseBicat` $`D` to
+  {name}`TauCeti.LooseBicat` $`E` (the loose bicategories).
 
-A `StrictPseudoDoubleFunctor` is a pseudo double functor whose unit and composition comparisons
-agree with `GlobularIso.eqToIso` for strict equalities on loose identities and compositions,
-inducing `toStrictPseudofunctor : StrictPseudofunctor (LooseBicat D) (LooseBicat E)`.
-`PseudoDoubleIso` packages strictly invertible strict pseudo double functors.
+A {forward (full := TauCeti.StrictPseudoDoubleFunctor)}`StrictPseudoDoubleFunctor` is a pseudo
+double functor whose unit and composition comparisons agree with
+{name (full := TauCeti.GlobularIso.eqToIso)}`GlobularIso.eqToIso` for strict equalities on loose
+identities and compositions, inducing
+{forward (full := TauCeti.StrictPseudoDoubleFunctor.toStrictPseudofunctor)}`toStrictPseudofunctor`,
+a {name}`CategoryTheory.StrictPseudofunctor` from {name}`TauCeti.LooseBicat` $`D` to
+{name}`TauCeti.LooseBicat` $`E`. {forward (full := TauCeti.PseudoDoubleIso)}`PseudoDoubleIso`
+packages strictly invertible strict pseudo double functors.
 
 ## Main declarations
 
-* `TauCeti.PseudoDoubleFunctor`: pseudo double functors, conversions to lax/oplax double functors
-  (`toLax`, `toOplax`, `ofLax`, `ofOplax`), induced pseudofunctors (`toPseudofunctor`), identity
-  and composition.
-* `TauCeti.StrictPseudoDoubleFunctor`: strict pseudo double functors, identity, composition, and
-  `toStrictPseudofunctor`.
-* `TauCeti.PseudoDoubleIso`: strict isomorphisms of pseudo double categories (`refl`, `symm`,
-  `trans`).
+* {forward}`TauCeti.PseudoDoubleFunctor`: pseudo double functors, conversions to lax/oplax double
+  functors ({forward (full := TauCeti.PseudoDoubleFunctor.toLax)}`toLax`,
+  {forward (full := TauCeti.PseudoDoubleFunctor.toOplax)}`toOplax`,
+  {forward (full := TauCeti.PseudoDoubleFunctor.ofLax)}`ofLax`,
+  {forward (full := TauCeti.PseudoDoubleFunctor.ofOplax)}`ofOplax`), induced pseudofunctors
+  ({forward (full := TauCeti.PseudoDoubleFunctor.toPseudofunctor)}`toPseudofunctor`), identity and
+  composition.
+* {forward}`TauCeti.StrictPseudoDoubleFunctor`: strict pseudo double functors, identity,
+  composition, and
+  {forward (full := TauCeti.StrictPseudoDoubleFunctor.toStrictPseudofunctor)}`toStrictPseudofunctor`.
+* {forward}`TauCeti.PseudoDoubleIso`: strict isomorphisms of pseudo double categories ({name}`refl`,
+  {name}`symm`, {forward (full := TauCeti.PseudoDoubleIso.trans)}`trans`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 6.1 and Remark 6.21.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §§1, 7.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §§1, 7.
 -/
 
 public section
@@ -57,9 +78,12 @@ open scoped PseudoDoubleCategoryStruct Bicategory
 /-! ### Pseudo double functors -/
 
 /-- A pseudo double functor between pseudo double categories: a prelax double functor equipped with
-natural globular comparison isomorphisms `mapUnit : looseId (obj a) ≅ mapLoose (looseId a)` and
-`mapComp : mapLoose m ⊙ mapLoose n ≅ mapLoose (m ⊙ n)` satisfying the associativity and unit
-coherence laws. -/
+natural globular comparison isomorphisms
+{forward (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit`
+$`: \operatorname{looseId}(\operatorname{obj}(a)) \cong \operatorname{mapLoose}(\operatorname{looseId}(a))`
+and {forward (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp`
+$`: \operatorname{mapLoose}(m) \odot \operatorname{mapLoose}(n) \cong \operatorname{mapLoose}(m \odot n)`
+satisfying the associativity and unit coherence laws. -/
 structure PseudoDoubleFunctor
     (D : Type u₁) [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
     (E : Type u₂) [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
@@ -69,18 +93,20 @@ structure PseudoDoubleFunctor
   /-- Comparison isomorphism for loose composition. -/
   mapComp : ∀ {a b c : D} (m : Loose a b) (n : Loose b c),
     GlobularIso (mapLoose m ⊙ mapLoose n) (mapLoose (m ⊙ n))
-  /-- Naturality of `mapUnit` against unit cells of tight arrows. -/
+  /-- Naturality of {name (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit` against unit cells
+  of tight arrows. -/
   mapUnit_naturality : ∀ {a c : D} (f : a ⟶ c),
     vcomp (unitCell (map f)) (mapUnit c).hom (Category.comp_id _) (Category.comp_id _) =
       vcomp (mapUnit a).hom (mapCell (unitCell f)) (Category.id_comp _) (Category.id_comp _)
-  /-- Naturality of `mapComp` against arbitrary cells. -/
+  /-- Naturality of {name (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp` against arbitrary
+  cells. -/
   mapComp_naturality : ∀ {a b c a' b' c' : D} {m : Loose a b} {m' : Loose b c}
     {n : Loose a' b'} {n' : Loose b' c'} {f : a ⟶ a'} {g : b ⟶ b'} {h : c ⟶ c'}
     (α : Cell m n f g) (β : Cell m' n' g h),
     vcomp (hcomp (mapCell α) (mapCell β)) (mapComp n n').hom
         (Category.comp_id _) (Category.comp_id _) =
       vcomp (mapComp m m').hom (mapCell (hcomp α β)) (Category.id_comp _) (Category.id_comp _)
-  /-- Associativity coherence for `mapComp`. -/
+  /-- Associativity coherence for {name (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp`. -/
   mapComp_assoc : ∀ {a b c d : D} (m : Loose a b) (n : Loose b c) (p : Loose c d),
     Globular.comp (Globular.whiskerRight (mapComp m n).hom (mapLoose p))
         (Globular.comp (mapComp (m ⊙ n) p).hom
@@ -88,13 +114,15 @@ structure PseudoDoubleFunctor
       Globular.comp (associator (mapLoose m) (mapLoose n) (mapLoose p))
         (Globular.comp (Globular.whiskerLeft (mapLoose m) (mapComp n p).hom)
           (mapComp m (n ⊙ p)).hom)
-  /-- Left unit coherence for `mapUnit` and `mapComp`. -/
+  /-- Left unit coherence for {name (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit` and
+  {name (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp`. -/
   mapUnit_left : ∀ {a b : D} (m : Loose a b),
     Globular.comp (Globular.whiskerRight (mapUnit a).hom (mapLoose m))
         (Globular.comp (mapComp (looseId a) m).hom
           (toPrelaxDoubleFunctor.mapGlobular (leftUnitor m))) =
       leftUnitor (mapLoose m)
-  /-- Right unit coherence for `mapUnit` and `mapComp`. -/
+  /-- Right unit coherence for {name (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit` and
+  {name (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp`. -/
   mapUnit_right : ∀ {a b : D} (m : Loose a b),
     Globular.comp (Globular.whiskerLeft (mapLoose m) (mapUnit b).hom)
         (Globular.comp (mapComp m (looseId b)).hom
@@ -140,7 +168,7 @@ theorem toLax_mapComp (F : PseudoDoubleFunctor D E) {a b c : D} (m : Loose a b) 
 instance isNormal_toLax (F : PseudoDoubleFunctor D E) : F.toLax.IsNormal where
   isIsoCell_mapUnit a := inferInstanceAs (IsIsoCell (F.mapUnit a).hom)
 
-/-- The unit-comparison globular isomorphism of `F.toLax` is `F.mapUnit`. -/
+/-- The unit-comparison globular isomorphism of {lean}`F.toLax` is {lean}`F.mapUnit`. -/
 @[simp]
 theorem toLax_mapUnitIso (F : PseudoDoubleFunctor D E) (a : D) :
     F.toLax.mapUnitIso a = F.mapUnit a :=
@@ -274,7 +302,7 @@ theorem toOplax_mapUnit (F : PseudoDoubleFunctor D E) (a : D) :
 theorem toOplax_mapComp (F : PseudoDoubleFunctor D E) {a b c : D} (m : Loose a b) (n : Loose b c) :
     F.toOplax.mapComp m n = (F.mapComp m n).inv := (rfl)
 
-/-- Left-composing the lax and oplax unit comparison transformations gives `𝟙`. -/
+/-- Left-composing the lax and oplax unit comparison transformations gives $`𝟙`. -/
 @[simp, reassoc]
 theorem toLax_mapUnitNatTrans_comp_toOplax (F : PseudoDoubleFunctor D E) :
     F.toLax.mapUnitNatTrans ≫ F.toOplax.mapUnitNatTrans =
@@ -287,7 +315,7 @@ theorem toLax_mapUnitNatTrans_comp_toOplax (F : PseudoDoubleFunctor D E) :
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ rfl rfl (Iso.hom_inv_id _)
     (Iso.hom_inv_id _)).trans (heq_of_eq (F.mapUnit a).hom_inv_id)
 
-/-- Left-composing the oplax and lax unit comparison transformations gives `𝟙`. -/
+/-- Left-composing the oplax and lax unit comparison transformations gives $`𝟙`. -/
 @[simp, reassoc]
 theorem toOplax_mapUnitNatTrans_comp_toLax (F : PseudoDoubleFunctor D E) :
     F.toOplax.mapUnitNatTrans ≫ F.toLax.mapUnitNatTrans =
@@ -300,7 +328,7 @@ theorem toOplax_mapUnitNatTrans_comp_toLax (F : PseudoDoubleFunctor D E) :
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ rfl rfl (Iso.inv_hom_id _)
     (Iso.inv_hom_id _)).trans (heq_of_eq (F.mapUnit a).inv_hom_id)
 
-/-- Left-composing the lax and oplax composition comparison transformations gives `𝟙`. -/
+/-- Left-composing the lax and oplax composition comparison transformations gives $`𝟙`. -/
 @[simp, reassoc]
 theorem toLax_mapCompNatTrans_comp_toOplax (F : PseudoDoubleFunctor D E) :
     F.toLax.mapCompNatTrans ≫ F.toOplax.mapCompNatTrans =
@@ -313,7 +341,7 @@ theorem toLax_mapCompNatTrans_comp_toOplax (F : PseudoDoubleFunctor D E) :
   exact (PseudoDoubleCategory.vcomp_heq_vcomp _ _ rfl rfl (Iso.hom_inv_id _)
     (Iso.hom_inv_id _)).trans (heq_of_eq (F.mapComp X.fstLoose X.sndLoose).hom_inv_id)
 
-/-- Left-composing the oplax and lax composition comparison transformations gives `𝟙`. -/
+/-- Left-composing the oplax and lax composition comparison transformations gives $`𝟙`. -/
 @[simp, reassoc]
 theorem toOplax_mapCompNatTrans_comp_toLax (F : PseudoDoubleFunctor D E) :
     F.toOplax.mapCompNatTrans ≫ F.toLax.mapCompNatTrans =
@@ -327,8 +355,8 @@ theorem toOplax_mapCompNatTrans_comp_toLax (F : PseudoDoubleFunctor D E) :
     (Iso.inv_hom_id _)).trans (heq_of_eq (F.mapComp X.fstLoose X.sndLoose).inv_hom_id)
 
 /-- The unit comparison of a pseudo double functor as a natural isomorphism
-`F.toFunctor ⋙ unit E ≅ unit D ⋙ F.mapLooseArrow`, with forward morphism
-`F.toLax.mapUnitNatTrans` and inverse `F.toOplax.mapUnitNatTrans`. -/
+{lean}`F.toFunctor ⋙ unit E ≅ unit D ⋙ F.mapLooseArrow`, with forward morphism
+{lean}`F.toLax.mapUnitNatTrans` and inverse {lean}`F.toOplax.mapUnitNatTrans`. -/
 def mapUnitNatIso (F : PseudoDoubleFunctor D E) :
     F.toFunctor ⋙ PseudoDoubleCategory.unit E ≅
       PseudoDoubleCategory.unit D ⋙ F.mapLooseArrow where
@@ -346,8 +374,8 @@ theorem mapUnitNatIso_inv (F : PseudoDoubleFunctor D E) :
     F.mapUnitNatIso.inv = F.toOplax.mapUnitNatTrans := (rfl)
 
 /-- The composition comparison of a pseudo double functor as a natural isomorphism
-`F.mapComposablePair ⋙ hcompFunctor E ≅ hcompFunctor D ⋙ F.mapLooseArrow`, with forward
-morphism `F.toLax.mapCompNatTrans` and inverse `F.toOplax.mapCompNatTrans`. -/
+{lean}`F.mapComposablePair ⋙ hcompFunctor E ≅ hcompFunctor D ⋙ F.mapLooseArrow`, with forward
+morphism {lean}`F.toLax.mapCompNatTrans` and inverse {lean}`F.toOplax.mapCompNatTrans`. -/
 def mapCompNatIso (F : PseudoDoubleFunctor D E) :
     F.mapComposablePair ⋙ PseudoDoubleCategory.hcompFunctor E ≅
       PseudoDoubleCategory.hcompFunctor D ⋙ F.mapLooseArrow where
@@ -379,7 +407,7 @@ theorem toPseudofunctor_toOplax (F : PseudoDoubleFunctor D E) :
 instance isNormal_toOplax (F : PseudoDoubleFunctor D E) : F.toOplax.IsNormal where
   isIsoCell_mapUnit a := by simpa [toOplax] using (F.mapUnit a).symm.isIsoCell
 
-/-- The unit-comparison globular isomorphism of `F.toOplax` is `(F.mapUnit a).symm`. -/
+/-- The unit-comparison globular isomorphism of {lean}`F.toOplax` is {lean}`(F.mapUnit a).symm`. -/
 @[simp]
 theorem toOplax_mapUnitIso (F : PseudoDoubleFunctor D E) (a : D) :
     F.toOplax.mapUnitIso a = (F.mapUnit a).symm :=
@@ -627,15 +655,16 @@ theorem id_toOplax : (id D).toOplax = OplaxDoubleFunctor.id D :=
     (fun m n ↦ heq_of_eq (by
       rw [toOplax_mapComp, id_mapComp, CellIso.refl_inv, OplaxDoubleFunctor.id_mapComp]))
 
-/-- The unit comparison natural isomorphism of `PseudoDoubleFunctor.id D` is `Iso.refl`. -/
+/-- The unit comparison natural isomorphism of {lean}`PseudoDoubleFunctor.id D` is {name}`Iso.refl`.
+-/
 @[simp]
 theorem id_mapUnitNatIso :
     (id D).mapUnitNatIso = Iso.refl (PseudoDoubleCategory.unit D) :=
   Iso.ext <| eq_of_heq ((congr_arg_heq LaxDoubleFunctor.mapUnitNatTrans (id_toLax (D := D))).trans
     (heq_of_eq (LaxDoubleFunctor.id_mapUnitNatTrans (D := D))))
 
-/-- The composition comparison natural isomorphism of `PseudoDoubleFunctor.id D` is
-`Iso.refl`. -/
+/-- The composition comparison natural isomorphism of {lean}`PseudoDoubleFunctor.id D` is
+{name}`Iso.refl`. -/
 @[simp]
 theorem id_mapCompNatIso :
     (id D).mapCompNatIso = Iso.refl (PseudoDoubleCategory.hcompFunctor D) :=
@@ -780,8 +809,10 @@ end PseudoDoubleFunctor
 /-! ### Strict pseudo double functors -/
 
 /-- A strict pseudo double functor between pseudo double categories: a pseudo double functor
-preserving loose identities and loose composition strictly, with `mapUnit` and `mapComp` equal to
-`GlobularIso.eqToIso`. -/
+preserving loose identities and loose composition strictly, with
+{name (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit` and
+{name (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp` equal to {name}`GlobularIso.eqToIso`.
+-/
 structure StrictPseudoDoubleFunctor
     (D : Type u₁) [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
     (E : Type u₂) [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
@@ -791,9 +822,11 @@ structure StrictPseudoDoubleFunctor
   /-- Strict preservation of loose composition. -/
   mapLoose_comp : ∀ {a b c : D} (m : Loose a b) (n : Loose b c),
     mapLoose (m ⊙ n) = mapLoose m ⊙ mapLoose n
-  /-- `mapUnit` is induced by `mapLoose_id`. -/
+  /-- {name (full := TauCeti.PseudoDoubleFunctor.mapUnit)}`mapUnit` is induced by
+  {name (full := TauCeti.StrictPseudoDoubleFunctor.mapLoose_id)}`mapLoose_id`. -/
   mapUnit_eq_eqToIso : ∀ a : D, mapUnit a = GlobularIso.eqToIso (mapLoose_id a).symm
-  /-- `mapComp` is induced by `mapLoose_comp`. -/
+  /-- {name (full := TauCeti.PseudoDoubleFunctor.mapComp)}`mapComp` is induced by
+  {name (full := TauCeti.StrictPseudoDoubleFunctor.mapLoose_comp)}`mapLoose_comp`. -/
   mapComp_eq_eqToIso : ∀ {a b c : D} (m : Loose a b) (n : Loose b c),
     mapComp m n = GlobularIso.eqToIso (mapLoose_comp m n).symm
 

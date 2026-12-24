@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Basic
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 
+set_option doc.verso true
+
 /-!
 # Representations in an expanded double category
 
@@ -19,8 +21,8 @@ provides the vertical construction, giving chosen representations in both direct
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Definition 3.12.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Definition 3.12.
 -/
 
 public section
@@ -204,8 +206,8 @@ theorem expandHorizontalRepresentation_mulIso {a b c : O} (f : Edge H a b) (g : 
       (q := @Quiver.Hom.toPath O H.toQuiver a c (edgeComp H f g)) (by simp [edgeComp]) :=
   (rfl)
 
-/-- The forward nullary comparison `[] ≅ [𝟙]` of `D.expand` is the vertical identity cell
-of `𝟙` after evaluation transport. -/
+/-- The forward nullary comparison $`[] \cong [𝟙]` of {lean}`D.expand` is the vertical identity cell
+of $`𝟙` after evaluation transport. -/
 theorem expandHorizontalRepresentation_unitIso_hom_cell (a : O) :
     (D.expandHorizontalRepresentation.unitIso a).hom.cell =
       Cell.cast (D := D.toDoubleCategoryStruct)
@@ -214,8 +216,8 @@ theorem expandHorizontalRepresentation_unitIso_hom_cell (a : O) :
   -- Evaluation of the empty path is definitionally the original identity arrow.
   rfl
 
-/-- The inverse nullary comparison `[𝟙] ≅ []` of `D.expand` is the vertical identity cell
-of `𝟙` after evaluation transport. -/
+/-- The inverse nullary comparison $`[𝟙] \cong []` of {lean}`D.expand` is the vertical identity cell
+of $`𝟙` after evaluation transport. -/
 theorem expandHorizontalRepresentation_unitIso_inv_cell (a : O) :
     (D.expandHorizontalRepresentation.unitIso a).inv.cell =
       Cell.cast (D := D.toDoubleCategoryStruct)
@@ -225,8 +227,8 @@ theorem expandHorizontalRepresentation_unitIso_inv_cell (a : O) :
   -- The empty path evaluates definitionally to the identity; cast proofs are proof-irrelevant.
   rfl
 
-/-- The forward binary comparison `[f, g] ≅ [f ≫ g]` of `D.expand` is the vertical identity
-cell of `f ≫ g` after evaluation transport. -/
+/-- The forward binary comparison $`[f, g] \cong [f \gg g]` of {lean}`D.expand` is the vertical
+identity cell of $`f \gg g` after evaluation transport. -/
 theorem expandHorizontalRepresentation_mulIso_hom_cell {a b c : O}
     (f : Edge H a b) (g : Edge H b c) :
     (D.expandHorizontalRepresentation.mulIso f g).hom.cell =
@@ -243,8 +245,8 @@ theorem expandHorizontalRepresentation_mulIso_hom_cell {a b c : O}
   -- Path-category composition is concatenation; the transport proofs are proof-irrelevant.
   rfl
 
-/-- The inverse binary comparison `[f ≫ g] ≅ [f, g]` of `D.expand` is the vertical identity
-cell of `f ≫ g` after evaluation transport. -/
+/-- The inverse binary comparison $`[f \gg g] \cong [f, g]` of {lean}`D.expand` is the vertical
+identity cell of $`f \gg g` after evaluation transport. -/
 theorem expandHorizontalRepresentation_mulIso_inv_cell {a b c : O}
     (f : Edge H a b) (g : Edge H b c) :
     (D.expandHorizontalRepresentation.mulIso f g).inv.cell =

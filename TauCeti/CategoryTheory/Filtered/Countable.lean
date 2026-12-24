@@ -9,26 +9,33 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import TauCeti.CategoryTheory.Presentable.Directed
 
 import TauCeti.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential presentations of countable cofiltered categories
 
 Every countable cofiltered category admits an initial functor from the opposite of the natural
-numbers. By `Functor.Initial.limitIso`, its inverse limits can be computed over towers. This
-is the countable step of the cardinal induction for limits of diamonds in Scholze's *Étale
-cohomology of diamonds*, Lemma 11.22. Countability can be tested on the total arrow type by
-`TauCeti.countable_arrow_iff`. The chosen `TauCeti.Cofiltered.countableSequence` is the identity
-on `ℕᵒᵖ`. Dually, every countable filtered category admits a final sequence, so colimits
-indexed by it exist once sequential colimits do (`CategoryTheory.hasColimitsOfShape_of_nat`).
+numbers. By {name (full := CategoryTheory.Functor.Initial.limitIso)}`Functor.Initial.limitIso`, its
+inverse limits can be computed over towers. This is the countable step of the cardinal induction for
+limits of diamonds in Scholze's *Étale cohomology of diamonds*, Lemma 11.22. Countability can be
+tested on the total arrow type by {name}`TauCeti.countable_arrow_iff`. The chosen
+{forward}`TauCeti.Cofiltered.countableSequence` is the identity on $`\mathbb{N}^{\mathrm{op}}`.
+Dually, every countable filtered category admits a final sequence, so colimits indexed by it exist
+once sequential colimits do ({forward}`CategoryTheory.hasColimitsOfShape_of_nat`).
 
 We use Deligne's directed presentation of a filtered category (SGA 4, Exposé I, 8.1.6), as
-formalized in `Mathlib.CategoryTheory.Presentable.Directed`. For a countable category the finite
-diagrams with a unique terminal object form a countable poset, even in the presence of parallel
-arrows. To make this poset directed, we first add a natural-number coordinate to the ambient
-category, giving each object a strict successor. This specializes the product-and-projection
-argument of `IsCardinalFiltered.exists_cardinal_directed` to a natural-number coordinate.
-Mathlib's `Limits.IsFiltered.sequentialFunctor` gives a final sequence in the resulting directed
-poset, and the projection back to the original category preserves finality.
+formalized in {module}`Mathlib.CategoryTheory.Presentable.Directed`. For a countable category the
+finite diagrams with a unique terminal object form a countable poset, even in the presence of
+parallel arrows. To make this poset directed, we first add a natural-number coordinate to the
+ambient category, giving each object a strict successor. This specializes the product-and-projection
+argument of
+{name (full := CategoryTheory.IsCardinalFiltered.exists_cardinal_directed)}`IsCardinalFiltered.exists_cardinal_directed`
+to a natural-number coordinate. Mathlib's
+{name (full := CategoryTheory.Limits.IsFiltered.sequentialFunctor)}`Limits.IsFiltered.sequentialFunctor`
+gives a final sequence in the resulting directed poset, and the projection back to the original
+category preserves finality.
 -/
 
 public section
@@ -59,8 +66,9 @@ theorem IsFiltered.exists_final_nat (J : Type*) [Category* J] [CountableCategory
   exact ⟨Limits.IsFiltered.sequentialFunctor P ⋙ functor L _ ⋙ CategoryTheory.Prod.fst K ℕ ⋙
     e.functor, inferInstance⟩
 
-/-- If colimits indexed by `ℕ` exist, so do colimits indexed by a countable filtered category `J`,
-such as `ℤᵒᵖ`, along a final functor `ℕ ⥤ J` (`TauCeti.IsFiltered.exists_final_nat`). -/
+/-- If colimits indexed by $`\mathbb{N}` exist, so do colimits indexed by a countable filtered
+category {lean}`J`, such as $`\mathbb{Z}^{\mathrm{op}}`, along a final functor {lean}`ℕ ⥤ J`
+({name}`TauCeti.IsFiltered.exists_final_nat`). -/
 theorem _root_.CategoryTheory.hasColimitsOfShape_of_nat (C : Type*) [Category* C]
     [Limits.HasColimitsOfShape ℕ C] (J : Type*) [Category* J] [CountableCategory J]
     [IsFiltered J] : Limits.HasColimitsOfShape J C :=
@@ -76,7 +84,8 @@ theorem IsCofiltered.exists_initial_nat_op (J : Type*) [Category* J] [CountableC
 
 namespace Cofiltered
 
-/-- A chosen initial tower in a countable cofiltered category. On `ℕᵒᵖ` it is the identity. -/
+/-- A chosen initial tower in a countable cofiltered category. On $`\mathbb{N}^{\mathrm{op}}` it is
+the identity. -/
 noncomputable def countableSequence (J : Type*) [Category* J] [CountableCategory J]
     [IsCofiltered J] : ℕᵒᵖ ⥤ J := by
   classical

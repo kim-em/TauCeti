@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Gluing
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Negative
 
+set_option doc.verso true
+
 /-!
 # Mixed right whiskering into the negative hom-category
 
@@ -19,15 +21,15 @@ This gives the right-whiskering component of horizontal composition from the
 two mixed hom-categories to the negative endomorphism category.
 
 The comparisons hold for every mixed path and cell, including the generating
-paths `f` and `g`. Object and cell formulas display the boundary transports;
+paths $`f` and $`g`. Object and cell formulas display the boundary transports;
 the action comparison is equality of full functors.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse cell reversal, the finite-order adjoint duality, and the positive
 endpoint-gluing action; no second gluing construction is needed.

@@ -9,24 +9,29 @@ public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Oplax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.Span.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double functoriality of spans
 
-A functor between categories with pullbacks acts on spans and framed cells by applying it
-to every object and arrow. This gives a normal oplax double functor `SpanDbl.mapOplax`.
-Its composition comparison is the canonical map from the image of a pullback to the
-pullback of the images. All these comparisons are invertible exactly when the functor
-preserves pullbacks; in that case `SpanDbl.mapPseudo` is a pseudo double functor.
+A functor between categories with pullbacks acts on spans and framed cells by applying it to every
+object and arrow. This gives a normal oplax double functor
+{forward (full := TauCeti.SpanDbl.mapOplax)}`SpanDbl.mapOplax`. Its composition comparison is the
+canonical map from the image of a pullback to the pullback of the images. All these comparisons are
+invertible exactly when the functor preserves pullbacks; in that case
+{forward (full := TauCeti.SpanDbl.mapPseudo)}`SpanDbl.mapPseudo` is a pseudo double functor.
 
 Natural transformations give tight transformations, packaged as the hom-category functor
-`SpanDbl.mapFunctor`. The construction reuses `CategoryTheory.Span.SpanBicat.mapOplax`
-and `CategoryTheory.Span.FramedHom.ofNatTrans`, including their coherence laws.
+{forward (full := TauCeti.SpanDbl.mapFunctor)}`SpanDbl.mapFunctor`. The construction reuses
+{name}`CategoryTheory.Span.SpanBicat.mapOplax` and {name}`CategoryTheory.Span.FramedHom.ofNatTrans`,
+including their coherence laws.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738,
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738,
   [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Examples 6.4 and 6.20.
 -/
 

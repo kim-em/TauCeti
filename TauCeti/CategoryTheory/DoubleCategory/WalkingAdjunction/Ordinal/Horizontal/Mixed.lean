@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.BotAction
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.BotLeft
 
+set_option doc.verso true
+
 /-!
 # Horizontal composition into the bottom-preserving hom-category
 
@@ -22,10 +24,10 @@ existing ordinal-sum functor; no new finite-order maps are constructed.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal sum in Mathlib through its bottom-preserving restriction,
 and Mathlib's uncurrying of bicategorical composition.

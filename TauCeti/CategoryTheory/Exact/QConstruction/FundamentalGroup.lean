@@ -8,56 +8,63 @@ module
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Category.PiZero
 public import TauCeti.CategoryTheory.Exact.QConstruction.KGroup
 public import TauCeti.CategoryTheory.GrothendieckGroup.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loop classes in the fundamental group of the Q-construction
 
-For an exact category `E`, the classifying space `BQ(E)` is path-connected: every object `X` of
-`Q(E)` receives the Q-morphism of the inflation `0 ↣ X`, so `Q(E)` is a connected category
-(`TauCeti.ExactStructure.QConstruction.isConnected`).
+For an exact category $`E`, the classifying space $`BQ(E)` is path-connected: every object $`X` of
+$`Q(E)` receives the Q-morphism of the inflation $`0 \rightarrowtail X`, so $`Q(E)` is a connected
+category ({name}`TauCeti.ExactStructure.QConstruction.isConnected`).
 
-Each object `X` has two Q-morphisms out of the zero object: the inflation `0 ↣ X`, the zero
-admissible subobject of `X`, and the reversed deflation `X ↠ 0`, the whole admissible subobject.
-The *loop of `X`* follows the edge of the first and returns along the edge of the second. It is a
-point of the K-theory space `K(E) = Ω BQ(E)`, and its class in `K₀(E) = π₁(BQ(E), 0)` is the
-*loop class* of `X`.
+Each object $`X` has two Q-morphisms out of the zero object: the inflation $`0 \rightarrowtail X`,
+the zero admissible subobject of $`X`, and the reversed deflation $`X \twoheadrightarrow 0`, the
+whole admissible subobject. The _loop of $`X`_ follows the edge of the first and returns along the
+edge of the second. It is a point of the K-theory space $`K(E) = \Omega BQ(E)`, and its class in
+$`K_0(E) = \pi_1(BQ(E), 0)` is the _loop class_ of $`X`.
 
-For a conflation `X₁ ↣ X₂ ↠ X₃` the loop class of `X₂` is the product of the loop classes of `X₁`
-and of `X₃`. Three relations in `Q(E)` give this: the inflation `0 ↣ X₂` factors through `X₁`, the
-reversed deflation `X₂ ↠ 0` factors through `X₃`, and the two Q-morphisms
-`0 ⟶ X₁ ⟶ X₂` and `0 ⟶ X₃ ⟶ X₂` agree, both being the span `0 ↞ X₁ ↣ X₂`. Applied to the two
-split conflations with middle term `X ⊞ Y`, the relation shows that any two loop classes commute.
+For a conflation $`X_1 \rightarrowtail X_2 \twoheadrightarrow X_3` the loop class of $`X_2` is the
+product of the loop classes of $`X_1` and of $`X_3`. Three relations in $`Q(E)` give this: the
+inflation $`0 \rightarrowtail X_2` factors through $`X_1`, the reversed deflation
+$`X_2 \twoheadrightarrow 0` factors through $`X_3`, and the two Q-morphisms
+$`0 \longrightarrow X_1 \longrightarrow X_2` and $`0 \longrightarrow X_3 \longrightarrow X_2` agree,
+both being the span $`0 \twoheadleftarrow X_1 \rightarrowtail X_2`. Applied to the two split
+conflations with middle term $`X \boxplus Y`, the relation shows that any two loop classes commute.
 The loop classes are therefore additive on conflations with values in a commutative subgroup of
-`K₀(E)`, and the universal property of the exact Grothendieck group gives a homomorphism
-`ExactK0 E → K₀(E)` sending the class of `X` to the loop class of `X`. Quillen's theorem
-identifying `π₁(BQ(E), 0)` with `ExactK0 E` states that this homomorphism is an isomorphism; this
-file constructs the homomorphism and identifies its image.
+$`K_0(E)`, and the universal property of the exact Grothendieck group gives a homomorphism
+$`\operatorname{ExactK0}(E) \to K_0(E)` sending the class of $`X` to the loop class of $`X`.
+Quillen's theorem identifying $`\pi_1(BQ(E), 0)` with $`\operatorname{ExactK0}(E)` states that this
+homomorphism is an isomorphism; this file constructs the homomorphism and identifies its image.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.objLoop`: the loop of an object, a point of the K-theory space.
-* `TauCeti.ExactStructure.loopClass`: its class in `K₀(E)`.
-* `TauCeti.ExactStructure.exactK0ToKGroup`: the homomorphism `ExactK0 E → K₀(E)`.
+* {forward}`TauCeti.ExactStructure.objLoop`: the loop of an object, a point of the K-theory space.
+* {forward}`TauCeti.ExactStructure.loopClass`: its class in $`K_0(E)`.
+* {forward}`TauCeti.ExactStructure.exactK0ToKGroup`: the homomorphism
+  $`\operatorname{ExactK0}(E) \to K_0(E)`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.pi1MulEquivFundamentalGroup_loopClass_eq_map_comp_inv`: in the
-  fundamental groupoid, the loop class of `X` is the arrow of `0 ↣ X` followed by the inverse of
-  the arrow of `X ↠ 0`.
-* `TauCeti.ExactStructure.loopClass_of_isZero`: a zero object has trivial loop class.
-* `TauCeti.ExactStructure.loopClass_conflation`: loop classes are multiplicative on conflations.
-* `TauCeti.ExactStructure.commute_loopClass`: any two loop classes commute.
-* `TauCeti.ExactStructure.exactK0ToKGroup_ofAdd_of`: the homomorphism `ExactK0 E → K₀(E)` sends the
-  class of an object to its loop class, and `TauCeti.ExactStructure.exactK0ToKGroup_unique` says it
-  is the only such homomorphism.
-* `TauCeti.ExactStructure.range_exactK0ToKGroup`: its image is the subgroup generated by the loop
-  classes.
+* {forward}`TauCeti.ExactStructure.pi1MulEquivFundamentalGroup_loopClass_eq_map_comp_inv`: in the
+  fundamental groupoid, the loop class of $`X` is the arrow of $`0 \rightarrowtail X` followed by
+  the inverse of the arrow of $`X \twoheadrightarrow 0`.
+* {forward}`TauCeti.ExactStructure.loopClass_of_isZero`: a zero object has trivial loop class.
+* {forward}`TauCeti.ExactStructure.loopClass_conflation`: loop classes are multiplicative on
+  conflations.
+* {forward}`TauCeti.ExactStructure.commute_loopClass`: any two loop classes commute.
+* {forward}`TauCeti.ExactStructure.exactK0ToKGroup_ofAdd_of`: the homomorphism
+  $`\operatorname{ExactK0}(E) \to K_0(E)` sends the class of an object to its loop class, and
+  {forward}`TauCeti.ExactStructure.exactK0ToKGroup_unique` says it is the only such homomorphism.
+* {forward}`TauCeti.ExactStructure.range_exactK0ToKGroup`: its image is the subgroup generated by
+  the loop classes.
 
 ## References
 
-* Daniel Quillen, *Higher algebraic K-theory: I*, in *Algebraic K-theory I*, Lecture Notes in
-  Mathematics **341** (1973), 85--147, §2, pp. 99--104.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter IV,
+* Daniel Quillen, _Higher algebraic K-theory: I_, in _Algebraic K-theory I_, Lecture Notes in
+  Mathematics *341* (1973), 85--147, §2, pp. 99--104.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter IV,
   Proposition 6.2 and its proof, p. IV.54.
 -/
 
@@ -78,40 +85,42 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBin
 
 /-! ### The loop of an object -/
 
-/-- **The loop of an object** `X`: the point of the K-theory space `K(E) = Ω BQ(E)` that follows
-the edge of the inflation `0 ↣ X` and returns along the edge of the reversed deflation `X ↠ 0`. -/
+/-- *The loop of an object* {lean}`X`: the point of the K-theory space $`K(E) = \Omega BQ(E)` that
+follows the edge of the inflation $`0 \rightarrowtail X` and returns along the edge of the reversed
+deflation $`X \twoheadrightarrow 0`. -/
 noncomputable def objLoop (X : C) : E.KTheorySpace :=
   (edge (QConstruction.ofInflation (0 : (0 : C) ⟶ X) (E.isInflation_zero X))).trans
     (edge (QConstruction.ofDeflation (0 : X ⟶ (0 : C)) (E.isDeflation_zero X))).symm
 
-/-- The loop of `X` is the edge of the inflation `0 ↣ X` followed by the reverse of the edge of the
-reversed deflation `X ↠ 0`. -/
+/-- The loop of {lean}`X` is the edge of the inflation $`0 \rightarrowtail X` followed by the
+reverse of the edge of the reversed deflation $`X \twoheadrightarrow 0`. -/
 theorem objLoop_def (X : C) :
     E.objLoop X =
       (edge (QConstruction.ofInflation (0 : (0 : C) ⟶ X) (E.isInflation_zero X))).trans
         (edge (QConstruction.ofDeflation (0 : X ⟶ (0 : C)) (E.isDeflation_zero X))).symm :=
   (rfl)
 
-/-- **The loop class of an object** `X`: the class in `K₀(E) = π₁(BQ(E), 0)` of the loop of `X`. -/
+/-- *The loop class of an object* {lean}`X`: the class in $`K_0(E) = \pi_1(BQ(E), 0)` of the loop of
+{lean}`X`. -/
 noncomputable def loopClass (X : C) : E.KGroup 0 :=
   E.zerothHomotopyKTheorySpaceEquiv ⟦E.objLoop X⟧
 
-/-- The loop class of `X` is the image of the path component of the loop of `X` under the
-identification of the path components of `K(E)` with `K₀(E)`. -/
+/-- The loop class of {lean}`X` is the image of the path component of the loop of {lean}`X` under
+the identification of the path components of $`K(E)` with $`K_0(E)`. -/
 theorem loopClass_def (X : C) :
     E.loopClass X = E.zerothHomotopyKTheorySpaceEquiv ⟦E.objLoop X⟧ :=
   (rfl)
 
-/-- Read in the fundamental group of `BQ(E)`, the loop class of `X` is the class of the loop of
-`X`. -/
+/-- Read in the fundamental group of $`BQ(E)`, the loop class of {lean}`X` is the class of the loop
+of {lean}`X`. -/
 theorem pi1MulEquivFundamentalGroup_loopClass (X : C) :
     HomotopyGroup.pi1MulEquivFundamentalGroup (E.loopClass X) =
       FundamentalGroup.fromPath (.mk (E.objLoop X)) := by
   rw [loopClass_def, zerothHomotopyKTheorySpaceEquiv_mk, MulEquiv.apply_symm_apply]
 
-/-- Read in the fundamental group of `BQ(E)`, the loop class of `X` is the arrow of the inflation
-`0 ↣ X` in the fundamental groupoid followed by the inverse of the arrow of the reversed deflation
-`X ↠ 0`. -/
+/-- Read in the fundamental group of $`BQ(E)`, the loop class of {lean}`X` is the arrow of the
+inflation $`0 \rightarrowtail X` in the fundamental groupoid followed by the inverse of the arrow of
+the reversed deflation $`X \twoheadrightarrow 0`. -/
 theorem pi1MulEquivFundamentalGroup_loopClass_eq_map_comp_inv (X : C) :
     HomotopyGroup.pi1MulEquivFundamentalGroup (E.loopClass X) =
       End.of ((toFundamentalGroupoid E.QConstruction).map
@@ -124,8 +133,9 @@ theorem pi1MulEquivFundamentalGroup_loopClass_eq_map_comp_inv (X : C) :
   -- definition (a `Quotient.lift` of `Path.symm`), with no rewriting lemma.
   rfl
 
-/-- The loop of `X` in the fundamental groupoid of `BQ(E)`: the arrow of the inflation `0 ↣ X`
-followed by the inverse of the arrow of the reversed deflation `X ↠ 0`. -/
+/-- The loop of {lean}`X` in the fundamental groupoid of $`BQ(E)`: the arrow of the inflation
+$`0 \rightarrowtail X` followed by the inverse of the arrow of the reversed deflation
+$`X \twoheadrightarrow 0`. -/
 private noncomputable def groupoidLoop (X : C) :
     End ((toFundamentalGroupoid E.QConstruction).obj (QConstruction.mk E 0)) :=
   .of ((toFundamentalGroupoid E.QConstruction).map
@@ -133,13 +143,13 @@ private noncomputable def groupoidLoop (X : C) :
     Groupoid.inv ((toFundamentalGroupoid E.QConstruction).map
       (QConstruction.ofDeflation (0 : X ⟶ (0 : C)) (E.isDeflation_zero X))))
 
-/-- The loop class of `X`, read in the fundamental group, is the loop of `X` in the fundamental
-groupoid. -/
+/-- The loop class of {lean}`X`, read in the fundamental group, is the loop of {lean}`X` in the
+fundamental groupoid. -/
 private theorem pi1MulEquivFundamentalGroup_loopClass_eq_groupoidLoop (X : C) :
     HomotopyGroup.pi1MulEquivFundamentalGroup (E.loopClass X) = E.groupoidLoop X :=
   E.pi1MulEquivFundamentalGroup_loopClass_eq_map_comp_inv X
 
-/-- **A zero object has trivial loop class**: its two Q-morphisms out of `0` coincide. -/
+/-- *A zero object has trivial loop class*: its two Q-morphisms out of $`0` coincide. -/
 theorem loopClass_of_isZero {X : C} (hX : IsZero X) : E.loopClass X = 1 := by
   apply HomotopyGroup.pi1MulEquivFundamentalGroup.injective
   rw [pi1MulEquivFundamentalGroup_loopClass_eq_groupoidLoop, map_one]
@@ -157,8 +167,8 @@ theorem loopClass_zero : E.loopClass (0 : C) = 1 :=
 
 /-! ### Additivity on conflations -/
 
-/-- For a conflation `X₁ ↣ X₂ ↠ X₃`, the loop of `X₂` in the fundamental groupoid is the loop of
-`X₁` followed by the loop of `X₃`. -/
+/-- For a conflation $`X_1 \rightarrowtail X_2 \twoheadrightarrow X_3`, the loop of $`X_2` in the
+fundamental groupoid is the loop of $`X_1` followed by the loop of $`X_3`. -/
 private theorem groupoidLoop_conflation {S : ShortComplex C} (hS : E.Conflation S) :
     E.groupoidLoop S.X₂ = E.groupoidLoop S.X₃ * E.groupoidLoop S.X₁ := by
   refine End.ext ?_
@@ -181,7 +191,8 @@ private theorem groupoidLoop_conflation {S : ShortComplex C} (hS : E.Conflation 
   simp only [← h₁, ← h₂, IsIso.inv_comp, Category.assoc, reassoc_of% key]
 
 /-- In the fundamental group, composition of arrows reverses the order of multiplication: for a
-conflation `X₁ ↣ X₂ ↠ X₃`, the loop class of `X₂` is the loop class of `X₃` times that of `X₁`. -/
+conflation $`X_1 \rightarrowtail X_2 \twoheadrightarrow X_3`, the loop class of $`X_2` is the loop
+class of $`X_3` times that of $`X_1`. -/
 private theorem loopClass_conflation_rev {S : ShortComplex C} (hS : E.Conflation S) :
     E.loopClass S.X₂ = E.loopClass S.X₃ * E.loopClass S.X₁ := by
   apply HomotopyGroup.pi1MulEquivFundamentalGroup.injective
@@ -195,7 +206,7 @@ theorem loopClass_congr {X Y : C} (e : X ≅ Y) : E.loopClass X = E.loopClass Y 
     (ShortComplex.Splitting.ofIsIsoOfIsZero _ inferInstance (isZero_zero C)))
   rwa [loopClass_zero, one_mul, eq_comm] at h
 
-/-- **Any two loop classes commute.** -/
+/-- *Any two loop classes commute.* -/
 theorem commute_loopClass (X Y : C) : Commute (E.loopClass X) (E.loopClass Y) := by
   have e := E.loopClass_congr (biprod.braiding X Y)
   have h₁ := E.loopClass_conflation_rev (E.conflation_biprodShortComplex X Y)
@@ -204,8 +215,9 @@ theorem commute_loopClass (X Y : C) : Commute (E.loopClass X) (E.loopClass Y) :=
   rw [e, h₂] at h₁
   exact (commute_iff_eq _ _).2 h₁
 
-/-- **The loop classes are multiplicative on conflations**: for a conflation `X₁ ↣ X₂ ↠ X₃`, the
-loop class of `X₂` is the product of the loop classes of `X₁` and of `X₃`. -/
+/-- *The loop classes are multiplicative on conflations*: for a conflation
+$`X_1 \rightarrowtail X_2 \twoheadrightarrow X_3`, the loop class of $`X_2` is the product of the
+loop classes of $`X_1` and of $`X_3`. -/
 theorem loopClass_conflation {S : ShortComplex C} (hS : E.Conflation S) :
     E.loopClass S.X₂ = E.loopClass S.X₁ * E.loopClass S.X₃ := by
   rw [E.loopClass_conflation_rev hS]
@@ -220,15 +232,15 @@ theorem loopClass_biprod (X Y : C) : E.loopClass (X ⊞ Y) = E.loopClass X * E.l
 
 /-! ### The comparison with the exact Grothendieck group -/
 
-/-- The subgroup of `K₀(E)` generated by the loop classes is commutative. -/
+/-- The subgroup of $`K_0(E)` generated by the loop classes is commutative. -/
 private theorem isMulCommutative_closure_range_loopClass :
     IsMulCommutative (Subgroup.closure (Set.range E.loopClass)) :=
   Subgroup.isMulCommutative_closure <| by
     rintro _ ⟨X, rfl⟩ _ ⟨Y, rfl⟩ -
     exact E.commute_loopClass X Y
 
-/-- The loop classes, as an additive invariant of `E` with values in the commutative subgroup of
-`K₀(E)` they generate. -/
+/-- The loop classes, as an additive invariant of {lean}`E` with values in the commutative subgroup
+of $`K_0(E)` they generate. -/
 private noncomputable def loopClassAdditiveInvariant :
     letI := E.isMulCommutative_closure_range_loopClass
     ExactK0.AdditiveInvariant E (Additive (Subgroup.closure (Set.range E.loopClass))) :=
@@ -240,22 +252,22 @@ private noncomputable def loopClassAdditiveInvariant :
 
 variable [EssentiallySmall.{w} C]
 
-/-- **The comparison of the exact Grothendieck group with `K₀(E) = π₁(BQ(E), 0)`**: the
+/-- *The comparison of the exact Grothendieck group with $`K_0(E) = \pi_1(BQ(E), 0)`*: the
 homomorphism sending the class of an object to its loop class
-(`TauCeti.ExactStructure.exactK0ToKGroup_ofAdd_of`). -/
+({forward}`TauCeti.ExactStructure.exactK0ToKGroup_ofAdd_of`). -/
 noncomputable def exactK0ToKGroup : Multiplicative (ExactK0.{w} E) →* E.KGroup 0 :=
   letI := E.isMulCommutative_closure_range_loopClass
   (Subgroup.closure (Set.range E.loopClass)).subtype.comp
     (AddMonoidHom.toMultiplicativeLeft (ExactK0.lift E.loopClassAdditiveInvariant))
 
-/-- The comparison homomorphism sends the class of `X` to the loop class of `X`. -/
+/-- The comparison homomorphism sends the class of {lean}`X` to the loop class of {lean}`X`. -/
 @[simp]
 theorem exactK0ToKGroup_ofAdd_of (X : C) :
     E.exactK0ToKGroup (Multiplicative.ofAdd (ExactK0.of X)) = E.loopClass X := by
   simp only [exactK0ToKGroup, MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeLeft_apply_apply,
     toAdd_ofAdd, ExactK0.lift_of, loopClassAdditiveInvariant, toMul_ofMul, Subgroup.coe_subtype]
 
-/-- **Uniqueness of the comparison.** A homomorphism from the exact Grothendieck group to `K₀(E)`
+/-- *Uniqueness of the comparison.* A homomorphism from the exact Grothendieck group to $`K_0(E)`
 sending the class of every object to its loop class is the comparison homomorphism. -/
 theorem exactK0ToKGroup_unique (f : Multiplicative (ExactK0.{w} E) →* E.KGroup 0)
     (hf : ∀ X : C, f (Multiplicative.ofAdd (ExactK0.of X)) = E.loopClass X) :

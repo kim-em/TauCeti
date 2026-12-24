@@ -13,6 +13,8 @@ import TauCeti.CategoryTheory.Abelian.Injective.Dimension.Basic
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Duality
 
+set_option doc.verso true
+
 /-!
 # Ext and the additive closure of an object
 
@@ -37,7 +39,7 @@ section Ext
 
 variable [HasExt.{w} C] {i : ℕ}
 
-/-- Right orthogonality to `add T` in one degree can be tested on `T`. -/
+/-- Right orthogonality to $`\operatorname{add}(T)` in one degree can be tested on {lean}`T`. -/
 @[simp]
 theorem extRightOrthogonal_additiveClosure_iff :
     (additiveClosure T).extRightOrthogonal.{w} i M ↔ Subsingleton (Ext.{w} T M i) := by
@@ -51,7 +53,7 @@ theorem extRightOrthogonal_additiveClosure_iff :
   exact extRightOrthogonal_iff.2 fun X hX ↦
     extLeftOrthogonal_iff.1 (hT X hX) ((singleton_iff M M).2 rfl)
 
-/-- Left orthogonality to `add T` in one degree can be tested on `T`. -/
+/-- Left orthogonality to $`\operatorname{add}(T)` in one degree can be tested on {lean}`T`. -/
 @[simp]
 theorem extLeftOrthogonal_additiveClosure_iff :
     (additiveClosure T).extLeftOrthogonal.{w} i M ↔ Subsingleton (Ext.{w} M T i) := by
@@ -73,8 +75,8 @@ theorem additiveClosure_le_positiveExtRightOrthogonal_iff :
   simp only [additiveClosure_le_iff, positiveExtRightOrthogonal_iff,
     extRightOrthogonal_additiveClosure_iff]
 
-/-- The additive closure of `T` is left orthogonal to itself in positive degrees
-exactly when the positive self-Ext groups of `T` vanish. -/
+/-- The additive closure of {lean}`T` is left orthogonal to itself in positive degrees
+exactly when the positive self-Ext groups of {lean}`T` vanish. -/
 theorem additiveClosure_le_positiveExtLeftOrthogonal_iff :
     additiveClosure T ≤ (additiveClosure T).positiveExtLeftOrthogonal.{w} ↔
       ∀ i : ℕ, Subsingleton (Ext.{w} T T (i + 1)) := by

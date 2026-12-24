@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.Nat
 public import TauCeti.CategoryTheory.DoubleCategory.Quintet.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Coherence
 
+set_option doc.verso true
+
 /-!
 # A nontrivial quintet grid under expansion and extraction
 
@@ -18,15 +20,15 @@ nonidentity endofunctor which doubles every endomorphism. A quintet with this
 functor on all four sides can carry any natural number as its component. These
 squares are distinct, and positive components are not invertible.
 
-Pasting a two-by-two grid with components `a, b, c, d` gives the component
-`4 * a + 2 * b + 2 * c + d`. The same calculation is made after expansion to
+Pasting a two-by-two grid with components $`a, b, c, d` gives the component
+$`4 \cdot a + 2 \cdot b + 2 \cdot c + d`. The same calculation is made after expansion to
 path boundaries and extraction of singleton squares. Both comparison
 isomorphisms recover the calculated cell, including on nonsingleton paths.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Definition 3.12 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Definition 3.12 and
   Corollary 3.14.
 -/
 
@@ -59,7 +61,7 @@ theorem arrow_map {x y : object} (n : x ⟶ y) :
   erw [pow_two, toAdd_mul]
   omega
 
-/-- The boundary functor is not the identity: it sends the endomorphism `1` to `2`. -/
+/-- The boundary functor is not the identity: it sends the endomorphism $`1` to $`2`. -/
 theorem arrow_ne_id : arrow ≠ 𝟙 object := by
   intro h
   have hmap := congrArg (fun F : object ⟶ object ↦
@@ -70,7 +72,7 @@ theorem arrow_ne_id : arrow ≠ 𝟙 object := by
   have : (2 : ℕ) = 1 := hmap
   omega
 
-/-- The square on four doubling boundaries with constant component `n`. -/
+/-- The square on four doubling boundaries with constant component {lean}`n`. -/
 def square (n : ℕ) : (quintet Cat).Cell arrow arrow arrow arrow :=
   (cellEquiv arrow arrow arrow arrow).symm
     ((SingleObj.natTrans (M := Multiplicative ℕ)

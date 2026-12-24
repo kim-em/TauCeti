@@ -7,22 +7,26 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict 2-category of pseudo double categories
 
-`DblCat` bundles pseudo double categories with four independent universes. Its 1-morphisms
-are pseudo double functors and its 2-morphisms are tight transformations. Composition of
-functors is strictly associative and unital; the coherence isomorphisms are the transports
-of these equalities. This allows Mathlib's bicategorical adjunction and equivalence APIs to
-be applied to double categories.
+{forward (full := TauCeti.DblCat)}`DblCat` bundles pseudo double categories with four independent
+universes. Its 1-morphisms are pseudo double functors and its 2-morphisms are tight transformations.
+Composition of functors is strictly associative and unital; the coherence isomorphisms are the
+transports of these equalities. This allows Mathlib's bicategorical adjunction and equivalence APIs
+to be applied to double categories.
 
-The construction uses the whiskering and coherence laws of `PseudoDoubleFunctor`.
+The construction uses the whiskering and coherence laws of
+{forward_lean (ns := TauCeti.DblCat)}`PseudoDoubleFunctor`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, Proposition 6.17 and the following paragraph.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, Proposition 6.17 and the following paragraph.
 -/
 
 public section

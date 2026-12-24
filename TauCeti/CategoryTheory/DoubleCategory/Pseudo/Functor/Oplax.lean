@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Prelax
 public import TauCeti.CategoryTheory.Bicategory.Functor.Oplax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oplax double functors
@@ -14,31 +17,40 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.Oplax
 An oplax double functor between pseudo double categories is a prelax double functor equipped with
 natural globular comparison cells
 
-```text
+```
 mapUnit a : F.mapLoose (looseId a) ⟶ looseId (F.obj a)
 mapComp m n : F.mapLoose (m ⊙ n) ⟶ F.mapLoose m ⊙ F.mapLoose n
 ```
 
 satisfying the associativity and left/right unit coherence axioms. An oplax double functor is
-*normal* (`OplaxDoubleFunctor.IsNormal`) when every `mapUnit a` is invertible.
+_normal_ ({forward (full := TauCeti.OplaxDoubleFunctor.IsNormal)}`OplaxDoubleFunctor.IsNormal`) when
+every $`\operatorname{mapUnit}(a)` is invertible.
 
 ## Main declarations
 
-* `TauCeti.OplaxDoubleFunctor`: oplax double functors, extensionality (`hext`), identity (`id`),
-  composition (`comp`), normality (`IsNormal`, `mapUnitIso`), and the induced oplax functor on
-  loose bicategories (`toOplaxFunctor : LooseBicat D ⥤ᵒᵖᴸ LooseBicat E`).
-* `TauCeti.OplaxDoubleFunctor.mapUnitNatTrans` and `TauCeti.OplaxDoubleFunctor.mapCompNatTrans`:
-  comparison cells packaged as natural transformations indexed by the tight category `D` and by
-  `ComposablePair D` respectively (both valued in `LooseArrow E`), with invertibility
-  characterizations (`isIso_mapUnitNatTrans_iff`, `isIso_mapCompNatTrans_iff`).
+* {forward}`TauCeti.OplaxDoubleFunctor`: oplax double functors, extensionality
+  ({forward (full := TauCeti.OplaxDoubleFunctor.hext)}`hext`), identity ({name}`id`), composition
+  ({forward (full := TauCeti.OplaxDoubleFunctor.comp)}`comp`), normality
+  ({forward (full := TauCeti.OplaxDoubleFunctor.IsNormal)}`IsNormal`,
+  {forward (full := TauCeti.OplaxDoubleFunctor.mapUnitIso)}`mapUnitIso`), and the induced oplax
+  functor on loose bicategories
+  ({forward (full := TauCeti.OplaxDoubleFunctor.toOplaxFunctor)}`toOplaxFunctor`, from
+  $`\operatorname{LooseBicat}(D)` to $`\operatorname{LooseBicat}(E)`).
+* {forward}`TauCeti.OplaxDoubleFunctor.mapUnitNatTrans` and
+  {forward}`TauCeti.OplaxDoubleFunctor.mapCompNatTrans`: comparison cells packaged as natural
+  transformations indexed by the tight category $`D` and by $`\operatorname{ComposablePair}(D)`
+  respectively (both valued in {name}`TauCeti.LooseArrow` of $`E`), with invertibility
+  characterizations
+  ({forward (full := TauCeti.OplaxDoubleFunctor.isIso_mapUnitNatTrans_iff)}`isIso_mapUnitNatTrans_iff`,
+  {forward (full := TauCeti.OplaxDoubleFunctor.isIso_mapCompNatTrans_iff)}`isIso_mapCompNatTrans_iff`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 6.1 and Remark 6.21.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §§1, 7.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §§1, 7.
 -/
 
 public section
@@ -51,9 +63,11 @@ open CategoryTheory PseudoDoubleCategoryStruct PseudoDoubleCategory
 open scoped PseudoDoubleCategoryStruct Bicategory
 
 /-- An oplax double functor between pseudo double categories: a prelax double functor equipped with
-natural globular comparison cells `mapUnit : mapLoose (looseId a) ⟶ looseId (obj a)` and
-`mapComp : mapLoose (m ⊙ n) ⟶ mapLoose m ⊙ mapLoose n` satisfying the associativity and unit
-coherence laws. -/
+natural globular comparison cells {forward}`TauCeti.OplaxDoubleFunctor.mapUnit`
+$`: \operatorname{mapLoose}(\operatorname{looseId}(a)) \longrightarrow \operatorname{looseId}(\operatorname{obj}(a))`
+and {forward}`TauCeti.OplaxDoubleFunctor.mapComp`
+$`: \operatorname{mapLoose}(m \odot n) \longrightarrow \operatorname{mapLoose}(m) \odot \operatorname{mapLoose}(n)`
+satisfying the associativity and unit coherence laws. -/
 structure OplaxDoubleFunctor
     (D : Type u₁) [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
     (E : Type u₂) [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
@@ -63,31 +77,35 @@ structure OplaxDoubleFunctor
   /-- Comparison cell for loose composition. -/
   mapComp : ∀ {a b c : D} (m : Loose a b) (n : Loose b c),
     Globular (mapLoose (m ⊙ n)) (mapLoose m ⊙ mapLoose n)
-  /-- Naturality of `mapUnit` against unit cells of tight arrows. -/
+  /-- Naturality of {name (full := TauCeti.OplaxDoubleFunctor.mapUnit)}`mapUnit` against unit cells
+  of tight arrows. -/
   mapUnit_naturality : ∀ {a c : D} (f : a ⟶ c),
     vcomp (mapCell (unitCell f)) (mapUnit c) (Category.comp_id _) (Category.comp_id _) =
       vcomp (mapUnit a) (unitCell (map f)) (Category.id_comp _) (Category.id_comp _)
-  /-- Naturality of `mapComp` against arbitrary cells. -/
+  /-- Naturality of {name (full := TauCeti.OplaxDoubleFunctor.mapComp)}`mapComp` against arbitrary
+  cells. -/
   mapComp_naturality : ∀ {a b c a' b' c' : D} {m : Loose a b} {m' : Loose b c}
     {n : Loose a' b'} {n' : Loose b' c'} {f : a ⟶ a'} {g : b ⟶ b'} {h : c ⟶ c'}
     (α : Cell m n f g) (β : Cell m' n' g h),
     vcomp (mapCell (hcomp α β)) (mapComp n n') (Category.comp_id _) (Category.comp_id _) =
       vcomp (mapComp m m') (hcomp (mapCell α) (mapCell β))
         (Category.id_comp _) (Category.id_comp _)
-  /-- Associativity coherence for `mapComp`. -/
+  /-- Associativity coherence for {name (full := TauCeti.OplaxDoubleFunctor.mapComp)}`mapComp`. -/
   mapComp_assoc : ∀ {a b c d : D} (m : Loose a b) (n : Loose b c) (p : Loose c d),
     Globular.comp (toPrelaxDoubleFunctor.mapGlobular (associator m n p))
         (Globular.comp (mapComp m (n ⊙ p)) (Globular.whiskerLeft (mapLoose m) (mapComp n p))) =
       Globular.comp (mapComp (m ⊙ n) p)
         (Globular.comp (Globular.whiskerRight (mapComp m n) (mapLoose p))
           (associator (mapLoose m) (mapLoose n) (mapLoose p)))
-  /-- Left unit coherence for `mapUnit` and `mapComp`. -/
+  /-- Left unit coherence for {name (full := TauCeti.OplaxDoubleFunctor.mapUnit)}`mapUnit` and
+  {name (full := TauCeti.OplaxDoubleFunctor.mapComp)}`mapComp`. -/
   mapUnit_left : ∀ {a b : D} (m : Loose a b),
     Globular.comp (mapComp (looseId a) m)
         (Globular.comp (Globular.whiskerRight (mapUnit a) (mapLoose m))
           (leftUnitor (mapLoose m))) =
       toPrelaxDoubleFunctor.mapGlobular (leftUnitor m)
-  /-- Right unit coherence for `mapUnit` and `mapComp`. -/
+  /-- Right unit coherence for {name (full := TauCeti.OplaxDoubleFunctor.mapUnit)}`mapUnit` and
+  {name (full := TauCeti.OplaxDoubleFunctor.mapComp)}`mapComp`. -/
   mapUnit_right : ∀ {a b : D} (m : Loose a b),
     Globular.comp (mapComp m (looseId b))
         (Globular.comp (Globular.whiskerLeft (mapLoose m) (mapUnit b))
@@ -179,7 +197,8 @@ theorem mapComp_naturality_globular (F : OplaxDoubleFunctor D E) {a b c : D}
     PseudoDoubleCategory.vcomp_cast_left, F.mapCell_globular (hcomp α β),
     PseudoDoubleCategory.vcomp_cast_right, ← Globular.comp_def] using h
 
-/-- Naturality of `mapComp` in its left argument, against right whiskering of globular cells. -/
+/-- Naturality of {name}`mapComp` in its left argument, against right whiskering of globular cells.
+-/
 theorem mapComp_naturality_globular_left (F : OplaxDoubleFunctor D E) {a b c : D}
     {m m' : Loose a b} (α : Globular m m') (n : Loose b c) :
     Globular.comp (F.mapGlobular (Globular.whiskerRight α n)) (F.mapComp m' n) =
@@ -187,7 +206,8 @@ theorem mapComp_naturality_globular_left (F : OplaxDoubleFunctor D E) {a b c : D
   simpa only [Globular.whiskerRight_def, PrelaxDoubleFunctor.mapGlobular_cellId] using
     F.mapComp_naturality_globular α (cellId n)
 
-/-- Naturality of `mapComp` in its right argument, against left whiskering of globular cells. -/
+/-- Naturality of {name}`mapComp` in its right argument, against left whiskering of globular cells.
+-/
 theorem mapComp_naturality_globular_right (F : OplaxDoubleFunctor D E) {a b c : D}
     (m : Loose a b) {n n' : Loose b c} (β : Globular n n') :
     Globular.comp (F.mapGlobular (Globular.whiskerLeft m β)) (F.mapComp m n') =
@@ -463,7 +483,8 @@ theorem comp_assoc (F : OplaxDoubleFunctor D E) (G : OplaxDoubleFunctor E K)
     dsimp only [comp]
     exact (congrArg (Globular.comp · _) h1).trans (h3.trans (congrArg (Globular.comp · _) h2))
 
-/-- An oplax double functor is normal when its unit comparison cells `mapUnit a` are invertible. -/
+/-- An oplax double functor is normal when its unit comparison cells $`\operatorname{mapUnit}(a)`
+are invertible. -/
 class IsNormal (F : OplaxDoubleFunctor D E) : Prop where
   /-- Every unit comparison cell is invertible. -/
   isIsoCell_mapUnit : ∀ a : D, IsIsoCell (F.mapUnit a)
@@ -505,8 +526,8 @@ theorem mapUnitIso_inv_naturality (F : OplaxDoubleFunctor D E) [F.IsNormal] {a c
         (Category.id_comp _) (Category.id_comp _) :=
   GlobularIso.inv_naturality (F.mapUnitIso a) (F.mapUnitIso c) _ _ (by simp)
 
-/-- Pasting `F.mapCell (unitCell f)` between `(F.mapUnitIso a).inv` and `F.mapUnit b` recovers
-`unitCell (F.map f)`. -/
+/-- Pasting {lean}`F.mapCell (unitCell f)` between {lean}`(F.mapUnitIso a).inv` and
+{lean}`F.mapUnit b` recovers {lean}`unitCell (F.map f)`. -/
 theorem mapUnitIso_inv_vcomp_mapCell_unitCell_vcomp_mapUnit
     (F : OplaxDoubleFunctor D E) [F.IsNormal] {a b : D} (f : a ⟶ b)
     {f₁₂ g₁₂ : F.obj a ⟶ F.obj b}
@@ -522,8 +543,8 @@ theorem mapUnitIso_inv_vcomp_mapCell_unitCell_vcomp_mapUnit
       (f₁₂ := 𝟙 (F.obj a)) (g₁₂ := 𝟙 (F.obj a)),
     ← F.mapUnitIso_hom a, (F.mapUnitIso a).inv_hom_id, id_vcomp]
 
-/-- Left-unit coherence for a normal oplax double functor, moving `leftUnitorInv` and
-`(F.mapUnitIso a).inv` to the left-hand side. -/
+/-- Left-unit coherence for a normal oplax double functor, moving {name}`leftUnitorInv` and
+{lean}`(F.mapUnitIso a).inv` to the left-hand side. -/
 theorem leftUnitorInv_comp_whiskerRight_mapUnitIso_inv
     (F : OplaxDoubleFunctor D E) [F.IsNormal] {a b : D} (m : Loose a b) :
     Globular.comp (leftUnitorInv (F.mapLoose m))
@@ -534,8 +555,8 @@ theorem leftUnitorInv_comp_whiskerRight_mapUnitIso_inv
   simpa only [CellIso.hcomp_hom, mapUnitIso_hom, CellIso.refl_hom, ← Globular.whiskerRight_def,
     ← Globular.comp_def, Globular.comp_assoc] using F.mapGlobular_leftUnitorInv_vcomp m
 
-/-- Right-unit coherence for a normal oplax double functor, moving `rightUnitorInv` and
-`(F.mapUnitIso b).inv` to the left-hand side. -/
+/-- Right-unit coherence for a normal oplax double functor, moving {name}`rightUnitorInv` and
+{lean}`(F.mapUnitIso b).inv` to the left-hand side. -/
 theorem rightUnitorInv_comp_whiskerLeft_mapUnitIso_inv
     (F : OplaxDoubleFunctor D E) [F.IsNormal] {a b : D} (m : Loose a b) :
     Globular.comp (rightUnitorInv (F.mapLoose m))
@@ -546,8 +567,8 @@ theorem rightUnitorInv_comp_whiskerLeft_mapUnitIso_inv
   simpa only [CellIso.hcomp_hom, mapUnitIso_hom, CellIso.refl_hom, ← Globular.whiskerLeft_def,
     ← Globular.comp_def, Globular.comp_assoc] using F.mapGlobular_rightUnitorInv_vcomp m
 
-/-- Pull `F.mapComp m n` past `rightUnitorInv m` and `hcomp (cellId m) α`, absorbing
-`(F.mapUnitIso b).inv` into `F.mapCell α`. -/
+/-- Pull {lean}`F.mapComp m n` past {lean}`rightUnitorInv m` and {lean}`hcomp (cellId m) α`,
+absorbing {lean}`(F.mapUnitIso b).inv` into {lean}`F.mapCell α`. -/
 theorem mapCell_rightUnitorInv_vcomp_hcomp_cellId_vcomp_mapComp
     (F : OplaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {m : Loose a b} {n : Loose b c} {g : b ⟶ c}
@@ -574,8 +595,8 @@ theorem mapCell_rightUnitorInv_vcomp_hcomp_cellId_vcomp_mapComp
   rw [hi, PseudoDoubleCategory.vcomp_cast_right, Cell.eq_cast_iff_heq]
   exact PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _ _ _
 
-/-- Pull `F.mapComp n m` past `leftUnitorInv m` and `hcomp α (cellId m)`, absorbing
-`(F.mapUnitIso b).inv` into `F.mapCell α`. -/
+/-- Pull {lean}`F.mapComp n m` past {lean}`leftUnitorInv m` and {lean}`hcomp α (cellId m)`,
+absorbing {lean}`(F.mapUnitIso b).inv` into {lean}`F.mapCell α`. -/
 theorem mapCell_leftUnitorInv_vcomp_hcomp_cellId_vcomp_mapComp
     (F : OplaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {m : Loose b a} {n : Loose c b} {g : b ⟶ c}
@@ -610,8 +631,8 @@ to put dependent endpoint types into a common form before identity simp lemmas c
 example, ((hcompFunctor K).obj ((F.comp G).mapComposablePair.obj X)).src reduces to
 (F.comp G).obj X.left; simplifying only the displayed morphisms does not align these types. -/
 
-/-- The unit comparison `F.mapUnit` packaged as a natural transformation
-`unit D ⋙ F.mapLooseArrow ⟶ F.toFunctor ⋙ unit E`. -/
+/-- The unit comparison {lean}`F.mapUnit` packaged as a natural transformation
+{lean}`unit D ⋙ F.mapLooseArrow ⟶ F.toFunctor ⋙ unit E`. -/
 def mapUnitNatTrans (F : OplaxDoubleFunctor D E) :
     PseudoDoubleCategory.unit D ⋙ F.mapLooseArrow ⟶
       F.toFunctor ⋙ PseudoDoubleCategory.unit E where
@@ -661,8 +682,8 @@ theorem comp_mapUnitNatTrans (F : OplaxDoubleFunctor D E) (G : OplaxDoubleFuncto
     rfl rfl HEq.rfl
     (Category.id_comp _) (Category.id_comp _)).symm
 
-/-- The composition comparison `F.mapComp` packaged as a natural transformation
-`hcompFunctor D ⋙ F.mapLooseArrow ⟶ F.mapComposablePair ⋙ hcompFunctor E`. -/
+/-- The composition comparison {lean}`F.mapComp` packaged as a natural transformation
+{lean}`hcompFunctor D ⋙ F.mapLooseArrow ⟶ F.mapComposablePair ⋙ hcompFunctor E`. -/
 def mapCompNatTrans (F : OplaxDoubleFunctor D E) :
     PseudoDoubleCategory.hcompFunctor D ⋙ F.mapLooseArrow ⟶
       F.mapComposablePair ⋙ PseudoDoubleCategory.hcompFunctor E where
@@ -728,16 +749,16 @@ theorem isIso_mapCompNatTrans_app_iff (F : OplaxDoubleFunctor D E)
   rw [mapCompNatTrans_app]
   exact LooseArrow.isIso_mk_id_id_iff _
 
-/-- The unit comparison natural transformation `F.mapUnitNatTrans` is an isomorphism iff `F` is
-normal (`F.IsNormal`). -/
+/-- The unit comparison natural transformation {lean}`F.mapUnitNatTrans` is an isomorphism iff
+{lean}`F` is normal ({lean}`F.IsNormal`). -/
 theorem isIso_mapUnitNatTrans_iff (F : OplaxDoubleFunctor D E) :
     IsIso F.mapUnitNatTrans ↔ F.IsNormal := by
   rw [NatTrans.isIso_iff_isIso_app]
   simp only [isIso_mapUnitNatTrans_app_iff]
   exact ⟨fun h => ⟨h⟩, fun h => h.isIsoCell_mapUnit⟩
 
-/-- The composition comparison natural transformation `F.mapCompNatTrans` is an isomorphism iff
-every composition comparison cell `F.mapComp m n` is invertible. -/
+/-- The composition comparison natural transformation {lean}`F.mapCompNatTrans` is an isomorphism
+iff every composition comparison cell {lean}`F.mapComp` at $`m` and $`n` is invertible. -/
 theorem isIso_mapCompNatTrans_iff (F : OplaxDoubleFunctor D E) :
     IsIso F.mapCompNatTrans ↔
       ∀ {a b c : D} (m : Loose a b) (n : Loose b c), IsIsoCell (F.mapComp m n) := by

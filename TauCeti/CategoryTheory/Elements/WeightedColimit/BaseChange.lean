@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+set_option doc.verso true
+
 /-!
 # Maps of weighted colimits across a change of category
 

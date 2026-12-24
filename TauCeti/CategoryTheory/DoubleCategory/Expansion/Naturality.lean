@@ -10,6 +10,9 @@ public import TauCeti.CategoryTheory.DoubleCategory.Expansion.RepresentedFunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Extraction.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Extraction
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the expansion and extraction comparisons
@@ -20,19 +23,20 @@ inverse give commuting squares as equalities of full double functors. In particu
 expanding and extracting a double isomorphism recovers it after conjugation by the
 comparison isomorphisms.
 
-The reverse comparison, from a strict represented implicit double category to its
-expansion after extraction, is natural in represented strict functors as well. When an
-object- and edge-fixing strict double isomorphism identifies the extracted double category with
-another strict double category `E`, `ImplicitDoubleCategory.Representation.expandIso` packages
-the direct identity-boundary comparison with the expansion of `E`.
+The reverse comparison, from a strict represented implicit double category to its expansion after
+extraction, is natural in represented strict functors as well. When an object- and edge-fixing
+strict double isomorphism identifies the extracted double category with another strict double
+category $`E`,
+{forward (full := TauCeti.ImplicitDoubleCategory.Representation.expandIso)}`ImplicitDoubleCategory.Representation.expandIso`
+packages the direct identity-boundary comparison with the expansion of $`E`.
 
 The cell formulas retain arbitrary boundaries and allow independent object, edge and
 cell universes for the source and target double categories.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Corollary 3.14.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Corollary 3.14.
 -/
 
 public section
@@ -373,8 +377,8 @@ variable (hobj : ∀ a, e.hom.obj a = a)
   (hvMap : ∀ {a b : O} (f : @Quiver.Hom O V a b), e.hom.vMap f ≍ f)
 
 /-- Direct identity-boundary comparison from a represented implicit double category to the
-expansion of a strict double category `E` identified with `R.extract` by an object- and
-edge-fixing strict double isomorphism `e`. -/
+expansion of a strict double category {lean}`E` identified with {lean}`R.extract` by an object- and
+edge-fixing strict double isomorphism {lean}`e`. -/
 @[expose, simps! -isSimp hom_obj hom_hMap hom_vMap hom_hGenerator hom_vGenerator
   inv_obj inv_hMap inv_vMap inv_hGenerator inv_vGenerator]
 def expandIso : RepresentedImplicitDoubleIso R E.expandRepresentation :=
@@ -439,8 +443,8 @@ theorem expandIso_hom_map_inv_map {a b c d : O}
         ((R.expandIso e hobj hhMap hvMap).inv.map α) = α :=
   eq_of_heq ((R.expandIso e hobj hhMap hvMap).toStrictDoubleIso.hom_map_inv_map_heq α)
 
-/-- Mapping a path cell across `expandIso` agrees heterogeneously with reducing the
-boundaries via `expandExtractCellEquiv` and applying `e.hom.map`. -/
+/-- Mapping a path cell across {name}`expandIso` agrees heterogeneously with reducing the
+boundaries via {name}`expandExtractCellEquiv` and applying {lean}`e.hom.map`. -/
 theorem expandIso_hom_map_heq {a b c d : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H c d}
     {l : @Quiver.Path O V a c} {r : @Quiver.Path O V b d} (α : D.Cell p q l r) :
@@ -448,8 +452,8 @@ theorem expandIso_hom_map_heq {a b c d : O}
       e.hom.map (R.expandExtractCellEquiv p q l r α) :=
   cast_heq _ _
 
-/-- Extracting `expandIso` and composing with `extractExpandIso` recovers `e` as an
-equality of full strict double isomorphisms. -/
+/-- Extracting {name}`expandIso` and composing with {name}`extractExpandIso` recovers {lean}`e` as
+an equality of full strict double isomorphisms. -/
 @[simp]
 theorem extract_expandIso_trans_extractExpandIso :
     (R.expandIso e hobj hhMap hvMap).extract.trans E.extractExpandIso = e := by

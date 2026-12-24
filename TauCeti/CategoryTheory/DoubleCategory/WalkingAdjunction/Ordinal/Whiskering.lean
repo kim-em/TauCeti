@@ -8,13 +8,15 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction.OrdinalSum
 
+set_option doc.verso true
+
 /-!
 # Ordinal interpretation of right whiskering
 
-The functor interpreting an alternating positive endopath with `n` pairs is left
-ordinal sum with the ordinal of cardinality `n`. This is an equality of functors,
+The functor interpreting an alternating positive endopath with $`n` pairs is left
+ordinal sum with the ordinal of cardinality $`n`. This is an equality of functors,
 including their action on maps from the empty ordinal. Consequently right
-whiskering a cell by that path adds a fixed block of `n` bottom vertices to its
+whiskering a cell by that path adds a fixed block of $`n` bottom vertices to its
 ordinal interpretation. All cell formulas use equality transports on their
 boundaries.
 
@@ -24,10 +26,10 @@ bottom vertex.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal-sum tensor product and its associator in Mathlib.
 -/
@@ -39,8 +41,8 @@ namespace TauCeti.WalkingAdjunction
 open CategoryTheory CategoryTheory.Bicategory MonoidalCategory
 open TauCeti.AugmentedSimplexCategory _root_.AugmentedSimplexCategory
 
-/-- The interpretation of `n` positive alternating pairs is left ordinal sum
-with the ordinal having `n` elements, on all objects and maps. -/
+/-- The interpretation of {lean}`n` positive alternating pairs is left ordinal sum
+with the ordinal having {lean}`n` elements, on all objects and maps. -/
 theorem ordinalInterpretation_map_loopPow_eq_tensorLeft (n : ℕ) :
     (ordinalInterpretation.map ((f ≫ g).loopPow n)).toFunctor = tensorLeft (ofCard n) := by
   induction n with

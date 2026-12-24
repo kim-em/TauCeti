@@ -8,24 +8,28 @@ module
 public import TauCeti.CategoryTheory.Exact.Resolution.ProjectiveResolution
 public import TauCeti.CategoryTheory.Exact.YonedaExt.AlmostSplit
 public import TauCeti.CategoryTheory.Preadditive.ModCat.SimpleFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal projective resolution of the simple functor of an almost-split conflation
 
-For a conflation `X ⟶ Y ⟶ Z` whose deflation is right almost split, the representable functors
-on its terms give a projective resolution of `S_Z = Hom(-, Z) / rad(-, Z)` in the category of
-additive functors:
-`0 ⟶ Hom(-, X) ⟶ Hom(-, Y) ⟶ Hom(-, Z) ⟶ S_Z ⟶ 0`.
+For a conflation $`X \longrightarrow Y \longrightarrow Z` whose deflation is right almost split, the
+representable functors on its terms give a projective resolution of
+$`S_Z = \operatorname{Hom}(-, Z) / \operatorname{rad}(-, Z)` in the category of additive functors:
+$`0 \longrightarrow \operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, Y) \longrightarrow \operatorname{Hom}(-, Z) \longrightarrow S_Z \longrightarrow 0`.
 
-This resolution is minimal exactly when the conflation is almost split. The augmentation is
-always a projective cover, and the degree-two map onto the second syzygy is an isomorphism.
-Thus the only cover condition to check is the map `Hom(-, Y) ⟶ rad(-, Z)` onto the first syzygy.
+This resolution is minimal exactly when the conflation is almost split. The augmentation is always a
+projective cover, and the degree-two map onto the second syzygy is an isomorphism. Thus the only
+cover condition to check is the map
+$`\operatorname{Hom}(-, Y) \longrightarrow \operatorname{rad}(-, Z)` onto the first syzygy.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. 1, LMS Student Texts 65, CUP (2006), Theorem IV.6.11(a)(ii) for module categories.
-* Haruhisa Enomoto, *Classifications of exact structures and Cohen-Macaulay-finite algebras*,
+* Haruhisa Enomoto, _Classifications of exact structures and Cohen-Macaulay-finite algebras_,
   Adv. Math. 335 (2018), 838–877, [Proposition A.2(2)](https://arxiv.org/abs/1705.02163v4).
   The resolution extends the simple-functor presentation given there for a right almost split map.
 -/
@@ -48,7 +52,7 @@ variable [HasZeroObject C] [HasBinaryBiproducts C] {E : ExactStructure C} {X Z :
 /-- A conflation ending at an object with local endomorphism ring is almost split exactly
 when the Yoneda map of its deflation factors as a projective cover of the radical followed
 by the radical inclusion. This is the minimality condition in degree one of
-`simpleFunctorResolution`.
+{forward}`simpleFunctorResolution`.
 -/
 theorem isAlmostSplit_iff_exists_isRepresentableProjectiveCover_radicalFunctorLift
     [IsLocalRing (End Z)] :
@@ -89,8 +93,9 @@ theorem isAlmostSplit_iff_exists_isRepresentableProjectiveCover_radicalFunctorLi
       rw [Category.assoc, hr, ← e.f_pushoutInl_assoc, Category.id_comp]
       simp only [← Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
-/-- The short exact sequence `0 ⟶ Hom(-, X) ⟶ Hom(-, Y) ⟶ rad(-, Z) ⟶ 0` of a conflation
-with right almost split deflation. -/
+/-- The short exact sequence
+$`0 \longrightarrow \operatorname{Hom}(-, X) \longrightarrow \operatorname{Hom}(-, Y) \longrightarrow \operatorname{rad}(-, Z) \longrightarrow 0`
+of a conflation with right almost split deflation. -/
 theorem shortExact_radicalFunctorLift (hg : IsRightAlmostSplit e.g) :
     ∃ w : preadditiveYoneda.map e.f ≫ radicalFunctorLift e.g hg.mem_jacobsonRadical = 0,
       (ShortComplex.mk _ _ w).ShortExact := by
@@ -109,8 +114,8 @@ theorem shortExact_radicalFunctorLift (hg : IsRightAlmostSplit e.g) :
     (mono_of_isLimit_fork hk) hp⟩
 
 /-- The two-step projective resolution of the simple functor associated to a conflation
-with right almost split deflation. Its terms are the representables on `Z`, `e.obj`, and
-`X` in degrees zero, one, and two, respectively. -/
+with right almost split deflation. Its terms are the representables on {lean}`Z`, {lean}`e.obj`, and
+{lean}`X` in degrees zero, one, and two, respectively. -/
 noncomputable def simpleFunctorResolution (hg : IsRightAlmostSplit e.g) :
     FiniteResolution (ExactStructure.abelian (ModCat.{v} C)) Projective (ModCat.simple Z) := by
   let Y := ModCat.yoneda C
@@ -135,7 +140,7 @@ theorem simpleFunctorResolution_length (hg : IsRightAlmostSplit e.g) :
   simp [simpleFunctorResolution]
 
 variable {e} in
-/-- The augmentation term of the simple functor resolution represents `Z`. -/
+/-- The augmentation term of the simple functor resolution represents {lean}`Z`. -/
 @[simp]
 theorem simpleFunctorResolution_term_zero (hg : IsRightAlmostSplit e.g) :
     (e.simpleFunctorResolution hg).term 0 = (ModCat.yoneda C).obj Z :=
@@ -149,7 +154,7 @@ theorem simpleFunctorResolution_term_one (hg : IsRightAlmostSplit e.g) :
   (rfl)
 
 variable {e} in
-/-- The degree-two term of the simple functor resolution represents `X`. -/
+/-- The degree-two term of the simple functor resolution represents {lean}`X`. -/
 @[simp]
 theorem simpleFunctorResolution_term_two (hg : IsRightAlmostSplit e.g) :
     (e.simpleFunctorResolution hg).term 2 = (ModCat.yoneda C).obj X :=
@@ -161,7 +166,7 @@ theorem simpleFunctorResolution_syzygy_one (hg : IsRightAlmostSplit e.g) :
     (e.simpleFunctorResolution hg).syzygy 1 = ModCat.radical Z :=
   (rfl)
 
-/-- The second syzygy of the simple functor in this resolution represents `X`. -/
+/-- The second syzygy of the simple functor in this resolution represents {lean}`X`. -/
 @[simp]
 theorem simpleFunctorResolution_syzygy_two (hg : IsRightAlmostSplit e.g) :
     (e.simpleFunctorResolution hg).syzygy 2 = (ModCat.yoneda C).obj X :=

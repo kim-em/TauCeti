@@ -9,53 +9,59 @@ public import TauCeti.CategoryTheory.Exact.BaseChange
 public import TauCeti.CategoryTheory.Exact.Stable.Pretriangulated
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 public import TauCeti.CategoryTheory.Localization.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable category of a Frobenius exact category is triangulated
 
-Let `E` be a Frobenius exact structure. Its projective stable category is pretriangulated, with
-the triangles isomorphic to standard triangles `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` of conflations. This file
-proves the octahedral axiom, completing Happel's theorem that the stable category is
-triangulated.
+Let $`E` be a Frobenius exact structure. Its projective stable category is pretriangulated, with the
+triangles isomorphic to standard triangles
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow X[\![1]\!]` of conflations. This file proves
+the octahedral axiom, completing Happel's theorem that the stable category is triangulated.
 
 The octahedron comes from Noether's isomorphism in the exact category. Given conflations
-`X₁ ⟶ X₂ ⟶ Z₁₂` and `X₂ ⟶ X₃ ⟶ Z₂₃`, the composite `X₁ ⟶ X₃` is the inflation of a conflation
-`X₁ ⟶ X₃ ⟶ Z₁₃`, and the induced maps form a conflation `Z₁₂ ⟶ Z₁₃ ⟶ Z₂₃`
-(`TauCeti.ExactStructure.exists_conflation_comp`). The standard triangles of these four
+$`X_1 \longrightarrow X_2 \longrightarrow Z_{12}` and
+$`X_2 \longrightarrow X_3 \longrightarrow Z_{23}`, the composite $`X_1 \longrightarrow X_3` is the
+inflation of a conflation $`X_1 \longrightarrow X_3 \longrightarrow Z_{13}`, and the induced maps
+form a conflation $`Z_{12} \longrightarrow Z_{13} \longrightarrow Z_{23}`
+({name}`TauCeti.ExactStructure.exists_conflation_comp`). The standard triangles of these four
 conflations form an octahedron: its commutativity conditions are the naturality of connecting
 morphisms along the three evident morphisms of conflations. Every composable pair of stable
 morphisms is isomorphic to the image of a composable pair of inflations, by replacing a morphism
-`f : X ⟶ Y` with the inflation `X ⟶ I(X) ⊞ Y` of its cone conflation; since the octahedral axiom
-is invariant under isomorphism of the diagram, this proves it in general.
+$`f : X \longrightarrow Y` with the inflation $`X \longrightarrow I(X) \boxplus Y` of its cone
+conflation; since the octahedral axiom is invariant under isomorphism of the diagram, this proves it
+in general.
 
-As with the pretriangulated structure, the Frobenius hypothesis `hE` is a proposition, so the
+As with the pretriangulated structure, the Frobenius hypothesis on $`E` is a proposition, so the
 result is a theorem rather than an instance.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsFrobenius.stableConflationOctahedron`: the octahedron formed by the
-  standard triangles of two composable conflations, their composite, and the Noether
-  conflation.
-* `TauCeti.ExactStructure.IsFrobenius.pretriangulatedOfCommShiftEquivalence`: transport the
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableConflationOctahedron`: the octahedron formed by
+  the standard triangles of two composable conflations, their composite, and the Noether conflation.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.pretriangulatedOfCommShiftEquivalence`: transport the
   stable pretriangulation along an additive equivalence preserving shifts.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsFrobenius.mk_distinguished_of_conflation`: the standard triangle
-  of a conflation, written with its three arrows, is distinguished.
-* `TauCeti.ExactStructure.IsFrobenius.stableIsTriangulated`: **Happel's theorem**, the stable
+* {forward}`TauCeti.ExactStructure.IsFrobenius.mk_distinguished_of_conflation`: the standard
+  triangle of a conflation, written with its three arrows, is distinguished.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableIsTriangulated`: *Happel's theorem*, the stable
   category of a Frobenius exact category is triangulated.
 
-* `TauCeti.ExactStructure.IsFrobenius.isTriangulated_ofCommShiftEquivalence`: the transported
-  pretriangulation is triangulated.
-* `TauCeti.ExactStructure.IsFrobenius.mem_distTriang_ofCommShiftEquivalence_iff`: characterize
-  transported distinguished triangles as images of conflation triangles, up to isomorphism.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.isTriangulated_ofCommShiftEquivalence`: the
+  transported pretriangulation is triangulated.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.mem_distTriang_ofCommShiftEquivalence_iff`:
+  characterize transported distinguished triangles as images of conflation triangles, up to
+  isomorphism.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6.
-* Theo Bühler, *Exact Categories*, Expositiones Mathematicae **28** (2010), 1–69, Lemma 3.5.
+* Theo Bühler, _Exact Categories_, Expositiones Mathematicae *28* (2010), 1–69, Lemma 3.5.
 -/
 
 public section
@@ -69,9 +75,10 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C] {E : ExactStructure C} (hE : E.IsFrobenius)
 
-/-- The standard triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` of a conflation `X ⟶ Y ⟶ Z`, written with its three
-arrows, is a distinguished stable triangle. The first arrow may be given by any expression equal
-to the image of the inflation. -/
+/-- The standard triangle $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[\![1]\!]` of a
+conflation $`X \longrightarrow Y \longrightarrow Z`, written with its three arrows, is a
+distinguished stable triangle. The first arrow may be given by any expression equal to the image of
+the inflation. -/
 theorem mk_distinguished_of_conflation {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} {w : f ≫ g = 0}
     (hS : E.Conflation (ShortComplex.mk f g w))
     {u : E.projectiveStableFunctor.obj X ⟶ E.projectiveStableFunctor.obj Y}
@@ -98,11 +105,13 @@ variable {X₁ X₂ X₃ Z₁₂ Z₂₃ Z₁₃ : C} {i : X₁ ⟶ X₂} {p : X
   (h₁₃ : E.Conflation (ShortComplex.mk (i ≫ j) c hc))
   (hN : E.Conflation (ShortComplex.mk α β hαβ))
 
-/-- **Happel's octahedron.** For conflations `X₁ ⟶ X₂ ⟶ Z₁₂`, `X₂ ⟶ X₃ ⟶ Z₂₃` and
-`X₁ ⟶ X₃ ⟶ Z₁₃` on a composable pair of inflations and its composite, a conflation
-`Z₁₂ ⟶ Z₁₃ ⟶ Z₂₃` compatible with the three deflations makes their standard triangles an
-octahedron, whose two new arrows are the images of the maps of the fourth conflation. Such a
-fourth conflation always exists, by `TauCeti.ExactStructure.exists_conflation_comp`. -/
+/-- *Happel's octahedron.* For conflations $`X_1 \longrightarrow X_2 \longrightarrow Z_{12}`,
+$`X_2 \longrightarrow X_3 \longrightarrow Z_{23}` and
+$`X_1 \longrightarrow X_3 \longrightarrow Z_{13}` on a composable pair of inflations and its
+composite, a conflation $`Z_{12} \longrightarrow Z_{13} \longrightarrow Z_{23}` compatible with the
+three deflations makes their standard triangles an octahedron, whose two new arrows are the images
+of the maps of the fourth conflation. Such a fourth conflation always exists, by
+{name}`TauCeti.ExactStructure.exists_conflation_comp`. -/
 noncomputable def stableConflationOctahedron (hjc : j ≫ c = p ≫ α) (hcβ : c ≫ β = v) :
     letI := hE.stableHasShift
     letI : ∀ n : ℤ, (shiftFunctor E.ProjectiveStableCategory n).Additive :=
@@ -158,8 +167,8 @@ noncomputable def stableConflationOctahedron (hjc : j ≫ c = p ≫ α) (hcβ : 
     rw [n₃, Category.assoc, Category.assoc, hE.stableSuspensionObjIsoShift_hom_naturality]
   simpa only [Triangle.mk_mor₃, h₃] using hE.mk_distinguished_of_conflation hN rfl
 
-/-- The first new arrow `Z₁₂ ⟶ Z₁₃` of the octahedron is the image of the first map of the
-Noether conflation. -/
+/-- The first new arrow $`Z_{12} \longrightarrow Z_{13}` of the octahedron is the image of the first
+map of the Noether conflation. -/
 @[simp]
 theorem stableConflationOctahedron_m₁ (hjc : j ≫ c = p ≫ α) (hcβ : c ≫ β = v) :
     letI := hE.stableHasShift
@@ -170,8 +179,8 @@ theorem stableConflationOctahedron_m₁ (hjc : j ≫ c = p ≫ α) (hcβ : c ≫
       E.projectiveStableFunctor.map α :=
   (rfl)
 
-/-- The second new arrow `Z₁₃ ⟶ Z₂₃` of the octahedron is the image of the second map of the
-Noether conflation. -/
+/-- The second new arrow $`Z_{13} \longrightarrow Z_{23}` of the octahedron is the image of the
+second map of the Noether conflation. -/
 @[simp]
 theorem stableConflationOctahedron_m₃ (hjc : j ≫ c = p ≫ α) (hcβ : c ≫ β = v) :
     letI := hE.stableHasShift
@@ -185,9 +194,9 @@ theorem stableConflationOctahedron_m₃ (hjc : j ≫ c = p ≫ α) (hcβ : c ≫
 end Octahedron
 
 include hE in
-/-- A composable pair of morphisms in the stable category is isomorphic to the image of a
-composable pair of inflations of conflations: replace each morphism `f : X ⟶ Y` by the
-inflation `X ⟶ I(X) ⊞ Y` of its cone conflation. -/
+/-- A composable pair of morphisms in the stable category is isomorphic to the image of a composable
+pair of inflations of conflations: replace each morphism $`f : X \longrightarrow Y` by the inflation
+$`X \longrightarrow I(X) \boxplus Y` of its cone conflation. -/
 private theorem exists_iso_conflations {X₁ X₂ X₃ : C} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃) :
     ∃ (Y₂ Y₃ Z₁₂ Z₂₃ : C) (i : X₁ ⟶ Y₂) (p : Y₂ ⟶ Z₁₂) (hip : i ≫ p = 0)
       (j : Y₂ ⟶ Y₃) (w : Y₃ ⟶ Z₂₃) (hjw : j ≫ w = 0)
@@ -208,7 +217,7 @@ private theorem exists_iso_conflations {X₁ X₂ X₃ : C} (f : X₁ ⟶ X₂) 
   simp only [e₂, e₃, g', projectiveStableIsoBiprod_hom]
   rw [← Functor.map_comp_assoc, biprod.inr_snd_assoc]
 
-/-- **Happel's theorem.** The stable category of a Frobenius exact category, with the shift
+/-- *Happel's theorem.* The stable category of a Frobenius exact category, with the shift
 generated by stable suspension and the triangles generated by conflations, is triangulated. -/
 theorem stableIsTriangulated :
     letI := hE.stableHasShift

@@ -8,43 +8,49 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Comparison
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable category as a homotopy category of complete resolutions
 
-Let `E` be a Frobenius exact structure on `C`. Inside the homotopy category `K(C)` of
-`ℤ`-indexed cochain complexes, consider the complexes homotopy equivalent to the spliced complex
-of a complete resolution, that is, to an acyclic complex (relative to `E`) of projective-injective
-objects: `K_ac(P)`. This
-file proves that the stable category `E.ProjectiveStableCategory` is equivalent to `K_ac(P)`.
+Let $`E` be a Frobenius exact structure on $`C`. Inside the homotopy category $`K(C)` of
+$`\mathbb{Z}`-indexed cochain complexes, consider the complexes homotopy equivalent to the spliced
+complex of a complete resolution, that is, to an acyclic complex (relative to $`E`) of
+projective-injective objects: $`K_{\mathrm{ac}}(P)`. This file proves that the stable category
+{name}`TauCeti.ExactStructure.ProjectiveStableCategory` of $`E` is equivalent to
+$`K_{\mathrm{ac}}(P)`.
 
-The functor sends an object to its complete resolution and a morphism `f` to the homotopy class
-of the lift of `f`. It is well defined on the stable category because a morphism factoring through
-a projective-injective object lifts to a null-homotopic map. It is faithful by the converse of
-that criterion. It is full because every map between complete resolutions restricts to a
-morphism of the objects of cycles in degree zero (`CompleteResolution.cyclesMap`), of which it is
-a lift. It is essentially surjective because complete resolutions are unique up to homotopy.
+The functor sends an object to its complete resolution and a morphism $`f` to the homotopy class of
+the lift of $`f`. It is well defined on the stable category because a morphism factoring through a
+projective-injective object lifts to a null-homotopic map. It is faithful by the converse of that
+criterion. It is full because every map between complete resolutions restricts to a morphism of the
+objects of cycles in degree zero
+({name (full := TauCeti.ExactStructure.CompleteResolution.cyclesMap)}`CompleteResolution.cyclesMap`),
+of which it is a lift. It is essentially surjective because complete resolutions are unique up to
+homotopy.
 
 The equivalence is the first half of the realization of an algebraic triangulated category as a
 full subcategory of a homotopy category; its compatibility with the triangulations is separate.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.completeResolutionComplex`: the complexes homotopy equivalent to the
-  spliced complex of a complete resolution, as an object property of the homotopy category.
-* `TauCeti.ExactStructure.CompleteResolutionHomotopyCategory`: the corresponding full subcategory
-  `K_ac(P)`.
-* `TauCeti.ExactStructure.IsFrobenius.completeResolutionFunctor`: the additive functor sending an
-  object to the homotopy class of its complete resolution.
-* `TauCeti.ExactStructure.IsFrobenius.stableEquivCompleteResolutionHomotopyCategory`:
-  the equivalence between the stable category and `K_ac(P)`.
+* {forward}`TauCeti.ExactStructure.completeResolutionComplex`: the complexes homotopy equivalent to
+  the spliced complex of a complete resolution, as an object property of the homotopy category.
+* {forward}`TauCeti.ExactStructure.CompleteResolutionHomotopyCategory`: the corresponding full
+  subcategory $`K_{\mathrm{ac}}(P)`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.completeResolutionFunctor`: the additive functor
+  sending an object to the homotopy class of its complete resolution.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableEquivCompleteResolutionHomotopyCategory`:
+  the equivalence between the stable category and $`K_{\mathrm{ac}}(P)`.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4, for
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4, for
   the equivalence between the stable category and the homotopy category of complete
   resolutions.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379--417, for Frobenius categories and their stable categories as homotopy categories.
 -/
 
@@ -62,10 +68,10 @@ namespace ExactStructure
 
 variable (E : ExactStructure C)
 
-/-- The complexes homotopy equivalent to the spliced complex of a complete resolution of `E`, as
-an object property of the homotopy category `K(C)`: the closure under isomorphism of the spliced
-complexes. These are the complexes homotopy equivalent to complexes of projective-injective
-objects that are acyclic relative to `E`. -/
+/-- The complexes homotopy equivalent to the spliced complex of a complete resolution of {lean}`E`,
+as an object property of the homotopy category $`K(C)`: the closure under isomorphism of the spliced
+complexes. These are the complexes homotopy equivalent to complexes of projective-injective objects
+that are acyclic relative to {lean}`E`. -/
 def completeResolutionComplex : ObjectProperty (HomotopyCategory C (ComplexShape.up ℤ)) :=
   (ObjectProperty.ofObj fun r : E.CompleteResolution ↦
     (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj r.complex).isoClosure
@@ -81,13 +87,13 @@ theorem completeResolutionComplex_iff (K : HomotopyCategory C (ComplexShape.up �
     ObjectProperty.ofObj_iff]
   exact ⟨fun ⟨_, ⟨r, rfl⟩, e⟩ ↦ ⟨r, e⟩, fun ⟨r, e⟩ ↦ ⟨_, ⟨r, rfl⟩, e⟩⟩
 
-/-- The spliced complex of a complete resolution satisfies `completeResolutionComplex`. -/
+/-- The spliced complex of a complete resolution satisfies {name}`completeResolutionComplex`. -/
 theorem completeResolutionComplex_quotient_obj (r : E.CompleteResolution) :
     E.completeResolutionComplex ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj r.complex) :=
   ObjectProperty.le_isoClosure _ _ (ObjectProperty.ofObj_apply _ r)
 
-/-- The homotopy category `K_ac(P)` of the complexes homotopy equivalent to the spliced complex of
-a complete resolution, as a full subcategory of `K(C)`. -/
+/-- The homotopy category $`K_{\mathrm{ac}}(P)` of the complexes homotopy equivalent to the spliced
+complex of a complete resolution, as a full subcategory of $`K(C)`. -/
 abbrev CompleteResolutionHomotopyCategory := E.completeResolutionComplex.FullSubcategory
 
 namespace IsFrobenius
@@ -107,8 +113,8 @@ theorem ι_liftMap_f_zero {X Y : C} (f : X ⟶ Y) :
         (hE.completeResolution Y).ι 0 :=
   CompleteResolution.ι_lift_f_zero _ _ _
 
-/-- The lift of `f` induces `f` on the cycles in degree zero, up to the chosen identifications
-of the cycles with the source and target. -/
+/-- The lift of {lean}`f` induces {lean}`f` on the cycles in degree zero, up to the chosen
+identifications of the cycles with the source and target. -/
 @[simp]
 theorem cyclesMap_liftMap {X Y : C} (f : X ⟶ Y) :
     CompleteResolution.cyclesMap (hE.liftMap f) =
@@ -136,7 +142,7 @@ theorem completeResolutionFunctor_obj (X : C) :
       (HomotopyCategory.quotient C _).obj (hE.completeResolution X).complex :=
   (rfl)
 
-/-- The functor on morphisms, transported along `completeResolutionFunctor_obj`. -/
+/-- The functor on morphisms, transported along {name}`completeResolutionFunctor_obj`. -/
 theorem completeResolutionFunctor_map {X Y : C} (f : X ⟶ Y) :
     hE.completeResolutionFunctor.map f = eqToHom (hE.completeResolutionFunctor_obj X) ≫
       (HomotopyCategory.quotient C _).map (hE.liftMap f) ≫
@@ -177,28 +183,29 @@ noncomputable abbrev stableToHomotopyCategory :
     E.ProjectiveStableCategory ⥤ HomotopyCategory C (ComplexShape.up ℤ) :=
   E.projectiveStableIdeal.lift hE.completeResolutionFunctor hE.projectiveStableIdeal_le_kerIdeal
 
-/-- The functor from the stable category to `K_ac(P)`. -/
+/-- The functor from the stable category to $`K_{\mathrm{ac}}(P)`. -/
 noncomputable def stableToCompleteResolutionHomotopyCategory :
     E.ProjectiveStableCategory ⥤ E.CompleteResolutionHomotopyCategory :=
   E.completeResolutionComplex.lift hE.stableToHomotopyCategory
     fun X ↦ E.completeResolutionComplex_quotient_obj (hE.completeResolution X.as)
 
-/-- The functor to `K_ac(P)` followed by the inclusion into `K(C)` is the functor to `K(C)`. -/
+/-- The functor to $`K_{\mathrm{ac}}(P)` followed by the inclusion into $`K(C)` is the functor to
+$`K(C)`. -/
 noncomputable def stableToCompleteResolutionHomotopyCategoryCompιIso :
     hE.stableToCompleteResolutionHomotopyCategory ⋙ E.completeResolutionComplex.ι ≅
       hE.stableToHomotopyCategory :=
   ObjectProperty.liftCompιIso _ _ _
 
-/-- The functor to `K_ac(P)` is additive, since its composite with the faithful inclusion into
-`K(C)` is. -/
+/-- The functor to $`K_{\mathrm{ac}}(P)` is additive, since its composite with the faithful
+inclusion into $`K(C)` is. -/
 instance : hE.stableToCompleteResolutionHomotopyCategory.Additive :=
   have : (hE.stableToCompleteResolutionHomotopyCategory ⋙
       E.completeResolutionComplex.ι).Additive :=
     Functor.additive_of_iso hE.stableToCompleteResolutionHomotopyCategoryCompιIso.symm
   Functor.additive_of_comp_faithful _ E.completeResolutionComplex.ι
 
-/-- On the image of a morphism of `C`, the functor to `K_ac(P)` is the homotopy class of its
-lift. -/
+/-- On the image of a morphism of {lean}`C`, the functor to $`K_{\mathrm{ac}}(P)` is the homotopy
+class of its lift. -/
 private theorem stableToCompleteResolutionHomotopyCategory_map_hom {X Y : C} (f : X ⟶ Y) :
     (hE.stableToCompleteResolutionHomotopyCategory.map (E.projectiveStableFunctor.map f)).hom =
       hE.completeResolutionFunctor.map f :=
@@ -246,21 +253,22 @@ instance : hE.stableToCompleteResolutionHomotopyCategory.EssSurj where
 
 instance : hE.stableToCompleteResolutionHomotopyCategory.IsEquivalence where
 
-/-- **The stable category of a Frobenius exact category is equivalent to the homotopy category of
-its complete resolutions**: the complexes homotopy equivalent to acyclic complexes (relative to
-`E`) of projective-injective objects. -/
+/-- *The stable category of a Frobenius exact category is equivalent to the homotopy category of
+its complete resolutions*: the complexes homotopy equivalent to acyclic complexes (relative to
+{lean}`E`) of projective-injective objects. -/
 noncomputable def stableEquivCompleteResolutionHomotopyCategory :
     E.ProjectiveStableCategory ≌ E.CompleteResolutionHomotopyCategory :=
   hE.stableToCompleteResolutionHomotopyCategory.asEquivalence
 
-/-- The functor of the stable equivalence is the complete-resolution functor into `K_ac(P)`. -/
+/-- The functor of the stable equivalence is the complete-resolution functor into
+$`K_{\mathrm{ac}}(P)`. -/
 @[simp]
 theorem stableEquivCompleteResolutionHomotopyCategory_functor :
     hE.stableEquivCompleteResolutionHomotopyCategory.functor =
       hE.stableToCompleteResolutionHomotopyCategory :=
   (rfl)
 
-/-- On the image of an object of `C`, the functor from the stable category to the homotopy
+/-- On the image of an object of {lean}`C`, the functor from the stable category to the homotopy
 category is the complete-resolution functor. -/
 @[simp]
 theorem stableToHomotopyCategory_obj_projectiveStableFunctor_obj (X : C) :
@@ -268,7 +276,7 @@ theorem stableToHomotopyCategory_obj_projectiveStableFunctor_obj (X : C) :
       hE.completeResolutionFunctor.obj X :=
   rfl
 
-/-- On the image of a morphism of `C`, the functor from the stable category to the homotopy
+/-- On the image of a morphism of {lean}`C`, the functor from the stable category to the homotopy
 category is the complete-resolution functor. -/
 @[simp]
 theorem stableToHomotopyCategory_map_projectiveStableFunctor_map {X Y : C} (f : X ⟶ Y) :
@@ -289,7 +297,7 @@ theorem quotient_map_eq_iff {r r' : E.CompleteResolution} (φ ψ : r.complex ⟶
 instance : hE.stableToHomotopyCategory.Full :=
   Functor.Full.of_iso hE.stableToCompleteResolutionHomotopyCategoryCompιIso
 
-/-- `K_ac(P)` is the essential image of the complete-resolution functor. -/
+/-- $`K_{\mathrm{ac}}(P)` is the essential image of the complete-resolution functor. -/
 theorem completeResolutionComplex_eq_essImage :
     E.completeResolutionComplex = hE.stableToHomotopyCategory.essImage := by
   ext K

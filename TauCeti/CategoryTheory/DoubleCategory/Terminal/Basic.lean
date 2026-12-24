@@ -8,16 +8,22 @@ module
 public import Mathlib.CategoryTheory.PUnit
 public import TauCeti.CategoryTheory.DoubleCategory.CommutativeSquares
 public import TauCeti.CategoryTheory.DoubleCategory.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The terminal strict double category
 
-The commutative squares of the one-object discrete category `Discrete PUnit` form a
-terminal strict double category `TauCeti.StrictDoubleCategory.terminal`: every strict
-double category admits a unique strict double functor to it.
+The commutative squares of the one-object discrete category {lean}`CategoryTheory.Discrete PUnit`
+form a terminal strict double category {forward}`TauCeti.StrictDoubleCategory.terminal`: every
+strict double category admits a unique strict double functor to it.
 
-Any two universe instances `terminal.{u₁}` and `terminal.{u₂}` are strictly double
-isomorphic (`terminal.iso`), since all objects, arrows and cells are unique.
+Any two universe instances
+{forward_lean (ns := TauCeti.StrictDoubleCategory.terminal)}`terminal.{u₁}` and
+{forward_lean (ns := TauCeti.StrictDoubleCategory.terminal)}`terminal.{u₂}` are strictly double
+isomorphic ({forward (full := TauCeti.StrictDoubleCategory.terminal.iso)}`terminal.iso`), since all
+objects, arrows and cells are unique.
 -/
 
 public section
@@ -28,8 +34,8 @@ namespace TauCeti.StrictDoubleCategory
 
 open CategoryTheory DoubleCategoryStruct
 
-/-- The terminal strict double category at object and edge universe `u`: commutative
-squares in the one-object discrete category `Discrete PUnit.{u + 1}`. -/
+/-- The terminal strict double category at object and edge universe $`u`: commutative
+squares in the one-object discrete category {lean}`Discrete PUnit.{u + 1}`. -/
 abbrev terminal : StrictDoubleCategory.{0} (Discrete PUnit.{u + 1})
     (inferInstance : Category.{u} (Discrete PUnit.{u + 1}))
     (inferInstance : Category.{u} (Discrete PUnit.{u + 1})) :=
@@ -37,7 +43,7 @@ abbrev terminal : StrictDoubleCategory.{0} (Discrete PUnit.{u + 1})
 
 namespace terminal
 
-/-- Every boundary in `terminal` carries a unique cell. -/
+/-- Every boundary in {name}`terminal` carries a unique cell. -/
 noncomputable instance uniqueCell {a b c d : Discrete PUnit.{u + 1}}
     (p : a ⟶ b) (q : c ⟶ d) (l : a ⟶ c) (r : b ⟶ d) :
     Unique (terminal.{u}.Cell p q l r) where
@@ -46,7 +52,7 @@ noncomputable instance uniqueCell {a b c d : Discrete PUnit.{u + 1}}
 
 variable {O : Type u} {H : Category.{h} O} {V : Category.{v} O}
 
-/-- The unique strict double functor from any strict double category into `terminal`. -/
+/-- The unique strict double functor from any strict double category into {name}`terminal`. -/
 noncomputable def toTerminal (D : StrictDoubleCategory.{s} O H V) :
     StrictDoubleFunctor D terminal.{w} where
   obj _ := Discrete.mk PUnit.unit
@@ -80,12 +86,12 @@ theorem toTerminal_map (D : StrictDoubleCategory.{s} O H V) {a b c d : O}
     (α : D.Cell p q l r) :
     (toTerminal D).map α = (default : terminal.{w}.Cell _ _ _ _) := (rfl)
 
-/-- Any two strict double functors into `terminal` are equal. -/
+/-- Any two strict double functors into {name}`terminal` are equal. -/
 theorem functor_ext {D : StrictDoubleCategory.{s} O H V}
     (F G : StrictDoubleFunctor D terminal.{w}) : F = G :=
   StrictDoubleFunctor.ext_of_subsingleton F G
 
-/-- `terminal` has a unique strict double functor from every strict double category. -/
+/-- {name}`terminal` has a unique strict double functor from every strict double category. -/
 noncomputable instance uniqueFunctor (D : StrictDoubleCategory.{s} O H V) :
     Unique (StrictDoubleFunctor D terminal.{w}) where
   default := toTerminal D
@@ -104,7 +110,7 @@ theorem toTerminal_self :
     toTerminal terminal.{u} = StrictDoubleFunctor.id terminal.{u} :=
   functor_ext _ _
 
-/-- Any two universe instances of `terminal` are strictly double isomorphic. -/
+/-- Any two universe instances of {name}`terminal` are strictly double isomorphic. -/
 noncomputable def iso : StrictDoubleIso terminal.{u₁} terminal.{u₂} where
   hom := toTerminal _
   inv := toTerminal _

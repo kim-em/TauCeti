@@ -12,27 +12,34 @@ public import Mathlib.SetTheory.Cardinal.Order
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import TauCeti.ModelTheory.Substructures.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinal-bounded cofiltered closure of arrows
 
-`Set.cofilteredArrowClosure` enlarges a set of arrows in a cofiltered category
-by adding endpoint identities, composites, and chosen cone and equalizing arrows. Unlike
-full subcategory closure, it need not add all morphisms between its objects. It is monotone
-in the generating set. `Set.mem_cofilteredArrowClosure_iff` characterizes membership by closed
-supersets, `Set.cofilteredArrowClosure_idem` gives idempotence, and
-`Set.mk_cofilteredArrowClosure_le` bounds the cardinal by `max ℵ₀ #s` for generators `s`.
+{forward}`Set.cofilteredArrowClosure` enlarges a set of arrows in a cofiltered category by adding
+endpoint identities, composites, and chosen cone and equalizing arrows. Unlike full subcategory
+closure, it need not add all morphisms between its objects. It is monotone in the generating set.
+{forward}`Set.mem_cofilteredArrowClosure_iff` characterizes membership by closed supersets,
+{forward}`Set.cofilteredArrowClosure_idem` gives idempotence, and
+{forward}`Set.mk_cofilteredArrowClosure_le` bounds the cardinal by $`\max(\aleph_0, \#s)` for
+generators $`s`.
 
-The closure spans a subcategory `Set.CofilteredArrowClosureCat s` of `C`, which is in general not
-full: its objects are those whose identity lies in the closure, and its morphisms are the arrows
-of the closure. It is cofiltered or empty, cofiltered when `s` is nonempty, and its arrows
-(`Set.mk_arrow_cofilteredArrowClosureCat_le`) and objects
-(`Set.lift_mk_cofilteredArrowClosureCat_le`) number at most `max ℵ₀ #s`.
+The closure spans a subcategory {forward_lean}`Set.CofilteredArrowClosureCat s` of $`C`, which is in
+general not full: its objects are those whose identity lies in the closure, and its morphisms are
+the arrows of the closure. It is cofiltered or empty, cofiltered when $`s` is nonempty, and its
+arrows ({forward}`Set.mk_arrow_cofilteredArrowClosureCat_le`) and objects
+({forward}`Set.lift_mk_cofilteredArrowClosureCat_le`) number at most $`\max(\aleph_0, \#s)`.
 
-The construction uses Mathlib's `IsCofiltered.minToLeft`, `IsCofiltered.minToRight`,
-`IsCofiltered.eqHom` and Tau Ceti's `FirstOrder.Language.Substructure.lift_mk_closure_le`.
-It gives the closure step for the cardinal induction on cofiltered diagrams in Scholze,
-*Étale cohomology of diamonds*, Lemma 11.22 and Proposition 11.23.
+The construction uses Mathlib's
+{name (full := CategoryTheory.IsCofiltered.minToLeft)}`IsCofiltered.minToLeft`,
+{name (full := CategoryTheory.IsCofiltered.minToRight)}`IsCofiltered.minToRight`,
+{name (full := CategoryTheory.IsCofiltered.eqHom)}`IsCofiltered.eqHom` and Tau Ceti's
+{name}`FirstOrder.Language.Substructure.lift_mk_closure_le`. It gives the closure step for the
+cardinal induction on cofiltered diagrams in Scholze, _Étale cohomology of diamonds_, Lemma 11.22
+and Proposition 11.23.
 -/
 
 public section
@@ -86,9 +93,9 @@ private noncomputable instance : arrowLanguage.Structure (Arrow C) where
     (x ⟨1, f.property ▸ Nat.one_lt_two⟩)
   RelMap f := Empty.elim f
 
-/-- The least set containing `s` closed under endpoint identities, composition, and the
+/-- The least set containing {lean}`s` closed under endpoint identities, composition, and the
 chosen pair-cone and equalizing arrows of the ambient cofiltered category.
-See Scholze, *Étale cohomology of diamonds*, Lemma 11.22. -/
+See Scholze, _Étale cohomology of diamonds_, Lemma 11.22. -/
 noncomputable def cofilteredArrowClosure (s : Set (Arrow C)) : Set (Arrow C) :=
   FirstOrder.Language.Substructure.closure arrowLanguage s
 
@@ -207,8 +214,9 @@ theorem cofilteredArrowClosure_subset {t : Set (Arrow C)} (hst : s ⊆ t)
   have hT : s ⊆ T := hst
   exact FirstOrder.Language.Substructure.closure_le.mpr hT
 
-/-- An arrow belongs to the cofiltered closure of `s` exactly when it belongs to every superset
-of `s` closed under target identities, composition, and the chosen cone and equalizing arrows. -/
+/-- An arrow belongs to the cofiltered closure of {lean}`s` exactly when it belongs to every
+superset of {lean}`s` closed under target identities, composition, and the chosen cone and
+equalizing arrows. -/
 -- Not `@[simp]`: the right-hand side expands membership into a quantified closure condition.
 theorem mem_cofilteredArrowClosure_iff {a : Arrow C} : a ∈ s.cofilteredArrowClosure ↔
     ∀ t : Set (Arrow C), s ⊆ t →
@@ -242,7 +250,7 @@ theorem cofilteredArrowClosure_empty : (∅ : Set (Arrow C)).cofilteredArrowClos
   apply cofilteredArrowClosure_subset <;> simp
 
 /-- Closing a set of arrows under the chosen cofiltered operations takes at most
-`max ℵ₀ #s` arrows. -/
+{lean}`max ℵ₀ #s` arrows. -/
 theorem mk_cofilteredArrowClosure_le (s : Set (Arrow C)) :
     #s.cofilteredArrowClosure ≤ max ℵ₀ #s := by
   have hinj : Function.Injective
@@ -259,28 +267,29 @@ theorem mk_cofilteredArrowClosure_le (s : Set (Arrow C)) :
       ((lift_le_aleph0.mpr hsym).trans (le_max_left _ _)) hs
   rwa [lift_uzero] at hc
 
-/-! ### The subcategory spanned by the closure -/
+/-! ## The subcategory spanned by the closure -/
 
 section Subcategory
 
 variable (s) {t : Set (Arrow C)}
 
-/-- The objects of `C` whose identity arrow lies in the cofiltered arrow closure of `s`. -/
+/-- The objects of {lean}`C` whose identity arrow lies in the cofiltered arrow closure of {lean}`s`.
+-/
 def cofilteredArrowClosureObj : ObjectProperty C :=
   fun X ↦ Arrow.mk (𝟙 X) ∈ s.cofilteredArrowClosure
 
-/-- The morphisms between objects of `s.cofilteredArrowClosureObj` lying in the cofiltered arrow
-closure of `s`. -/
+/-- The morphisms between objects of {lean}`s.cofilteredArrowClosureObj` lying in the cofiltered
+arrow closure of {lean}`s`. -/
 def cofilteredArrowClosureHom : MorphismProperty s.cofilteredArrowClosureObj.FullSubcategory :=
   fun _ _ f ↦ Arrow.mk f.hom ∈ s.cofilteredArrowClosure
 
-/-- An object lies in `s.cofilteredArrowClosureObj` when its identity lies in the closure. -/
+/-- An object lies in {lean}`s.cofilteredArrowClosureObj` when its identity lies in the closure. -/
 @[simp]
 theorem cofilteredArrowClosureObj_iff {X : C} :
     s.cofilteredArrowClosureObj X ↔ Arrow.mk (𝟙 X) ∈ s.cofilteredArrowClosure :=
   Iff.rfl
 
-/-- A morphism satisfies `s.cofilteredArrowClosureHom` when it lies in the closure. -/
+/-- A morphism satisfies {lean}`s.cofilteredArrowClosureHom` when it lies in the closure. -/
 @[simp]
 theorem cofilteredArrowClosureHom_iff {X Y : s.cofilteredArrowClosureObj.FullSubcategory}
     (f : X ⟶ Y) : s.cofilteredArrowClosureHom f ↔ Arrow.mk f.hom ∈ s.cofilteredArrowClosure :=
@@ -290,14 +299,15 @@ instance : s.cofilteredArrowClosureHom.IsMultiplicative where
   id_mem X := X.property
   comp_mem f g hf hg := comp_mem_cofilteredArrowClosure (f := f.hom) (g := g.hom) hf hg
 
-/-- The subcategory of `C` spanned by the cofiltered arrow closure of `s`. Its objects are the
-objects of `C` whose identity lies in the closure, and its morphisms are the arrows of the
-closure; it is in general not a full subcategory. -/
+/-- The subcategory of {lean}`C` spanned by the cofiltered arrow closure of {lean}`s`. Its objects
+are the objects of {lean}`C` whose identity lies in the closure, and its morphisms are the arrows of
+the closure; it is in general not a full subcategory. -/
 abbrev CofilteredArrowClosureCat : Type _ :=
   WideSubcategory s.cofilteredArrowClosureHom
 
-/-- The inclusion of the subcategory spanned by the cofiltered arrow closure of `s`. It is
-definitionally the composite `wideSubcategoryInclusion _ ⋙ ObjectProperty.ι _`. -/
+/-- The inclusion of the subcategory spanned by the cofiltered arrow closure of {lean}`s`. It is
+definitionally the composite
+{lean}`(wideSubcategoryInclusion _ ⋙ ObjectProperty.ι _ : s.CofilteredArrowClosureCat ⥤ C)`. -/
 -- Written out as a reducible structure: through the semireducible `wideSubcategoryInclusion`,
 -- `(s.cofilteredArrowClosureι ⋙ F).obj X` is not seen as `F.obj X.obj.obj` when rewriting.
 @[simps]
@@ -311,21 +321,21 @@ instance : s.cofilteredArrowClosureι.Faithful :=
 
 variable {s}
 
-/-- The object of `s.CofilteredArrowClosureCat` given by an object of `C` whose identity lies in
-the closure. -/
+/-- The object of {lean}`s.CofilteredArrowClosureCat` given by an object of {lean}`C` whose identity
+lies in the closure. -/
 @[simps! obj_obj]
 abbrev CofilteredArrowClosureCat.mk (X : C) (hX : Arrow.mk (𝟙 X) ∈ s.cofilteredArrowClosure) :
     s.CofilteredArrowClosureCat :=
   ⟨⟨X, (cofilteredArrowClosureObj_iff s).2 hX⟩⟩
 
-/-- Every object of `s.CofilteredArrowClosureCat` is built by `CofilteredArrowClosureCat.mk` from
-its underlying object. -/
+/-- Every object of {lean}`s.CofilteredArrowClosureCat` is built by
+{name}`CofilteredArrowClosureCat.mk` from its underlying object. -/
 @[simp]
 theorem CofilteredArrowClosureCat.mk_eta (X : s.CofilteredArrowClosureCat)
     (hX : Arrow.mk (𝟙 X.obj.obj) ∈ s.cofilteredArrowClosure) : mk X.obj.obj hX = X :=
   rfl
 
-/-- The morphism of `s.CofilteredArrowClosureCat` given by an arrow of the closure. -/
+/-- The morphism of {lean}`s.CofilteredArrowClosureCat` given by an arrow of the closure. -/
 @[simps! hom_hom]
 abbrev CofilteredArrowClosureCat.homMk {X Y : s.CofilteredArrowClosureCat}
     (f : X.obj.obj ⟶ Y.obj.obj) (hf : Arrow.mk f ∈ s.cofilteredArrowClosure) : X ⟶ Y :=
@@ -361,7 +371,7 @@ theorem cofilteredArrowClosureιOfLE_map_hom_hom (h : s ⊆ t) {X Y : s.Cofilter
   rfl
 
 /-- The inclusion between the subcategories of two closures commutes with the inclusions into
-`C`. -/
+{lean}`C`. -/
 @[simp]
 theorem cofilteredArrowClosureιOfLE_comp_ι (h : s ⊆ t) :
     cofilteredArrowClosureιOfLE h ⋙ t.cofilteredArrowClosureι = s.cofilteredArrowClosureι :=
@@ -386,7 +396,7 @@ theorem isCofiltered_cofilteredArrowClosureCat (hs : s.Nonempty) :
     ⟨.mk a.left (id_left_mem_cofilteredArrowClosure (subset_cofilteredArrowClosure ha))⟩
   exact {}
 
-/-- The subcategory spanned by the closure of `s` has at most `max ℵ₀ #s` arrows. -/
+/-- The subcategory spanned by the closure of {lean}`s` has at most {lean}`max ℵ₀ #s` arrows. -/
 theorem mk_arrow_cofilteredArrowClosureCat_le (s : Set (Arrow C)) :
     #(Arrow s.CofilteredArrowClosureCat) ≤ max ℵ₀ #s := by
   -- Every arrow of the subcategory is recovered from its underlying arrow in the closure.
@@ -401,7 +411,7 @@ theorem mk_arrow_cofilteredArrowClosureCat_le (s : Set (Arrow C)) :
       arrow_mk_map_cofilteredArrowClosureι_mem b.hom⟩, rfl⟩
   exact (mk_le_of_surjective hg).trans (mk_cofilteredArrowClosure_le s)
 
-/-- The subcategory spanned by the closure of `s` has at most `max ℵ₀ #s` objects. -/
+/-- The subcategory spanned by the closure of {lean}`s` has at most {lean}`max ℵ₀ #s` objects. -/
 theorem lift_mk_cofilteredArrowClosureCat_le {C : Type u} [Category.{v} C] [IsCofilteredOrEmpty C]
     (s : Set (Arrow C)) : lift.{v} #s.CofilteredArrowClosureCat ≤ max ℵ₀ #s := by
   have hinj : Function.Injective fun X : s.CofilteredArrowClosureCat ↦ Arrow.mk (𝟙 X) :=

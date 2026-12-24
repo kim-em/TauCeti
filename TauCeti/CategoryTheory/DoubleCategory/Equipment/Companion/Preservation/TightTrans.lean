@@ -12,22 +12,26 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Oplax
 
+set_option doc.verso true
+
 /-!
 # Tight transformations on preserved companions and conjoints
 
-Any lax or oplax tight transformation `τ : F ⟶ G` between normal double functors commutes with the
-unit and counit cells of preserved companions and conjoints (`mapCompanion_unit_vcomp_appLoose`,
-`appLoose_vcomp_mapCompanion_counit`, and their `Conjoint` counterparts), and is uniquely
-determined on `C.loose` by either of those compatibility equations. Consequently, under the
-sliding bijections `slideCompanionEquiv` and `slideConjointEquiv`, the loose component cell
-`τ.appLoose C.loose` corresponds to the canonical isomorphism comparing the composites of the
-preserved companions (resp. conjoints) with chosen companions (resp. conjoints) of the tight
-components `τ.app a` and `τ.app b`.
+Any lax or oplax tight transformation $`\tau : F \longrightarrow G` between normal double functors
+commutes with the unit and counit cells of preserved companions and conjoints
+({forward}`TauCeti.LaxTightTrans.mapCompanion_unit_vcomp_appLoose`,
+{forward}`TauCeti.LaxTightTrans.appLoose_vcomp_mapCompanion_counit`, and their
+{name}`TauCeti.Conjoint` counterparts), and is uniquely determined on the loose arrow of $`C` by
+either of those compatibility equations. Consequently, under the sliding bijections
+{name}`TauCeti.slideCompanionEquiv` and {name}`TauCeti.slideConjointEquiv`, the loose component cell
+the component of $`\tau` at the loose arrow of $`C` corresponds to the canonical isomorphism
+comparing the composites of the preserved companions (resp. conjoints) with chosen companions (resp.
+conjoints) of the tight components $`\tau_a` and $`\tau_b`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   §6 (paragraph after Example 6.4).
 -/
 
@@ -81,8 +85,8 @@ theorem appLoose_vcomp_mapCompanion_counit {F G : LaxDoubleFunctor D E}
     ← PseudoDoubleCategory.vcomp_assoc (F.mapCell C.counit) (F.mapUnitIso b).inv
       (unitCell (τ.app b)) (f₁₂ := F.map f) (g₁₂ := 𝟙 (F.obj b))]
 
-/-- Pasting `τ.appLoose C.loose` between `(F.mapCompanion C).unit` and `(G.mapCompanion C).counit`
-yields `unitCell (τ.app a ≫ G.map f)`. -/
+/-- Pasting {lean}`τ.appLoose C.loose` between {lean}`(F.mapCompanion C).unit` and
+{lean}`(G.mapCompanion C).counit` yields {lean}`unitCell (τ.app a ≫ G.map f)`. -/
 theorem mapCompanion_unit_vcomp_appLoose_vcomp_counit {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f) :
@@ -93,9 +97,9 @@ theorem mapCompanion_unit_vcomp_appLoose_vcomp_counit {F G : LaxDoubleFunctor D 
   Companion.unit_vcomp_vcomp_counit_of_counit (F.mapCompanion C) (G.mapCompanion C)
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapCompanion_counit C)
 
-/-- Under `slideCompanionEquiv`, the loose component `τ.appLoose C.loose` of a lax tight
-transformation corresponds to the canonical isomorphism comparing `(F.mapCompanion C).comp Tb`
-with `Ta.comp (G.mapCompanion C)`. -/
+/-- Under {name}`slideCompanionEquiv`, the loose component {lean}`τ.appLoose C.loose` of a lax tight
+transformation corresponds to the canonical isomorphism comparing {lean}`(F.mapCompanion C).comp Tb`
+with {lean}`Ta.comp (G.mapCompanion C)`. -/
 theorem slideCompanionEquiv_appLoose {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -106,7 +110,8 @@ theorem slideCompanionEquiv_appLoose {F G : LaxDoubleFunctor D E}
   slideCompanionEquiv_eq_uniqueUpToIso_of_counit (F.mapCompanion C) (G.mapCompanion C) Ta Tb
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapCompanion_counit C)
 
-/-- The slid loose component `slideCompanionEquiv Ta Tb (τ.appLoose C.loose)` is invertible. -/
+/-- The slid loose component {lean}`slideCompanionEquiv Ta Tb (τ.appLoose C.loose)` is invertible.
+-/
 instance isIsoCell_slideCompanionEquiv_appLoose {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -115,8 +120,8 @@ instance isIsoCell_slideCompanionEquiv_appLoose {F G : LaxDoubleFunctor D E}
   rw [τ.slideCompanionEquiv_appLoose C Ta Tb]
   exact CellIso.isIsoCell _
 
-/-- The loose component `τ.appLoose C.loose` on a companion is uniquely determined by commuting
-with the unit cell of `F.mapCompanion C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a companion is uniquely determined by
+commuting with the unit cell of {lean}`F.mapCompanion C`. -/
 theorem eq_appLoose_of_mapCompanion_unit {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -128,8 +133,8 @@ theorem eq_appLoose_of_mapCompanion_unit {F G : LaxDoubleFunctor D E}
     (Category.id_comp (τ.app a)) (τ.naturality f)
     (hβ.trans (τ.mapCompanion_unit_vcomp_appLoose C).symm)
 
-/-- The loose component `τ.appLoose C.loose` on a companion is uniquely determined by commuting
-with the counit cell of `G.mapCompanion C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a companion is uniquely determined by
+commuting with the counit cell of {lean}`G.mapCompanion C`. -/
 theorem eq_appLoose_of_mapCompanion_counit {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -177,8 +182,8 @@ theorem appLoose_vcomp_mapConjoint_counit {F G : LaxDoubleFunctor D E}
     ← PseudoDoubleCategory.vcomp_assoc (F.mapCell C.counit) (F.mapUnitIso b).inv
       (unitCell (τ.app b)) (f₁₂ := 𝟙 (F.obj b)) (g₁₂ := F.map f)]
 
-/-- Pasting `τ.appLoose C.loose` between `(F.mapConjoint C).unit` and `(G.mapConjoint C).counit`
-yields `unitCell (τ.app a ≫ G.map f)`. -/
+/-- Pasting {lean}`τ.appLoose C.loose` between {lean}`(F.mapConjoint C).unit` and
+{lean}`(G.mapConjoint C).counit` yields {lean}`unitCell (τ.app a ≫ G.map f)`. -/
 theorem mapConjoint_unit_vcomp_appLoose_vcomp_counit {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f) :
@@ -189,9 +194,9 @@ theorem mapConjoint_unit_vcomp_appLoose_vcomp_counit {F G : LaxDoubleFunctor D E
   Conjoint.unit_vcomp_vcomp_counit_of_counit (F.mapConjoint C) (G.mapConjoint C)
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapConjoint_counit C)
 
-/-- Under `slideConjointEquiv`, the loose component `τ.appLoose C.loose` of a lax tight
-transformation corresponds to the canonical isomorphism comparing `(F.mapConjoint C).comp Tb`
-with `Ta.comp (G.mapConjoint C)`. -/
+/-- Under {name}`slideConjointEquiv`, the loose component {lean}`τ.appLoose C.loose` of a lax tight
+transformation corresponds to the canonical isomorphism comparing {lean}`(F.mapConjoint C).comp Tb`
+with {lean}`Ta.comp (G.mapConjoint C)`. -/
 theorem slideConjointEquiv_appLoose {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -202,7 +207,7 @@ theorem slideConjointEquiv_appLoose {F G : LaxDoubleFunctor D E}
   slideConjointEquiv_eq_uniqueUpToIso_of_counit (F.mapConjoint C) (G.mapConjoint C) Ta Tb
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapConjoint_counit C)
 
-/-- The slid loose component `slideConjointEquiv Tb Ta (τ.appLoose C.loose)` is invertible. -/
+/-- The slid loose component {lean}`slideConjointEquiv Tb Ta (τ.appLoose C.loose)` is invertible. -/
 instance isIsoCell_slideConjointEquiv_appLoose {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -211,8 +216,8 @@ instance isIsoCell_slideConjointEquiv_appLoose {F G : LaxDoubleFunctor D E}
   rw [τ.slideConjointEquiv_appLoose C Ta Tb]
   exact CellIso.isIsoCell _
 
-/-- The loose component `τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
-with the unit cell of `F.mapConjoint C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
+with the unit cell of {lean}`F.mapConjoint C`. -/
 theorem eq_appLoose_of_mapConjoint_unit {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -224,8 +229,8 @@ theorem eq_appLoose_of_mapConjoint_unit {F G : LaxDoubleFunctor D E}
     (τ.naturality f) (Category.id_comp (τ.app a))
     (hβ.trans (τ.mapConjoint_unit_vcomp_appLoose C).symm)
 
-/-- The loose component `τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
-with the counit cell of `G.mapConjoint C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
+with the counit cell of {lean}`G.mapConjoint C`. -/
 theorem eq_appLoose_of_mapConjoint_counit {F G : LaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : LaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -280,8 +285,8 @@ theorem appLoose_vcomp_mapCompanion_counit {F G : OplaxDoubleFunctor D E}
     ← PseudoDoubleCategory.vcomp_assoc (F.mapCell C.counit) (F.mapUnit b) (unitCell (τ.app b))
       (f₁₂ := F.map f) (g₁₂ := 𝟙 (F.obj b))]
 
-/-- Pasting `τ.appLoose C.loose` between `(F.mapCompanion C).unit` and `(G.mapCompanion C).counit`
-yields `unitCell (τ.app a ≫ G.map f)`. -/
+/-- Pasting {lean}`τ.appLoose C.loose` between {lean}`(F.mapCompanion C).unit` and
+{lean}`(G.mapCompanion C).counit` yields {lean}`unitCell (τ.app a ≫ G.map f)`. -/
 theorem mapCompanion_unit_vcomp_appLoose_vcomp_counit {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f) :
@@ -292,9 +297,9 @@ theorem mapCompanion_unit_vcomp_appLoose_vcomp_counit {F G : OplaxDoubleFunctor 
   Companion.unit_vcomp_vcomp_counit_of_counit (F.mapCompanion C) (G.mapCompanion C)
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapCompanion_counit C)
 
-/-- Under `slideCompanionEquiv`, the loose component `τ.appLoose C.loose` of an oplax tight
-transformation corresponds to the canonical isomorphism comparing `(F.mapCompanion C).comp Tb`
-with `Ta.comp (G.mapCompanion C)`. -/
+/-- Under {name}`slideCompanionEquiv`, the loose component {lean}`τ.appLoose C.loose` of an oplax
+tight transformation corresponds to the canonical isomorphism comparing
+{lean}`(F.mapCompanion C).comp Tb` with {lean}`Ta.comp (G.mapCompanion C)`. -/
 theorem slideCompanionEquiv_appLoose {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -305,7 +310,8 @@ theorem slideCompanionEquiv_appLoose {F G : OplaxDoubleFunctor D E}
   slideCompanionEquiv_eq_uniqueUpToIso_of_counit (F.mapCompanion C) (G.mapCompanion C) Ta Tb
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapCompanion_counit C)
 
-/-- The slid loose component `slideCompanionEquiv Ta Tb (τ.appLoose C.loose)` is invertible. -/
+/-- The slid loose component {lean}`slideCompanionEquiv Ta Tb (τ.appLoose C.loose)` is invertible.
+-/
 instance isIsoCell_slideCompanionEquiv_appLoose {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -314,8 +320,8 @@ instance isIsoCell_slideCompanionEquiv_appLoose {F G : OplaxDoubleFunctor D E}
   rw [τ.slideCompanionEquiv_appLoose C Ta Tb]
   exact CellIso.isIsoCell _
 
-/-- The loose component `τ.appLoose C.loose` on a companion is uniquely determined by commuting
-with the unit cell of `F.mapCompanion C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a companion is uniquely determined by
+commuting with the unit cell of {lean}`F.mapCompanion C`. -/
 theorem eq_appLoose_of_mapCompanion_unit {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -327,8 +333,8 @@ theorem eq_appLoose_of_mapCompanion_unit {F G : OplaxDoubleFunctor D E}
     (Category.id_comp (τ.app a)) (τ.naturality f)
     (hβ.trans (τ.mapCompanion_unit_vcomp_appLoose C).symm)
 
-/-- The loose component `τ.appLoose C.loose` on a companion is uniquely determined by commuting
-with the counit cell of `G.mapCompanion C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a companion is uniquely determined by
+commuting with the counit cell of {lean}`G.mapCompanion C`. -/
 theorem eq_appLoose_of_mapCompanion_counit {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Companion f)
@@ -376,8 +382,8 @@ theorem appLoose_vcomp_mapConjoint_counit {F G : OplaxDoubleFunctor D E}
     ← PseudoDoubleCategory.vcomp_assoc (F.mapCell C.counit) (F.mapUnit b) (unitCell (τ.app b))
       (f₁₂ := 𝟙 (F.obj b)) (g₁₂ := F.map f)]
 
-/-- Pasting `τ.appLoose C.loose` between `(F.mapConjoint C).unit` and `(G.mapConjoint C).counit`
-yields `unitCell (τ.app a ≫ G.map f)`. -/
+/-- Pasting {lean}`τ.appLoose C.loose` between {lean}`(F.mapConjoint C).unit` and
+{lean}`(G.mapConjoint C).counit` yields {lean}`unitCell (τ.app a ≫ G.map f)`. -/
 theorem mapConjoint_unit_vcomp_appLoose_vcomp_counit {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f) :
@@ -388,9 +394,9 @@ theorem mapConjoint_unit_vcomp_appLoose_vcomp_counit {F G : OplaxDoubleFunctor D
   Conjoint.unit_vcomp_vcomp_counit_of_counit (F.mapConjoint C) (G.mapConjoint C)
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapConjoint_counit C)
 
-/-- Under `slideConjointEquiv`, the loose component `τ.appLoose C.loose` of an oplax tight
-transformation corresponds to the canonical isomorphism comparing `(F.mapConjoint C).comp Tb`
-with `Ta.comp (G.mapConjoint C)`. -/
+/-- Under {name}`slideConjointEquiv`, the loose component {lean}`τ.appLoose C.loose` of an oplax
+tight transformation corresponds to the canonical isomorphism comparing
+{lean}`(F.mapConjoint C).comp Tb` with {lean}`Ta.comp (G.mapConjoint C)`. -/
 theorem slideConjointEquiv_appLoose {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -401,7 +407,7 @@ theorem slideConjointEquiv_appLoose {F G : OplaxDoubleFunctor D E}
   slideConjointEquiv_eq_uniqueUpToIso_of_counit (F.mapConjoint C) (G.mapConjoint C) Ta Tb
     (τ.naturality f) (τ.appLoose C.loose) (τ.appLoose_vcomp_mapConjoint_counit C)
 
-/-- The slid loose component `slideConjointEquiv Tb Ta (τ.appLoose C.loose)` is invertible. -/
+/-- The slid loose component {lean}`slideConjointEquiv Tb Ta (τ.appLoose C.loose)` is invertible. -/
 instance isIsoCell_slideConjointEquiv_appLoose {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -410,8 +416,8 @@ instance isIsoCell_slideConjointEquiv_appLoose {F G : OplaxDoubleFunctor D E}
   rw [τ.slideConjointEquiv_appLoose C Ta Tb]
   exact CellIso.isIsoCell _
 
-/-- The loose component `τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
-with the unit cell of `F.mapConjoint C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
+with the unit cell of {lean}`F.mapConjoint C`. -/
 theorem eq_appLoose_of_mapConjoint_unit {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)
@@ -423,8 +429,8 @@ theorem eq_appLoose_of_mapConjoint_unit {F G : OplaxDoubleFunctor D E}
     (τ.naturality f) (Category.id_comp (τ.app a))
     (hβ.trans (τ.mapConjoint_unit_vcomp_appLoose C).symm)
 
-/-- The loose component `τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
-with the counit cell of `G.mapConjoint C`. -/
+/-- The loose component {lean}`τ.appLoose C.loose` on a conjoint is uniquely determined by commuting
+with the counit cell of {lean}`G.mapConjoint C`. -/
 theorem eq_appLoose_of_mapConjoint_counit {F G : OplaxDoubleFunctor D E}
     [F.IsNormal] [G.IsNormal] (τ : OplaxTightTrans F G)
     {a b : D} {f : a ⟶ b} (C : Conjoint f)

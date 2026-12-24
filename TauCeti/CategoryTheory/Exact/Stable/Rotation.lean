@@ -7,26 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulation
 
+set_option doc.verso true
+
 /-!
 # Rotation of triangles in a Frobenius stable category
 
-The cone sequence of a morphism `f : X ⟶ Y` is the conflation
+The cone sequence of a morphism $`f : X \longrightarrow Y` is the conflation
 
-`Y ⟶ cone(f) ⟶ ΣX`.
+$`Y \longrightarrow \operatorname{cone}(f) \longrightarrow \Sigma X`.
 
-Its connecting morphism is the negative of the suspension of `f`. Consequently the rotation of
-the stable cone triangle of `f` is isomorphic to the stable conflation triangle of this cone
+Its connecting morphism is the negative of the suspension of $`f`. Consequently the rotation of
+the stable cone triangle of $`f` is isomorphic to the stable conflation triangle of this cone
 sequence. Since every distinguished stable triangle is isomorphic to a conflation triangle and
 every such triangle is isomorphic to a cone triangle, distinguished stable triangles are closed
 under forward rotation.
 
 Conversely, a triangle whose rotation is distinguished is itself distinguished. For a conflation
-`X ⟶ Y ⟶ Z`, pull the chosen loop conflation `ΩZ ⟶ P(Z) ⟶ Z` back along `Y ⟶ Z`. This gives a
-conflation `ΩZ ⟶ W ⟶ Y` whose middle term `W` is stably isomorphic to `X`, because `P(Z)` is
-projective. The rotation of its standard triangle is isomorphic to the standard triangle of
-`X ⟶ Y ⟶ Z`, through the stable isomorphism `Z ≅ ΣΩZ` given by the connecting map of the loop
-conflation. Since rotation is an autoequivalence of the category of triangles, the backward
-direction follows.
+$`X \longrightarrow Y \longrightarrow Z`, pull the chosen loop conflation
+$`\Omega Z \longrightarrow P(Z) \longrightarrow Z` back along $`Y \longrightarrow Z`. This gives a
+conflation $`\Omega Z \longrightarrow W \longrightarrow Y` whose middle term $`W` is stably
+isomorphic to $`X`, because $`P(Z)` is projective. The rotation of its standard triangle is
+isomorphic to the standard triangle of $`X \longrightarrow Y \longrightarrow Z`, through the stable
+isomorphism $`Z \cong \Sigma \Omega Z` given by the connecting map of the loop conflation. Since
+rotation is an autoequivalence of the category of triangles, the backward direction follows.
 
 This is the rotation construction in Happel, *Triangulated Categories in the Representation
 Theory of Finite Dimensional Algebras*, Chapter I, Section 2.
@@ -44,8 +47,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C] {E : ExactStructure C} (hE : E.IsFrobenius)
   {X Y : C}
 
-/-- The extension from `cone(f)` to the chosen injective for `Y` used to compute the connecting
-morphism of the cone sequence. -/
+/-- The extension from $`\operatorname{cone}(f)` to the chosen injective for {lean}`Y` used to
+compute the connecting morphism of the cone sequence. -/
 private noncomputable def coneSequenceMiddleMap (f : X ⟶ Y) :
     hE.coneObj f ⟶ hE.suspensionInjective Y :=
   (hE.isPushout_cone f).desc
@@ -69,7 +72,7 @@ private theorem coneConnectingMap_comp_neg_cokernelMap (f : X ⟶ Y) :
       (hE.suspensionPresentation Y).zero]
     simp
 
-/-- The connecting morphism of the cone sequence is the negative of the map induced by `f` on
+/-- The connecting morphism of the cone sequence is the negative of the map induced by {lean}`f` on
 the chosen suspension objects, after passing to the stable category. -/
 @[simp]
 theorem projectiveStableFunctor_map_connectingMap_coneSequence (f : X ⟶ Y) :
@@ -151,18 +154,20 @@ theorem rotate_stable_distinguished_triangle
   exact hE.stableDistinguishedTriangles_isomorphic
     (hE.stableConeTriangle_rotate_mem S.f) i.symm
 
-/-! ### Every standard triangle is a rotation -/
+/-! ## Every standard triangle is a rotation -/
 
 section LoopBaseChange
 
 variable {S : ShortComplex C} (hS : E.Conflation S)
 
-/-- The chosen loop conflation `ΩZ ⟶ P(Z) ⟶ Z`, as a short complex. -/
+/-- The chosen loop conflation $`\Omega Z \longrightarrow P(Z) \longrightarrow Z`, as a short
+complex. -/
 private noncomputable abbrev loopSequence (Z : C) : ShortComplex C :=
   ShortComplex.mk (hE.enoughProjectives.loopInflation Z) (hE.enoughProjectives.loopDeflation Z)
     (hE.enoughProjectives.loopInflation_comp_loopDeflation Z)
 
-/-- A lift `P(Z) ⟶ Y` of the loop deflation along the deflation `Y ⟶ Z`. -/
+/-- A lift $`P(Z) \longrightarrow Y` of the loop deflation along the deflation
+$`Y \longrightarrow Z`. -/
 private noncomputable def loopLift : hE.enoughProjectives.loopProjective S.X₃ ⟶ S.X₂ :=
   (hE.enoughProjectives.isProjective_loopProjective S.X₃).factorThru (E.isDeflation_g hS)
     (hE.enoughProjectives.loopDeflation S.X₃)
@@ -172,7 +177,8 @@ private theorem loopLift_comp_g :
     hE.loopLift hS ≫ S.g = hE.enoughProjectives.loopDeflation S.X₃ :=
   isProjective.factorThru_comp _ _ _
 
-/-- The map `ΩZ ⟶ X` induced on kernels by the lift `P(Z) ⟶ Y`. -/
+/-- The map $`\Omega Z \longrightarrow X` induced on kernels by the lift $`P(Z) \longrightarrow Y`.
+-/
 private noncomputable def loopToX₁ : hE.enoughProjectives.loopObj S.X₃ ⟶ S.X₁ :=
   (E.isKernelCokernelPair S hS).lift
     (hE.enoughProjectives.loopInflation S.X₃ ≫ hE.loopLift hS) (by simp)
@@ -182,7 +188,8 @@ private theorem loopToX₁_f : hE.loopToX₁ hS ≫ S.f =
     hE.enoughProjectives.loopInflation S.X₃ ≫ hE.loopLift hS :=
   (E.isKernelCokernelPair S hS).lift_f _ _
 
-/-- The morphism from the loop conflation of `Z` to `X ⟶ Y ⟶ Z`, the identity on `Z`. -/
+/-- The morphism from the loop conflation of $`Z` to $`X \longrightarrow Y \longrightarrow Z`, the
+identity on $`Z`. -/
 private noncomputable def loopSequenceHom : hE.loopSequence S.X₃ ⟶ S where
   τ₁ := hE.loopToX₁ hS
   τ₂ := hE.loopLift hS
@@ -195,7 +202,8 @@ deflation `Y ⟶ Z`. -/
 variable {W : C} {v : W ⟶ hE.enoughProjectives.loopProjective S.X₃} {w : W ⟶ S.X₂}
   (sq : IsPullback v w (hE.enoughProjectives.loopDeflation S.X₃) S.g)
 
-/-- The base change `ΩZ ⟶ W ⟶ Y` of the loop conflation of `Z` along `Y ⟶ Z`. -/
+/-- The base change $`\Omega Z \longrightarrow W \longrightarrow Y` of the loop conflation of $`Z`
+along $`Y \longrightarrow Z`. -/
 private noncomputable abbrev loopBaseChange : ShortComplex C :=
   ShortComplex.mk (baseChangeι (hE.loopSequence S.X₃) sq) w (by simp)
 
@@ -204,7 +212,7 @@ private theorem conflation_loopBaseChange : E.Conflation (hE.loopBaseChange sq) 
     (hE.enoughProjectives.conflation_loopInflation_loopDeflation S.X₃) sq
   rwa [baseChange_def] at h
 
-/-- The morphism from the base-changed conflation to the loop conflation of `Z`. -/
+/-- The morphism from the base-changed conflation to the loop conflation of $`Z`. -/
 private noncomputable def loopBaseChangeHom :
     hE.loopBaseChange sq ⟶ hE.loopSequence S.X₃ where
   τ₁ := 𝟙 _
@@ -213,7 +221,7 @@ private noncomputable def loopBaseChangeHom :
   comm₁₂ := by simp
   comm₂₃ := sq.w
 
-/-- The map `X ⟶ W` with components `0` and `X ⟶ Y`. -/
+/-- The map $`X \longrightarrow W` with components $`0` and $`X \longrightarrow Y`. -/
 private noncomputable def toLoopPullback : S.X₁ ⟶ W :=
   sq.lift 0 S.f (by simp)
 
@@ -225,7 +233,7 @@ private theorem toLoopPullback_fst : hE.toLoopPullback sq ≫ v = 0 :=
 private theorem toLoopPullback_snd : hE.toLoopPullback sq ≫ w = S.f :=
   IsPullback.lift_snd _ _ _ _
 
-/-- The section `P(Z) ⟶ W` with components the identity and the chosen lift. -/
+/-- The section $`P(Z) \longrightarrow W` with components the identity and the chosen lift. -/
 private noncomputable def loopPullbackSection :
     hE.enoughProjectives.loopProjective S.X₃ ⟶ W :=
   sq.lift (𝟙 _) (hE.loopLift hS) (by simp)
@@ -238,7 +246,8 @@ private theorem loopPullbackSection_fst : hE.loopPullbackSection hS sq ≫ v = �
 private theorem loopPullbackSection_snd : hE.loopPullbackSection hS sq ≫ w = hE.loopLift hS :=
   IsPullback.lift_snd _ _ _ _
 
-/-- The retraction `W ⟶ X`, induced by `W ⟶ Y` minus the part through `P(Z)`. -/
+/-- The retraction $`W \longrightarrow X`, induced by $`W \longrightarrow Y` minus the part through
+$`P(Z)`. -/
 private noncomputable def fromLoopPullback : W ⟶ S.X₁ :=
   (E.isKernelCokernelPair S hS).lift (w - v ≫ hE.loopLift hS) (by
     rw [Preadditive.sub_comp, Category.assoc, loopLift_comp_g, ← sq.w, sub_self])
@@ -258,7 +267,7 @@ private theorem fromLoopPullback_comp_toLoopPullback :
   apply sq.hom_ext <;> simp
 
 include hS in
-/-- The map `X ⟶ W` becomes an isomorphism in the stable category. -/
+/-- The map $`X \longrightarrow W` becomes an isomorphism in the stable category. -/
 private theorem isIso_projectiveStableFunctor_map_toLoopPullback :
     IsIso (E.projectiveStableFunctor.map (hE.toLoopPullback sq)) := by
   refine ⟨⟨E.projectiveStableFunctor.map (hE.fromLoopPullback hS sq), ?_, ?_⟩⟩
@@ -270,7 +279,8 @@ private theorem isIso_projectiveStableFunctor_map_toLoopPullback :
     exact ObjectProperty.factorsThrough_comp _
       (hE.enoughProjectives.isProjective_loopProjective S.X₃) _ _
 
-/-- In the stable category, the inflation `ΩZ ⟶ W` is the negative of `ΩZ ⟶ X ⟶ W`. -/
+/-- In the stable category, the inflation $`\Omega Z \longrightarrow W` is the negative of
+$`\Omega Z \longrightarrow X \longrightarrow W`. -/
 private theorem projectiveStableFunctor_map_loopBaseChange_f :
     E.projectiveStableFunctor.map (hE.loopBaseChange sq).f =
       -E.projectiveStableFunctor.map (hE.loopToX₁ hS ≫ hE.toLoopPullback sq) := by
@@ -282,8 +292,9 @@ private theorem projectiveStableFunctor_map_loopBaseChange_f :
   exact ObjectProperty.factorsThrough_comp _
     (hE.enoughProjectives.isProjective_loopProjective S.X₃) _ _
 
-/-- The standard triangle of a conflation `X ⟶ Y ⟶ Z` is isomorphic to the rotation of the
-standard triangle of its base change `ΩZ ⟶ W ⟶ Y` of the loop conflation of `Z`. -/
+/-- The standard triangle of a conflation $`X \longrightarrow Y \longrightarrow Z` is isomorphic to
+the rotation of the standard triangle of its base change
+$`\Omega Z \longrightarrow W \longrightarrow Y` of the loop conflation of $`Z`. -/
 private noncomputable def stableConflationTriangleIsoRotateLoopBaseChange :
     letI := hE.stableHasShift
     hE.stableConflationTriangle S hS ≅

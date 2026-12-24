@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Quintet.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Bicategory
 
+set_option doc.verso true
+
 /-!
 # Horizontal evaluation of quintets
 
@@ -18,8 +20,8 @@ quintets with path boundaries to be evaluated before evaluating the paths.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
 -/
 
 public section

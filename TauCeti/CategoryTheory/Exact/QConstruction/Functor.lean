@@ -7,17 +7,20 @@ module
 
 public import TauCeti.CategoryTheory.Exact.AdmissibleBaseChange
 public import TauCeti.CategoryTheory.Exact.QConstruction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors out of Quillen's Q-construction
 
 Every Q-morphism of an exact category factors as a reversed deflation followed by an inflation.
-Hence a functor out of `Q(E)` is determined by its values on objects, its covariant values on
+Hence a functor out of $`Q(E)` is determined by its values on objects, its covariant values on
 inflations and its contravariant values on deflations. Conversely, this file shows that such values
 extend to a functor when both assignments preserve identities and composites and, for every
 bicartesian square
 
-```text
+```
 W --p--> X
 |        |
 j        i
@@ -25,9 +28,9 @@ v        v
 Y --q--> Z
 ```
 
-whose maps `p` and `q` are deflations and whose maps `j` and `i` are inflations, the value of `i`
-followed by the value of `q` equals the value of `p` followed by the value of `j`. In `Q(E)` these
-are the relations by which spans compose.
+whose maps $`p` and $`q` are deflations and whose maps $`j` and $`i` are inflations, the value of
+$`i` followed by the value of $`q` equals the value of $`p` followed by the value of $`j`. In
+$`Q(E)` these are the relations by which spans compose.
 
 As an application, a conflation-exact functor induces a functor between Q-constructions,
 compatible on the nose with identities and composites, and a natural isomorphism of
@@ -35,45 +38,51 @@ conflation-exact functors induces a natural isomorphism of the induced functors.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.QConstruction.FunctorData`: object values together with covariant
+* {forward}`TauCeti.ExactStructure.QConstruction.FunctorData`: object values together with covariant
   values on inflations and contravariant values on deflations, subject to the relations of
-  `Q(E)`.
-* `TauCeti.ExactStructure.QConstruction.lift`: the functor out of `Q(E)` defined by such data.
-* `TauCeti.ExactStructure.QConstruction.mkNatTrans` and
-  `TauCeti.ExactStructure.QConstruction.mkNatIso`: natural transformations and isomorphisms
-  between functors out of `Q(E)`, from components natural with respect to inflations and
+  $`Q(E)`.
+* {forward}`TauCeti.ExactStructure.QConstruction.lift`: the functor out of $`Q(E)` defined by such
+  data.
+* {forward}`TauCeti.ExactStructure.QConstruction.mkNatTrans` and
+  {forward}`TauCeti.ExactStructure.QConstruction.mkNatIso`: natural transformations and isomorphisms
+  between functors out of $`Q(E)`, from components natural with respect to inflations and
   reversed deflations.
-* `TauCeti.ExactStructure.QConstruction.map`: the functor `Q(E) ⥤ Q(E')` induced by a
+* {forward}`TauCeti.ExactStructure.QConstruction.map`: the functor $`Q(E) \to Q(E')` induced by a
   conflation-exact functor.
-* `TauCeti.ExactStructure.QConstruction.mapZeroObject`: the induced functor sends the zero object
-  to an object isomorphic to the zero object.
-* `TauCeti.ExactStructure.QConstruction.mapNatIso`: the natural isomorphism of induced functors
-  attached to a natural isomorphism of conflation-exact functors.
+* {forward}`TauCeti.ExactStructure.QConstruction.mapZeroObject`: the induced functor sends the zero
+  object to an object isomorphic to the zero object.
+* {forward}`TauCeti.ExactStructure.QConstruction.mapNatIso`: the natural isomorphism of induced
+  functors attached to a natural isomorphism of conflation-exact functors.
 
 ## Main results
 
-* `TauCeti.ExactStructure.QConstruction.lift_map_ofInflation` and
-  `TauCeti.ExactStructure.QConstruction.lift_map_ofDeflation`: the functor `lift F` has the
-  prescribed values on inflations and on reversed deflations.
-* `TauCeti.ExactStructure.QConstruction.functor_ext`: two functors out of `Q(E)` which agree on
-  objects, on inflations and on reversed deflations are equal.
-* `TauCeti.ExactStructure.QConstruction.map_id` and
-  `TauCeti.ExactStructure.QConstruction.map_comp`: the induced functors are strictly functorial.
+* {forward}`TauCeti.ExactStructure.QConstruction.lift_map_ofInflation` and
+  {forward}`TauCeti.ExactStructure.QConstruction.lift_map_ofDeflation`: the functor
+  {forward}`TauCeti.ExactStructure.QConstruction.lift` applied to $`F` has the prescribed values on
+  inflations and on reversed deflations.
+* {forward}`TauCeti.ExactStructure.QConstruction.functor_ext`: two functors out of $`Q(E)` which
+  agree on objects, on inflations and on reversed deflations are equal.
+* {forward}`TauCeti.ExactStructure.QConstruction.map_id` and
+  {forward}`TauCeti.ExactStructure.QConstruction.map_comp`: the induced functors are strictly
+  functorial.
 
 ## Implementation notes
 
 The interface follows Mathlib's universal property of the homotopy category of a 2-truncated
-simplicial set: `SSet.Truncated.HomotopyCategory.lift`, `mkNatTrans`, `mkNatIso` and
-`functor_ext`. The relations are imposed for bicartesian squares. A pullback square of a
-deflation along an inflation is bicartesian by
-`TauCeti.ExactStructure.bicartesianSq_of_isPullback_of_isDeflation`, so the relations include
-those of the squares by which `Q(E)` composes spans.
+simplicial set:
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat")}`SSet.Truncated.HomotopyCategory.lift`,
+{forward (full := TauCeti.ExactStructure.QConstruction.mkNatTrans)}`mkNatTrans`,
+{forward (full := TauCeti.ExactStructure.QConstruction.mkNatIso)}`mkNatIso` and
+{forward (full := TauCeti.ExactStructure.QConstruction.functor_ext)}`functor_ext`. The relations are
+imposed for bicartesian squares. A pullback square of a deflation along an inflation is bicartesian
+by {name}`TauCeti.ExactStructure.bicartesianSq_of_isPullback_of_isDeflation`, so the relations
+include those of the squares by which $`Q(E)` composes spans.
 
 ## References
 
-* Daniel Quillen, *Higher algebraic K-theory: I*, in *Algebraic K-theory I*, Lecture Notes in
-  Mathematics **341** (1973), 85--147, §2, pp. 99--104.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter IV, 6.1 and
+* Daniel Quillen, _Higher algebraic K-theory: I_, in _Algebraic K-theory I_, Lecture Notes in
+  Mathematics *341* (1973), 85--147, §2, pp. 99--104.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter IV, 6.1 and
   the proof of Proposition 6.2, pp. IV.53--IV.54.
 -/
 
@@ -95,11 +104,16 @@ section Lift
 variable {D : Type u'} [Category.{v'} D]
 
 variable (E D) in
-/-- The data of a functor out of the Q-construction `Q(E)`: values `obj` on objects, covariant
-values `mapInflation` on inflations and contravariant values `mapDeflation` on deflations. Both
-assignments preserve identities and composites, and for every bicartesian square whose maps
-`p : W ⟶ X` and `q : Y ⟶ Z` are deflations and whose maps `j : W ⟶ Y` and `i : X ⟶ Z` are
-inflations, the two composites `obj X ⟶ obj Y` through `obj Z` and through `obj W` agree. -/
+/-- The data of a functor out of the Q-construction $`Q(E)`: values {name}`obj` on objects,
+covariant values
+{forward (full := TauCeti.ExactStructure.QConstruction.FunctorData.mapInflation)}`mapInflation` on
+inflations and contravariant values
+{forward (full := TauCeti.ExactStructure.QConstruction.FunctorData.mapDeflation)}`mapDeflation` on
+deflations. Both assignments preserve identities and composites, and for every bicartesian square
+whose maps $`p : W \longrightarrow X` and $`q : Y \longrightarrow Z` are deflations and whose maps
+$`j : W \longrightarrow Y` and $`i : X \longrightarrow Z` are inflations, the two composites
+$`\operatorname{obj}(X) \longrightarrow \operatorname{obj}(Y)` through $`\operatorname{obj}(Z)` and
+through $`\operatorname{obj}(W)` agree. -/
 structure FunctorData where
   /-- The value on objects. -/
   obj : C → D
@@ -120,8 +134,9 @@ structure FunctorData where
   mapDeflation_comp {X Y Z : C} (p : X ⟶ Y) (q : Y ⟶ Z) (hp : E.IsDeflation p)
     (hq : E.IsDeflation q) :
     mapDeflation (p ≫ q) (E.isDeflation_comp p q hp hq) = mapDeflation q hq ≫ mapDeflation p hp
-  /-- For a bicartesian square with deflations `p`, `q` and inflations `j`, `i`, the value of `i`
-  followed by the value of `q` is the value of `p` followed by the value of `j`. -/
+  /-- For a bicartesian square with deflations {lean}`p`, {lean}`q` and inflations {lean}`j`,
+  {lean}`i`, the value of {lean}`i` followed by the value of {lean}`q` is the value of {lean}`p`
+  followed by the value of {lean}`j`. -/
   mapInflation_comp_mapDeflation {W X Y Z : C} {p : W ⟶ X} {j : W ⟶ Y} {i : X ⟶ Z}
     {q : Y ⟶ Z} (hp : E.IsDeflation p) (hj : E.IsInflation j) (hi : E.IsInflation i)
     (hq : E.IsDeflation q) (sq : BicartesianSq p j i q) :
@@ -135,8 +150,9 @@ namespace FunctorData
 
 variable (F : FunctorData E D)
 
-/-- On an isomorphism `e`, the contravariant value followed by the covariant value is the
-identity. The relation of the bicartesian square with sides `e`, `e`, `𝟙` and `𝟙` forces this. -/
+/-- On an isomorphism {lean}`e`, the contravariant value followed by the covariant value is the
+identity. The relation of the bicartesian square with sides {lean}`e`, {lean}`e`, $`𝟙` and $`𝟙`
+forces this. -/
 @[reassoc (attr := simp)]
 theorem mapDeflation_comp_mapInflation_of_isIso {X Y : C} (e : X ⟶ Y) [IsIso e] :
     F.mapDeflation e (E.deflations.of_isIso e) ≫ F.mapInflation e (E.inflations.of_isIso e) =
@@ -146,8 +162,9 @@ theorem mapDeflation_comp_mapInflation_of_isIso {X Y : C} (e : X ⟶ Y) [IsIso e
     (.of_isPullback_isPushout (.of_horiz_isIso ⟨rfl⟩) (.of_horiz_isIso ⟨rfl⟩)),
     F.mapInflation_id, F.mapDeflation_id, Category.comp_id]
 
-/-- On an isomorphism `e`, the covariant value followed by the contravariant value is the
-identity. The relation of the bicartesian square with sides `𝟙`, `𝟙`, `e` and `e` forces this. -/
+/-- On an isomorphism {lean}`e`, the covariant value followed by the contravariant value is the
+identity. The relation of the bicartesian square with sides $`𝟙`, $`𝟙`, {lean}`e` and {lean}`e`
+forces this. -/
 @[reassoc (attr := simp)]
 theorem mapInflation_comp_mapDeflation_of_isIso {X Y : C} (e : X ⟶ Y) [IsIso e] :
     F.mapInflation e (E.inflations.of_isIso e) ≫ F.mapDeflation e (E.deflations.of_isIso e) =
@@ -159,9 +176,10 @@ theorem mapInflation_comp_mapDeflation_of_isIso {X Y : C} (e : X ⟶ Y) [IsIso e
 
 end FunctorData
 
-/-- **The universal property of the Q-construction.** The functor out of `Q(E)` defined by
-functor data `F`: it sends the Q-morphism of a span `X ↞ M ↣ Y`, with deflation leg `p` and
-inflation leg `i`, to `F.mapDeflation p ≫ F.mapInflation i`. -/
+/-- *The universal property of the Q-construction.* The functor out of $`Q(E)` defined by functor
+data {lean}`F`: it sends the Q-morphism of a span $`X \twoheadleftarrow M \rightarrowtail Y`, with
+deflation leg $`p` and inflation leg $`i`, to
+$`\operatorname{mapDeflation}_F(p) \gg \operatorname{mapInflation}_F(i)`. -/
 @[expose] noncomputable def lift (F : FunctorData E D) : E.QConstruction ⥤ D where
   obj Z := F.obj Z.obj
   map {Z W} := homLift (X := Z.obj) (Y := W.obj)
@@ -192,12 +210,12 @@ inflation leg `i`, to `F.mapDeflation p ≫ F.mapInflation i`. -/
 
 variable (F : FunctorData E D)
 
-/-- The functor `lift F` has the prescribed values on objects. -/
+/-- The functor {lean}`lift F` has the prescribed values on objects. -/
 @[simp]
 theorem lift_obj_mk (X : C) : (lift F).obj (mk E X) = F.obj X :=
   rfl
 
-/-- The functor `lift F` sends the Q-morphism of a span to the contravariant value of its
+/-- The functor {lean}`lift F` sends the Q-morphism of a span to the contravariant value of its
 deflation leg followed by the covariant value of its inflation leg. -/
 @[simp]
 theorem lift_map_homMk {X Y M : C} (p : M ⟶ X) (hp : E.IsDeflation p) (i : M ⟶ Y)
@@ -205,14 +223,15 @@ theorem lift_map_homMk {X Y M : C} (p : M ⟶ X) (hp : E.IsDeflation p) (i : M �
     (lift F).map (homMk p hp i hi) = F.mapDeflation p hp ≫ F.mapInflation i hi :=
   homLift_homMk _ _ p hp i hi
 
-/-- The functor `lift F` has the prescribed covariant value on the Q-morphism of an inflation. -/
+/-- The functor {lean}`lift F` has the prescribed covariant value on the Q-morphism of an inflation.
+-/
 @[simp]
 theorem lift_map_ofInflation {X Y : C} (i : X ⟶ Y) (hi : E.IsInflation i) :
     (lift F).map (ofInflation i hi) = F.mapInflation i hi := by
   rw [← homMk_id_left (E.isDeflation_id X), lift_map_homMk, F.mapDeflation_id, Category.id_comp]
 
-/-- The functor `lift F` has the prescribed contravariant value on the reversed Q-morphism of a
-deflation. -/
+/-- The functor {lean}`lift F` has the prescribed contravariant value on the reversed Q-morphism of
+a deflation. -/
 @[simp]
 theorem lift_map_ofDeflation {X Y : C} (p : X ⟶ Y) (hp : E.IsDeflation p) :
     (lift F).map (ofDeflation p hp) = F.mapDeflation p hp := by
@@ -243,7 +262,8 @@ deflations. -/
         h_inflation i hi, ← Category.assoc, h_deflation p hp, Category.assoc]
     exact h
 
-/-- The component of `mkNatTrans φ h_inflation h_deflation` at `mk E X` is `φ X`. -/
+/-- The component of {lean}`mkNatTrans φ h_inflation h_deflation` at {lean}`mk E X` is {lean}`φ X`.
+-/
 @[simp]
 theorem mkNatTrans_app_mk (X : C) : (mkNatTrans φ h_inflation h_deflation).app (mk E X) = φ X :=
   rfl
@@ -265,14 +285,14 @@ deflations. -/
   NatIso.ofComponents (fun Z => φ Z.obj)
     fun f => (mkNatTrans (fun X => (φ X).hom) h_inflation h_deflation).naturality f
 
-/-- The component of `mkNatIso φ h_inflation h_deflation` at `mk E X` is `φ X`. -/
+/-- The component of {lean}`mkNatIso φ h_inflation h_deflation` at {lean}`mk E X` is {lean}`φ X`. -/
 @[simp]
 theorem mkNatIso_hom_app_mk (X : C) :
     (mkNatIso φ h_inflation h_deflation).hom.app (mk E X) = (φ X).hom :=
   rfl
 
-/-- The inverse component of `mkNatIso φ h_inflation h_deflation` at `mk E X` is the inverse of
-`φ X`. -/
+/-- The inverse component of {lean}`mkNatIso φ h_inflation h_deflation` at {lean}`mk E X` is the
+inverse of {lean}`φ X`. -/
 @[simp]
 theorem mkNatIso_inv_app_mk (X : C) :
     (mkNatIso φ h_inflation h_deflation).inv.app (mk E X) = (φ X).inv :=
@@ -280,7 +300,7 @@ theorem mkNatIso_inv_app_mk (X : C) :
 
 end NatIso
 
-/-- **Uniqueness in the universal property of the Q-construction.** Two functors out of `Q(E)`
+/-- *Uniqueness in the universal property of the Q-construction.* Two functors out of $`Q(E)`
 which agree on objects, on the Q-morphisms of inflations and on the reversed Q-morphisms of
 deflations are equal. -/
 theorem functor_ext (h_obj : ∀ X : C, G₁.obj (mk E X) = G₂.obj (mk E X))
@@ -303,9 +323,10 @@ section Map
 variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D]
   [HasBinaryBiproducts D] {E' : ExactStructure D} {F : C ⥤ D} [F.Additive]
 
-/-- **Functoriality of the Q-construction.** The functor `Q(E) ⥤ Q(E')` induced by a
-conflation-exact functor `F`: it sends the Q-morphism of a span `X ↞ M ↣ Y` to the Q-morphism of
-the image span `F X ↞ F M ↣ F Y`. -/
+/-- *Functoriality of the Q-construction.* The functor $`Q(E) \to Q(E')` induced by a
+conflation-exact functor {lean}`F`: it sends the Q-morphism of a span
+$`X \twoheadleftarrow M \rightarrowtail Y` to the Q-morphism of the image span
+$`F(X) \twoheadleftarrow F(M) \rightarrowtail F(Y)`. -/
 @[expose] noncomputable def map (hF : E.IsConflationExact E' F) :
     E.QConstruction ⥤ E'.QConstruction :=
   lift
@@ -322,7 +343,7 @@ the image span `F X ↞ F M ↣ F Y`. -/
 
 variable (hF : E.IsConflationExact E' F)
 
-/-- The induced functor sends the object `mk E X` to `mk E' (F.obj X)`. -/
+/-- The induced functor sends the object {lean}`mk E X` to {lean}`mk E' (F.obj X)`. -/
 @[simp]
 theorem map_obj_mk (X : C) : (map hF).obj (mk E X) = mk E' (F.obj X) :=
   rfl
@@ -335,32 +356,34 @@ theorem map_map_homMk {X Y M : C} (p : M ⟶ X) (hp : E.IsDeflation p) (i : M �
       homMk (F.map p) (hF.map_isDeflation hp) (F.map i) (hF.map_isInflation hi) :=
   (lift_map_homMk _ p hp i hi).trans (ofDeflation_comp_ofInflation _ _)
 
-/-- The induced functor sends the Q-morphism of an inflation `i` to that of `F.map i`. -/
+/-- The induced functor sends the Q-morphism of an inflation {lean}`i` to that of {lean}`F.map i`.
+-/
 @[simp]
 theorem map_map_ofInflation {X Y : C} (i : X ⟶ Y) (hi : E.IsInflation i) :
     (map hF).map (ofInflation i hi) = ofInflation (F.map i) (hF.map_isInflation hi) :=
   lift_map_ofInflation _ i hi
 
-/-- The induced functor sends the reversed Q-morphism of a deflation `p` to that of `F.map p`. -/
+/-- The induced functor sends the reversed Q-morphism of a deflation {lean}`p` to that of
+{lean}`F.map p`. -/
 @[simp]
 theorem map_map_ofDeflation {X Y : C} (p : X ⟶ Y) (hp : E.IsDeflation p) :
     (map hF).map (ofDeflation p hp) = ofDeflation (F.map p) (hF.map_isDeflation hp) :=
   lift_map_ofDeflation _ p hp
 
 /-- The induced functor sends the zero object to an object isomorphic to the zero object, by the
-Q-isomorphism of `F.mapZeroObject : F 0 ≅ 0`. -/
+Q-isomorphism of {lean}`(F.mapZeroObject : F.obj 0 ≅ 0)`. -/
 noncomputable def mapZeroObject : (map hF).obj (mk E 0) ≅ mk E' 0 :=
   ofIso F.mapZeroObject
 
-/-- The Q-isomorphism `mapZeroObject hF` is the Q-morphism of the inflation
-`F.mapZeroObject.hom`. -/
+/-- The Q-isomorphism {lean}`mapZeroObject hF` is the Q-morphism of the inflation
+{lean}`F.mapZeroObject.hom`. -/
 @[simp]
 theorem mapZeroObject_hom :
     (mapZeroObject hF).hom = ofInflation F.mapZeroObject.hom (E'.inflations.of_isIso _) :=
   ofIso_hom _
 
-/-- The inverse of `mapZeroObject hF` is the Q-morphism of the inflation
-`F.mapZeroObject.inv`. -/
+/-- The inverse of {lean}`mapZeroObject hF` is the Q-morphism of the inflation
+{lean}`F.mapZeroObject.inv`. -/
 @[simp]
 theorem mapZeroObject_inv :
     (mapZeroObject hF).inv = ofInflation F.mapZeroObject.inv (E'.inflations.of_isIso _) :=
@@ -383,9 +406,9 @@ theorem map_comp {K : Type u''} [Category.{v''} K] [Preadditive K] [HasZeroObjec
 
 variable {G : C ⥤ D} [G.Additive] (hG : E.IsConflationExact E' G) (e : F ≅ G)
 
-/-- A natural isomorphism `e : F ≅ G` of conflation-exact functors induces a natural isomorphism
-of the induced functors on Q-constructions, whose component at `X` is the Q-isomorphism
-`ofIso (e.app X)`. -/
+/-- A natural isomorphism $`e : F \cong G` of conflation-exact functors induces a natural
+isomorphism of the induced functors on Q-constructions, whose component at $`X` is the Q-isomorphism
+{name}`ofIso` of the component {lean}`e.app` at $`X`. -/
 noncomputable def mapNatIso : map hF ≅ map hG :=
   mkNatIso (fun X => ofIso (e.app X))
     -- Each square is first proved between the objects `mk E' (F.obj X)` and `mk E' (G.obj X)`,
@@ -403,16 +426,16 @@ noncomputable def mapNatIso : map hF ≅ map hG :=
       rw [map_map_ofDeflation, map_map_ofDeflation]
       exact h
 
-/-- The component of `mapNatIso hF hG e` at `mk E X` is the Q-morphism of the inflation
-`e.hom.app X`. -/
+/-- The component of {lean}`mapNatIso hF hG e` at {lean}`mk E X` is the Q-morphism of the inflation
+{lean}`e.hom.app X`. -/
 @[simp]
 theorem mapNatIso_hom_app_mk (X : C) :
     (mapNatIso hF hG e).hom.app (mk E X) =
       ofInflation (e.hom.app X) (E'.inflations.of_isIso _) :=
   ofIso_hom _
 
-/-- The inverse component of `mapNatIso hF hG e` at `mk E X` is the Q-morphism of the inflation
-`e.inv.app X`. -/
+/-- The inverse component of {lean}`mapNatIso hF hG e` at {lean}`mk E X` is the Q-morphism of the
+inflation {lean}`e.inv.app X`. -/
 @[simp]
 theorem mapNatIso_inv_app_mk (X : C) :
     (mapNatIso hF hG e).inv.app (mk E X) =

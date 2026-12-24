@@ -7,20 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.TwoCategory
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of implicit 2-functors with the globular equivalence
 
 For an implicit 2-category, the vertical path category is discrete, so
-`TauCeti.StrictDoubleCategory.discreteVerticalFunctorEquiv` identifies strict double functors
+{name}`TauCeti.StrictDoubleCategory.discreteVerticalFunctorEquiv` identifies strict double functors
 out of it with strict 2-functors out of its horizontal bicategory. Passing from a
-generator-preserving `ImplicitTwoFunctor` to its underlying strict double functor agrees with
-applying the inverse of `discreteVerticalFunctorEquiv` to the underlying strict 2-functor.
+generator-preserving {forward_lean (ns := TauCeti.ImplicitTwoFunctor)}`ImplicitTwoFunctor` to its
+underlying strict double functor agrees with applying the inverse of
+{name (full := TauCeti.StrictDoubleCategory.discreteVerticalFunctorEquiv)}`discreteVerticalFunctorEquiv`
+to the underlying strict 2-functor.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 -/
 
 public section
@@ -36,8 +41,8 @@ variable {O₁ : Type u₁} {H₁ : Quiver.{h₁} O₁}
   {D₁ : ImplicitTwoCategory.{s₁} O₁ H₁}
   {D₂ : ImplicitTwoCategory.{s₂} O₂ H₂}
 
-/-- The underlying strict double functor of `toDoubleFunctor` agrees with the inverse of
-`StrictDoubleCategory.discreteVerticalFunctorEquiv` on the underlying strict 2-functor. -/
+/-- The underlying strict double functor of {name}`toDoubleFunctor` agrees with the inverse of
+{name}`StrictDoubleCategory.discreteVerticalFunctorEquiv` on the underlying strict 2-functor. -/
 theorem toDoubleFunctor_toStrictDoubleFunctor (F : ImplicitTwoFunctor D₁ D₂) :
     F.toDoubleFunctor.toStrictDoubleFunctor =
       StrictDoubleCategory.discreteVerticalFunctorEquiv.symm F.toStrictPseudofunctor := by

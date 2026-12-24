@@ -8,17 +8,27 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Cartesian
 public import TauCeti.CategoryTheory.FiberedCategory.Fiber
 public import TauCeti.CategoryTheory.FiberedCategory.HomLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartesian morphisms under commuting squares
 
-Given a strictly commuting square `w : F ⋙ q = p ⋙ f` of functors, when `F` is full and
-faithful and `f` is faithful, `F` reflects cartesian (`IsCartesian.of_map_of_comp_eq`) and
-strongly cartesian (`IsStronglyCartesian.of_map_of_comp_eq`) morphisms. When `Fiber.mapSquare w R`
-is also essentially surjective, `F` preserves and reflects cartesian morphisms over `R`
-(`IsCartesian.map_of_comp_eq`, `IsCartesian.map_of_comp_eq_iff`), and when `F` is also
-essentially surjective and `f` is full, `F` preserves and reflects strongly cartesian morphisms
-(`IsStronglyCartesian.map_of_comp_eq`, `IsStronglyCartesian.map_of_comp_eq_iff`).
+Given a strictly commuting square $`w` :
+{forward_lean (ns := CategoryTheory.Functor)}`F ⋙ q = p ⋙ f` of functors, when $`F` is full and
+faithful and $`f` is faithful, $`F` reflects cartesian
+({forward (full := CategoryTheory.Functor.IsCartesian.of_map_of_comp_eq)}`IsCartesian.of_map_of_comp_eq`)
+and strongly cartesian
+({forward (full := CategoryTheory.Functor.IsStronglyCartesian.of_map_of_comp_eq)}`IsStronglyCartesian.of_map_of_comp_eq`)
+morphisms. When {name}`CategoryTheory.Functor.Fiber.mapSquare` applied to $`w` and $`R` is also
+essentially surjective, $`F` preserves and reflects cartesian morphisms over $`R`
+({forward (full := CategoryTheory.Functor.IsCartesian.map_of_comp_eq)}`IsCartesian.map_of_comp_eq`,
+{forward (full := CategoryTheory.Functor.IsCartesian.map_of_comp_eq_iff)}`IsCartesian.map_of_comp_eq_iff`),
+and when $`F` is also essentially surjective and $`f` is full, $`F` preserves and reflects strongly
+cartesian morphisms
+({forward (full := CategoryTheory.Functor.IsStronglyCartesian.map_of_comp_eq)}`IsStronglyCartesian.map_of_comp_eq`,
+{forward (full := CategoryTheory.Functor.IsStronglyCartesian.map_of_comp_eq_iff)}`IsStronglyCartesian.map_of_comp_eq_iff`).
 -/
 
 public section
@@ -30,8 +40,8 @@ namespace CategoryTheory.Functor
 variable {𝒮 𝒯 𝒳 𝒴 : Type*} [Category* 𝒮] [Category* 𝒯] [Category* 𝒳] [Category* 𝒴]
 variable {p : 𝒳 ⥤ 𝒮} {q : 𝒴 ⥤ 𝒯} {F : 𝒳 ⥤ 𝒴} {f : 𝒮 ⥤ 𝒯}
 
-/-- When `F` and `f` are faithful and `F` is full, a commuting square reflects cartesian
-morphisms. -/
+/-- When {lean}`F` and {lean}`f` are faithful and {lean}`F` is full, a commuting square reflects
+cartesian morphisms. -/
 lemma IsCartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful] (w : F ⋙ q = p ⋙ f)
     {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsHomLift u φ]
     [q.IsCartesian (f.map u) (F.map φ)] : p.IsCartesian u φ where
@@ -51,8 +61,9 @@ lemma IsCartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful] (w : F �
       (by rw [← F.map_comp, hτ₂])
     simpa [χ] using huniq
 
-/-- When `F` is full and faithful, `f` is faithful, and `Fiber.mapSquare w R` is essentially
-surjective, a commuting square preserves cartesian morphisms over `u : R ⟶ S`. -/
+/-- When {lean}`F` is full and faithful, {lean}`f` is faithful, and {lean}`Fiber.mapSquare w R` is
+essentially surjective, a commuting square preserves cartesian morphisms over
+$`u : R \longrightarrow S`. -/
 lemma IsCartesian.map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful] (w : F ⋙ q = p ⋙ f)
     {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsCartesian u φ]
     [(Fiber.mapSquare w R).EssSurj] : q.IsCartesian (f.map u) (F.map φ) where
@@ -98,15 +109,16 @@ lemma IsCartesian.map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful] (w : F ⋙ q
         (F.map_injective (by simp [F.map_comp, hτ', assoc, hτ₂, hψ']))
     simpa [hτ'] using congrArg (fun k => i.inv ≫ F.map k) huniq
 
-/-- When `F` is full and faithful, `f` is faithful, and `Fiber.mapSquare w R` is essentially
-surjective, a commuting square preserves and reflects cartesian morphisms over `u : R ⟶ S`. -/
+/-- When {lean}`F` is full and faithful, {lean}`f` is faithful, and {lean}`Fiber.mapSquare w R` is
+essentially surjective, a commuting square preserves and reflects cartesian morphisms over
+$`u : R \longrightarrow S`. -/
 lemma IsCartesian.map_of_comp_eq_iff [F.Full] [F.Faithful] [f.Faithful] (w : F ⋙ q = p ⋙ f)
     {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsHomLift u φ]
     [(Fiber.mapSquare w R).EssSurj] : q.IsCartesian (f.map u) (F.map φ) ↔ p.IsCartesian u φ :=
   ⟨fun _ => IsCartesian.of_map_of_comp_eq w u φ, fun _ => IsCartesian.map_of_comp_eq w u φ⟩
 
-/-- When `F` and `f` are faithful and `F` is full, a commuting square reflects strongly cartesian
-morphisms. -/
+/-- When {lean}`F` and {lean}`f` are faithful and {lean}`F` is full, a commuting square reflects
+strongly cartesian morphisms. -/
 lemma IsStronglyCartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful]
     (w : F ⋙ q = p ⋙ f) {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsHomLift u φ]
     [q.IsStronglyCartesian (f.map u) (F.map φ)] : p.IsStronglyCartesian u φ where
@@ -127,8 +139,8 @@ lemma IsStronglyCartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful]
       (F.map φ') (F.map τ) (by rw [← F.map_comp, hτ₂])
     simpa [χ] using huniq
 
-/-- When `F` is full, faithful, and essentially surjective and `f` is full and faithful, a
-commuting square preserves strongly cartesian morphisms. -/
+/-- When {lean}`F` is full, faithful, and essentially surjective and {lean}`f` is full and faithful,
+a commuting square preserves strongly cartesian morphisms. -/
 lemma IsStronglyCartesian.map_of_comp_eq [F.Full] [F.Faithful] [F.EssSurj] [f.Full] [f.Faithful]
     (w : F ⋙ q = p ⋙ f) {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b)
     [p.IsStronglyCartesian u φ] : q.IsStronglyCartesian (f.map u) (F.map φ) where
@@ -176,8 +188,8 @@ lemma IsStronglyCartesian.map_of_comp_eq [F.Full] [F.Faithful] [F.EssSurj] [f.Fu
         (F.map_injective (by simp [F.map_comp, hτ', assoc, hτ₂, hψ']))
     simpa [hτ'] using congrArg (fun k => i.inv ≫ F.map k) huniq
 
-/-- When `F` is full, faithful, and essentially surjective and `f` is full and faithful, a
-commuting square preserves and reflects strongly cartesian morphisms. -/
+/-- When {lean}`F` is full, faithful, and essentially surjective and {lean}`f` is full and faithful,
+a commuting square preserves and reflects strongly cartesian morphisms. -/
 lemma IsStronglyCartesian.map_of_comp_eq_iff [F.Full] [F.Faithful] [F.EssSurj] [f.Full]
     [f.Faithful] (w : F ⋙ q = p ⋙ f) {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b)
     [p.IsHomLift u φ] : q.IsStronglyCartesian (f.map u) (F.map φ) ↔ p.IsStronglyCartesian u φ :=

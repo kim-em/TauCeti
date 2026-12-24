@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.HomotopyCategory
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Frobenius
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split stable category of complexes is the homotopy category
@@ -24,21 +27,21 @@ presentation of its target. Conversely, a contraction of an intermediate project
 null-homotopy of the composite. Thus the stable ideal is precisely the kernel
 of the homotopy quotient, with no choice of representatives in the comparison functor.
 
-This applies to `ComplexShape.up ℕ`, integer-indexed complexes and to `ComplexShape.up (ZMod n)`
-for every positive period `n`, including one-periodic differential objects. The equivalence supplies
-the comparison
-needed to relate the stable triangulation to the homotopy category; compatibility of their
-shifts and triangles is a separate assertion.
+This applies to {lean}`ComplexShape.up ℕ`, integer-indexed complexes and to
+{forward_lean}`ComplexShape.up (ZMod n)` for every positive period $`n`, including one-periodic
+differential objects. The equivalence supplies the comparison needed to relate the stable
+triangulation to the homotopy category; compatibility of their shifts and triangles is a separate
+assertion.
 
 ## References
 
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
-* Torkil Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters
-  **25** (2018), 199–236, Section 3.
+* Torkil Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters
+  *25* (2018), 199–236, Section 3.
 
-The construction uses Mathlib's `Homotopy.nullHomotopicMap`, `HomotopyCategory.quotient` and the
-morphism-ideal quotient universal property.
+The construction uses Mathlib's {name}`Homotopy.nullHomotopicMap`, {name}`HomotopyCategory.quotient`
+and the morphism-ideal quotient universal property.
 -/
 
 public section

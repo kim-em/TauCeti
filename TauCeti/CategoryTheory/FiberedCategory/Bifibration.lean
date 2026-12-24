@@ -9,53 +9,60 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.CommSq
 public import TauCeti.CategoryTheory.FiberedCategory.Cocleavage
 public import TauCeti.CategoryTheory.FiberedCategory.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bifibration adjunctions and Beck–Chevalley comparisons
 
-When a functor `p : 𝒳 ⥤ 𝒮` admits both a cleavage `L` and a cocleavage `K`, every morphism
-`f : R ⟶ S` in `𝒮` induces a pushforward–pullback adjunction `K.pushforward f ⊣ L.pullback f`
-between the fibres `Fiber p R` and `Fiber p S`. The unit and counit are determined by factoring
-cartesian and cocartesian lifts against each other, and under the conjugate correspondence these
-adjunctions match the identity, composition, and comparison isomorphisms of `K` and `L`.
+When a functor $`p : \mathcal{X} \to \mathcal{S}` admits both a cleavage $`L` and a cocleavage $`K`,
+every morphism $`f : R \longrightarrow S` in $`\mathcal{S}` induces a pushforward–pullback
+adjunction $`\operatorname{pushforward}_K(f) \dashv \operatorname{pullback}_L(f)` between the fibres
+$`\operatorname{Fiber}(p, R)` and $`\operatorname{Fiber}(p, S)`. The unit and counit are determined
+by factoring cartesian and cocartesian lifts against each other, and under the conjugate
+correspondence these adjunctions match the identity, composition, and comparison isomorphisms of
+$`K` and $`L`.
 
-When `p` is fibred (`p.IsFibered`), a commutative square `h ≫ q = f ≫ u` in `𝒮` induces a
-canonical comparison isomorphism between the composite pullback functors and hence, as its mate,
-the Beck–Chevalley natural transformation
-`beckChevalley K L sq : L.pullback h ⋙ K.pushforward f ⟶ K.pushforward q ⋙ L.pullback u`.
-We characterize `beckChevalley K L sq` by its universal factorization property, show that when `p`
-is also opfibred (`p.op.IsFibered`) it agrees with the mate of the pushforward square isomorphism,
-prove compatibility with identity squares and horizontal and vertical pasting of commutative
-squares, and prove independence of the chosen cleavage and cocleavage up to the canonical
-comparison isomorphisms.
+When $`p` is fibred ({name}`CategoryTheory.Functor.IsFibered` $`p`), a commutative square
+$`h \gg q = f \gg u` in $`\mathcal{S}` induces a canonical comparison isomorphism between the
+composite pullback functors and hence, as its mate, the Beck–Chevalley natural transformation
+$`\operatorname{beckChevalley}(K, L, \mathrm{sq}) : \operatorname{pullback}_L(h) \ggg \operatorname{pushforward}_K(f) \longrightarrow \operatorname{pushforward}_K(q) \ggg \operatorname{pullback}_L(u)`.
+We
+characterize {forward}`CategoryTheory.Functor.beckChevalley` applied to $`K`, $`L` and
+$`\mathrm{sq}` by its universal factorization property, show that when $`p` is also opfibred
+({name}`CategoryTheory.Functor.IsFibered` for $`p^{\mathrm{op}}` (the op of $`p`)) it agrees with
+the mate of the pushforward square isomorphism, prove compatibility with identity squares and
+horizontal and vertical pasting of commutative squares, and prove independence of the chosen
+cleavage and cocleavage up to the canonical comparison isomorphisms.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.pushforwardPullbackAdjunction`: the adjunction
-  `K.pushforward f ⊣ L.pullback f`.
-* `CategoryTheory.Functor.beckChevalley`: the Beck–Chevalley transformation
-  `L.pullback h ⋙ K.pushforward f ⟶ K.pushforward q ⋙ L.pullback u` for a commutative square
-  `h ≫ q = f ≫ u`.
-* `CategoryTheory.Functor.beckChevalley_app_fac` and
-  `CategoryTheory.Functor.beckChevalley_app_uniq`: characterization of the components of
-  `beckChevalley`.
-* `CategoryTheory.Functor.beckChevalley_eq_mateEquiv_pushforwardCommSqIso`: agreement with the
-  mate of the pushforward square isomorphism when `p` is also opfibred.
-* `CategoryTheory.Functor.beckChevalley_app_horiz_id`,
-  `CategoryTheory.Functor.beckChevalley_app_vert_id`,
-  `CategoryTheory.Functor.beckChevalley_app_horiz_comp`, and
-  `CategoryTheory.Functor.beckChevalley_app_vert_comp`: compatibility with identity squares and
-  horizontal and vertical pasting.
-* `CategoryTheory.Functor.beckChevalley_app_pushforwardIso_pullbackIso` and
-  `CategoryTheory.Functor.isIso_beckChevalley_iff`: independence of the chosen cleavage and
+* {forward}`CategoryTheory.Functor.pushforwardPullbackAdjunction`: the adjunction
+  $`\operatorname{pushforward}_K(f) \dashv \operatorname{pullback}_L(f)`.
+* {forward}`CategoryTheory.Functor.beckChevalley`: the Beck–Chevalley transformation
+  $`\operatorname{pullback}_L(h) \ggg \operatorname{pushforward}_K(f) \longrightarrow \operatorname{pushforward}_K(q) \ggg \operatorname{pullback}_L(u)`
+  for a commutative square $`h \gg q = f \gg u`.
+* {forward}`CategoryTheory.Functor.beckChevalley_app_fac` and
+  {forward}`CategoryTheory.Functor.beckChevalley_app_uniq`: characterization of the components of
+  {forward (full := CategoryTheory.Functor.beckChevalley)}`beckChevalley`.
+* {forward}`CategoryTheory.Functor.beckChevalley_eq_mateEquiv_pushforwardCommSqIso`: agreement with
+  the mate of the pushforward square isomorphism when $`p` is also opfibred.
+* {forward}`CategoryTheory.Functor.beckChevalley_app_horiz_id`,
+  {forward}`CategoryTheory.Functor.beckChevalley_app_vert_id`,
+  {forward}`CategoryTheory.Functor.beckChevalley_app_horiz_comp`, and
+  {forward}`CategoryTheory.Functor.beckChevalley_app_vert_comp`: compatibility with identity squares
+  and horizontal and vertical pasting.
+* {forward}`CategoryTheory.Functor.beckChevalley_app_pushforwardIso_pullbackIso` and
+  {forward}`CategoryTheory.Functor.isIso_beckChevalley_iff`: independence of the chosen cleavage and
   cocleavage.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203), Exposé VI
-* [B. Jacobs, *Categorical Logic and Type Theory*](https://doi.org/10.1016/S0049-237X(99)80001-2),
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203), Exposé VI
+* [B. Jacobs, _Categorical Logic and Type Theory_](https://doi.org/10.1016/S0049-237X(99)80001-2),
   §§1.9, 9.1
-* [M. Shulman, *Framed bicategories and monoidal fibrations*](https://arxiv.org/abs/0706.1286),
+* [M. Shulman, _Framed bicategories and monoidal fibrations_](https://arxiv.org/abs/0706.1286),
   §§4–5
 -/
 
@@ -75,8 +82,8 @@ section Adjunction
 
 variable (K : p.Cocleavage) (L : p.Cleavage)
 
-/-- For a functor `p : 𝒳 ⥤ 𝒮` equipped with a cocleavage `K` and a cleavage `L`, pushforward
-along `f : R ⟶ S` is left adjoint to pullback along `f`. -/
+/-- For a functor {lean}`p : 𝒳 ⥤ 𝒮` equipped with a cocleavage {lean}`K` and a cleavage {lean}`L`,
+pushforward along $`f : R \longrightarrow S` is left adjoint to pullback along {lean}`f`. -/
 noncomputable def pushforwardPullbackAdjunction {R S : 𝒮} (f : R ⟶ S) :
     K.pushforward f ⊣ L.pullback f :=
   Adjunction.mkOfHomEquiv
@@ -141,8 +148,8 @@ lemma pushforwardPullbackAdjunction_counit_app_fac {R S : 𝒮} (f : R ⟶ S) (b
   dsimp only [Cleavage.pullback] at hc hfac
   rwa [hc, Functor.map_id, Category.id_comp] at hfac
 
-/-- The conjugate of `(K.pushforwardId R).symm` under `pushforwardPullbackAdjunction` and the
-identity adjunction is `L.pullbackId R`. -/
+/-- The conjugate of {lean}`(K.pushforwardId R).symm` under {name}`pushforwardPullbackAdjunction`
+and the identity adjunction is {lean}`L.pullbackId R`. -/
 lemma conjugateIsoEquiv_pushforwardId_symm (R : 𝒮) :
     conjugateIsoEquiv (pushforwardPullbackAdjunction K L (𝟙 R)) Adjunction.id
         (K.pushforwardId R).symm =
@@ -151,8 +158,8 @@ lemma conjugateIsoEquiv_pushforwardId_symm (R : 𝒮) :
   dsimp only [Cocleavage.pushforward, Cleavage.pullback]
   simp
 
-/-- The conjugate of `K.pushforwardIso K' f` under `pushforwardPullbackAdjunction` is
-`L'.pullbackIso L f`. -/
+/-- The conjugate of {lean}`K.pushforwardIso K' f` under {name}`pushforwardPullbackAdjunction` is
+{lean}`L'.pullbackIso L f`. -/
 lemma conjugateIsoEquiv_pushforwardIso (K' : p.Cocleavage) (L' : p.Cleavage) {R S : 𝒮}
     (f : R ⟶ S) :
     conjugateIsoEquiv (pushforwardPullbackAdjunction K' L' f) (pushforwardPullbackAdjunction K L f)
@@ -162,8 +169,8 @@ lemma conjugateIsoEquiv_pushforwardIso (K' : p.Cocleavage) (L' : p.Cleavage) {R 
   dsimp only [Cocleavage.pushforward, Cleavage.pullback]
   simp
 
-/-- The conjugate of `(K.pushforwardComp' f g fg h).symm` under `pushforwardPullbackAdjunction` is
-`L.pullbackComp' f g fg h`. -/
+/-- The conjugate of {lean}`(K.pushforwardComp' f g fg h).symm` under
+{name}`pushforwardPullbackAdjunction` is {lean}`L.pullbackComp' f g fg h`. -/
 lemma conjugateIsoEquiv_pushforwardComp'_symm [p.IsFibered] [p.op.IsFibered] {R S T : 𝒮} (f : R ⟶ S)
     (g : S ⟶ T) (fg : R ⟶ T) (h : f ≫ g = fg) :
     conjugateIsoEquiv (pushforwardPullbackAdjunction K L fg)
@@ -202,8 +209,8 @@ variable (K : p.Cocleavage) (L : p.Cleavage) [p.IsFibered]
 variable {R' R S' S : 𝒮} {h : R' ⟶ R} {f : R' ⟶ S'} {q : R ⟶ S} {u : S' ⟶ S}
 
 /-- The canonical Beck–Chevalley transformation
-`L.pullback h ⋙ K.pushforward f ⟶ K.pushforward q ⋙ L.pullback u` associated to a commutative
-square `h ≫ q = f ≫ u`, defined as the mate of `L.pullbackCommSqIso sq`. -/
+{lean}`L.pullback h ⋙ K.pushforward f ⟶ K.pushforward q ⋙ L.pullback u` associated to a commutative
+square $`h \gg q = f \gg u`, defined as the mate of {lean}`L.pullbackCommSqIso sq`. -/
 noncomputable def beckChevalley (sq : CommSq h f q u) :
     L.pullback h ⋙ K.pushforward f ⟶ K.pushforward q ⋙ L.pullback u :=
   (mateEquiv (pushforwardPullbackAdjunction K L q) (pushforwardPullbackAdjunction K L f)).symm
@@ -215,8 +222,10 @@ lemma mateEquiv_beckChevalley (sq : CommSq h f q u) :
       (L.pullbackCommSqIso sq).hom :=
   (mateEquiv _ _).right_inv _
 
-/-- The component of `beckChevalley K L sq` at `a : Fiber p R` is characterized by the square
-relation `K.hom f (L.obj h a) ≫ φ ≫ L.hom u (K.obj q a) = L.hom h a ≫ K.hom q a`. -/
+/-- The component of {lean}`beckChevalley K L sq` at {lean}`a : Fiber p R` is characterized by the
+square relation
+$`\operatorname{hom}_K(f, \operatorname{obj}_L(h, a)) \gg \varphi \gg \operatorname{hom}_L(u, \operatorname{obj}_K(q, a)) = \operatorname{hom}_L(h, a) \gg \operatorname{hom}_K(q, a)`.
+-/
 @[reassoc (attr := simp)]
 lemma beckChevalley_app_fac (sq : CommSq h f q u) (a : Fiber p R) :
     K.hom f (L.obj h a) ≫ fiberInclusion.map ((beckChevalley K L sq).app a) ≫
@@ -233,8 +242,8 @@ lemma beckChevalley_app_fac (sq : CommSq h f q u) (a : Fiber p R) :
     L.hom u (K.obj q a)) hu
   simpa using hfac.symm
 
-/-- Uniqueness of the Beck–Chevalley component: any morphism in `Fiber p S'` satisfying the
-cartesian–cocartesian square relation equals `(beckChevalley K L sq).app a`. -/
+/-- Uniqueness of the Beck–Chevalley component: any morphism in {lean}`Fiber p S'` satisfying the
+cartesian–cocartesian square relation equals {lean}`(beckChevalley K L sq).app a`. -/
 lemma beckChevalley_app_uniq (sq : CommSq h f q u) (a : Fiber p R)
     (τ : K.obj f (L.obj h a) ⟶ L.obj u (K.obj q a))
     (hτ : K.hom f (L.obj h a) ≫ fiberInclusion.map τ ≫ L.hom u (K.obj q a) =
@@ -243,8 +252,8 @@ lemma beckChevalley_app_uniq (sq : CommSq h f q u) (a : Fiber p R)
   apply hom_ext_cocartesian_cartesian K L f u
   simp only [hτ, beckChevalley_app_fac]
 
-/-- When `p` is also opfibred, `beckChevalley K L sq` coincides with the mate of
-`K.pushforwardCommSqIso sq`. -/
+/-- When {lean}`p` is also opfibred, {lean}`beckChevalley K L sq` coincides with the mate of
+{lean}`K.pushforwardCommSqIso sq`. -/
 lemma beckChevalley_eq_mateEquiv_pushforwardCommSqIso [p.op.IsFibered] (sq : CommSq h f q u) :
     beckChevalley K L sq =
       mateEquiv (pushforwardPullbackAdjunction K L h) (pushforwardPullbackAdjunction K L u)
@@ -292,7 +301,7 @@ lemma beckChevalley_app_horiz_comp {R'' S'' : 𝒮} {h₁ : R'' ⟶ R'} {h₂ : 
   dsimp only [Cocleavage.pushforward, Cleavage.pullback]
   simp [Cleavage.pullbackComp'_hom_app_fac_assoc]
 
-/-- Vertical pasting of Beck–Chevalley transformations when `p` is also opfibred. -/
+/-- Vertical pasting of Beck–Chevalley transformations when {lean}`p` is also opfibred. -/
 lemma beckChevalley_app_vert_comp [p.op.IsFibered] {R'' S'' : 𝒮} {f₁ : R' ⟶ R''} {f₂ : R'' ⟶ S'}
     {q₁ : R ⟶ S''} {q₂ : S'' ⟶ S} {m : R'' ⟶ S''}
     (sq₁ : CommSq h f₁ q₁ m) (sq₂ : CommSq m f₂ q₂ u) (sq : CommSq h (f₁ ≫ f₂) (q₁ ≫ q₂) u)
@@ -307,8 +316,9 @@ lemma beckChevalley_app_vert_comp [p.op.IsFibered] {R'' S'' : 𝒮} {f₁ : R' �
   dsimp only [Cocleavage.pushforward, Cleavage.pullback]
   simp
 
-/-- Independence of `beckChevalley` from the choice of cocleavage and cleavage: changing `(K, L)`
-to `(K', L')` conjugates `beckChevalley` by the canonical comparison isomorphisms. -/
+/-- Independence of {name}`beckChevalley` from the choice of cocleavage and cleavage: changing
+$`(K, L)` to $`(K', L')` conjugates {name}`beckChevalley` by the canonical comparison isomorphisms.
+-/
 lemma beckChevalley_app_pushforwardIso_pullbackIso (K' : p.Cocleavage) (L' : p.Cleavage)
     (sq : CommSq h f q u) (a : Fiber p R) :
     (K.pushforward f).map ((L.pullbackIso L' h).hom.app a) ≫
@@ -321,8 +331,8 @@ lemma beckChevalley_app_pushforwardIso_pullbackIso (K' : p.Cocleavage) (L' : p.C
   apply hom_ext_cocartesian_cartesian K L' f u
   simp
 
-/-- The Beck–Chevalley condition at an object `a` does not depend on the choice of cocleavage or
-cleavage. -/
+/-- The Beck–Chevalley condition at an object {lean}`a` does not depend on the choice of cocleavage
+or cleavage. -/
 lemma isIso_beckChevalley_app_iff (K' : p.Cocleavage) (L' : p.Cleavage) (sq : CommSq h f q u)
     (a : Fiber p R) :
     IsIso ((beckChevalley K L sq).app a) ↔ IsIso ((beckChevalley K' L' sq).app a) := by
@@ -332,7 +342,7 @@ lemma isIso_beckChevalley_app_iff (K' : p.Cocleavage) (L' : p.Cleavage) (sq : Co
       (K.pushforwardIso K' f).hom.app (L'.obj h a)), Category.assoc, hc,
     isIso_comp_right_iff]
 
-/-- Whether `beckChevalley K L sq` is a natural isomorphism does not depend on the choice of
+/-- Whether {lean}`beckChevalley K L sq` is a natural isomorphism does not depend on the choice of
 cocleavage or cleavage. -/
 lemma isIso_beckChevalley_iff (K' : p.Cocleavage) (L' : p.Cleavage) (sq : CommSq h f q u) :
     IsIso (beckChevalley K L sq) ↔ IsIso (beckChevalley K' L' sq) := by

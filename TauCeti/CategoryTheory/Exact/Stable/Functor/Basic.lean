@@ -7,11 +7,14 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors between projective stable categories
 
-An additive functor between exact categories is **stable conflation-exact** when it preserves
+An additive functor between exact categories is *stable conflation-exact* when it preserves
 conflations and projective-injective objects. Between Frobenius exact categories, such a functor
 carries every morphism factoring through a projective to one factoring through a projective.
 It therefore descends to an additive functor between the projective stable categories.
@@ -22,21 +25,22 @@ conflation-exact induces an equivalence of stable categories.
 
 ## Main definitions
 
-* `TauCeti.StableConflationExact`: a conflation-exact additive functor preserving
+* {forward}`TauCeti.StableConflationExact`: a conflation-exact additive functor preserving
   projective-injective objects.
-* `TauCeti.StableConflationExact.stableFunctor`: its induced functor between projective stable
-  categories.
-* `TauCeti.StableConflationExact.stableNatTrans` and `.stableNatIso`: descent of natural
-  transformations and natural isomorphisms.
-* `TauCeti.StableConflationExact.stableEquivalence`: the stable equivalence induced by an
+* {forward}`TauCeti.StableConflationExact.stableFunctor`: its induced functor between projective
+  stable categories.
+* {forward}`TauCeti.StableConflationExact.stableNatTrans` and
+  {forward}`TauCeti.StableConflationExact.stableNatIso`: descent of natural transformations and
+  natural isomorphisms.
+* {forward}`TauCeti.StableConflationExact.stableEquivalence`: the stable equivalence induced by an
   equivalence that is stable conflation-exact in both directions.
 
 ## Main results
 
-* `TauCeti.StableConflationExact.map_isProjective`: a stable conflation-exact functor out of a
-  Frobenius exact category preserves projective objects.
-* `TauCeti.StableConflationExact.stableFunctor_map_projectiveStableFunctor_map_eq`: on the image
-  of a morphism of `C`, the stable functor is the image of `F`.
+* {forward}`TauCeti.StableConflationExact.map_isProjective`: a stable conflation-exact functor out
+  of a Frobenius exact category preserves projective objects.
+* {forward}`TauCeti.StableConflationExact.stableFunctor_map_projectiveStableFunctor_map_eq`: on the
+  image of a morphism of $`C`, the stable functor is the image of $`F`.
 
 ## References
 
@@ -52,7 +56,7 @@ namespace TauCeti
 
 open CategoryTheory CategoryTheory.Limits
 
-/-- A conflation-exact functor is **stable conflation-exact** when it also sends
+/-- A conflation-exact functor is *stable conflation-exact* when it also sends
 projective-injective objects to projective-injective objects. -/
 structure StableConflationExact {C : Type u₁} {D : Type u₂}
     [Category.{v₁} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
@@ -172,7 +176,7 @@ theorem stableFunctor_map_projectiveStableFunctor_map {F : Functor C D} [F.Addit
         E'.projectiveStableFunctor.map (F.map f) :=
   MorphismIdeal.map_map_quotientFunctor_map _ _ _ _ _
 
-/-- On the image of a morphism of `C`, the stable functor is the image of `F`. -/
+/-- On the image of a morphism of {lean}`C`, the stable functor is the image of {lean}`F`. -/
 theorem stableFunctor_map_projectiveStableFunctor_map_eq {F : Functor C D} [F.Additive]
     (hF : StableConflationExact E E' F) (hE : E.IsFrobenius) {X Y : C} (f : X ⟶ Y) :
     (hF.stableFunctor hE).map (E.projectiveStableFunctor.map f) =

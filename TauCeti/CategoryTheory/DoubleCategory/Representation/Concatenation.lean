@@ -8,34 +8,45 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Pasting
 public import Mathlib.CategoryTheory.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation comparisons for represented paths
 
-In a horizontal representation, the representative of a concatenation need not
-equal the binary composite of the representatives. There is instead a canonical
-isomorphism (`repCompIso`): expand the representative back to the concatenated
-path, reduce its two factors separately, and apply the chosen binary comparison.
-The comparison is natural in both globular cells (constructed using Mathlib's
-product and whiskering of natural isomorphisms) and includes empty paths.
+In a horizontal representation, the representative of a concatenation need not equal the binary
+composite of the representatives. There is instead a canonical isomorphism
+({forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`):
+expand the representative back to the concatenated path, reduce its two factors separately, and
+apply the chosen binary comparison. The comparison is natural in both globular cells (constructed
+using Mathlib's product and whiskering of natural isomorphisms) and includes empty paths.
 
-Without assuming strictness, `repCompIso` is uniquely characterized by factoring
-`repIso` of a concatenation through the separate factor reductions and the binary
-comparison (`repCompIso_eq_iff`). For arbitrary paths it satisfies left and right
-unit laws (`repCompIso_nil_left`, `repCompIso_nil_right`) and an associativity
-coherence law (`repCompIso_assoc`) with the unitors and associator of the
-represented generator bicategory, recovering those structure isomorphisms and the
-binary comparison on empty and singleton paths. It also governs how changing the
-top or bottom boundary of a horizontal pasting along `repIso` interacts with
-reducing each factor separately (`changeTop_repCompIso_changeTop_repIso`,
-`changeBottom_repCompIso_changeBottom_repIso`).
+Without assuming strictness,
+{forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` is
+uniquely characterized by factoring
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`repIso` of a
+concatenation through the separate factor reductions and the binary comparison
+({forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso_eq_iff)}`repCompIso_eq_iff`).
+For arbitrary paths it satisfies left and right unit laws
+({forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso_nil_left)}`repCompIso_nil_left`,
+{forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso_nil_right)}`repCompIso_nil_right`)
+and an associativity coherence law
+({forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso_assoc)}`repCompIso_assoc`)
+with the unitors and associator of the represented generator bicategory, recovering those structure
+isomorphisms and the binary comparison on empty and singleton paths. It also governs how changing
+the top or bottom boundary of a horizontal pasting along
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`repIso` interacts with
+reducing each factor separately
+({forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.changeTop_repCompIso_changeTop_repIso)}`changeTop_repCompIso_changeTop_repIso`,
+{forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.changeBottom_repCompIso_changeBottom_repIso)}`changeBottom_repCompIso_changeBottom_repIso`).
 
 Applying these constructions to the transpose gives their vertical counterparts.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Definitions 3.1–3.3 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Definitions 3.1–3.3 and
   Remark 3.5.
 -/
 
@@ -149,7 +160,7 @@ private theorem eq_of_repIso_trans_mapIso_eq {a b : O} (p : @Quiver.Path O H a b
   (D.singletonFunctor a b).mapIso_injective
     (Iso.ext ((cancel_epi (R.repIso p).hom).1 (congrArg Iso.hom h)))
 
-/-- Characterize `R.repCompIso p q = e` by factoring the recursive comparison of the
+/-- Characterize {lean}`R.repCompIso p q = e` by factoring the recursive comparison of the
 concatenation through the separate path reductions and the binary comparison. -/
 theorem repCompIso_eq_iff {a b c : O} (p : D.HorizontalGlobular a b)
     (q : D.HorizontalGlobular b c)
@@ -225,8 +236,8 @@ private theorem repCompIso_eq_trans_symm {a b c : O}
   erw [Iso.trans_assoc, Iso.self_symm_id, Iso.trans_refl] at hsymm
   exact hsymm
 
-/-- Concatenating an empty path on the left inserts the inverse left unitor of the
-represented generator bicategory, transported along `nil_comp`. -/
+/-- Concatenating an empty path on the left inserts the inverse left unitor of the represented
+generator bicategory, transported along {name (full := Quiver.Path.nil_comp)}`nil_comp`. -/
 theorem repCompIso_nil_left {a b : O} (p : @Quiver.Path O H a b) :
     R.repCompIso ⟨@Quiver.Path.nil O H a⟩ ⟨p⟩ =
       @eqToIso (D.HorizontalGenerator a b) inferInstance _ _
@@ -397,8 +408,9 @@ theorem repCompIso_assoc {a b c d : O} (p : @Quiver.Path O H a b)
   R.eq_of_repIso_trans_mapIso_eq ((p.comp q).comp r)
     ((R.repIso_comp_assoc_lhs p q r).trans (R.repIso_comp_assoc_rhs p q r).symm)
 
-/-- Changing a concatenated top boundary along `repIso` and then along `repCompIso` agrees
-with changing each factor's top boundary separately before pasting and applying `mulIso`. -/
+/-- Changing a concatenated top boundary along {name}`repIso` and then along {name}`repCompIso`
+agrees with changing each factor's top boundary separately before pasting and applying
+{name}`mulIso`. -/
 theorem changeTop_repCompIso_changeTop_repIso {a b c d e f : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c}
     {r : @Quiver.Path O H d e} {t : @Quiver.Path O H e f}
@@ -411,8 +423,9 @@ theorem changeTop_repCompIso_changeTop_repIso {a b c d e f : O}
   rw [D.hComp_changeTop_changeTop, ← D.changeTop_trans, ← D.changeTop_trans,
     R.repIso_comp_trans_mapIso_repCompIso ⟨p⟩ ⟨q⟩]
 
-/-- Changing a concatenated bottom boundary along `repIso` and then along `repCompIso` agrees
-with changing each factor's bottom boundary separately before pasting and applying `mulIso`. -/
+/-- Changing a concatenated bottom boundary along {name}`repIso` and then along {name}`repCompIso`
+agrees with changing each factor's bottom boundary separately before pasting and applying
+{name}`mulIso`. -/
 theorem changeBottom_repCompIso_changeBottom_repIso {a b c d e f : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c}
     {r : @Quiver.Path O H d e} {t : @Quiver.Path O H e f}
@@ -425,8 +438,8 @@ theorem changeBottom_repCompIso_changeBottom_repIso {a b c d e f : O}
   rw [D.hComp_changeBottom_changeBottom, ← D.changeBottom_trans, ← D.changeBottom_trans,
     R.repIso_comp_trans_mapIso_repCompIso ⟨r⟩ ⟨t⟩]
 
-/-- Changing a concatenated top boundary along `repIso` factors through changing each factor's
-top boundary separately, applying `mulIso`, and undoing `repCompIso`. -/
+/-- Changing a concatenated top boundary along {name}`repIso` factors through changing each factor's
+top boundary separately, applying {name}`mulIso`, and undoing {name}`repCompIso`. -/
 theorem changeTop_repIso_comp_eq_changeTop_repCompIso_symm {a b c d e f : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c}
     {r : @Quiver.Path O H d e} {t : @Quiver.Path O H e f}
@@ -438,8 +451,8 @@ theorem changeTop_repIso_comp_eq_changeTop_repCompIso_symm {a b c d e f : O}
           (D.hComp (D.changeTop (R.repIso p) α) (D.changeTop (R.repIso q) β))) := by
   rw [← R.changeTop_repCompIso_changeTop_repIso α β, D.changeTop_symm_changeTop]
 
-/-- Changing a concatenated bottom boundary along `repIso` factors through changing each
-factor's bottom boundary separately, applying `mulIso`, and undoing `repCompIso`. -/
+/-- Changing a concatenated bottom boundary along {name}`repIso` factors through changing each
+factor's bottom boundary separately, applying {name}`mulIso`, and undoing {name}`repCompIso`. -/
 theorem changeBottom_repIso_comp_eq_changeBottom_repCompIso_symm {a b c d e f : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c}
     {r : @Quiver.Path O H d e} {t : @Quiver.Path O H e f}

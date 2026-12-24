@@ -11,34 +11,45 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Pseudofu
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightBicat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proarrow equipments from pseudo double categories
 
-Given a pseudo double category `D` with chosen companions, this module constructs a pseudofunctor
-`TauCeti.TightBicat.toLooseBicat D : TightBicat D ⥤ᵖ LooseBicat D` that is the identity on
-objects, locally full and faithful, and sends every tight arrow `f` to its companion `f_!`. When `D`
-is an equipment (`TauCeti.IsEquipment D`), every companion has a right adjoint given by its
-conjoint, so `TightBicat.toLooseBicat D` is a proarrow equipment
-(`CategoryTheory.Pseudofunctor.IsProarrowEquipment`).
+Given a pseudo double category $`D` with chosen companions, this module constructs a pseudofunctor
+{forward}`TauCeti.TightBicat.toLooseBicat` $`D` from
+{forward_lean (ns := TauCeti.TightBicat)}`TightBicat D` to
+{forward_lean (ns := TauCeti.TightBicat)}`LooseBicat D` that is the identity on objects, locally
+full and faithful, and sends every tight arrow $`f` to its companion $`f_!`. When $`D` is an
+equipment ({name}`TauCeti.IsEquipment` $`D`), every companion has a right adjoint given
+by its conjoint, so {forward}`TauCeti.TightBicat.toLooseBicat` $`D` is a proarrow equipment
+({name}`CategoryTheory.Pseudofunctor.IsProarrowEquipment`).
 
 ## Main declarations
 
-* `TauCeti.TightBicat.companionMap₂Equiv`: bijection between `2`-cells `f ⟶ g` in `TightBicat D`
-  and globular cells `F.loose ⟶ G.loose` for companions `F` of `f` and `G` of `g`.
-* `TauCeti.TightBicat.conjointMap₂Equiv`: bijection between `2`-cells `f ⟶ g` in `TightBicat D`
-  and globular cells `G'.loose ⟶ F'.loose` for conjoints `F'` of `f` and `G'` of `g`.
-* `TauCeti.TightBicat.toLooseBicatOf` and `TauCeti.TightBicat.toLooseBicat`: the locally full
-  and faithful pseudofunctor `TightBicat D ⥤ᵖ LooseBicat D`, and its `IsProarrowEquipment`
-  instance when `D` is an equipment.
+* {forward}`TauCeti.TightBicat.companionMap₂Equiv`: bijection between $`2`-cells
+  $`f \longrightarrow g` in {forward_lean (ns := TauCeti.TightBicat)}`TightBicat D` and globular
+  cells from the loose arrow of $`F` to the loose arrow of $`G` for companions $`F` of $`f` and $`G`
+  of $`g`.
+* {forward}`TauCeti.TightBicat.conjointMap₂Equiv`: bijection between $`2`-cells
+  $`f \longrightarrow g` in {forward_lean (ns := TauCeti.TightBicat)}`TightBicat D` and globular
+  cells from the loose arrow of $`G'` to the loose arrow of $`F'` for conjoints $`F'` of $`f` and
+  $`G'` of $`g`.
+* {forward}`TauCeti.TightBicat.toLooseBicatOf` and {forward}`TauCeti.TightBicat.toLooseBicat`: the
+  locally full and faithful pseudofunctor from $`\operatorname{TightBicat}(D)` to
+  $`\operatorname{LooseBicat}(D)`, and its
+  {name (full := CategoryTheory.Pseudofunctor.IsProarrowEquipment)}`IsProarrowEquipment` instance
+  when $`D` is an equipment.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition C.1 and Proposition C.2.
-* R. J. Wood, *Abstract proarrows I*, Cahiers de Topologie et Géométrie Différentielle
-  Catégoriques **23** (1982), no. 3, 279–290, Axioms 2–4.
+* R. J. Wood, _Abstract proarrows I_, Cahiers de Topologie et Géométrie Différentielle
+  Catégoriques *23* (1982), no. 3, 279–290, Axioms 2–4.
 -/
 
 public section
@@ -56,9 +67,10 @@ section Map₂Equiv
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- Bijection between cells `Cell (looseId a) (looseId b) g f` (i.e. `2`-cells `f ⟶ g` in
-`TightBicat D`) and globular cells `F.loose ⟶ G.loose` for companions `F` of `f` and `G` of `g`,
-obtained by sliding along `G` and `F` and absorbing loose identities via unitors. -/
+/-- Bijection between cells {lean}`Cell (looseId a) (looseId b) g f` (i.e. $`2`-cells
+$`f \longrightarrow g` in {lean}`TightBicat D`) and globular cells from the loose arrow of $`F` to
+the loose arrow of $`G` for companions {lean}`F` of {lean}`f` and {lean}`G` of {lean}`g`, obtained
+by sliding along {lean}`G` and {lean}`F` and absorbing loose identities via unitors. -/
 def companionMap₂Equiv {a b : D} {f g : a ⟶ b} (F : Companion f) (G : Companion g) :
     Cell (looseId a) (looseId b) g f ≃ Globular F.loose G.loose where
   toFun α :=
@@ -100,7 +112,7 @@ theorem companionMap₂Equiv_symm_apply {a b : D} {f g : a ⟶ b} (F : Companion
         (Globular.comp (leftUnitor F.loose) (Globular.comp φ (rightUnitorInv G.loose))) :=
   (rfl)
 
-/-- Characterize `companionMap₂Equiv F G α = φ` by pasting `φ` with `G.counit`. -/
+/-- Characterize {lean}`companionMap₂Equiv F G α = φ` by pasting {lean}`φ` with {lean}`G.counit`. -/
 theorem companionMap₂Equiv_eq_iff {a b : D} {f g : a ⟶ b} (F : Companion f) (G : Companion g)
     (α : Cell (looseId a) (looseId b) g f) (φ : Globular F.loose G.loose) :
     companionMap₂Equiv F G α = φ ↔
@@ -124,8 +136,8 @@ theorem companionMap₂Equiv_eq_iff {a b : D} {f g : a ⟶ b} (F : Companion f) 
     ← PseudoDoubleCategory.vcomp_assoc (leftUnitorInv F.loose) (hcomp α F.counit)
       (leftUnitor (looseId b)) (Category.id_comp _) (Category.id_comp _)]
 
-/-- Pasting `companionMap₂Equiv F G α` with `G.counit` equals `hcomp α F.counit` sandwiched
-between `leftUnitorInv F.loose` and `leftUnitor (looseId b)`. -/
+/-- Pasting {lean}`companionMap₂Equiv F G α` with {lean}`G.counit` equals {lean}`hcomp α F.counit`
+sandwiched between {lean}`leftUnitorInv F.loose` and {lean}`leftUnitor (looseId b)`. -/
 @[simp↓]
 theorem companionMap₂Equiv_vcomp_counit {a b : D} {f g : a ⟶ b}
     (F : Companion f) (G : Companion g) (α : Cell (looseId a) (looseId b) g f) :
@@ -135,7 +147,7 @@ theorem companionMap₂Equiv_vcomp_counit {a b : D} {f g : a ⟶ b}
         (leftUnitor (looseId b)) (Category.comp_id g) (Category.comp_id (𝟙 b)) :=
   (companionMap₂Equiv_eq_iff F G α _).mp rfl
 
-/-- `companionMap₂Equiv` sends the unit cell of `f` to `cellId F.loose`. -/
+/-- {name}`companionMap₂Equiv` sends the unit cell of {lean}`f` to {lean}`cellId F.loose`. -/
 @[simp]
 theorem companionMap₂Equiv_unitCell {a b : D} {f : a ⟶ b} (F : Companion f) :
     companionMap₂Equiv F F (unitCell f) = cellId F.loose := by
@@ -143,9 +155,10 @@ theorem companionMap₂Equiv_unitCell {a b : D} {f : a ⟶ b} (F : Companion f) 
   rw [PseudoDoubleCategory.id_vcomp,
     PseudoDoubleCategory.leftUnitorInv_vcomp_hcomp_unitCell_vcomp_leftUnitor]
 
-/-- Bijection between cells `Cell (looseId a) (looseId b) g f` (i.e. `2`-cells `f ⟶ g` in
-`TightBicat D`) and globular cells `G'.loose ⟶ F'.loose` for conjoints `F'` of `f` and `G'` of
-`g`, obtained by sliding along `G'` and `F'` and absorbing loose identities via unitors. -/
+/-- Bijection between cells {lean}`Cell (looseId a) (looseId b) g f` (i.e. $`2`-cells
+$`f \longrightarrow g` in {lean}`TightBicat D`) and globular cells from the loose arrow of $`G'` to
+the loose arrow of $`F'` for conjoints {lean}`F'` of {lean}`f` and {lean}`G'` of {lean}`g`, obtained
+by sliding along {lean}`G'` and {lean}`F'` and absorbing loose identities via unitors. -/
 def conjointMap₂Equiv {a b : D} {f g : a ⟶ b} (F' : Conjoint f) (G' : Conjoint g) :
     Cell (looseId a) (looseId b) g f ≃ Globular G'.loose F'.loose where
   toFun α :=
@@ -189,7 +202,7 @@ theorem conjointMap₂Equiv_symm_apply {a b : D} {f g : a ⟶ b} (F' : Conjoint 
         (Globular.comp (rightUnitor G'.loose) (Globular.comp φ (leftUnitorInv F'.loose))) :=
   (rfl)
 
-/-- `conjointMap₂Equiv` sends the unit cell of `f` to `cellId F'.loose`. -/
+/-- {name}`conjointMap₂Equiv` sends the unit cell of {lean}`f` to {lean}`cellId F'.loose`. -/
 @[simp]
 theorem conjointMap₂Equiv_unitCell {a b : D} {f : a ⟶ b} (F' : Conjoint f) :
     conjointMap₂Equiv F' F' (unitCell f) = cellId F'.loose := by
@@ -284,7 +297,8 @@ private theorem hcomp_comp₂_counit {a b : D} {f g h : a ⟶ b} (F : Companion 
     PseudoDoubleCategory.vcomp_vcomp_globular _ (associator (looseId b) (looseId b) (looseId b)),
     associator_vcomp_whiskerLeft_leftUnitor_vcomp_leftUnitor]
 
-/-- `companionMap₂Equiv` sends vertical composition in `TightBicat D` to `Globular.comp`. -/
+/-- {name}`companionMap₂Equiv` sends vertical composition in {lean}`TightBicat D` to
+{name}`Globular.comp`. -/
 theorem companionMap₂Equiv_comp₂ {a b : TightBicat D} {f g h : a ⟶ b}
     (F : Companion f.hom) (G : Companion g.hom) (H : Companion h.hom)
     (α : f ⟶ g) (β : g ⟶ h) :
@@ -420,7 +434,7 @@ private theorem companionMap₂Equiv_whiskerLeft_comp {a b c : D} {p : a ⟶ b} 
     ((companionMap₂Equiv_whiskerLeft_comp_lhs P F G α).trans
       (companionMap₂Equiv_whiskerLeft_comp_rhs P F α).symm)
 
-/-- Conjugating `companionMap₂Equiv` along canonical companion isomorphisms on both sides. -/
+/-- Conjugating {name}`companionMap₂Equiv` along canonical companion isomorphisms on both sides. -/
 theorem companionMap₂Equiv_congr {a b : D} {f g : a ⟶ b}
     (F₁ F₂ : Companion f) (G₁ G₂ : Companion g) (α : Cell (looseId a) (looseId b) g f) :
     companionMap₂Equiv F₂ G₂ α =
@@ -446,8 +460,9 @@ theorem companionMap₂Equiv_congr {a b : D} {f g : a ⟶ b}
       (hh := Category.id_comp (𝟙 b)),
     PseudoDoubleCategory.id_vcomp, Companion.uniqueUpToIso_hom_vcomp_counit]
 
-/-- Left whiskering in `TightBicat D` corresponds under `companionMap₂Equiv` to left whiskering
-in `LooseBicat D`, conjugated by the composition comparisons `Companion.compIso`. -/
+/-- Left whiskering in {lean}`TightBicat D` corresponds under {name}`companionMap₂Equiv` to left
+whiskering in {lean}`LooseBicat D`, conjugated by the composition comparisons
+{name}`Companion.compIso`. -/
 theorem companionMap₂Equiv_whiskerLeft {a b c : TightBicat D} (p : a ⟶ b) {f g : b ⟶ c}
     (P : Companion p.hom) (F : Companion f.hom) (G : Companion g.hom)
     (PF : Companion (p ≫ f).hom) (PG : Companion (p ≫ g).hom) (α : f ⟶ g) :
@@ -575,8 +590,9 @@ private theorem companionMap₂Equiv_whiskerRight_comp {a b c : D} {f g : a ⟶ 
     ((companionMap₂Equiv_whiskerRight_comp_lhs F G Q α).trans
       (companionMap₂Equiv_whiskerRight_comp_rhs F Q α).symm)
 
-/-- Right whiskering in `TightBicat D` corresponds under `companionMap₂Equiv` to right whiskering
-in `LooseBicat D`, conjugated by the composition comparisons `Companion.compIso`. -/
+/-- Right whiskering in {lean}`TightBicat D` corresponds under {name}`companionMap₂Equiv` to right
+whiskering in {lean}`LooseBicat D`, conjugated by the composition comparisons
+{name}`Companion.compIso`. -/
 theorem companionMap₂Equiv_whiskerRight {a b c : TightBicat D} {f g : a ⟶ b} (q : b ⟶ c)
     (F : Companion f.hom) (G : Companion g.hom) (Q : Companion q.hom)
     (FQ : Companion (f ≫ q).hom) (GQ : Companion (g ≫ q).hom) (α : f ⟶ g) :
@@ -591,7 +607,8 @@ theorem companionMap₂Equiv_whiskerRight {a b c : TightBicat D} {f g : a ⟶ b}
   -- `G.loose ⊙ Q.loose`; the remaining globular composites have identical arguments.
   rfl
 
-/-- `companionMap₂Equiv` sends `eqToHom` in `TightBicat D` to `eqToHom` in `LooseBicat D`. -/
+/-- {name}`companionMap₂Equiv` sends {name}`eqToHom` in {lean}`TightBicat D` to {name}`eqToHom` in
+{lean}`LooseBicat D`. -/
 @[simp]
 theorem companionMap₂Equiv_eqToHom (C : ∀ {a b : D} (f : a ⟶ b), Companion f)
     {a b : TightBicat D} {f g : a ⟶ b} (he : f = g) :
@@ -611,8 +628,9 @@ variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 -- `Globular.comp`. This puts both sides in the form of `companionMap₂Equiv_whiskerLeft/Right`
 -- before rewriting the whiskering operation with the named `LooseBicat` bridge lemmas.
 
-/-- The pseudofunctor `TightBicat D ⥤ᵖ LooseBicat D` sending each tight arrow `f` to its chosen
-companion `(C f).loose` and each tight `2`-cell to its globular slide under `companionMap₂Equiv`. -/
+/-- The pseudofunctor {lean}`TightBicat D ⥤ᵖ LooseBicat D` sending each tight arrow $`f` to the
+loose arrow ({name}`Companion.loose`) of its chosen companion {lean}`C` $`f`, and each tight
+$`2`-cell to its globular slide under {name}`companionMap₂Equiv`. -/
 -- Exposed so `obj`, `map`, and `map₂` reduce in `ProarrowDouble (toLooseBicatOf C)`.
 @[expose]
 def toLooseBicatOf (C : ∀ {a b : D} (f : a ⟶ b), Companion f) :
@@ -710,8 +728,8 @@ instance isProarrowEquipment_toLooseBicatOf (C : ∀ {a b : D} (f : a ⟶ b), Co
   isLeftAdjoint_map f :=
     Bicategory.IsLeftAdjoint.mk ((C f.hom).adjunction (Conjoint.choose f.hom))
 
-/-- The canonical pseudofunctor `TightBicat D ⥤ᵖ LooseBicat D` sending each tight arrow to its
-chosen companion. When `D` is an equipment, this is a proarrow equipment. -/
+/-- The canonical pseudofunctor {lean}`TightBicat D ⥤ᵖ LooseBicat D` sending each tight arrow to its
+chosen companion. When {lean}`D` is an equipment, this is a proarrow equipment. -/
 -- Exposed so `obj`, `map`, and `map₂` reduce in `ProarrowDouble (toLooseBicat D)`.
 @[expose]
 noncomputable def toLooseBicat (D : Type u) [Category.{v} D]

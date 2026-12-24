@@ -7,23 +7,27 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Concatenation
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Strict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent reduction of paths in a strict representation
 
-When the bicategory of represented generators is strict, recursive representation
-agrees with composition in the extracted edge category, and the concatenation comparison
-`repCompIso` reduces to the equality isomorphism `rep_comp`. Reducing a concatenation
-agrees with reducing its two factors and then applying the binary comparison,
-including when either factor is empty. These identities allow path-boundary
-cells to be compared with expanded singleton-boundary squares compatibly with
-pasting. Applying the same results to the transpose supplies the corresponding
-vertical reductions.
+When the bicategory of represented generators is strict, recursive representation agrees with
+composition in the extracted edge category, and the concatenation comparison
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`repCompIso` reduces to
+the equality isomorphism
+{forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rep_comp)}`rep_comp`.
+Reducing a concatenation agrees with reducing its two factors and then applying the binary
+comparison, including when either factor is empty. These identities allow path-boundary cells to be
+compared with expanded singleton-boundary squares compatibly with pasting. Applying the same results
+to the transpose supplies the corresponding vertical reductions.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 3.13.
 -/
 
 public section
@@ -187,7 +191,7 @@ theorem repIso_comp {a b c : O} (p : @Quiver.Path O H a b) (q : @Quiver.Path O H
     (h.symm.trans (Cell.cast_heq _ _ _ _ _).symm)
 
 /-- In a strict representation, the concatenation comparison in the generator bicategory is
-the equality isomorphism witnessing `rep_comp`. -/
+the equality isomorphism witnessing {name}`rep_comp`. -/
 theorem repCompIso_eq_eqToIso {a b c : O}
     (p : @Quiver.Path O H a b) (q : @Quiver.Path O H b c) :
     R.repCompIso ⟨p⟩ ⟨q⟩ =

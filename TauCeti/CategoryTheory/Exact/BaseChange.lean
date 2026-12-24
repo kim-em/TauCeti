@@ -6,51 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.ExactStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conflations along admissible base change, and the Noether conflation
 
-Quillen's axiom E2 produces a pushout of an inflation along an arbitrary morphism and asserts
-only that the resulting morphism is again an inflation. This file identifies the *cokernel* of
-that inflation: cobase change of a conflation `X ⟶ Y ⟶ Z` along `u : X ⟶ X'` produces a
-conflation `X' ⟶ Q ⟶ Z` with the *same* third term. Dually, base change of a conflation along
-`u : Z' ⟶ Z` produces a conflation `X ⟶ Q ⟶ Z'` with the same first term.
+Quillen's axiom E2 produces a pushout of an inflation along an arbitrary morphism and asserts only
+that the resulting morphism is again an inflation. This file identifies the _cokernel_ of that
+inflation: cobase change of a conflation $`X \longrightarrow Y \longrightarrow Z` along
+$`u : X \longrightarrow X'` produces a conflation $`X' \longrightarrow Q \longrightarrow Z` with the
+_same_ third term. Dually, base change of a conflation along $`u : Z' \longrightarrow Z` produces a
+conflation $`X \longrightarrow Q \longrightarrow Z'` with the same first term.
 
 The second half of the file uses this to describe the conflations attached to a composite of two
-inflations. If `X ⟶ Y ⟶ Z` and `Y ⟶ W ⟶ V` are conflations, then the pushout `Q` of the
-inflation `Y ⟶ W` along the deflation `Y ⟶ Z` is at once the third term of a conflation
-`X ⟶ W ⟶ Q` and the second term of a conflation `Z ⟶ Q ⟶ V`. This is the exact-category form of
-Noether's second isomorphism theorem, `Q ≅ W/X` with `(W/X)/(Y/X) ≅ W/Y`, and it is what makes
+inflations. If $`X \longrightarrow Y \longrightarrow Z` and $`Y \longrightarrow W \longrightarrow V`
+are conflations, then the pushout $`Q` of the inflation $`Y \longrightarrow W` along the deflation
+$`Y \longrightarrow Z` is at once the third term of a conflation
+$`X \longrightarrow W \longrightarrow Q` and the second term of a conflation
+$`Z \longrightarrow Q \longrightarrow V`. This is the exact-category form of Noether's second
+isomorphism theorem, $`Q \cong W/X` with $`(W/X)/(Y/X) \cong W/Y`, and it is what makes
 extension-closed subcategories inherit axiom E1.
 
 ## Main definitions
 
-* `TauCeti.cobaseChange`: the conflation `X' ⟶ Q ⟶ Z` obtained from `S : X ⟶ Y ⟶ Z` and a
-  pushout square along `u : X ⟶ X'`.
-* `TauCeti.baseChange`: the conflation `X ⟶ Q ⟶ Z'` obtained from `S : X ⟶ Y ⟶ Z` and a pullback
-  square along `u : Z' ⟶ Z`.
+* {forward}`TauCeti.cobaseChange`: the conflation $`X' \longrightarrow Q \longrightarrow Z` obtained
+  from $`S : X \longrightarrow Y \longrightarrow Z` and a pushout square along
+  $`u : X \longrightarrow X'`.
+* {forward}`TauCeti.baseChange`: the conflation $`X \longrightarrow Q \longrightarrow Z'` obtained
+  from $`S : X \longrightarrow Y \longrightarrow Z` and a pullback square along
+  $`u : Z' \longrightarrow Z`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.conflation_cobaseChange` and
-  `TauCeti.ExactStructure.conflation_baseChange`: base and cobase change of a conflation along an
-  arbitrary morphism is a conflation; the inflation or deflation in the original conflation is
-  the admissible morphism being pushed out or pulled back.
-* `TauCeti.ExactStructure.conflation_comp_of_isPushout` and
-  `TauCeti.ExactStructure.conflation_comp_of_isPullback`: the cokernel of a composite of
+* {forward}`TauCeti.ExactStructure.conflation_cobaseChange` and
+  {forward}`TauCeti.ExactStructure.conflation_baseChange`: base and cobase change of a conflation
+  along an arbitrary morphism is a conflation; the inflation or deflation in the original conflation
+  is the admissible morphism being pushed out or pulled back.
+* {forward}`TauCeti.ExactStructure.conflation_comp_of_isPushout` and
+  {forward}`TauCeti.ExactStructure.conflation_comp_of_isPullback`: the cokernel of a composite of
   inflations, and the kernel of a composite of deflations, computed as a pushout resp. pullback.
-* `TauCeti.ExactStructure.isInflation_of_isPullback` and
-  `TauCeti.ExactStructure.isDeflation_of_isPushout`: inflations are stable under base change along
-  deflations, and deflations under cobase change along inflations.
-* `TauCeti.ExactStructure.exists_conflation_comp`: the Noether package for a composite of two
-  inflations.
-* `TauCeti.ExactStructure.exists_conflation_of_conflation_comp`: the Noether conflation for an
-  arbitrary prescribed cokernel of the composite inflation.
+* {forward}`TauCeti.ExactStructure.isInflation_of_isPullback` and
+  {forward}`TauCeti.ExactStructure.isDeflation_of_isPushout`: inflations are stable under base
+  change along deflations, and deflations under cobase change along inflations.
+* {forward}`TauCeti.ExactStructure.exists_conflation_comp`: the Noether package for a composite of
+  two inflations.
+* {forward}`TauCeti.ExactStructure.exists_conflation_of_conflation_comp`: the Noether conflation for
+  an arbitrary prescribed cokernel of the composite inflation.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>. Proposition 2.12 identifies the cokernel along a cobase
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`. Proposition 2.12 identifies the cokernel along a cobase
   change, Proposition 2.15 is the base change of an inflation along a deflation, and Lemma 3.5 is
   the Noether isomorphism proved here.
 -/
@@ -69,8 +77,8 @@ section CobaseChange
 
 variable (S : ShortComplex C) {X' Q : C} {u : S.X₁ ⟶ X'} {v : S.X₂ ⟶ Q} {w : X' ⟶ Q}
 
-/-- The morphism `Q ⟶ S.X₃` out of a cobase change of `S.f` along `u`, induced by `S.g` on the
-one summand and by `0` on the other. -/
+/-- The morphism {lean}`Q ⟶ S.X₃` out of a cobase change of {lean}`S.f` along {lean}`u`, induced by
+{lean}`S.g` on the one summand and by $`0` on the other. -/
 noncomputable def cobaseChangeπ (sq : IsPushout S.f u v w) : Q ⟶ S.X₃ :=
   sq.desc S.g 0 (by simp [S.zero])
 
@@ -82,12 +90,13 @@ theorem inl_cobaseChangeπ (sq : IsPushout S.f u v w) : v ≫ cobaseChangeπ S s
 theorem inr_cobaseChangeπ (sq : IsPushout S.f u v w) : w ≫ cobaseChangeπ S sq = 0 :=
   sq.inr_desc _ _ _
 
-/-- The cobase change of a short complex `S` along `u : S.X₁ ⟶ X'`: the short complex
-`X' ⟶ Q ⟶ S.X₃` attached to a pushout square of `S.f` along `u`. -/
+/-- The cobase change of a short complex {lean}`S` along {lean}`u : S.X₁ ⟶ X'`: the short complex
+{lean}`X'` ⟶ {lean}`Q` ⟶ {lean}`S.X₃` attached to a pushout square of {lean}`S.f` along {lean}`u`.
+-/
 noncomputable def cobaseChange (sq : IsPushout S.f u v w) : ShortComplex C :=
   ShortComplex.mk w (cobaseChangeπ S sq) (by simp)
 
-/-- The defining equation for `cobaseChange`. -/
+/-- The defining equation for {name}`cobaseChange`. -/
 theorem cobaseChange_def (sq : IsPushout S.f u v w) :
     cobaseChange S sq = ShortComplex.mk w (cobaseChangeπ S sq) (by simp) := (rfl)
 
@@ -106,8 +115,8 @@ section BaseChange
 
 variable (S : ShortComplex C) {Z' Q : C} {u : Z' ⟶ S.X₃} {v : Q ⟶ S.X₂} {w : Q ⟶ Z'}
 
-/-- The morphism `S.X₁ ⟶ Q` into a base change of `S.g` along `u`, induced by `S.f` on the one
-factor and by `0` on the other. -/
+/-- The morphism {lean}`S.X₁ ⟶ Q` into a base change of {lean}`S.g` along {lean}`u`, induced by
+{lean}`S.f` on the one factor and by $`0` on the other. -/
 noncomputable def baseChangeι (sq : IsPullback v w S.g u) : S.X₁ ⟶ Q :=
   sq.lift S.f 0 (by simp [S.zero])
 
@@ -119,12 +128,13 @@ theorem baseChangeι_fst (sq : IsPullback v w S.g u) : baseChangeι S sq ≫ v =
 theorem baseChangeι_snd (sq : IsPullback v w S.g u) : baseChangeι S sq ≫ w = 0 :=
   sq.lift_snd _ _ _
 
-/-- The base change of a short complex `S` along `u : Z' ⟶ S.X₃`: the short complex
-`S.X₁ ⟶ Q ⟶ Z'` attached to a pullback square of `S.g` along `u`. -/
+/-- The base change of a short complex {lean}`S` along {lean}`u : Z' ⟶ S.X₃`: the short complex
+{lean}`S.X₁` ⟶ {lean}`Q` ⟶ {lean}`Z'` attached to a pullback square of {lean}`S.g` along {lean}`u`.
+-/
 noncomputable def baseChange (sq : IsPullback v w S.g u) : ShortComplex C :=
   ShortComplex.mk (baseChangeι S sq) w (by simp)
 
-/-- The defining equation for `baseChange`. -/
+/-- The defining equation for {name}`baseChange`. -/
 theorem baseChange_def (sq : IsPullback v w S.g u) :
     baseChange S sq = ShortComplex.mk (baseChangeι S sq) w (by simp) := (rfl)
 
@@ -143,11 +153,12 @@ namespace ExactStructure
 
 variable [HasZeroObject C] [HasBinaryBiproducts C] (E : ExactStructure C)
 
-/-- **Cobase change of a conflation is a conflation with the same cokernel.** The pushout of a
-conflation `X ⟶ Y ⟶ Z` along a morphism `u : X ⟶ X'` is a conflation `X' ⟶ Q ⟶ Z`.
+/-- *Cobase change of a conflation is a conflation with the same cokernel.* The pushout of a
+conflation $`X \longrightarrow Y \longrightarrow Z` along a morphism $`u : X \longrightarrow X'` is
+a conflation $`X' \longrightarrow Q \longrightarrow Z`.
 
-Axiom E2 alone gives only that `X' ⟶ Q` is an inflation; the content here is that its cokernel
-may be taken to be the original `Z`. -/
+Axiom E2 alone gives only that $`X' \longrightarrow Q` is an inflation; the content here is that its
+cokernel may be taken to be the original $`Z`. -/
 theorem conflation_cobaseChange {S : ShortComplex C} (hS : E.Conflation S) {X' Q : C}
     {u : S.X₁ ⟶ X'} {v : S.X₂ ⟶ Q} {w : X' ⟶ Q} (sq : IsPushout S.f u v w) :
     E.Conflation (cobaseChange S sq) := by
@@ -170,8 +181,9 @@ theorem conflation_cobaseChange {S : ShortComplex C} (hS : E.Conflation S) {X' Q
   exact CokernelCofork.IsColimit.ofπ' _ _ fun {A} k hk =>
     ⟨(key A k hk).choose, (key A k hk).choose_spec⟩
 
-/-- **Base change of a conflation is a conflation with the same kernel.** The pullback of a
-conflation `X ⟶ Y ⟶ Z` along a morphism `u : Z' ⟶ Z` is a conflation `X ⟶ Q ⟶ Z'`. -/
+/-- *Base change of a conflation is a conflation with the same kernel.* The pullback of a conflation
+$`X \longrightarrow Y \longrightarrow Z` along a morphism $`u : Z' \longrightarrow Z` is a
+conflation $`X \longrightarrow Q \longrightarrow Z'`. -/
 theorem conflation_baseChange {S : ShortComplex C} (hS : E.Conflation S) {Z' Q : C}
     {u : Z' ⟶ S.X₃} {v : Q ⟶ S.X₂} {w : Q ⟶ Z'} (sq : IsPullback v w S.g u) :
     E.Conflation (baseChange S sq) := by
@@ -194,9 +206,10 @@ theorem conflation_baseChange {S : ShortComplex C} (hS : E.Conflation S) {Z' Q :
   exact KernelFork.IsLimit.ofι' _ _ fun {A} k hk =>
     ⟨(key A k hk).choose, (key A k hk).choose_spec⟩
 
-/-- **The cokernel of a composite of inflations.** If `X ⟶ Y ⟶ Z` and `Y ⟶ W ⟶ V` are
-conflations, then the pushout `Q` of the inflation `Y ⟶ W` along the deflation `Y ⟶ Z` is a
-cokernel of the composite inflation `X ⟶ W`. -/
+/-- *The cokernel of a composite of inflations.* If $`X \longrightarrow Y \longrightarrow Z` and
+$`Y \longrightarrow W \longrightarrow V` are conflations, then the pushout {lean}`Q` of the
+inflation $`Y \longrightarrow W` along the deflation $`Y \longrightarrow Z` is a cokernel of the
+composite inflation $`X \longrightarrow W`. -/
 theorem conflation_comp_of_isPushout {X Y Z W V Q : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip : i ≫ p = 0}
     (h₁ : E.Conflation (ShortComplex.mk i p hip)) {j : Y ⟶ W} {v : W ⟶ V} {hjv : j ≫ v = 0}
     (h₂ : E.Conflation (ShortComplex.mk j v hjv)) {c : W ⟶ Q} {α : Z ⟶ Q}
@@ -216,9 +229,10 @@ theorem conflation_comp_of_isPushout {X Y Z W V Q : C} {i : X ⟶ Y} {p : Y ⟶ 
   exact CokernelCofork.IsColimit.ofπ' _ _ fun {T} t ht =>
     ⟨(key T t ht).choose, (key T t ht).choose_spec⟩
 
-/-- **The kernel of a composite of deflations.** If `X ⟶ Y ⟶ Z` and `V ⟶ W ⟶ Y` are conflations,
-then the pullback `Q` of the deflation `W ⟶ Y` along the inflation `X ⟶ Y` is a kernel of the
-composite deflation `W ⟶ Z`. -/
+/-- *The kernel of a composite of deflations.* If $`X \longrightarrow Y \longrightarrow Z` and
+$`V \longrightarrow W \longrightarrow Y` are conflations, then the pullback {lean}`Q` of the
+deflation $`W \longrightarrow Y` along the inflation $`X \longrightarrow Y` is a kernel of the
+composite deflation $`W \longrightarrow Z`. -/
 theorem conflation_comp_of_isPullback {X Y Z W V Q : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip : i ≫ p = 0}
     (h₁ : E.Conflation (ShortComplex.mk i p hip)) {v : V ⟶ W} {q : W ⟶ Y} {hvq : v ≫ q = 0}
     (h₂ : E.Conflation (ShortComplex.mk v q hvq)) {c : Q ⟶ W} {α : Q ⟶ X}
@@ -238,9 +252,9 @@ theorem conflation_comp_of_isPullback {X Y Z W V Q : C} {i : X ⟶ Y} {p : Y ⟶
   exact KernelFork.IsLimit.ofι' _ _ fun {T} t ht =>
     ⟨(key T t ht).choose, (key T t ht).choose_spec⟩
 
-/-- **Cobase change of a deflation along an inflation is a deflation.** In a pushout square of a
-deflation `p : Y ⟶ Z` along an inflation `j : Y ⟶ W`, the morphism `W ⟶ Q` opposite `p` is a
-deflation. -/
+/-- *Cobase change of a deflation along an inflation is a deflation.* In a pushout square of a
+deflation $`p : Y \longrightarrow Z` along an inflation $`j : Y \longrightarrow W`, the morphism
+$`W \longrightarrow Q` opposite {lean}`p` is a deflation. -/
 theorem isDeflation_of_isPushout {Y Z W Q : C} {j : Y ⟶ W} {p : Y ⟶ Z} {c : W ⟶ Q} {α : Z ⟶ Q}
     (sq : IsPushout j p c α) (hj : E.IsInflation j) (hp : E.IsDeflation p) :
     E.IsDeflation c := by
@@ -248,9 +262,9 @@ theorem isDeflation_of_isPushout {Y Z W Q : C} {j : Y ⟶ W} {p : Y ⟶ Z} {c : 
   obtain ⟨V, v, hjv, h₂⟩ := (E.isInflation_iff j).1 hj
   exact E.isDeflation_g (E.conflation_comp_of_isPushout h₁ h₂ sq)
 
-/-- **Base change of an inflation along a deflation is an inflation.** In a pullback square of an
-inflation `i : X ⟶ Y` along a deflation `q : W ⟶ Y`, the morphism `Q ⟶ W` opposite `i` is an
-inflation. -/
+/-- *Base change of an inflation along a deflation is an inflation.* In a pullback square of an
+inflation $`i : X \longrightarrow Y` along a deflation $`q : W \longrightarrow Y`, the morphism
+$`Q \longrightarrow W` opposite {lean}`i` is an inflation. -/
 theorem isInflation_of_isPullback {X Y W Q : C} {i : X ⟶ Y} {q : W ⟶ Y} {c : Q ⟶ W} {α : Q ⟶ X}
     (sq : IsPullback c α q i) (hi : E.IsInflation i) (hq : E.IsDeflation q) :
     E.IsInflation c := by
@@ -268,13 +282,15 @@ instance : E.inflations.IsStableUnderBaseChangeAgainst E.deflations where
   isStableUnderBaseChangeAlong _ _ _ hf :=
     ⟨fun sq hg => E.isInflation_of_isPullback sq.flip hg hf⟩
 
-/-- **The Noether isomorphism for exact categories.** Given conflations `X ⟶ Y ⟶ Z` and
-`Y ⟶ W ⟶ V`, there is an object `Q` — the pushout of `Y ⟶ W` along `Y ⟶ Z` — which is at once
-the cokernel of the composite inflation `X ⟶ W` and an extension of `V` by `Z`.
+/-- *The Noether isomorphism for exact categories.* Given conflations
+$`X \longrightarrow Y \longrightarrow Z` and $`Y \longrightarrow W \longrightarrow V`, there is an
+object $`Q` — the pushout of $`Y \longrightarrow W` along $`Y \longrightarrow Z` — which is at once
+the cokernel of the composite inflation $`X \longrightarrow W` and an extension of {lean}`V` by
+{lean}`Z`.
 
-In the classical notation `Q ≅ W/X`, and the second conflation is
-`Y/X ⟶ W/X ⟶ W/Y`. This is Bühler's Lemma 3.5, and it is exactly what an extension-closed
-subcategory needs in order to inherit axiom E1. -/
+In the classical notation $`Q \cong W/X`, and the second conflation is
+$`Y/X \longrightarrow W/X \longrightarrow W/Y`. This is Bühler's Lemma 3.5, and it is exactly what
+an extension-closed subcategory needs in order to inherit axiom E1. -/
 theorem exists_conflation_comp {X Y Z W V : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip : i ≫ p = 0}
     (h₁ : E.Conflation (ShortComplex.mk i p hip)) {j : Y ⟶ W} {v : W ⟶ V} {hjv : j ≫ v = 0}
     (h₂ : E.Conflation (ShortComplex.mk j v hjv)) :
@@ -290,9 +306,10 @@ theorem exists_conflation_comp {X Y Z W V : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip 
     E.conflation_comp_of_isPushout h₁ h₂ sq, E.conflation_cobaseChange h₂ sq, sq.w,
     inl_cobaseChangeπ (ShortComplex.mk j v hjv) sq⟩
 
-/-- **The dual Noether isomorphism.** Given conflations `X ⟶ Y ⟶ Z` and `V ⟶ W ⟶ Y`, the
-pullback `Q` of `W ⟶ Y` along `X ⟶ Y` is at once the kernel of the composite deflation
-`W ⟶ Z` and an extension of `X` by `V`. -/
+/-- *The dual Noether isomorphism.* Given conflations $`X \longrightarrow Y \longrightarrow Z` and
+$`V \longrightarrow W \longrightarrow Y`, the pullback $`Q` of $`W \longrightarrow Y` along
+$`X \longrightarrow Y` is at once the kernel of the composite deflation $`W \longrightarrow Z` and
+an extension of {lean}`X` by {lean}`V`. -/
 theorem exists_conflation_comp' {X Y Z W V : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip : i ≫ p = 0}
     (h₁ : E.Conflation (ShortComplex.mk i p hip)) {v : V ⟶ W} {q : W ⟶ Y} {hvq : v ≫ q = 0}
     (h₂ : E.Conflation (ShortComplex.mk v q hvq)) :
@@ -308,12 +325,14 @@ theorem exists_conflation_comp' {X Y Z W V : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip
     E.conflation_comp_of_isPullback h₁ h₂ sq, E.conflation_baseChange h₂ sq, sq.w,
     baseChangeι_fst (ShortComplex.mk v q hvq) sq⟩
 
-/-- **The Noether conflation with a prescribed cokernel.** Let `X ⟶ Y ⟶ Z` and `Y ⟶ W ⟶ V` be
-conflations, and let `X ⟶ W ⟶ Q` be any conflation on the composite inflation. Then there are
-maps `α : Z ⟶ Q` and `β : Q ⟶ V`, induced by the universal properties of the cokernels, which
-form a conflation `Z ⟶ Q ⟶ V`.
+/-- *The Noether conflation with a prescribed cokernel.* Let
+$`X \longrightarrow Y \longrightarrow Z` and $`Y \longrightarrow W \longrightarrow V` be
+conflations, and let $`X \longrightarrow W \longrightarrow Q` be any conflation on the composite
+inflation. Then there are maps $`\alpha : Z \longrightarrow Q` and $`\beta : Q \longrightarrow V`,
+induced by the universal properties of the cokernels, which form a conflation
+$`Z \longrightarrow Q \longrightarrow V`.
 
-Unlike `exists_conflation_comp`, the cokernel `Q` of the composite inflation is given in
+Unlike {name}`exists_conflation_comp`, the cokernel {lean}`Q` of the composite inflation is given in
 advance rather than constructed as a pushout; this lets several Noether conflations share the
 same middle object. -/
 theorem exists_conflation_of_conflation_comp {X Y Z W V Q : C} {i : X ⟶ Y} {p : Y ⟶ Z}

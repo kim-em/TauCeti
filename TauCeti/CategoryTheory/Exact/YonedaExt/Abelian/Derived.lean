@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Exact.YonedaExt.BaerSum
 public import TauCeti.Algebra.Homology.Ext.Realization
 public import TauCeti.CategoryTheory.Exact.YonedaExt.Abelian.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparing Yoneda extensions with derived Ext
 
@@ -21,12 +23,13 @@ equality and splitting of Yoneda extensions with prescribed endpoints.
 For the canonical abelian exact structure the comparison is a linear equivalence whenever the
 final object admits a projective presentation.
 
-The construction uses `ShortComplex.ShortExact.extClass` and the realization and equality
-criteria in `TauCeti/Algebra/Homology/Ext/Realization.lean`.
+The construction uses
+{name (full := CategoryTheory.ShortComplex.ShortExact.extClass)}`ShortComplex.ShortExact.extClass`
+and the realization and equality criteria in {module}`TauCeti.Algebra.Homology.Ext.Realization`.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 3.4, for the
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 3.4, for the
   description of degree-one Ext by short exact sequences.
 -/
 
@@ -141,12 +144,12 @@ theorem toExt_smul {R : Type*} [Ring R] [Linear R C] (r : R) (ξ : E.Ext1 Z X) :
     (r • ξ).toExt = r • ξ.toExt := by
   rw [smul_eq_pushout, toExt_pushout, Ext.mk₀_smul, Ext.comp_smul, Ext.comp_mk₀_id]
 
-/-- The comparison with derived `Ext¹` preserves negation. -/
+/-- The comparison with derived $`\operatorname{Ext}^1` preserves negation. -/
 @[simp]
 theorem toExt_neg (ξ : E.Ext1 Z X) : (-ξ).toExt = -ξ.toExt := by
   rw [neg_eq_pushout, toExt_pushout, Ext.mk₀_neg, Ext.comp_neg, Ext.comp_mk₀_id]
 
-/-- The comparison with derived `Ext¹` preserves subtraction. -/
+/-- The comparison with derived $`\operatorname{Ext}^1` preserves subtraction. -/
 @[simp]
 theorem toExt_sub (ξ η : E.Ext1 Z X) : (ξ - η).toExt = ξ.toExt - η.toExt := by
   rw [sub_eq_add_neg, toExt_add, toExt_neg, sub_eq_add_neg]
@@ -162,7 +165,7 @@ theorem toExt_surjective_of_shortExact {S : ShortComplex C}
   refine ⟨mk ⟨Y, i, p, h, (abelian_conflation _).mpr hT⟩, ?_⟩
   simpa only [toExt_mk] using hα
 
-/-- If `Z` admits a projective presentation, every derived degree-one class out of `Z`
+/-- If {lean}`Z` admits a projective presentation, every derived degree-one class out of {lean}`Z`
 is represented by a Yoneda extension for the canonical abelian exact structure. -/
 theorem toExt_surjective (Z X : C) [Nonempty (CategoryTheory.ProjectivePresentation Z)] :
     Function.Surjective
@@ -174,7 +177,7 @@ theorem toExt_surjective (Z X : C) [Nonempty (CategoryTheory.ProjectivePresentat
 variable (R : Type*) [Ring R] [Linear R C]
 
 /-- Yoneda extensions for the abelian exact structure agree linearly with derived degree-one Ext
-when the final object `Z` admits a projective presentation. -/
+when the final object {lean}`Z` admits a projective presentation. -/
 noncomputable def abelianLinearEquiv (Z X : C)
     [Nonempty (CategoryTheory.ProjectivePresentation Z)] :
     (ExactStructure.abelian C).Ext1 Z X ≃ₗ[R] Ext.{w} Z X 1 :=

@@ -9,20 +9,24 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Basic
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 import TauCeti.CategoryTheory.Category.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tight and loose-arrow 2-functors
 
-The strict 2-functors `DblCat.tight` and `DblCat.looseArrow` send a pseudo double category
-to its tight category and its category of loose arrows, respectively. They send tight
-transformations to the natural transformations already constructed on these categories.
-These projections allow adjunctions and equivalences of double categories to be studied
-in the ordinary categories of objects and of loose arrows.
+The strict 2-functors {forward (full := TauCeti.DblCat.tight)}`DblCat.tight` and
+{forward (full := TauCeti.DblCat.looseArrow)}`DblCat.looseArrow` send a pseudo double category to
+its tight category and its category of loose arrows, respectively. They send tight transformations
+to the natural transformations already constructed on these categories. These projections allow
+adjunctions and equivalences of double categories to be studied in the ordinary categories of
+objects and of loose arrows.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §6.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §6.
 -/
 
 public section

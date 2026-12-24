@@ -6,23 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Concatenation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recursive representation as a pseudofunctor
 
-Recursive reduction of horizontal paths to chosen generators assembles into a
-pseudofunctor from the strict globular path bicategory to the represented generator
-bicategory. Its action on each hom-category is `repFunctor`, and its composition
-comparison is `repCompIso`. The unit and associativity laws follow from the
-concatenation comparisons, without assuming strictness of the generator bicategory.
+Recursive reduction of horizontal paths to chosen generators assembles into a pseudofunctor from the
+strict globular path bicategory to the represented generator bicategory. Its action on each
+hom-category is
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`repFunctor`, and its
+composition comparison is
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`repCompIso`. The unit
+and associativity laws follow from the concatenation comparisons, without assuming strictness of the
+generator bicategory.
 
 Only a horizontal representation is needed; transposition gives the vertical
 construction, and an empty vertical generating quiver is allowed.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Definitions 2.1 and 2.3,
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Definitions 2.1 and 2.3,
   Proposition 2.7, and Remark 3.5.
 -/
 
@@ -179,7 +185,7 @@ theorem repPseudofunctor_mapId (a : D.HorizontalBicategory) :
     R.repPseudofunctor.mapId a = Iso.refl (𝟙 (⟨a.obj⟩ : R.GeneratorBicategory)) := (rfl)
 
 /-- The composition constraint of recursive path reduction compares the representative of a
-concatenation with the composite of the representatives via `repCompIso`. -/
+concatenation with the composite of the representatives via {name}`repCompIso`. -/
 @[simp]
 theorem repPseudofunctor_mapComp {a b c : D.HorizontalBicategory} (p : a ⟶ b) (q : b ⟶ c) :
     R.repPseudofunctor.mapComp p q = R.repCompIso p q := (rfl)

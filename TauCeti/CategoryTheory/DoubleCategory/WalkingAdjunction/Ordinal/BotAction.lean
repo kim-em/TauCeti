@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Mixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bottom-preserving ordinal sum and mixed right whiskering
 
-A path from `plus` to `minus` acts on augmented ordinals by appending them to
-its bottom-preserving ordinal. This identifies the right-whiskering component
-of horizontal composition `hom(+,+) × hom(+,-) → hom(+,-)` with the existing
-bottom-preserving ordinal-sum functor, as an equality of functors. The mixed path
-is arbitrary, and the positive paths may be empty. Equality transports identify
-the cell boundaries.
+A path from {forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` acts on augmented ordinals by appending them
+to its bottom-preserving ordinal. This identifies the right-whiskering component of horizontal
+composition $`\hom(+,+) \times \hom(+,-) \to \hom(+,-)` with the existing bottom-preserving
+ordinal-sum functor, as an equality of functors. The mixed path is arbitrary, and the positive paths
+may be empty. Equality transports identify the cell boundaries.
 
 The mixed factor comes first in ordinal sum: path composition is diagrammatic,
 and adjoining the left adjoint adds a new bottom vertex.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal sum in Mathlib through its restriction to
 bottom-preserving maps, and the bottom-vertex adjunction.

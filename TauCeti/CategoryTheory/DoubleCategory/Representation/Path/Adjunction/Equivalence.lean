@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Path.Comparison
 public import TauCeti.CategoryTheory.Bicategory.Adj.Functor
 
+set_option doc.verso true
+
 /-!
 # Equivalence of categories of represented adjunctions
 
@@ -27,8 +29,8 @@ construction without a strictness assumption on the generator bicategory.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Proposition 2.7 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Proposition 2.7 and
   comparisons 2.9–2.10.
 
 The construction uses Mathlib's bicategory of specified adjunctions and conjugate

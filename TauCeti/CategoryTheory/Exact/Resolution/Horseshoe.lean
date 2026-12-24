@@ -8,13 +8,15 @@ module
 public import TauCeti.CategoryTheory.Exact.Resolution.ChainComplex
 public import TauCeti.CategoryTheory.Exact.Projective
 
+set_option doc.verso true
+
 /-!
 # The horseshoe of finite projective resolutions
 
-For a conflation `X ↪ Y ↠ Z` and finite resolutions of `X` and `Z` by relative projectives,
-construct a finite projective resolution of `Y` and compatible chain maps. In each degree the
-resulting short complex splits, so the middle term is the biproduct of the two prescribed outer
-terms. Its length is at most the maximum of the two outer lengths.
+For a conflation $`X \hookrightarrow Y \twoheadrightarrow Z` and finite resolutions of $`X` and $`Z`
+by relative projectives, construct a finite projective resolution of $`Y` and compatible chain maps.
+In each degree the resulting short complex splits, so the middle term is the biproduct of the two
+prescribed outer terms. Its length is at most the maximum of the two outer lengths.
 
 The construction iterates the one-step horseshoe lemma for conflations, retaining the maps
 between successive syzygies. No ambient kernels, cokernels, or enough-projectives hypothesis is
@@ -24,8 +26,8 @@ resulting horseshoe.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Section 12, for the horseshoe lemma in exact categories.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Lemma 2.2.8.
+* Theo Bühler, _Exact categories_, Section 12, for the horseshoe lemma in exact categories.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Lemma 2.2.8.
 -/
 
 public section
@@ -222,9 +224,10 @@ private theorem nonempty_data_step_step {S : ShortComplex C} {K₁ Q₁ K₃ Q�
     simp only [length_step] at *
     omega
 
-/-- Iterate the one-step horseshoe, keeping the syzygy maps so that the component maps commute
-with the spliced differentials. A length-zero outer resolution is continued by the trivial
-conflation `0 ↪ X ↠ X`; no length is added to the result when both resolutions have ended. -/
+/-- Iterate the one-step horseshoe, keeping the syzygy maps so that the component maps commute with
+the spliced differentials. A length-zero outer resolution is continued by the trivial conflation
+$`0 \hookrightarrow X \twoheadrightarrow X`; no length is added to the result when both resolutions
+have ended. -/
 private theorem horseshoeData :
     ∀ {S : ShortComplex C}, E.Conflation S →
       (r₁ : E.FiniteResolution E.isProjective S.X₁) →
@@ -268,7 +271,7 @@ private theorem horseshoeData :
       exact nonempty_data_step_step hQ₁ hc₁ r₁ hQ₃ hc₃ r₃ hc ha₁ ha₃ hu₁ hu₃ h
 termination_by _ _ r₁ r₃ => r₁.length + r₃.length
 
-/-- **The finite projective horseshoe lemma.** A conflation and finite projective resolutions of
+/-- *The finite projective horseshoe lemma.* A conflation and finite projective resolutions of
 its outer terms admit an augmentation-compatible, degreewise split horseshoe whose middle
 resolution has length at most the maximum of the outer lengths. -/
 noncomputable def horseshoe {S : ShortComplex C} (hS : E.Conflation S)

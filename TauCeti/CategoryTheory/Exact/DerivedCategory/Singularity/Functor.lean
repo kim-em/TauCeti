@@ -7,38 +7,42 @@ module
 
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Functor.Conflation
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Singularity.Stable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conflation-exact functors on singularity categories
 
-Let `F : C ⥤ D` be a conflation-exact functor between exact categories `E` and `E'` which sends
-`E`-projective objects to `E'`-projective objects. The induced triangle functor
-`Dᵇ(E) ⥤ Dᵇ(E')` sends bounded complexes of projectives to bounded complexes of projectives, so it
-descends to a triangle functor `D_sg(E) ⥤ D_sg(E')` between the singularity categories. It
+Let $`F \colon C \to D` be a conflation-exact functor between exact categories $`E` and $`E'` which
+sends $`E`-projective objects to $`E'`-projective objects. The induced triangle functor
+$`D^b(E) \to D^b(E')` sends bounded complexes of projectives to bounded complexes of projectives, so
+it descends to a triangle functor $`D_{sg}(E) \to D_{sg}(E')` between the singularity categories. It
 commutes with placing an object in degree zero.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsConflationExact.singularityLocalizerMorphism`: the functor
-  `Dᵇ(E) ⥤ Dᵇ(E')` as a morphism of localizers for the bounded complexes of projectives.
-* `TauCeti.ExactStructure.IsConflationExact.mapSingularityCategory`: the induced triangle functor
-  `D_sg(E) ⥤ D_sg(E')`.
-* `TauCeti.ExactStructure.IsConflationExact.mapSingularityCategoryFactors`: its composite with the
-  quotient functor `Dᵇ(E) ⥤ D_sg(E)` is `Dᵇ(E) ⥤ Dᵇ(E')` followed by the quotient functor,
-  compatibly with shifts.
-* `TauCeti.ExactStructure.IsConflationExact.singleToSingularityCompMapSingularityCategoryIso`: it
-  commutes with the functors `C ⥤ D_sg(E)` and `D ⥤ D_sg(E')` placing an object in degree zero.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.singularityLocalizerMorphism`: the functor
+  $`D^b(E) \to D^b(E')` as a morphism of localizers for the bounded complexes of projectives.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapSingularityCategory`: the induced triangle
+  functor $`D_{sg}(E) \to D_{sg}(E')`.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapSingularityCategoryFactors`: its composite
+  with the quotient functor $`D^b(E) \to D_{sg}(E)` is $`D^b(E) \to D^b(E')` followed by the
+  quotient functor, compatibly with shifts.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.singleToSingularityCompMapSingularityCategoryIso`:
+  it commutes with the functors $`C \to D_{sg}(E)` and $`D \to D_{sg}(E')` placing an object in
+  degree zero.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsConflationExact.boundedProjective_le_inverseImage`: the functor
-  `Dᵇ(E) ⥤ Dᵇ(E')` preserves the classes of bounded complexes of projectives.
-* `TauCeti.ExactStructure.IsConflationExact.mapSingularityCategory_map_conflationδ`: the functor
-  `D_sg(E) ⥤ D_sg(E')` preserves connecting morphisms of conflations.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.boundedProjective_le_inverseImage`: the functor
+  $`D^b(E) \to D^b(E')` preserves the classes of bounded complexes of projectives.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapSingularityCategory_map_conflationδ`: the
+  functor $`D_{sg}(E) \to D_{sg}(E')` preserves connecting morphisms of conflations.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 1.2.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 1.2.
 -/
 
 public section
@@ -60,8 +64,8 @@ variable (hF : E.IsConflationExact E' F)
   (hP : ∀ {X : C}, E.isProjective X → E'.isProjective (F.obj X))
 include hF hP
 
-/-- The functor `Dᵇ(E) ⥤ Dᵇ(E')` sends the classes of bounded complexes of `E`-projectives to
-classes of bounded complexes of `E'`-projectives. -/
+/-- The functor $`D^b(E) \to D^b(E')` sends the classes of bounded complexes of
+{lean}`E`-projectives to classes of bounded complexes of {lean}`E'`-projectives. -/
 theorem boundedProjective_le_inverseImage :
     E.boundedProjective ≤ E'.boundedProjective.inverseImage hF.mapBoundedDerivedCategory := by
   intro X hX
@@ -71,8 +75,8 @@ theorem boundedProjective_le_inverseImage :
       hF.mapBoundedDerivedCategoryFactors.app _ ≪≫
       (BoundedDerivedCategory.Q E').mapIso (F.mapHomotopyCategoryBoundedQuotientObjIso K)⟩⟩
 
-/-- The functor `Dᵇ(E) ⥤ Dᵇ(E')` induced by a conflation-exact functor preserving projectives, as
-a morphism of localizers for the bounded complexes of projectives. -/
+/-- The functor $`D^b(E) \to D^b(E')` induced by a conflation-exact functor preserving projectives,
+as a morphism of localizers for the bounded complexes of projectives. -/
 noncomputable def singularityLocalizerMorphism :
     LocalizerMorphism E.boundedProjective.trW E'.boundedProjective.trW where
   functor := hF.mapBoundedDerivedCategory
@@ -90,8 +94,8 @@ noncomputable instance : (hF.singularityLocalizerMorphism hP).functor.CommShift 
 instance : (hF.singularityLocalizerMorphism hP).functor.IsTriangulated :=
   inferInstanceAs hF.mapBoundedDerivedCategory.IsTriangulated
 
-/-- **The triangle functor `D_sg(E) ⥤ D_sg(E')` induced by a conflation-exact functor preserving
-projectives.** -/
+/-- *The triangle functor $`D_{sg}(E) \to D_{sg}(E')` induced by a conflation-exact functor
+preserving projectives.* -/
 noncomputable def mapSingularityCategory : E.SingularityCategory ⥤ E'.SingularityCategory :=
   (hF.singularityLocalizerMorphism hP).localizedFunctor (SingularityCategory.Q E)
     (SingularityCategory.Q E')
@@ -104,7 +108,8 @@ instance : (hF.mapSingularityCategory hP).IsTriangulated :=
   LocalizerMorphism.isTriangulated_localizedFunctor _ (SingularityCategory.Q E)
     (SingularityCategory.Q E')
 
-/-- The functor `hF.mapSingularityCategory hP` is induced by the functor `Dᵇ(E) ⥤ Dᵇ(E')`. -/
+/-- The functor {lean}`hF.mapSingularityCategory hP` is induced by the functor
+$`D^b(E) \to D^b(E')`. -/
 noncomputable def mapSingularityCategoryFactors :
     SingularityCategory.Q E ⋙ hF.mapSingularityCategory hP ≅
       hF.mapBoundedDerivedCategory ⋙ SingularityCategory.Q E' :=
@@ -131,7 +136,7 @@ theorem mapSingularityCategoryFactors_hom_naturality {X Y : E.BoundedDerivedCate
         (SingularityCategory.Q E').map (hF.mapBoundedDerivedCategory.map f) :=
   (hF.mapSingularityCategoryFactors hP).hom.naturality f
 
-/-- The functor `D_sg(E) ⥤ D_sg(E')` preserves connecting morphisms of conflations. -/
+/-- The functor $`D_{sg}(E) \to D_{sg}(E')` preserves connecting morphisms of conflations. -/
 @[reassoc]
 theorem mapSingularityCategory_map_conflationδ {S : ShortComplex C} (hS : E.Conflation S) :
     (hF.mapSingularityCategory hP).map ((SingularityCategory.Q E).map
@@ -156,7 +161,8 @@ theorem mapSingularityCategory_map_conflationδ {S : ShortComplex C} (hS : E.Con
     mapSingularityCategoryFactors_hom_naturality_assoc, ← Functor.commShiftIso_hom_naturality,
     Functor.comp_obj, ShortComplex.map_X₁]
 
-/-- The functor `hF.mapSingularityCategory hP` commutes with placing an object in degree zero. -/
+/-- The functor {lean}`hF.mapSingularityCategory hP` commutes with placing an object in degree zero.
+-/
 noncomputable def singleToSingularityCompMapSingularityCategoryIso :
     E.singleToSingularity ⋙ hF.mapSingularityCategory hP ≅ F ⋙ E'.singleToSingularity :=
   Functor.isoWhiskerRight (eqToIso E.singleToSingularity_eq) _ ≪≫ Functor.associator _ _ _ ≪≫

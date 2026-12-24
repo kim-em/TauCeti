@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Mi
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Gluing.Action
 
+set_option doc.verso true
+
 /-!
 # Mixed right whiskering as endpoint gluing
 
@@ -24,10 +26,10 @@ The path consisting only of the generating right adjoint is included.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the finite-ordinal interpretation of the generating adjunction and
 Robin Carlier's ordinal sum in Mathlib through its endpoint-gluing comparison.

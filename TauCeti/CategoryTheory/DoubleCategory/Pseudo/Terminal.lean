@@ -8,30 +8,37 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Iso
 public import Mathlib.CategoryTheory.PUnit
 public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The terminal pseudo double category
 
-The discrete one-object category `Discrete PUnit.{u + 1}` carries a unique pseudo double category
-structure whose loose arrows and cells are singletons in independent universes. Every cell is
-invertible, its loose bicategory `LooseBicat (Discrete PUnit.{u + 1})` is strict, and each globular
-hom-category `LooseHom a b` is equivalent to `Discrete PUnit.{u + 1}`.
+The discrete one-object category $`\operatorname{Discrete}(\operatorname{PUnit}_{u+1})` carries a
+unique pseudo double category structure whose loose arrows and cells are singletons in independent
+universes. Every cell is invertible, its loose bicategory
+$`\operatorname{LooseBicat}(\operatorname{Discrete}(\operatorname{PUnit}_{u+1}))` is strict, and
+each globular hom-category $`\operatorname{LooseHom}(a, b)` is equivalent to
+$`\operatorname{Discrete}(\operatorname{PUnit}_{u+1})`.
 
 ## Main declarations
 
-* `TauCeti.instPseudoDoubleCategoryDiscretePUnit`: the terminal pseudo double category on
-  `Discrete PUnit.{u + 1}`.
-* `TauCeti.PseudoDoubleCategory.Terminal.isIsoCell`: every cell in the terminal pseudo double
-  category is invertible.
-* `TauCeti.PseudoDoubleCategory.Terminal.strictLooseBicat`: `LooseBicat (Discrete PUnit.{u + 1})`
+* {forward}`TauCeti.instPseudoDoubleCategoryDiscretePUnit`: the terminal pseudo double category on
+  {forward_lean (ns := TauCeti)}`Discrete PUnit.{u + 1}`.
+* {forward}`TauCeti.PseudoDoubleCategory.Terminal.isIsoCell`: every cell in the terminal pseudo
+  double category is invertible.
+* {forward}`TauCeti.PseudoDoubleCategory.Terminal.strictLooseBicat`:
+  {forward_lean (ns := TauCeti)}`LooseBicat (CategoryTheory.Discrete PUnit.{u + 1})`
   is a strict bicategory.
-* `TauCeti.PseudoDoubleCategory.Terminal.looseHomEquivDiscretePUnit`: equivalence between each
-  globular hom-category `LooseHom a b` and `Discrete PUnit.{u + 1}`.
+* {forward}`TauCeti.PseudoDoubleCategory.Terminal.looseHomEquivDiscretePUnit`: equivalence between
+  each globular hom-category $`\operatorname{LooseHom}(a, b)` and
+  {forward_lean (ns := TauCeti)}`CategoryTheory.Discrete PUnit.{u + 1}`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
 -/
 
 public section
@@ -42,7 +49,7 @@ namespace TauCeti
 
 open CategoryTheory PseudoDoubleCategoryStruct
 
-/-- The terminal pseudo double category operations on `Discrete PUnit.{u + 1}`. -/
+/-- The terminal pseudo double category operations on {lean}`Discrete PUnit.{u + 1}`. -/
 instance instPseudoDoubleCategoryStructDiscretePUnit :
     PseudoDoubleCategoryStruct.{u, u, w, x} (Discrete PUnit.{u + 1}) where
   Loose _ _ := PUnit.{w + 1}
@@ -60,7 +67,7 @@ instance instPseudoDoubleCategoryStructDiscretePUnit :
   associator _ _ _ := PUnit.unit
   associatorInv _ _ _ := PUnit.unit
 
-/-- The terminal pseudo double category on `Discrete PUnit.{u + 1}`. -/
+/-- The terminal pseudo double category on {lean}`Discrete PUnit.{u + 1}`. -/
 instance instPseudoDoubleCategoryDiscretePUnit :
     PseudoDoubleCategory.{u, u, w, x} (Discrete PUnit.{u + 1}) where
   id_vcomp _ := rfl

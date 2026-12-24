@@ -7,23 +7,28 @@ module
 
 public import TauCeti.CategoryTheory.Elements.WeightedColimit.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Diagrams of weighted colimits over varying categories
 
-Given categories `C i` indexed by a category `I`, base functors `T a : C i ⥤ C j` for the
-arrows `a : i ⟶ j`, and weights and coefficient presheaves on each `C i` with transition maps
-over these base functors, the stagewise weighted colimits form a diagram `I ⥤ A`. Each arrow
-of the diagram is the weighted-colimit base-change map
-`CategoryTheory.Functor.Elements.mapWeightedColimit` from
-`TauCeti.CategoryTheory.Elements.WeightedColimit.BaseChange`, induced by the base functor,
+Given categories $`C(i)` indexed by a category $`I`, base functors
+$`T(a) : C(i) \longrightarrow C(j)` for the arrows $`a : i \longrightarrow j`, and weights and
+coefficient presheaves on each $`C(i)` with transition maps over these base functors, the stagewise
+weighted colimits form a diagram $`I \longrightarrow A`. Each arrow of the diagram is the
+weighted-colimit base-change map {name}`CategoryTheory.Functor.Elements.mapWeightedColimit` from
+{module}`TauCeti.CategoryTheory.Elements.WeightedColimit.BaseChange`, induced by the base functor,
 the weight map and the presheaf map on that arrow.
 
-The base functors are related to identities and composites only through given comparison
-natural transformations `T (𝟙 i) ⟶ 𝟭 (C i)` and `T (a ≫ b) ⟶ T a ⋙ T b`. These are not
-required to be invertible or to satisfy any coherence laws among themselves: the only
-hypotheses are that the weight and presheaf transitions respect identities and composition
-through them. The functor laws of the diagram then follow from
-`mapWeightedColimit_id`, `mapWeightedColimit_comp` and `mapWeightedColimit_congr_base`.
+The base functors are related to identities and composites only through given comparison natural
+transformations $`T (𝟙 i) \longrightarrow 𝟭 (C i)` and $`T(a \gg b) \longrightarrow T(a) \ggg T(b)`.
+These are not required to be invertible or to satisfy any coherence laws among themselves: the only
+hypotheses are that the weight and presheaf transitions respect identities and composition through
+them. The functor laws of the diagram then follow from
+{name (full := CategoryTheory.Functor.Elements.mapWeightedColimit_id)}`mapWeightedColimit_id`,
+{name (full := CategoryTheory.Functor.Elements.mapWeightedColimit_comp)}`mapWeightedColimit_comp`
+and
+{name (full := CategoryTheory.Functor.Elements.mapWeightedColimit_congr_base)}`mapWeightedColimit_congr_base`.
 
 The diagram assembles the transition maps used in the section comparison of
 [Stacks Project, Lemma 7.18.4](https://stacks.math.columbia.edu/tag/09YN).
@@ -58,11 +63,11 @@ variable
         (presheafMap a ≫ whiskerLeft (T a).op (presheafMap b)) ≫
           whiskerRight (NatTrans.op (compHom a b)) (P k))
 
-/-- The diagram of stagewise weighted colimits. Its value at `i` is the colimit of `P i`
-weighted by `W i`, and its map on `a : i ⟶ j` is the weighted-colimit base-change map
-`mapWeightedColimit (T a) (weightMap a) (presheafMap a)`. The hypotheses say that the weight
-and presheaf transitions respect identities and composition through the comparisons `idHom`
-and `compHom`. -/
+/-- The diagram of stagewise weighted colimits. Its value at $`i` is the colimit of $`P(i)` weighted
+by $`W(i)`, and its map on $`a : i \longrightarrow j` is the weighted-colimit base-change map
+$`\operatorname{mapWeightedColimit}(T(a), \operatorname{weightMap}(a), \operatorname{presheafMap}(a))`.
+The hypotheses say that the weight and presheaf transitions respect identities and composition
+through the comparisons {lean}`idHom` and {lean}`compHom`. -/
 @[expose, simps obj map]
 def weightedColimitDiagram :
     I ⥤ A where

@@ -11,37 +11,53 @@ public import TauCeti.CategoryTheory.Exact.Stable.Pretriangulated
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated
 
+set_option doc.verso true
+
 /-!
 # Triangulated opposite stable categories
 
-For a Frobenius exact category `C`, the additive equivalence from the stable category of `Cᵒᵖ`
-to the opposite of the stable category of `C` is a triangle equivalence. Here the source carries
-Happel's triangulation for the opposite Frobenius exact structure `E.op`, while the target carries
-Mathlib's opposite triangulation `CategoryTheory.Pretriangulated.Opposite`, whose shift by `n` is
-the opposite of shift by `-n` and whose distinguished triangles are the opposites of
-distinguished triangles in the stable category of `C` without additional signs.
+For a Frobenius exact category $`C`, the additive equivalence from the stable category of
+$`C^{\mathrm{op}}` to the opposite of the stable category of $`C` is a triangle equivalence. Here
+the source carries Happel's triangulation for the opposite Frobenius exact structure
+{name}`TauCeti.ExactStructure.op` of $`E`, while the target carries Mathlib's opposite triangulation
+(the scoped instance of
+{module}`Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated`), whose shift by $`n` is the
+opposite of shift by $`-n` and whose distinguished triangles are the opposites of distinguished
+triangles in the stable category of $`C` without additional signs.
 
-For a conflation `S` in `C`, the standard triangle of `S.op` in the stable category of `Cᵒᵖ`
-maps under `projectiveStableOpFunctor` to a triangle in `(E.ProjectiveStableCategory)ᵒᵖ` whose
-unopposite under `triangleOpEquivalence` is canonically isomorphic to the standard triangle of `S`.
-The third-arrow compatibility combines the degree-one formula for
-`projectiveStableOpFunctorCommShift`, the transpose connecting-map formula `stableConnectingMapOp`,
-and the suspension-loop relation `stableSuspension_map_stableConnectingMapOp`.
+For a conflation $`S` in $`C`, the standard triangle of $`S^{\mathrm{op}}` in the stable category of
+$`C^{\mathrm{op}}` maps under
+{name (full := TauCeti.ExactStructure.projectiveStableOpFunctor)}`projectiveStableOpFunctor` to a
+triangle in the opposite of {name}`TauCeti.ExactStructure.ProjectiveStableCategory` of $`E` whose
+unopposite under
+{name (full := CategoryTheory.Pretriangulated.triangleOpEquivalence)}`triangleOpEquivalence` is
+canonically isomorphic to the standard triangle of $`S`. The third-arrow compatibility combines the
+degree-one formula for
+{name (full := TauCeti.ExactStructure.IsFrobenius.projectiveStableOpFunctorCommShift)}`projectiveStableOpFunctorCommShift`,
+the transpose connecting-map formula
+{name (full := TauCeti.ExactStructure.IsFrobenius.stableConnectingMapOp)}`stableConnectingMapOp`,
+and the suspension-loop relation
+{name (full := TauCeti.ExactStructure.IsFrobenius.stableSuspension_map_stableConnectingMapOp)}`stableSuspension_map_stableConnectingMapOp`.
 
-Consequently `projectiveStableOpFunctor` and both directions of `projectiveStableOpEquivalence`
-are triangulated, and a triangle in `E.op.ProjectiveStableCategory` is distinguished if and only
-if its opposite-stable image corresponds under `triangleOpEquivalence` to a distinguished triangle
-in `E.ProjectiveStableCategory`.
+Consequently
+{name (full := TauCeti.ExactStructure.projectiveStableOpFunctor)}`projectiveStableOpFunctor` and
+both directions of
+{name (full := TauCeti.ExactStructure.projectiveStableOpEquivalence)}`projectiveStableOpEquivalence`
+are triangulated, and a triangle in {name}`TauCeti.ExactStructure.ProjectiveStableCategory` of
+{name}`TauCeti.ExactStructure.op` of $`E` is distinguished if and only if its opposite-stable image
+corresponds under
+{name (full := CategoryTheory.Pretriangulated.triangleOpEquivalence)}`triangleOpEquivalence` to a
+distinguished triangle in {name}`TauCeti.ExactStructure.ProjectiveStableCategory` of $`E`.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspension_map_stableConnectingMapOp`: the
+* {name}`TauCeti.ExactStructure.IsFrobenius.stableSuspension_map_stableConnectingMapOp`: the
   suspension-loop compatibility for the transpose of the opposite connecting map.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableOpFunctorCommShift`: the coherent integral
-  shift compatibility of the opposite stable comparison functor.
-* `CategoryTheory.Pretriangulated.triangleOpEquivalence`: Mathlib's opposite triangulation.
+* {name}`TauCeti.ExactStructure.IsFrobenius.projectiveStableOpFunctorCommShift`: the coherent
+  integral shift compatibility of the opposite stable comparison functor.
+* {name}`CategoryTheory.Pretriangulated.triangleOpEquivalence`: Mathlib's opposite triangulation.
 -/
 
 public section
@@ -56,9 +72,10 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C] {E : ExactStructure C} (hE : E.IsFrobenius)
 
-/-- Unopposing the opposite-stable image of the standard triangle of `S.op` via
-`triangleOpEquivalence` recovers the standard triangle of `S`. Its three components identify the
-unopposed images of the three terms with their representatives in the original stable category. -/
+/-- Unopposing the opposite-stable image of the standard triangle of {lean}`S.op` via
+{name}`triangleOpEquivalence` recovers the standard triangle of {lean}`S`. Its three components
+identify the unopposed images of the three terms with their representatives in the original stable
+category. -/
 private noncomputable def mapStableConflationTriangleOpIso
     (S : ShortComplex C) (hS : E.Conflation S) :
     letI := hE.stableHasShift
@@ -161,8 +178,8 @@ private noncomputable def mapStableConflationTriangleOpIso
     simp only [← Functor.map_comp, eqToHom_trans, eqToHom_refl,
       CategoryTheory.Functor.map_id, Category.comp_id]
 
-/-- The opposite-stable image of the standard triangle of `S.op` is distinguished in
-`E.ProjectiveStableCategoryᵒᵖ`. -/
+/-- The opposite-stable image of the standard triangle of {lean}`S.op` is distinguished in
+{lean}`E.ProjectiveStableCategoryᵒᵖ`. -/
 theorem map_stableConflationTriangle_op_mem_distTriang
     (S : ShortComplex C) (hS : E.Conflation S) :
     letI := hE.stableHasShift
@@ -215,8 +232,8 @@ theorem projectiveStableOpFunctorIsTriangulated :
     (hE.map_stableConflationTriangle_op_mem_distTriang S.unop hS') _
     ((E.projectiveStableOpFunctor hE.projective_iff_injective).mapTriangle.mapIso e)
 
-/-- The additive equivalence between the stable category of `Cᵒᵖ` and the opposite stable category
-of `C` is a triangle equivalence. -/
+/-- The additive equivalence between the stable category of $`C^{\mathrm{op}}` and the opposite
+stable category of {lean}`C` is a triangle equivalence. -/
 theorem projectiveStableOpEquivalenceIsTriangulated :
     letI := hE.stableHasShift
     letI := hE.op.stableHasShift

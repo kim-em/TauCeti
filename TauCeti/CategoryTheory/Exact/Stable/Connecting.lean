@@ -7,49 +7,58 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Conflation
 public import TauCeti.CategoryTheory.Exact.Stable.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting morphism of a conflation in a Frobenius stable category
 
-Let `E` be a Frobenius exact structure and let `X ⟶ Y ⟶ Z` be a conflation. The inflation
-`X ⟶ I(X)` of the chosen suspension presentation extends along `X ⟶ Y` to a map `Y ⟶ I(X)`,
-since `I(X)` is injective, and this extension induces a map `Z ⟶ ΣX` on cokernels. In the
-projective stable category the result does not depend on the chosen extension. This is the
-connecting morphism of Happel's standard triangle
+Let $`E` be a Frobenius exact structure and let $`X \longrightarrow Y \longrightarrow Z` be a
+conflation. The inflation $`X \longrightarrow I(X)` of the chosen suspension presentation extends
+along $`X \longrightarrow Y` to a map $`Y \longrightarrow I(X)`, since $`I(X)` is injective, and
+this extension induces a map $`Z \longrightarrow \Sigma X` on cokernels. In the projective stable
+category the result does not depend on the chosen extension. This is the connecting morphism of
+Happel's standard triangle
 
-`X ⟶ Y ⟶ Z ⟶ ΣX`.
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow \Sigma X`.
 
-This file constructs the connecting morphism, shows that it is independent of choices in the
-stable category, that the consecutive composites `Y ⟶ Z ⟶ ΣX` and `Z ⟶ ΣX ⟶ ΣY` vanish there,
-and that it is natural in morphisms of conflations. The last fact is packaged as a natural
-transformation between functors on the category of conflations. In the stable category, the
-connecting morphism of the chosen suspension presentation itself is the identity of `ΣX`, and that
-of a split conflation is zero.
+This file constructs the connecting morphism, shows that it is independent of choices in the stable
+category, that the consecutive composites $`Y \longrightarrow Z \longrightarrow \Sigma X` and
+$`Z \longrightarrow \Sigma X \longrightarrow \Sigma Y` vanish there, and that it is natural in
+morphisms of conflations. The last fact is packaged as a natural transformation between functors on
+the category of conflations. In the stable category, the connecting morphism of the chosen
+suspension presentation itself is the identity of $`\Sigma X`, and that of a split conflation is
+zero.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsFrobenius.connectingMiddleMap`: a chosen extension `Y ⟶ I(X)`.
-* `TauCeti.ExactStructure.IsFrobenius.connectingMap`: the induced map `Z ⟶ ΣX`.
-* `TauCeti.ExactStructure.IsFrobenius.stableConnecting`: the natural transformation from the
-  third term of a conflation to the suspension of its first term, in the stable category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.connectingMiddleMap`: a chosen extension
+  $`Y \longrightarrow I(X)`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.connectingMap`: the induced map
+  $`Z \longrightarrow \Sigma X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableConnecting`: the natural transformation from
+  the third term of a conflation to the suspension of its first term, in the stable category.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_eq`: any map
-  induced by an extension to `I(X)` agrees with `connectingMap` in the stable category.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_eq_connectingMap_comp`: the
-  connecting map may be computed from any relative injective presentation of `X`.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_g_comp_connectingMap` and
-  `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_comp_cokernelMap`:
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_eq`: any
+  map induced by an extension to $`I(X)` agrees with
+  {forward (full := TauCeti.ExactStructure.IsFrobenius.connectingMap)}`connectingMap` in the stable
+  category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_eq_connectingMap_comp`:
+  the connecting map may be computed from any relative injective presentation of $`X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_g_comp_connectingMap` and
+  {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_comp_cokernelMap`:
   consecutive composites of the standard triangle vanish in the stable category.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_naturality`:
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableFunctor_map_connectingMap_naturality`:
   naturality with respect to morphisms of conflations.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 -/
 
@@ -68,9 +77,10 @@ namespace ExactStructure.IsFrobenius
 
 variable {E : ExactStructure C} (hE : E.IsFrobenius)
 
-/-- A map `h` out of the third term of a conflation `S` becomes zero in the stable category
-once `S.g ≫ h` factors as `b ≫ p` through the chosen suspension deflation `p` of some object,
-with `b` killing the inflation of `S`: then `h` factors through the injective `I(X)`. -/
+/-- A map {lean}`h` out of the third term of a conflation {lean}`S` becomes zero in the stable
+category once {lean}`S.g ≫ h` factors as $`b \gg p` through the chosen suspension deflation $`p` of
+some object, with {lean}`b` killing the inflation of {lean}`S`: then {lean}`h` factors through the
+injective $`I(X)`. -/
 private theorem projectiveStableFunctor_map_eq_zero_of_g_comp_eq {S : ShortComplex C}
     (hS : E.Conflation S) {X : C} {h : S.X₃ ⟶ hE.suspensionObj X}
     {b : S.X₂ ⟶ hE.suspensionInjective X} (hb : S.f ≫ b = 0)
@@ -86,21 +96,23 @@ private theorem projectiveStableFunctor_map_eq_zero_of_g_comp_eq {S : ShortCompl
 
 variable {S : ShortComplex C} (hS : E.Conflation S)
 
-/-- A chosen extension `Y ⟶ I(X)` of the suspension inflation `X ⟶ I(X)` along the inflation
-`X ⟶ Y` of a conflation `X ⟶ Y ⟶ Z`. -/
+/-- A chosen extension $`Y \longrightarrow I(X)` of the suspension inflation
+$`X \longrightarrow I(X)` along the inflation $`X \longrightarrow Y` of a conflation
+$`X \longrightarrow Y \longrightarrow Z`. -/
 noncomputable def connectingMiddleMap : S.X₂ ⟶ hE.suspensionInjective S.X₁ :=
   (hE.suspensionPresentation S.X₁).isInjective.factorThru (E.isInflation_f hS)
     (hE.suspensionInflation S.X₁)
 
-/-- The chosen middle map extends the suspension inflation along the inflation of `S`. -/
+/-- The chosen middle map extends the suspension inflation along the inflation of {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem f_comp_connectingMiddleMap :
     S.f ≫ hE.connectingMiddleMap hS = hE.suspensionInflation S.X₁ :=
   (hE.suspensionPresentation S.X₁).isInjective.comp_factorThru (E.isInflation_f hS)
     (hE.suspensionInflation S.X₁)
 
-/-- The connecting map `Z ⟶ ΣX` of a conflation `X ⟶ Y ⟶ Z`, induced on cokernels by the chosen
-extension `Y ⟶ I(X)`. Its image in the stable category is independent of that choice. -/
+/-- The connecting map $`Z \longrightarrow \Sigma X` of a conflation
+$`X \longrightarrow Y \longrightarrow Z`, induced on cokernels by the chosen extension
+$`Y \longrightarrow I(X)`. Its image in the stable category is independent of that choice. -/
 noncomputable def connectingMap : S.X₃ ⟶ hE.suspensionObj S.X₁ :=
   (E.isKernelCokernelPair S hS).desc
     (hE.connectingMiddleMap hS ≫ hE.suspensionDeflation S.X₁) (by
@@ -112,8 +124,8 @@ theorem g_comp_connectingMap :
     S.g ≫ hE.connectingMap hS = hE.connectingMiddleMap hS ≫ hE.suspensionDeflation S.X₁ :=
   (E.isKernelCokernelPair S hS).g_desc _ _
 
-/-- Any map `Z ⟶ ΣX` induced by some extension `Y ⟶ I(X)` of the suspension inflation agrees
-with `connectingMap` in the stable category. -/
+/-- Any map $`Z \longrightarrow \Sigma X` induced by some extension $`Y \longrightarrow I(X)` of the
+suspension inflation agrees with {name}`connectingMap` in the stable category. -/
 theorem projectiveStableFunctor_map_connectingMap_eq
     (a : S.X₂ ⟶ hE.suspensionInjective S.X₁) (δ : S.X₃ ⟶ hE.suspensionObj S.X₁)
     (ha : S.f ≫ a = hE.suspensionInflation S.X₁)
@@ -125,10 +137,11 @@ theorem projectiveStableFunctor_map_connectingMap_eq
   · rw [Preadditive.comp_sub, ha, f_comp_connectingMiddleMap, sub_self]
   · rw [Preadditive.comp_sub, Preadditive.sub_comp, g_comp_connectingMap, hδ]
 
-/-- The connecting map may be computed from any relative injective presentation
-`X ⟶ P.I ⟶ P.K` of the first term `X` of the conflation: a map `δ : Z ⟶ P.K` induced on
-cokernels by an extension `Y ⟶ P.I` of the inflation of `P` is the connecting map, followed by
-the comparison of the chosen suspension with `P.K`, in the stable category. -/
+/-- The connecting map may be computed from any relative injective presentation $`X \longrightarrow`
+{lean}`P.I` $`\longrightarrow` {lean}`P.K` of the first term $`X` of the conflation: a map
+{lean}`δ` : $`Z \longrightarrow` {lean}`P.K` induced on cokernels by an
+extension $`Y \longrightarrow` {lean}`P.I` of the inflation of {lean}`P` is the connecting map,
+followed by the comparison of the chosen suspension with {lean}`P.K`, in the stable category. -/
 theorem projectiveStableFunctor_map_eq_connectingMap_comp (P : E.InjectivePresentation S.X₁)
     (a : S.X₂ ⟶ P.I) (δ : S.X₃ ⟶ P.K) (ha : S.f ≫ a = P.i) (hδ : S.g ≫ δ = a ≫ P.p) :
     E.projectiveStableFunctor.map δ = E.projectiveStableFunctor.map (hE.connectingMap hS) ≫
@@ -143,8 +156,8 @@ theorem projectiveStableFunctor_map_eq_connectingMap_comp (P : E.InjectivePresen
       by simp [InjectivePresentation.i_comp_middleMap],
       by simp [InjectivePresentation.p_comp_cokernelMap]⟩) rfl
 
-/-- The composite `Y ⟶ Z ⟶ ΣX` of the standard triangle vanishes in the stable category: it
-factors through the injective `I(X)`. -/
+/-- The composite $`Y \longrightarrow Z \longrightarrow \Sigma X` of the standard triangle vanishes
+in the stable category: it factors through the injective $`I(X)`. -/
 @[simp]
 theorem projectiveStableFunctor_map_g_comp_connectingMap :
     E.projectiveStableFunctor.map S.g ≫
@@ -154,7 +167,8 @@ theorem projectiveStableFunctor_map_g_comp_connectingMap :
   exact ObjectProperty.factorsThrough_comp E.isProjective
     ((hE.projective_iff_injective _).mpr (hE.suspensionPresentation S.X₁).isInjective) _ _
 
-/-- The composite `Z ⟶ ΣX ⟶ ΣY` of the standard triangle vanishes in the stable category. -/
+/-- The composite $`Z \longrightarrow \Sigma X \longrightarrow \Sigma Y` of the standard triangle
+vanishes in the stable category. -/
 @[simp]
 theorem projectiveStableFunctor_map_connectingMap_comp_cokernelMap :
     E.projectiveStableFunctor.map (hE.connectingMap hS) ≫
@@ -172,7 +186,8 @@ theorem projectiveStableFunctor_map_connectingMap_comp_cokernelMap :
       g_comp_connectingMap_assoc, InjectivePresentation.p_comp_cokernelMap, Category.assoc]
 
 /-- The connecting map is natural in morphisms of conflations, in the stable category: for
-`φ : S ⟶ T`, the square with `φ.τ₃` and the suspension of `φ.τ₁` commutes. -/
+$`\varphi : S \longrightarrow T`, the square with {lean}`φ.τ₃` and the suspension of {lean}`φ.τ₁`
+commutes. -/
 theorem projectiveStableFunctor_map_connectingMap_naturality {T : ShortComplex C}
     (hT : E.Conflation T) (φ : S ⟶ T) :
     E.projectiveStableFunctor.map (φ.τ₃ ≫ hE.connectingMap hT) =
@@ -220,8 +235,8 @@ theorem exists_stable_connecting_square {S T : ShortComplex C}
       eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rw [← reassoc_of% hδ]
 
-/-- For the chosen suspension presentation `X ⟶ I(X) ⟶ ΣX` itself, the connecting map is the
-identity of `ΣX` in the stable category. -/
+/-- For the chosen suspension presentation $`X \longrightarrow I(X) \longrightarrow \Sigma X`
+itself, the connecting map is the identity of $`\Sigma X` in the stable category. -/
 @[simp]
 theorem projectiveStableFunctor_map_connectingMap_suspensionPresentation (X : C) :
     E.projectiveStableFunctor.map
@@ -262,7 +277,7 @@ noncomputable def stableConnecting :
         Category.id_comp, reassoc_of% key]
     exact h
 
-/-- The component of `stableConnecting` at a conflation is its connecting map, read in the
+/-- The component of {name}`stableConnecting` at a conflation is its connecting map, read in the
 stable category. -/
 @[simp]
 theorem stableConnecting_app (S : E.ConflationCategory) :

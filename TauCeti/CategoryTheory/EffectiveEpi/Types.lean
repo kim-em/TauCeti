@@ -7,17 +7,21 @@ module
 
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 public import Mathlib.CategoryTheory.Types.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective epimorphic families of types
 
-A family of functions `π a : X a → B` is an effective epimorphic family in the category of types
-exactly when it is jointly surjective (`CategoryTheory.Types.effectiveEpiFamily_iff`).
+A family of functions $`\pi a : X a \to B` is an effective epimorphic family in the category of
+types exactly when it is jointly surjective
+({forward}`CategoryTheory.Types.effectiveEpiFamily_iff`).
 
-A jointly surjective family is effective: a family `e a : X a → W` compatible with the relations
-`π a₁ x₁ = π a₂ x₂` descends to `B` by evaluating `e` at any preimage. Conversely, an effective
-epimorphic family is jointly epimorphic, and the two maps from `B` to propositions, constantly
-true and membership in the joint image, agree after composing with every `π a`.
+A jointly surjective family is effective: a family $`e a : X a \to W` compatible with the relations
+$`\pi a_1 x_1 = \pi a_2 x_2` descends to $`B` by evaluating $`e` at any preimage. Conversely, an
+effective epimorphic family is jointly epimorphic, and the two maps from $`B` to propositions,
+constantly true and membership in the joint image, agree after composing with every $`\pi a`.
 -/
 
 public section

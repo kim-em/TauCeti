@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Relation
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.OfRelation
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.Doctrinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The span–relation adjunction
@@ -16,14 +19,15 @@ Taking the relation represented by a span is left adjoint to taking the span of 
 pairs. The unit sends an apex element to the pair given by its legs; the counit says that
 the relation represented by the span of a relation is contained in that relation.
 
-The adjunctions on tight categories and on categories of loose arrows have matching frames.
-The oplax comparisons of `SpanDbl.toRel.toOplax` are mates of the lax comparisons of
-`RelDbl.toSpanLax`, giving an `OplaxLaxAdjunction`.
+The adjunctions on tight categories and on categories of loose arrows have matching frames. The
+oplax comparisons of {forward_lean (ns := TauCeti.SpanDbl)}`SpanDbl.toRel.toOplax` are mates of the
+lax comparisons of {name (full := TauCeti.RelDbl.toSpanLax)}`RelDbl.toSpanLax`, giving an
+{name (full := TauCeti.OplaxLaxAdjunction)}`OplaxLaxAdjunction`.
 
 ## References
 
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **45** (2004), no. 3, 193–240, §3.
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *45* (2004), no. 3, 193–240, §3.
 -/
 
 public section

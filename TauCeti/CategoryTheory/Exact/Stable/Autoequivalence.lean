@@ -7,40 +7,49 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Connecting
 public import TauCeti.CategoryTheory.Exact.Stable.Loop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension and loops are inverse autoequivalences of a Frobenius stable category
 
-Let `E` be a Frobenius exact structure, with chosen conflations `X ⟶ I(X) ⟶ ΣX` and
-`ΩX ⟶ P(X) ⟶ X` whose middle terms are projective-injective. This file proves that the stable
-suspension and stable loop functors are quasi-inverse, and packages them as an additive
+Let $`E` be a Frobenius exact structure, with chosen conflations $`X \to I(X) \to \Sigma X` and
+$`\Omega X \to P(X) \to X` whose middle terms are projective-injective. This file proves that the
+stable suspension and stable loop functors are quasi-inverse, and packages them as an additive
 autoequivalence of the projective stable category.
 
-The comparisons are the classical ones. Since `P(X)` is injective, the loop inflation
-`ΩX ⟶ P(X)` extends along `ΩX ⟶ I(ΩX)`, which induces `ΣΩX ⟶ X` on cokernels; its inverse in the
-stable category is the connecting map `X ⟶ ΣΩX` of the loop conflation. Dually, since `I(X)` is
-projective, the suspension deflation `I(X) ⟶ ΣX` lifts along `P(ΣX) ⟶ ΣX`, which induces
-`X ⟶ ΩΣX` on kernels, and `P(ΣX)` lifts along `I(X) ⟶ ΣX` to give the inverse `ΩΣX ⟶ X`.
-All the required identities in the stable category follow from
-`ExactStructure.projectiveStableFunctor_map_τ₃_eq_of_τ₁_eq` and its dual: maps of conflations
-agreeing at one end agree at the other end modulo a projective middle term.
+The comparisons are the classical ones. Since $`P(X)` is injective, the loop inflation
+$`\Omega X \to P(X)` extends along $`\Omega X \to I(\Omega X)`, which induces
+$`\Sigma \Omega X \to X` on cokernels; its inverse in the stable category is the connecting map
+$`X \to \Sigma \Omega X` of the loop conflation. Dually, since $`I(X)` is projective, the suspension
+deflation $`I(X) \to \Sigma X` lifts along $`P(\Sigma X) \to \Sigma X`, which induces
+$`X \to \Omega \Sigma X` on kernels, and $`P(\Sigma X)` lifts along $`I(X) \to \Sigma X` to give the
+inverse $`\Omega \Sigma X \to X`. All the required identities in the stable category follow from
+{name (full := TauCeti.ExactStructure.projectiveStableFunctor_map_τ₃_eq_of_τ₁_eq)}`ExactStructure.projectiveStableFunctor_map_τ₃_eq_of_τ₁_eq`
+and its dual: maps of conflations agreeing at one end agree at the other end modulo a projective
+middle term.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsFrobenius.fromSuspensionLoop`: the comparison `ΣΩX ⟶ X`.
-* `TauCeti.ExactStructure.IsFrobenius.toLoopSuspension`: the comparison `X ⟶ ΩΣX`.
-* `TauCeti.ExactStructure.IsFrobenius.fromLoopSuspension`: its inverse `ΩΣX ⟶ X` in the stable
-  category.
-* `TauCeti.ExactStructure.IsFrobenius.stableLoopCompStableSuspensionIso`: `Ω ⋙ Σ ≅ 𝟭`.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompStableLoopIso`: `Σ ⋙ Ω ≅ 𝟭`.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspensionEquivalence`: suspension as an
+* {forward}`TauCeti.ExactStructure.IsFrobenius.fromSuspensionLoop`: the comparison
+  $`\Sigma \Omega X \to X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.toLoopSuspension`: the comparison
+  $`X \to \Omega \Sigma X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.fromLoopSuspension`: its inverse
+  $`\Omega \Sigma X \to X` in the stable category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableLoopCompStableSuspensionIso`:
+  $`\Omega \ggg \Sigma \cong \mathbb{1}`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompStableLoopIso`:
+  $`\Sigma \ggg \Omega \cong \mathbb{1}`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableSuspensionEquivalence`: suspension as an
   autoequivalence of the stable category, with inverse the loop functor.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 -/
 
@@ -59,10 +68,10 @@ namespace ExactStructure.IsFrobenius
 
 variable {E : ExactStructure C} (hE : E.IsFrobenius)
 
-/-! ### The comparison `ΣΩX ≅ X` -/
+/-! ### The comparison $`\Sigma \Omega X \cong X` -/
 
-/-- A chosen extension `I(ΩX) ⟶ P(X)` of the loop inflation `ΩX ⟶ P(X)` along the suspension
-inflation `ΩX ⟶ I(ΩX)`. -/
+/-- A chosen extension $`I(\Omega X) \to P(X)` of the loop inflation $`\Omega X \to P(X)` along the
+suspension inflation $`\Omega X \to I(\Omega X)`. -/
 private noncomputable def suspensionLoopMiddleMap (X : C) :
     hE.suspensionInjective (hE.enoughProjectives.loopObj X) ⟶
       hE.enoughProjectives.loopProjective X :=
@@ -79,8 +88,8 @@ private theorem suspensionInflation_comp_suspensionLoopMiddleMap (X : C) :
     (E.isInflation_f (hE.suspensionPresentation _).conflation)
     (hE.enoughProjectives.loopInflation X)
 
-/-- The comparison map `ΣΩX ⟶ X`, induced on cokernels by the chosen middle map. It is an
-isomorphism in the stable category. -/
+/-- The comparison map $`\Sigma \Omega X \to X`, induced on cokernels by the chosen middle map. It
+is an isomorphism in the stable category. -/
 noncomputable def fromSuspensionLoop (X : C) :
     hE.suspensionObj (hE.enoughProjectives.loopObj X) ⟶ X :=
   (E.isKernelCokernelPair _ (hE.suspensionPresentation _).conflation).desc
@@ -88,15 +97,15 @@ noncomputable def fromSuspensionLoop (X : C) :
       rw [suspensionInflation_comp_suspensionLoopMiddleMap_assoc hE,
         hE.enoughProjectives.loopInflation_comp_loopDeflation])
 
-/-- The comparison `ΣΩX ⟶ X` makes the square on the two deflations commute. -/
+/-- The comparison $`\Sigma \Omega X \to X` makes the square on the two deflations commute. -/
 @[reassoc (attr := simp)]
 private theorem suspensionDeflation_comp_fromSuspensionLoop (X : C) :
     hE.suspensionDeflation (hE.enoughProjectives.loopObj X) ≫ hE.fromSuspensionLoop X =
       suspensionLoopMiddleMap hE X ≫ hE.enoughProjectives.loopDeflation X :=
   (E.isKernelCokernelPair _ (hE.suspensionPresentation _).conflation).g_desc _ _
 
-/-- In the stable category, the connecting map `X ⟶ ΣΩX` of the loop conflation is a right
-inverse of `fromSuspensionLoop`. -/
+/-- In the stable category, the connecting map $`X \to \Sigma \Omega X` of the loop conflation is a
+right inverse of {name}`fromSuspensionLoop`. -/
 theorem projectiveStableFunctor_map_connectingMap_comp_fromSuspensionLoop (X : C) :
     E.projectiveStableFunctor.map
         (hE.connectingMap (hE.enoughProjectives.conflation_loopInflation_loopDeflation X) ≫
@@ -112,8 +121,8 @@ theorem projectiveStableFunctor_map_connectingMap_comp_fromSuspensionLoop (X : C
   simpa [φ] using E.projectiveStableFunctor_map_τ₃_eq_of_τ₁_eq hS
     (hE.enoughProjectives.isProjective_loopProjective X) (φ := φ) (ψ := 𝟙 _) rfl
 
-/-- In the stable category, the connecting map `X ⟶ ΣΩX` of the loop conflation is a left
-inverse of `fromSuspensionLoop`. -/
+/-- In the stable category, the connecting map $`X \to \Sigma \Omega X` of the loop conflation is a
+left inverse of {name}`fromSuspensionLoop`. -/
 theorem projectiveStableFunctor_map_fromSuspensionLoop_comp_connectingMap (X : C) :
     E.projectiveStableFunctor.map (hE.fromSuspensionLoop X ≫
         hE.connectingMap (hE.enoughProjectives.conflation_loopInflation_loopDeflation X)) =
@@ -131,7 +140,7 @@ theorem projectiveStableFunctor_map_fromSuspensionLoop_comp_connectingMap (X : C
     (hE.isProjective_I (hE.suspensionPresentation _))
     (φ := φ) (ψ := 𝟙 _) rfl
 
-/-- The comparison `ΣΩX ≅ X` in the stable category. -/
+/-- The comparison $`\Sigma \Omega X \cong X` in the stable category. -/
 noncomputable def suspensionLoopIso (X : C) :
     E.projectiveStableFunctor.obj (hE.suspensionObj (hE.enoughProjectives.loopObj X)) ≅
       E.projectiveStableFunctor.obj X where
@@ -143,20 +152,21 @@ noncomputable def suspensionLoopIso (X : C) :
   inv_hom_id := by
     rw [← Functor.map_comp, hE.projectiveStableFunctor_map_connectingMap_comp_fromSuspensionLoop]
 
-/-- The comparison `ΣΩX ≅ X` is induced by `fromSuspensionLoop`. -/
+/-- The comparison $`\Sigma \Omega X \cong X` is induced by {name}`fromSuspensionLoop`. -/
 @[simp]
 theorem suspensionLoopIso_hom (X : C) :
     (hE.suspensionLoopIso X).hom = E.projectiveStableFunctor.map (hE.fromSuspensionLoop X) :=
   (rfl)
 
-/-- The inverse comparison `X ≅ ΣΩX` is induced by the connecting map of the loop conflation. -/
+/-- The inverse comparison $`X \cong \Sigma \Omega X` is induced by the connecting map of the loop
+conflation. -/
 @[simp]
 theorem suspensionLoopIso_inv (X : C) :
     (hE.suspensionLoopIso X).inv = E.projectiveStableFunctor.map
       (hE.connectingMap (hE.enoughProjectives.conflation_loopInflation_loopDeflation X)) :=
   (rfl)
 
-/-- The comparison `ΣΩX ⟶ X` is natural in the stable category. -/
+/-- The comparison $`\Sigma \Omega X \to X` is natural in the stable category. -/
 theorem projectiveStableFunctor_map_fromSuspensionLoop_naturality {X Y : C} (f : X ⟶ Y) :
     E.projectiveStableFunctor.map
         ((hE.suspensionPresentation _).cokernelMap (hE.suspensionPresentation _)
@@ -182,10 +192,10 @@ theorem projectiveStableFunctor_map_fromSuspensionLoop_naturality {X Y : C} (f :
   exact E.projectiveStableFunctor_map_τ₃_eq_of_τ₁_eq (hE.suspensionPresentation _).conflation
     (hE.enoughProjectives.isProjective_loopProjective Y) (φ := φ) (ψ := ψ) rfl
 
-/-! ### The comparison `X ≅ ΩΣX` -/
+/-! ### The comparison $`X \cong \Omega \Sigma X` -/
 
-/-- A chosen lift `I(X) ⟶ P(ΣX)` of the suspension deflation `I(X) ⟶ ΣX` along the loop
-deflation `P(ΣX) ⟶ ΣX`. -/
+/-- A chosen lift $`I(X) \to P(\Sigma X)` of the suspension deflation $`I(X) \to \Sigma X` along the
+loop deflation $`P(\Sigma X) \to \Sigma X`. -/
 private noncomputable def loopSuspensionMiddleMap (X : C) :
     hE.suspensionInjective X ⟶ hE.enoughProjectives.loopProjective (hE.suspensionObj X) :=
   (hE.isProjective_I (hE.suspensionPresentation X)).factorThru
@@ -201,8 +211,8 @@ private theorem loopSuspensionMiddleMap_comp_loopDeflation (X : C) :
     (E.isDeflation_g (hE.enoughProjectives.conflation_loopInflation_loopDeflation _))
     (hE.suspensionDeflation X)
 
-/-- The comparison map `X ⟶ ΩΣX`, induced on kernels by the chosen middle map. It is an
-isomorphism in the stable category. -/
+/-- The comparison map $`X \to \Omega \Sigma X`, induced on kernels by the chosen middle map. It is
+an isomorphism in the stable category. -/
 noncomputable def toLoopSuspension (X : C) :
     X ⟶ hE.enoughProjectives.loopObj (hE.suspensionObj X) :=
   (E.isKernelCokernelPair _
@@ -211,7 +221,7 @@ noncomputable def toLoopSuspension (X : C) :
         rw [Category.assoc, loopSuspensionMiddleMap_comp_loopDeflation hE,
           (hE.suspensionPresentation X).zero])
 
-/-- The comparison `X ⟶ ΩΣX` makes the square on the two inflations commute. -/
+/-- The comparison $`X \to \Omega \Sigma X` makes the square on the two inflations commute. -/
 @[reassoc (attr := simp)]
 private theorem toLoopSuspension_comp_loopInflation (X : C) :
     hE.toLoopSuspension X ≫ hE.enoughProjectives.loopInflation (hE.suspensionObj X) =
@@ -219,8 +229,8 @@ private theorem toLoopSuspension_comp_loopInflation (X : C) :
   (E.isKernelCokernelPair _
     (hE.enoughProjectives.conflation_loopInflation_loopDeflation _)).lift_f _ _
 
-/-- A chosen lift `P(ΣX) ⟶ I(X)` of the loop deflation `P(ΣX) ⟶ ΣX` along the suspension
-deflation `I(X) ⟶ ΣX`. -/
+/-- A chosen lift $`P(\Sigma X) \to I(X)` of the loop deflation $`P(\Sigma X) \to \Sigma X` along
+the suspension deflation $`I(X) \to \Sigma X`. -/
 private noncomputable def loopSuspensionInvMiddleMap (X : C) :
     hE.enoughProjectives.loopProjective (hE.suspensionObj X) ⟶ hE.suspensionInjective X :=
   (hE.enoughProjectives.isProjective_loopProjective _).factorThru
@@ -236,8 +246,8 @@ private theorem loopSuspensionInvMiddleMap_comp_suspensionDeflation (X : C) :
     (E.isDeflation_g (hE.suspensionPresentation X).conflation)
     (hE.enoughProjectives.loopDeflation (hE.suspensionObj X))
 
-/-- The comparison map `ΩΣX ⟶ X`, induced on kernels by the chosen middle map. It is the
-inverse of `toLoopSuspension` in the stable category. -/
+/-- The comparison map $`\Omega \Sigma X \to X`, induced on kernels by the chosen middle map. It is
+the inverse of {name}`toLoopSuspension` in the stable category. -/
 noncomputable def fromLoopSuspension (X : C) :
     hE.enoughProjectives.loopObj (hE.suspensionObj X) ⟶ X :=
   (E.isKernelCokernelPair _ (hE.suspensionPresentation X).conflation).lift
@@ -245,7 +255,7 @@ noncomputable def fromLoopSuspension (X : C) :
       rw [Category.assoc, loopSuspensionInvMiddleMap_comp_suspensionDeflation hE,
         hE.enoughProjectives.loopInflation_comp_loopDeflation])
 
-/-- The comparison `ΩΣX ⟶ X` makes the square on the two inflations commute. -/
+/-- The comparison $`\Omega \Sigma X \to X` makes the square on the two inflations commute. -/
 @[reassoc (attr := simp)]
 private theorem fromLoopSuspension_comp_suspensionInflation (X : C) :
     hE.fromLoopSuspension X ≫ hE.suspensionInflation X =
@@ -253,7 +263,8 @@ private theorem fromLoopSuspension_comp_suspensionInflation (X : C) :
         loopSuspensionInvMiddleMap hE X :=
   (E.isKernelCokernelPair _ (hE.suspensionPresentation X).conflation).lift_f _ _
 
-/-- In the stable category, `fromLoopSuspension` is a left inverse of `toLoopSuspension`. -/
+/-- In the stable category, {name}`fromLoopSuspension` is a left inverse of
+{name}`toLoopSuspension`. -/
 theorem projectiveStableFunctor_map_toLoopSuspension_comp_fromLoopSuspension (X : C) :
     E.projectiveStableFunctor.map (hE.toLoopSuspension X ≫ hE.fromLoopSuspension X) = 𝟙 _ := by
   let S := ShortComplex.mk _ _ (hE.suspensionPresentation X).zero
@@ -267,7 +278,8 @@ theorem projectiveStableFunctor_map_toLoopSuspension_comp_fromLoopSuspension (X 
     (hE.suspensionPresentation X).conflation
     (hE.isProjective_I (hE.suspensionPresentation X)) (φ := φ) (ψ := 𝟙 _) rfl
 
-/-- In the stable category, `fromLoopSuspension` is a right inverse of `toLoopSuspension`. -/
+/-- In the stable category, {name}`fromLoopSuspension` is a right inverse of
+{name}`toLoopSuspension`. -/
 theorem projectiveStableFunctor_map_fromLoopSuspension_comp_toLoopSuspension (X : C) :
     E.projectiveStableFunctor.map (hE.fromLoopSuspension X ≫ hE.toLoopSuspension X) = 𝟙 _ := by
   let hS := hE.enoughProjectives.conflation_loopInflation_loopDeflation (hE.suspensionObj X)
@@ -283,7 +295,7 @@ theorem projectiveStableFunctor_map_fromLoopSuspension_comp_toLoopSuspension (X 
   simpa [φ] using E.projectiveStableFunctor_map_τ₁_eq_of_τ₃_eq hS
     (hE.enoughProjectives.isProjective_loopProjective _) (φ := φ) (ψ := 𝟙 _) rfl
 
-/-- The comparison `X ≅ ΩΣX` in the stable category. -/
+/-- The comparison $`X \cong \Omega \Sigma X` in the stable category. -/
 noncomputable def loopSuspensionIso (X : C) :
     E.projectiveStableFunctor.obj X ≅
       E.projectiveStableFunctor.obj (hE.enoughProjectives.loopObj (hE.suspensionObj X)) where
@@ -296,7 +308,7 @@ noncomputable def loopSuspensionIso (X : C) :
     rw [← Functor.map_comp,
       hE.projectiveStableFunctor_map_fromLoopSuspension_comp_toLoopSuspension]
 
-/-- The comparison `X ⟶ ΩΣX` is natural in the stable category. -/
+/-- The comparison $`X \to \Omega \Sigma X` is natural in the stable category. -/
 theorem projectiveStableFunctor_map_toLoopSuspension_naturality {X Y : C} (f : X ⟶ Y) :
     E.projectiveStableFunctor.map (f ≫ hE.toLoopSuspension Y) =
       E.projectiveStableFunctor.map
@@ -352,15 +364,16 @@ noncomputable def stableSuspensionCompStableLoopIso :
       rw [← Functor.map_comp_assoc, hE.projectiveStableFunctor_map_toLoopSuspension_naturality,
         Functor.map_comp, Category.assoc]))).symm
 
-/-- On a represented object, the isomorphism `ΣΩX ≅ X` is `fromSuspensionLoop`. -/
+/-- On a represented object, the isomorphism $`\Sigma \Omega X \cong X` is
+{name}`fromSuspensionLoop`. -/
 @[simp]
 theorem stableLoopCompStableSuspensionIso_hom_app (X : C) :
     hE.stableLoopCompStableSuspensionIso.hom.app (E.projectiveStableFunctor.obj X) =
       eqToHom (by simp) ≫ E.projectiveStableFunctor.map (hE.fromSuspensionLoop X) := by
   simp [stableLoopCompStableSuspensionIso, suspensionLoopIso]
 
-/-- On a represented object, the inverse isomorphism `X ≅ ΣΩX` is the connecting map of the
-chosen loop conflation. -/
+/-- On a represented object, the inverse isomorphism $`X \cong \Sigma \Omega X` is the connecting
+map of the chosen loop conflation. -/
 @[simp]
 theorem stableLoopCompStableSuspensionIso_inv_app (X : C) :
     hE.stableLoopCompStableSuspensionIso.inv.app (E.projectiveStableFunctor.obj X) =
@@ -369,14 +382,16 @@ theorem stableLoopCompStableSuspensionIso_inv_app (X : C) :
           eqToHom (by simp) := by
   simp [stableLoopCompStableSuspensionIso, suspensionLoopIso]
 
-/-- On a represented object, the isomorphism `ΩΣX ≅ X` is `fromLoopSuspension`. -/
+/-- On a represented object, the isomorphism $`\Omega \Sigma X \cong X` is
+{name}`fromLoopSuspension`. -/
 @[simp]
 theorem stableSuspensionCompStableLoopIso_hom_app (X : C) :
     hE.stableSuspensionCompStableLoopIso.hom.app (E.projectiveStableFunctor.obj X) =
       eqToHom (by simp) ≫ E.projectiveStableFunctor.map (hE.fromLoopSuspension X) := by
   simp [stableSuspensionCompStableLoopIso, loopSuspensionIso]
 
-/-- On a represented object, the inverse isomorphism `X ≅ ΩΣX` is `toLoopSuspension`. -/
+/-- On a represented object, the inverse isomorphism $`X \cong \Omega \Sigma X` is
+{name}`toLoopSuspension`. -/
 @[simp]
 theorem stableSuspensionCompStableLoopIso_inv_app (X : C) :
     hE.stableSuspensionCompStableLoopIso.inv.app (E.projectiveStableFunctor.obj X) =
@@ -390,13 +405,13 @@ noncomputable def stableSuspensionEquivalence :
   CategoryTheory.Equivalence.mk hE.stableSuspension hE.enoughProjectives.stableLoop
     hE.stableSuspensionCompStableLoopIso.symm hE.stableLoopCompStableSuspensionIso
 
-/-- The functor of `stableSuspensionEquivalence` is stable suspension. -/
+/-- The functor of {name}`stableSuspensionEquivalence` is stable suspension. -/
 @[simp]
 theorem stableSuspensionEquivalence_functor :
     hE.stableSuspensionEquivalence.functor = hE.stableSuspension :=
   (rfl)
 
-/-- The inverse of `stableSuspensionEquivalence` is the stable loop functor. -/
+/-- The inverse of {name}`stableSuspensionEquivalence` is the stable loop functor. -/
 @[simp]
 theorem stableSuspensionEquivalence_inverse :
     hE.stableSuspensionEquivalence.inverse = hE.enoughProjectives.stableLoop :=

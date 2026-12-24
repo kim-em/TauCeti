@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Basic
 
+set_option doc.verso true
+
 /-!
 # Implicit double functors on generator hom-categories
 
@@ -23,8 +25,8 @@ represented generator bicategories. They require no representation choices.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
 -/
 
 public section

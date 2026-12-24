@@ -6,18 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms from isomorphic composites
 
-If `f ≫ g` and `g ≫ h` are isomorphisms, then `g` is an isomorphism: the second composite makes
-`g` a split monomorphism and the first makes it a split epimorphism. This is the core of the
+If $`f \gg g` and $`g \gg h` are isomorphisms, then $`g` is an isomorphism: the second composite
+makes $`g` a split monomorphism and the first makes it a split epimorphism. This is the core of the
 two-out-of-six property of isomorphisms, and is how a homotopy equivalence is shown to induce
 isomorphisms on a homotopy-invariant functor.
 
-Mathlib supplies the instances `[IsSplitMono g] → IsSplitEpi g.op` and
-`[IsSplitEpi g] → IsSplitMono g.op`. This file also records their converses,
-`CategoryTheory.isSplitEpi_of_isSplitMono_op` and `CategoryTheory.isSplitMono_of_isSplitEpi_op`.
+Mathlib supplies the instances
+{lean}`∀ {C : Type} [CategoryTheory.Category C] {X Y : C} (g : X ⟶ Y) [CategoryTheory.IsSplitMono g], CategoryTheory.IsSplitEpi g.op`
+and
+{lean}`∀ {C : Type} [CategoryTheory.Category C] {X Y : C} (g : X ⟶ Y) [CategoryTheory.IsSplitEpi g], CategoryTheory.IsSplitMono g.op`.
+This file also records their converses, {forward}`CategoryTheory.isSplitEpi_of_isSplitMono_op` and
+{forward}`CategoryTheory.isSplitMono_of_isSplitEpi_op`.
 -/
 
 public section
@@ -26,7 +32,7 @@ namespace CategoryTheory.IsIso
 
 variable {C : Type*} [Category* C] {W X Y Z : C}
 
-/-- If `f ≫ g` and `g ≫ h` are isomorphisms, then so is `g`. -/
+/-- If $`f \gg g` and $`g \gg h` are isomorphisms, then so is {lean}`g`. -/
 @[to_dual self (reorder := W Z, X Y, f h, hfg hgh)]
 theorem of_isIso_comp_of_isIso_comp {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z} (hfg : IsIso (f ≫ g))
     (hgh : IsIso (g ≫ h)) : IsIso g :=

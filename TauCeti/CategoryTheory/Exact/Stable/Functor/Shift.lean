@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Suspension
 public import TauCeti.CategoryTheory.Exact.Stable.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable functors commute with the integral shift
@@ -14,12 +17,13 @@ public import TauCeti.CategoryTheory.Exact.Stable.Shift
 An exact functor between Frobenius exact categories that preserves projective-injective objects
 descends to the stable categories and carries suspension to suspension. Since suspension generates
 the integral shift on each stable category, this comparison extends coherently to all shifts by
-`ℤ`. Thus the descended functor has the `Functor.CommShift ℤ` structure required of a
-triangulated functor.
+$`\mathbb{Z}`. Thus the descended functor has the
+{name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift` structure for $`\mathbb{Z}`
+required of a triangulated functor.
 
 ## Main definitions
 
-* `TauCeti.StableConflationExact.stableFunctorCommShift`: the coherent compatibility of the
+* {forward}`TauCeti.StableConflationExact.stableFunctorCommShift`: the coherent compatibility of the
   descended stable functor with all integral shifts.
 
 ## References

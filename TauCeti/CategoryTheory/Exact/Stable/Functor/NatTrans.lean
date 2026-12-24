@@ -7,17 +7,23 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Shift
 public import TauCeti.CategoryTheory.Shift.CommShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural transformations of stable functors commute with shifts
 
-A natural transformation between exact functors preserving projective-injective objects
-descends to the stable categories of Frobenius exact categories. Its components commute with
-the canonical suspension comparisons and hence every integral shift. Thus shift compatibility
-is natural in the original exact functor, not just in the objects of the stable category.
-Install `stableNatTrans_commShift` locally after installing the stable shifts and the two
-`stableFunctorCommShift` structures. It supplies Mathlib's `NatTrans.CommShift` interface,
-including its natural-isomorphism and composition APIs.
+A natural transformation between exact functors preserving projective-injective objects descends to
+the stable categories of Frobenius exact categories. Its components commute with the canonical
+suspension comparisons and hence every integral shift. Thus shift compatibility is natural in the
+original exact functor, not just in the objects of the stable category. Install
+{forward (full := TauCeti.StableConflationExact.stableNatTrans_commShift)}`stableNatTrans_commShift`
+locally after installing the stable shifts and the two
+{forward (full := TauCeti.StableConflationExact.stableFunctorCommShift)}`stableFunctorCommShift`
+structures. It supplies Mathlib's
+{name (full := CategoryTheory.NatTrans.CommShift)}`NatTrans.CommShift` interface, including its
+natural-isomorphism and composition APIs.
 
 The comparison is induced by morphisms of injective presentations. Naturality of the original
 transformation supplies such a morphism, and independence of the extension to the middle terms

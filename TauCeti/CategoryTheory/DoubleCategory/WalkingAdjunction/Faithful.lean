@@ -11,31 +11,36 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.Rigidity
 public import Mathlib.CategoryTheory.IsoCat
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive hom-category of the walking adjunction
 
-The realization `plusSimplex` is an isomorphism from the augmented simplex category
-to the endomorphism category at `plus`. Faithfulness follows by distinguishing the
-two cofaces of the interval: they realize to the two distinct insertions of the
-generating unit. Fullness and bijectivity on objects then give a strict inverse.
+The realization {forward_lean (ns := TauCeti.WalkingAdjunction)}`plusSimplex` is an isomorphism from
+the augmented simplex category to the endomorphism category at
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus`. Faithfulness follows by distinguishing the
+two cofaces of the interval: they realize to the two distinct insertions of the generating unit.
+Fullness and bijectivity on objects then give a strict inverse.
 
-The ordinal with `n` elements corresponds to `(fg)ⁿ`, including the empty ordinal
-and the empty path. The inverse uses the unique preimage of each presented cell,
-so both round trips are equalities of functors. It agrees with the concrete ordinal
-interpretation `plusOrdinal` on both objects and cells: realizing and interpreting
-back fixes the two interval vertices, which determine an object-preserving simplex
+The ordinal with $`n` elements corresponds to $`(fg)^n`, including the empty ordinal and the empty
+path. The inverse uses the unique preimage of each presented cell, so both round trips are
+equalities of functors. It agrees with the concrete ordinal interpretation
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plusOrdinal` on both objects and cells: realizing
+and interpreting back fixes the two interval vertices, which determine an object-preserving simplex
 endofunctor.
 
-Use Mathlib's `Functor.asIsomorphism` and `Functor.strictInv`, by Fernando Chu,
-to package the strict inverse from fullness, faithfulness and the object bijection.
+Use Mathlib's {name (full := CategoryTheory.Functor.asIsomorphism)}`Functor.asIsomorphism` and
+{name (full := CategoryTheory.Functor.strictInv)}`Functor.strictInv`, by Fernando Chu, to package
+the strict inverse from fullness, faithfulness and the object bijection.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -133,7 +138,7 @@ instance : plusOrdinal.IsIso := by
   rw [← plusSimplexIso_inverse_eq_plusOrdinal]
   exact plusSimplexIso.symm.isIso_functor
 
-/-- The source boundary of a doubly whiskered unit under `plusOrdinal`. -/
+/-- The source boundary of a doubly whiskered unit under {name}`plusOrdinal`. -/
 theorem plusOrdinal_obj_unit_whiskered_src {a b k : ℕ} (h : a + b = k + 1) :
     plusOrdinal.obj (((f ≫ g).loopPow a ≫ 𝟙 plus) ≫ (f ≫ g).loopPow b) =
       _root_.AugmentedSimplexCategory.inclusion.obj ⦋k⦌ := by
@@ -141,7 +146,7 @@ theorem plusOrdinal_obj_unit_whiskered_src {a b k : ℕ} (h : a + b = k + 1) :
   simp only [length_comp, length_id, length_fg_loopPow]
   omega
 
-/-- The target boundary of a doubly whiskered unit under `plusOrdinal`. -/
+/-- The target boundary of a doubly whiskered unit under {name}`plusOrdinal`. -/
 theorem plusOrdinal_obj_unit_whiskered_tgt {a b k : ℕ} (h : a + b = k + 1) :
     plusOrdinal.obj (((f ≫ g).loopPow a ≫ (f ≫ g)) ≫ (f ≫ g).loopPow b) =
       _root_.AugmentedSimplexCategory.inclusion.obj ⦋k + 1⦌ := by
@@ -149,7 +154,7 @@ theorem plusOrdinal_obj_unit_whiskered_tgt {a b k : ℕ} (h : a + b = k + 1) :
   simp only [length_comp, length_f, length_g, length_fg_loopPow]
   omega
 
-/-- The source boundary of a doubly whiskered counit under `plusOrdinal`. -/
+/-- The source boundary of a doubly whiskered counit under {name}`plusOrdinal`. -/
 theorem plusOrdinal_obj_counit_whiskered_src (a b : ℕ) :
     plusOrdinal.obj ((((f ≫ g).loopPow a ≫ f) ≫ (g ≫ f)) ≫ (g ≫ (f ≫ g).loopPow b)) =
       _root_.AugmentedSimplexCategory.inclusion.obj ⦋a + b + 1⦌ := by
@@ -157,7 +162,7 @@ theorem plusOrdinal_obj_counit_whiskered_src (a b : ℕ) :
   simp only [length_comp, length_f, length_g, length_fg_loopPow]
   omega
 
-/-- The target boundary of a doubly whiskered counit under `plusOrdinal`. -/
+/-- The target boundary of a doubly whiskered counit under {name}`plusOrdinal`. -/
 theorem plusOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
     plusOrdinal.obj ((((f ≫ g).loopPow a ≫ f) ≫ 𝟙 minus) ≫ (g ≫ (f ≫ g).loopPow b)) =
       _root_.AugmentedSimplexCategory.inclusion.obj ⦋a + b⦌ := by
@@ -165,8 +170,8 @@ theorem plusOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
   simp only [length_comp, length_id, length_f, length_g, length_fg_loopPow]
   omega
 
-/-- Any doubly whiskered generating unit acts under `plusOrdinal` as the corresponding
-coface map in `AugmentedSimplexCategory`, provided the total loop count is positive. -/
+/-- Any doubly whiskered generating unit acts under {name}`plusOrdinal` as the corresponding
+coface map in {name}`AugmentedSimplexCategory`, provided the total loop count is positive. -/
 theorem plusOrdinal_map_unit_whiskered {n m k : ℕ} (h : n + m = k + 1) :
     plusOrdinal.map (((f ≫ g).loopPow n ◁ unit) ▷ (f ≫ g).loopPow m) ≍
       _root_.AugmentedSimplexCategory.inclusion.map
@@ -189,8 +194,8 @@ theorem plusOrdinal_map_unit_whiskered {n m k : ℕ} (h : n + m = k + 1) :
     (X := .of ⦋k⦌) (Y := .of ⦋k + 1⦌) (_root_.SimplexCategory.δ (n := k) ⟨m, by omega⟩)
   exact hmap.symm.trans hid
 
-/-- Any doubly whiskered generating counit acts under `plusOrdinal` as the corresponding
-codegeneracy map in `AugmentedSimplexCategory`. -/
+/-- Any doubly whiskered generating counit acts under {name}`plusOrdinal` as the corresponding
+codegeneracy map in {name}`AugmentedSimplexCategory`. -/
 theorem plusOrdinal_map_counit_whiskered (n m : ℕ) :
     plusOrdinal.map ((((f ≫ g).loopPow n ≫ f) ◁ counit) ▷ (g ≫ (f ≫ g).loopPow m)) ≍
       _root_.AugmentedSimplexCategory.inclusion.map
@@ -212,7 +217,8 @@ theorem plusOrdinal_map_counit_whiskered (n m : ℕ) :
     (_root_.SimplexCategory.σ (n := n + m) ⟨m, by omega⟩)
   exact hmap.symm.trans hid
 
-/-- The doubly whiskered unit on empty paths maps under `plusOrdinal` to `∅ → [0]`. -/
+/-- The doubly whiskered unit on empty paths maps under {name}`plusOrdinal` to $`\emptyset \to [0]`.
+-/
 theorem plusOrdinal_map_unit_whiskered_zero :
     plusOrdinal.map (((𝟙 plus) ◁ unit) ▷ 𝟙 plus) ≍
       WithInitial.starInitial.to (.of ⦋0⦌) := by

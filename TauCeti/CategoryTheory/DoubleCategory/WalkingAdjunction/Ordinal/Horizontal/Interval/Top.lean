@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Top
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Gluing.Duality
 
+set_option doc.verso true
+
 /-!
 # Negative-to-positive horizontal composition via interval gluing
 
@@ -15,7 +17,7 @@ Composition of a negative endopath with a negative-to-positive path in the
 walking adjunction corresponds directly to gluing the cut interval of the
 negative endopath onto the right of the top-preserving ordinal of the mixed
 path. Diagrammatic composition reverses the order of the two factors in
-`EndpointGluing.topInterval`.
+{name (full := TauCeti.SimplexCategory.EndpointGluing.topInterval)}`EndpointGluing.topInterval`.
 
 The comparisons hold for arbitrary cells and empty negative endopaths, giving
 the full two-variable functor identity together with both whiskering formulas
@@ -23,10 +25,10 @@ and the postcomposition and precomposition specializations.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -38,8 +40,9 @@ open TauCeti.SimplexCategory TauCeti.AugmentedSimplexCategory
 open scoped CategoryTheory.Prod
 
 /-- The full two-variable horizontal composition functor
-`hom(-,-) × hom(-,+) ⥤ hom(-,+)` agrees with `EndpointGluing.topInterval` on the
-top-preserving ordinal and cut interval, in reversed factor order. -/
+$`\operatorname{hom}(-,-) \times \operatorname{hom}(-,+) \Rightarrow \operatorname{hom}(-,+)` agrees
+with {name}`EndpointGluing.topInterval` on the top-preserving ordinal and cut interval, in reversed
+factor order. -/
 theorem uncurry_precomposing_comp_topOrdinal_eq_topInterval :
     Functor.uncurry.obj (precomposing minus minus plus) ⋙ topOrdinal =
       (minusOrdinal ⋙ cut).prod topOrdinal ⋙
@@ -70,7 +73,7 @@ theorem topOrdinal_obj_comp_eq_topInterval (p : minus ⟶ minus) (r : minus ⟶ 
   Functor.congr_obj uncurry_precomposing_comp_topOrdinal_eq_topInterval (p, r)
 
 /-- Horizontal pasting of a negative endocell and a negative-to-positive cell
-acts by `EndpointGluing.topInterval` in reversed factor order. -/
+acts by {name}`EndpointGluing.topInterval` in reversed factor order. -/
 theorem topOrdinal_map_whiskerRight_comp_whiskerLeft_eq_topInterval
     {p q : minus ⟶ minus} {r s : minus ⟶ plus} (α : p ⟶ q) (β : r ⟶ s) :
     topOrdinal.map (α ▷ r ≫ q ◁ β) =
@@ -81,7 +84,7 @@ theorem topOrdinal_map_whiskerRight_comp_whiskerLeft_eq_topInterval
     (X := (p, r)) (Y := (q, s)) (α, β)
 
 /-- Right whiskering a negative endocell by a negative-to-positive path acts on
-the cut-interval factor of `EndpointGluing.topInterval`. -/
+the cut-interval factor of {name}`EndpointGluing.topInterval`. -/
 theorem topOrdinal_map_whiskerRight_eq_topInterval {p q : minus ⟶ minus}
     (α : p ⟶ q) (r : minus ⟶ plus) :
     topOrdinal.map (α ▷ r) =

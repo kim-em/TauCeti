@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Strict
 
+set_option doc.verso true
+
 /-!
 # Extracting a strict double category
 
@@ -22,8 +24,8 @@ do not compete on the common object type.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Proposition 3.13.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {O : Type u} {H : Quiver.{h} O} {V : Quiver.{v} O}
   [Bicategory.Strict R.vertical.GeneratorBicategory]
 
 /-- Extract the ordinary double category of singleton-boundary squares. The exposed data
-let the cell type compute as `D.Square`, while its laws are derived from path pasting and
+let the cell type compute as {lean}`D.Square`, while its laws are derived from path pasting and
 the strictness of both induced bicategories. -/
 @[expose]
 def extract : StrictDoubleCategory.{s} O R.horizontal.edgeCategory R.vertical.edgeCategory :=

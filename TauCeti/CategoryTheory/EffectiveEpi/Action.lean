@@ -7,21 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 public import TauCeti.CategoryTheory.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Effective epimorphic families of `G`-sets
+# Effective epimorphic families of $`G`-sets
 
-For a monoid `G`, a family of maps `π a : X a ⟶ B` of `G`-sets is an effective epimorphic family
-in `Action (Type u) G` exactly when it is jointly surjective on underlying types
-(`Action.effectiveEpiFamily_iff`). This is the `G`-equivariant form of
-`CategoryTheory.Types.effectiveEpiFamily_iff`.
+For a monoid $`G`, a family of maps $`\pi a : X a \longrightarrow B` of $`G`-sets is an effective
+epimorphic family in $`\operatorname{Action}(\operatorname{Type} u, G)` exactly when it is jointly
+surjective on underlying types ({forward}`Action.effectiveEpiFamily_iff`). This is the
+$`G`-equivariant form of
+{name (scope := "TauCeti.CategoryTheory.EffectiveEpi.Types")}`CategoryTheory.Types.effectiveEpiFamily_iff`.
 
 Effective epimorphic families are the covers of a topos, so this criterion translates categorical
-statements about covers of `G`-sets into statements about points: it is how finiteness conditions
-such as quasicompactness are computed for `G`-sets, and how covers of a `G`-set are constructed,
-for instance by the orbit maps `CategoryTheory.Action.leftRegularHom` of its points. For a jointly
-surjective family, `Action.effectiveEpiFamilyStructOfSurjective` provides the descent data
-explicitly.
+statements about covers of $`G`-sets into statements about points: it is how finiteness conditions
+such as quasicompactness are computed for $`G`-sets, and how covers of a $`G`-set are constructed,
+for instance by the orbit maps {name}`CategoryTheory.Action.leftRegularHom` of its points. For a
+jointly surjective family, {forward}`Action.effectiveEpiFamilyStructOfSurjective` provides the
+descent data explicitly.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace Action
 variable {α : Type*} {G : Type u} [Monoid G] {B : Action (Type u) G} (X : α → Action (Type u) G)
   (π : (a : α) → X a ⟶ B)
 
-/-- Compatibility of a family of maps of `G`-sets, tested on maps out of `G`-sets, implies
-compatibility on elements. -/
+/-- Compatibility of a family of maps of {lean}`G`-sets, tested on maps out of {lean}`G`-sets,
+implies compatibility on elements. -/
 private theorem apply_eq_apply_of_compatible {W : Action (Type u) G} (e : (a : α) → X a ⟶ W)
     (h : ∀ {Z : Action (Type u) G} (a₁ a₂ : α) (g₁ : Z ⟶ X a₁) (g₂ : Z ⟶ X a₂),
       g₁ ≫ π _ = g₂ ≫ π _ → g₁ ≫ e _ = g₂ ≫ e _)
@@ -46,8 +50,8 @@ private theorem apply_eq_apply_of_compatible {W : Action (Type u) G} (e : (a : �
   rw [Action.leftRegularHom_comp, Action.leftRegularHom_comp] at this
   exact Action.leftRegularHom_injective this
 
-/-- The descent data of a jointly surjective family of maps of `G`-sets: a compatible family is
-evaluated at a chosen preimage. -/
+/-- The descent data of a jointly surjective family of maps of {lean}`G`-sets: a compatible family
+is evaluated at a chosen preimage. -/
 noncomputable def effectiveEpiFamilyStructOfSurjective
     (hπ : ∀ b : ToType B, ∃ a x, (π a).hom x = b) : EffectiveEpiFamilyStruct X π where
   desc {W} e h :=
@@ -67,9 +71,10 @@ noncomputable def effectiveEpiFamilyStructOfSurjective
     simp only [← hm]
     exact congrArg m.hom hb.symm
 
-/-- The `G`-set of `G`-indexed families of propositions, with `g` acting by
-`(g • φ) m = φ (m * g)`. A point `b` of a `G`-set gives the family recording which translates of
-`b` satisfy a property, which is how `Action.effectiveEpiFamily_iff` tests membership. -/
+/-- The {lean}`G`-set of {lean}`G`-indexed families of propositions, with $`g` acting by
+$`(g \cdot \varphi)(m) = \varphi(m \cdot g)`. A point $`b` of a {lean}`G`-set gives the family
+recording which translates of $`b` satisfy a property, which is how
+{forward}`Action.effectiveEpiFamily_iff` tests membership. -/
 private def predicates : Action (Type u) G where
   V := G → ULift.{u} Prop
   ρ := (TypeCat.endEquiv _).toMonoidHom.comp
@@ -77,7 +82,7 @@ private def predicates : Action (Type u) G where
       map_one' := funext fun φ ↦ funext fun m ↦ congrArg φ (mul_one m)
       map_mul' g h := funext fun φ ↦ funext fun m ↦ congrArg φ (mul_assoc m g h).symm }
 
-/-- In the category of `G`-sets, a family of maps is effective epimorphic if and only if it is
+/-- In the category of {lean}`G`-sets, a family of maps is effective epimorphic if and only if it is
 jointly surjective. -/
 theorem effectiveEpiFamily_iff :
     EffectiveEpiFamily X π ↔ ∀ b : ToType B, ∃ a x, (π a).hom x = b := by

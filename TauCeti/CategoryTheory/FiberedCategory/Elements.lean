@@ -10,39 +10,48 @@ public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.BasedCategory
 public import TauCeti.CategoryTheory.FiberedCategory.Fibered.InGroupoids
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category fibred in sets of a presheaf
 
-A presheaf of types `F : Cᵒᵖ ⥤ Type w` defines a category over `C`: the opposite of its category
-of elements, projecting an element `x : F.obj (op U)` to `U` (Stacks, Section 0040). This
-projection is fibred in groupoids, and its fibre over `U` is discrete with objects the elements
-of `F.obj (op U)`: it is a category fibred in sets. A natural transformation of presheaves induces
-a based functor between these categories, and every based functor between them, automatically
-cartesian, arises from a unique natural transformation (Stacks, Section 0040).
+A presheaf of types $`F \colon C^{\mathrm{op}} \to \mathrm{Type}_w` defines a category over $`C`:
+the opposite of its category of elements, projecting an element $`x : F(\operatorname{op}(U))` to
+$`U` (Stacks, Section 0040). This projection is fibred in groupoids, and its fibre over $`U` is
+discrete with objects the elements of $`F(\operatorname{op}(U))`: it is a category fibred in sets. A
+natural transformation of presheaves induces a based functor between these categories, and every
+based functor between them, automatically cartesian, arises from a unique natural transformation
+(Stacks, Section 0040).
 
-For a representable presheaf `yoneda.obj U`, the category fibred in sets is `Over U`.
+For a representable presheaf $`\operatorname{yoneda}(U)`, the category fibred in sets is
+{name}`CategoryTheory.Over` $`U`.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.Elements.πOp`: the projection `F.Elementsᵒᵖ ⥤ C`.
-* `CategoryTheory.Functor.Elements.isFiberedInGroupoids_πOp`: it is fibred in groupoids; every
-  morphism is strongly cartesian.
-* `CategoryTheory.Functor.Elements.isDiscrete_fiber_πOp`,
-  `CategoryTheory.Functor.Elements.fiberπOpEquiv`: its fibre over `U` is discrete, with objects
-  the elements of `F.obj (op U)`. For `F = yoneda.obj U` the fibre over `V` is thus discrete on
-  `V ⟶ U`.
-* `CategoryTheory.Functor.Elements.basedCategory`: the category fibred in sets as a based
-  category over `C`.
-* `CategoryTheory.NatTrans.basedMapElements`: the based functor induced by a natural
-  transformation of presheaves. It is cartesian, as is every based functor into a category fibred
-  in groupoids (`BasedFunctor.isCartesian_of_isFiberedInGroupoids` in
-  `TauCeti.CategoryTheory.FiberedCategory.Cartesian.Functor`).
-* `CategoryTheory.NatTrans.ofBasedFunctor`, `CategoryTheory.NatTrans.basedMapElementsEquiv`:
-  the natural transformation underlying a based functor between categories fibred in sets, and
-  the resulting bijection between natural transformations and such based functors.
-* `CategoryTheory.Functor.Elements.yonedaOverEquivalence`: the category fibred in sets of
-  `yoneda.obj U` is equivalent to `Over U`, compatibly with the projections to `C`.
+* {forward}`CategoryTheory.Functor.Elements.πOp`: the projection
+  $`\operatorname{Elements}(F)^{\mathrm{op}} \to C`.
+* {forward}`CategoryTheory.Functor.Elements.isFiberedInGroupoids_πOp`: it is fibred in groupoids;
+  every morphism is strongly cartesian.
+* {forward}`CategoryTheory.Functor.Elements.isDiscrete_fiber_πOp`,
+  {forward}`CategoryTheory.Functor.Elements.fiberπOpEquiv`: its fibre over $`U` is discrete, with
+  objects the elements of $`F(\operatorname{op}(U))`. For $`F = \operatorname{yoneda}(U)` the fibre
+  over $`V` is thus discrete on $`V \longrightarrow U`.
+* {forward}`CategoryTheory.Functor.Elements.basedCategory`: the category fibred in sets as a based
+  category over $`C`.
+* {forward}`CategoryTheory.NatTrans.basedMapElements`: the based functor induced by a natural
+  transformation of presheaves. It is cartesian, as is every based functor into a category fibred in
+  groupoids
+  ({name (scope := "TauCeti.CategoryTheory.FiberedCategory.Cartesian.Functor")}`CategoryTheory.BasedFunctor.isCartesian_of_isFiberedInGroupoids`
+  in {module -checked}`TauCeti.CategoryTheory.FiberedCategory.Cartesian.Functor`).
+* {forward}`CategoryTheory.NatTrans.ofBasedFunctor`,
+  {forward}`CategoryTheory.NatTrans.basedMapElementsEquiv`: the natural transformation underlying a
+  based functor between categories fibred in sets, and the resulting bijection between natural
+  transformations and such based functors.
+* {forward}`CategoryTheory.Functor.Elements.yonedaOverEquivalence`: the category fibred in sets of
+  $`\operatorname{yoneda}(U)` is equivalent to {name}`CategoryTheory.Over` $`U`, compatibly with the
+  projections to $`C`.
 
 ## References
 
@@ -64,8 +73,8 @@ namespace Functor.Elements
 
 variable (F : Cᵒᵖ ⥤ Type w)
 
-/-- The projection from the opposite of the category of elements of a presheaf `F` to `C`,
-sending an element of `F.obj (op U)` to `U`. -/
+/-- The projection from the opposite of the category of elements of a presheaf {lean}`F` to
+{lean}`C`, sending an element of $`F(\operatorname{op}(U))` to $`U`. -/
 @[expose, implicit_reducible]
 def πOp : F.Elementsᵒᵖ ⥤ C :=
   (π F).leftOp
@@ -83,15 +92,16 @@ instance faithful_πOp : (πOp F).Faithful :=
 
 variable {F}
 
-/-- The category fibred in sets of `F` as a based category over `C`. It agrees with
-`BasedCategory.ofFunctor (πOp F)`, but is reducible, so that instances about `πOp F` apply to it. -/
+/-- The category fibred in sets of {lean}`F` as a based category over {lean}`C`. It agrees with
+{lean}`BasedCategory.ofFunctor (πOp F)`, but is reducible, so that instances about {lean}`πOp F`
+apply to it. -/
 @[expose, reducible]
 def basedCategory (F : Cᵒᵖ ⥤ Type w) : BasedCategory.{v, max u w} C where
   obj := F.Elementsᵒᵖ
   p := πOp F
 
-/-- The morphism of the category fibred in sets lying over `g : V ⟶ U` from the restriction of
-`x : F.obj (op U)` to `V`. -/
+/-- The morphism of the category fibred in sets lying over $`g : V \longrightarrow U` from the
+restriction of {lean}`x : F.obj (op U)` to {lean}`V`. -/
 def homOfRestrict {V U : C} (g : V ⟶ U) (x : F.obj (op U)) :
     op (F.elementsMk (op V) (F.map g.op x)) ⟶ op (F.elementsMk (op U) x) :=
   op ⟨g.op, rfl⟩
@@ -138,8 +148,9 @@ instance isFiberedInGroupoids_πOp : (πOp F).IsFiberedInGroupoids where
     ⟨_, homOfRestrict f a.unop.val, inferInstance⟩
   isStronglyCartesian _ _ _ := inferInstance
 
-/-- A morphism of the fibre over `U` of the category fibred in sets of a presheaf has underlying
-morphism of `Cᵒᵖ` the identity, transported along the equality of the underlying objects. -/
+/-- A morphism of the fibre over {lean}`U` of the category fibred in sets of a presheaf has
+underlying morphism of $`C^{\mathrm{op}}` the identity, transported along the equality of the
+underlying objects. -/
 lemma fiberInclusion_map_unop_hom {U : C} {a b : Fiber (πOp F) U} (φ : a ⟶ b) :
     (Fiber.fiberInclusion.map φ).unop.hom =
       eqToHom (congrArg op (b.property.trans a.property.symm)) := by
@@ -158,8 +169,8 @@ instance isDiscrete_fiber_πOp (U : C) : IsDiscrete (Fiber (πOp F) U) where
     rw [fiberInclusion_map_unop_hom] at h
     exact Subtype.ext (unop_injective (Functor.Elements.ext _ _ _ h).symm)
 
-/-- The objects of the fibre over `U` of the category fibred in sets of a presheaf `F` are the
-elements of `F.obj (op U)`. -/
+/-- The objects of the fibre over {lean}`U` of the category fibred in sets of a presheaf {lean}`F`
+are the elements of {lean}`F.obj (op U)`. -/
 def fiberπOpEquiv (U : C) : Fiber (πOp F) U ≃ F.obj (op U) where
   toFun a := F.map (eqToHom (congrArg op a.property)) a.val.unop.val
   invFun x := Fiber.mk (p := πOp F) (a := op (F.elementsMk (op U) x)) rfl
@@ -184,8 +195,8 @@ lemma fiberπOpEquiv_symm_apply_val {U : C} (x : F.obj (op U)) :
     ((fiberπOpEquiv U).symm x).val = op (F.elementsMk (op U) x) :=
   (rfl)
 
-/-- If a morphism of the category fibred in sets lies over `f : V ⟶ U`, the element of its domain
-is the restriction along `f` of the element of its codomain. -/
+/-- If a morphism of the category fibred in sets lies over $`f : V \longrightarrow U`, the element
+of its domain is the restriction along {lean}`f` of the element of its codomain. -/
 lemma fiberπOpEquiv_eq_map_of_isHomLift {V U : C} {a b : F.Elementsᵒᵖ}
     (ha : (πOp F).obj a = V) (hb : (πOp F).obj b = U) (f : V ⟶ U) (ψ : a ⟶ b)
     [(πOp F).IsHomLift f ψ] : fiberπOpEquiv V ⟨a, ha⟩ = F.map f.op (fiberπOpEquiv U ⟨b, hb⟩) := by
@@ -238,7 +249,8 @@ lemma basedMapElements_comp {H : Cᵒᵖ ⥤ Type w} (φ : F ⟶ G) (ψ : G ⟶ 
 variable (H : basedCategory F ⥤ᵇ basedCategory G)
 
 /-- The natural transformation of presheaves underlying a based functor between their categories
-fibred in sets: it sends `x : F.obj U` to the element of `G.obj U` given by `H.obj x`. -/
+fibred in sets: it sends $`x : F(U)` to the element of $`G(U)` given by {lean}`H.obj` applied to
+$`x`. -/
 def ofBasedFunctor : F ⟶ G where
   app U := ↾fun x ↦ fiberπOpEquiv U.unop ⟨H.obj (op (F.elementsMk U x)), H.w_obj _⟩
   naturality U V g := by
@@ -280,7 +292,8 @@ lemma basedMapElements_ofBasedFunctor : basedMapElements (ofBasedFunctor H) = H 
 
 /-- Natural transformations of presheaves correspond to based functors between their categories
 fibred in sets. Such based functors are automatically cartesian
-(`BasedFunctor.isCartesian_of_isFiberedInGroupoids`). -/
+({name (scope := "TauCeti.CategoryTheory.FiberedCategory.Cartesian.Functor")}`CategoryTheory.BasedFunctor.isCartesian_of_isFiberedInGroupoids`).
+-/
 def basedMapElementsEquiv : (F ⟶ G) ≃ (basedCategory F ⥤ᵇ basedCategory G) where
   toFun := basedMapElements
   invFun := ofBasedFunctor
@@ -300,8 +313,8 @@ end NatTrans
 
 namespace Functor.Elements
 
-/-- The category fibred in sets of the representable presheaf `yoneda.obj U` is equivalent to
-`Over U`. -/
+/-- The category fibred in sets of the representable presheaf $`\operatorname{yoneda}(U)` is
+equivalent to {lean}`Over U`. -/
 -- The body is exposed because the `simps!` lemmas are `rfl` proofs, which the module system
 -- only accepts for exposed definitions.
 @[expose, simps! functor_obj functor_map inverse_obj inverse_map]
@@ -315,7 +328,8 @@ def yonedaOverEquivalence (U : C) : (CategoryTheory.yoneda.obj U).Elementsᵒᵖ
   unitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
   counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
 
-/-- The equivalence `yonedaOverEquivalence` is compatible with the projections to `C`. -/
+/-- The equivalence {name}`yonedaOverEquivalence` is compatible with the projections to {lean}`C`.
+-/
 lemma yonedaOverEquivalence_functor_comp_forget (U : C) :
     (yonedaOverEquivalence U).functor ⋙ Over.forget U = πOp (CategoryTheory.yoneda.obj U) :=
   rfl

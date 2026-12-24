@@ -7,18 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Equivalence
 public import TauCeti.CategoryTheory.Preadditive.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of opposite exact structures
 
-`TauCeti.ExactStructure.transport_opOpEquivalence` identifies the double opposite with the
-original exact structure along Mathlib's `CategoryTheory.opOpEquivalence`.
-`TauCeti.ExactStructure.transport_opOpEquivalence_symm` gives the inverse comparison.
-At the level of conflations, these comparisons combine
-`TauCeti.ExactStructure.transport_conflation_iff` and `TauCeti.ExactStructure.op_conflation`.
-`TauCeti.ExactStructure.transport_symm` relates the two directions.
+{forward}`TauCeti.ExactStructure.transport_opOpEquivalence` identifies the double opposite with the
+original exact structure along Mathlib's {name}`CategoryTheory.opOpEquivalence`.
+{forward}`TauCeti.ExactStructure.transport_opOpEquivalence_symm` gives the inverse comparison. At
+the level of conflations, these comparisons combine
+{name}`TauCeti.ExactStructure.transport_conflation_iff` and
+{name}`TauCeti.ExactStructure.op_conflation`. {name}`TauCeti.ExactStructure.transport_symm` relates
+the two directions.
 
-See Bühler, *Exact categories*, Remarks 2.2–2.8.
+See Bühler, _Exact categories_, Remarks 2.2–2.8.
 -/
 
 public section
@@ -30,7 +34,7 @@ namespace TauCeti.ExactStructure
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
 
 /-- Transport along the canonical equivalence from the double opposite recovers the original
-exact structure (Bühler, *Exact categories*, Remarks 2.2–2.8).
+exact structure (Bühler, _Exact categories_, Remarks 2.2–2.8).
 Simplify the transport before rewriting the opposite of a split or canonical structure. -/
 @[simp↓]
 theorem transport_opOpEquivalence (E : ExactStructure C) :

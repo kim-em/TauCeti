@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.EssentialImage
 
+set_option doc.verso true
+
 /-!
 # Natural transformations out of the target of an essentially surjective functor
 
@@ -21,7 +23,7 @@ namespace CategoryTheory.NatTrans
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 
 /-- Two natural transformations between functors out of the target of an essentially surjective
-functor `L` are equal if their components agree on the image of `L`. -/
+functor {lean}`L` are equal if their components agree on the image of {lean}`L`. -/
 lemma ext_of_essSurj (L : C ⥤ D) [L.EssSurj] {G H : D ⥤ E} {α β : G ⟶ H}
     (h : ∀ x, α.app (L.obj x) = β.app (L.obj x)) : α = β := by
   ext y

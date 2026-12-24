@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison isomorphisms for functors inverting a cofiltered category
 
-Let `J` be a cofiltered category, possibly empty, and let `F : J ⥤ C` send every morphism to
-an isomorphism. Two objects `i j : J` are dominated by a common object `k`, with maps
-`u : k ⟶ i` and `v : k ⟶ j`, and the isomorphism `inv (F.map u) ≫ F.map v` does not depend on
-the choice of `k`, `u` and `v`. This gives canonical comparison isomorphisms
-`F.cofilteredComparison i j : F.obj i ≅ F.obj j`.
+Let $`J` be a cofiltered category, possibly empty, and let $`F : J \to C` send every morphism to an
+isomorphism. Two objects $`i, j : J` are dominated by a common object $`k`, with maps
+$`u : k \longrightarrow i` and $`v : k \longrightarrow j`, and the isomorphism $`F(u)^{-1} \gg F(v)`
+does not depend on the choice of $`k`, $`u` and $`v`. This gives canonical comparison isomorphisms
+{forward}`CategoryTheory.Functor.cofilteredComparison` applied to $`F`, $`i` and $`j`, an
+isomorphism $`F(i) \cong F(j)` between the images under {name}`CategoryTheory.Functor.obj`.
 
-These comparisons are the identity on `i`, invert when `i` and `j` are exchanged, satisfy the
-cocycle law for three objects, and agree with `F.map` on morphisms of `J`. They commute with
-postcomposition by any functor, and with a natural transformation `F ⟶ G ⋙ F'` along a
-functor `G : J ⥤ J'` between cofiltered categories.
+These comparisons are the identity on $`i`, invert when $`i` and $`j` are exchanged, satisfy the
+cocycle law for three objects, and agree with {name}`CategoryTheory.Functor.map` of $`F` on
+morphisms of $`J`. They commute with postcomposition by any functor, and with a natural
+transformation $`F \Rightarrow G \ggg F'` along a functor $`G : J \to J'` between cofiltered
+categories.
 
 A typical use compares constructions depending on an auxiliary choice, when the choices form
 a cofiltered category and refining a choice induces an isomorphism: the comparison of two
 choices is then independent of the common refinement used to compute it.
 
 The independence of the dominating object is Mathlib's
-`CategoryTheory.Functor.IsEventuallyConstantTo.coneπApp_eq`.
+{name}`CategoryTheory.Functor.IsEventuallyConstantTo.coneπApp_eq`.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.cofilteredComparison`: the comparison isomorphism.
-* `CategoryTheory.Functor.cofilteredComparison_hom_eq`: its computation through any
+* {forward}`CategoryTheory.Functor.cofilteredComparison`: the comparison isomorphism.
+* {forward}`CategoryTheory.Functor.cofilteredComparison_hom_eq`: its computation through any
   dominating object.
-* `CategoryTheory.Functor.cofilteredComparison_trans`: the cocycle law.
-* `CategoryTheory.Functor.cofilteredComparison_hom_comp_app`: compatibility with natural
+* {forward}`CategoryTheory.Functor.cofilteredComparison_trans`: the cocycle law.
+* {forward}`CategoryTheory.Functor.cofilteredComparison_hom_comp_app`: compatibility with natural
   transformations along functors between cofiltered categories.
 -/
 
@@ -46,9 +51,9 @@ open IsCofiltered
 
 variable {J C : Type*} [Category* J] [Category* C]
 
-/-- A composite of functors `F ⋙ H` sends a morphism `f` to an isomorphism when `H` sends
-`F.map f` to one, for instance when `F.map f` is itself an isomorphism, or when `H` inverts
-every morphism. -/
+/-- A composite of functors {lean}`F ⋙ H` sends a morphism {lean}`f` to an isomorphism when
+{lean}`H` sends {lean}`F.map f` to one, for instance when {lean}`F.map f` is itself an isomorphism,
+or when {lean}`H` inverts every morphism. -/
 instance Functor.isIso_comp_map {D : Type*} [Category* D] (F : J ⥤ C) (H : C ⥤ D) {i j : J}
     (f : i ⟶ j) [IsIso (H.map (F.map f))] : IsIso ((F ⋙ H).map f) :=
   inferInstanceAs (IsIso (H.map (F.map f)))
@@ -57,10 +62,10 @@ namespace Functor
 
 variable [IsCofilteredOrEmpty J] (F : J ⥤ C) [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)]
 
-/-- The comparison isomorphism `F.obj i ≅ F.obj j` for a functor out of a cofiltered category
-sending every morphism to an isomorphism, computed through `IsCofiltered.min i j`.
-By `cofilteredComparison_hom_eq`, any other object dominating `i` and `j` gives the same
-isomorphism. -/
+/-- The comparison isomorphism {lean}`F.obj i ≅ F.obj j` for a functor out of a cofiltered category
+sending every morphism to an isomorphism, computed through {lean}`IsCofiltered.min i j`. By
+{forward}`cofilteredComparison_hom_eq`, any other object dominating {lean}`i` and {lean}`j` gives
+the same isomorphism. -/
 noncomputable def cofilteredComparison (i j : J) : F.obj i ≅ F.obj j :=
   (asIso (F.map (minToLeft i j))).symm ≪≫ asIso (F.map (minToRight i j))
 
@@ -76,7 +81,7 @@ theorem cofilteredComparison_hom_eq {i j k : J} (u : k ⟶ i) (v : k ⟶ j) :
   rw [inv_eq] at h₁ h₂
   simpa [cofilteredComparison, ← h₁] using h₂
 
-/-- On a morphism of `J`, the comparison isomorphism is the image of that morphism. -/
+/-- On a morphism of {lean}`J`, the comparison isomorphism is the image of that morphism. -/
 theorem cofilteredComparison_hom_eq_map {i j : J} (u : i ⟶ j) :
     (F.cofilteredComparison i j).hom = F.map u := by
   simpa using F.cofilteredComparison_hom_eq (𝟙 i) u
@@ -131,8 +136,8 @@ theorem cofilteredComparison_comp {D : Type*} [Category* D] (H : C ⥤ D) (i j :
   ext
   simp [cofilteredComparison_hom_eq _ (minToLeft i j) (minToRight i j)]
 
-/-- Comparison isomorphisms commute with a natural transformation `F ⟶ G ⋙ F'` along a
-functor `G` between cofiltered categories. -/
+/-- Comparison isomorphisms commute with a natural transformation {lean}`F ⟶ G ⋙ F'` along a
+functor {lean}`G` between cofiltered categories. -/
 @[reassoc]
 theorem cofilteredComparison_hom_comp_app {J' : Type*} [Category* J'] [IsCofilteredOrEmpty J']
     (G : J ⥤ J') (F' : J' ⥤ C) [∀ (i j : J') (f : i ⟶ j), IsIso (F'.map f)]

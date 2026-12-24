@@ -6,55 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Tail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective resolutions of objects
 
-Let `E` be an exact structure with enough injectives, and `M` an object. Splicing chosen injective
-presentations `Zᵏ ↣ Iᵏ ↠ Zᵏ⁺¹`, starting from `Z⁰ = M`, gives an injective resolution
+Let $`E` be an exact structure with enough injectives, and $`M` an object. Splicing chosen injective
+presentations $`Z^k \rightarrowtail I^k \twoheadrightarrow Z^{k+1}`, starting from $`Z^0 = M`, gives
+an injective resolution
 
-```text
+```
 M ↣ I⁰ → I¹ → I² → ⋯
 ```
 
-as a cochain complex `I` vanishing in negative degrees, with the presentations as a tail
-(`TauCeti.ExactStructure.TailData`) whose object of cycles in degree `0` is `M`
-(`TauCeti.ExactStructure.EnoughInjectives.stalkTailDataZZeroIso`). The map from `M` in degree `0`
-to `I` is the map `TauCeti.ExactStructure.TailData.ι` of this tail, so its mapping cone is acyclic.
+as a cochain complex $`I` vanishing in negative degrees, with the presentations as a tail
+({name}`TauCeti.ExactStructure.TailData`) whose object of cycles in degree $`0` is $`M`
+({forward}`TauCeti.ExactStructure.EnoughInjectives.stalkTailDataZZeroIso`). The map from $`M` in
+degree $`0` to $`I` is the map {name}`TauCeti.ExactStructure.TailData.ι` of this tail, so its
+mapping cone is acyclic.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.EnoughInjectives.stalkResolution`: the injective resolution of `M`.
-* `TauCeti.ExactStructure.EnoughInjectives.stalkTailData`: its tail.
-* `TauCeti.ExactStructure.EnoughInjectives.stalkTailDataZZeroIso`: the cycles of the tail in
-  degree `0` are `M`.
-* `TauCeti.ExactStructure.EnoughInjectives.stalkResolutionι`: the map from `M` in degree `0`.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.stalkResolution`: the injective resolution of
+  $`M`.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.stalkTailData`: its tail.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.stalkTailDataZZeroIso`: the cycles of the tail
+  in degree $`0` are $`M`.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.stalkResolutionι`: the map from $`M` in degree
+  $`0`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.EnoughInjectives.isInjective_stalkResolution_X`: the terms of the
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.isInjective_stalkResolution_X`: the terms of the
   resolution are injective.
-* `TauCeti.ExactStructure.EnoughInjectives.acyclic_mappingCone_stalkResolutionι`: the resolution
-  map has acyclic mapping cone.
-* `TauCeti.ExactStructure.EnoughInjectives.single_map_comp_stalkResolutionι` and
-  `TauCeti.ExactStructure.EnoughInjectives.cyclesMap_stalkTailData_zero_eq_of_homotopy`: a map of
-  resolutions restricts in degree `0` to a morphism `M ⟶ N`, which it extends.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.acyclic_mappingCone_stalkResolutionι`: the
+  resolution map has acyclic mapping cone.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.single_map_comp_stalkResolutionι` and
+  {forward}`TauCeti.ExactStructure.EnoughInjectives.cyclesMap_stalkTailData_zero_eq_of_homotopy`: a
+  map of resolutions restricts in degree $`0` to a morphism $`M \longrightarrow N`, which it
+  extends.
 
 ## Implementation notes
 
 The bodies of the resolution, its tail and the resolution map are not exposed, and the helpers of
 the construction are private. Downstream code uses the lemmas above, and identifies the cycles of
-the tail in degree `0` with `M` through the isomorphism `stalkTailDataZZeroIso` instead of by
-unfolding definitions.
+the tail in degree $`0` with $`M` through the isomorphism
+{forward (full := TauCeti.ExactStructure.EnoughInjectives.stalkTailDataZZeroIso)}`stalkTailDataZZeroIso`
+instead of by unfolding definitions.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 12, for resolutions spliced from presentations.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Math. **67** (1990),
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 12, for resolutions spliced from presentations.
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Math. *67* (1990),
   379--417, Section 4.1, for injective resolutions in exact categories.
-* The splicing dualizes `TauCeti.ExactStructure.EnoughProjectives.projectiveResolution`
-  (`TauCeti/CategoryTheory/Exact/Resolution/Unbounded/Basic.lean`).
+* The splicing dualizes
+  {name (scope := "TauCeti.CategoryTheory.Exact.Resolution.Unbounded.Basic")}`TauCeti.ExactStructure.EnoughProjectives.projectiveResolution`
+  ({module -checked}`TauCeti.CategoryTheory.Exact.Resolution.Unbounded.Basic`).
 -/
 
 public section
@@ -72,21 +82,22 @@ namespace EnoughInjectives
 
 variable (hE : E.EnoughInjectives) (M : C)
 
-/-- The objects of cycles of the resolution: `Z⁰ = M`, and `Zᵏ⁺¹` the cokernel term of the chosen
-injective presentation of `Zᵏ`. -/
+/-- The objects of cycles of the resolution: $`Z^0 = M`, and $`Z^{k+1}` the cokernel term of the
+chosen injective presentation of $`Z^k`. -/
 private noncomputable def stalkZ : ℕ → C
   | 0 => M
   | k + 1 => (hE.injectivePresentation (stalkZ k)).K
 
-/-- The chosen injective presentation `Zᵏ ↣ Iᵏ ↠ Zᵏ⁺¹`. -/
+/-- The chosen injective presentation $`Z^k \rightarrowtail I^k \twoheadrightarrow Z^{k+1}`. -/
 private noncomputable abbrev stalkPresentation (k : ℕ) : E.InjectivePresentation (stalkZ hE M k) :=
   hE.injectivePresentation _
 
-/-- The deflation `Iᵏ ↠ Zᵏ⁺¹` of the chosen presentation, with its target written as `Zᵏ⁺¹`. -/
+/-- The deflation $`I^k \twoheadrightarrow Z^{k+1}` of the chosen presentation, with its target
+written as $`Z^{k+1}`. -/
 private noncomputable def stalkP (k : ℕ) : (stalkPresentation hE M k).I ⟶ stalkZ hE M (k + 1) :=
   (stalkPresentation hE M k).p
 
-/-- The inflation of the chosen presentation followed by `stalkP` is zero. -/
+/-- The inflation of the chosen presentation followed by {name}`stalkP` is zero. -/
 @[reassoc]
 private theorem i_comp_stalkP (k : ℕ) : (stalkPresentation hE M k).i ≫ stalkP hE M k = 0 :=
   -- `stalkP` is the deflation of the presentation, with its target written as `Zᵏ⁺¹`.
@@ -97,7 +108,8 @@ private noncomputable def stalkX : ℤ → C
   | Int.ofNat k => (stalkPresentation hE M k).I
   | Int.negSucc _ => 0
 
-/-- The differentials of the resolution, `Iᵏ ↠ Zᵏ⁺¹ ↣ Iᵏ⁺¹`. -/
+/-- The differentials of the resolution, $`I^k \twoheadrightarrow Z^{k+1} \rightarrowtail I^{k+1}`.
+-/
 private noncomputable def stalkD : ∀ n, stalkX hE M n ⟶ stalkX hE M (n + 1)
   | Int.ofNat k => stalkP hE M k ≫ (stalkPresentation hE M (k + 1)).i
   | Int.negSucc _ => 0
@@ -112,8 +124,8 @@ private theorem stalkD_comp_stalkD (n : ℤ) : stalkD hE M n ≫ stalkD hE M (n 
     rw [Category.assoc, i_comp_stalkP_assoc, zero_comp, comp_zero]
   | Int.negSucc _ => zero_comp
 
-/-- The **injective resolution** of `M`: the complex `I⁰ → I¹ → ⋯` of the chosen injective
-presentations. -/
+/-- The *injective resolution* of {lean}`M`: the complex $`I^0 \to I^1 \to \cdots` of the chosen
+injective presentations. -/
 noncomputable def stalkResolution : CochainComplex C ℤ :=
   CochainComplex.of (stalkX hE M) (stalkD hE M) (stalkD_comp_stalkD hE M)
 
@@ -144,27 +156,27 @@ noncomputable def stalkTailData : E.TailData (hE.stalkResolution M) where
   conflation k := (stalkPresentation hE M k).conflation
   fac k := (stalkResolution_d hE M k).symm
 
-/-- The cycles of the resolution in degree `0` are `M`. -/
+/-- The cycles of the resolution in degree $`0` are {lean}`M`. -/
 theorem stalkTailData_Z_zero : (hE.stalkTailData M).Z 0 = M :=
   (rfl)
 
-/-- The cycles of the resolution in degree `k + 1` are the cokernel term of the chosen injective
-presentation of the cycles in degree `k`. -/
+/-- The cycles of the resolution in degree $`k + 1` are the cokernel term of the chosen injective
+presentation of the cycles in degree {lean}`k`. -/
 theorem stalkTailData_Z_succ (k : ℕ) :
     (hE.stalkTailData M).Z (k + 1) = (hE.injectivePresentation ((hE.stalkTailData M).Z k)).K :=
   (rfl)
 
-/-- The cycles of the resolution in degree `0` are `M`, as an isomorphism. -/
+/-- The cycles of the resolution in degree $`0` are {lean}`M`, as an isomorphism. -/
 noncomputable def stalkTailDataZZeroIso : (hE.stalkTailData M).Z 0 ≅ M :=
   Iso.refl M
 
-/-- The **resolution map** from `M` in degree `0`: the inflation `M ↣ I⁰`. -/
+/-- The *resolution map* from {lean}`M` in degree $`0`: the inflation $`M \rightarrowtail I^0`. -/
 noncomputable def stalkResolutionι :
     (HomologicalComplex.single C (.up ℤ) 0).obj M ⟶ hE.stalkResolution M :=
   (hE.stalkTailData M).ι
 
-/-- The resolution map is the map `TauCeti.ExactStructure.TailData.ι` of the tail, along
-`stalkTailDataZZeroIso`. -/
+/-- The resolution map is the map {name}`TauCeti.ExactStructure.TailData.ι` of the tail, along
+{name}`stalkTailDataZZeroIso`. -/
 @[reassoc]
 theorem single_map_stalkTailDataZZeroIso_hom_comp_stalkResolutionι :
     (HomologicalComplex.single C (.up ℤ) 0).map (hE.stalkTailDataZZeroIso M).hom ≫
@@ -187,15 +199,15 @@ theorem stalkResolutionι_f_zero :
 theorem stalkResolutionι_f_of_ne {n : ℤ} (hn : n ≠ 0) : (hE.stalkResolutionι M).f n = 0 :=
   (hE.stalkTailData M).ι_f_of_ne hn
 
-/-- **The resolution map has acyclic mapping cone**: `I` resolves `M`. -/
+/-- *The resolution map has acyclic mapping cone*: $`I` resolves {lean}`M`. -/
 theorem acyclic_mappingCone_stalkResolutionι :
     E.acyclic (CochainComplex.mappingCone (hE.stalkResolutionι M)) :=
   (hE.stalkTailData M).acyclic_mappingCone_ι
 
 variable {M} {N : C}
 
-/-- A map of resolutions `Φ` extends its map of cycles in degree `0`, read as a morphism
-`M ⟶ N`. -/
+/-- A map of resolutions {lean}`Φ` extends its map of cycles in degree $`0`, read as a morphism
+$`M \longrightarrow N`. -/
 @[reassoc]
 theorem single_map_comp_stalkResolutionι
     (Φ : hE.stalkResolution M ⟶ hE.stalkResolution N) :
@@ -208,8 +220,9 @@ theorem single_map_comp_stalkResolutionι
     ((Category.id_comp _).trans (Category.comp_id _))).trans
       ((hE.stalkTailData M).single_map_comp_ι (hE.stalkTailData N) Φ)
 
-/-- If the resolution map followed by a map of resolutions `Φ` is homotopic to `f : M ⟶ N`
-followed by the resolution map, then `f` is the map of cycles of `Φ` in degree `0`. -/
+/-- If the resolution map followed by a map of resolutions {lean}`Φ` is homotopic to
+$`f : M \longrightarrow N` followed by the resolution map, then {lean}`f` is the map of cycles of
+{lean}`Φ` in degree $`0`. -/
 theorem cyclesMap_stalkTailData_zero_eq_of_homotopy
     (Φ : hE.stalkResolution M ⟶ hE.stalkResolution N) (f : M ⟶ N)
     (h : Homotopy (hE.stalkResolutionι M ≫ Φ)

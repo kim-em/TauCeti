@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Exact.Functor
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 
+set_option doc.verso true
+
 /-!
 # Admissible morphisms in exact categories
 
@@ -15,21 +17,23 @@ A morphism is admissible if it factors as a deflation followed by an inflation. 
 maps for which the exact structure supplies an image factorization. The order matters: arbitrary
 composites of admissible morphisms need not be admissible.
 
-We use Mathlib's `MorphismProperty.comp` for the existence of a factorization, rather than
-introducing another bundle of factorization data. Admissibility is self-dual, invariant under
-isomorphisms, and preserved by conflation-exact functors. An admissible monomorphism is an
-inflation, and an admissible epimorphism is a deflation. Any two admissible factorizations have a
-unique compatible isomorphism between their intermediate objects.
+We use Mathlib's {name (full := CategoryTheory.MorphismProperty.comp)}`MorphismProperty.comp` for
+the existence of a factorization, rather than introducing another bundle of factorization data.
+Admissibility is self-dual, invariant under isomorphisms, and preserved by conflation-exact
+functors. An admissible monomorphism is an inflation, and an admissible epimorphism is a deflation.
+Any two admissible factorizations have a unique compatible isomorphism between their intermediate
+objects.
 
 For the canonical exact structure of an abelian category every morphism is admissible; no such
 assertion is made for an arbitrary exact structure on that category.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Definition 2.1 and Section 10.
-* The uniqueness argument uses Mathlib's `StrongEpiMonoFactorisation.toMonoIsImage` and
-  `CategoryTheory.Limits.IsImage.isoExt`.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Definition 2.1 and Section 10.
+* The uniqueness argument uses Mathlib's
+  {name (full := CategoryTheory.Limits.StrongEpiMonoFactorisation.toMonoIsImage)}`StrongEpiMonoFactorisation.toMonoIsImage`
+  and {name}`CategoryTheory.Limits.IsImage.isoExt`.
 -/
 
 public section

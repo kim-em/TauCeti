@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Comp
 
+set_option doc.verso true
+
 /-!
 # Tight pasting for restriction and extension sliding
 
@@ -19,8 +21,8 @@ and conjoints of the composite frames, so no compatibility of the choices is req
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, Proposition 5.5 and Appendix C.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, Proposition 5.5 and Appendix C.
 -/
 
 public section

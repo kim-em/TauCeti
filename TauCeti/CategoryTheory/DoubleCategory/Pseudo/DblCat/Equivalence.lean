@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of pseudo double categories
@@ -18,19 +21,21 @@ projections. Conversely, a specified double adjunction upgrades to an equivalenc
 its functor on loose arrows is an equivalence. Invertibility on tight objects follows by
 evaluating at loose identities.
 
-`DblCat.EquivalenceData` packages the existing compatible ordinary adjunctions with this
-invertibility condition. Its reconstruction and unpacking are inverse, including the specified
-units and counits. It presupposes a pseudo double functor in each direction; it does not
-construct a pseudo inverse from ordinary inverse functors alone.
+{forward (full := TauCeti.DblCat.EquivalenceData)}`DblCat.EquivalenceData` packages the existing
+compatible ordinary adjunctions with this invertibility condition. Its reconstruction and unpacking
+are inverse, including the specified units and counits. It presupposes a pseudo double functor in
+each direction; it does not construct a pseudo inverse from ordinary inverse functors alone.
 
-A strict isomorphism `PseudoDoubleIso` induces an adjoint equivalence in `DblCat` via
-`PseudoDoubleIso.toDoubleEquivalence`, with equality isomorphisms as unit and counit.
-This construction commutes with taking the inverse (`PseudoDoubleIso.toDoubleEquivalence_symm`).
+A strict isomorphism {forward_lean (ns := TauCeti.DblCat.EquivalenceData)}`PseudoDoubleIso` induces
+an adjoint equivalence in {forward_lean (ns := TauCeti.DblCat.EquivalenceData)}`DblCat` via
+{forward (full := TauCeti.PseudoDoubleIso.toDoubleEquivalence)}`PseudoDoubleIso.toDoubleEquivalence`,
+with equality isomorphisms as unit and counit. This construction commutes with taking the inverse
+({forward (full := TauCeti.PseudoDoubleIso.toDoubleEquivalence_symm)}`PseudoDoubleIso.toDoubleEquivalence_symm`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Theorem 7.8.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Theorem 7.8.
 -/
 
 public section
@@ -376,7 +381,7 @@ namespace TauCeti.PseudoDoubleIso
 open CategoryTheory Bicategory
 
 /-- A strict isomorphism of pseudo double categories induces an adjoint equivalence in
-`DblCat`. -/
+{name}`DblCat`. -/
 -- Exposed so `hom` and `inv` reduce definitionally in adjunction types.
 @[expose]
 def toDoubleEquivalence {D E : DblCat.{u, v, w, x}} (e : PseudoDoubleIso D E) :

@@ -9,32 +9,39 @@ public import TauCeti.CategoryTheory.Exact.Acyclic
 public import TauCeti.CategoryTheory.Exact.Injective
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective resolutions of bounded below complexes
 
-Let `E` be an exact structure with enough injectives. Every bounded below complex `X` has an
-injective resolution: a map `X ⟶ I` to a bounded below complex of `E`-injective objects whose
-mapping cone is `E`-acyclic. This is the dual of Bühler's Theorem 12.7, due to Keller.
+Let $`E` be an exact structure with enough injectives. Every bounded below complex $`X` has an
+injective resolution: a map $`X \longrightarrow I` to a bounded below complex of $`E`-injective
+objects whose mapping cone is $`E`-acyclic. This is the dual of Bühler's Theorem 12.7, due to
+Keller.
 
-For `X` strictly bounded below at `0`, the construction is recursive. Put `B⁰ = X⁰` and
-`q⁰ = d : B⁰ ⟶ X¹`. Given `qᵏ : Bᵏ ⟶ Xᵏ⁺¹` with `qᵏ ≫ d = 0`, choose an inflation `jᵏ : Bᵏ ↣ Iᵏ`
-into an injective, and let `Bᵏ⁺¹` be the pushout of `jᵏ` and `qᵏ`; the map `qᵏ⁺¹ : Bᵏ⁺¹ ⟶ Xᵏ⁺²`
-is `0` on `Iᵏ` and `d` on `Xᵏ⁺¹`. The complex `I` has differential `Iᵏ ⟶ Bᵏ⁺¹ ↣ Iᵏ⁺¹`, and the
-resolution is `Xᵏ ⟶ Bᵏ ↣ Iᵏ`. The pushout squares make its cone acyclic, by
-`TauCeti.ExactStructure.acyclic_mappingCone_of_isPushout`. No idempotent completeness is needed.
+For $`X` strictly bounded below at $`0`, the construction is recursive. Put $`B^0 = X^0` and
+$`q^0 = d : B^0 \longrightarrow X^1`. Given $`q^k : B^k \longrightarrow X^{k+1}` with
+$`q^k \gg d = 0`, choose an inflation $`j^k : B^k \rightarrowtail I^k` into an injective, and let
+$`B^{k+1}` be the pushout of $`j^k` and $`q^k`; the map $`q^{k+1} : B^{k+1} \longrightarrow X^{k+2}`
+is $`0` on $`I^k` and $`d` on $`X^{k+1}`. The complex $`I` has differential
+$`I^k \longrightarrow B^{k+1} \rightarrowtail I^{k+1}`, and the resolution is
+$`X^k \longrightarrow B^k \rightarrowtail I^k`. The pushout squares make its cone acyclic, by
+{name}`TauCeti.ExactStructure.acyclic_mappingCone_of_isPushout`. No idempotent completeness is
+needed.
 
 ## Main results
 
-* `TauCeti.ExactStructure.EnoughInjectives.exists_injectiveResolution`: a complex strictly bounded
-  below at `n` has a map to a complex of injectives, strictly bounded below at `n`, with acyclic
-  mapping cone.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.exists_injectiveResolution`: a complex strictly
+  bounded below at $`n` has a map to a complex of injectives, strictly bounded below at $`n`, with
+  acyclic mapping cone.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Theorem 12.7, of which this is the dual.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Math. **67** (1990),
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Theorem 12.7, of which this is the dual.
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Math. *67* (1990),
   379--417, Section 4.1, Lemma b).
 -/
 
@@ -53,11 +60,12 @@ namespace EnoughInjectives
 
 variable (hE : E.EnoughInjectives) (X : CochainComplex C ℤ)
 
-/-- A stage of the recursion: an object `Bᵏ` with a map `qᵏ : Bᵏ ⟶ Xᵏ⁺¹` killed by `d`. -/
+/-- A stage of the recursion: an object $`B^k` with a map $`q^k : B^k \longrightarrow X^{k+1}`
+killed by $`d`. -/
 private structure Stage (k : ℕ) where
-  /-- The object `Bᵏ`. -/
+  /-- The object $`B^k`. -/
   B : C
-  /-- The map `qᵏ : Bᵏ ⟶ Xᵏ⁺¹`. -/
+  /-- The map $`q^k : B^k \longrightarrow X^{k+1}`. -/
   q : B ⟶ X.X (k + 1 : ℕ)
   hq : q ≫ X.d (k + 1 : ℕ) (k + 1 + 1 : ℕ) = 0
 
@@ -75,40 +83,40 @@ private noncomputable def stage : ∀ k : ℕ, Stage X k
       q := pushout.desc 0 (X.d (k + 1 : ℕ) (k + 1 + 1 : ℕ)) (by rw [comp_zero, (stage k).hq])
       hq := by apply pushout.hom_ext <;> simp }
 
-/-- The chosen injective presentation `jᵏ : Bᵏ ↣ Iᵏ`. -/
+/-- The chosen injective presentation $`j^k : B^k \rightarrowtail I^k`. -/
 private noncomputable abbrev pres (k : ℕ) : E.InjectivePresentation (stage hE X k).B :=
   hE.injectivePresentation (stage hE X k).B
 
 /-! The data of the resolution in all degrees: zero in negative degrees. -/
 
-/-- The objects `Bᵐ`. -/
+/-- The objects $`B^m`. -/
 private noncomputable def objB : ℤ → C
   | Int.ofNat k => (stage hE X k).B
   | Int.negSucc _ => 0
 
-/-- The terms `Iᵐ` of the resolution. -/
+/-- The terms $`I^m` of the resolution. -/
 private noncomputable def objI : ℤ → C
   | Int.ofNat k => (pres hE X k).I
   | Int.negSucc _ => 0
 
-/-- The inflations `jᵐ : Bᵐ ↣ Iᵐ`. -/
+/-- The inflations $`j^m : B^m \rightarrowtail I^m`. -/
 private noncomputable def j : ∀ m, objB hE X m ⟶ objI hE X m
   | Int.ofNat k => (pres hE X k).i
   | Int.negSucc _ => 𝟙 0
 
-/-- The maps `qᵐ : Bᵐ ⟶ Xᵐ⁺¹`. -/
+/-- The maps $`q^m : B^m \longrightarrow X^{m+1}`. -/
 private noncomputable def q : ∀ m, objB hE X m ⟶ X.X (m + 1)
   | Int.ofNat k => (stage hE X k).q
   | Int.negSucc _ => 0
 
-/-- The maps `uᵐ : Iᵐ ⟶ Bᵐ⁺¹`. -/
+/-- The maps $`u^m : I^m \longrightarrow B^{m+1}`. -/
 private noncomputable def u : ∀ m, objI hE X m ⟶ objB hE X (m + 1)
   | Int.ofNat k =>
     have := hasPushout_i (pres hE X k) (stage hE X k).q
     (pushout.inl _ _ : _ ⟶ (stage hE X (k + 1)).B)
   | Int.negSucc _ => 0
 
-/-- The maps `vᵐ : Xᵐ ⟶ Bᵐ`. -/
+/-- The maps $`v^m : X^m \longrightarrow B^m`. -/
 private noncomputable def v : ∀ m, X.X m ⟶ objB hE X m
   | Int.ofNat 0 => 𝟙 _
   | Int.ofNat (k + 1) =>
@@ -159,13 +167,14 @@ private theorem isPushout (m : ℤ) :
       isIso_of_source_target_iso_zero _
         (X.isZero_of_isStrictlyGE 0 (Int.negSucc k) (by lia)).isoZero (Iso.refl 0)
     exact IsPushout.of_horiz_isIso ⟨by simp [u, q]⟩
-/-- The complex of injectives, with differential `Iᵐ ⟶ Bᵐ⁺¹ ↣ Iᵐ⁺¹`. -/
+/-- The complex of injectives, with differential
+$`I^m \longrightarrow B^{m+1} \rightarrowtail I^{m+1}`. -/
 private noncomputable def complex : CochainComplex C ℤ :=
   CochainComplex.of (objI hE X) (fun m ↦ u hE X m ≫ j hE X (m + 1)) fun m ↦ by
     simp only [Category.assoc]
     rw [reassoc_of% (isPushout hE X (m + 1)).w, reassoc_of% (u_q hE X m), zero_comp]
 
-/-- The resolution `Xᵐ ⟶ Bᵐ ↣ Iᵐ`. -/
+/-- The resolution $`X^m \longrightarrow B^m \rightarrowtail I^m`. -/
 private noncomputable def hom : X ⟶ complex hE X where
   f m := v hE X m ≫ j hE X m
   comm' := by
@@ -187,7 +196,7 @@ private instance : (complex hE X).IsStrictlyGE 0 := by
 
 omit [X.IsStrictlyGE 0] in
 include hE in
-/-- **Injective resolutions of complexes bounded below at `0`.** -/
+/-- *Injective resolutions of complexes bounded below at $`0`.* -/
 private theorem exists_injectiveResolution_zero [X.IsStrictlyGE 0] :
     ∃ (I : CochainComplex C ℤ) (α : X ⟶ I), I.IsStrictlyGE 0 ∧ (∀ k, E.isInjective (I.X k)) ∧
       E.acyclic (CochainComplex.mappingCone α) :=
@@ -195,10 +204,10 @@ private theorem exists_injectiveResolution_zero [X.IsStrictlyGE 0] :
 
 omit [X.IsStrictlyGE 0] in
 include hE in
-/-- **Injective resolutions of bounded below complexes** (dual of Bühler, Theorem 12.7): for an
-exact structure with enough injectives, a complex strictly bounded below at `n` has a map to a
-complex of injectives, strictly bounded below at `n`, with acyclic mapping cone. The case `n = 0`
-is the recursive construction; the general case follows by shifting. -/
+/-- *Injective resolutions of bounded below complexes* (dual of Bühler, Theorem 12.7): for an exact
+structure with enough injectives, a complex strictly bounded below at {lean}`n` has a map to a
+complex of injectives, strictly bounded below at {lean}`n`, with acyclic mapping cone. The case
+$`n = 0` is the recursive construction; the general case follows by shifting. -/
 theorem exists_injectiveResolution (n : ℤ) [X.IsStrictlyGE n] :
     ∃ (I : CochainComplex C ℤ) (α : X ⟶ I), I.IsStrictlyGE n ∧ (∀ k, E.isInjective (I.X k)) ∧
       E.acyclic (CochainComplex.mappingCone α) := by

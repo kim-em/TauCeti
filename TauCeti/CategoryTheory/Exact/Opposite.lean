@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Exact.ExactStructure
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite exact structures
@@ -22,22 +25,23 @@ inflations and conversely.
 
 ## Main definitions
 
-* `TauCeti.ConflationClass.op`: the opposite of a conflation class.
-* `TauCeti.ExactStructure.op`: the opposite of an exact structure.
+* {forward}`TauCeti.ConflationClass.op`: the opposite of a conflation class.
+* {forward}`TauCeti.ExactStructure.op`: the opposite of an exact structure.
 
 ## Main results
 
-* `TauCeti.ConflationClass.op_inflations` and
-  `TauCeti.ConflationClass.op_deflations` identify the two morphism properties under duality.
-* `TauCeti.ExactStructure.op_conflation_op_iff` identifies the opposite conflations coming from
-  an original short complex.
-* `TauCeti.ExactStructure.op_isInflation_iff` and
-  `TauCeti.ExactStructure.op_isDeflation_iff` exchange inflations and deflations.
+* {forward}`TauCeti.ConflationClass.op_inflations` and
+  {forward}`TauCeti.ConflationClass.op_deflations` identify the two morphism properties under
+  duality.
+* {forward}`TauCeti.ExactStructure.op_conflation_op_iff` identifies the opposite conflations coming
+  from an original short complex.
+* {forward}`TauCeti.ExactStructure.op_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.op_isDeflation_iff` exchange inflations and deflations.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>. Remarks 2.2--2.8 explain the self-duality of the exact
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`. Remarks 2.2--2.8 explain the self-duality of the exact
   category axioms.
 -/
 
@@ -53,8 +57,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 namespace ConflationClass
 
-/-- The opposite of a conflation class. A short complex in `Cᵒᵖ` is distinguished exactly
-when its un-opposite is distinguished in `C`. -/
+/-- The opposite of a conflation class. A short complex in $`C^{\mathrm{op}}` is distinguished
+exactly when its un-opposite is distinguished in {lean}`C`. -/
 def op (E : ConflationClass C) : ConflationClass Cᵒᵖ where
   Conflation S := E.Conflation S.unop
   isKernelCokernelPair S hS := isKernelCokernelPair_unop_iff.mp (E.isKernelCokernelPair S.unop hS)
@@ -72,8 +76,8 @@ theorem op_conflation (E : ConflationClass C) (S : ShortComplex Cᵒᵖ) :
 
 /-- Opposite conflations are precisely the opposites of the original conflations.
 
-This is not a `simp` lemma: `op_conflation` already rewrites the left-hand side, to the
-definitionally equal `E.Conflation S.op.unop`. -/
+This is not a {tactic}`simp` lemma: {name}`op_conflation` already rewrites the left-hand side, to
+the definitionally equal {lean}`E.Conflation S.op.unop`. -/
 theorem op_conflation_op_iff (E : ConflationClass C) (S : ShortComplex C) :
     E.op.Conflation S.op ↔ E.Conflation S :=
   Iff.rfl
@@ -192,8 +196,8 @@ theorem op_conflation (E : ExactStructure C) (S : ShortComplex Cᵒᵖ) :
 /-- The opposite of a conflation is a conflation in the opposite exact structure, and every
 such opposite conflation arises this way.
 
-This is not a `simp` lemma: `op_conflation` already rewrites the left-hand side, to the
-definitionally equal `E.Conflation S.op.unop`. -/
+This is not a {tactic}`simp` lemma: {name}`op_conflation` already rewrites the left-hand side, to
+the definitionally equal {lean}`E.Conflation S.op.unop`. -/
 theorem op_conflation_op_iff (E : ExactStructure C) (S : ShortComplex C) :
     E.op.Conflation S.op ↔ E.Conflation S :=
   E.toConflationClass.op_conflation_op_iff S

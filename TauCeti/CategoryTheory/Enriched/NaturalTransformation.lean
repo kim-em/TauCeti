@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+
 /-!
 # Natural transformations at the monoidal unit
 

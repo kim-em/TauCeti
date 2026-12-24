@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Basic
 import TauCeti.Combinatorics.Quiver.Prefunctor
 
+set_option doc.verso true
+
 /-!
 # Represented double isomorphisms from cell equivalences
 
@@ -17,16 +19,17 @@ Preservation of the representations by the inverse follows from the equivalence 
 does not need to be checked separately. This applies, in particular, to double isomorphisms
 that fix all objects and generating arrows, such as the mates correspondence.
 
-The construction extends `StrictDoubleIso.ofCellEquiv`, retaining its strict inverse laws
-and supplying the generator and representation conditions of implicit double functors.
-A represented double isomorphism can also be built from, and identified with, an existing
-represented functor or isomorphism whose object and path maps agree heterogeneously with
-the identity.
+The construction extends
+{name (full := TauCeti.StrictDoubleIso.ofCellEquiv)}`StrictDoubleIso.ofCellEquiv`, retaining its
+strict inverse laws and supplying the generator and representation conditions of implicit double
+functors. A represented double isomorphism can also be built from, and identified with, an existing
+represented functor or isomorphism whose object and path maps agree heterogeneously with the
+identity.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3 and Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3 and Example 3.10.
 -/
 
 public section
@@ -159,9 +162,9 @@ theorem ofCellEquiv_toStrictDoubleIso :
   apply StrictDoubleIso.ext
   rfl
 
-/-- A represented double isomorphism constructed by `ofCellEquiv` equals an existing one `e`
-when its object and path maps are heterogeneously the identity and its cell map agrees
-heterogeneously with `e.hom.map`. -/
+/-- A represented double isomorphism constructed by {name}`ofCellEquiv` equals an existing one
+{lean}`e` when its object and path maps are heterogeneously the identity and its cell map agrees
+heterogeneously with {lean}`e.hom.map`. -/
 theorem ofCellEquiv_eq_of_heq {e : RepresentedImplicitDoubleIso R S}
     (hobj : ∀ a, e.hom.obj a = a)
     (hhMap : ∀ {a b} (p : @Quiver.Path O H a b), e.hom.hMap p ≍ p)
@@ -324,8 +327,8 @@ attribute [simp] ofCellEquivOfHeq_hom_obj ofCellEquivOfHeq_hom_hMap ofCellEquivO
   ofCellEquivOfHeq_inv_obj ofCellEquivOfHeq_inv_hMap ofCellEquivOfHeq_inv_vMap
   ofCellEquivOfHeq_inv_hGenerator ofCellEquivOfHeq_inv_vGenerator
 
-/-- A represented double isomorphism constructed by `ofCellEquivOfHeq` from `e.hom` equals
-`e` as a full represented double isomorphism. -/
+/-- A represented double isomorphism constructed by {name}`ofCellEquivOfHeq` from {lean}`e.hom`
+equals {lean}`e` as a full represented double isomorphism. -/
 theorem ofCellEquivOfHeq_eq {R : D.Representation} {S : E.Representation}
     (e : RepresentedImplicitDoubleIso R S)
     (hobj : ∀ a, e.hom.obj a = a)

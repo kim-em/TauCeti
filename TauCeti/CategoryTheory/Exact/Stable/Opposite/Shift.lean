@@ -8,37 +8,43 @@ module
 public import TauCeti.CategoryTheory.Exact.Stable.Opposite.Suspension
 public import TauCeti.CategoryTheory.Exact.Stable.Shift
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral shifts in opposite stable categories
 
 The comparison from the stable category of an opposite Frobenius exact category to the
 opposite stable category commutes coherently with integral shifts. The target uses Mathlib's
-triangulated opposite shift: its shift by `n` is the opposite of the original shift by `-n`.
+triangulated opposite shift: its shift by $`n` is the opposite of the original shift by $`-n`.
 In particular, suspension in the opposite exact category corresponds to the original loop
 functor, rather than the original suspension.
 
-`projectiveStableOpFunctorCommShift` extends the canonical suspension-loop comparison to
-all integers. Its degree-one formula retains that comparison explicitly, so it can be used
-to compute the third arrow of the image of a stable conflation triangle. The forward and
-inverse functors of the opposite stable equivalence also receive compatible shift structures;
-their unit and counit commute with shifts. Preservation of distinguished triangles is a
-separate assertion.
+{forward (full := TauCeti.ExactStructure.IsFrobenius.projectiveStableOpFunctorCommShift)}`projectiveStableOpFunctorCommShift`
+extends the canonical suspension-loop comparison to all integers. Its degree-one formula retains
+that comparison explicitly, so it can be used to compute the third arrow of the image of a stable
+conflation triangle. The forward and inverse functors of the opposite stable equivalence also
+receive compatible shift structures; their unit and counit commute with shifts. Preservation of
+distinguished triangles is a separate assertion.
 
-Install the original stable shift with `letI := hE.stableHasShift`, the source shift with
-`letI := hE.op.stableHasShift`, and open `CategoryTheory.Pretriangulated.Opposite` to obtain
-the target shift. Then install `letI := hE.projectiveStableOpEquivalenceFunctorCommShift`
-for the forward equivalence. For the inverse, install
-`letI := (E.projectiveStableOpEquivalence hE.projective_iff_injective).commShiftInverse ℤ`.
-The same equivalence's `commShift_of_functor ℤ` supplies unit and counit compatibility.
+Install the original stable shift with {tactic}`letI := hE.stableHasShift`, the source shift with
+{tactic}`letI := hE.op.stableHasShift`, and open the namespace
+CategoryTheory.Pretriangulated.Opposite to obtain the target shift. Then install
+{tactic}`letI := hE.projectiveStableOpEquivalenceFunctorCommShift` for the forward equivalence. For
+the inverse, install
+{tactic}`letI := (E.projectiveStableOpEquivalence hE.projective_iff_injective).commShiftInverse ℤ`.
+The same equivalence's
+{name (full := CategoryTheory.Equivalence.commShift_of_functor)}`commShift_of_functor` applied to
+{lean}`ℤ` supplies unit and counit compatibility.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* `ExactStructure.IsFrobenius.stableSuspensionCompProjectiveStableOpFunctorIso`: the canonical
-  suspension-loop comparison.
-* `CategoryTheory.Pretriangulated.shiftFunctorOpIso`: Mathlib's opposite shift convention.
+* {name (full := TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompProjectiveStableOpFunctorIso)}`ExactStructure.IsFrobenius.stableSuspensionCompProjectiveStableOpFunctorIso`:
+  the canonical suspension-loop comparison.
+* {name}`CategoryTheory.Pretriangulated.shiftFunctorOpIso`: Mathlib's opposite shift convention.
 -/
 
 public section
@@ -70,7 +76,7 @@ noncomputable def projectiveStableOpFunctorCommShift :
           (shiftFunctorOpIso E.ProjectiveStableCategory 1 (-1) (by simp)).symm))
 
 /-- In degree one the integral comparison is the suspension-loop comparison, followed by
-the identification of the original loop with shift by `-1` and the opposite shift bridge. -/
+the identification of the original loop with shift by $`-1` and the opposite shift bridge. -/
 theorem projectiveStableOpFunctorCommShift_iso_one :
     letI := hE.stableHasShift
     letI := hE.op.stableHasShift

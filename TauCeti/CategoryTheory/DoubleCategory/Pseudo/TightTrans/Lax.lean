@@ -7,39 +7,48 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Prelax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lax tight transformations
 
-A lax tight transformation `τ : LaxTightTrans F G` between lax double functors
-`F G : LaxDoubleFunctor D E` is a prelax tight transformation between their underlying prelax
-double functors that commutes with the unit and composition comparison cells `mapUnit` and
-`mapComp`.
+A lax tight transformation $`\tau : \operatorname{LaxTightTrans}(F, G)` between lax double functors
+$`F, G` of type {name}`TauCeti.LaxDoubleFunctor` $`D` $`E` is a prelax tight transformation between
+their underlying prelax double functors that commutes with the unit and composition comparison cells
+{name (full := TauCeti.LaxDoubleFunctor.mapUnit)}`mapUnit` and
+{name (full := TauCeti.LaxDoubleFunctor.mapComp)}`mapComp`.
 
-The module furnishes `LaxDoubleFunctor D E` with a category structure, whiskering and horizontal
-composition satisfying interchange and strict 2-category coherence, a faithful forgetful functor
-`LaxTightTrans.forgetToPrelax` to prelax double functors, and componentwise isomorphism criteria.
+The module furnishes {name}`TauCeti.LaxDoubleFunctor` $`D` $`E` with a category structure,
+whiskering and horizontal composition satisfying interchange and strict 2-category coherence, a
+faithful forgetful functor
+{forward (full := TauCeti.LaxTightTrans.forgetToPrelax)}`LaxTightTrans.forgetToPrelax` to prelax
+double functors, and componentwise isomorphism criteria.
 
 ## Main declarations
 
-* `TauCeti.LaxTightTrans`: lax tight transformations, extensionality (`ext`, `ext_toPrelax`),
-  and the category structure on `LaxDoubleFunctor D E`.
-* `TauCeti.LaxTightTrans.whiskerLeft`, `TauCeti.LaxTightTrans.whiskerRight`, and
-  `TauCeti.LaxTightTrans.hcomp`: whiskering and horizontal composition satisfying interchange
-  (`hcomp_comp`) and strict 2-categorical coherence laws.
-* `TauCeti.LaxTightTrans.forgetToPrelax`: the faithful forgetful functor to
-  `PrelaxDoubleFunctor D E`.
-* `TauCeti.LaxTightTrans.isIso_iff` and `TauCeti.LaxTightTrans.isoOfComponents`: a lax tight
-  transformation is an isomorphism iff all tight components are isomorphisms and all loose
+* {forward}`TauCeti.LaxTightTrans`: lax tight transformations, extensionality
+  ({forward (full := TauCeti.LaxTightTrans.ext)}`ext`,
+  {forward (full := TauCeti.LaxTightTrans.ext_toPrelax)}`ext_toPrelax`), and the category structure
+  on {name}`TauCeti.LaxDoubleFunctor` $`D` $`E`.
+* {forward}`TauCeti.LaxTightTrans.whiskerLeft`, {forward}`TauCeti.LaxTightTrans.whiskerRight`, and
+  {forward}`TauCeti.LaxTightTrans.hcomp`: whiskering and horizontal composition satisfying
+  interchange ({forward (full := TauCeti.LaxTightTrans.hcomp_comp)}`hcomp_comp`) and strict
+  2-categorical coherence laws.
+* {forward}`TauCeti.LaxTightTrans.forgetToPrelax`: the faithful forgetful functor to
+  {name}`TauCeti.PrelaxDoubleFunctor` $`D` $`E`.
+* {forward}`TauCeti.LaxTightTrans.isIso_iff` and {forward}`TauCeti.LaxTightTrans.isoOfComponents`: a
+  lax tight transformation is an isomorphism iff all tight components are isomorphisms and all loose
   component cells are invertible.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 6.15.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
 -/
 
 public section
@@ -54,7 +63,9 @@ open scoped PseudoDoubleCategoryStruct
 /-! ### Lax tight transformations -/
 
 /-- A tight transformation between lax double functors: a prelax tight transformation compatible
-with the unit and composition comparison cells `mapUnit` and `mapComp`. -/
+with the unit and composition comparison cells
+{name (full := TauCeti.LaxDoubleFunctor.mapUnit)}`mapUnit` and
+{name (full := CategoryTheory.LaxFunctor.mapComp)}`mapComp`. -/
 structure LaxTightTrans
     {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
     {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
@@ -282,8 +293,8 @@ theorem hcomp_comp {F₁ F₂ F₃ : LaxDoubleFunctor D E} {G₁ G₂ G₃ : Lax
     hcomp (τ₁ ≫ τ₂) (σ₁ ≫ σ₂) = hcomp τ₁ σ₁ ≫ hcomp τ₂ σ₂ :=
   ext_toPrelax (PrelaxTightTrans.hcomp_comp _ _ _ _)
 
-/-- Left unitor coherence for left whiskering by `LaxDoubleFunctor.id D`, transporting along
-`LaxDoubleFunctor.id_comp`. -/
+/-- Left unitor coherence for left whiskering by {lean}`LaxDoubleFunctor.id D`, transporting along
+{name}`LaxDoubleFunctor.id_comp`. -/
 theorem whiskerLeft_id_comp {F G : LaxDoubleFunctor D E} (τ : F ⟶ G) :
     whiskerLeft (LaxDoubleFunctor.id D) τ ≫ eqToHom (LaxDoubleFunctor.id_comp G) =
       eqToHom (LaxDoubleFunctor.id_comp F) ≫ τ := by
@@ -291,8 +302,8 @@ theorem whiskerLeft_id_comp {F G : LaxDoubleFunctor D E} (τ : F ⟶ G) :
   simp only [comp_toPrelaxTightTrans, whiskerLeft_toPrelaxTightTrans, eqToHom_toPrelaxTightTrans]
   exact PrelaxTightTrans.whiskerLeft_id_comp τ.toPrelaxTightTrans
 
-/-- Right unitor coherence for right whiskering by `LaxDoubleFunctor.id E`, transporting along
-`LaxDoubleFunctor.comp_id`. -/
+/-- Right unitor coherence for right whiskering by {lean}`LaxDoubleFunctor.id E`, transporting along
+{name}`LaxDoubleFunctor.comp_id`. -/
 theorem whiskerRight_comp_id {F G : LaxDoubleFunctor D E} (τ : F ⟶ G) :
     whiskerRight τ (LaxDoubleFunctor.id E) ≫ eqToHom (LaxDoubleFunctor.comp_id G) =
       eqToHom (LaxDoubleFunctor.comp_id F) ≫ τ := by
@@ -301,7 +312,7 @@ theorem whiskerRight_comp_id {F G : LaxDoubleFunctor D E} (τ : F ⟶ G) :
   exact PrelaxTightTrans.whiskerRight_comp_id τ.toPrelaxTightTrans
 
 /-- Associativity coherence for iterated right whiskering, transporting along
-`LaxDoubleFunctor.comp_assoc`. -/
+{name}`LaxDoubleFunctor.comp_assoc`. -/
 theorem whiskerRight_comp_assoc {F G : LaxDoubleFunctor D E} (τ : F ⟶ G)
     (H : LaxDoubleFunctor E K) (L : LaxDoubleFunctor K L) :
     whiskerRight (whiskerRight τ H) L ≫ eqToHom (LaxDoubleFunctor.comp_assoc G H L) =
@@ -311,7 +322,7 @@ theorem whiskerRight_comp_assoc {F G : LaxDoubleFunctor D E} (τ : F ⟶ G)
   exact PrelaxTightTrans.whiskerRight_comp_assoc τ.toPrelaxTightTrans _ _
 
 /-- Associativity coherence intertwining left and right whiskering, transporting along
-`LaxDoubleFunctor.comp_assoc`. -/
+{name}`LaxDoubleFunctor.comp_assoc`. -/
 theorem whisker_assoc (F : LaxDoubleFunctor D E) {G H : LaxDoubleFunctor E K}
     (τ : G ⟶ H) (L : LaxDoubleFunctor K L) :
     whiskerRight (whiskerLeft F τ) L ≫ eqToHom (LaxDoubleFunctor.comp_assoc F H L) =
@@ -322,7 +333,7 @@ theorem whisker_assoc (F : LaxDoubleFunctor D E) {G H : LaxDoubleFunctor E K}
   exact PrelaxTightTrans.whisker_assoc _ τ.toPrelaxTightTrans _
 
 /-- Associativity coherence for iterated left whiskering, transporting along
-`LaxDoubleFunctor.comp_assoc`. -/
+{name}`LaxDoubleFunctor.comp_assoc`. -/
 theorem whiskerLeft_comp_assoc (F : LaxDoubleFunctor D E) (G : LaxDoubleFunctor E K)
     {H K' : LaxDoubleFunctor K L} (τ : H ⟶ K') :
     whiskerLeft (F.comp G) τ ≫ eqToHom (LaxDoubleFunctor.comp_assoc F G K') =
@@ -332,7 +343,7 @@ theorem whiskerLeft_comp_assoc (F : LaxDoubleFunctor D E) (G : LaxDoubleFunctor 
   exact PrelaxTightTrans.whiskerLeft_comp_assoc _ _ τ.toPrelaxTightTrans
 
 /-- Associativity coherence for horizontal composition of lax tight transformations,
-transporting along `LaxDoubleFunctor.comp_assoc`. -/
+transporting along {name}`LaxDoubleFunctor.comp_assoc`. -/
 theorem hcomp_assoc {F₁ F₂ : LaxDoubleFunctor D E} {G₁ G₂ : LaxDoubleFunctor E K}
     {H₁ H₂ : LaxDoubleFunctor K L} (τ : F₁ ⟶ F₂) (σ : G₁ ⟶ G₂) (ρ : H₁ ⟶ H₂) :
     hcomp (hcomp τ σ) ρ ≫ eqToHom (LaxDoubleFunctor.comp_assoc F₂ G₂ H₂) =
@@ -468,7 +479,7 @@ theorem appLoose_looseId_vcomp_mapUnitIso_inv {F G : LaxDoubleFunctor D E}
   GlobularIso.inv_naturality (F.mapUnitIso a) (G.mapUnitIso a) _ _ (by simp)
 
 /-- Unit compatibility of a prelax tight transformation between lax double functors expressed
-as a morphism equation in `LooseArrow E`. -/
+as a morphism equation in {lean}`LooseArrow E`. -/
 theorem mapUnit_compat_iff_looseArrow {F G : LaxDoubleFunctor D E}
     (τ : PrelaxTightTrans F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor) (a : D) :
     vcomp (F.mapUnit a) (τ.appLoose (looseId a)) (Category.id_comp _) (Category.id_comp _) =
@@ -481,7 +492,7 @@ theorem mapUnit_compat_iff_looseArrow {F G : LaxDoubleFunctor D E}
   exact LooseArrow.Hom.vcomp_eq_iff_comp_eq _ _ _ _
 
 /-- Composition compatibility of a prelax tight transformation between lax double functors
-expressed as a morphism equation in `LooseArrow E`. -/
+expressed as a morphism equation in {lean}`LooseArrow E`. -/
 theorem mapComp_compat_iff_looseArrow {F G : LaxDoubleFunctor D E}
     (τ : PrelaxTightTrans F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor)
     {a b c : D} (m : Loose a b) (n : Loose b c) :

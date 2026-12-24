@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.FiberedCategory.Fibered.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.HomLift
 public import Mathlib.CategoryTheory.IsoCat
 
+set_option doc.verso true
+
 /-!
 # Transport of fibrations through isomorphisms of categories
 

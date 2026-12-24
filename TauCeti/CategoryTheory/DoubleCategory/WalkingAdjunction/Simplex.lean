@@ -11,12 +11,14 @@ public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Augmented
 public import Mathlib.CategoryTheory.Adjunction.Opposites
 public import TauCeti.AlgebraicTopology.SimplexCategory.Augmented
 
+set_option doc.verso true
+
 /-!
 # Simplex maps as cells of the walking adjunction
 
 The augmented simplex category acts on the powers of the generating monad
-`f ≫ g` in the walking adjunction. The ordinal with `n` elements is sent to
-`(fg)ⁿ`; cofaces insert the generating unit and codegeneracies apply the
+$`f \gg g` in the walking adjunction. The ordinal with $`n` elements is sent to
+$`(fg)^n`; cofaces insert the generating unit and codegeneracies apply the
 generating counit between two adjacent pairs.
 
 The construction uses the ordinary adjunction on hom-categories induced by
@@ -26,15 +28,15 @@ the specified adjunction triangles, without adding relations to the cell
 presentation. This is the simplex-to-cells direction of the hom-category
 comparison; no faithfulness or inverse comparison is asserted here.
 
-Reuse `CategoryTheory.Comonad.augmentedSimplicialResolution` and Robin Carlier's
-`AugmentedSimplexCategory.equivAugmentedSimplicialObject` in Mathlib.
+Reuse {name}`CategoryTheory.Comonad.augmentedSimplicialResolution` and Robin Carlier's
+{name}`AugmentedSimplexCategory.equivAugmentedSimplicialObject` in Mathlib.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -43,8 +45,8 @@ namespace TauCeti.WalkingAdjunction
 
 open CategoryTheory CategoryTheory.Bicategory Opposite Simplicial
 
-/-- The comonad on the opposite endomorphism category at `plus` obtained from
-the generating adjunction. Its underlying operation appends `f,g`; the body is
+/-- The comonad on the opposite endomorphism category at {name}`plus` obtained from
+the generating adjunction. Its underlying operation appends $`f,g`; the body is
 exposed so the dependent cell types of its operators compute. -/
 @[expose]
 def plusComonad : CategoryTheory.Comonad (plus ⟶ plus)ᵒᵖ :=
@@ -55,7 +57,7 @@ def plusComonad : CategoryTheory.Comonad (plus ⟶ plus)ᵒᵖ :=
 theorem plusComonad_obj (p : plus ⟶ plus) :
     (plusComonad.obj (op p)).unop = (p ≫ f) ≫ g := (rfl)
 
-/-- The opposite comonad acts on a cell by appending the identity cells of `f,g`. -/
+/-- The opposite comonad acts on a cell by appending the identity cells of $`f,g`. -/
 @[simp]
 theorem plusComonad_map {p q : plus ⟶ plus} (α : p ⟶ q) :
     (plusComonad.map α.op).unop = (α ▷ f) ▷ g := (rfl)
@@ -65,7 +67,7 @@ theorem plusComonad_ε_app_eq_unit (p : plus ⟶ plus) :
     (plusComonad.ε.app (op p)).unop =
       (adjunction.postcomp plus).unit.app p := (rfl)
 
-/-- The opposite comonad comultiplication is the postcomposition counit whiskered by `g`. -/
+/-- The opposite comonad comultiplication is the postcomposition counit whiskered by {name}`g`. -/
 theorem plusComonad_δ_app_eq_counit (p : plus ⟶ plus) :
     (plusComonad.δ.app (op p)).unop =
       ((adjunction.postcomp plus).counit.app (p ≫ f)) ▷ g := (rfl)
@@ -78,7 +80,7 @@ theorem plusComonad_ε_app (p : plus ⟶ plus) :
   rw [plusComonad_ε_app_eq_unit,
     CategoryTheory.Bicategory.Adjunction.postcomp_unit_app, adjunction_unit]
 
-/-- Its comultiplication removes a middle `g,f` using the generating counit. -/
+/-- Its comultiplication removes a middle $`g,f` using the generating counit. -/
 @[simp]
 theorem plusComonad_δ_app (p : plus ⟶ plus) :
     (plusComonad.δ.app (op p)).unop =
@@ -104,7 +106,7 @@ theorem plusComonad_resolutionStage_obj (n : ℕ) :
     erw [Functor.comp_obj, plusComonad_obj, ih, Quiver.Path.loopPow_succ]
     exact Quiver.Path.comp_assoc _ _ _
 
-/-- Realize an augmented simplex map as a cell between powers of `f,g`.
+/-- Realize an augmented simplex map as a cell between powers of $`f,g`.
 The empty ordinal is sent to the empty path. The body is exposed so the
 dependent source and target of realized cells compute. -/
 @[expose]
@@ -116,13 +118,13 @@ def plusSimplex : AugmentedSimplexCategory ⥤ (plus ⟶ plus) :=
 @[simp]
 theorem plusSimplex_obj_star : plusSimplex.obj .star = 𝟙 plus := (rfl)
 
-/-- The ordinal `[n]`, with `n+1` elements, realizes to `(fg)ⁿ⁺¹`. -/
+/-- The ordinal $`[n]`, with $`n+1` elements, realizes to $`(fg)^{n+1}`. -/
 @[simp]
 theorem plusSimplex_obj_of (n : ℕ) :
     plusSimplex.obj (.of ⦋n⦌) = (f ≫ g).loopPow (n + 1) := by
   exact plusComonad_resolutionStage_obj (n + 1)
 
-/-- The ordinal with `n` elements realizes to exactly `n` pairs. -/
+/-- The ordinal with {lean}`n` elements realizes to exactly {lean}`n` pairs. -/
 @[simp]
 theorem plusSimplex_obj_ofCard (n : ℕ) :
     plusSimplex.obj (TauCeti.AugmentedSimplexCategory.ofCard n) =
@@ -174,7 +176,7 @@ theorem plusSimplex_map_unit :
   erw [CategoryTheory.unop_comp, CategoryTheory.unop_id, Category.id_comp]
   exact plusComonad_ε_app (𝟙 plus)
 
-/-- The first codegeneracy removes the middle `g,f` with the generating
+/-- The first codegeneracy removes the middle $`g,f` with the generating
 counit, retaining the strict path coherence at its endpoints. -/
 theorem plusSimplex_map_counit :
     plusSimplex.map (X := .of ⦋1⦌) (Y := .of ⦋0⦌)
@@ -197,7 +199,7 @@ theorem length_plusSimplex_obj (X : AugmentedSimplexCategory) :
     erw [Quiver.Path.length_loopPow, hfg]
     simp [Nat.mul_comm]
 
-/-- The simplex realization is bijective on objects: every endopath at `plus`
+/-- The simplex realization is bijective on objects: every endopath at {name}`plus`
 is a unique power of the generating monad. -/
 theorem plusSimplex_obj_bijective : Function.Bijective plusSimplex.obj := by
   constructor

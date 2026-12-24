@@ -9,6 +9,9 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.Prelax
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.TwoCategory
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Adjunction
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Biequivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Represented implicit 2-functors and isomorphisms
@@ -18,21 +21,25 @@ representation consists purely of a horizontal representation: chosen identity a
 composite generators together with invertible horizontal globular comparison cells. No
 vertical representation or vertical identity generator is assumed.
 
-An `ImplicitTwoFunctor` preserves chosen representations when it preserves the chosen
-identity and binary composite generators together with their nullary and binary comparison
-isomorphisms in the horizontal path 2-categories. This condition is equivalent to the
-underlying empty-vertical double functor satisfying `PreservesHorizontalRepresentation`.
-Consequently, a represented implicit 2-functor preserves recursive path representations,
-induces a strict 2-functor on the represented generator bicategories, and intertwines
-the singleton-to-generator adjunction transfer.
+An
+{forward_lean (ns := TauCeti.ImplicitTwoFunctor.PreservesHorizontalRepresentation)}`ImplicitTwoFunctor`
+preserves chosen representations when it preserves the chosen identity and binary composite
+generators together with their nullary and binary comparison isomorphisms in the horizontal path
+2-categories. This condition is equivalent to the underlying empty-vertical double functor
+satisfying
+{forward (full := TauCeti.ImplicitTwoFunctor.PreservesHorizontalRepresentation)}`PreservesHorizontalRepresentation`.
+Consequently, a represented implicit 2-functor preserves recursive path representations, induces a
+strict 2-functor on the represented generator bicategories, and intertwines the
+singleton-to-generator adjunction transfer.
 
-`RepresentedImplicitTwoIso` packages two-sided strict inverses of represented implicit
-2-functors; strictness of the generator bicategories transfers across it.
+{forward (full := TauCeti.RepresentedImplicitTwoIso)}`RepresentedImplicitTwoIso` packages two-sided
+strict inverses of represented implicit 2-functors; strictness of the generator bicategories
+transfers across it.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1, 2.3, 3.1–3.3 and Proposition 2.7.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1, 2.3, 3.1–3.3 and Proposition 2.7.
 -/
 
 public section
@@ -316,9 +323,9 @@ theorem mapAdjunction_singletonAdjunctionEquiv_symm_heq
   simpa only [HorizontalRepresentation.singletonAdjunctionEquiv_symm_apply] using hadj
 
 include hF in
-/-- Postcomposing the recursive comparison strong transformation `R₁.repComparisonStrongTrans`
-with `F.toStrictPseudofunctor` agrees heterogeneously with precomposing
-`R₂.repComparisonStrongTrans`. -/
+/-- Postcomposing the recursive comparison strong transformation {lean}`R₁.repComparisonStrongTrans`
+with {lean}`F.toStrictPseudofunctor` agrees heterogeneously with precomposing
+{lean}`R₂.repComparisonStrongTrans`. -/
 theorem whiskerRight_repComparisonStrongTrans_heq_whiskerLeft :
     HEq (F.toStrictPseudofunctor.toPseudofunctor.whiskerRight R₁.repComparisonStrongTrans)
       (F.toStrictPseudofunctor.toPseudofunctor.whiskerLeft R₂.repComparisonStrongTrans) := by
@@ -327,9 +334,9 @@ theorem whiskerRight_repComparisonStrongTrans_heq_whiskerLeft :
   exact h
 
 include hF in
-/-- Postcomposing the unit adjoint equivalence `R₁.pathBiequivalence.unitEquiv` with
-`hF.generatorPseudofunctor` agrees heterogeneously with precomposing
-`R₂.pathBiequivalence.unitEquiv`. -/
+/-- Postcomposing the unit adjoint equivalence {lean}`R₁.pathBiequivalence.unitEquiv` with
+{lean}`hF.generatorPseudofunctor` agrees heterogeneously with precomposing
+{lean}`R₂.pathBiequivalence.unitEquiv`. -/
 theorem pathBiequivalence_unitEquiv_naturality :
     HEq ((hF.generatorPseudofunctor.toPseudofunctor.postcomposition
           R₁.GeneratorBicategory).mapEquivalence R₁.pathBiequivalence.unitEquiv)
@@ -338,9 +345,9 @@ theorem pathBiequivalence_unitEquiv_naturality :
   hF.toDoubleFunctor.pathBiequivalence_unitEquiv_naturality
 
 include hF in
-/-- Postcomposing the counit adjoint equivalence `R₁.pathBiequivalence.counitEquiv` along
-`F.toStrictPseudofunctor` agrees heterogeneously with precomposing
-`R₂.pathBiequivalence.counitEquiv`. -/
+/-- Postcomposing the counit adjoint equivalence {lean}`R₁.pathBiequivalence.counitEquiv` along
+{lean}`F.toStrictPseudofunctor` agrees heterogeneously with precomposing
+{lean}`R₂.pathBiequivalence.counitEquiv`. -/
 theorem pathBiequivalence_counitEquiv_naturality :
     HEq ((F.toStrictPseudofunctor.toPseudofunctor.postcomposition
           D₁.HorizontalBicategory).mapEquivalence R₁.pathBiequivalence.counitEquiv)
@@ -497,18 +504,18 @@ theorem mapAdjunction_singletonAdjunctionEquiv_symm_heq
       (R₂.singletonAdjunctionEquiv.symm (F.generatorPseudofunctor.mapAdjunction adj)) :=
   F.preserves.mapAdjunction_singletonAdjunctionEquiv_symm_heq adj
 
-/-- Postcomposing the recursive comparison strong transformation `R₁.repComparisonStrongTrans`
-with `F.toStrictPseudofunctor` agrees heterogeneously with precomposing
-`R₂.repComparisonStrongTrans`. -/
+/-- Postcomposing the recursive comparison strong transformation {lean}`R₁.repComparisonStrongTrans`
+with {lean}`F.toStrictPseudofunctor` agrees heterogeneously with precomposing
+{lean}`R₂.repComparisonStrongTrans`. -/
 theorem whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
     (F : RepresentedImplicitTwoFunctor R₁ R₂) :
     HEq (F.toStrictPseudofunctor.toPseudofunctor.whiskerRight R₁.repComparisonStrongTrans)
       (F.toStrictPseudofunctor.toPseudofunctor.whiskerLeft R₂.repComparisonStrongTrans) :=
   F.preserves.whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
 
-/-- Postcomposing the unit adjoint equivalence `R₁.pathBiequivalence.unitEquiv` with
-`F.generatorPseudofunctor` agrees heterogeneously with precomposing
-`R₂.pathBiequivalence.unitEquiv`. -/
+/-- Postcomposing the unit adjoint equivalence {lean}`R₁.pathBiequivalence.unitEquiv` with
+{lean}`F.generatorPseudofunctor` agrees heterogeneously with precomposing
+{lean}`R₂.pathBiequivalence.unitEquiv`. -/
 theorem pathBiequivalence_unitEquiv_naturality (F : RepresentedImplicitTwoFunctor R₁ R₂) :
     HEq ((F.generatorPseudofunctor.toPseudofunctor.postcomposition
           R₁.GeneratorBicategory).mapEquivalence R₁.pathBiequivalence.unitEquiv)
@@ -516,9 +523,9 @@ theorem pathBiequivalence_unitEquiv_naturality (F : RepresentedImplicitTwoFuncto
         R₂.GeneratorBicategory).mapEquivalence R₂.pathBiequivalence.unitEquiv) :=
   F.preserves.pathBiequivalence_unitEquiv_naturality
 
-/-- Postcomposing the counit adjoint equivalence `R₁.pathBiequivalence.counitEquiv` along
-`F.toStrictPseudofunctor` agrees heterogeneously with precomposing
-`R₂.pathBiequivalence.counitEquiv`. -/
+/-- Postcomposing the counit adjoint equivalence {lean}`R₁.pathBiequivalence.counitEquiv` along
+{lean}`F.toStrictPseudofunctor` agrees heterogeneously with precomposing
+{lean}`R₂.pathBiequivalence.counitEquiv`. -/
 theorem pathBiequivalence_counitEquiv_naturality (F : RepresentedImplicitTwoFunctor R₁ R₂) :
     HEq ((F.toStrictPseudofunctor.toPseudofunctor.postcomposition
           D₁.HorizontalBicategory).mapEquivalence R₁.pathBiequivalence.counitEquiv)

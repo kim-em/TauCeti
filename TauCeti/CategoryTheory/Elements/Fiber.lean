@@ -6,22 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Elements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre functors on a category of elements
 
-For a morphism `f : Y ⟶ X` of set-valued functors `X, Y : C ⥤ Type w`, the fibre functor
-`CategoryTheory.Functor.fiberFunctor X f : X.Elements ⥤ Type w` sends `(c, x) : X.Elements` to
-the fibre `{y : Y.obj c // f.app c y = x}`.
+For a morphism $`f : Y \longrightarrow X` of set-valued functors $`X, Y` from $`C` to
+$`\operatorname{Type} w`, the fibre functor
+{forward}`CategoryTheory.Functor.fiberFunctor`
+$`\operatorname{fiberFunctor}(X, f) : \operatorname{Elements}(X) \longrightarrow \operatorname{Type} w`
+sends $`(c, x)`, an object of
+{name}`CategoryTheory.Functor.Elements` of $`X`, to the fibre $`\{y \in Y(c) \mid f_c(y) = x\}`.
 
 ## Main results
 
-* `CategoryTheory.Functor.fiberFunctor`: the fibre functor on `X.Elements`, together with its
-  canonical object equivalence `fiberFunctor.objEquiv`, morphism formula
-  `fiberFunctor.objEquiv_map_apply`, and projection `fiberFunctor.proj : fiberFunctor X f ⟶ π ⋙ Y`
-  with `fiberFunctor.proj_app_apply`.
-* `CategoryTheory.Functor.constPUnitIsoFiber`: natural isomorphism identifying the constant
-  one-point functor on `X.Elements` with `fiberFunctor X (𝟙 X)`.
+* {forward}`CategoryTheory.Functor.fiberFunctor`: the fibre functor on
+  {name}`CategoryTheory.Functor.Elements` of $`X`, together with its canonical object equivalence
+  {forward (full := CategoryTheory.Functor.fiberFunctor.objEquiv)}`fiberFunctor.objEquiv`, morphism
+  formula
+  {forward (full := CategoryTheory.Functor.fiberFunctor.objEquiv_map_apply)}`fiberFunctor.objEquiv_map_apply`,
+  and projection
+  {forward (full := CategoryTheory.Functor.fiberFunctor.proj)}`fiberFunctor.proj`
+  $`: \operatorname{fiberFunctor}(X, f) \longrightarrow Y \circ \pi` with
+  {forward (full := CategoryTheory.Functor.fiberFunctor.proj_app_apply)}`fiberFunctor.proj_app_apply`.
+* {forward}`CategoryTheory.Functor.constPUnitIsoFiber`: natural isomorphism identifying the constant
+  one-point functor on {name}`CategoryTheory.Functor.Elements` of $`X` with
+  $`\operatorname{fiberFunctor}(X, \mathbb{1}_X)`.
 -/
 
 public section
@@ -34,8 +46,8 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] (X : C ⥤ Type w)
 
-/-- For a morphism `f : Y ⟶ X` of set-valued functors, the fibre functor on `X.Elements` sending
-`(c, x)` to `{y : Y.obj c // f.app c y = x}`. -/
+/-- For a morphism $`f : Y \longrightarrow X` of set-valued functors, the fibre functor on
+{lean}`X.Elements` sending $`(c, x)` to $`\{y \in Y(c) \mid f_c(y) = x\}`. -/
 def fiberFunctor {Y : C ⥤ Type w} (f : Y ⟶ X) : X.Elements ⥤ Type w where
   obj a := { y : Y.obj a.obj // f.app a.obj y = a.val }
   map {a b} g := TypeCat.ofHom fun y ↦
@@ -49,13 +61,14 @@ def fiberFunctor {Y : C ⥤ Type w} (f : Y ⟶ X) : X.Elements ⥤ Type w where
     ext y
     exact ConcreteCategory.congr_hom (Y.map_comp g₁.hom g₂.hom) y.val
 
-/-- Canonical equivalence identifying `(fiberFunctor X f).obj a` with the fibre subtype
-`{y : Y.obj a.obj // f.app a.obj y = a.val}`. -/
+/-- Canonical equivalence identifying {lean}`(fiberFunctor X f).obj a` with the fibre subtype
+{lean}`{y : Y.obj a.obj // f.app a.obj y = a.val}`. -/
 noncomputable def fiberFunctor.objEquiv {Y : C ⥤ Type w} (f : Y ⟶ X) (a : X.Elements) :
     (fiberFunctor X f).obj a ≃ { y : Y.obj a.obj // f.app a.obj y = a.val } :=
   Equiv.refl _
 
-/-- Action of `(fiberFunctor X f).map g` on fibre elements, read through `fiberFunctor.objEquiv`. -/
+/-- Action of {lean}`(fiberFunctor X f).map g` on fibre elements, read through
+{name}`fiberFunctor.objEquiv`. -/
 @[simp]
 lemma fiberFunctor.objEquiv_map_apply {Y : C ⥤ Type w} (f : Y ⟶ X) {a b : X.Elements} (g : a ⟶ b)
     (y : (fiberFunctor X f).obj a) :
@@ -63,13 +76,14 @@ lemma fiberFunctor.objEquiv_map_apply {Y : C ⥤ Type w} (f : Y ⟶ X) {a b : X.
       Y.map g.hom (fiberFunctor.objEquiv X f a y).val := by
   rfl
 
-/-- Projection from the fibre functor `fiberFunctor X f` to `Elements.π X ⋙ Y`. -/
+/-- Projection from the fibre functor {lean}`fiberFunctor X f` to {lean}`Elements.π X ⋙ Y`. -/
 noncomputable def fiberFunctor.proj {Y : C ⥤ Type w} (f : Y ⟶ X) :
     fiberFunctor X f ⟶ Elements.π X ⋙ Y where
   app _ := TypeCat.ofHom fun y ↦ y.val
   naturality _ _ _ := rfl
 
-/-- Evaluating `(fiberFunctor.proj X f).app a` returns the underlying element of `Y.obj a.obj`. -/
+/-- Evaluating {lean}`(fiberFunctor.proj X f).app a` returns the underlying element of
+{lean}`Y.obj a.obj`. -/
 -- `show` normalizes the codomain `(Elements.π X ⋙ Y).obj a` to `Y.obj a.obj` for `simpNF`.
 @[simp]
 lemma fiberFunctor.proj_app_apply {Y : C ⥤ Type w} (f : Y ⟶ X) (a : X.Elements)
@@ -78,8 +92,8 @@ lemma fiberFunctor.proj_app_apply {Y : C ⥤ Type w} (f : Y ⟶ X) (a : X.Elemen
       (fiberFunctor.objEquiv X f a y).val := by
   rfl
 
-/-- Identification of the constant one-point functor on `X.Elements` with the fibre functor of
-`𝟙 X`. -/
+/-- Identification of the constant one-point functor on {lean}`X.Elements` with the fibre functor of
+{lean}`𝟙 X`. -/
 noncomputable def constPUnitIsoFiber :
     (Functor.const X.Elements).obj PUnit.{w + 1} ≅ fiberFunctor X (𝟙 X) :=
   NatIso.ofComponents
@@ -92,7 +106,8 @@ noncomputable def constPUnitIsoFiber :
       ext p
       exact Subtype.ext f.map_val.symm
 
-/-- Action of `(constPUnitIsoFiber X).hom.app a` read through `fiberFunctor.objEquiv`. -/
+/-- Action of {lean}`(constPUnitIsoFiber X).hom.app a` read through {name}`fiberFunctor.objEquiv`.
+-/
 -- `show` and `@Subtype.val` normalize the functor-composition domain/codomain and fiber subtype
 -- for `simpNF`.
 @[simp]

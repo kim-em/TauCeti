@@ -10,21 +10,23 @@ public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Transformation
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Doctrinal
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+
 /-!
 # Adjunctions induced on span double categories
 
 An ordinary adjunction acts on the objects, legs and apexes of spans. Its unit and counit
 therefore give compatible adjunctions on the tight category and the category of loose arrows.
 If the left adjoint preserves pullbacks, both induced span double functors are pseudo, and
-these adjunctions assemble into an adjunction in `TauCeti.DblCat`. The right adjoint preserves
+these adjunctions assemble into an adjunction in {name}`TauCeti.DblCat`. The right adjoint preserves
 pullbacks automatically.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Examples 6.4 and 6.20.
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §4.1.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Examples 6.4 and 6.20.
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §4.1.
 -/
 
 public section
@@ -135,7 +137,7 @@ variable {C D : Type u₁} [Category.{v₁} C] [Category.{v₁} D]
   [HasPullbacks C] [HasPullbacks D] {L : C ⥤ D} {R : D ⥤ C}
 
 /-- An adjunction whose left adjoint preserves pullbacks induces an adjunction of span
-double categories in `DblCat`. No preservation assumption is required on the right adjoint. -/
+double categories in {name}`DblCat`. No preservation assumption is required on the right adjoint. -/
 noncomputable def mapSpan (adj : L ⊣ R) [PreservesLimitsOfShape WalkingCospan L] :
     letI := adj.isRightAdjoint
     @Bicategory.Adjunction DblCat _ (DblCat.of (SpanDbl C)) (DblCat.of (SpanDbl D))

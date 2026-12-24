@@ -8,14 +8,18 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective epimorphisms in a slice category
 
-An effective epimorphism remains effective when regarded as a morphism over a fixed base.
-Descent on underlying objects respects the structure morphisms by epimorphism cancellation.
-The effective epimorphism instance requires no pullbacks. This lets descent on carriers be used
-for group schemes. When the underlying kernel pair exists, `comp_eq_of_kernelPair_comp_eq`
+An effective epimorphism remains effective when regarded as a morphism over a fixed base. Descent on
+underlying objects respects the structure morphisms by epimorphism cancellation. The effective
+epimorphism instance requires no pullbacks. This lets descent on carriers be used for group schemes.
+When the underlying kernel pair exists,
+{forward (full := CategoryTheory.Over.comp_eq_of_kernelPair_comp_eq)}`comp_eq_of_kernelPair_comp_eq`
 deduces compatibility with descent in the slice from equality on that kernel pair.
 -/
 

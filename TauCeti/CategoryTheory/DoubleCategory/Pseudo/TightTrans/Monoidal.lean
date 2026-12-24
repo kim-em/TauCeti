@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.IsoCat
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Monoidal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Lax
 
+set_option doc.verso true
+
 /-!
 # Monoidal natural transformations as tight transformations
 
@@ -20,8 +22,8 @@ The resulting categories of functors are isomorphic.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738; [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738; [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2),
   Definitions 6.1 and 6.15 and Remark 6.18 (arXiv numbering).
 -/
 

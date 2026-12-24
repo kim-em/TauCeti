@@ -8,30 +8,40 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Oplax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict 2-categories of equipments
 
-An equipment is a property `IsEquipment D` of a pseudo double category `D`, so equipments form
-full sub-2-categories on 1-morphisms and 2-morphisms inside `DblCat`, `DblCatLax`, and
-`DblCatOplax`:
+An equipment is a property {name}`TauCeti.IsEquipment` (applied to $`D`) of a pseudo double category
+$`D`, so equipments form full sub-2-categories on 1-morphisms and 2-morphisms inside
+{forward_lean (ns := TauCeti.EquipCat)}`DblCat`, {forward_lean (ns := TauCeti.EquipCat)}`DblCatLax`,
+and {forward_lean (ns := TauCeti.EquipCat)}`DblCatOplax`:
 
-* `TauCeti.EquipCat`: equipments, pseudo double functors, and tight transformations.
-* `TauCeti.EquipCatLax`: equipments, lax double functors, and lax tight transformations.
-* `TauCeti.EquipCatOplax`: equipments, oplax double functors, and oplax tight transformations.
+* {forward}`TauCeti.EquipCat`: equipments, pseudo double functors, and tight transformations.
+* {forward}`TauCeti.EquipCatLax`: equipments, lax double functors, and lax tight transformations.
+* {forward}`TauCeti.EquipCatOplax`: equipments, oplax double functors, and oplax tight
+  transformations.
 
-The strict forgetful 2-functors `EquipCat.forget`, `EquipCatLax.forget`, and
-`EquipCatOplax.forget` to `DblCat`, `DblCatLax`, and `DblCatOplax` are locally full and faithful
-(indeed identities on hom-categories), as are the strict comparison 2-functors
-`EquipCat.toLax` and `EquipCat.toOplax`.
+The strict forgetful 2-functors {forward (full := TauCeti.EquipCat.forget)}`EquipCat.forget`,
+{forward (full := TauCeti.EquipCatLax.forget)}`EquipCatLax.forget`, and
+{forward (full := TauCeti.EquipCatOplax.forget)}`EquipCatOplax.forget` to
+{forward_lean (ns := TauCeti.EquipCat)}`DblCat`, {forward_lean (ns := TauCeti.EquipCat)}`DblCatLax`,
+and {forward_lean (ns := TauCeti.EquipCat)}`DblCatOplax` are locally full and faithful (indeed
+identities on hom-categories), as are the strict comparison 2-functors
+{forward (full := TauCeti.EquipCat.toLax)}`EquipCat.toLax` and
+{forward (full := TauCeti.EquipCat.toOplax)}`EquipCat.toOplax`.
 
-The comparison 2-functors are adapted from `DblCat.toLax` and `DblCat.toOplax`,
-restricted to the full sub-2-categories of equipments.
+The comparison 2-functors are adapted from {name (full := TauCeti.DblCat.toLax)}`DblCat.toLax` and
+{name (full := TauCeti.DblCat.toOplax)}`DblCat.toOplax`, restricted to the full sub-2-categories of
+equipments.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, Definitions 6.9–6.11 and Proposition 6.8
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, Definitions 6.9–6.11 and Proposition 6.8
   ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Definitions 6.14–6.16 and
   Proposition 6.17).
 -/
@@ -44,14 +54,14 @@ namespace TauCeti
 
 open CategoryTheory
 
-/-! ### The strict 2-category `EquipCat` -/
+/-! ### The strict 2-category {forward}`EquipCat` -/
 
 /-- Bundled equipments, with pseudo double functors as 1-morphisms and tight transformations as
 2-morphisms. -/
 structure EquipCat where
   /-- The underlying bundled pseudo double category. -/
   toDblCat : DblCat.{u, v, w, x}
-  /-- Evidence that `toDblCat` is an equipment. -/
+  /-- Evidence that {name (full := TauCeti.EquipCat.toDblCat)}`toDblCat` is an equipment. -/
   [isEquipment : IsEquipment toDblCat]
 
 namespace EquipCat
@@ -65,7 +75,7 @@ instance pseudoDoubleCategory (D : EquipCat.{u, v, w, x}) :
 
 attribute [instance] isEquipment
 
-/-- Bundle an equipment as an object of the 2-category `EquipCat`. -/
+/-- Bundle an equipment as an object of the 2-category {name}`EquipCat`. -/
 -- Exposed so the object type and its categorical structures can be recovered from `of D`.
 @[expose, implicit_reducible]
 def of (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [IsEquipment D] :
@@ -138,7 +148,7 @@ theorem whiskerRight_def {D E K : EquipCat.{u, v, w, x}} {F G : D ⟶ E}
     (τ : F ⟶ G) (H : E ⟶ K) :
     Bicategory.whiskerRight τ H = PseudoDoubleFunctor.whiskerRight τ H := (rfl)
 
-/-- The strict forgetful 2-functor from `EquipCat` to `DblCat`. -/
+/-- The strict forgetful 2-functor from {name}`EquipCat` to {name}`DblCat`. -/
 -- Exposed so the endpoint objects and mapped 1-/2-cells compute definitionally.
 @[expose]
 def forget : StrictPseudofunctor EquipCat.{u, v, w, x} DblCat.{u, v, w, x} :=
@@ -167,19 +177,19 @@ theorem forget_map₂ {D E : EquipCat.{u, v, w, x}} {F G : D ⟶ E} (τ : F ⟶ 
 theorem forget_mapFunctor (D E : EquipCat.{u, v, w, x}) : forget.mapFunctor D E = 𝟭 _ :=
   (rfl)
 
-/-- Forgetting the equipment structure in `EquipCat` is locally full. -/
+/-- Forgetting the equipment structure in {name}`EquipCat` is locally full. -/
 instance (D E : EquipCat.{u, v, w, x}) : (forget.mapFunctor D E).Full := by
   rw [forget_mapFunctor]
   exact Functor.Full.id
 
-/-- Forgetting the equipment structure in `EquipCat` is locally faithful. -/
+/-- Forgetting the equipment structure in {name}`EquipCat` is locally faithful. -/
 instance (D E : EquipCat.{u, v, w, x}) : (forget.mapFunctor D E).Faithful := by
   rw [forget_mapFunctor]
   exact Functor.Faithful.id
 
 end EquipCat
 
-/-! ### The strict 2-category `EquipCatLax` -/
+/-! ### The strict 2-category {forward}`EquipCatLax` -/
 
 /-- Bundled equipments, with lax double functors as 1-morphisms and lax tight transformations as
 2-morphisms. -/
@@ -200,7 +210,7 @@ instance pseudoDoubleCategory (D : EquipCatLax.{u, v, w, x}) :
 instance isEquipment (D : EquipCatLax.{u, v, w, x}) :
     IsEquipment D := D.toEquipCat.isEquipment
 
-/-- Bundle an equipment as an object of the lax 2-category `EquipCatLax`. -/
+/-- Bundle an equipment as an object of the lax 2-category {name}`EquipCatLax`. -/
 -- Exposed so the object type and its categorical structures can be recovered from `of D`.
 @[expose, implicit_reducible]
 def of (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [IsEquipment D] :
@@ -223,8 +233,8 @@ instance categoryStruct : CategoryStruct EquipCatLax.{u, v, w, x} where
 instance homCategory (D E : EquipCatLax.{u, v, w, x}) : Category (D ⟶ E) :=
   LaxTightTrans.category
 
-/-- Hom-categories of `EquipCatLax`, enriched over `Cat` by horizontal composition of tight
-transformations. -/
+/-- Hom-categories of {name}`EquipCatLax`, enriched over {name}`Cat` by horizontal composition of
+tight transformations. -/
 instance enrichedCategory :
     EnrichedCategory Cat.{max u v w x, max u v w x} EquipCatLax.{u, v, w, x} where
   Hom D E := DblCatLax.enrichedCategory.Hom ⟨D.toEquipCat.toDblCat⟩ ⟨E.toEquipCat.toDblCat⟩
@@ -274,7 +284,7 @@ theorem whiskerRight_def {D E K : EquipCatLax.{u, v, w, x}} {F G : D ⟶ E}
   change LaxTightTrans.hcomp τ (𝟙 H) = LaxTightTrans.whiskerRight τ H
   exact LaxTightTrans.hcomp_id H τ
 
-/-- The strict forgetful 2-functor from `EquipCatLax` to `DblCatLax`. -/
+/-- The strict forgetful 2-functor from {name}`EquipCatLax` to {name}`DblCatLax`. -/
 -- Exposed so the endpoint objects and mapped 1-/2-cells compute definitionally.
 @[expose]
 def forget : StrictPseudofunctor EquipCatLax.{u, v, w, x} DblCatLax.{u, v, w, x} :=
@@ -308,19 +318,19 @@ theorem forget_map₂ {D E : EquipCatLax.{u, v, w, x}} {F G : D ⟶ E} (τ : F �
 theorem forget_mapFunctor (D E : EquipCatLax.{u, v, w, x}) : forget.mapFunctor D E = 𝟭 _ :=
   (rfl)
 
-/-- Forgetting the equipment structure in `EquipCatLax` is locally full. -/
+/-- Forgetting the equipment structure in {name}`EquipCatLax` is locally full. -/
 instance (D E : EquipCatLax.{u, v, w, x}) : (forget.mapFunctor D E).Full := by
   rw [forget_mapFunctor]
   exact Functor.Full.id
 
-/-- Forgetting the equipment structure in `EquipCatLax` is locally faithful. -/
+/-- Forgetting the equipment structure in {name}`EquipCatLax` is locally faithful. -/
 instance (D E : EquipCatLax.{u, v, w, x}) : (forget.mapFunctor D E).Faithful := by
   rw [forget_mapFunctor]
   exact Functor.Faithful.id
 
 end EquipCatLax
 
-/-! ### The strict 2-category `EquipCatOplax` -/
+/-! ### The strict 2-category {forward}`EquipCatOplax` -/
 
 /-- Bundled equipments, with oplax double functors as 1-morphisms and oplax tight transformations
 as 2-morphisms. -/
@@ -341,7 +351,7 @@ instance pseudoDoubleCategory (D : EquipCatOplax.{u, v, w, x}) :
 instance isEquipment (D : EquipCatOplax.{u, v, w, x}) :
     IsEquipment D := D.toEquipCat.isEquipment
 
-/-- Bundle an equipment as an object of the oplax 2-category `EquipCatOplax`. -/
+/-- Bundle an equipment as an object of the oplax 2-category {name}`EquipCatOplax`. -/
 -- Exposed so the object type and its categorical structures can be recovered from `of D`.
 @[expose, implicit_reducible]
 def of (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [IsEquipment D] :
@@ -364,8 +374,8 @@ instance categoryStruct : CategoryStruct EquipCatOplax.{u, v, w, x} where
 instance homCategory (D E : EquipCatOplax.{u, v, w, x}) : Category (D ⟶ E) :=
   OplaxTightTrans.category
 
-/-- Hom-categories of `EquipCatOplax`, enriched over `Cat` by horizontal composition of tight
-transformations. -/
+/-- Hom-categories of {name}`EquipCatOplax`, enriched over {name}`Cat` by horizontal composition of
+tight transformations. -/
 instance enrichedCategory :
     EnrichedCategory Cat.{max u v w x, max u v w x} EquipCatOplax.{u, v, w, x} where
   Hom D E := DblCatOplax.enrichedCategory.Hom ⟨D.toEquipCat.toDblCat⟩ ⟨E.toEquipCat.toDblCat⟩
@@ -417,7 +427,7 @@ theorem whiskerRight_def {D E K : EquipCatOplax.{u, v, w, x}} {F G : D ⟶ E}
   change OplaxTightTrans.hcomp τ (𝟙 H) = OplaxTightTrans.whiskerRight τ H
   exact OplaxTightTrans.hcomp_id H τ
 
-/-- The strict forgetful 2-functor from `EquipCatOplax` to `DblCatOplax`. -/
+/-- The strict forgetful 2-functor from {name}`EquipCatOplax` to {name}`DblCatOplax`. -/
 -- Exposed so the endpoint objects and mapped 1-/2-cells compute definitionally.
 @[expose]
 def forget : StrictPseudofunctor EquipCatOplax.{u, v, w, x} DblCatOplax.{u, v, w, x} :=
@@ -451,19 +461,19 @@ theorem forget_map₂ {D E : EquipCatOplax.{u, v, w, x}} {F G : D ⟶ E} (τ : F
 theorem forget_mapFunctor (D E : EquipCatOplax.{u, v, w, x}) : forget.mapFunctor D E = 𝟭 _ :=
   (rfl)
 
-/-- Forgetting the equipment structure in `EquipCatOplax` is locally full. -/
+/-- Forgetting the equipment structure in {name}`EquipCatOplax` is locally full. -/
 instance (D E : EquipCatOplax.{u, v, w, x}) : (forget.mapFunctor D E).Full := by
   rw [forget_mapFunctor]
   exact Functor.Full.id
 
-/-- Forgetting the equipment structure in `EquipCatOplax` is locally faithful. -/
+/-- Forgetting the equipment structure in {name}`EquipCatOplax` is locally faithful. -/
 instance (D E : EquipCatOplax.{u, v, w, x}) : (forget.mapFunctor D E).Faithful := by
   rw [forget_mapFunctor]
   exact Functor.Faithful.id
 
 end EquipCatOplax
 
-/-! ### Comparison 2-functors from `EquipCat` -/
+/-! ### Comparison 2-functors from {forward}`EquipCat` -/
 
 namespace EquipCat
 
@@ -498,12 +508,13 @@ theorem toLax_map₂ {D E : EquipCat.{u, v, w, x}} {F G : D ⟶ E} (τ : F ⟶ G
 theorem toLax_mapFunctor (D E : EquipCat.{u, v, w, x}) :
     toLax.mapFunctor D E = PseudoDoubleFunctor.toLaxFunctor D E := (rfl)
 
-/-- Viewing pseudo double functors as lax double functors in `EquipCat` is locally full. -/
+/-- Viewing pseudo double functors as lax double functors in {name}`EquipCat` is locally full. -/
 instance (D E : EquipCat.{u, v, w, x}) : (toLax.mapFunctor D E).Full := by
   rw [toLax_mapFunctor]
   exact (PseudoDoubleFunctor.fullyFaithfulToLaxFunctor D E).full
 
-/-- Viewing pseudo double functors as lax double functors in `EquipCat` is locally faithful. -/
+/-- Viewing pseudo double functors as lax double functors in {name}`EquipCat` is locally faithful.
+-/
 instance (D E : EquipCat.{u, v, w, x}) : (toLax.mapFunctor D E).Faithful := by
   rw [toLax_mapFunctor]
   exact (PseudoDoubleFunctor.fullyFaithfulToLaxFunctor D E).faithful
@@ -539,12 +550,13 @@ theorem toOplax_map₂ {D E : EquipCat.{u, v, w, x}} {F G : D ⟶ E} (τ : F ⟶
 theorem toOplax_mapFunctor (D E : EquipCat.{u, v, w, x}) :
     toOplax.mapFunctor D E = PseudoDoubleFunctor.toOplaxFunctor D E := (rfl)
 
-/-- Viewing pseudo double functors as oplax double functors in `EquipCat` is locally full. -/
+/-- Viewing pseudo double functors as oplax double functors in {name}`EquipCat` is locally full. -/
 instance (D E : EquipCat.{u, v, w, x}) : (toOplax.mapFunctor D E).Full := by
   rw [toOplax_mapFunctor]
   exact (PseudoDoubleFunctor.fullyFaithfulToOplaxFunctor D E).full
 
-/-- Viewing pseudo double functors as oplax double functors in `EquipCat` is locally faithful. -/
+/-- Viewing pseudo double functors as oplax double functors in {name}`EquipCat` is locally faithful.
+-/
 instance (D E : EquipCat.{u, v, w, x}) : (toOplax.mapFunctor D E).Faithful := by
   rw [toOplax_mapFunctor]
   exact (PseudoDoubleFunctor.fullyFaithfulToOplaxFunctor D E).faithful

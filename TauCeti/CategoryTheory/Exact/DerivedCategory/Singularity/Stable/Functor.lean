@@ -9,41 +9,46 @@ public import TauCeti.CategoryTheory.Exact.DerivedCategory.Singularity.Functor
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Singularity.Triangulated
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Shift
 public import TauCeti.CategoryTheory.Shift.CommShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable functors and the Keller–Vossieck functors
 
-Let `F : C ⥤ D` be a stable conflation-exact functor between Frobenius exact structures `E` and
-`E'`. It preserves projective objects, so it induces triangle functors `stable(E) ⥤ stable(E')`
-and `D_sg(E) ⥤ D_sg(E')`. This file proves that these functors commute with the Keller–Vossieck
-functors `stable(E) ⥤ D_sg(E)` and `stable(E') ⥤ D_sg(E')` placing an object in degree zero, up to
-an isomorphism of triangle functors:
+Let $`F \colon C \to D` be a stable conflation-exact functor between Frobenius exact structures $`E`
+and $`E'`. It preserves projective objects, so it induces triangle functors
+$`\operatorname{stable}(E) \to \operatorname{stable}(E')` and
+$`D_{\mathrm{sg}}(E) \to D_{\mathrm{sg}}(E')`. This file proves that these functors commute with the
+Keller–Vossieck functors $`\operatorname{stable}(E) \to D_{\mathrm{sg}}(E)` and
+$`\operatorname{stable}(E') \to D_{\mathrm{sg}}(E')` placing an object in degree zero, up to an
+isomorphism of triangle functors:
 
-```text
+```
 stable(E)  ⥤ D_sg(E)
    ↓            ↓
 stable(E') ⥤ D_sg(E')
 ```
 
-On objects, the comparison is the commutation of `D_sg(E) ⥤ D_sg(E')` with placing an object in
-degree zero. Its compatibility with the shifts reduces to the shift by one, where both shift
-comparisons are given by connecting morphisms of suspension presentations, and the functor
-`Dᵇ(E) ⥤ Dᵇ(E')` preserves connecting morphisms.
+On objects, the comparison is the commutation of $`D_{\mathrm{sg}}(E) \to D_{\mathrm{sg}}(E')` with
+placing an object in degree zero. Its compatibility with the shifts reduces to the shift by one,
+where both shift comparisons are given by connecting morphisms of suspension presentations, and the
+functor $`D^b(E) \to D^b(E')` preserves connecting morphisms.
 
 ## Main definitions
 
-* `TauCeti.StableConflationExact.stableToSingularityCompMapSingularityCategoryIso`: the
+* {forward}`TauCeti.StableConflationExact.stableToSingularityCompMapSingularityCategoryIso`: the
   commutation of the square above.
 
 ## Main results
 
-* `TauCeti.StableConflationExact.stableToSingularityCompMapSingularityCategoryIso_commShift`: the
-  comparison is compatible with the shifts.
+* {forward}`TauCeti.StableConflationExact.stableToSingularityCompMapSingularityCategoryIso_commShift`:
+  the comparison is compatible with the shifts.
 
 ## References
 
-* Bernhard Keller, Dieter Vossieck, *Sous les catégories dérivées*, C. R. Acad. Sci. Paris
-  **305** (1987), 225--228, Example 2.3.
+* Bernhard Keller, Dieter Vossieck, _Sous les catégories dérivées_, C. R. Acad. Sci. Paris
+  *305* (1987), 225--228, Example 2.3.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
 -/
@@ -62,9 +67,10 @@ variable {C : Type u₁} {D : Type u₂}
   {E : ExactStructure C} {E' : ExactStructure D} {F : C ⥤ D} [F.Additive]
   (hF : StableConflationExact E E' F) (hE : E.IsFrobenius)
 
-/-- **The Keller–Vossieck functors commute with stable functors**: for a stable conflation-exact
-functor `F` out of a Frobenius exact category, `stable(E) ⥤ D_sg(E) ⥤ D_sg(E')` is isomorphic to
-`stable(E) ⥤ stable(E') ⥤ D_sg(E')`. -/
+/-- *The Keller–Vossieck functors commute with stable functors*: for a stable conflation-exact
+functor {lean}`F` out of a Frobenius exact category,
+$`\operatorname{stable}(E) \to D_{\mathrm{sg}}(E) \to D_{\mathrm{sg}}(E')` is isomorphic to
+$`\operatorname{stable}(E) \to \operatorname{stable}(E') \to D_{\mathrm{sg}}(E')`. -/
 noncomputable def stableToSingularityCompMapSingularityCategoryIso :
     E.stableToSingularity ⋙ hF.isConflationExact.mapSingularityCategory (hF.map_isProjective hE) ≅
       hF.stableFunctor hE ⋙ E'.stableToSingularity :=
@@ -86,8 +92,9 @@ noncomputable def stableToSingularityCompMapSingularityCategoryIso :
         Iso.trans_hom, eqToIso.hom, Iso.app_hom, Category.assoc, eqToHom_trans_assoc,
         eqToHom_refl, Category.id_comp, reassoc_of% h, eqToHom_trans]))
 
-/-- On the class of an object `A`, the comparison is the comparison of `mapSingularityCategory`
-with placing `A` in degree zero. -/
+/-- On the class of an object {lean}`A`, the comparison is the comparison of
+{name (full := TauCeti.ExactStructure.IsConflationExact.mapSingularityCategory)}`mapSingularityCategory`
+with placing {lean}`A` in degree zero. -/
 @[simp]
 theorem stableToSingularityCompMapSingularityCategoryIso_hom_app (A : C) :
     (hF.stableToSingularityCompMapSingularityCategoryIso hE).hom.app
@@ -101,8 +108,9 @@ theorem stableToSingularityCompMapSingularityCategoryIso_hom_app (A : C) :
           (E'.stableToSingularity_obj_projectiveStableFunctor_obj (F.obj A))).symm :=
   (rfl)
 
-/-- On the class of an object `A`, the inverse comparison is the inverse comparison of
-`mapSingularityCategory` with placing `A` in degree zero. -/
+/-- On the class of an object {lean}`A`, the inverse comparison is the inverse comparison of
+{name (full := TauCeti.ExactStructure.IsConflationExact.mapSingularityCategory)}`mapSingularityCategory`
+with placing {lean}`A` in degree zero. -/
 @[simp]
 theorem stableToSingularityCompMapSingularityCategoryIso_inv_app (A : C) :
     (hF.stableToSingularityCompMapSingularityCategoryIso hE).inv.app
@@ -170,7 +178,7 @@ theorem stableToSingularityCompMapSingularityCategoryIso_suspension :
   -- The two sides agree up to unfolding the abbreviation `suspensionObj` and `ShortComplex.map`.
   rfl
 
-/-- **The comparison of the Keller–Vossieck functors is an isomorphism of triangle functors**:
+/-- *The comparison of the Keller–Vossieck functors is an isomorphism of triangle functors*:
 it is compatible with the shifts. -/
 theorem stableToSingularityCompMapSingularityCategoryIso_commShift :
     letI := hE.stableHasShift

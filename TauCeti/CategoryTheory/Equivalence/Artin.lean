@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Equivalence.Transport
 public import TauCeti.GroupTheory.Coxeter.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin actions by autoequivalences
@@ -14,12 +17,12 @@ public import TauCeti.GroupTheory.Coxeter.Graph
 A family of autoequivalences indexed by the vertices of a simple graph determines an action of
 the graph Artin group as soon as nonadjacent generators commute and adjacent generators satisfy
 the three-term braid relation, both up to natural isomorphism.  Passing to
-`TauCeti.AutoequivalenceClass` turns these natural isomorphisms into equalities, so the graph
+{name}`TauCeti.AutoequivalenceClass` turns these natural isomorphisms into equalities, so the graph
 Artin presentation supplies an honest group homomorphism.
 
 This is the categorical form in which braid complexes act on a homotopy or derived category:
 one first proves the generator functors are autoequivalences and constructs the two rank-two
-natural isomorphisms, then applies `SimpleGraph.artinAutoequivalenceAction`.
+natural isomorphisms, then applies {forward}`SimpleGraph.artinAutoequivalenceAction`.
 
 For an arbitrary Coxeter matrix, two supplied Artin actions agree after transport through
 a category equivalence precisely when that equivalence naturally intertwines their
@@ -27,15 +30,15 @@ specified generator functors.
 
 ## Main definitions
 
-* `SimpleGraph.artinAutoequivalenceAction`: the action on natural-isomorphism classes of
+* {forward}`SimpleGraph.artinAutoequivalenceAction`: the action on natural-isomorphism classes of
   autoequivalences.
 
 ## Main results
 
-* `SimpleGraph.artinAutoequivalenceAction_gen`: a standard Artin generator acts by the
+* {forward}`SimpleGraph.artinAutoequivalenceAction_gen`: a standard Artin generator acts by the
   corresponding autoequivalence.
-* `SimpleGraph.artinAutoequivalenceAction_gen_inv`: the inverse standard generator acts by the
-  inverse autoequivalence.
+* {forward}`SimpleGraph.artinAutoequivalenceAction_gen_inv`: the inverse standard generator acts by
+  the inverse autoequivalence.
 -/
 
 public section
@@ -54,9 +57,9 @@ variable {V : Type u} (G : SimpleGraph V) {C : Type v} [Category.{w} C]
 natural isomorphism determines a homomorphism from the graph Artin group to the group of
 autoequivalence classes.
 
-The relation hypotheses are parenthesized using `Equivalence.trans`.  Thus the adjacent relation
-compares the functors represented by `Eᵢ ⋙ (Eⱼ ⋙ Eᵢ)` and `Eⱼ ⋙ (Eᵢ ⋙ Eⱼ)`; no strict
-associativity of functor composition is assumed. -/
+The relation hypotheses are parenthesized using {name}`Equivalence.trans`. Thus the adjacent
+relation compares the functors represented by $`E_i \ggg (E_j \ggg E_i)` and
+$`E_j \ggg (E_i \ggg E_j)`; no strict associativity of functor composition is assumed. -/
 def artinAutoequivalenceAction (E : V → (C ≌ C))
     (commute : ∀ {i j}, i ≠ j → ¬G.Adj i j →
       Nonempty (((E i).trans (E j)).functor ≅ ((E j).trans (E i)).functor))

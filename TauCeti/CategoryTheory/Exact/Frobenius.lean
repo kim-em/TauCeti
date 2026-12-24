@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Injective
 
+set_option doc.verso true
+
 /-!
 # Frobenius exact categories
 
@@ -17,7 +19,7 @@ injective modules record these conditions using bundled presentations; this file
 Frobenius exact structure by requiring both conditions and equality of the two relative object
 classes.
 
-The definition is deliberately a property of a specified `TauCeti.ExactStructure`: an additive
+The definition is deliberately a property of a specified {name}`TauCeti.ExactStructure`: an additive
 category can carry more than one exact structure, with different projective and injective objects.
 The split exact structure is the basic example, while the abelian comparison lemmas turn Mathlib's
 ordinary enough-projective and enough-injective hypotheses into presentations for the canonical
@@ -30,8 +32,8 @@ projective-injective middle terms used to define suspension and loop objects.
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
-  <https://arxiv.org/abs/0811.1480>, Sections 11–13.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
+  {url}`https://arxiv.org/abs/0811.1480`, Sections 11–13.
 -/
 
 public section

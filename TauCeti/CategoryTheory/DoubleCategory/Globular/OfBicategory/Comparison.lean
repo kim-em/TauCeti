@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Functor
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Recovering a strict 2-category from its globular double presentation
 
@@ -18,10 +20,10 @@ presentation retains the full strict 2-category, including its specified 2-cells
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 * T. M. Fiore, S. Paoli, and D. A. Pronk, *Model structures on the category of small double
-  categories*, Algebraic & Geometric Topology **8** (2008), 1855–1959; Proposition 2.5.
+  categories*, Algebraic & Geometric Topology *8* (2008), 1855–1959; Proposition 2.5.
 -/
 
 public section
@@ -160,8 +162,8 @@ open scoped Bicategory
 variable {O : Type u} {H : Category.{h} O} {V : Category.{v} O}
   (D : StrictDoubleCategory.{s} O H V)
 
-/-- Evaluating the horizontal bicategory after `ofGlobularDouble` recovers
-`GlobularDouble.evaluation` on `D.HorizontalBicategory`. -/
+/-- Evaluating the horizontal bicategory after {name}`ofGlobularDouble` recovers
+{name}`GlobularDouble.evaluation` on {lean}`D.HorizontalBicategory`. -/
 @[simp]
 theorem ofGlobularDouble_mapHorizontalBicategory :
     D.ofGlobularDouble.mapHorizontalBicategory =

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Opposite
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Square pasting under loose duality
 
@@ -17,9 +19,9 @@ Unwrapping the loose opposite sends Mathlib's pasting of left-adjoint squares to
 right-adjoint squares. Horizontal pasting keeps the order of the two squares; vertical pasting
 reverses it. No adjunction data are needed for these identities of globular cells. Both
 loose-duality identities are derived from the general 1-cell opposite bicategory laws
-(`CategoryTheory.Bicategory.unop2_leftAdjointSquare_hcomp` and
-`CategoryTheory.Bicategory.unop2_leftAdjointSquare_vcomp`) via
-`TauCeti.LooseOp.looseBicatToOp`.
+({name}`CategoryTheory.Bicategory.unop2_leftAdjointSquare_hcomp` and
+{name}`CategoryTheory.Bicategory.unop2_leftAdjointSquare_vcomp`) via
+{name}`TauCeti.LooseOp.looseBicatToOp`.
 -/
 
 public section

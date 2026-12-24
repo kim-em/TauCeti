@@ -7,24 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Basic
 public import Mathlib.CategoryTheory.Bicategory.CatEnriched
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict 2-category of oplax double functors
 
-`DblCatOplax` has pseudo double categories as objects, oplax double functors as
-1-morphisms, and tight transformations as 2-morphisms. Its strict bicategory structure
-makes bicategorical adjunctions and equivalences available for oplax double functors.
-The strict 2-functor `DblCat.toOplax` retains objects and tight transformations while
-forgetting invertibility of the comparison cells of pseudo double functors. This embedding
-is fully faithful on each hom-category.
+{forward (full := TauCeti.DblCatOplax)}`DblCatOplax` has pseudo double categories as objects, oplax
+double functors as 1-morphisms, and tight transformations as 2-morphisms. Its strict bicategory
+structure makes bicategorical adjunctions and equivalences available for oplax double functors. The
+strict 2-functor {forward (full := TauCeti.DblCat.toOplax)}`DblCat.toOplax` retains objects and
+tight transformations while forgetting invertibility of the comparison cells of pseudo double
+functors. This embedding is fully faithful on each hom-category.
 
-Mathlib's `CatEnriched` construction supplies `Bicategory` and `Bicategory.Strict` from the
-oplax hom-categories and horizontal composition, matching `DblCat`.
+Mathlib's {name (full := CategoryTheory.CatEnriched)}`CatEnriched` construction supplies
+{name (full := CategoryTheory.Bicategory)}`Bicategory` and
+{name (full := CategoryTheory.Bicategory.Strict)}`Bicategory.Strict` from the oplax hom-categories
+and horizontal composition, matching {forward_lean (ns := TauCeti.DblCatOplax)}`DblCat`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, Proposition 6.8 and the following paragraph
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, Proposition 6.8 and the following paragraph
   ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Proposition 6.17).
 -/
 
@@ -74,7 +79,7 @@ instance categoryStruct : CategoryStruct DblCatOplax.{u, v, w, x} where
 instance homCategory (D E : DblCatOplax.{u, v, w, x}) : Category (D ⟶ E) :=
   OplaxTightTrans.category
 
-/-- Oplax hom-categories, enriched over `Cat` by horizontal composition of tight
+/-- Oplax hom-categories, enriched over {name}`Cat` by horizontal composition of tight
 transformations. -/
 instance enrichedCategory :
     EnrichedCategory Cat.{max u v w x, max u v w x} DblCatOplax.{u, v, w, x} where

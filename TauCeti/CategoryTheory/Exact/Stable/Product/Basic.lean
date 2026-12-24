@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Exact.Product
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Basic
 
+set_option doc.verso true
+
 /-!
 # Stable categories of products
 
@@ -18,9 +20,10 @@ this additive equivalence: a pair of maps factors through a relative projective 
 both maps do.
 
 For Frobenius exact categories the product exact structure is Frobenius, and the two projections
-preserve projective-injectives. Their stable functors therefore admit the suspension comparisons
-and triangle-functor structures of `StableConflationExact.stableFunctorIsTriangulated`. The
-comparison here concerns the additive categories; it does not identify their triangulations.
+preserve projective-injectives. Their stable functors therefore admit the suspension comparisons and
+triangle-functor structures of
+{name (scope := "TauCeti.CategoryTheory.Exact.Stable.Functor.Triangulated")}`CategoryTheory.StableConflationExact.stableFunctorIsTriangulated`.
+The comparison here concerns the additive categories; it does not identify their triangulations.
 
 ## References
 

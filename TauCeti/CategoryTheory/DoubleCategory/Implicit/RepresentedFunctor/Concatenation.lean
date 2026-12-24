@@ -8,17 +8,20 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Concatenation
 
+set_option doc.verso true
+
 /-!
 # Preservation of path-concatenation comparisons
 
 An implicit double functor preserving chosen horizontal nullary and binary generator composites
 together with their comparisons preserves the recursive path-concatenation comparison isomorphisms
-and cells `repCompIso` up to endpoint transports and heterogeneous equality.
+and cells {name}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso` up to endpoint
+transports and heterogeneous equality.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
 -/
 
 public section
@@ -55,7 +58,9 @@ private theorem map_hComp_repIso_hom_heq {a b c : O₁}
 
 include hF in
 /-- An implicit double functor preserving a horizontal representation preserves the forward
-path-concatenation comparison cell `repCompIso` up to heterogeneous equality. -/
+path-concatenation comparison cell
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` up to
+heterogeneous equality. -/
 theorem map_repCompIso_hom_heq {a b c : O₁}
     (p : @Quiver.Path O₁ H₁ a b) (q : @Quiver.Path O₁ H₁ b c) :
     F.map (R₁.repCompIso ⟨p⟩ ⟨q⟩).hom.hom.cell ≍
@@ -99,9 +104,10 @@ theorem map_repCompIso_hom_heq {a b c : O₁}
     (by simp [hF.map_rep, hF.map_mul]) (hF.map_hComp_repIso_hom_heq p q) hmul
 
 include hF in
-/-- Preservation of the path-concatenation comparison `repCompIso` as an isomorphism in the
-horizontal globular category, flanked by the endpoint transports identifying the mapped
-representing generators. -/
+/-- Preservation of the path-concatenation comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` as an
+isomorphism in the horizontal globular category, flanked by the endpoint transports identifying the
+mapped representing generators. -/
 theorem map_repCompIso {a b c : O₁}
     (p : @Quiver.Path O₁ H₁ a b) (q : @Quiver.Path O₁ H₁ b c) :
     (F.toStrictDoubleFunctor.horizontalGlobularFunctor a c).mapIso
@@ -129,7 +135,9 @@ theorem map_repCompIso {a b c : O₁}
 
 include hF in
 /-- An implicit double functor preserving a horizontal representation preserves the inverse
-path-concatenation comparison cell `repCompIso` up to heterogeneous equality. -/
+path-concatenation comparison cell
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` up to
+heterogeneous equality. -/
 theorem map_repCompIso_inv_heq {a b c : O₁}
     (p : @Quiver.Path O₁ H₁ a b) (q : @Quiver.Path O₁ H₁ b c) :
     F.map (R₁.repCompIso ⟨p⟩ ⟨q⟩).inv.hom.cell ≍

@@ -11,73 +11,89 @@ public import TauCeti.CategoryTheory.Exact.YonedaExt.BaerSum
 public import TauCeti.CategoryTheory.Exact.YonedaExt.TrivialIdeal
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Linear
 import TauCeti.CategoryTheory.Preadditive.Radical.TopDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Auslander–Reiten duality of an exact category
 
-Let `E` be an exact structure on an `R`-linear category, `𝒫` and `ℐ` its ideals of projectively
-and injectively trivial morphisms, and `D = Hom_R(-, Q)` the dual into an injective `R`-module `Q`
-for which each `Hom_R(R ⧸ 𝔪, Q)` has length one, so that `D` preserves length and is a duality on
-modules of finite length. Over a commutative Artinian ring, or whenever `R ⧸ J(R)` is semisimple,
-an injective hull of `R ⧸ J(R)` is such a module
-(`TauCeti/RingTheory/MatlisDuality/Semilocal.lean`). Fix objects `A` and `T` and a linear form
-`φ : Ext¹_E(A, T) → Q`. It induces two pairings, both written as a map to a dual:
+Let $`E` be an exact structure on an $`R`-linear category, $`\mathcal{P}` and $`\mathcal{I}` its
+ideals of projectively and injectively trivial morphisms, and $`D = \operatorname{Hom}_R(-, Q)` the
+dual into an injective $`R`-module $`Q` for which each $`\operatorname{Hom}_R(R / \mathfrak{m}, Q)`
+has length one, so that $`D` preserves length and is a duality on modules of finite length. Over a
+commutative Artinian ring, or whenever $`R / J(R)` is semisimple, an injective hull of $`R / J(R)`
+is such a module ({module -checked}`TauCeti.RingTheory.MatlisDuality.Semilocal`). Fix objects $`A`
+and $`T` and a linear form $`\varphi : \operatorname{Ext}^1_E(A, T) \to Q`. It induces two pairings,
+both written as a map to a dual:
 
-* `stablePairing φ B : (E/𝒫)(A, B) → D Ext¹_E(B, T)`, `c ↦ (η ↦ φ(c^* η))`;
-* `costablePairing φ X : (E/ℐ)(X, T) → D Ext¹_E(A, X)`, `a ↦ (ξ ↦ φ(a_* ξ))`.
+* $`\operatorname{stablePairing}(\varphi, B) : (E/\mathcal{P})(A, B) \to D \operatorname{Ext}^1_E(B, T)`,
+  $`c \mapsto (\eta \mapsto \varphi(c^* \eta))`;
+* $`\operatorname{costablePairing}(\varphi, X) : (E/\mathcal{I})(X, T) \to D \operatorname{Ext}^1_E(A, X)`,
+  $`a \mapsto (\xi \mapsto \varphi(a_* \xi))`.
 
-By the Yoneda lemma, a natural isomorphism `(E/𝒫)(A, -) ≅ D Ext¹_E(-, T)` is the same as a linear
-form `φ` for which every `stablePairing φ B` is bijective, `φ` being the image of the identity of
-`A`; dually, every `costablePairing φ X` is bijective exactly when `(E/ℐ)(-, T) ≅ D Ext¹_E(A, -)`,
-that is, when `T` represents `D Ext¹_E(A, -)` on `E/ℐ`.
+By the Yoneda lemma, a natural isomorphism
+$`(E/\mathcal{P})(A, -) \cong D \operatorname{Ext}^1_E(-, T)` is the same as a linear form
+$`\varphi` for which every $`\operatorname{stablePairing}(\varphi, B)` is bijective, $`\varphi`
+being the image of the identity of $`A`; dually, every $`\operatorname{costablePairing}(\varphi, X)`
+is bijective exactly when $`(E/\mathcal{I})(-, T) \cong D \operatorname{Ext}^1_E(A, -)`, that is,
+when $`T` represents $`D \operatorname{Ext}^1_E(A, -)` on $`E/\mathcal{I}`.
 
-**The local theorem** says that, for `A` and `T` with local endomorphism rings, `A` not projective
-and `T` not injective, and the relevant `Ext¹` of finite length, an almost-split conflation
-`T ⟶ Y ⟶ A` exists exactly when one of these pairings is perfect, for some `φ`:
+*The local theorem* says that, for $`A` and $`T` with local endomorphism rings, $`A` not projective
+and $`T` not injective, and the relevant $`\operatorname{Ext}^1` of finite length, an almost-split
+conflation $`T \longrightarrow Y \longrightarrow A` exists exactly when one of these pairings is
+perfect, for some $`\varphi`:
 
-* If `δ ∈ Ext¹_E(A, T)` is the class of an almost-split conflation and `φ(δ) ≠ 0`, both pairings
-  are non-degenerate, because every nonzero class and every nontrivial morphism reaches `δ`: a
-  nonzero `ξ ∈ Ext¹_E(A, X)` satisfies `a_* ξ = δ` for some `a : X ⟶ T`, and a morphism
-  `a : X ⟶ T` outside `ℐ` satisfies `a_* ξ = δ` for some `ξ`; dually on the other side. As `D`
-  preserves length, a non-degenerate pairing with one side of finite length is perfect.
-* Conversely, if one pairing is perfect, the dual of the top of the local ring `End(A)`, resp.
-  `End(T)`, gives a nonzero class `δ` killed by base change along every morphism into `A` that is
-  not a split epimorphism, resp. by cobase change along every morphism out of `T` that is not a
-  split monomorphism. Its deflation is then right almost split, resp. its inflation left almost
-  split, which uses only the locality of `End(A)`, resp. `End(T)`. With both endomorphism rings
-  local, such a class is almost split by the extension-class criterion.
+* If $`\delta \in \operatorname{Ext}^1_E(A, T)` is the class of an almost-split conflation and
+  $`\varphi(\delta) \ne 0`, both pairings are non-degenerate, because every nonzero class and every
+  nontrivial morphism reaches $`\delta`: a nonzero $`\xi \in \operatorname{Ext}^1_E(A, X)` satisfies
+  $`a_* \xi = \delta` for some $`a : X \longrightarrow T`, and a morphism $`a : X \longrightarrow T`
+  outside $`\mathcal{I}` satisfies $`a_* \xi = \delta` for some $`\xi`; dually on the other side. As
+  $`D` preserves length, a non-degenerate pairing with one side of finite length is perfect.
+* Conversely, if one pairing is perfect, the dual of the top of the local ring
+  $`\operatorname{End}(A)`, resp. $`\operatorname{End}(T)`, gives a nonzero class $`\delta` killed
+  by base change along every morphism into $`A` that is not a split epimorphism, resp. by cobase
+  change along every morphism out of $`T` that is not a split monomorphism. Its deflation is then
+  right almost split, resp. its inflation left almost split, which uses only the locality of
+  $`\operatorname{End}(A)`, resp. $`\operatorname{End}(T)`. With both endomorphism rings local, such
+  a class is almost split by the extension-class criterion.
 
-No enough projectives or injectives are assumed, and `R` need not be Artinian.
+No enough projectives or injectives are assumed, and $`R` need not be Artinian.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.stablePairing φ B` and `TauCeti.ExactStructure.costablePairing φ X`: the
-  two pairings induced by a linear form `φ : Ext¹_E(A, T) → Q`.
-* `TauCeti.ExactStructure.stableIsoOfBijective` and
-  `TauCeti.ExactStructure.costableIsoOfBijective`: objects representing `D Ext¹_E(-, T)` on `E/𝒫`,
-  resp. `D Ext¹_E(A, -)` on `E/ℐ`, are isomorphic there.
+* $`\operatorname{stablePairing}(\varphi, B)` and $`\operatorname{costablePairing}(\varphi, X)`: the
+  two pairings induced by a linear form $`\varphi : \operatorname{Ext}^1_E(A, T) \to Q`.
+* {forward}`TauCeti.ExactStructure.stableIsoOfBijective` and
+  {forward}`TauCeti.ExactStructure.costableIsoOfBijective`: objects representing
+  $`D \operatorname{Ext}^1_E(-, T)` on $`E/\mathcal{P}`, resp. $`D \operatorname{Ext}^1_E(A, -)` on
+  $`E/\mathcal{I}`, are isomorphic there.
 
 ## Main results
 
-* `TauCeti.ExactStructure.Extension.exists_pullback_eq_mk_of_notMem_projectivelyTrivialIdeal` and
-  `TauCeti.ExactStructure.Extension.exists_pushout_eq_mk_of_notMem_injectivelyTrivialIdeal`: every
-  morphism outside the corresponding trivial ideal carries some class to the almost-split class.
-* `TauCeti.ExactStructure.bijective_stablePairing_of_isAlmostSplit` and
-  `TauCeti.ExactStructure.bijective_costablePairing_of_isAlmostSplit`: an almost-split conflation
-  gives the dualities `(E/𝒫)(A, B) ≅ D Ext¹_E(B, T)` and `Ext¹_E(A, X) ≅ D ((E/ℐ)(X, T))`.
-* `TauCeti.ExactStructure.exists_isRightAlmostSplit_of_bijective_stablePairing` and
-  `TauCeti.ExactStructure.exists_isLeftAlmostSplit_of_bijective_costablePairing`: the one-sided
-  converses, a right, resp. left, almost-split map from a perfect pairing.
-* `TauCeti.ExactStructure.exists_isAlmostSplit_of_bijective_stablePairing` and
-  `TauCeti.ExactStructure.exists_isAlmostSplit_of_bijective_costablePairing`: the converses.
-* `TauCeti.ExactStructure.tfae_exists_isAlmostSplit`: **the local theorem**.
+* {forward}`TauCeti.ExactStructure.Extension.exists_pullback_eq_mk_of_notMem_projectivelyTrivialIdeal`
+  and
+  {forward}`TauCeti.ExactStructure.Extension.exists_pushout_eq_mk_of_notMem_injectivelyTrivialIdeal`:
+  every morphism outside the corresponding trivial ideal carries some class to the almost-split
+  class.
+* {forward}`TauCeti.ExactStructure.bijective_stablePairing_of_isAlmostSplit` and
+  {forward}`TauCeti.ExactStructure.bijective_costablePairing_of_isAlmostSplit`: an almost-split
+  conflation gives the dualities $`(E/\mathcal{P})(A, B) \cong D \operatorname{Ext}^1_E(B, T)` and
+  $`\operatorname{Ext}^1_E(A, X) \cong D ((E/\mathcal{I})(X, T))`.
+* {forward}`TauCeti.ExactStructure.exists_isRightAlmostSplit_of_bijective_stablePairing` and
+  {forward}`TauCeti.ExactStructure.exists_isLeftAlmostSplit_of_bijective_costablePairing`: the
+  one-sided converses, a right, resp. left, almost-split map from a perfect pairing.
+* {forward}`TauCeti.ExactStructure.exists_isAlmostSplit_of_bijective_stablePairing` and
+  {forward}`TauCeti.ExactStructure.exists_isAlmostSplit_of_bijective_costablePairing`: the
+  converses.
+* {forward}`TauCeti.ExactStructure.tfae_exists_isAlmostSplit`: *the local theorem*.
 
 ## References
 
-* O. Iyama, H. Nakaoka, Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka, Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   arXiv:1805.03776 (v3), Lemma 2.13 and Proposition 3.3, over a field.
-* H. Enomoto, *Classifications of exact structures and Cohen–Macaulay-finite algebras*, Adv. Math.
-  **335** (2018), 838–877, arXiv:1705.02163, Proposition A.5, for the one-sided form over a complete
+* H. Enomoto, _Classifications of exact structures and Cohen–Macaulay-finite algebras_, Adv. Math.
+  *335* (2018), 838–877, arXiv:1705.02163, Proposition A.5, for the one-sided form over a complete
   local ring.
 -/
 
@@ -99,8 +115,9 @@ variable {E : ExactStructure C} {A T : C}
 
 namespace Extension
 
-/-- If the deflation of `e : T ⟶ Y ⟶ A` is right almost split, every morphism `c : A ⟶ B` that is
-not projectively trivial carries some class `η ∈ Ext¹_E(B, T)` onto `[e]` by base change. -/
+/-- If the deflation of $`e : T \longrightarrow Y \longrightarrow A` is right almost split, every
+morphism $`c : A \longrightarrow B` that is not projectively trivial carries some class
+$`\eta \in \operatorname{Ext}^1_E(B, T)` onto $`[e]` by base change. -/
 theorem exists_pullback_eq_mk_of_notMem_projectivelyTrivialIdeal (e : E.Extension A T)
     (he : IsRightAlmostSplit e.g) {B : C} {c : A ⟶ B}
     (hc : c ∉ E.projectivelyTrivialIdeal.hom A B) :
@@ -111,8 +128,9 @@ theorem exists_pullback_eq_mk_of_notMem_projectivelyTrivialIdeal (e : E.Extensio
   obtain ⟨a, ha⟩ := e.exists_pushout_eq_mk_of_isRightAlmostSplit he hζ
   exact ⟨ζ.pushout a, by rw [Ext1.pushout_pullback, ha]⟩
 
-/-- If the inflation of `e : T ⟶ Y ⟶ A` is left almost split, every morphism `a : X ⟶ T` that is
-not injectively trivial carries some class `ξ ∈ Ext¹_E(A, X)` onto `[e]` by cobase change. -/
+/-- If the inflation of $`e : T \longrightarrow Y \longrightarrow A` is left almost split, every
+morphism $`a : X \longrightarrow T` that is not injectively trivial carries some class
+$`\xi \in \operatorname{Ext}^1_E(A, X)` onto $`[e]` by cobase change. -/
 theorem exists_pushout_eq_mk_of_notMem_injectivelyTrivialIdeal (e : E.Extension A T)
     (he : IsLeftAlmostSplit e.f) {X : C} {a : X ⟶ T}
     (ha : a ∉ E.injectivelyTrivialIdeal.hom X T) :
@@ -131,14 +149,16 @@ section Pairing
 
 variable {R : Type*} [CommRing R] [Linear R C] {Q : Type w} [AddCommGroup Q] [Module R Q]
 
-/-- The pairing `(A ⟶ B) × Ext¹_E(B, T) → Q`, `(c, η) ↦ φ(c^* η)`, on morphisms of `C`. -/
+/-- The pairing $`(A \longrightarrow B) \times \operatorname{Ext}^1_E(B, T) \to Q`,
+$`(c, \eta) \mapsto \varphi(c^* \eta)`, on morphisms of {lean}`C`. -/
 noncomputable def pullbackPairing (φ : E.Ext1 A T →ₗ[R] Q) (B : C) :
     (A ⟶ B) →ₗ[R] E.Ext1 B T →ₗ[R] Q where
   toFun c := φ ∘ₗ Ext1.pullbackLinearMap R c
   map_add' c d := by ext η; simp [Ext1.pullback_add]
   map_smul' r c := by ext η; simp [Ext1.pullback_smul]
 
-/-- The pairing `(X ⟶ T) × Ext¹_E(A, X) → Q`, `(a, ξ) ↦ φ(a_* ξ)`, on morphisms of `C`. -/
+/-- The pairing $`(X \longrightarrow T) \times \operatorname{Ext}^1_E(A, X) \to Q`,
+$`(a, \xi) \mapsto \varphi(a_* \xi)`, on morphisms of {lean}`C`. -/
 noncomputable def pushoutPairing (φ : E.Ext1 A T →ₗ[R] Q) (X : C) :
     (X ⟶ T) →ₗ[R] E.Ext1 A X →ₗ[R] Q where
   toFun a := φ ∘ₗ Ext1.pushoutLinearMap R a
@@ -155,9 +175,11 @@ theorem pushoutPairing_apply (φ : E.Ext1 A T →ₗ[R] Q) {X : C} (a : X ⟶ T)
     pushoutPairing φ X a ξ = φ (ξ.pushout a) := by
   simp [pushoutPairing]
 
-/-- **The pairing on the projectively stable category**: a linear form `φ : Ext¹_E(A, T) → Q`
-induces `(E/𝒫)(A, B) → D Ext¹_E(B, T)`, `c ↦ (η ↦ φ(c^* η))`. It is well defined because a
-projectively trivial morphism kills `Ext¹` by base change. -/
+/-- *The pairing on the projectively stable category*: a linear form
+$`\varphi : \operatorname{Ext}^1_E(A, T) \to Q` induces
+$`(E/\mathcal{P})(A, B) \to D \operatorname{Ext}^1_E(B, T)`,
+$`c \mapsto (\eta \mapsto \varphi(c^* \eta))`. It is well defined because a projectively trivial
+morphism kills $`\operatorname{Ext}^1` by base change. -/
 noncomputable def stablePairing (φ : E.Ext1 A T →ₗ[R] Q) (B : C) :
     (E.projectivelyTrivialIdeal.quotientFunctor.obj A ⟶
         E.projectivelyTrivialIdeal.quotientFunctor.obj B) →ₗ[R] E.Ext1 B T →ₗ[R] Q :=
@@ -167,9 +189,11 @@ noncomputable def stablePairing (φ : E.Ext1 A T →ₗ[R] Q) (B : C) :
           ((MorphismIdeal.mem_homSubmodule R _ c).mp hc)) T η]) ∘ₗ
     (E.projectivelyTrivialIdeal.homLinearEquiv R A B).symm.toLinearMap
 
-/-- **The pairing on the injectively stable category**: a linear form `φ : Ext¹_E(A, T) → Q`
-induces `(E/ℐ)(X, T) → D Ext¹_E(A, X)`, `a ↦ (ξ ↦ φ(a_* ξ))`. It is well defined because an
-injectively trivial morphism kills `Ext¹` by cobase change. -/
+/-- *The pairing on the injectively stable category*: a linear form
+$`\varphi : \operatorname{Ext}^1_E(A, T) \to Q` induces
+$`(E/\mathcal{I})(X, T) \to D \operatorname{Ext}^1_E(A, X)`,
+$`a \mapsto (\xi \mapsto \varphi(a_* \xi))`. It is well defined because an injectively trivial
+morphism kills $`\operatorname{Ext}^1` by cobase change. -/
 noncomputable def costablePairing (φ : E.Ext1 A T →ₗ[R] Q) (X : C) :
     (E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
         E.injectivelyTrivialIdeal.quotientFunctor.obj T) →ₗ[R] E.Ext1 A X →ₗ[R] Q :=
@@ -195,7 +219,8 @@ theorem stablePairing_id (φ : E.Ext1 A T →ₗ[R] Q) :
   ext η
   rw [← E.projectivelyTrivialIdeal.quotientFunctor.map_id, stablePairing_map, Ext1.pullback_id]
 
-/-- The stable pairing of a composite `x ≫ y` is that of `y` with the form `x` induces. -/
+/-- The stable pairing of a composite $`x \gg y` is that of {lean}`y` with the form {lean}`x`
+induces. -/
 theorem stablePairing_comp (φ : E.Ext1 A T →ₗ[R] Q) {B B' : C}
     (x : E.projectivelyTrivialIdeal.quotientFunctor.obj A ⟶
       E.projectivelyTrivialIdeal.quotientFunctor.obj B)
@@ -214,7 +239,8 @@ theorem costablePairing_id (φ : E.Ext1 A T →ₗ[R] Q) :
   ext ξ
   rw [← E.injectivelyTrivialIdeal.quotientFunctor.map_id, costablePairing_map, Ext1.pushout_id]
 
-/-- The costable pairing of a composite `x ≫ y` is that of `x` with the form `y` induces. -/
+/-- The costable pairing of a composite $`x \gg y` is that of {lean}`x` with the form {lean}`y`
+induces. -/
 theorem costablePairing_comp (φ : E.Ext1 A T →ₗ[R] Q) {X Y : C}
     (x : E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
       E.injectivelyTrivialIdeal.quotientFunctor.obj Y)
@@ -227,9 +253,10 @@ theorem costablePairing_comp (φ : E.Ext1 A T →ₗ[R] Q) {X Y : C}
   rw [← Functor.map_comp, costablePairing_map, costablePairing_map, costablePairing_map,
     Ext1.pushout_pushout]
 
-/-- **Representing objects are unique in `E/𝒫`.** If `A` and `A'` both represent
-`D Ext¹_E(-, T)` on `E/𝒫`, with universal elements `φ` and `φ'`, they are isomorphic in `E/𝒫`,
-by the isomorphism whose stable pairing with `φ` is `φ'`. -/
+/-- *Representing objects are unique in $`E/\mathcal{P}`.* If {lean}`A` and {lean}`A'` both
+represent $`D \operatorname{Ext}^1_E(-, T)` on $`E/\mathcal{P}`, with universal elements {lean}`φ`
+and {lean}`φ'`, they are isomorphic in $`E/\mathcal{P}`, by the isomorphism whose stable pairing
+with {lean}`φ` is {lean}`φ'`. -/
 noncomputable def stableIsoOfBijective {A' : C} {φ : E.Ext1 A T →ₗ[R] Q}
     {φ' : E.Ext1 A' T →ₗ[R] Q} (h : ∀ B, Function.Bijective (stablePairing φ B))
     (h' : ∀ B, Function.Bijective (stablePairing φ' B)) :
@@ -267,9 +294,10 @@ theorem stableIsoOfBijective_symm {A' : C} {φ : E.Ext1 A T →ₗ[R] Q}
     rw [Iso.symm_hom, stablePairing_stableIsoOfBijective_inv,
       stablePairing_stableIsoOfBijective_hom]
 
-/-- **Representing objects are unique in `E/ℐ`.** If `T` and `T'` both represent
-`D Ext¹_E(A, -)` on `E/ℐ`, with universal elements `φ` and `φ'`, they are isomorphic in `E/ℐ`,
-by the isomorphism whose costable pairing with `φ'` is `φ`. -/
+/-- *Representing objects are unique in $`E/\mathcal{I}`.* If {lean}`T` and {lean}`T'` both
+represent $`D \operatorname{Ext}^1_E(A, -)` on $`E/\mathcal{I}`, with universal elements {lean}`φ`
+and {lean}`φ'`, they are isomorphic in $`E/\mathcal{I}`, by the isomorphism whose costable pairing
+with {lean}`φ'` is {lean}`φ`. -/
 noncomputable def costableIsoOfBijective {T' : C} {φ : E.Ext1 A T →ₗ[R] Q}
     {φ' : E.Ext1 A T' →ₗ[R] Q} (h : ∀ X, Function.Bijective (costablePairing φ X))
     (h' : ∀ X, Function.Bijective (costablePairing φ' X)) :
@@ -307,9 +335,10 @@ theorem costableIsoOfBijective_symm {T' : C} {φ : E.Ext1 A T →ₗ[R] Q}
     rw [Iso.symm_hom, costablePairing_costableIsoOfBijective_inv,
       costablePairing_costableIsoOfBijective_hom]
 
-/-- **Transport of a representing object along an isomorphism of `E/ℐ`.** If
-`costablePairing φ X` is bijective and `b : T' ⟶ T` becomes invertible in `E/ℐ`, then the costable
-pairing of `ξ ↦ φ(b_* ξ)` at `X` is bijective. -/
+/-- *Transport of a representing object along an isomorphism of $`E/\mathcal{I}`.* If
+{lean}`costablePairing φ X` is bijective and $`b : T' \longrightarrow T` becomes invertible in
+$`E/\mathcal{I}`, then the costable pairing of $`\xi \mapsto \varphi(b_* \xi)` at {lean}`X` is
+bijective. -/
 theorem bijective_costablePairing_comp_pushout {T' X : C} {φ : E.Ext1 A T →ₗ[R] Q}
     (h : Function.Bijective (costablePairing φ X)) {b : T' ⟶ T}
     (hb : IsIso (E.injectivelyTrivialIdeal.quotientFunctor.map b)) :
@@ -323,9 +352,10 @@ theorem bijective_costablePairing_comp_pushout {T' X : C} {φ : E.Ext1 A T →�
   rw [this]
   exact h.comp (Equiv.bijective _)
 
-/-- **Transport of a representing object along an isomorphism of `E/𝒫`.** If
-`stablePairing φ B` is bijective and `c : A ⟶ A'` becomes invertible in `E/𝒫`, then the stable
-pairing of `η ↦ φ(c^* η)` at `B` is bijective. -/
+/-- *Transport of a representing object along an isomorphism of $`E/\mathcal{P}`.* If
+{lean}`stablePairing φ B` is bijective and $`c : A \longrightarrow A'` becomes invertible in
+$`E/\mathcal{P}`, then the stable pairing of $`\eta \mapsto \varphi(c^* \eta)` at {lean}`B` is
+bijective. -/
 theorem bijective_stablePairing_comp_pullback {A' B : C} {φ : E.Ext1 A T →ₗ[R] Q}
     (h : Function.Bijective (stablePairing φ B)) {c : A ⟶ A'}
     (hc : IsIso (E.projectivelyTrivialIdeal.quotientFunctor.map c)) :
@@ -357,9 +387,10 @@ theorem exists_apply_mk_ne_zero_of_isAlmostSplit
 
 include hQ
 
-/-- **An almost-split class makes the stable pairing perfect.** If `e : T ⟶ Y ⟶ A` is almost
-split and `φ([e]) ≠ 0`, then `stablePairing φ B : (E/𝒫)(A, B) → D Ext¹_E(B, T)` and its flip are
-bijective whenever `Ext¹_E(B, T)` has finite length. -/
+/-- *An almost-split class makes the stable pairing perfect.* If
+$`e : T \longrightarrow Y \longrightarrow A` is almost split and $`\varphi([e]) \ne 0`, then
+$`\operatorname{stablePairing}(\varphi, B) : (E/\mathcal{P})(A, B) \to D \operatorname{Ext}^1_E(B, T)`
+and its flip are bijective whenever $`\operatorname{Ext}^1_E(B, T)` has finite length. -/
 theorem bijective_stablePairing_of_isAlmostSplit (e : E.Extension A T)
     (he : e.shortComplex.IsAlmostSplit) {φ : E.Ext1 A T →ₗ[R] Q} (hφ : φ (Ext1.mk e) ≠ 0)
     {B : C} (hB : IsFiniteLength R (E.Ext1 B T)) :
@@ -378,9 +409,10 @@ theorem bijective_stablePairing_of_isAlmostSplit (e : E.Extension A T)
     exact hφ (by
       rw [← hc, ← stablePairing_map, ← LinearMap.flip_apply, hη, LinearMap.zero_apply])
 
-/-- **An almost-split class makes the costable pairing perfect.** If `e : T ⟶ Y ⟶ A` is almost
-split and `φ([e]) ≠ 0`, then `costablePairing φ X : (E/ℐ)(X, T) → D Ext¹_E(A, X)` and its flip
-are bijective whenever `Ext¹_E(A, X)` has finite length. -/
+/-- *An almost-split class makes the costable pairing perfect.* If
+$`e : T \longrightarrow Y \longrightarrow A` is almost split and $`\varphi([e]) \ne 0`, then
+$`\operatorname{costablePairing}(\varphi, X) : (E/\mathcal{I})(X, T) \to D \operatorname{Ext}^1_E(A, X)`
+and its flip are bijective whenever $`\operatorname{Ext}^1_E(A, X)` has finite length. -/
 theorem bijective_costablePairing_of_isAlmostSplit (e : E.Extension A T)
     (he : e.shortComplex.IsAlmostSplit) {φ : E.Ext1 A T →ₗ[R] Q} (hφ : φ (Ext1.mk e) ≠ 0)
     {X : C} (hX : IsFiniteLength R (E.Ext1 A X)) :
@@ -399,10 +431,11 @@ theorem bijective_costablePairing_of_isAlmostSplit (e : E.Extension A T)
     exact hφ (by
       rw [← ha, ← costablePairing_map, ← LinearMap.flip_apply, hξ, LinearMap.zero_apply])
 
-/-- **One-sided converse from the stable pairing.** Let `A` have local endomorphism ring, with `A`
-not projective and `Ext¹_E(A, T)` of finite length. If `stablePairing φ B` is bijective for every
-`B`, there is a conflation `T ⟶ Y ⟶ A` whose deflation is right almost split. No locality
-assumption is made on `End T`. -/
+/-- *One-sided converse from the stable pairing.* Let {lean}`A` have local endomorphism ring, with
+{lean}`A` not projective and $`\operatorname{Ext}^1_E(A, T)` of finite length. If
+$`\operatorname{stablePairing}(\varphi, B)` is bijective for every $`B`, there is a conflation
+$`T \longrightarrow Y \longrightarrow A` whose deflation is right almost split. No locality
+assumption is made on {lean}`End T`. -/
 theorem exists_isRightAlmostSplit_of_bijective_stablePairing [IsLocalRing (End A)]
     (hA : ¬ E.isProjective A) (hAT : IsFiniteLength R (E.Ext1 A T))
     {φ : E.Ext1 A T →ₗ[R] Q} (hφ : ∀ B, Function.Bijective (stablePairing φ B)) :
@@ -428,11 +461,12 @@ theorem exists_isRightAlmostSplit_of_bijective_stablePairing [IsLocalRing (End A
     exact hψ _ fun _ ↦ hu (IsSplitEpi.mk' ⟨inv (c ≫ u) ≫ c,
       by rw [Category.assoc, IsIso.inv_hom_id]⟩)
 
-/-- **One-sided converse from the costable pairing.** Let `T` have local endomorphism ring, with
-`T` not injective and `Ext¹_E(A, T)` of finite length. If `costablePairing φ X` is bijective for
-every `X`, that is, if `T` represents `D Ext¹_E(A, -)` on `E/ℐ` with universal element `φ`, there
-is a conflation `T ⟶ Y ⟶ A` whose inflation is left almost split. No locality assumption is made
-on `End A`. -/
+/-- *One-sided converse from the costable pairing.* Let {lean}`T` have local endomorphism ring, with
+{lean}`T` not injective and $`\operatorname{Ext}^1_E(A, T)` of finite length. If
+$`\operatorname{costablePairing}(\varphi, X)` is bijective for every $`X`, that is, if {lean}`T`
+represents $`D \operatorname{Ext}^1_E(A, -)` on $`E/\mathcal{I}` with universal element {lean}`φ`,
+there is a conflation $`T \longrightarrow Y \longrightarrow A` whose inflation is left almost split.
+No locality assumption is made on {lean}`End A`. -/
 theorem exists_isLeftAlmostSplit_of_bijective_costablePairing [IsLocalRing (End T)]
     (hT : ¬ E.isInjective T) (hAT : IsFiniteLength R (E.Ext1 A T))
     {φ : E.Ext1 A T →ₗ[R] Q} (hφ : ∀ X, Function.Bijective (costablePairing φ X)) :
@@ -458,9 +492,10 @@ theorem exists_isLeftAlmostSplit_of_bijective_costablePairing [IsLocalRing (End 
     exact hψ _ fun _ ↦ hv (IsSplitMono.mk' ⟨a ≫ inv (v ≫ a),
       by rw [← Category.assoc, IsIso.hom_inv_id]⟩)
 
-/-- **The converse from the stable pairing.** Let `A` and `T` have local endomorphism rings, with
-`A` not projective and `Ext¹_E(A, T)` of finite length. If `stablePairing φ B` is bijective for
-every `B`, there is an almost-split conflation `T ⟶ Y ⟶ A`. -/
+/-- *The converse from the stable pairing.* Let {lean}`A` and {lean}`T` have local endomorphism
+rings, with {lean}`A` not projective and $`\operatorname{Ext}^1_E(A, T)` of finite length. If
+$`\operatorname{stablePairing}(\varphi, B)` is bijective for every $`B`, there is an almost-split
+conflation $`T \longrightarrow Y \longrightarrow A`. -/
 theorem exists_isAlmostSplit_of_bijective_stablePairing [IsLocalRing (End A)]
     [IsLocalRing (End T)] (hA : ¬ E.isProjective A) (hAT : IsFiniteLength R (E.Ext1 A T))
     {φ : E.Ext1 A T →ₗ[R] Q} (hφ : ∀ B, Function.Bijective (stablePairing φ B)) :
@@ -468,10 +503,11 @@ theorem exists_isAlmostSplit_of_bijective_stablePairing [IsLocalRing (End A)]
   have ⟨e, he⟩ := exists_isRightAlmostSplit_of_bijective_stablePairing hQ hA hAT hφ
   ⟨e, e.isAlmostSplit_iff_isRightAlmostSplit_g.mpr he⟩
 
-/-- **The converse from the costable pairing.** Let `A` and `T` have local endomorphism rings,
-with `T` not injective and `Ext¹_E(A, T)` of finite length. If `costablePairing φ X` is bijective
-for every `X`, that is, if `T` represents `D Ext¹_E(A, -)` on `E/ℐ` with universal element `φ`,
-there is an almost-split conflation `T ⟶ Y ⟶ A`. -/
+/-- *The converse from the costable pairing.* Let {lean}`A` and {lean}`T` have local endomorphism
+rings, with {lean}`T` not injective and $`\operatorname{Ext}^1_E(A, T)` of finite length. If
+$`\operatorname{costablePairing}(\varphi, X)` is bijective for every $`X`, that is, if {lean}`T`
+represents $`D \operatorname{Ext}^1_E(A, -)` on $`E/\mathcal{I}` with universal element {lean}`φ`,
+there is an almost-split conflation $`T \longrightarrow Y \longrightarrow A`. -/
 theorem exists_isAlmostSplit_of_bijective_costablePairing [IsLocalRing (End A)]
     [IsLocalRing (End T)] (hT : ¬ E.isInjective T) (hAT : IsFiniteLength R (E.Ext1 A T))
     {φ : E.Ext1 A T →ₗ[R] Q} (hφ : ∀ X, Function.Bijective (costablePairing φ X)) :
@@ -480,16 +516,19 @@ theorem exists_isAlmostSplit_of_bijective_costablePairing [IsLocalRing (End A)]
   ⟨e, e.isAlmostSplit_iff_isLeftAlmostSplit_f.mpr he⟩
 
 variable (R Q) in
-/-- **The local theorem.** Let `A` and `T` be objects with local endomorphism rings, `A` not
-projective and `T` not injective, such that `Ext¹_E(B, T)` and `Ext¹_E(A, X)` have finite length
-for all `B` and `X`. The following are equivalent:
+/-- *The local theorem.* Let {lean}`A` and {lean}`T` be objects with local endomorphism rings,
+{lean}`A` not projective and {lean}`T` not injective, such that $`\operatorname{Ext}^1_E(B, T)` and
+$`\operatorname{Ext}^1_E(A, X)` have finite length for all $`B` and $`X`. The following are
+equivalent:
 
-1. there is an almost-split conflation `T ⟶ Y ⟶ A`;
-2. `(E/𝒫)(A, -) ≅ D Ext¹_E(-, T)`: for some `φ`, every `stablePairing φ B` is bijective;
-3. `(E/ℐ)(-, T) ≅ D Ext¹_E(A, -)`, that is, `T` represents `D Ext¹_E(A, -)` on `E/ℐ`: for some
-   `φ`, every `costablePairing φ X` is bijective.
+1. there is an almost-split conflation $`T \longrightarrow Y \longrightarrow A`;
+2. $`(E/\mathcal{P})(A, -) \cong D \operatorname{Ext}^1_E(-, T)`: for some $`\varphi`, every
+   $`\operatorname{stablePairing}(\varphi, B)` is bijective;
+3. $`(E/\mathcal{I})(-, T) \cong D \operatorname{Ext}^1_E(A, -)`, that is, {lean}`T` represents
+   $`D \operatorname{Ext}^1_E(A, -)` on $`E/\mathcal{I}`: for some $`\varphi`, every
+   $`\operatorname{costablePairing}(\varphi, X)` is bijective.
 
-In 1 ⇒ 2 and 1 ⇒ 3, any `φ` not vanishing on the almost-split class works. -/
+In 1 ⇒ 2 and 1 ⇒ 3, any $`\varphi` not vanishing on the almost-split class works. -/
 theorem tfae_exists_isAlmostSplit [IsLocalRing (End A)] [IsLocalRing (End T)]
     (hA : ¬ E.isProjective A) (hT : ¬ E.isInjective T)
     (hB : ∀ B, IsFiniteLength R (E.Ext1 B T)) (hX : ∀ X, IsFiniteLength R (E.Ext1 A X)) :

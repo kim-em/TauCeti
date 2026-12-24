@@ -6,42 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sliding bijections for companions and conjoints
 
-Given tight arrows `f : a ⟶ c` and `g : b ⟶ d` equipped with companions or conjoints in a pseudo
-double category `D`, cells `Cell m n f g` correspond bijectively to globular cells obtained by
-sliding `f` and `g` to the top or bottom via their companions and conjoints:
+Given tight arrows $`f : a \longrightarrow c` and $`g : b \longrightarrow d` equipped with
+companions or conjoints in a pseudo double category $`D`, cells $`\operatorname{Cell}(m, n, f, g)`
+correspond bijectively to globular cells obtained by sliding $`f` and $`g` to the top or bottom via
+their companions and conjoints:
 
-* `TauCeti.slideCompanionEquiv`:
-  `Cell m n f g ≃ Globular (m ⊙ G.loose) (F.loose ⊙ n)` for companions `F : Companion f` and
-  `G : Companion g`.
-* `TauCeti.slideRestrictionEquiv`:
-  `Cell m n f g ≃ Globular m ((F.loose ⊙ n) ⊙ G'.loose)` for `F : Companion f` and
-  `G' : Conjoint g`.
-* `TauCeti.slideExtensionEquiv`:
-  `Cell m n f g ≃ Globular ((F'.loose ⊙ m) ⊙ G.loose) n` for `F' : Conjoint f` and
-  `G : Companion g`.
-* `TauCeti.slideConjointEquiv`:
-  `Cell m n f g ≃ Globular (F'.loose ⊙ m) (n ⊙ G'.loose)` for conjoints `F' : Conjoint f` and
-  `G' : Conjoint g`.
+* {forward}`TauCeti.slideCompanionEquiv`:
+  $`\operatorname{Cell}(m, n, f, g) \simeq \operatorname{Globular}(m \odot \operatorname{loose}(G), \operatorname{loose}(F) \odot n)`
+  for companions $`F` of type {name}`TauCeti.Companion` $`f` and $`G` of type
+  {name}`TauCeti.Companion` $`g`.
+* {forward}`TauCeti.slideRestrictionEquiv`:
+  $`\operatorname{Cell}(m, n, f, g) \simeq \operatorname{Globular}(m, (\operatorname{loose}(F) \odot n) \odot \operatorname{loose}(G'))`
+  for $`F` of type {name}`TauCeti.Companion` $`f` and $`G'` of type {name}`TauCeti.Conjoint` $`g`.
+* {forward}`TauCeti.slideExtensionEquiv`:
+  $`\operatorname{Cell}(m, n, f, g) \simeq \operatorname{Globular}((\operatorname{loose}(F') \odot m) \odot \operatorname{loose}(G), n)`
+  for $`F'` of type {name}`TauCeti.Conjoint` $`f` and $`G` of type {name}`TauCeti.Companion` $`g`.
+* {forward}`TauCeti.slideConjointEquiv`:
+  $`\operatorname{Cell}(m, n, f, g) \simeq \operatorname{Globular}(\operatorname{loose}(F') \odot m, n \odot \operatorname{loose}(G'))`
+  for conjoints $`F'` of type {name}`TauCeti.Conjoint` $`f` and $`G'` of type
+  {name}`TauCeti.Conjoint` $`g`.
 
-All four bijections are natural in `m` and `n` with respect to globular cells. On the canonical
-identity companions and conjoints they recover the original globular cell up to unitors.
-On arbitrary identity companions, `TauCeti.slideCompanionEquiv_globular` inserts the canonical
-comparisons `Companion.idIso`.
-On `unitCell f`, the two-companion and two-conjoint slides give the canonical comparison
-`uniqueUpToIso` between the chosen companions (resp. conjoints), framed by unitors;
-the mixed slides give the adjunction unit and counit up to unitors, as proved in
-`TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Mate`.
-They respect `Companion.uniqueUpToIso`, `Conjoint.uniqueUpToIso`, and frame `cast`.
+All four bijections are natural in $`m` and $`n` with respect to globular cells. On the canonical
+identity companions and conjoints they recover the original globular cell up to unitors. On
+arbitrary identity companions, {forward}`TauCeti.slideCompanionEquiv_globular` inserts the canonical
+comparisons {name (full := TauCeti.Companion.idIso)}`Companion.idIso`. On
+$`\operatorname{unitCell}(f)`, the two-companion and two-conjoint slides give the canonical
+comparison
+{name (full := TauCeti.Companion.uniqueUpToIso)}`Companion.uniqueUpToIso` and
+{name (full := TauCeti.Conjoint.uniqueUpToIso)}`Conjoint.uniqueUpToIso`
+between the chosen companions (resp. conjoints), framed by unitors; the mixed slides give the
+adjunction unit and counit up to unitors, as proved in
+{module -checked}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Mate`. They respect
+{name (full := TauCeti.Companion.uniqueUpToIso)}`Companion.uniqueUpToIso`,
+{name (full := TauCeti.Conjoint.uniqueUpToIso)}`Conjoint.uniqueUpToIso`, and frame {name}`cast`.
 Their adjunction/mate interrelations and the framed mate correspondence live in that mate module.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 5.5 and Appendix C.
 -/
 
@@ -62,8 +72,8 @@ variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
 section SlideCompanion
 
-/-- Slide a cell `Cell m n f g` along companions `F` of `f` and `G` of `g` to a globular cell
-`m ⊙ G.loose ⟶ F.loose ⊙ n`. -/
+/-- Slide a cell {lean}`Cell m n f g` along companions {lean}`F` of {lean}`f` and {lean}`G` of
+{lean}`g` to a globular cell {lean}`Globular (m ⊙ G.loose) (F.loose ⊙ n)`. -/
 def slideCompanionEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (G : Companion g) :
     Cell m n f g ≃ Globular (m ⊙ G.loose) (F.loose ⊙ n) :=
@@ -101,9 +111,10 @@ theorem slideCompanionEquiv_symm_apply {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
       (Extension.homEquiv_apply (Extension.ofCompanionRight m G) (F.loose ⊙ n) (𝟙 a) (𝟙 d)
         (Category.id_comp (𝟙 a)) (Category.comp_id g) β))
 
-/-- A globular cell `β : Globular (m ⊙ G.loose) (F.loose ⊙ n)` corresponds under
-`slideCompanionEquiv F G` to `α : Cell m n f g` iff composing `β` below with the left companion
-restriction cell equals `hcomp α G.counit` followed by `rightUnitor n`. -/
+/-- A globular cell {lean}`β : Globular (m ⊙ G.loose) (F.loose ⊙ n)` corresponds under
+{lean}`slideCompanionEquiv F G` to {lean}`α : Cell m n f g` iff composing {lean}`β` below with the
+left companion restriction cell equals {lean}`hcomp α G.counit` followed by {lean}`rightUnitor n`.
+-/
 theorem slideCompanionEquiv_eq_iff {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (G : Companion g)
     (α : Cell m n f g) (β : Globular (m ⊙ G.loose) (F.loose ⊙ n)) :
@@ -137,7 +148,7 @@ theorem slideCompanionEquiv_eq_iff {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
 
 -- Apply the pasting rules before simp expands their binding-cell arguments.
 /-- The companion slide pasted with the left companion restriction cell gives
-`hcomp α G.counit` followed by `rightUnitor n`. -/
+{lean}`hcomp α G.counit` followed by {lean}`rightUnitor n`. -/
 @[simp↓]
 theorem slideCompanionEquiv_vcomp_ofCompanionLeft_cell {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (G : Companion g) (α : Cell m n f g) :
@@ -165,8 +176,8 @@ end SlideCompanion
 
 section SlideRestriction
 
-/-- Slide a cell `Cell m n f g` along a companion `F` of `f` and a conjoint `G'` of `g` to a
-globular cell `m ⟶ (F.loose ⊙ n) ⊙ G'.loose`. -/
+/-- Slide a cell {lean}`Cell m n f g` along a companion {lean}`F` of {lean}`f` and a conjoint
+{lean}`G'` of {lean}`g` to a globular cell {lean}`Globular m ((F.loose ⊙ n) ⊙ G'.loose)`. -/
 def slideRestrictionEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (G' : Conjoint g) :
     Cell m n f g ≃ Globular m ((F.loose ⊙ n) ⊙ G'.loose) :=
@@ -191,7 +202,7 @@ theorem slideRestrictionEquiv_symm_apply {a b c d : D} {f : a ⟶ c} {g : b ⟶ 
     (Category.id_comp f) (Category.id_comp g) β
 
 /-- Recognize a restriction slide by composing the candidate globular cell before the
-two-sided restriction cell: the composite must recover `α`. -/
+two-sided restriction cell: the composite must recover {lean}`α`. -/
 theorem slideRestrictionEquiv_eq_iff {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (G' : Conjoint g)
     (α : Cell m n f g) (β : Globular m ((F.loose ⊙ n) ⊙ G'.loose)) :
@@ -216,8 +227,8 @@ end SlideRestriction
 
 section SlideExtension
 
-/-- Slide a cell `Cell m n f g` along a conjoint `F'` of `f` and a companion `G` of `g` to a
-globular cell `(F'.loose ⊙ m) ⊙ G.loose ⟶ n`. -/
+/-- Slide a cell {lean}`Cell m n f g` along a conjoint {lean}`F'` of {lean}`f` and a companion
+{lean}`G` of {lean}`g` to a globular cell {lean}`Globular ((F'.loose ⊙ m) ⊙ G.loose) n`. -/
 def slideExtensionEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G : Companion g) :
     Cell m n f g ≃ Globular ((F'.loose ⊙ m) ⊙ G.loose) n :=
@@ -241,7 +252,7 @@ theorem slideExtensionEquiv_symm_apply {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (Category.comp_id f) (Category.comp_id g) β
 
 /-- Recognize an extension slide by composing the two-sided extension cell before the
-candidate globular cell: the composite must recover `α`. -/
+candidate globular cell: the composite must recover {lean}`α`. -/
 theorem slideExtensionEquiv_eq_iff {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G : Companion g)
     (α : Cell m n f g) (β : Globular ((F'.loose ⊙ m) ⊙ G.loose) n) :
@@ -262,7 +273,8 @@ theorem Extension.ofConjointCompanion_cell_vcomp_slideExtensionEquiv {a b c d : 
     (slideExtensionEquiv_apply F' G α)).trans
     ((Extension.ofConjointCompanion F' m G).vcomp_desc α _ _)
 
-/-- Tight duality exchanges `slideExtensionEquiv` in `D` with `slideRestrictionEquiv` in `Dᵒᵖ`. -/
+/-- Tight duality exchanges {name}`slideExtensionEquiv` in {lean}`D` with
+{name}`slideRestrictionEquiv` in $`D^{\mathrm{op}}`. -/
 theorem slideExtensionEquiv_eq_unop_slideRestrictionEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G : Companion g) (α : Cell m n f g) :
     slideExtensionEquiv F' G α =
@@ -280,8 +292,8 @@ end SlideExtension
 
 section SlideConjoint
 
-/-- Slide a cell `Cell m n f g` along conjoints `F'` of `f` and `G'` of `g` to a globular cell
-`F'.loose ⊙ m ⟶ n ⊙ G'.loose`. -/
+/-- Slide a cell {lean}`Cell m n f g` along conjoints {lean}`F'` of {lean}`f` and {lean}`G'` of
+{lean}`g` to a globular cell {lean}`Globular (F'.loose ⊙ m) (n ⊙ G'.loose)`. -/
 def slideConjointEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G' : Conjoint g) :
     Cell m n f g ≃ Globular (F'.loose ⊙ m) (n ⊙ G'.loose) :=
@@ -319,8 +331,8 @@ theorem slideConjointEquiv_symm_apply {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
       (Extension.homEquiv_apply (Extension.ofConjointLeft F' m) (n ⊙ G'.loose) (𝟙 c) (𝟙 b)
         (Category.comp_id f) (Category.id_comp (𝟙 b)) β))
 
-/-- Loose duality exchanges `slideConjointEquiv` in `D` with `slideCompanionEquiv` in
-`LooseOp D`. -/
+/-- Loose duality exchanges {name}`slideConjointEquiv` in {lean}`D` with {name}`slideCompanionEquiv`
+in {lean}`LooseOp D`. -/
 theorem slideConjointEquiv_eq_unlop_slideCompanionEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G' : Conjoint g) (α : Cell m n f g) :
     slideConjointEquiv F' G' α =
@@ -336,9 +348,10 @@ theorem slideConjointEquiv_eq_unlop_slideCompanionEquiv {a b c d : D} {f : a ⟶
   rw [slideCompanionEquiv_symm_apply] at h
   exact (congrArg LooseOp.Cell.unlop h).symm
 
-/-- A globular cell `β : Globular (F'.loose ⊙ m) (n ⊙ G'.loose)` corresponds under
-`slideConjointEquiv F' G'` to `α : Cell m n f g` iff composing `β` below with the right conjoint
-restriction cell equals `hcomp F'.counit α` followed by `leftUnitor n`. -/
+/-- A globular cell {lean}`β : Globular (F'.loose ⊙ m) (n ⊙ G'.loose)` corresponds under
+{lean}`slideConjointEquiv F' G'` to {lean}`α : Cell m n f g` iff composing {lean}`β` below with the
+right conjoint restriction cell equals {lean}`hcomp F'.counit α` followed by {lean}`leftUnitor n`.
+-/
 theorem slideConjointEquiv_eq_iff {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G' : Conjoint g)
     (α : Cell m n f g) (β : Globular (F'.loose ⊙ m) (n ⊙ G'.loose)) :
@@ -362,7 +375,7 @@ theorem slideConjointEquiv_eq_iff {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     exact congrArg LooseOp.Cell.unlop he
 
 /-- The conjoint slide pasted with the right conjoint restriction cell gives
-`hcomp F'.counit α` followed by `leftUnitor n`. -/
+{lean}`hcomp F'.counit α` followed by {lean}`leftUnitor n`. -/
 @[simp↓]
 theorem slideConjointEquiv_vcomp_ofConjointRight_cell {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G' : Conjoint g) (α : Cell m n f g) :
@@ -390,8 +403,8 @@ end SlideConjoint
 
 section Naturality
 
-/-- Source naturality: precomposing by `φ` precomposes the companion slide by `φ`
-right-whiskered by `G.loose`. -/
+/-- Source naturality: precomposing by {lean}`φ` precomposes the companion slide by {lean}`φ`
+right-whiskered by {lean}`G.loose`. -/
 @[simp]
 theorem slideCompanionEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m' m : Loose a b} {n : Loose c d} (F : Companion f) (G : Companion g)
@@ -410,8 +423,8 @@ theorem slideCompanionEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
       (hh := Category.id_comp (𝟙 d)),
     PseudoDoubleCategory.id_vcomp]
 
-/-- Target naturality: postcomposing by `ψ` postcomposes the companion slide by `ψ`
-left-whiskered by `F.loose`. -/
+/-- Target naturality: postcomposing by {lean}`ψ` postcomposes the companion slide by {lean}`ψ`
+left-whiskered by {lean}`F.loose`. -/
 @[simp]
 theorem slideCompanionEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n n' : Loose c d} (F : Companion f) (G : Companion g)
@@ -438,7 +451,7 @@ theorem slideCompanionEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶ d
       (hh := Category.id_comp (𝟙 d)),
     PseudoDoubleCategory.vcomp_id]
 
-/-- Source naturality: precomposing by `φ` precomposes the restriction slide by `φ`. -/
+/-- Source naturality: precomposing by {lean}`φ` precomposes the restriction slide by {lean}`φ`. -/
 @[simp]
 theorem slideRestrictionEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m' m : Loose a b} {n : Loose c d} (F : Companion f) (G' : Conjoint g)
@@ -449,8 +462,8 @@ theorem slideRestrictionEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ 
   exact (Restriction.vcomp_lift (Restriction.ofCompanionConjoint F n G') φ α
     (h := 𝟙 a) (k := 𝟙 b) (h'' := 𝟙 a) (k'' := 𝟙 b) (f'' := f) (g'' := g)).symm
 
-/-- Target naturality: postcomposing by `ψ` postcomposes the restriction slide by `ψ`
-left-whiskered by `F.loose` and then right-whiskered by `G'.loose`. -/
+/-- Target naturality: postcomposing by {lean}`ψ` postcomposes the restriction slide by {lean}`ψ`
+left-whiskered by {lean}`F.loose` and then right-whiskered by {lean}`G'.loose`. -/
 @[simp]
 theorem slideRestrictionEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n n' : Loose c d} (F : Companion f) (G' : Conjoint g)
@@ -470,8 +483,8 @@ theorem slideRestrictionEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶
       (f₂₃ := f) (g₂₃ := g)).symm.trans ?_
   rw [slideRestrictionEquiv_vcomp_ofCompanionConjoint_cell]
 
-/-- Source naturality: precomposing by `φ` precomposes the extension slide by `φ`
-left-whiskered by `F'.loose` and then right-whiskered by `G.loose`. -/
+/-- Source naturality: precomposing by {lean}`φ` precomposes the extension slide by {lean}`φ`
+left-whiskered by {lean}`F'.loose` and then right-whiskered by {lean}`G.loose`. -/
 @[simp]
 theorem slideExtensionEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m' m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G : Companion g)
@@ -487,7 +500,7 @@ theorem slideExtensionEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     TightOp.unop_globular_whiskerRight, ← slideExtensionEquiv_eq_unop_slideRestrictionEquiv] at h
   exact h
 
-/-- Target naturality: postcomposing by `ψ` postcomposes the extension slide by `ψ`. -/
+/-- Target naturality: postcomposing by {lean}`ψ` postcomposes the extension slide by {lean}`ψ`. -/
 @[simp]
 theorem slideExtensionEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n n' : Loose c d} (F' : Conjoint f) (G : Companion g)
@@ -501,8 +514,8 @@ theorem slideExtensionEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶ d
   simp only [TightOp.unop_globular_comp, ← slideExtensionEquiv_eq_unop_slideRestrictionEquiv] at h
   exact h
 
-/-- Source naturality: precomposing by `φ` precomposes the conjoint slide by `φ`
-left-whiskered by `F'.loose`. -/
+/-- Source naturality: precomposing by {lean}`φ` precomposes the conjoint slide by {lean}`φ`
+left-whiskered by {lean}`F'.loose`. -/
 @[simp]
 theorem slideConjointEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m' m : Loose a b} {n : Loose c d} (F' : Conjoint f) (G' : Conjoint g)
@@ -517,8 +530,8 @@ theorem slideConjointEquiv_vcomp_left {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     ← slideConjointEquiv_eq_unlop_slideCompanionEquiv] at h
   exact h
 
-/-- Target naturality: postcomposing by `ψ` postcomposes the conjoint slide by `ψ`
-right-whiskered by `G'.loose`. -/
+/-- Target naturality: postcomposing by {lean}`ψ` postcomposes the conjoint slide by {lean}`ψ`
+right-whiskered by {lean}`G'.loose`. -/
 @[simp]
 theorem slideConjointEquiv_vcomp_right {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n n' : Loose c d} (F' : Conjoint f) (G' : Conjoint g)
@@ -539,7 +552,7 @@ end Naturality
 
 section Specializations
 
-/-- For the canonical `Companion.id` choices, the slide is `α` preceded by the right
+/-- For the canonical {name}`Companion.id` choices, the slide is {lean}`α` preceded by the right
 unitor and followed by the inverse left unitor. -/
 theorem slideCompanionEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globular m n) :
     slideCompanionEquiv (Companion.id a) (Companion.id b) α =
@@ -569,8 +582,8 @@ theorem slideCompanionEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globul
     PseudoDoubleCategory.vcomp_id,
     ← PseudoDoubleCategory.rightUnitor_naturality α]
 
-/-- For the canonical `Companion.id` and `Conjoint.id` choices, the slide is `α` followed
-by the inverse left unitor and the inverse right unitor. -/
+/-- For the canonical {name}`Companion.id` and {name}`Conjoint.id` choices, the slide is {lean}`α`
+followed by the inverse left unitor and the inverse right unitor. -/
 theorem slideRestrictionEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globular m n) :
     slideRestrictionEquiv (Companion.id a) (Conjoint.id b) α =
       Globular.comp α
@@ -601,8 +614,8 @@ theorem slideRestrictionEquiv_id_globular {a b : D} {m n : Loose a b} (α : Glob
     PseudoDoubleCategory.rightUnitorInv_vcomp, PseudoDoubleCategory.id_vcomp,
     PseudoDoubleCategory.leftUnitorInv_vcomp, PseudoDoubleCategory.vcomp_id]
 
-/-- For the canonical `Conjoint.id` and `Companion.id` choices, the slide is the right
-unitor followed by the left unitor and then `α`. -/
+/-- For the canonical {name}`Conjoint.id` and {name}`Companion.id` choices, the slide is the right
+unitor followed by the left unitor and then {lean}`α`. -/
 theorem slideExtensionEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globular m n) :
     slideExtensionEquiv (Conjoint.id a) (Companion.id b) α =
       Globular.comp (Globular.comp (rightUnitor (looseId a ⊙ m)) (leftUnitor m)) α := by
@@ -613,7 +626,7 @@ theorem slideExtensionEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globul
     TightOp.unop_rightUnitorInv] at h
   exact h
 
-/-- For the canonical `Conjoint.id` choices, the slide is `α` preceded by the left
+/-- For the canonical {name}`Conjoint.id` choices, the slide is {lean}`α` preceded by the left
 unitor and followed by the inverse right unitor. -/
 theorem slideConjointEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globular m n) :
     slideConjointEquiv (Conjoint.id a) (Conjoint.id b) α =
@@ -625,7 +638,7 @@ theorem slideConjointEquiv_id_globular {a b : D} {m n : Loose a b} (α : Globula
     LooseOp.unlop_rightUnitor] at h
   exact h
 
-/-- Sliding `unitCell f` along independently chosen companions inserts their canonical
+/-- Sliding {lean}`unitCell f` along independently chosen companions inserts their canonical
 comparison between the left unitor and the inverse right unitor. -/
 @[simp]
 theorem slideCompanionEquiv_unitCell {a c : D} {f : a ⟶ c} (F G : Companion f) :
@@ -660,7 +673,7 @@ theorem slideCompanionEquiv_unitCell {a c : D} {f : a ⟶ c} (F G : Companion f)
     ← PseudoDoubleCategory.leftUnitor_naturality G.counit,
     leftUnitor_looseId_eq_rightUnitor_looseId]
 
-/-- Sliding `unitCell f` along independently chosen conjoints inserts their canonical
+/-- Sliding {lean}`unitCell f` along independently chosen conjoints inserts their canonical
 comparison between the right unitor and the inverse left unitor. -/
 @[simp]
 theorem slideConjointEquiv_unitCell {a c : D} {f : a ⟶ c} (F' G' : Conjoint f) :
@@ -679,7 +692,11 @@ theorem slideConjointEquiv_unitCell {a c : D} {f : a ⟶ c} (F' G' : Conjoint f)
     Companion.looseOpEquivConjoint_symm_counit] at h ⊢
   exact h
 
-/-- Changing companions along `uniqueUpToIso` transforms `slideCompanionEquiv` by whiskering. -/
+/-- Changing companions along
+{name (full := TauCeti.Companion.uniqueUpToIso)}`Companion.uniqueUpToIso` and
+{name (full := TauCeti.Conjoint.uniqueUpToIso)}`Conjoint.uniqueUpToIso`
+transforms {name}`slideCompanionEquiv` by whiskering.
+-/
 theorem slideCompanionEquiv_congr {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F₁ F₂ : Companion f) (G₁ G₂ : Companion g)
     (α : Cell m n f g) :
@@ -750,7 +767,11 @@ theorem slideCompanionEquiv_globular {a b : D} {m n : Loose a b}
 
 end
 
-/-- Changing companion and conjoint along `uniqueUpToIso` transforms `slideRestrictionEquiv`. -/
+/-- Changing companion and conjoint along
+{name (full := TauCeti.Companion.uniqueUpToIso)}`Companion.uniqueUpToIso` and
+{name (full := TauCeti.Conjoint.uniqueUpToIso)}`Conjoint.uniqueUpToIso`
+transforms {name}`slideRestrictionEquiv`.
+-/
 theorem slideRestrictionEquiv_congr {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F₁ F₂ : Companion f) (G₁' G₂' : Conjoint g)
     (α : Cell m n f g) :
@@ -776,7 +797,10 @@ theorem slideRestrictionEquiv_congr {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     Companion.uniqueUpToIso_hom_vcomp_counit, Conjoint.uniqueUpToIso_hom_vcomp_counit,
     PseudoDoubleCategory.id_vcomp, Restriction.ofCompanionConjoint_cell_eq F₁ n G₁']
 
-/-- Changing conjoint and companion along `uniqueUpToIso` transforms `slideExtensionEquiv`. -/
+/-- Changing conjoint and companion along
+{name (full := TauCeti.Companion.uniqueUpToIso)}`Companion.uniqueUpToIso` and
+{name (full := TauCeti.Conjoint.uniqueUpToIso)}`Conjoint.uniqueUpToIso`
+transforms {name}`slideExtensionEquiv`. -/
 theorem slideExtensionEquiv_congr {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F₁' F₂' : Conjoint f) (G₁ G₂ : Companion g)
     (α : Cell m n f g) :
@@ -795,7 +819,10 @@ theorem slideExtensionEquiv_congr {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     Conjoint.tightOpEquivCompanion_symm_uniqueUpToIso_hom] at h
   exact h
 
-/-- Changing conjoints along `uniqueUpToIso` transforms `slideConjointEquiv` by whiskering. -/
+/-- Changing conjoints along
+{name (full := TauCeti.Companion.uniqueUpToIso)}`Companion.uniqueUpToIso` and
+{name (full := TauCeti.Conjoint.uniqueUpToIso)}`Conjoint.uniqueUpToIso`
+transforms {name}`slideConjointEquiv` by whiskering. -/
 theorem slideConjointEquiv_congr {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F₁' F₂' : Conjoint f) (G₁' G₂' : Conjoint g)
     (α : Cell m n f g) :
@@ -880,9 +907,10 @@ theorem slideConjointEquiv_cast {a b c d : D} {f f' : a ⟶ c} {g g' : b ⟶ d}
   rw [Restriction.ofConjointRight_cell] at h
   exact h
 
-/-- Any cell between companions `F₁ : Companion f` and `F₂ : Companion g` whose counit pasting
-satisfies `vcomp α F₂.counit = vcomp F₁.counit (unitCell v)` slides under `slideCompanionEquiv`
-to the canonical comparison `((F₁.comp Tb).cast hsq).uniqueUpToIso (Ta.comp F₂)`. -/
+/-- Any cell between companions {lean}`F₁ : Companion f` and {lean}`F₂ : Companion g` whose counit
+pasting satisfies {lean}`vcomp α F₂.counit = vcomp F₁.counit (unitCell v)` slides under
+{name}`slideCompanionEquiv` to the canonical comparison
+{lean}`((F₁.comp Tb).cast hsq).uniqueUpToIso (Ta.comp F₂)`. -/
 theorem slideCompanionEquiv_eq_uniqueUpToIso_of_counit
     {a b c d : D} {f : a ⟶ c} {g : b ⟶ d} {u : a ⟶ b} {v : c ⟶ d}
     (F₁ : Companion f) (F₂ : Companion g) (Ta : Companion u) (Tb : Companion v)
@@ -933,9 +961,10 @@ theorem slideCompanionEquiv_eq_uniqueUpToIso_of_counit
         rw [← PseudoDoubleCategory.vcomp_assoc (hcomp F₁.counit (cellId Tb.loose))
           (leftUnitor Tb.loose) Tb.counit (f₁₂ := f) (g₁₂ := 𝟙 d)]
 
-/-- Any cell between conjoints `F₁ : Conjoint f` and `F₂ : Conjoint g` whose counit pasting
-satisfies `vcomp α F₂.counit = vcomp F₁.counit (unitCell v)` slides under `slideConjointEquiv`
-to the canonical comparison `((F₁.comp Tb).cast hsq).uniqueUpToIso (Ta.comp F₂)`. -/
+/-- Any cell between conjoints {lean}`F₁ : Conjoint f` and {lean}`F₂ : Conjoint g` whose counit
+pasting satisfies {lean}`vcomp α F₂.counit = vcomp F₁.counit (unitCell v)` slides under
+{name}`slideConjointEquiv` to the canonical comparison
+{lean}`((F₁.comp Tb).cast hsq).uniqueUpToIso (Ta.comp F₂)`. -/
 theorem slideConjointEquiv_eq_uniqueUpToIso_of_counit
     {a b c d : D} {f : a ⟶ c} {g : b ⟶ d} {u : a ⟶ b} {v : c ⟶ d}
     (F₁ : Conjoint f) (F₂ : Conjoint g) (Ta : Conjoint u) (Tb : Conjoint v)

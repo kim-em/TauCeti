@@ -8,24 +8,28 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Monoidal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Lax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lax monoidal functors as lax double functors
 
-A lax monoidal functor gives a lax double functor between the associated monoidal double
-categories. Conversely, evaluation at the unique tight object recovers a lax monoidal functor.
-These constructions are inverse, including the unit and tensor comparison morphisms. An internal
-monoid `A : Mon C` likewise gives a lax double functor `A.toLaxDoubleFunctor`, which is normal
-iff the unit morphism `η[A.X]` is an isomorphism.
+A lax monoidal functor gives a lax double functor between the associated monoidal double categories.
+Conversely, evaluation at the unique tight object recovers a lax monoidal functor. These
+constructions are inverse, including the unit and tensor comparison morphisms. An internal monoid
+$`A : \operatorname{Mon}(C)` likewise gives a lax double functor
+{forward}`CategoryTheory.Mon.toLaxDoubleFunctor` of $`A`, which is normal iff the unit morphism
+$`\eta` of the underlying object $`X` of $`A` is an isomorphism.
 
-The tight category of `MonoidalDouble C` has one object and only its identity tight arrow.
-Its cells are defined to be morphisms of `C`, so no additional action on cells with nonidentity
-tight frames is needed.
+The tight category of {forward_lean (ns := TauCeti.LaxDoubleFunctor)}`MonoidalDouble C` has one
+object and only its identity tight arrow. Its cells are defined to be morphisms of $`C`, so no
+additional action on cells with nonidentity tight frames is needed.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §2 and Definition 6.1.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §2 and Definition 6.1.
 -/
 
 public section
@@ -272,8 +276,8 @@ open scoped MonoidalCategory MonObj
 variable {C : Type w₁} [Category.{v₁} C] [MonoidalCategory C]
 
 /-- The lax double functor between monoidal double categories induced by an internal monoid
-`A : Mon C`, via the equivalence between internal monoids in `C` and lax monoidal functors out of
-`Discrete PUnit`. -/
+{lean}`A : Mon C`, via the equivalence between internal monoids in {lean}`C` and lax monoidal
+functors out of {lean}`Discrete PUnit`. -/
 -- Exposed so `mapLoose` computes to `A.X` in the types of
 -- `toLaxDoubleFunctor_mapCell`/`mapUnit`/`mapComp`.
 @[expose] noncomputable def toLaxDoubleFunctor (A : Mon C) :
@@ -310,8 +314,8 @@ theorem toLaxDoubleFunctor_mapComp (A : Mon C)
     EquivLaxMonoidalFunctorPUnit.monToLaxMonoidal]
   exact EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj_μ.{v₁, w₁, w₂} A m n
 
-/-- `A.toLaxDoubleFunctor` is normal if and only if the unit morphism `η[A.X] : 𝟙_ C ⟶ A.X`
-is an isomorphism in `C`. -/
+/-- {lean}`A.toLaxDoubleFunctor` is normal if and only if the unit morphism
+{lean}`η[A.X] : 𝟙_ C ⟶ A.X` is an isomorphism in {lean}`C`. -/
 theorem isNormal_toLaxDoubleFunctor_iff (A : Mon C) :
     (A.toLaxDoubleFunctor.{u₁, u₂, v₁, w₁, w₂}).IsNormal ↔ IsIso (η[A.X]) := by
   constructor
@@ -324,7 +328,7 @@ theorem isNormal_toLaxDoubleFunctor_iff (A : Mon C) :
     rw [MonoidalDouble.isIsoCell_iff, toLaxDoubleFunctor_mapUnit]
     exact h
 
-/-- If `A.X` is not isomorphic to `𝟙_ C`, then `A.toLaxDoubleFunctor` is not normal. -/
+/-- If {lean}`A.X` is not isomorphic to $`𝟙_C`, then {lean}`A.toLaxDoubleFunctor` is not normal. -/
 theorem not_isNormal_toLaxDoubleFunctor (A : Mon C) (h : IsEmpty (A.X ≅ 𝟙_ C)) :
     ¬ (A.toLaxDoubleFunctor.{u₁, u₂, v₁, w₁, w₂}).IsNormal := by
   intro hn

@@ -7,19 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Terminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The terminal universal property in DblCat
 
-`DblCat.terminal` bundles the terminal pseudo double category on `Discrete PUnit` with arbitrary
-loose-arrow and cell universes. `DblCat.terminalHomIso` specializes
-`PseudoDoubleFunctor.terminalHomIso` to hom-categories in `DblCat`, giving the nullary product
+{forward (full := TauCeti.DblCat.terminal)}`DblCat.terminal` bundles the terminal pseudo double
+category on {lean}`CategoryTheory.Discrete PUnit` with arbitrary loose-arrow and cell universes.
+{forward (full := TauCeti.DblCat.terminalHomIso)}`DblCat.terminalHomIso` specializes
+{name (full := TauCeti.PseudoDoubleFunctor.terminalHomIso)}`PseudoDoubleFunctor.terminalHomIso` to
+hom-categories in {forward_lean (ns := TauCeti.DblCat)}`DblCat`, giving the nullary product
 universal property in the strict 2-category of pseudo double categories.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §2 and Proposition 6.17.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §2 and Proposition 6.17.
 -/
 
 public section
@@ -38,7 +43,7 @@ namespace DblCat
 def terminal : DblCat.{u, u, w, x} := of (Discrete PUnit.{u + 1})
 
 /-- The terminal universal property, including tight transformations, as an isomorphism of
-hom-categories in `DblCat`. -/
+hom-categories in {name}`DblCat`. -/
 def terminalHomIso (D : DblCat.{u, u, w, x}) :
     IsoCat (D ⟶ terminal.{u, w, x}) (Discrete PUnit.{u + 1}) :=
   PseudoDoubleFunctor.terminalHomIso D

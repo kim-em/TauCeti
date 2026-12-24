@@ -7,33 +7,43 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Internal.OfInternal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Internal.ToInternal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Round-trip category isomorphism between internal and pseudo double categories
 
-Given `I : InternalPseudoDoubleCategory D₀ D₁`, applying the loose-arrow category construction
-to `TauCeti.PseudoDoubleCategory.ofInternal I` returns `D₁` up to a strict isomorphism of
-categories `TauCeti.InternalPseudoDoubleCategory.looseArrowIsoCat I` over `D₀ × D₀` that preserves
-`unit` and `comp`, with componentwise compatibility for the coherence isomorphisms. Conversely,
-for any
-`PseudoDoubleCategory D`, `TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalLooseEquiv`
-and `TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalCellEquiv` compare
-`ofInternal (toInternal D)` with `D`.
+Given an internal pseudo double category $`I` (a {name}`TauCeti.InternalPseudoDoubleCategory`) on
+$`D_0` and $`D_1`, applying the loose-arrow category construction to
+{name}`TauCeti.PseudoDoubleCategory.ofInternal` $`I` returns $`D_1` up to a strict isomorphism of
+categories {forward}`TauCeti.InternalPseudoDoubleCategory.looseArrowIsoCat` $`I` over
+$`D_0 \times D_0` that preserves
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.unit)}`unit` and
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.comp)}`comp`, with componentwise
+compatibility for the coherence isomorphisms. Conversely, for any
+{name}`TauCeti.PseudoDoubleCategory` $`D`,
+{forward}`TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalLooseEquiv` and
+{forward}`TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalCellEquiv` compare
+$`\operatorname{ofInternal}(\operatorname{toInternal}(D))` with $`D`.
 
 ## Main declarations
 
-* `TauCeti.InternalPseudoDoubleCategory.looseArrowIsoCat` and
-  `TauCeti.InternalPseudoDoubleCategory.composablePairIsoCat`: strict category isomorphisms over
-  `D₀ × D₀` showing that `LooseArrow` of `ofInternal I` recovers `D₁` together with its unit,
-  composition, and componentwise coherence compatibility.
-* `TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalLooseEquiv` and
-  `TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalCellEquiv`: equivalences comparing the
-  loose arrows and cells of `ofInternal (toInternal D)` with those of `D`.
+* {forward}`TauCeti.InternalPseudoDoubleCategory.looseArrowIsoCat` and
+  {forward}`TauCeti.InternalPseudoDoubleCategory.composablePairIsoCat`: strict category isomorphisms
+  over $`D_0 \times D_0` showing that
+  {forward_lean (ns := TauCeti.InternalPseudoDoubleCategory)}`LooseArrow` of
+  $`\operatorname{ofInternal}(I)` recovers $`D_1` together with its unit, composition, and
+  componentwise coherence compatibility.
+* {forward}`TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalLooseEquiv` and
+  {forward}`TauCeti.InternalPseudoDoubleCategory.ofInternalToInternalCellEquiv`: equivalences
+  comparing the loose arrows and cells of $`\operatorname{ofInternal}(\operatorname{toInternal}(D))`
+  with those of $`D`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 2.1.
 -/
 
@@ -60,12 +70,13 @@ private theorem looseArrow_eqToHom_cell_val
     I.cellVal (eqToHom h).cell = eqToHom (congrArg (fun Z => I.looseVal Z.loose) h) := by
   subst h; rfl
 
-/-- Strict isomorphism between the loose-arrow category of `PseudoDoubleCategory.ofInternal I`
-and `D₁`. The theorems `looseArrowIsoCat_functor_comp_srcTgt`,
-`unit_comp_looseArrowIsoCat_functor`, and `composablePairIsoCat_functor_comp` express its
-compatibility with boundaries, units, and composition. The theorems
-`looseArrowIsoCat_functor_map_leftUnitor`, `looseArrowIsoCat_functor_map_rightUnitor`, and
-`looseArrowIsoCat_functor_map_associator` express componentwise coherence compatibility.
+/-- Strict isomorphism between the loose-arrow category of {lean}`PseudoDoubleCategory.ofInternal I`
+and {lean}`D₁`. The theorems {forward}`looseArrowIsoCat_functor_comp_srcTgt`,
+{forward}`unit_comp_looseArrowIsoCat_functor`, and {forward}`composablePairIsoCat_functor_comp`
+express its compatibility with boundaries, units, and composition. The theorems
+{forward}`looseArrowIsoCat_functor_map_leftUnitor`,
+{forward}`looseArrowIsoCat_functor_map_rightUnitor`, and
+{forward}`looseArrowIsoCat_functor_map_associator` express componentwise coherence compatibility.
 The body is exposed so the object projections in the dependent morphism formulas compute. -/
 @[expose]
 def looseArrowIsoCat :
@@ -164,25 +175,29 @@ theorem looseArrowIsoCat_inverse_map_cell_val {m n : D₁} (α : m ⟶ n) :
   dsimp only [looseArrowIsoCat]
   rw [cellVal_cellMk]
 
-/-- The inverse of `looseArrowIsoCat I` commutes strictly with `src`. -/
+/-- The inverse of {lean}`looseArrowIsoCat I` commutes strictly with
+{name (full := TauCeti.PseudoDoubleCategory.src)}`src`. -/
 theorem looseArrowIsoCat_inverse_comp_src :
     @Functor.comp _ _ _ _ _ _ (looseArrowIsoCat I).inverse
       (@PseudoDoubleCategory.src D₀ _ (PseudoDoubleCategory.ofInternal I)) = I.src :=
   Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl
 
-/-- The inverse of `looseArrowIsoCat I` commutes strictly with `tgt`. -/
+/-- The inverse of {lean}`looseArrowIsoCat I` commutes strictly with
+{name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt`. -/
 theorem looseArrowIsoCat_inverse_comp_tgt :
     @Functor.comp _ _ _ _ _ _ (looseArrowIsoCat I).inverse
       (@PseudoDoubleCategory.tgt D₀ _ (PseudoDoubleCategory.ofInternal I)) = I.tgt :=
   Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl
 
-/-- The inverse of `looseArrowIsoCat I` commutes strictly with `srcTgt`. -/
+/-- The inverse of {lean}`looseArrowIsoCat I` commutes strictly with
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt`. -/
 theorem looseArrowIsoCat_inverse_comp_srcTgt :
     @Functor.comp _ _ _ _ _ _ (looseArrowIsoCat I).inverse
       (@PseudoDoubleCategory.srcTgt D₀ _ (PseudoDoubleCategory.ofInternal I)) = I.srcTgt :=
   Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl
 
-/-- The functor of `looseArrowIsoCat I` commutes strictly with `src`. -/
+/-- The functor of {lean}`looseArrowIsoCat I` commutes strictly with
+{name (full := TauCeti.PseudoDoubleCategory.src)}`src`. -/
 theorem looseArrowIsoCat_functor_comp_src :
     @Functor.comp _ _ _ _ _ _ (looseArrowIsoCat I).functor I.src =
       @PseudoDoubleCategory.src D₀ _ (PseudoDoubleCategory.ofInternal I) := by
@@ -190,7 +205,8 @@ theorem looseArrowIsoCat_functor_comp_src :
   rw [IsoCat.symm_functor, ← Functor.assoc, (looseArrowIsoCat I).counit_eq,
     Functor.id_comp, looseArrowIsoCat_inverse_comp_src]
 
-/-- The functor of `looseArrowIsoCat I` commutes strictly with `tgt`. -/
+/-- The functor of {lean}`looseArrowIsoCat I` commutes strictly with
+{name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt`. -/
 theorem looseArrowIsoCat_functor_comp_tgt :
     @Functor.comp _ _ _ _ _ _ (looseArrowIsoCat I).functor I.tgt =
       @PseudoDoubleCategory.tgt D₀ _ (PseudoDoubleCategory.ofInternal I) := by
@@ -198,7 +214,8 @@ theorem looseArrowIsoCat_functor_comp_tgt :
   rw [IsoCat.symm_functor, ← Functor.assoc, (looseArrowIsoCat I).counit_eq,
     Functor.id_comp, looseArrowIsoCat_inverse_comp_tgt]
 
-/-- The functor of `looseArrowIsoCat I` commutes strictly with `srcTgt`. -/
+/-- The functor of {lean}`looseArrowIsoCat I` commutes strictly with
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt`. -/
 theorem looseArrowIsoCat_functor_comp_srcTgt :
     @Functor.comp _ _ _ _ _ _ (looseArrowIsoCat I).functor I.srcTgt =
       @PseudoDoubleCategory.srcTgt D₀ _ (PseudoDoubleCategory.ofInternal I) := by
@@ -206,14 +223,14 @@ theorem looseArrowIsoCat_functor_comp_srcTgt :
   rw [IsoCat.symm_functor, ← Functor.assoc, (looseArrowIsoCat I).counit_eq,
     Functor.id_comp, looseArrowIsoCat_inverse_comp_srcTgt]
 
-/-- The functor of `looseArrowIsoCat I` preserves the loose unit functor. -/
+/-- The functor of {lean}`looseArrowIsoCat I` preserves the loose unit functor. -/
 theorem unit_comp_looseArrowIsoCat_functor :
     @Functor.comp _ _ _ _ _ _
       (@PseudoDoubleCategory.unit D₀ _ (PseudoDoubleCategory.ofInternal I))
       (looseArrowIsoCat I).functor = I.unit :=
   Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl
 
-/-- The inverse of `looseArrowIsoCat I` preserves the loose unit functor. -/
+/-- The inverse of {lean}`looseArrowIsoCat I` preserves the loose unit functor. -/
 theorem unit_comp_looseArrowIsoCat_inverse :
     @Functor.comp _ _ _ _ _ _ I.unit (looseArrowIsoCat I).inverse =
       @PseudoDoubleCategory.unit D₀ _ (PseudoDoubleCategory.ofInternal I) := by
@@ -221,9 +238,10 @@ theorem unit_comp_looseArrowIsoCat_inverse :
   rw [Functor.assoc, (looseArrowIsoCat I).counit_eq, Functor.comp_id,
     unit_comp_looseArrowIsoCat_functor]
 
-/-- Strict isomorphism of categories between `LooseArrow.ComposablePair D₀` (for `ofInternal I`)
-and `InternalPseudoDoubleCategory.ComposablePair I.src I.tgt`.
-The body is exposed so the object projections in the dependent morphism formulas compute. -/
+/-- Strict isomorphism of categories between the category
+{name (full := TauCeti.LooseArrow.ComposablePair)}`LooseArrow.ComposablePair` over $`D_0` (for
+{lean}`ofInternal I`) and {lean}`InternalPseudoDoubleCategory.ComposablePair I.src I.tgt`. The body
+is exposed so the object projections in the dependent morphism formulas compute. -/
 @[expose]
 def composablePairIsoCat :
     @IsoCat
@@ -415,8 +433,8 @@ section ToInternalComparison
 
 variable (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- Loose arrows of `ofInternal (toInternal D)` between `a` and `b` are equivalent to loose arrows
-of `D` between `a` and `b`. -/
+/-- Loose arrows of $`\operatorname{ofInternal}(\operatorname{toInternal}(D))` between {lean}`a` and
+{lean}`b` are equivalent to loose arrows of {lean}`D` between {lean}`a` and {lean}`b`. -/
 def ofInternalToInternalLooseEquiv (a b : D) :
     (PseudoDoubleCategory.ofInternal (PseudoDoubleCategory.toInternal D)).Loose a b ≃
       Loose a b where
@@ -487,8 +505,9 @@ theorem toInternal_cellVal_right {a b c d : D} {m : Loose a b} {n : Loose c d}
   eq_of_heq ((conj_eqToHom_iff_heq' _ _ _ _).1
     ((PseudoDoubleCategory.toInternal D).cellVal_prop α).2)
 
-/-- Cells of `ofInternal (toInternal D)` between the canonical representatives of `m` and `n`
-are equivalent to cells of `D` between `m` and `n`. -/
+/-- Cells of $`\operatorname{ofInternal}(\operatorname{toInternal}(D))` between the canonical
+representatives of {lean}`m` and {lean}`n` are equivalent to cells of {lean}`D` between {lean}`m`
+and {lean}`n`. -/
 def ofInternalToInternalCellEquiv {a b c d : D} (m : Loose a b) (n : Loose c d)
     (f : a ⟶ c) (g : b ⟶ d) :
     (PseudoDoubleCategory.ofInternal (PseudoDoubleCategory.toInternal D)).Cell

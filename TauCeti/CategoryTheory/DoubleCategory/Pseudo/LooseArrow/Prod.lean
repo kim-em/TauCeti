@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Prod
 
+set_option doc.verso true
+
 /-!
 # Loose arrows of a product pseudo double category
 
@@ -18,7 +20,7 @@ with source, target, and loose units. Thus the comparison also identifies the en
 identity-arrow functors in the internal-category description of a pseudo double category.
 
 The construction uses the componentwise product of pseudo double categories, following
-M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
+M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
 20 (2008), §2.
 -/
 

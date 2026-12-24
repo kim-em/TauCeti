@@ -13,6 +13,8 @@ import Mathlib.CategoryTheory.Limits.Types.Colimits
 import all Mathlib.CategoryTheory.Limits.Weighted.HasWeightedLimit
 import all Mathlib.CategoryTheory.NatIso
 
+set_option doc.verso true
+
 /-!
 # Colimits weighted by functors to types
 
@@ -60,7 +62,7 @@ private noncomputable def chosenWeightedColimits : (C ⥤ Type w) ⥤ A :=
 
 This is the transport of the dual weighted limit functor. The object field
 names the chosen colimit so that the colimit's injections can be used directly
-across imports, where `Functor.copyObj` is opaque. -/
+across imports, where {name}`Functor.copyObj` is opaque. -/
 noncomputable abbrev colimitWithWeight : (C ⥤ Type w) ⥤ A where
   obj W := colimit ((π W).op ⋙ P)
   map {W W'} f :=
@@ -152,11 +154,12 @@ private noncomputable def weightedDescCocone (s : Cocone (W ⋙ colimitWithWeigh
 /-- Weighting a presheaf by a pointwise colimit of weights gives the colimit of
 the corresponding weighted colimits.
 
-The proof follows the dual of Mathlib's `Functor.weightedLimFlipObj'.preservesLimit'`
-in `Mathlib.CategoryTheory.Limits.Weighted.PreservesLimit`. Here the weighted
-colimits are described by injections, and the cocone is assumed colimiting
-at each object of the source category. This gives the universal property
-without assuming all colimits of the indexing shape exist in the weight universe. -/
+The proof follows the dual of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Limits.Weighted.PreservesLimit")}`CategoryTheory.Functor.weightedLimFlipObj'.preservesLimit'`
+in {module -checked}`Mathlib.CategoryTheory.Limits.Weighted.PreservesLimit`. Here the weighted
+colimits are described by injections, and the cocone is assumed colimiting at each object of the
+source category. This gives the universal property without assuming all colimits of the indexing
+shape exist in the weight universe. -/
 noncomputable def isColimitMapCoconeColimitWithWeight :
     IsColimit ((colimitWithWeight P).mapCocone t) where
   desc s := colimit.desc ((π t.pt).op ⋙ P) (weightedDescCocone P t ht s)

@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Bo
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Negative
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal
 
+set_option doc.verso true
+
 /-!
 # Negative-to-positive horizontal composition in ordinals
 
@@ -21,10 +23,10 @@ and the full two-variable functor comparison retain the boundary transports.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse cell reversal, finite-order adjoint duality, and Robin Carlier's ordinal sum.
 -/

@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Bicategory.LocallyInduced.Adjunction
 public import TauCeti.CategoryTheory.Bicategory.Adj.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory
 
+set_option doc.verso true
+
 /-!
 # Adjunction transfer through a horizontal representation
 
@@ -25,8 +27,8 @@ generators. Applying the same construction to the transpose transfers vertical a
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.7.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.7.
 -/
 
 public section

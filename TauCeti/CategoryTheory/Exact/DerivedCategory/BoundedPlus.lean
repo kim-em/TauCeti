@@ -9,45 +9,51 @@ public import TauCeti.CategoryTheory.Exact.DerivedCategory.Basic
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Injective
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Truncation
 public import TauCeti.Algebra.Homology.HomotopyCategory.LowDegreeIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded derived category inside the bounded below derived category
 
-Let `E` be an exact structure. Bounded complexes are bounded below, and bounded acyclic complexes
-are acyclic, so the inclusion `Kᵇ(C) ⥤ K⁺(C)` induces an additive functor
-`Dᵇ(E) ⥤ D⁺(E)`. When `E` has enough injectives, this functor is fully faithful. No idempotent
-completeness is needed (Keller, *Derived categories and their uses*, Lemma 11.7).
+Let $`E` be an exact structure. Bounded complexes are bounded below, and bounded acyclic complexes
+are acyclic, so the inclusion $`K^b(C) \longrightarrow K^+(C)` induces an additive functor
+$`D^b(E) \longrightarrow D^+(E)`. When $`E` has enough injectives, this functor is fully faithful.
+No idempotent completeness is needed (Keller, _Derived categories and their uses_, Lemma 11.7).
 
-Let `X` and `Y` be bounded complexes, and let `r : Y ⟶ I` be an injective resolution: a map to a
-bounded below complex of injectives with acyclic mapping cone. Morphisms into `I` are the same in
-`K⁺(C)` and in `D⁺(E)`, since `I` is right orthogonal to the acyclic complexes. The resolution is
-not bounded, but for `n` above `X` and `Y` it can be cut off at the cycles of its mapping cone,
-`TauCeti.ExactStructure.exists_truncation_of_acyclic_mappingCone`: `r = r' ≫ j` with `r' : Y ⟶ T`
-a map of bounded complexes with acyclic cone, and `j : T ⟶ I` an isomorphism in degrees `≤ n` and
-a monomorphism in degree `n + 1`. Then maps and homotopies from `X` into `I` are the same as into
-`T`, `CochainComplex.bijective_comp_quotient_map_of_isIso_of_mono`.
+Let $`X` and $`Y` be bounded complexes, and let $`r : Y \longrightarrow I` be an injective
+resolution: a map to a bounded below complex of injectives with acyclic mapping cone. Morphisms into
+$`I` are the same in $`K^+(C)` and in $`D^+(E)`, since $`I` is right orthogonal to the acyclic
+complexes. The resolution is not bounded, but for $`n` above $`X` and $`Y` it can be cut off at the
+cycles of its mapping cone, {name}`TauCeti.ExactStructure.exists_truncation_of_acyclic_mappingCone`:
+$`r = r' \gg j` with $`r' : Y \longrightarrow T` a map of bounded complexes with acyclic cone, and
+$`j : T \longrightarrow I` an isomorphism in degrees $`\le n` and a monomorphism in degree $`n + 1`.
+Then maps and homotopies from $`X` into $`I` are the same as into $`T`,
+{name}`CochainComplex.bijective_comp_quotient_map_of_isIso_of_mono`.
 
-* **Fullness.** A morphism `α : X ⟶ Y` of `D⁺(E)` composed with `r` is the class of a map
-  `f : X ⟶ I`, which factors through `T` as `g`. The fraction `r'⁻¹ ∘ g` of `Dᵇ(E)` maps to `α`.
-* **Faithfulness.** A fraction `f ∘ s⁻¹` of `Dᵇ(E)`, with `f : X' ⟶ Y`, vanishing in `D⁺(E)` has
-  `r ∘ f = 0` in `K⁺(C)`. With `n` above `X'` and `Y`, also `r' ∘ f = 0`, so `f = 0` in
-  `Dᵇ(E)`.
+* *Fullness.* A morphism $`\alpha : X \longrightarrow Y` of $`D^+(E)` composed with $`r` is the
+  class of a map $`f : X \longrightarrow I`, which factors through $`T` as $`g`. The fraction
+  $`r'^{-1} \circ g` of $`D^b(E)` maps to $`\alpha`.
+* *Faithfulness.* A fraction $`f \circ s^{-1}` of $`D^b(E)`, with $`f : X' \longrightarrow Y`,
+  vanishing in $`D^+(E)` has $`r \circ f = 0` in $`K^+(C)`. With $`n` above $`X'` and $`Y`, also
+  $`r' \circ f = 0`, so $`f = 0` in $`D^b(E)`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.BoundedDerivedCategory.toPlus`: the functor `Dᵇ(E) ⥤ D⁺(E)`, with
-  `TauCeti.ExactStructure.BoundedDerivedCategory.QCompToPlusIso`.
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.toPlus`: the functor
+  $`D^b(E) \longrightarrow D^+(E)`, with
+  {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.QCompToPlusIso`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.EnoughInjectives.fullyFaithfulToPlus`: with enough injectives,
-  `Dᵇ(E) ⥤ D⁺(E)` is fully faithful.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.fullyFaithfulToPlus`: with enough injectives,
+  $`D^b(E) \longrightarrow D^+(E)` is fully faithful.
 
 ## References
 
-* Bernhard Keller, *Derived categories and their uses*, Handbook of Algebra 1 (1996),
+* Bernhard Keller, _Derived categories and their uses_, Handbook of Algebra 1 (1996),
   Lemma 11.7.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Math. **67** (1990),
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Math. *67* (1990),
   379--417, Section 4.1.
 -/
 
@@ -62,8 +68,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   (E : ExactStructure C)
 
-/-- The inclusion `Kᵇ(C) ⥤ K⁺(C)` sends the morphisms inverted in `Dᵇ(E)` to morphisms inverted
-in `D⁺(E)`. -/
+/-- The inclusion $`K^b(C) \longrightarrow K^+(C)` sends the morphisms inverted in $`D^b(E)` to
+morphisms inverted in $`D^+(E)`. -/
 theorem acyclicBounded_trW_le :
     E.acyclicBounded.trW ≤ E.acyclicPlus.trW.inverseImage (HomotopyCategory.Bounded.toPlus C) := by
   intro X Y f hf
@@ -75,19 +81,20 @@ theorem acyclicBounded_trW_le :
 
 namespace BoundedDerivedCategory
 
-/-- The functor `Dᵇ(E) ⥤ D⁺(E)` induced by the inclusion of bounded complexes into bounded below
-complexes. -/
+/-- The functor $`D^b(E) \longrightarrow D^+(E)` induced by the inclusion of bounded complexes into
+bounded below complexes. -/
 noncomputable def toPlus : E.BoundedDerivedCategory ⥤ E.PlusDerivedCategory :=
   Localization.lift (HomotopyCategory.Bounded.toPlus C ⋙ PlusDerivedCategory.Q E)
     (fun _ _ f hf ↦ Localization.inverts (PlusDerivedCategory.Q E) E.acyclicPlus.trW _
       (E.acyclicBounded_trW_le f hf)) (Q E)
 
-/-- The functor `Dᵇ(E) ⥤ D⁺(E)` is induced by the inclusion `Kᵇ(C) ⥤ K⁺(C)`. -/
+/-- The functor $`D^b(E) \longrightarrow D^+(E)` is induced by the inclusion
+$`K^b(C) \longrightarrow K^+(C)`. -/
 noncomputable def QCompToPlusIso :
     Q E ⋙ toPlus E ≅ HomotopyCategory.Bounded.toPlus C ⋙ PlusDerivedCategory.Q E :=
   Localization.fac _ _ _
 
-/-- The functor `Dᵇ(E) ⥤ D⁺(E)` on the image of a morphism of `Kᵇ(C)`. -/
+/-- The functor $`D^b(E) \longrightarrow D^+(E)` on the image of a morphism of $`K^b(C)`. -/
 theorem toPlus_map_Q {X Y : HomotopyCategory.Bounded C} (f : X ⟶ Y) :
     (toPlus E).map ((Q E).map f) = (QCompToPlusIso E).hom.app X ≫
       (PlusDerivedCategory.Q E).map ((HomotopyCategory.Bounded.toPlus C).map f) ≫
@@ -106,12 +113,13 @@ namespace EnoughInjectives
 
 variable {E} (hE : E.EnoughInjectives)
 
-/-- An injective resolution of a bounded complex, as a morphism of `K⁺(C)` into an object right
+/-- An injective resolution of a bounded complex, as a morphism of $`K^+(C)` into an object right
 orthogonal to the acyclic complexes. -/
 private structure BoundedResolution (Y : HomotopyCategory.Bounded C) where
   /-- The bounded below complex of injectives. -/
   I : CochainComplex C ℤ
-  /-- A lower bound of `I`. -/
+  /-- A lower bound of
+  {name (full := TauCeti.ExactStructure.EnoughInjectives.BoundedResolution.I)}`I`. -/
   a : ℤ
   isStrictlyGE : I.IsStrictlyGE a
   /-- The resolution map. -/
@@ -130,12 +138,12 @@ variable {Y : HomotopyCategory.Bounded C}
 
 attribute [instance] BoundedResolution.isStrictlyGE
 
-/-- The resolution as an object of `K⁺(C)`. -/
+/-- The resolution as an object of $`K^+(C)`. -/
 private abbrev resObj (R : BoundedResolution (E := E) Y) : _root_.HomotopyCategory.Plus C :=
   ⟨(_root_.HomotopyCategory.quotient C (.up ℤ)).obj R.I,
     (_root_.HomotopyCategory.plus_quotient_obj_iff R.I).2 ⟨R.a, inferInstance⟩⟩
 
-/-- The resolution as a morphism of `K⁺(C)`. -/
+/-- The resolution as a morphism of $`K^+(C)`. -/
 private abbrev resHom (R : BoundedResolution (E := E) Y) :
     (HomotopyCategory.Bounded.toPlus C).obj Y ⟶ resObj R :=
   ObjectProperty.homMk ((_root_.HomotopyCategory.quotient C (.up ℤ)).map R.r)
@@ -145,7 +153,7 @@ private instance (R : BoundedResolution (E := E) Y) :
   Localization.inverts _ E.acyclicPlus.trW _
     ((E.acyclicPlus_trW_iff _).2 (E.homotopyAcyclic_trW_quotient_map R.r R.acyclic))
 
-/-- Morphisms into the resolution are the same in `K⁺(C)` and in `D⁺(E)`. -/
+/-- Morphisms into the resolution are the same in $`K^+(C)` and in $`D^+(E)`. -/
 private theorem resolution_map_bijective (R : BoundedResolution (E := E) Y)
     (X : _root_.HomotopyCategory.Plus C) :
     Function.Bijective ((PlusDerivedCategory.Q E).map : (X ⟶ resObj R) → _) :=
@@ -154,9 +162,10 @@ private theorem resolution_map_bijective (R : BoundedResolution (E := E) Y)
       ((E.injectivePlus_iff _).2 ((E.plusInjective_iff _).2
         ⟨R.I, ⟨R.a, inferInstance⟩, R.isInjective, ⟨Iso.refl _⟩⟩))) _ X
 
-/-- **The resolution truncated above `n`**: a map `rT : Y ⟶ B` of `Kᵇ(C)` inverted in `Dᵇ(E)` and
-a map `jT : B ⟶ I` of `K⁺(C)` with `rT ≫ jT = r`, through which maps from complexes vanishing above
-`n` into `I` factor uniquely. -/
+/-- *The resolution truncated above {lean}`n`*: a map $`\mathit{rT} : Y \longrightarrow B` of
+$`K^b(C)` inverted in $`D^b(E)` and a map $`\mathit{jT} : B \longrightarrow I` of $`K^+(C)` with
+$`\mathit{rT} \gg \mathit{jT} = r`, through which maps from complexes vanishing above {lean}`n` into
+{name (full := TauCeti.ExactStructure.EnoughInjectives.BoundedResolution.I)}`I` factor uniquely. -/
 private theorem exists_truncation (R : BoundedResolution (E := E) Y) (n : ℤ)
     [CochainComplex.IsStrictlyLE Y.obj.as n] :
     ∃ (B : HomotopyCategory.Bounded C) (rT : Y ⟶ B)
@@ -184,7 +193,8 @@ private theorem exists_truncation (R : BoundedResolution (E := E) Y) (n : ℤ)
   exact ⟨ObjectProperty.homMk g, ObjectProperty.hom_ext _ hg⟩
 
 include hE in
-/-- **Faithfulness on objects of `Kᵇ(C)`**: a morphism of `Dᵇ(E)` vanishing in `D⁺(E)` is zero. -/
+/-- *Faithfulness on objects of $`K^b(C)`*: a morphism of $`D^b(E)` vanishing in $`D^+(E)` is zero.
+-/
 private theorem eq_zero_of_toPlus_map_eq_zero {X Y : HomotopyCategory.Bounded C}
     (β : (Q E).obj X ⟶ (Q E).obj Y) (hβ : (BoundedDerivedCategory.toPlus E).map β = 0) :
     β = 0 := by
@@ -211,8 +221,8 @@ private theorem eq_zero_of_toPlus_map_eq_zero {X Y : HomotopyCategory.Bounded C}
   rw [← cancel_mono ((Q E).map rT), zero_comp, ← Functor.map_comp, h₃, Functor.map_zero]
 
 include hE in
-/-- **Fullness on objects of `Kᵇ(C)`**: every morphism of `D⁺(E)` between bounded complexes comes
-from `Dᵇ(E)`. -/
+/-- *Fullness on objects of $`K^b(C)`*: every morphism of $`D^+(E)` between bounded complexes comes
+from $`D^b(E)`. -/
 private theorem exists_toPlus_map_eq {X Y : HomotopyCategory.Bounded C}
     (α : (BoundedDerivedCategory.toPlus E).obj ((Q E).obj X) ⟶
       (BoundedDerivedCategory.toPlus E).obj ((Q E).obj Y)) :
@@ -250,7 +260,7 @@ private theorem exists_toPlus_map_eq {X Y : HomotopyCategory.Bounded C}
   simp [α', e]
 
 include hE in
-/-- **`Dᵇ(E) ⥤ D⁺(E)` is full** for an exact structure with enough injectives. -/
+/-- *$`D^b(E) \longrightarrow D^+(E)` is full* for an exact structure with enough injectives. -/
 theorem full_toPlus : (BoundedDerivedCategory.toPlus E).Full where
   map_surjective {A B} α := by
     have := Localization.essSurj (Q E) E.acyclicBounded.trW
@@ -262,7 +272,7 @@ theorem full_toPlus : (BoundedDerivedCategory.toPlus E).Full where
     simp [hβ, ← Functor.map_comp_assoc]
 
 include hE in
-/-- **`Dᵇ(E) ⥤ D⁺(E)` is faithful** for an exact structure with enough injectives. -/
+/-- *$`D^b(E) \longrightarrow D^+(E)` is faithful* for an exact structure with enough injectives. -/
 theorem faithful_toPlus : (BoundedDerivedCategory.toPlus E).Faithful where
   map_injective {A B} β₁ β₂ h := by
     have := Localization.essSurj (Q E) E.acyclicBounded.trW
@@ -274,8 +284,9 @@ theorem faithful_toPlus : (BoundedDerivedCategory.toPlus E).Faithful where
     exact this
 
 include hE in
-/-- **`Dᵇ(E) ⥤ D⁺(E)` is fully faithful** for an exact structure with enough injectives, with no
-idempotent completeness (Keller, *Derived categories and their uses*, Lemma 11.7). -/
+/-- *$`D^b(E) \longrightarrow D^+(E)` is fully faithful* for an exact structure with enough
+injectives, with no idempotent completeness (Keller, _Derived categories and their uses_, Lemma
+11.7). -/
 noncomputable def fullyFaithfulToPlus : (BoundedDerivedCategory.toPlus E).FullyFaithful :=
   have := full_toPlus hE
   have := faithful_toPlus hE

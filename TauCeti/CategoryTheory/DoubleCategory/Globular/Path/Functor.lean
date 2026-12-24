@@ -9,24 +9,32 @@ public import TauCeti.CategoryTheory.Bicategory.Path.Map
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Path.Comparison
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.TwoCategory.Represented
 
+set_option doc.verso true
+
 /-!
 # Functoriality of represented globular path 2-categories
 
-The globular path double presentation `TauCeti.Bicategory.Paths.implicitDoubleCategory B`
-has empty vertical generating quiver, so on any nonempty bicategory it admits no full
-two-directional `Representation`. Instead, it carries the canonical one-directional
-`HorizontalRepresentation`, and this module lifts every strict `2`-functor
-`F : StrictPseudofunctor B C` to a `RepresentedImplicitTwoFunctor` between these
-canonical presentations.
+The globular path double presentation {name}`TauCeti.Bicategory.Paths.implicitDoubleCategory` of
+$`B` has empty vertical generating quiver, so on any nonempty bicategory it admits no full
+two-directional {name (full := TauCeti.ImplicitDoubleCategory.Representation)}`Representation`.
+Instead, it carries the canonical one-directional
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`HorizontalRepresentation`,
+and this module lifts every strict $`2`-functor $`F \colon \operatorname{StrictPseudofunctor}(B, C)`
+to a {name (full := TauCeti.RepresentedImplicitTwoFunctor)}`RepresentedImplicitTwoFunctor` between
+these canonical presentations.
 
-The induced functor is natural with respect to `Paths.pathEvaluation`, `Paths.pathInclusion`,
-`Paths.generatorEvaluation`, and `Paths.generatorInclusion`. Strictly invertible strict
-`2`-functors induce `RepresentedImplicitTwoIso`s.
+The induced functor is natural with respect to
+{name (full := TauCeti.Bicategory.Paths.pathEvaluation)}`Paths.pathEvaluation`,
+{name (full := TauCeti.Bicategory.Paths.pathInclusion)}`Paths.pathInclusion`,
+{name (full := TauCeti.Bicategory.Paths.generatorEvaluation)}`Paths.generatorEvaluation`, and
+{name (full := TauCeti.Bicategory.Paths.generatorInclusion)}`Paths.generatorInclusion`. Strictly
+invertible strict $`2`-functors induce
+{name (full := TauCeti.RepresentedImplicitTwoIso)}`RepresentedImplicitTwoIso`s.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Propositions 2.5 and 2.7 and comparisons 2.9–2.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Propositions 2.5 and 2.7 and comparisons 2.9–2.10.
 -/
 
 public section
@@ -79,8 +87,8 @@ private theorem map_repIso_hom_aux (F : StrictPseudofunctor B C) {a b : B}
     eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id, hi₂]
   simp only [eqToHom_trans]
 
-/-- Lift a strict `2`-functor between arbitrary bicategories to a represented implicit
-`2`-functor between the canonical represented globular path presentations. The body is
+/-- Lift a strict $`2`-functor between arbitrary bicategories to a represented implicit
+$`2`-functor between the canonical represented globular path presentations. The body is
 exposed so object, generator, and path maps compute cleanly. -/
 @[expose]
 def representedImplicitTwoFunctor (F : StrictPseudofunctor B C) :
@@ -178,8 +186,9 @@ theorem representedImplicitTwoFunctor_map (F : StrictPseudofunctor B C)
     {a b : (Paths.implicitDoubleCategory B).HorizontalBicategory} (p : a ⟶ b) :
     (F.representedImplicitTwoFunctor.map p).edge = F.toPrefunctor.mapPath p.edge := (rfl)
 
-/-- Evaluating the 2-cell action of `F.representedImplicitTwoFunctor` through `pathCellEquiv`
-recovers the action of `F.mapPaths`. -/
+/-- Evaluating the 2-cell action of {lean}`F.representedImplicitTwoFunctor` through
+{name (full := TauCeti.Bicategory.Paths.pathCellEquiv)}`pathCellEquiv` recovers the action of
+{lean}`F.mapPaths`. -/
 @[simp]
 theorem pathCellEquiv_representedImplicitTwoFunctor_map₂ (F : StrictPseudofunctor B C)
     {a b : (Paths.implicitDoubleCategory B).HorizontalBicategory} {p q : a ⟶ b} (α : p ⟶ q) :
@@ -188,8 +197,8 @@ theorem pathCellEquiv_representedImplicitTwoFunctor_map₂ (F : StrictPseudofunc
         (Paths.pathCellEquiv p.edge q.edge α.cell) :=
   pathCellEquiv_symm_mapPaths F p.edge q.edge _
 
-/-- Lifting the identity strict `2`-functor gives the identity represented implicit
-`2`-functor. -/
+/-- Lifting the identity strict $`2`-functor gives the identity represented implicit
+$`2`-functor. -/
 @[simp]
 theorem id_representedImplicitTwoFunctor :
     (StrictPseudofunctor.id B).representedImplicitTwoFunctor =
@@ -214,7 +223,7 @@ theorem id_representedImplicitTwoFunctor :
         K.map₂ (a := { as := a.obj }) (b := { as := b.obj }) (f := p.edge) (g := q.edge)
           (Paths.pathCellEquiv p.edge q.edge α.cell)) (id_mapPaths (B := B))
 
-/-- Lifting strict `2`-functors preserves composition. -/
+/-- Lifting strict $`2`-functors preserves composition. -/
 @[simp]
 theorem comp_representedImplicitTwoFunctor (F : StrictPseudofunctor B C)
     (G : StrictPseudofunctor C E) :
@@ -258,8 +267,8 @@ theorem comp_representedImplicitTwoFunctor (F : StrictPseudofunctor B C)
             (Paths.pathCellEquiv p.edge q.edge α.cell)) (comp_mapPaths F G)).trans
               (heq_of_eq hr.symm))
 
-/-- Passing to the represented generator `2`-functor intertwines `Paths.generatorEvaluation`
-with the original strict `2`-functor. -/
+/-- Passing to the represented generator $`2`-functor intertwines {name}`Paths.generatorEvaluation`
+with the original strict $`2`-functor. -/
 theorem representedImplicitTwoFunctor_generatorPseudofunctor_comp_generatorEvaluation
     (F : StrictPseudofunctor B C) :
     F.representedImplicitTwoFunctor.generatorPseudofunctor.comp (Paths.generatorEvaluation C) =
@@ -289,8 +298,8 @@ theorem representedImplicitTwoFunctor_generatorPseudofunctor_comp_generatorEvalu
     exact (pathCellEquiv_representedImplicitTwoFunctor_map₂ F α.hom).trans
       (F.mapPaths_map₂_toPath _)
 
-/-- Evaluating globular paths after `F.representedImplicitTwoFunctor` agrees with evaluating first
-and applying `F.mapPaths`. -/
+/-- Evaluating globular paths after {lean}`F.representedImplicitTwoFunctor` agrees with evaluating
+first and applying {lean}`F.mapPaths`. -/
 theorem representedImplicitTwoFunctor_comp_pathEvaluation (F : StrictPseudofunctor B C) :
     F.representedImplicitTwoFunctor.toStrictPseudofunctor.comp (Paths.pathEvaluation C) =
       (Paths.pathEvaluation B).comp F.mapPaths := by
@@ -300,8 +309,8 @@ theorem representedImplicitTwoFunctor_comp_pathEvaluation (F : StrictPseudofunct
   · intro a b p q α
     exact heq_of_eq (pathCellEquiv_representedImplicitTwoFunctor_map₂ F α)
 
-/-- Inserting `Paths B` as horizontal globular cells intertwines `F.mapPaths` with
-`F.representedImplicitTwoFunctor`. -/
+/-- Inserting {lean}`Paths B` as horizontal globular cells intertwines {lean}`F.mapPaths` with
+{lean}`F.representedImplicitTwoFunctor`. -/
 theorem pathInclusion_comp_representedImplicitTwoFunctor (F : StrictPseudofunctor B C) :
     (Paths.pathInclusion B).comp F.representedImplicitTwoFunctor.toStrictPseudofunctor =
       F.mapPaths.comp (Paths.pathInclusion C) :=
@@ -309,8 +318,8 @@ theorem pathInclusion_comp_representedImplicitTwoFunctor (F : StrictPseudofuncto
     (Paths.pathInclusion_comp_pathEvaluation B) (Paths.pathEvaluation_comp_pathInclusion C)
     (representedImplicitTwoFunctor_comp_pathEvaluation F)
 
-/-- Inserting generators as singleton squares intertwines `F` with
-`F.representedImplicitTwoFunctor.generatorPseudofunctor`. -/
+/-- Inserting generators as singleton squares intertwines {lean}`F` with
+{lean}`F.representedImplicitTwoFunctor.generatorPseudofunctor`. -/
 theorem generatorInclusion_comp_representedImplicitTwoFunctor_generatorPseudofunctor
     (F : StrictPseudofunctor B C) :
     (Paths.generatorInclusion B).comp F.representedImplicitTwoFunctor.generatorPseudofunctor =
@@ -320,7 +329,7 @@ theorem generatorInclusion_comp_representedImplicitTwoFunctor_generatorPseudofun
     (Paths.generatorEvaluation_comp_generatorInclusion C)
     (representedImplicitTwoFunctor_generatorPseudofunctor_comp_generatorEvaluation F)
 
-/-- Strict two-sided inverse strict `2`-functors induce a represented implicit `2`-isomorphism
+/-- Strict two-sided inverse strict $`2`-functors induce a represented implicit $`2`-isomorphism
 between the canonical globular path presentations. -/
 def representedImplicitTwoIso (F : StrictPseudofunctor B C) (G : StrictPseudofunctor C B)
     (hFG : F.comp G = StrictPseudofunctor.id B)

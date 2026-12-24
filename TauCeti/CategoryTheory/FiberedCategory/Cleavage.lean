@@ -7,48 +7,60 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import TauCeti.CategoryTheory.FiberedCategory.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cleavages and pullback functors between fibres
 
-Let `p : 𝒳 ⥤ 𝒮` be a functor. A *cleavage* of `p` is a choice, for every `f : R ⟶ S` in `𝒮` and
-every object `a` of the fibre `Fiber p S`, of a cartesian morphism over `f` with codomain `a`
-(Vistoli, Definition 3.9). A cleavage induces pullback functors `Fiber p S ⥤ Fiber p R`. When `p`
-is fibred, these come with identity and composition isomorphisms satisfying the unit and
-associativity laws of a pseudofunctor, and they do not depend on the cleavage up to isomorphisms
-compatible with all of this structure.
+Let $`p \colon \mathcal{X} \to \mathcal{S}` be a functor. A _cleavage_ of $`p` is a choice, for
+every $`f : R \longrightarrow S` in $`\mathcal{S}` and every object $`a` of the fibre
+$`\operatorname{Fiber}(p, S)`, of a cartesian morphism over $`f` with codomain $`a` (Vistoli,
+Definition 3.9). A cleavage induces pullback functors
+$`\operatorname{Fiber}(p, S) \to \operatorname{Fiber}(p, R)`. When $`p` is fibred, these come with
+identity and composition isomorphisms satisfying the unit and associativity laws of a
+pseudofunctor, and they do not depend on the cleavage up to isomorphisms compatible with all of
+this structure.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.Cleavage`: a choice of cartesian lifts for `p`.
-* `CategoryTheory.Functor.IsPreFibered.cleavage`: the cleavage given by choice when `p` is
-  prefibred.
-* `CategoryTheory.Functor.Cleavage.homEquiv`: morphisms in the fibre over `R` into the chosen
-  pullback along `f : R ⟶ S` correspond to morphisms lying over `f`; this is the factorization
-  of a morphism over `f` as a vertical morphism followed by the chosen cartesian morphism.
-* `CategoryTheory.Functor.Cleavage.pullback`: the pullback functor `Fiber p S ⥤ Fiber p R`.
-* `CategoryTheory.Functor.Cleavage.pullbackId`: pullback along `𝟙 S` is isomorphic to the identity.
-* `CategoryTheory.Functor.Cleavage.pullbackComp'`: pullback along a composite is the composite of
-  the pullbacks, when `p` is fibred.
-* `CategoryTheory.Functor.Cleavage.pullbackComp'_hom_app_pullbackId_hom_app`,
-  `CategoryTheory.Functor.Cleavage.pullbackComp'_hom_app_map_pullbackId_hom_app` and
-  `CategoryTheory.Functor.Cleavage.pullbackComp'_hom_app_map_pullbackComp'_hom_app`: the left
-  unit, right unit and associativity laws.
-* `CategoryTheory.Functor.Cleavage.pullbackIso`: the pullback functors of two cleavages are
-  isomorphic, compatibly with the identity and composition isomorphisms
-  (`pullbackIso_hom_app_pullbackId_hom_app`, `pullbackIso_hom_app_pullbackComp'_hom_app`), and
+* {forward}`CategoryTheory.Functor.Cleavage`: a choice of cartesian lifts for $`p`.
+* {forward}`CategoryTheory.Functor.IsPreFibered.cleavage`: the cleavage given by choice when $`p`
+  is prefibred.
+* {forward}`CategoryTheory.Functor.Cleavage.homEquiv`: morphisms in the fibre over $`R` into the
+  chosen pullback along $`f : R \longrightarrow S` correspond to morphisms lying over $`f`; this is
+  the factorization of a morphism over $`f` as a vertical morphism followed by the chosen
+  cartesian morphism.
+* {forward}`CategoryTheory.Functor.Cleavage.pullback`: the pullback functor
+  $`\operatorname{Fiber}(p, S) \to \operatorname{Fiber}(p, R)`.
+* {forward}`CategoryTheory.Functor.Cleavage.pullbackId`: pullback along $`\mathrm{id}_S` is
+  isomorphic to the identity.
+* {forward}`CategoryTheory.Functor.Cleavage.pullbackComp'`: pullback along a composite is the
+  composite of the pullbacks, when $`p` is fibred.
+* {forward}`CategoryTheory.Functor.Cleavage.pullbackComp'_hom_app_pullbackId_hom_app`,
+  {forward}`CategoryTheory.Functor.Cleavage.pullbackComp'_hom_app_map_pullbackId_hom_app` and
+  {forward}`CategoryTheory.Functor.Cleavage.pullbackComp'_hom_app_map_pullbackComp'_hom_app`: the
+  left unit, right unit and associativity laws.
+* {forward}`CategoryTheory.Functor.Cleavage.pullbackIso`: the pullback functors of two cleavages
+  are isomorphic, compatibly with the identity and composition isomorphisms
+  ({forward}`CategoryTheory.Functor.Cleavage.pullbackIso_hom_app_pullbackId_hom_app`,
+  {forward}`CategoryTheory.Functor.Cleavage.pullbackIso_hom_app_pullbackComp'_hom_app`), and
   these comparison isomorphisms are reflexive and transitive.
 
-Mathlib's `HasFibers.fiber_factorization` gives the existence of the vertical-cartesian
-factorization; `Cleavage.homEquiv` makes the factorization through the chosen cartesian lift
-explicit and unique. Natural
-transformations over the identity of `𝒮` are Mathlib's `BasedNatTrans`.
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.FiberedCategory.HasFibers")}`HasFibers.fiber_factorization`
+gives the existence of the vertical-cartesian factorization;
+{forward}`CategoryTheory.Functor.Cleavage.homEquiv` makes the factorization through the chosen
+cartesian lift explicit and unique. Natural transformations over the identity of $`\mathcal{S}`
+are Mathlib's
+{name (scope := "Mathlib.CategoryTheory.FiberedCategory.BasedCategory")}`CategoryTheory.BasedNatTrans`.
 
 ## References
 
 * [Stacks Project, Section 02XJ](https://stacks.math.columbia.edu/tag/02XJ)
-* [A. Vistoli, *Notes on Grothendieck topologies, fibered categories and descent
-  theory*][vistoli2004]
+* {cite "vistoli2004"}[A. Vistoli, _Notes on Grothendieck topologies, fibered categories and
+  descent theory_]
 -/
 
 public section
@@ -65,20 +77,20 @@ variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.
 open Fiber
 
 variable (p) in
-/-- A *cleavage* of `p : 𝒳 ⥤ 𝒮`: for every `f : R ⟶ S` and every `a` in the fibre over `S`, a
-chosen object of the fibre over `R` together with a cartesian morphism over `f` from it to `a`
-(Vistoli, Definition 3.9). -/
+/-- A _cleavage_ of {lean}`p : 𝒳 ⥤ 𝒮`: for every $`f : R \longrightarrow S` and every $`a` in the
+fibre over $`S`, a chosen object of the fibre over $`R` together with a cartesian morphism over $`f`
+from it to $`a` (Vistoli, Definition 3.9). -/
 structure Cleavage where
-  /-- The domain of the chosen cartesian lift of `f` with codomain `a`. -/
+  /-- The domain of the chosen cartesian lift of {lean}`f` with codomain {lean}`a`. -/
   obj {R S : 𝒮} (f : R ⟶ S) (a : Fiber p S) : Fiber p R
-  /-- The chosen cartesian lift of `f` with codomain `a`. -/
+  /-- The chosen cartesian lift of {lean}`f` with codomain {lean}`a`. -/
   hom {R S : 𝒮} (f : R ⟶ S) (a : Fiber p S) : fiberInclusion.obj (obj f a) ⟶ fiberInclusion.obj a
   isCartesian {R S : 𝒮} (f : R ⟶ S) (a : Fiber p S) : IsCartesian p f (hom f a)
 
 variable (p) in
-/-- The cleavage of a prefibred functor given by `IsPreFibered.pullbackObj` and
-`IsPreFibered.pullbackMap`. Its body is exposed so that `IsPreFibered.cleavage_hom` can be
-stated. -/
+/-- The cleavage of a prefibred functor given by {name}`IsPreFibered.pullbackObj` and
+{name}`IsPreFibered.pullbackMap`. Its body is exposed so that {forward}`IsPreFibered.cleavage_hom`
+can be stated. -/
 @[expose]
 noncomputable def IsPreFibered.cleavage [p.IsPreFibered] : p.Cleavage where
   obj f a := Fiber.mk (IsPreFibered.pullbackObj_proj a.property f)
@@ -108,8 +120,8 @@ section lift
 
 variable {R S : 𝒮} (f : R ⟶ S) {a : Fiber p R} {b : Fiber p S}
 
-/-- The morphism in the fibre over `R` into the chosen pullback of `b` along `f` induced by a
-morphism lying over `f`. -/
+/-- The morphism in the fibre over {lean}`R` into the chosen pullback of {lean}`b` along {lean}`f`
+induced by a morphism lying over {lean}`f`. -/
 noncomputable def lift (φ : fiberInclusion.obj a ⟶ fiberInclusion.obj b) [IsHomLift p f φ] :
     a ⟶ L.obj f b :=
   homOfLift (IsCartesian.map p f (L.hom f b) φ)
@@ -130,9 +142,9 @@ lemma lift_uniq (φ : fiberInclusion.obj a ⟶ fiberInclusion.obj b) [IsHomLift 
     (ψ : a ⟶ L.obj f b) (h : fiberInclusion.map ψ ≫ L.hom f b = φ) : ψ = L.lift f φ :=
   L.hom_ext (by rw [h, lift_fac])
 
-/-- Morphisms in the fibre over `R` into the chosen pullback of `b` along `f` correspond to
-morphisms lying over `f`. In other words, every morphism over `f` factors uniquely as a vertical
-morphism followed by the chosen cartesian morphism. -/
+/-- Morphisms in the fibre over {lean}`R` into the chosen pullback of {lean}`b` along {lean}`f`
+correspond to morphisms lying over {lean}`f`. In other words, every morphism over {lean}`f` factors
+uniquely as a vertical morphism followed by the chosen cartesian morphism. -/
 noncomputable def homEquiv :
     (a ⟶ L.obj f b) ≃ { φ : fiberInclusion.obj a ⟶ fiberInclusion.obj b // IsHomLift p f φ } where
   toFun ψ := ⟨fiberInclusion.map ψ ≫ L.hom f b, inferInstance⟩
@@ -157,7 +169,8 @@ lemma homEquiv_symm_apply
 
 end lift
 
-/-- The pullback functor `Fiber p S ⥤ Fiber p R` along `f : R ⟶ S` determined by a cleavage. -/
+/-- The pullback functor {lean}`Fiber p S ⥤ Fiber p R` along $`f : R \longrightarrow S` determined
+by a cleavage. -/
 @[expose, implicit_reducible]
 noncomputable def pullback {R S : 𝒮} (f : R ⟶ S) : Fiber p S ⥤ Fiber p R where
   obj := L.obj f
@@ -205,8 +218,8 @@ lemma isCartesian_hom_comp_hom (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h : f
   subst h
   infer_instance
 
-/-- Pullback along a composite `f ≫ g = fg` is isomorphic to pullback along `g` followed by
-pullback along `f`. -/
+/-- Pullback along a composite $`f \gg g = fg` is isomorphic to pullback along {lean}`g` followed by
+pullback along {lean}`f`. -/
 noncomputable def pullbackComp' (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h : f ≫ g = fg) :
     L.pullback fg ≅ L.pullback g ⋙ L.pullback f :=
   NatIso.ofComponents
@@ -218,7 +231,8 @@ noncomputable def pullbackComp' (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h : 
       apply hom_ext_of_isCartesian fg (L.hom f (L.obj g b) ≫ L.hom g b)
       simp [isoOfIsCartesian_hom_fac_comp_assoc])
 
-/-- Pullback along `f ≫ g` is isomorphic to pullback along `g` followed by pullback along `f`. -/
+/-- Pullback along $`f \gg g` is isomorphic to pullback along {lean}`g` followed by pullback along
+{lean}`f`. -/
 noncomputable abbrev pullbackComp (f : R ⟶ S) (g : S ⟶ T) :
     L.pullback (f ≫ g) ≅ L.pullback g ⋙ L.pullback f :=
   L.pullbackComp' f g _ rfl
@@ -245,8 +259,8 @@ section coherence
 
 variable [p.IsFibered] {R S T U : 𝒮}
 
-/-- The left unit law: the composition isomorphism for `𝟙 R ≫ f = f` followed by the identity
-isomorphism of `𝟙 R` is the identity. -/
+/-- The left unit law: the composition isomorphism for $`𝟙 R \gg f = f` followed by the identity
+isomorphism of {lean}`𝟙 R` is the identity. -/
 @[reassoc (attr := simp)]
 lemma pullbackComp'_hom_app_pullbackId_hom_app (f : R ⟶ S) (h : 𝟙 R ≫ f = f) (a : Fiber p S) :
     (L.pullbackComp' (𝟙 R) f f h).hom.app a ≫ (L.pullbackId R).hom.app (L.obj f a) =
@@ -254,8 +268,8 @@ lemma pullbackComp'_hom_app_pullbackId_hom_app (f : R ⟶ S) (h : 𝟙 R ≫ f =
   apply L.hom_ext
   simp
 
-/-- The right unit law: the composition isomorphism for `f ≫ 𝟙 S = f` followed by the pullback
-along `f` of the identity isomorphism of `𝟙 S` is the identity. -/
+/-- The right unit law: the composition isomorphism for $`f \gg 𝟙 S = f` followed by the pullback
+along {lean}`f` of the identity isomorphism of {lean}`𝟙 S` is the identity. -/
 @[reassoc (attr := simp)]
 lemma pullbackComp'_hom_app_map_pullbackId_hom_app (f : R ⟶ S) (h : f ≫ 𝟙 S = f)
     (a : Fiber p S) :

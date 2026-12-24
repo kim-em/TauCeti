@@ -11,30 +11,43 @@ public import TauCeti.CategoryTheory.FiberedCategory.Opposite
 public import TauCeti.CategoryTheory.Bicategory.Span.Adjunction
 public import Mathlib.CategoryTheory.Limits.EpiMono
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Span equipment properties: companions, restrictions, extensions, and checks
 
-Building on `TauCeti.SpanDbl` in `TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Basic`, this
-file develops companions, conjoints, cartesian restrictions, cocartesian extensions, and the
-characterizations of an equipment of spans:
-* `TauCeti.SpanDbl.companion` and `TauCeti.SpanDbl.conjoint`: companion and conjoint spans with
-  their binding cells and companion–conjoint adjunction (`companionAdjunction`);
-* `TauCeti.SpanDbl.restrict` and `TauCeti.SpanDbl.extend`: restriction via pullback
-  (`f_! ⊙ S ⊙ g^*`) and extension via leg postcomposition, yielding strongly cartesian and
-  cocartesian lifts and `IsFibered (srcTgt (SpanDbl C))` / `IsFibered (srcTgt (SpanDbl C)).op`;
-* `TauCeti.SpanDbl.nonempty_adjunction_iff`, `TauCeti.SpanDbl.mateEquiv_commSqCompIso`, and
-  `TauCeti.SpanDbl.isIso_commSqComparison_iff_isPullback`: classification of loose adjunctions and
-  the Beck–Chevalley characterization of pullback squares;
-* `hasCompanions`, `hasConjoints`, `isEquipment`, and inclusion/cover checks
-  (`isIso_companionAdjunction_unit_iff_mono`, `isIso_companionAdjunction_counit_iff_isIso`,
-  `isInclusion_iff_mono`, `isCover_iff_isIso`, `isStronglyCartesian_unitCell_iff_mono`,
-  `isStronglyCocartesian_unitCell_iff_isIso`).
+Building on {name}`TauCeti.SpanDbl` in
+{module}`TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Basic`, this file develops companions,
+conjoints, cartesian restrictions, cocartesian extensions, and the characterizations of an equipment
+of spans:
+* {forward}`TauCeti.SpanDbl.companion` and {forward}`TauCeti.SpanDbl.conjoint`: companion and
+  conjoint spans with their binding cells and companion–conjoint adjunction
+  ({forward (full := TauCeti.SpanDbl.companionAdjunction)}`companionAdjunction`);
+* {forward}`TauCeti.SpanDbl.restrict` and {forward}`TauCeti.SpanDbl.extend`: restriction via
+  pullback ($`f_! \odot S \odot g^*`) and extension via leg postcomposition, yielding strongly
+  cartesian and cocartesian lifts and
+  $`\operatorname{IsFibered}(\operatorname{srcTgt}(\operatorname{SpanDbl}(C)))` /
+  $`\operatorname{IsFibered}(\operatorname{srcTgt}(\operatorname{SpanDbl}(C))^{\mathrm{op}})`;
+* {forward}`TauCeti.SpanDbl.nonempty_adjunction_iff`,
+  {forward}`TauCeti.SpanDbl.mateEquiv_commSqCompIso`, and
+  {forward}`TauCeti.SpanDbl.isIso_commSqComparison_iff_isPullback`: classification of loose
+  adjunctions and the Beck–Chevalley characterization of pullback squares;
+* {forward (full := TauCeti.SpanDbl.hasCompanions)}`hasCompanions`,
+  {forward (full := TauCeti.SpanDbl.hasConjoints)}`hasConjoints`,
+  {forward (full := TauCeti.SpanDbl.isEquipment)}`isEquipment`, and inclusion/cover checks
+  ({forward (full := TauCeti.SpanDbl.isIso_companionAdjunction_unit_iff_mono)}`isIso_companionAdjunction_unit_iff_mono`,
+  {forward (full := TauCeti.SpanDbl.isIso_companionAdjunction_counit_iff_isIso)}`isIso_companionAdjunction_counit_iff_isIso`,
+  {forward (full := TauCeti.SpanDbl.isInclusion_iff_mono)}`isInclusion_iff_mono`,
+  {forward (full := TauCeti.SpanDbl.isCover_iff_isIso)}`isCover_iff_isIso`,
+  {forward (full := TauCeti.SpanDbl.isStronglyCartesian_unitCell_iff_mono)}`isStronglyCartesian_unitCell_iff_mono`,
+  {forward (full := TauCeti.SpanDbl.isStronglyCocartesian_unitCell_iff_isIso)}`isStronglyCocartesian_unitCell_iff_isIso`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
   Examples 2.4, 4.15, 5.6(ii), 6.4, 6.20 (Example 2.3 in the published version).
 -/
 
@@ -57,12 +70,12 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 section CompanionConjoint
 
 -- The apex must reduce in the types of the leg and binding-cell computation lemmas.
-/-- The companion span `a ← a → b` of a tight arrow `f : a ⟶ b`. -/
+/-- The companion span $`a \leftarrow a \to b` of a tight arrow $`f : a \longrightarrow b`. -/
 @[expose, implicit_reducible]
 def companion {a b : SpanDbl C} (f : a ⟶ b) : Loose a b :=
   Span.ofHom f.hom
 
-/-- The conjoint span `b ← a → a` of a tight arrow `f : a ⟶ b`. -/
+/-- The conjoint span $`b \leftarrow a \to a` of a tight arrow $`f : a \longrightarrow b`. -/
 @[expose, implicit_reducible]
 def conjoint {a b : SpanDbl C} (f : a ⟶ b) : Loose b a :=
   Span.ofHomRev f.hom
@@ -85,19 +98,23 @@ theorem conjoint_l {a b : SpanDbl C} (f : a ⟶ b) : (conjoint f).l = f.hom := (
 @[simp]
 theorem conjoint_r {a b : SpanDbl C} (f : a ⟶ b) : (conjoint f).r = 𝟙 a.of := (rfl)
 
-/-- The companion unit cell `looseId a ⟶ companion f` with frames `(𝟙 a, f)`. -/
+/-- The companion unit cell $`\operatorname{looseId}(a) \longrightarrow \operatorname{companion}(f)`
+with frames {lean}`(𝟙 a, f)`. -/
 def companionUnit {a b : SpanDbl C} (f : a ⟶ b) : Cell (looseId a) (companion f) (𝟙 a) f :=
   FramedHom.ofHomUnit f.hom
 
-/-- The companion counit cell `companion f ⟶ looseId b` with frames `(f, 𝟙 b)`. -/
+/-- The companion counit cell from {lean}`companion f` to {lean}`looseId b` with frames
+{lean}`(f, 𝟙 b)`. -/
 def companionCounit {a b : SpanDbl C} (f : a ⟶ b) : Cell (companion f) (looseId b) f (𝟙 b) :=
   FramedHom.ofHomCounit f.hom
 
-/-- The conjoint unit cell `looseId a ⟶ conjoint f` with frames `(f, 𝟙 a)`. -/
+/-- The conjoint unit cell $`\operatorname{looseId}(a) \longrightarrow \operatorname{conjoint}(f)`
+with frames {lean}`(f, 𝟙 a)`. -/
 def conjointUnit {a b : SpanDbl C} (f : a ⟶ b) : Cell (looseId a) (conjoint f) f (𝟙 a) :=
   FramedHom.ofHomRevUnit f.hom
 
-/-- The conjoint counit cell `conjoint f ⟶ looseId b` with frames `(𝟙 b, f)`. -/
+/-- The conjoint counit cell from {lean}`conjoint f` to {lean}`looseId b` with frames
+{lean}`(𝟙 b, f)`. -/
 def conjointCounit {a b : SpanDbl C} (f : a ⟶ b) : Cell (conjoint f) (looseId b) (𝟙 b) f :=
   FramedHom.ofHomRevCounit f.hom
 
@@ -147,8 +164,8 @@ end CompanionConjoint
 
 section Restriction
 
-/-- Restriction of a span `S : Loose c d` along tight arrows `f : a ⟶ c` and `g : b ⟶ d`, given
-by `(companion f ⊙ S) ⊙ conjoint g`. -/
+/-- Restriction of a span {lean}`S : Loose c d` along tight arrows $`f : a \longrightarrow c` and
+$`g : b \longrightarrow d`, given by {lean}`(companion f ⊙ S) ⊙ conjoint g`. -/
 @[expose]
 noncomputable def restrict {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     Loose a b :=
@@ -169,7 +186,7 @@ theorem restrict_r {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b �
   dsimp only [restrict, looseComp]
   simp [conjoint]
 
-/-- The canonical cartesian cell from `restrict f S g` to `S` over frames `(f, g)`. -/
+/-- The canonical cartesian cell from {lean}`restrict f S g` to {lean}`S` over frames $`(f, g)`. -/
 noncomputable def restrictCell {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     Cell (restrict f S g) S f g where
   hom :=
@@ -195,8 +212,8 @@ theorem restrictCell_hom {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose c d) (g 
       SpanBicat.πₗ (X := ⟨a.of⟩) (Y := ⟨d.of⟩) (Z := ⟨b.of⟩) (companion f ⊙ S) (conjoint g) ≫
         SpanBicat.πᵣ (X := ⟨a.of⟩) (Y := ⟨c.of⟩) (Z := ⟨d.of⟩) (companion f) S := (rfl)
 
-/-- Universal property of the apex of `restrict f S g` as the limit of the cospan diagram
-`a.of --f.hom--> c.of <--S.l-- S.apex --S.r--> d.of <--g.hom-- b.of`. -/
+/-- Universal property of the apex of {lean}`restrict f S g` as the limit of the cospan diagram
+{lean}`a.of --f.hom--> c.of <--S.l-- S.apex --S.r--> d.of <--g.hom-- b.of`. -/
 noncomputable def restrictApexEquiv {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d)
     (w : C) :
     (w ⟶ (restrict f S g).apex) ≃
@@ -259,7 +276,7 @@ theorem restrictApexEquiv_symm_r {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose 
     (restrictApexEquiv f S g w).symm t ≫ (restrict f S g).r = t.val.2.2 :=
   congrArg (fun x => x.val.2.2) ((restrictApexEquiv f S g w).apply_symm_apply t)
 
-/-- Cartesian factorization bijection for `restrictCell f S g`. -/
+/-- Cartesian factorization bijection for {lean}`restrictCell f S g`. -/
 noncomputable def restrictEquiv {a b c d a' b' : SpanDbl C} (f : a ⟶ c) (S : Loose c d)
     (g : b ⟶ d) (T : Loose a' b') {h : a' ⟶ a} {k : b' ⟶ b} {f' : a' ⟶ c} {g' : b' ⟶ d}
     (hf : h ≫ f = f') (hg : k ≫ g = g') :
@@ -308,7 +325,7 @@ theorem restrictEquiv_symm_apply_hom_cell {a b c d a' b' : SpanDbl C} (f : a ⟶
       FramedHom.hom θ :=
   restrictApexEquiv_symm_cell f S g _
 
-/-- The morphism in `LooseArrow (SpanDbl C)` corresponding to `restrictCell f S g`. -/
+/-- The morphism in {lean}`LooseArrow (SpanDbl C)` corresponding to {lean}`restrictCell f S g`. -/
 noncomputable def restrictHom {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     (⟨a, b, restrict f S g⟩ : LooseArrow (SpanDbl C)) ⟶ ⟨c, d, S⟩ :=
   ⟨f, g, restrictCell f S g⟩
@@ -365,7 +382,7 @@ instance isStronglyCartesian_restrictHom {a b c d : SpanDbl C} (f : a ⟶ c) (S 
         exact h
       exact (Equiv.eq_symm_apply (restrictEquiv f S g mX rfl rfl)).mpr hfac
 
-/-- The source–target functor of `SpanDbl C` is a fibration. -/
+/-- The source–target functor of {lean}`SpanDbl C` is a fibration. -/
 noncomputable instance isFibered_srcTgt : (PseudoDoubleCategory.srcTgt (SpanDbl C)).IsFibered :=
   Functor.IsFibered.of_exists_isStronglyCartesian fun X ⟨a, b⟩ ⟨f, g⟩ =>
     ⟨⟨a, b, restrict f X.loose g⟩, restrictHom f X.loose g,
@@ -376,8 +393,8 @@ end Restriction
 section Extension
 
 -- The unchanged apex must reduce in extend_l, extend_r, and extendCell_hom.
-/-- Extension of a span `S : Loose a b` along tight arrows `f : a ⟶ c` and `g : b ⟶ d`, given
-by postcomposing the legs of `S`. -/
+/-- Extension of a span {lean}`S : Loose a b` along tight arrows $`f : a \longrightarrow c` and
+$`g : b \longrightarrow d`, given by postcomposing the legs of {lean}`S`. -/
 @[expose]
 def extend {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) : Loose c d :=
   S.postcomp f.hom g.hom
@@ -394,7 +411,7 @@ theorem extend_l {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ 
 theorem extend_r {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     (extend f S g).r = S.r ≫ g.hom := (rfl)
 
-/-- The canonical opcartesian cell from `S` to `extend f S g` over frames `(f, g)`. -/
+/-- The canonical opcartesian cell from {lean}`S` to {lean}`extend f S g` over frames $`(f, g)`. -/
 def extendCell {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     Cell S (extend f S g) f g :=
   FramedHom.postcompCell S f.hom g.hom
@@ -403,7 +420,7 @@ def extendCell {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d)
 theorem extendCell_hom {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     FramedHom.hom (extendCell f S g) = 𝟙 S.apex := (rfl)
 
-/-- Opcartesian factorization bijection for `extendCell f S g`. -/
+/-- Opcartesian factorization bijection for {lean}`extendCell f S g`. -/
 def extendEquiv {a b c d c' d' : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d)
     (T : Loose c' d') {h : c ⟶ c'} {k : d ⟶ d'} {f' : a ⟶ c'} {g' : b ⟶ d'}
     (hf : f ≫ h = f') (hg : g ≫ k = g') :
@@ -423,8 +440,8 @@ theorem extendEquiv_symm_apply_hom {a b c d c' d' : SpanDbl C} (f : a ⟶ c) (S 
     (hf : f ≫ h = f') (hg : g ≫ k = g') (θ : Cell S T f' g') :
     FramedHom.hom ((extendEquiv f S g T hf hg).symm θ) = FramedHom.hom θ := (rfl)
 
-/-- Extending a span by leg postcomposition is globularly isomorphic to `(conjoint f ⊙ S) ⊙
-companion g`. -/
+/-- Extending a span by leg postcomposition is globularly isomorphic to
+{lean}`(conjoint f ⊙ S) ⊙ companion g`. -/
 noncomputable def extendIso {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     Iso (C := LooseHom c d) ((conjoint f ⊙ S) ⊙ companion g) (extend f S g) :=
   ((ofSpanBicat C).mapFunctor ⟨c.of⟩ ⟨d.of⟩).mapIso
@@ -476,7 +493,7 @@ theorem extendIso_inv_hom_πₗ_πᵣ {a b c d : SpanDbl C}
   dsimp only [extend, Span.postcomp, looseComp, companion, conjoint]
   simp only [← Category.assoc, SpanBicat.compLiftApex_πₗ, SpanBicat.compLiftApex_πᵣ]
 
-/-- The morphism in `LooseArrow (SpanDbl C)` corresponding to `extendCell f S g`. -/
+/-- The morphism in {lean}`LooseArrow (SpanDbl C)` corresponding to {lean}`extendCell f S g`. -/
 def extendHom {a b c d : SpanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     (⟨a, b, S⟩ : LooseArrow (SpanDbl C)) ⟶ ⟨c, d, extend f S g⟩ :=
   ⟨f, g, extendCell f S g⟩
@@ -533,7 +550,7 @@ instance isStronglyCocartesian_extendHom {a b c d : SpanDbl C} (f : a ⟶ c) (S 
         exact h
       exact (Equiv.eq_symm_apply (extendEquiv f S g mY rfl rfl)).mpr hfac
 
-/-- The source–target functor of `SpanDbl C` is an opfibration (its opposite is fibered). -/
+/-- The source–target functor of {lean}`SpanDbl C` is an opfibration (its opposite is fibered). -/
 noncomputable instance isFibered_srcTgt_op :
     (PseudoDoubleCategory.srcTgt (SpanDbl C)).op.IsFibered :=
   (Functor.IsFibered.op_iff_exists_isStronglyCocartesian _).mpr fun X ⟨c, d⟩ ⟨f, g⟩ =>
@@ -561,7 +578,7 @@ private noncomputable def conjointData {a b : SpanDbl C} (f : a ⟶ b) : Conjoin
   rightUnitorInv_vcomp_hcomp_counit_unit_vcomp_leftUnitor := conjointCounit_hcomp_unit f
 
 /-- Every companion span is left adjoint to the corresponding conjoint span in
-`LooseBicat (SpanDbl C)`. -/
+{lean}`LooseBicat (SpanDbl C)`. -/
 noncomputable def companionAdjunction {a b : SpanDbl C} (f : a ⟶ b) :
     @Bicategory.Adjunction (LooseBicat (SpanDbl C)) _ ⟨a⟩ ⟨b⟩ (companion f) (conjoint f) :=
   (companionData f).adjunction (conjointData f)
@@ -601,8 +618,8 @@ theorem companionAdjunction_counit_hom {a b : SpanDbl C} (f : a ⟶ b) :
   erw [hcomp_hom_πₗ (α := conjointCounit f) (β := companionCounit f)]
   simp
 
-/-- Adjunctions in `LooseBicat (SpanDbl C)` are precisely the pairs isomorphic to
-`companion f ⊣ conjoint f`. -/
+/-- Adjunctions in {lean}`LooseBicat (SpanDbl C)` are precisely the pairs isomorphic to
+$`\operatorname{companion}(f) \dashv \operatorname{conjoint}(f)`. -/
 theorem nonempty_adjunction_iff {a b : LooseBicat (SpanDbl C)} (L : a ⟶ b) (R : b ⟶ a) :
     Nonempty (Bicategory.Adjunction L R) ↔
       ∃ f : a.obj ⟶ b.obj, Nonempty (L ≅ companion f) ∧ Nonempty (R ≅ conjoint f) := by
@@ -632,8 +649,10 @@ section BeckChevalley
 variable {a' a x' x : SpanDbl C}
   {f : a' ⟶ x'} {h : a' ⟶ a} {u : x' ⟶ x} {p : a ⟶ x}
 
-/-- The canonical Beck–Chevalley comparison cell `conjoint f ⊙ companion h ⟶ companion u ⊙
-conjoint p` for a commutative square `f ≫ u = h ≫ p`. -/
+/-- The canonical Beck–Chevalley comparison cell
+{lean}`Quiver.Hom (V := LooseHom x' a) (conjoint f ⊙ companion h) (companion u ⊙ conjoint p)` for a
+commutative square $`f \gg u = h \gg p`.
+-/
 noncomputable def commSqComparison (w : f ≫ u = h ≫ p) :
     Quiver.Hom (V := LooseHom x' a) (conjoint f ⊙ companion h) (companion u ⊙ conjoint p) :=
   (ofSpanBicatStrict C).map₂
@@ -660,8 +679,9 @@ theorem commSqComparison_hom_πᵣ (w : f ≫ u = h ≫ p) :
   SpanBicat.commSqComparison_hom_πᵣ trivial trivial trivial trivial
     (congrArg (InducedCategory.Hom.hom (F := SpanDbl.of)) w)
 
-/-- The square isomorphism `companion h ⊙ companion p ≅ companion f ⊙ companion u` induced by
-`f ≫ u = h ≫ p`. -/
+/-- The square isomorphism
+{lean}`Iso (C := LooseHom a' x) (companion h ⊙ companion p) (companion f ⊙ companion u)` induced by
+$`f \gg u = h \gg p`. -/
 noncomputable def commSqCompIso (w : f ≫ u = h ≫ p) :
     Iso (C := LooseHom a' x) (companion h ⊙ companion p) (companion f ⊙ companion u) :=
   ((ofSpanBicat C).mapFunctor ⟨a'.of⟩ ⟨x.of⟩).mapIso
@@ -716,8 +736,8 @@ private theorem mateEquiv_hom_eq_spanBicat {a b c d : LooseBicat (SpanDbl C)}
     -- As above, both occurrences of h ≫ r₂ use the chosen SpanBicat composition.
     rfl
 
-/-- The Beck–Chevalley comparison cell `commSqComparison w` is the mate of `(commSqCompIso w).hom`
-under the companion–conjoint adjunctions. -/
+/-- The Beck–Chevalley comparison cell {lean}`commSqComparison w` is the mate of
+{lean}`(commSqCompIso w).hom` under the companion–conjoint adjunctions. -/
 theorem mateEquiv_commSqCompIso (w : f ≫ u = h ≫ p) :
     Bicategory.mateEquiv (companionAdjunction f) (companionAdjunction p) (commSqCompIso w).hom =
       commSqComparison w := by
@@ -748,8 +768,8 @@ theorem mateEquiv_commSqCompIso (w : f ≫ u = h ≫ p) :
     trivial trivial trivial trivial trivial trivial
     (congrArg (InducedCategory.Hom.hom (F := SpanDbl.of)) w)
 
-/-- The Beck–Chevalley comparison cell of a commutative square in `SpanDbl C` is an isomorphism
-iff the underlying square in `C` is a pullback. -/
+/-- The Beck–Chevalley comparison cell of a commutative square in {lean}`SpanDbl C` is an
+isomorphism iff the underlying square in {lean}`C` is a pullback. -/
 theorem isIso_commSqComparison_iff_isPullback (w : f ≫ u = h ≫ p) :
     IsIso (commSqComparison w) ↔ IsPullback f.hom h.hom u.hom p.hom := by
   rw [isIso_globular_iff_isIso_hom]
@@ -764,8 +784,8 @@ end BeckChevalley
 
 section InclusionCover
 
-/-- A tight arrow `f` in `SpanDbl C` is an inclusion (invertible companion–conjoint unit) iff it
-is a monomorphism. -/
+/-- A tight arrow {lean}`f` in {lean}`SpanDbl C` is an inclusion (invertible companion–conjoint
+unit) iff it is a monomorphism. -/
 theorem isIso_companionAdjunction_unit_iff_mono {a b : SpanDbl C} (f : a ⟶ b) :
     IsIso (companionAdjunction f).unit ↔ Mono f := by
   rw [isIso_globular_iff_isIso_hom, mono_iff]
@@ -777,8 +797,8 @@ theorem isIso_companionAdjunction_unit_iff_mono {a b : SpanDbl C} (f : a ⟶ b) 
   rw [hu, SpanBicat.isIso_compLiftApex_iff_isPullback]
   exact (CategoryTheory.mono_iff_isPullback f.hom).symm
 
-/-- A tight arrow `f` in `SpanDbl C` is a cover (invertible companion–conjoint counit) iff it is
-an isomorphism. -/
+/-- A tight arrow {lean}`f` in {lean}`SpanDbl C` is a cover (invertible companion–conjoint counit)
+iff it is an isomorphism. -/
 theorem isIso_companionAdjunction_counit_iff_isIso {a b : SpanDbl C} (f : a ⟶ b) :
     IsIso (companionAdjunction f).counit ↔ IsIso f := by
   rw [isIso_globular_iff_isIso_hom, companionAdjunction_counit_hom, isIso_iff]
@@ -797,28 +817,29 @@ instance hasConjoints : HasConjoints (SpanDbl C) :=
 
 instance isEquipment : IsEquipment (SpanDbl C) := ⟨⟩
 
-/-- A tight arrow `f` in `SpanDbl C` is an equipment inclusion iff it is a monomorphism. -/
+/-- A tight arrow {lean}`f` in {lean}`SpanDbl C` is an equipment inclusion iff it is a monomorphism.
+-/
 theorem isInclusion_iff_mono {a b : SpanDbl C} (f : a ⟶ b) :
     IsInclusion f ↔ Mono f :=
   (TauCeti.isInclusion_iff_isIso_adjunction_unit (companionData f) (conjointData f)).trans
     (isIso_companionAdjunction_unit_iff_mono f)
 
-/-- A tight arrow `f` in `SpanDbl C` is an equipment cover iff it is an isomorphism. -/
+/-- A tight arrow {lean}`f` in {lean}`SpanDbl C` is an equipment cover iff it is an isomorphism. -/
 theorem isCover_iff_isIso {a b : SpanDbl C} (f : a ⟶ b) :
     IsCover f ↔ IsIso f :=
   (TauCeti.isCover_iff_isIso_adjunction_counit (companionData f) (conjointData f)).trans
     (isIso_companionAdjunction_counit_iff_isIso f)
 
-/-- The unit cell of a tight arrow `f` in `SpanDbl C` is strongly cartesian iff `f` is a
-monomorphism. -/
+/-- The unit cell of a tight arrow {lean}`f` in {lean}`SpanDbl C` is strongly cartesian iff
+{lean}`f` is a monomorphism. -/
 theorem isStronglyCartesian_unitCell_iff_mono {a b : SpanDbl C} (f : a ⟶ b) :
     (PseudoDoubleCategory.srcTgt (SpanDbl C)).IsStronglyCartesian
       (CategoryTheory.Prod.mkHom f f) ((PseudoDoubleCategory.unit (SpanDbl C)).map f) ↔ Mono f :=
   (isCartesianCell_iff_isStronglyCartesian (unitCell f)).symm.trans
     ((isInclusion_iff_isCartesianCell_unitCell f).symm.trans (isInclusion_iff_mono f))
 
-/-- The unit cell of a tight arrow `f` in `SpanDbl C` is strongly cocartesian iff `f` is an
-isomorphism. -/
+/-- The unit cell of a tight arrow {lean}`f` in {lean}`SpanDbl C` is strongly cocartesian iff
+{lean}`f` is an isomorphism. -/
 theorem isStronglyCocartesian_unitCell_iff_isIso {a b : SpanDbl C} (f : a ⟶ b) :
     (PseudoDoubleCategory.srcTgt (SpanDbl C)).IsStronglyCocartesian
       (CategoryTheory.Prod.mkHom f f) ((PseudoDoubleCategory.unit (SpanDbl C)).map f) ↔

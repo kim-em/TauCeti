@@ -7,39 +7,49 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Oplax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Prelax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oplax tight transformations
 
-An oplax tight transformation `τ : OplaxTightTrans F G` between oplax double functors
-`F G : OplaxDoubleFunctor D E` is a prelax tight transformation between their underlying prelax
-double functors that commutes with the unit and composition comparison cells `mapUnit` and
-`mapComp`.
+An oplax tight transformation $`\tau` : {forward_lean (ns := TauCeti)}`OplaxTightTrans F G` between
+oplax double functors $`F, G` : {forward_lean (ns := TauCeti)}`OplaxDoubleFunctor D E` is a prelax
+tight transformation between their underlying prelax double functors that commutes with the unit and
+composition comparison cells {name (full := TauCeti.OplaxDoubleFunctor.mapUnit)}`mapUnit` and
+{name (full := TauCeti.OplaxDoubleFunctor.mapComp)}`mapComp`.
 
-The module furnishes `OplaxDoubleFunctor D E` with a category structure, whiskering and horizontal
-composition satisfying interchange and strict 2-category coherence, a faithful forgetful functor
-`OplaxTightTrans.forgetToPrelax` to prelax double functors, and componentwise isomorphism criteria.
+The module furnishes {name}`TauCeti.OplaxDoubleFunctor` from $`D` to $`E` with a category structure,
+whiskering and horizontal composition satisfying interchange and strict 2-category coherence, a
+faithful forgetful functor
+{forward (full := TauCeti.OplaxTightTrans.forgetToPrelax)}`OplaxTightTrans.forgetToPrelax` to prelax
+double functors, and componentwise isomorphism criteria.
 
 ## Main declarations
 
-* `TauCeti.OplaxTightTrans`: oplax tight transformations, extensionality (`ext`, `ext_toPrelax`),
-  and the category structure on `OplaxDoubleFunctor D E`.
-* `TauCeti.OplaxTightTrans.whiskerLeft`, `TauCeti.OplaxTightTrans.whiskerRight`, and
-  `TauCeti.OplaxTightTrans.hcomp`: whiskering and horizontal composition satisfying interchange
-  (`hcomp_comp`) and strict 2-categorical coherence laws.
-* `TauCeti.OplaxTightTrans.forgetToPrelax`: the faithful forgetful functor to
-  `PrelaxDoubleFunctor D E`.
-* `TauCeti.OplaxTightTrans.isIso_iff` and `TauCeti.OplaxTightTrans.isoOfComponents`: an oplax tight
-  transformation is an isomorphism iff all tight components are isomorphisms and all loose
-  component cells are invertible.
+* {forward}`TauCeti.OplaxTightTrans`: oplax tight transformations, extensionality
+  ({forward (full := TauCeti.OplaxTightTrans.ext)}`ext`,
+  {forward (full := TauCeti.OplaxTightTrans.ext_toPrelax)}`ext_toPrelax`), and the category
+  structure on {name}`TauCeti.OplaxDoubleFunctor` from $`D` to $`E`.
+* {forward}`TauCeti.OplaxTightTrans.whiskerLeft`, {forward}`TauCeti.OplaxTightTrans.whiskerRight`,
+  and {forward}`TauCeti.OplaxTightTrans.hcomp`: whiskering and horizontal composition satisfying
+  interchange ({forward (full := TauCeti.OplaxTightTrans.hcomp_comp)}`hcomp_comp`) and strict
+  2-categorical coherence laws.
+* {forward}`TauCeti.OplaxTightTrans.forgetToPrelax`: the faithful forgetful functor to
+  $`\operatorname{PrelaxDoubleFunctor}(D, E)`.
+* {forward}`TauCeti.OplaxTightTrans.isIso_iff` and
+  {forward}`TauCeti.OplaxTightTrans.isoOfComponents`: an oplax tight transformation is an
+  isomorphism iff all tight components are isomorphisms and all loose component cells are
+  invertible.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 6.15.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
 -/
 
 public section
@@ -54,7 +64,9 @@ open scoped PseudoDoubleCategoryStruct
 /-! ### Oplax tight transformations -/
 
 /-- A tight transformation between oplax double functors: a prelax tight transformation compatible
-with the unit and composition comparison cells `mapUnit` and `mapComp`. -/
+with the unit and composition comparison cells
+{name (full := TauCeti.OplaxDoubleFunctor.mapUnit)}`mapUnit` and
+{name (full := CategoryTheory.OplaxFunctor.mapComp)}`mapComp`. -/
 structure OplaxTightTrans
     {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
     {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
@@ -284,8 +296,8 @@ theorem hcomp_comp {F₁ F₂ F₃ : OplaxDoubleFunctor D E} {G₁ G₂ G₃ : O
     hcomp (τ₁ ≫ τ₂) (σ₁ ≫ σ₂) = hcomp τ₁ σ₁ ≫ hcomp τ₂ σ₂ :=
   ext_toPrelax (PrelaxTightTrans.hcomp_comp _ _ _ _)
 
-/-- Left unitor coherence for left whiskering by `OplaxDoubleFunctor.id D`, transporting along
-`OplaxDoubleFunctor.id_comp`. -/
+/-- Left unitor coherence for left whiskering by {lean}`OplaxDoubleFunctor.id D`, transporting along
+{name}`OplaxDoubleFunctor.id_comp`. -/
 theorem whiskerLeft_id_comp {F G : OplaxDoubleFunctor D E} (τ : F ⟶ G) :
     whiskerLeft (OplaxDoubleFunctor.id D) τ ≫ eqToHom (OplaxDoubleFunctor.id_comp G) =
       eqToHom (OplaxDoubleFunctor.id_comp F) ≫ τ := by
@@ -293,8 +305,8 @@ theorem whiskerLeft_id_comp {F G : OplaxDoubleFunctor D E} (τ : F ⟶ G) :
   simp only [comp_toPrelaxTightTrans, whiskerLeft_toPrelaxTightTrans, eqToHom_toPrelaxTightTrans]
   exact PrelaxTightTrans.whiskerLeft_id_comp τ.toPrelaxTightTrans
 
-/-- Right unitor coherence for right whiskering by `OplaxDoubleFunctor.id E`, transporting along
-`OplaxDoubleFunctor.comp_id`. -/
+/-- Right unitor coherence for right whiskering by {lean}`OplaxDoubleFunctor.id E`, transporting
+along {name}`OplaxDoubleFunctor.comp_id`. -/
 theorem whiskerRight_comp_id {F G : OplaxDoubleFunctor D E} (τ : F ⟶ G) :
     whiskerRight τ (OplaxDoubleFunctor.id E) ≫ eqToHom (OplaxDoubleFunctor.comp_id G) =
       eqToHom (OplaxDoubleFunctor.comp_id F) ≫ τ := by
@@ -303,7 +315,7 @@ theorem whiskerRight_comp_id {F G : OplaxDoubleFunctor D E} (τ : F ⟶ G) :
   exact PrelaxTightTrans.whiskerRight_comp_id τ.toPrelaxTightTrans
 
 /-- Associativity coherence for iterated right whiskering, transporting along
-`OplaxDoubleFunctor.comp_assoc`. -/
+{name}`OplaxDoubleFunctor.comp_assoc`. -/
 theorem whiskerRight_comp_assoc {F G : OplaxDoubleFunctor D E} (τ : F ⟶ G)
     (H : OplaxDoubleFunctor E K) (L : OplaxDoubleFunctor K L) :
     whiskerRight (whiskerRight τ H) L ≫ eqToHom (OplaxDoubleFunctor.comp_assoc G H L) =
@@ -313,7 +325,7 @@ theorem whiskerRight_comp_assoc {F G : OplaxDoubleFunctor D E} (τ : F ⟶ G)
   exact PrelaxTightTrans.whiskerRight_comp_assoc τ.toPrelaxTightTrans _ _
 
 /-- Associativity coherence intertwining left and right whiskering, transporting along
-`OplaxDoubleFunctor.comp_assoc`. -/
+{name}`OplaxDoubleFunctor.comp_assoc`. -/
 theorem whisker_assoc (F : OplaxDoubleFunctor D E) {G H : OplaxDoubleFunctor E K}
     (τ : G ⟶ H) (L : OplaxDoubleFunctor K L) :
     whiskerRight (whiskerLeft F τ) L ≫ eqToHom (OplaxDoubleFunctor.comp_assoc F H L) =
@@ -324,7 +336,7 @@ theorem whisker_assoc (F : OplaxDoubleFunctor D E) {G H : OplaxDoubleFunctor E K
   exact PrelaxTightTrans.whisker_assoc _ τ.toPrelaxTightTrans _
 
 /-- Associativity coherence for iterated left whiskering, transporting along
-`OplaxDoubleFunctor.comp_assoc`. -/
+{name}`OplaxDoubleFunctor.comp_assoc`. -/
 theorem whiskerLeft_comp_assoc (F : OplaxDoubleFunctor D E) (G : OplaxDoubleFunctor E K)
     {H K' : OplaxDoubleFunctor K L} (τ : H ⟶ K') :
     whiskerLeft (F.comp G) τ ≫ eqToHom (OplaxDoubleFunctor.comp_assoc F G K') =
@@ -334,7 +346,7 @@ theorem whiskerLeft_comp_assoc (F : OplaxDoubleFunctor D E) (G : OplaxDoubleFunc
   exact PrelaxTightTrans.whiskerLeft_comp_assoc _ _ τ.toPrelaxTightTrans
 
 /-- Associativity coherence for horizontal composition of oplax tight transformations,
-transporting along `OplaxDoubleFunctor.comp_assoc`. -/
+transporting along {name}`OplaxDoubleFunctor.comp_assoc`. -/
 theorem hcomp_assoc {F₁ F₂ : OplaxDoubleFunctor D E} {G₁ G₂ : OplaxDoubleFunctor E K}
     {H₁ H₂ : OplaxDoubleFunctor K L} (τ : F₁ ⟶ F₂) (σ : G₁ ⟶ G₂) (ρ : H₁ ⟶ H₂) :
     hcomp (hcomp τ σ) ρ ≫ eqToHom (OplaxDoubleFunctor.comp_assoc F₂ G₂ H₂) =

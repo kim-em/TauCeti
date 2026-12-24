@@ -7,24 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Functor
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Conflation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conflation-exact functors preserve connecting morphisms
 
-Let `F : C ⥤ D` be a conflation-exact functor between exact categories `E` and `E'`. The induced
-triangle functor `Dᵇ(E) ⥤ Dᵇ(E')` sends the connecting morphism `Z ⟶ X⟦1⟧` of a conflation
-`X ↣ Y ↠ Z` to the connecting morphism of the image conflation `F X ↣ F Y ↠ F Z`, up to the
-identifications of the functor with the shift and with objects placed in degree zero.
+Let $`F \colon C \to D` be a conflation-exact functor between exact categories $`E` and $`E'`. The
+induced triangle functor $`D^b(E) \to D^b(E')` sends the connecting morphism $`Z \to X[\![1]\!]` of
+a conflation $`X \rightarrowtail Y \twoheadrightarrow Z` to the connecting morphism of the image
+conflation $`F(X) \rightarrowtail F(Y) \twoheadrightarrow F(Z)`, up to the identifications of the
+functor with the shift and with objects placed in degree zero.
 
-The connecting morphism is determined in `Kᵇ(C)` by the resolution `X ⟶ (Y ⟶ Z)` of the first
-term (`TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ_comp_shift_map_doubleι`). Applying
-`F` termwise to the complexes and chain maps of that description gives the description for the
+The connecting morphism is determined in $`K^b(C)` by the resolution
+$`X \longrightarrow (Y \longrightarrow Z)` of the first term
+({name}`TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ_comp_shift_map_doubleι`). Applying
+$`F` termwise to the complexes and chain maps of that description gives the description for the
 image conflation.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategory_map_conflationδ`: the
-  functor `Dᵇ(E) ⥤ Dᵇ(E')` preserves connecting morphisms of conflations.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapBoundedDerivedCategory_map_conflationδ`: the
+  functor $`D^b(E) \to D^b(E')` preserves connecting morphisms of conflations.
 -/
 
 public section
@@ -45,20 +50,21 @@ section Description
 
 variable {A : Type*} [Category A] [Preadditive A] [HasZeroObject A]
 
-/-- The resolution `X ⟶ (Y ⟶ Z)` of the first term of a short complex, in `Kᵇ(A)`. -/
+/-- The resolution $`X \longrightarrow (Y \longrightarrow Z)` of the first term of a short complex,
+in $`K^b(A)`. -/
 private noncomputable abbrev resolution (S : ShortComplex A) :
     (HomotopyCategory.Bounded.singleFunctor A 0).obj S.X₁ ⟶
       HomotopyCategory.Bounded.mk _
         (CochainComplex.bounded_double S.g ComplexShape.up_rel_zero_one) :=
   (singleFunctorObjIsoMk 0 S.X₁).hom ≫ mkMap S.doubleι
 
-/-- The identification `Z[0] ≅ Z[-1]⟦1⟧`, in `Kᵇ(A)`. -/
+/-- The identification $`Z[0] \cong Z[-1][\![1]\!]`, in $`K^b(A)`. -/
 private noncomputable abbrev singleShift (Z : A) :
     (HomotopyCategory.Bounded.singleFunctor A 0).obj Z ⟶
       (HomotopyCategory.Bounded.mk _ (CochainComplex.bounded_single 1 Z))⟦(1 : ℤ)⟧ :=
   (singleFunctorObjIsoMk 0 Z).hom ≫ (mkSingleIsoShift 1 0 1 (by simp) Z).hom
 
-/-- The inclusion `Z[-1] ⟶ (Y ⟶ Z)`, in `Kᵇ(A)`. -/
+/-- The inclusion $`Z[-1] \longrightarrow (Y \longrightarrow Z)`, in $`K^b(A)`. -/
 private noncomputable abbrev doubleInclusion {Y Z : A} (g : Y ⟶ Z) :
     HomotopyCategory.Bounded.mk _ (CochainComplex.bounded_single 1 Z) ⟶
       HomotopyCategory.Bounded.mk _
@@ -71,7 +77,8 @@ section Complexes
 
 variable (F : C ⥤ D) [F.Additive] [HasZeroObject C] [HasZeroObject D]
 
-/-- The comparison `(F X₀ ⟶ F X₁) ⟶ F (X₀ ⟶ X₁)` of two-term complexes, in `Kᵇ(D)`. -/
+/-- The comparison $`(F X_0 \longrightarrow F X_1) \longrightarrow F (X_0 \longrightarrow X_1)` of
+two-term complexes, in $`K^b(D)`. -/
 private noncomputable abbrev doubleComparisonMk {X₀ X₁ : C} (g : X₀ ⟶ X₁) :
     HomotopyCategory.Bounded.mk _
         (CochainComplex.bounded_double (F.map g) ComplexShape.up_rel_zero_one) ⟶
@@ -120,9 +127,10 @@ variable [HasZeroObject C] [HasZeroObject D] [HasBinaryBiproducts C] [HasBinaryB
   {E : ExactStructure C} {E' : ExactStructure D} {F : C ⥤ D} [F.Additive]
   (hF : E.IsConflationExact E' F)
 
-/-- The image of a morphism `δ : A ⟶ P⟦1⟧` of `Dᵇ(E)` described in `Kᵇ(C)`: if `δ` followed by
-the shift of `y : P ⟶ M` is the shift of `-v` for `v : B ⟶ M`, after `u : A ⟶ B⟦1⟧`, then the same
-holds for its image under `hF.mapBoundedDerivedCategory`, with the images of `u`, `v` and `y`. -/
+/-- The image of a morphism {lean}`δ : A ⟶ P⟦1⟧` of $`D^b(E)` described in $`K^b(C)`: if {lean}`δ`
+followed by the shift of $`y : P \longrightarrow M` is the shift of $`-v` for
+$`v : B \longrightarrow M`, after {lean}`u : A ⟶ B⟦1⟧`, then the same holds for its image under
+{lean}`hF.mapBoundedDerivedCategory`, with the images of {lean}`u`, {lean}`v` and {lean}`y`. -/
 private theorem map_comp_shift_map {A B M P : HomotopyCategory.Bounded C}
     (δ : (BoundedDerivedCategory.Q E).obj A ⟶ ((BoundedDerivedCategory.Q E).obj P)⟦(1 : ℤ)⟧)
     (u : A ⟶ B⟦(1 : ℤ)⟧) (v : B ⟶ M) (y : P ⟶ M)
@@ -164,7 +172,7 @@ private theorem doubleInclusion_comp_doubleComparisonMk_shift {X₀ X₁ : C} (g
     doubleInclusion_comp_doubleComparisonMk, Functor.map_comp, Functor.map_comp]
 
 /-- The connecting morphism of the image conflation, followed by the shifted resolution of its
-first term, in terms of the images under `F` of the complexes and chain maps describing it. -/
+first term, in terms of the images under {lean}`F` of the complexes and chain maps describing it. -/
 private theorem singleFunctorIso_hom_app_comp_conflationδ_comp {S : ShortComplex C}
     (hS : E.Conflation S) :
     ((hF.mapBoundedDerivedCategorySingleFunctorIso 0).hom.app S.X₃ ≫
@@ -187,10 +195,10 @@ private theorem singleFunctorIso_hom_app_comp_conflationδ_comp {S : ShortComple
     ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, Category.assoc,
     singleFunctorIso_hom_app_comp_singleShift]
 
-/-- **A conflation-exact functor preserves connecting morphisms of conflations**: the image under
-`Dᵇ(E) ⥤ Dᵇ(E')` of the connecting morphism `Z ⟶ X⟦1⟧` of a conflation `X ↣ Y ↠ Z` is the
-connecting morphism of the image conflation, up to the identifications of the functor with the
-shift and with objects placed in degree zero. -/
+/-- *A conflation-exact functor preserves connecting morphisms of conflations*: the image under
+$`D^b(E) \to D^b(E')` of the connecting morphism $`Z \to X[\![1]\!]` of a conflation
+$`X \rightarrowtail Y \twoheadrightarrow Z` is the connecting morphism of the image conflation, up
+to the identifications of the functor with the shift and with objects placed in degree zero. -/
 theorem mapBoundedDerivedCategory_map_conflationδ {S : ShortComplex C} (hS : E.Conflation S) :
     hF.mapBoundedDerivedCategory.map (BoundedDerivedCategory.conflationδ hS) ≫
         (hF.mapBoundedDerivedCategory.commShiftIso (1 : ℤ)).hom.app _ ≫

@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Exact.Bicartesian
 public import TauCeti.CategoryTheory.Exact.Functor
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Exact functors preserve admissible base change
 
@@ -21,7 +23,7 @@ cokernel universal property of the image square. The pullback statement follows 
 These results let constructions made by Quillen's base-change axioms pass through exact
 functors without assuming preservation of arbitrary finite limits or colimits.
 
-See Theo Bühler, *Exact categories*, Section 5, for the exact-functor calculus.
+See Theo Bühler, _Exact categories_, Section 5, for the exact-functor calculus.
 -/
 
 public section

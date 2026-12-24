@@ -8,23 +8,30 @@ module
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.CategoryTheory.Exact.Projective
 public import TauCeti.CategoryTheory.Exact.Resolution.ChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for finite projective resolutions
 
-Let `r` be a finite resolution of `X` in an exact category whose resolving terms are relatively
-projective, and let `r'` be any finite resolution of `Y`. Every morphism `f : X ⟶ Y` lifts to a
-chain map between the complexes of the two resolutions compatible with the augmentations, and any
-two such lifts are chain homotopic. The lift is built one conflation at a time: a projective term
-`Qₙ` lifts along the deflation `Q'ₙ ↠ K'ₙ`, and the induced map on the kernels `Kₙ₊₁ ⟶ K'ₙ₊₁` is
-the input to the next step. The homotopy is built the same way, after subtracting the part of the
-chain map already accounted for.
+Let $`r` be a finite resolution of $`X` in an exact category whose resolving terms are relatively
+projective, and let $`r'` be any finite resolution of $`Y`. Every morphism
+$`f : X \longrightarrow Y` lifts to a chain map between the complexes of the two resolutions
+compatible with the augmentations, and any two such lifts are chain homotopic. The lift is built one
+conflation at a time: a projective term $`Q_n` lifts along the deflation
+$`Q'_n \twoheadrightarrow K'_n`, and the induced map on the kernels
+$`K_{n+1} \longrightarrow K'_{n+1}` is the input to the next step. The homotopy is built the same
+way, after subtracting the part of the chain map already accounted for.
 
-Consequently any two finite projective resolutions of the same object are homotopy equivalent,
-and the resolution is unique up to chain homotopy. This is the relative version of Mathlib's
-`CategoryTheory.ProjectiveResolution.lift`, `liftHomotopyZero` and `homotopyEquiv` for abelian
+Consequently any two finite projective resolutions of the same object are homotopy equivalent, and
+the resolution is unique up to chain homotopy. This is the relative version of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.Projective.Resolution")}`CategoryTheory.ProjectiveResolution.lift`,
+{forward (full := TauCeti.ExactStructure.FiniteResolution.liftHomotopyZero)}`liftHomotopyZero` and
+{forward (full := TauCeti.ExactStructure.FiniteResolution.homotopyEquiv)}`homotopyEquiv` for abelian
 categories: the ambient category need not have kernels or cokernels, and exactness is the
-exact-structure datum rather than Mathlib's `ShortComplex.Exact`.
+exact-structure datum rather than Mathlib's
+{name (full := CategoryTheory.ShortComplex.Exact)}`ShortComplex.Exact`.
 
 The uniqueness also makes the comparison map functorial: the image of a lift under a
 conflation-exact functor is again a lift, so it is homotopic to the lift between the image
@@ -33,38 +40,46 @@ comparison theorem.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.FiniteResolution.lift`: the chain map lifting `f : X ⟶ Y` from a finite
-  projective resolution of `X` to a finite resolution of `Y`.
-* `TauCeti.ExactStructure.FiniteResolution.liftHomotopyZero`: a chain map from a finite projective
-  resolution to a finite resolution which vanishes against the augmentation is null-homotopic.
-* `TauCeti.ExactStructure.FiniteResolution.liftHomotopy`: two lifts of the same morphism are
-  homotopic.
-* `TauCeti.ExactStructure.FiniteResolution.liftIdHomotopy` and
-  `TauCeti.ExactStructure.FiniteResolution.liftCompHomotopy`: the lift of an identity is
+* {forward}`TauCeti.ExactStructure.FiniteResolution.lift`: the chain map lifting
+  $`f : X \longrightarrow Y` from a finite projective resolution of $`X` to a finite resolution of
+  $`Y`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.liftHomotopyZero`: a chain map from a finite
+  projective resolution to a finite resolution which vanishes against the augmentation is
+  null-homotopic.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.liftHomotopy`: two lifts of the same morphism
+  are homotopic.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.liftIdHomotopy` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.liftCompHomotopy`: the lift of an identity is
   homotopic to the identity, and the lift of a composite to the composite of the lifts.
-* `TauCeti.ExactStructure.FiniteResolution.homotopyEquiv`: two finite projective resolutions of
-  the same object are homotopy equivalent.
-* `TauCeti.ExactStructure.FiniteResolution.liftMapHomotopy`: the comparison map is functorial
-  up to homotopy along conflation-exact functors preserving the projective terms.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.homotopyEquiv`: two finite projective
+  resolutions of the same object are homotopy equivalent.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.liftMapHomotopy`: the comparison map is
+  functorial up to homotopy along conflation-exact functors preserving the projective terms.
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.lift_f_zero_comp_aug`: the lift is compatible with
-  the augmentations, `(lift f).f 0 ≫ aug' = aug ≫ f`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.lift_f_zero_comp_aug`: the lift is compatible
+  with the augmentations, $`\operatorname{lift}(f)_0 \gg \mathrm{aug}' = \mathrm{aug} \gg f`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Section 12,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Section 12,
   for the comparison theorem for projective resolutions in a Quillen exact category.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press (1994),
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press (1994),
   Theorem 2.2.6, the comparison theorem, and Section 2.2 for its proof by induction along the
   resolution.
-* `Mathlib/CategoryTheory/Abelian/Projective/Resolution.lean`, whose `lift`, `liftHomotopyZero`,
-  `liftHomotopy`, `liftIdHomotopy`, `liftCompHomotopy` and `homotopyEquiv` API for projective
-  resolutions in abelian categories is followed here.
-* `Mathlib/CategoryTheory/Preadditive/Projective/Resolution.lean`, whose
-  `CategoryTheory.Functor.mapProjectiveResolution` is the abelian counterpart of the image of a
-  resolution under a functor used in `liftMapHomotopy`.
+* {module -checked}`Mathlib.CategoryTheory.Abelian.Projective.Resolution`, whose
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.lift)}`lift`,
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.liftHomotopyZero)}`liftHomotopyZero`,
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.liftHomotopy)}`liftHomotopy`,
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.liftIdHomotopy)}`liftIdHomotopy`,
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.liftCompHomotopy)}`liftCompHomotopy` and
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.homotopyEquiv)}`homotopyEquiv` API for
+  projective resolutions in abelian categories is followed here.
+* {module -checked}`Mathlib.CategoryTheory.Preadditive.Projective.Resolution`, whose
+  {name (scope := "Mathlib.CategoryTheory.Preadditive.Projective.Resolution")}`CategoryTheory.Functor.mapProjectiveResolution`
+  is the abelian counterpart of the image of a resolution under a functor used in
+  {forward (full := TauCeti.ExactStructure.FiniteResolution.liftMapHomotopy)}`liftMapHomotopy`.
 -/
 
 public section
@@ -85,10 +100,10 @@ namespace FiniteResolution
 
 section Lift
 
-/-- The components of the lift of `f : X ⟶ Y` along two resolutions, with the compatibility with
-the augmentations and the differentials. The recursion is on the projective resolution of `X`:
-its first term lifts along the augmentation of the resolution of `Y`, and the induced map on the
-kernels is lifted recursively. -/
+/-- The components of the lift of $`f : X \longrightarrow Y` along two resolutions, with the
+compatibility with the augmentations and the differentials. The recursion is on the projective
+resolution of {lean}`X`: its first term lifts along the augmentation of the resolution of {lean}`Y`,
+and the induced map on the kernels is lifted recursively. -/
 private noncomputable def liftAux (hP : P ≤ E.isProjective) :
     ∀ {X Y : C} (r : FiniteResolution E P X) (r' : FiniteResolution E P' Y) (f : X ⟶ Y),
       { g : ∀ n, r.term n ⟶ r'.term n //
@@ -119,9 +134,9 @@ private noncomputable def liftAux (hP : P ≤ E.isProjective) :
         | 0 => by simp [reassoc_of% g.property.1, hu]
         | n + 1 => by simpa using g.property.2 n⟩
 
-/-- **The comparison map.** The chain map lifting `f : X ⟶ Y` from a finite resolution `r` of
-`X` by relative projectives to any finite resolution `r'` of `Y`, compatible with the two
-augmentations. -/
+/-- *The comparison map.* The chain map lifting $`f : X \longrightarrow Y` from a finite resolution
+{lean}`r` of {lean}`X` by relative projectives to any finite resolution {lean}`r'` of {lean}`Y`,
+compatible with the two augmentations. -/
 noncomputable def lift (hP : P ≤ E.isProjective) {X Y : C} (f : X ⟶ Y) (r : FiniteResolution E P X)
     (r' : FiniteResolution E P' Y) : r.toChainComplex ⟶ r'.toChainComplex :=
   ChainComplex.ofHom (liftAux hP r r' f).val fun n => by
@@ -221,7 +236,7 @@ noncomputable def liftCompHomotopy (hP : P ≤ E.isProjective) (hP' : P' ≤ E.i
     Homotopy (lift hP (f ≫ g) r r'') (lift hP f r r' ≫ lift hP' g r' r'') :=
   liftHomotopy hP (f ≫ g) _ _ (by simp) (by simp)
 
-/-- **Uniqueness of finite projective resolutions up to homotopy.** Two finite resolutions of
+/-- *Uniqueness of finite projective resolutions up to homotopy.* Two finite resolutions of
 the same object by relative projectives have homotopy equivalent complexes. -/
 noncomputable def homotopyEquiv (hP : P ≤ E.isProjective) (hP' : P' ≤ E.isProjective) {X : C}
     (r : FiniteResolution E P X) (r' : FiniteResolution E P' X) :
@@ -252,11 +267,12 @@ section Map
 variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]
   {E' : ExactStructure D} {Q Q' : ObjectProperty D} {F : C ⥤ D} [F.Additive]
 
-/-- **Functoriality of the comparison map.** Let `F` be a conflation-exact functor carrying the
-relative projectives of `P` into relative projectives of `Q`. The lift of `F f` between the images
-of two resolutions is homotopic to the image of the lift of `f`, transported along the
-identifications `TauCeti.ExactStructure.FiniteResolution.toChainComplexMapIso` of the complexes
-of the image resolutions with the images of the complexes. -/
+/-- *Functoriality of the comparison map.* Let {lean}`F` be a conflation-exact functor carrying the
+relative projectives of {lean}`P` into relative projectives of {lean}`Q`. The lift of
+{lean}`F.map f` between the images of two resolutions is homotopic to the image of the lift of
+{lean}`f`, transported along the identifications
+{name}`TauCeti.ExactStructure.FiniteResolution.toChainComplexMapIso` of the complexes of the image
+resolutions with the images of the complexes. -/
 noncomputable def liftMapHomotopy (hP : P ≤ E.isProjective) (hQ : Q ≤ E'.isProjective)
     (hF : E.IsConflationExact E' F) (hPQ : P ≤ Q.inverseImage F) (hP'Q' : P' ≤ Q'.inverseImage F)
     {X Y : C} (f : X ⟶ Y) (r : FiniteResolution E P X) (r' : FiniteResolution E P' Y) :

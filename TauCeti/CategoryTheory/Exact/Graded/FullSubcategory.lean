@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.Exact.Graded.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded exact structures on full subcategories
@@ -18,12 +21,13 @@ category is graded and the object property is moreover stable under the grading 
 restricts to an autoequivalence of the full subcategory and makes its induced exact structure
 graded.
 
-Shift stability is the equality `P.inverseImage E.shift.functor = P`, that is, an object lies in
-`P` if and only if its shift does; one-way closure under the forward shift is not assumed. That
-equality, together with repleteness of the object property and the unit and counit isomorphisms,
-determines the matching invariance under the inverse shift. The restricted equivalence is
-Mathlib's `CategoryTheory.Equivalence.congrFullSubcategory`; its functor and inverse preserve
-conflations because the ambient shift and inverse shift do.
+Shift stability is the equality $`\operatorname{inverseImage}(P, E.\mathrm{shift.functor}) = P`
+(the shift hypothesis of {forward}`TauCeti.GradedExactStructure.fullSubcategoryShift`), that is,
+an object lies in $`P` if and only if its shift does; one-way closure under the forward shift is
+not assumed. That equality, together with repleteness of the object property and the unit and
+counit isomorphisms, determines the matching invariance under the inverse shift. The restricted
+equivalence is Mathlib's {name}`CategoryTheory.Equivalence.congrFullSubcategory`; its functor and
+inverse preserve conflations because the ambient shift and inverse shift do.
 
 This construction is the bridge between objectwise graded invariants on extension-closed classes
 and the Laurent-module Grothendieck groups of those classes. In particular, it lets a graded
@@ -31,30 +35,30 @@ Ext-Euler characteristic descend to the graded Grothendieck groups of selected s
 
 ## Main definitions
 
-* `TauCeti.GradedExactStructure.fullSubcategoryShift`: the grading-shift autoequivalence restricted
-  to a shift-stable full subcategory.
-* `TauCeti.GradedExactStructure.fullSubcategory`: the induced graded exact structure.
-* `TauCeti.GradedConflationExact.ι`: the graded conflation-exact inclusion into the ambient
+* {forward}`TauCeti.GradedExactStructure.fullSubcategoryShift`: the grading-shift autoequivalence
+  restricted to a shift-stable full subcategory.
+* {forward}`TauCeti.GradedExactStructure.fullSubcategory`: the induced graded exact structure.
+* {forward}`TauCeti.GradedConflationExact.ι`: the graded conflation-exact inclusion into the ambient
   category.
-* `TauCeti.GradedConflationExact.ιOfLE`: the graded conflation-exact inclusion between two nested
-  shift-stable full subcategories.
-* `TauCeti.GradedConflationExact.lift`: restriction of a graded conflation-exact functor to
+* {forward}`TauCeti.GradedConflationExact.ιOfLE`: the graded conflation-exact inclusion between two
+  nested shift-stable full subcategories.
+* {forward}`TauCeti.GradedConflationExact.lift`: restriction of a graded conflation-exact functor to
   shift-stable extension-closed full subcategories.
-* `TauCeti.GradedExactEquiv.congrFullSubcategory`: restriction of a graded exact equivalence
-  identifying two such properties.
-* `TauCeti.GradedExactStructure.liftCommShift`: the restriction to full subcategories of a
-  shift-commutation isomorphism `{1} ⋙ F ≅ F`.
+* {forward}`TauCeti.GradedExactEquiv.congrFullSubcategory`: restriction of a graded exact
+  equivalence identifying two such properties.
+* {forward}`TauCeti.GradedExactStructure.liftCommShift`: the restriction to full subcategories of a
+  shift-commutation isomorphism $`\{1\} \ggg F \cong F`.
 
 ## Main results
 
-* `TauCeti.GradedExactStructure.isConflationExact_lift`: a conflation-exact functor carrying a
-  shift-stable extension-closed property into an extension-closed one restricts to a
+* {forward}`TauCeti.GradedExactStructure.isConflationExact_lift`: a conflation-exact functor
+  carrying a shift-stable extension-closed property into an extension-closed one restricts to a
   conflation-exact functor of the induced structures.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for grading shifts on exact
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for grading shifts on exact
   categories and their graded Grothendieck groups.
 * [TauCetiProject/TauCeti#5721](https://github.com/TauCetiProject/TauCeti/pull/5721), whose retired,
   unmerged formalization this construction adapts.
@@ -80,9 +84,9 @@ variable [P.IsClosedUnderIsomorphisms]
 
 /-- The grading shift restricted to a full subcategory stable under that shift.
 
-The equation `P.inverseImage E.shift.functor = P` states exactly that an object belongs to `P`
-if and only if its shift does. Mathlib's full-subcategory restriction of an equivalence then
-uses the ambient inverse shift as its inverse. -/
+The equation {lean}`P.inverseImage E.shift.functor = P` states exactly that an object belongs to
+{lean}`P` if and only if its shift does. Mathlib's full-subcategory restriction of an equivalence
+then uses the ambient inverse shift as its inverse. -/
 noncomputable def fullSubcategoryShift (hshift : P.inverseImage E.shift.functor = P) :
     P.FullSubcategory ≌ P.FullSubcategory :=
   E.shift.congrFullSubcategory hshift
@@ -192,13 +196,15 @@ variable {D : Type u'} [Category.{v'} D] {Q : ObjectProperty D} {F : C ⥤ D}
   (hshift : P.inverseImage E.shift.functor = P)
   (hPQ : ∀ X : P.FullSubcategory, Q (F.obj X.obj))
 
-/-- **The restriction of a shift-commutation isomorphism to full subcategories.** A functor `F`
-out of a graded exact category with `{1} ⋙ F ≅ F` restricts, on a shift-stable full subcategory
-of its source and a full subcategory of its target containing the image, to a functor with the
-same commutation isomorphism: the restricted shift is the ambient one.
+/-- *The restriction of a shift-commutation isomorphism to full subcategories.* A functor {lean}`F`
+out of a graded exact category with $`\{1\} \ggg F \cong F` restricts, on a shift-stable full
+subcategory of its source and a full subcategory of its target containing the image, to a functor
+with the same commutation isomorphism: the restricted shift is the ambient one.
 
-This is the datum which, together with conflation-exactness, forgets the grading on the
-subcategory in `TauCeti.LaurentK0.forgetGrading`. -/
+This is the datum which, together with conflation-exactness, forgets the grading on the subcategory
+in
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Triangulated")}`TauCeti.LaurentK0.forgetGrading`.
+-/
 noncomputable def liftCommShift (comm : E.shift.functor ⋙ F ≅ F) :
     (E.fullSubcategory P hP hshift).shift.functor ⋙ Q.lift (P.ι ⋙ F) hPQ ≅
       Q.lift (P.ι ⋙ F) hPQ := by
@@ -212,9 +218,9 @@ noncomputable def liftCommShift (comm : E.shift.functor ⋙ F ≅ F) :
       Functor.isoWhiskerLeft P.ι comm ≪≫
       (Q.liftCompιIso (P.ι ⋙ F) hPQ).symm)
 
-/-- A conflation-exact functor carrying a shift-stable extension-closed property `P` into an
-extension-closed property `Q` restricts to a conflation-exact functor from the graded exact
-structure induced on `P` to the exact structure induced on `Q`. -/
+/-- A conflation-exact functor carrying a shift-stable extension-closed property {lean}`P` into an
+extension-closed property {lean}`Q` restricts to a conflation-exact functor from the graded exact
+structure induced on {lean}`P` to the exact structure induced on {lean}`Q`. -/
 theorem isConflationExact_lift [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]
     [Q.ContainsZero] [Q.IsClosedUnderBinaryProducts] [F.Additive] {E' : ExactStructure D}
     (hQ : E'.IsExtensionClosed Q) (hF : E.toExactStructure.IsConflationExact E' F) :
@@ -261,10 +267,10 @@ theorem ι_commShift
       (E.fullSubcategoryShiftFunctorCompιIso P hshift) :=
   (HEq.rfl)
 
-/-- The inclusion associated to an implication `P ≤ Q` between two shift-stable, extension-closed
-full additive subcategories is graded conflation-exact for their induced graded exact
-structures. Its commutation isomorphism is the one whose image under the inclusion of `Q` is the
-composite of the two restricted-shift comparisons with the ambient shift. -/
+/-- The inclusion associated to an implication $`P \le Q` between two shift-stable, extension-closed
+full additive subcategories is graded conflation-exact for their induced graded exact structures.
+Its commutation isomorphism is the one whose image under the inclusion of {lean}`Q` is the composite
+of the two restricted-shift comparisons with the ambient shift. -/
 noncomputable def ιOfLE {Q : ObjectProperty C} [Q.ContainsZero] [Q.IsClosedUnderBinaryProducts]
     (hP : E.toExactStructure.IsExtensionClosed P) (hQ : E.toExactStructure.IsExtensionClosed Q)
     (hPshift : P.inverseImage E.shift.functor = P) (hQshift : Q.inverseImage E.shift.functor = Q)
@@ -299,9 +305,9 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D]
 local instance : Q.IsClosedUnderIsomorphisms :=
   ObjectProperty.isClosedUnderIsomorphisms_of_containsZero Q
 
-/-- A graded conflation-exact functor carrying `P` into `Q` restricts to the induced graded
-exact structures. Its shift comparison is the ambient comparison transported through the
-fully faithful inclusion of `Q`. -/
+/-- A graded conflation-exact functor carrying {lean}`P` into {lean}`Q` restricts to the induced
+graded exact structures. Its shift comparison is the ambient comparison transported through the
+fully faithful inclusion of {lean}`Q`. -/
 noncomputable def lift (hF : GradedConflationExact E E' F)
     (hPQ : ∀ X : P.FullSubcategory, Q (F.obj X.obj)) :
     GradedConflationExact (E.fullSubcategory P hP hPshift)

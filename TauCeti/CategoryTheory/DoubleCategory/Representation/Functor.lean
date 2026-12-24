@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Representation.Reduction
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Square
 
+set_option doc.verso true
+
 /-!
 # Functoriality of boundary reduction
 
@@ -18,8 +20,8 @@ expansion after extraction, including empty and arbitrarily long boundaries.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 3.13.
 -/
 
 public section

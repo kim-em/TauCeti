@@ -11,14 +11,16 @@ public import Mathlib.CategoryTheory.HomCongr
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
+set_option doc.verso true
+
 /-!
 # The quintet double category of a strict bicategory
 
-The quintet double category has the objects and arrows of a strict bicategory in both
-directions. A square with boundary `(p, q, l, r)` is a genuine 2-cell
-`p ≫ r ⟶ l ≫ q`. Both pastings use whiskering and composition of 2-cells, with the
-associators recording the parenthesization. Strictness makes the boundaries into ordinary
-categories; it does not require the 2-cells to be invertible or equal.
+The quintet double category has the objects and arrows of a strict bicategory in both directions. A
+square with boundary $`(p, q, l, r)` is a genuine 2-cell $`p \gg r \longrightarrow l \gg q`. Both
+pastings use whiskering and composition of 2-cells, with the associators recording the
+parenthesization. Strictness makes the boundaries into ordinary categories; it does not require the
+2-cells to be invertible or equal.
 
 Removing identity vertical boundaries identifies horizontal globular quintet cells with
 the original 2-cells. This gives a fully faithful evaluation functor on each hom-category.
@@ -29,8 +31,8 @@ so invertible reversed 2-cells lift to invertible vertical globular cells.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Corollary 3.14.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Corollary 3.14.
 -/
 
 public section
@@ -270,8 +272,8 @@ theorem cellEquiv_cast {a b c d : B} {p p' : a ⟶ b} {q q' : c ⟶ d}
         eqToHom hl ▷ q ≫ l' ◁ eqToHom hq :=
   Quintet.cast_eq hp hq hl hr α
 
-/-- Remove the identity vertical boundaries of a horizontal globular quintet cell.
-The unitors identify its source `p ≫ 𝟙` with `p` and its target `𝟙 ≫ q` with `q`. -/
+/-- Remove the identity vertical boundaries of a horizontal globular quintet cell. The unitors
+identify its source $`p \gg 𝟙` with {lean}`p` and its target $`𝟙 \gg q` with {lean}`q`. -/
 def horizontalCellEquiv {a b : B} (p q : (quintet B).HorizontalGlobular a b) :
     (p ⟶ q) ≃ (p.edge ⟶ q.edge) :=
   (HorizontalGlobular.homEquiv p q).trans

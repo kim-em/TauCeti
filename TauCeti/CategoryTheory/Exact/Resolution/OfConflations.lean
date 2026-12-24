@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import TauCeti.CategoryTheory.Exact.Resolution.ChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite resolutions from chains of conflations
 
-A finite chain of conflations `Zᵢ₊₁ ↪ Qᵢ ↠ Zᵢ`, ending in an isomorphism `Qₙ ≅ Zₙ`,
-builds a finite resolution of `Z₀`. Only the conflations below `n` and the final
-isomorphism are required. This supplies the common construction for spliced complexes in
-an exact category and for bounded exact complexes in an abelian category.
+A finite chain of conflations $`Z_{i+1} \hookrightarrow Q_i \twoheadrightarrow Z_i`, ending in an
+isomorphism $`Q_n \cong Z_n`, builds a finite resolution of $`Z_0`. Only the conflations below $`n`
+and the final isomorphism are required. This supplies the common construction for spliced complexes
+in an exact category and for bounded exact complexes in an abelian category.
 
-`TauCeti.ExactStructure.FiniteResolution.ofConflations` constructs the resolution;
-`length_ofConflations` and `foldAlternating_ofConflations` compute its length and alternating
-folds. When the composites of successive maps are the differentials of a complex vanishing
-above `n`, `toChainComplexOfConflationsIso` identifies the complex of the resolution with it,
-compatibly with the augmentation.
+{forward}`TauCeti.ExactStructure.FiniteResolution.ofConflations` constructs the resolution;
+{forward (full := TauCeti.ExactStructure.FiniteResolution.length_ofConflations)}`length_ofConflations`
+and
+{forward (full := TauCeti.ExactStructure.FiniteResolution.foldAlternating_ofConflations)}`foldAlternating_ofConflations`
+compute its length and alternating folds. When the composites of successive maps are the
+differentials of a complex vanishing above $`n`,
+{forward (full := TauCeti.ExactStructure.FiniteResolution.toChainComplexOfConflationsIso)}`toChainComplexOfConflationsIso`
+identifies the complex of the resolution with it, compatibly with the augmentation.
 
-The construction follows the description of resolutions by conflations in Theo Bühler,
-*Exact categories*, Section 12, and factors the recursion from
-`TauCeti.ExactStructure.FiniteResolution.ofChainComplex`.
+The construction follows the description of resolutions by conflations in Theo Bühler, _Exact
+categories_, Section 12, and factors the recursion from
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.OfChainComplex")}`TauCeti.ExactStructure.FiniteResolution.ofChainComplex`.
 -/
 
 public section
@@ -45,8 +51,9 @@ variable {Q Z : ℕ → C} (ι : ∀ i, Z (i + 1) ⟶ Q i) (p : ∀ i, Q i ⟶ Z
   (hc : ∀ i (hi : i < n), E.Conflation (ShortComplex.mk (ι i) (p i) (zero i hi)))
   [IsIso (p n)] [P.IsClosedUnderIsomorphisms] (hP : ∀ i ≤ n, P (Q i))
 
-/-- The resolution of `Zᵢ` by the `m` remaining conflations `Zⱼ₊₁ ↪ Qⱼ ↠ Zⱼ`, `i ≤ j < n`,
-ending at `Zₙ ≅ Qₙ`. -/
+/-- The resolution of $`Z_i` by the {lean}`m` remaining conflations
+$`Z_{j+1} \hookrightarrow Q_j \twoheadrightarrow Z_j`, $`i \le j < n`, ending at $`Z_n \cong Q_n`.
+-/
 private noncomputable def go : (m i : ℕ) → i + m = n → FiniteResolution E P (Z i)
   | 0, i, hi => FiniteResolution.base (by
       obtain rfl : i = n := hi
@@ -54,9 +61,9 @@ private noncomputable def go : (m i : ℕ) → i + m = n → FiniteResolution E 
   | m + 1, i, hi => FiniteResolution.step (hP i (by omega)) (ι i) (p i) (zero i (by omega))
       (hc i (by omega)) (go m (i + 1) (by omega))
 
-/-- A chain of conflations `Zᵢ₊₁ ↪ Qᵢ ↠ Zᵢ` for `i < n`, ending in an isomorphism
-`Qₙ ≅ Zₙ`, gives a finite `P`-resolution of `Z₀` when `Q₀, …, Qₙ` satisfy `P`.
-No data or laws in degrees above `n` are used. -/
+/-- A chain of conflations $`Z_{i+1} \hookrightarrow Q_i \twoheadrightarrow Z_i` for $`i < n`,
+ending in an isomorphism $`Q_n \cong Z_n`, gives a finite {lean}`P`-resolution of $`Z_0` when
+$`Q_0, \ldots, Q_n` satisfy {lean}`P`. No data or laws in degrees above {lean}`n` are used. -/
 noncomputable def ofConflations : FiniteResolution E P (Z 0) :=
   go ι p zero hc hP n 0 (zero_add n)
 
@@ -65,7 +72,7 @@ private theorem length_go (m i : ℕ) (hi : i + m = n) : (go ι p zero hc hP m i
   | zero => rw [go, FiniteResolution.length_base]
   | succ m ih => rw [go, FiniteResolution.length_step, ih]
 
-/-- The resolution of a chain of conflations ending in `Qₙ ≅ Zₙ` has length `n`. -/
+/-- The resolution of a chain of conflations ending in $`Q_n \cong Z_n` has length {lean}`n`. -/
 @[simp]
 theorem length_ofConflations : (ofConflations ι p zero hc hP).length = n :=
   length_go ι p zero hc hP n 0 (zero_add n)
@@ -91,8 +98,8 @@ private theorem foldAlternating_go {A : Type*} [AddCommGroup A] (f : ∀ Z : C, 
       congr 3
       omega
 
-/-- **Alternating sums along the resolution of a chain of conflations** are the alternating sums
-`f Q₀ - f Q₁ + ⋯ + (-1)ⁿ f Qₙ` over the resolving terms, for any `f` invariant under
+/-- *Alternating sums along the resolution of a chain of conflations* are the alternating sums
+$`f Q_0 - f Q_1 + \cdots + (-1)^n f Q_n` over the resolving terms, for any {lean}`f` invariant under
 isomorphism. -/
 theorem foldAlternating_ofConflations {A : Type*} [AddCommGroup A] (f : ∀ Z : C, P Z → A)
     (hf : ∀ {Y Z : C} (_ : Y ≅ Z) (hY : P Y) (hZ : P Z), f Y hY = f Z hZ) :
@@ -112,9 +119,9 @@ variable {K : ChainComplex C ℕ} {Z : ℕ → C}
   [IsIso (p n)] [P.IsClosedUnderIsomorphisms] (hP : ∀ i ≤ n, P (K.X i))
   (hzero : ∀ i, n < i → IsZero (K.X i))
 
-/-- The terms of the resolution of `Zᵢ` are the terms `Kᵢ₊ⱼ` of the complex: the identity below
-the last syzygy, the inverse of `Kₙ ≅ Zₙ` at it, and the unique isomorphism of zero objects
-beyond. -/
+/-- The terms of the resolution of $`Z_i` are the terms $`K_{i+j}` of the complex: the identity
+below the last syzygy, the inverse of $`K_n \cong Z_n` at it, and the unique isomorphism of zero
+objects beyond. -/
 private noncomputable def goTermIso :
     (m i : ℕ) → (hi : i + m = n) → (j : ℕ) → (go ι p zero hc hP m i hi).term j ≅ K.X (i + j)
   | 0, i, hi, 0 =>
@@ -176,14 +183,14 @@ private theorem termIso_comm (j : ℕ) :
     goTermIso_comm ι p zero hc hP hzero hd, Category.assoc]
 
 /-- The complex of a resolution built from conflations is the given complex when the
-composites are its differentials below `n` and its terms vanish above `n`. -/
+composites are its differentials below {lean}`n` and its terms vanish above {lean}`n`. -/
 noncomputable def toChainComplexOfConflationsIso :
     (ofConflations ι p zero hc hP).toChainComplex ≅ K :=
   HomologicalComplex.Hom.isoOfComponents (termIso ι p zero hc hP hzero) (by
     rintro _ j rfl
     exact termIso_comm ι p zero hc hP hzero hd j)
 
-/-- The complex isomorphism for a chain of conflations respects its augmentation `p 0`. -/
+/-- The complex isomorphism for a chain of conflations respects its augmentation {lean}`p 0`. -/
 @[reassoc (attr := simp)]
 theorem toChainComplexOfConflationsIso_hom_f_zero_comp :
     (toChainComplexOfConflationsIso ι p zero hc hP hzero hd).hom.f 0 ≫ p 0 =

@@ -13,53 +13,60 @@ public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic complexes over an exact category
 
-A cochain complex `K` over an exact category is **acyclic** when each differential factors as a
-deflation followed by an inflation, `Kⁿ ↠ Zⁿ⁺¹ ↣ Kⁿ⁺¹`, such that every sequence
-`Zⁿ ↣ Kⁿ ↠ Zⁿ⁺¹` is a conflation (Bühler, Definition 10.1). For the abelian exact structure these
-are the exact complexes. Acyclic complexes are the complexes inverted to zero in the derived
-category of an exact category.
+A cochain complex $`K` over an exact category is *acyclic* when each differential factors as a
+deflation followed by an inflation, $`K^n \twoheadrightarrow Z^{n+1} \rightarrowtail K^{n+1}`, such
+that every sequence $`Z^n \rightarrowtail K^n \twoheadrightarrow Z^{n+1}` is a conflation (Bühler,
+Definition 10.1). For the abelian exact structure these are the exact complexes. Acyclic complexes
+are the complexes inverted to zero in the derived category of an exact category.
 
-The acyclic complexes contain zero and are closed under isomorphisms of complexes, shifts and
-direct sums. The main result is **Neeman's lemma**: the mapping cone of a chain map `φ : K ⟶ L`
-between acyclic complexes is acyclic. Write `ZₙK ↣ Kⁿ` and `ZₙL ↣ Lⁿ` for the cycles; `φ` restricts
-to `gₙ : ZₙK ⟶ ZₙL`. The cycles `Wₙ` of the cone are the pushouts of `ZₙK ↣ Kⁿ` along `gₙ`, which
-are extensions of `Zₙ₊₁K` by `ZₙL`, and gluing the pullback square at `n` with the pushout square
-at `n + 1` (`TauCeti.ExactStructure.conflation_shortComplex'_of_isPullback_of_isPushout`) gives the
-conflations `Wₙ ↣ Kⁿ⁺¹ ⊞ Lⁿ ↠ Wₙ₊₁` of the cone.
+The acyclic complexes contain zero and are closed under isomorphisms of complexes, shifts and direct
+sums. The main result is *Neeman's lemma*: the mapping cone of a chain map
+$`\varphi : K \longrightarrow L` between acyclic complexes is acyclic. Write
+$`Z_nK \rightarrowtail K^n` and $`Z_nL \rightarrowtail L^n` for the cycles; $`\varphi` restricts to
+$`g_n : Z_nK \longrightarrow Z_nL`. The cycles $`W_n` of the cone are the pushouts of
+$`Z_nK \rightarrowtail K^n` along $`g_n`, which are extensions of $`Z_{n+1}K` by $`Z_nL`, and gluing
+the pullback square at $`n` with the pushout square at $`n + 1`
+({name}`TauCeti.ExactStructure.conflation_shortComplex'_of_isPullback_of_isPushout`) gives the
+conflations $`W_n \rightarrowtail K^{n+1} \boxplus L^n \twoheadrightarrow W_{n+1}` of the cone.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.AcyclicData`: a factorization of the differentials of a complex
+* {forward}`TauCeti.ExactStructure.AcyclicData`: a factorization of the differentials of a complex
   through conflations.
-* `TauCeti.ExactStructure.acyclic`: the acyclic complexes of an exact structure, characterized by
-  `TauCeti.ExactStructure.acyclic_iff`.
-* `TauCeti.ExactStructure.AcyclicData.map`: acyclicity data mapped by a conflation-exact functor.
+* {forward}`TauCeti.ExactStructure.acyclic`: the acyclic complexes of an exact structure,
+  characterized by {forward}`TauCeti.ExactStructure.acyclic_iff`.
+* {forward}`TauCeti.ExactStructure.AcyclicData.map`: acyclicity data mapped by a conflation-exact
+  functor.
 
 ## Main results
 
-* `TauCeti.ExactStructure.acyclic_biprod`, and instances for isomorphisms, shifts and zero.
-* `TauCeti.ExactStructure.acyclic_mappingCone`: **Neeman's lemma**, the mapping cone of a chain
-  map between acyclic complexes is acyclic.
-* `TauCeti.ExactStructure.acyclic_mappingCone_of_isPushout`: the mapping cone of a map built from
-  pushouts of inflations is acyclic, and `TauCeti.ExactStructure.acyclic_mappingCone_of_iso`:
-  acyclicity of mapping cones is invariant under isomorphisms of arrows.
-* `TauCeti.ExactStructure.AcyclicData.acyclic_of_truncation`: a complex mapping to an acyclic
-  complex by an isomorphism in negative degrees, onto the cycles `Z⁰` in degree `0`, and vanishing
-  above, is acyclic.
-* `TauCeti.ExactStructure.IsConflationExact.map_acyclic`: a conflation-exact functor preserves
-  acyclic complexes.
-* `TauCeti.ExactStructure.abelian_acyclic_iff`: for the canonical exact structure on an abelian
-  category, the acyclic complexes are the complexes exact in every degree.
+* {forward}`TauCeti.ExactStructure.acyclic_biprod`, and instances for isomorphisms, shifts and zero.
+* {forward}`TauCeti.ExactStructure.acyclic_mappingCone`: *Neeman's lemma*, the mapping cone of a
+  chain map between acyclic complexes is acyclic.
+* {forward}`TauCeti.ExactStructure.acyclic_mappingCone_of_isPushout`: the mapping cone of a map
+  built from pushouts of inflations is acyclic, and
+  {forward}`TauCeti.ExactStructure.acyclic_mappingCone_of_iso`: acyclicity of mapping cones is
+  invariant under isomorphisms of arrows.
+* {forward}`TauCeti.ExactStructure.AcyclicData.acyclic_of_truncation`: a complex mapping to an
+  acyclic complex by an isomorphism in negative degrees, onto the cycles $`Z^0` in degree $`0`, and
+  vanishing above, is acyclic.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.map_acyclic`: a conflation-exact functor
+  preserves acyclic complexes.
+* {forward}`TauCeti.ExactStructure.abelian_acyclic_iff`: for the canonical exact structure on an
+  abelian category, the acyclic complexes are the complexes exact in every degree.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Definition 10.1 and Lemma 10.3.
-* Amnon Neeman, *The derived category of an exact category*, J. Algebra **135** (1990),
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Definition 10.1 and Lemma 10.3.
+* Amnon Neeman, _The derived category of an exact category_, J. Algebra *135* (1990),
   388--394, Lemma 1.1.
 -/
 
@@ -77,9 +84,10 @@ namespace ExactStructure
 
 variable (E : ExactStructure C)
 
-/-- A witness that a cochain complex `K` is acyclic for an exact structure `E`: objects `Z n` and
-a factorization `K.X n ↠ Z (n + 1) ↣ K.X (n + 1)` of each differential such that every
-`Z n ↣ K.X n ↠ Z (n + 1)` is a conflation. -/
+/-- A witness that a cochain complex {lean}`K` is acyclic for an exact structure {lean}`E`: objects
+$`Z(n)` and a factorization $`K^n \twoheadrightarrow Z(n + 1) \rightarrowtail K^{n + 1}` of each
+differential such that every $`Z(n) \rightarrowtail K^n \twoheadrightarrow Z(n + 1)` is a
+conflation. -/
 structure AcyclicData (K : CochainComplex C ℤ) where
   /-- The objects of cycles. -/
   Z : ℤ → C
@@ -91,9 +99,10 @@ structure AcyclicData (K : CochainComplex C ℤ) where
   conflation (n : ℤ) : E.Conflation (ShortComplex.mk (i n) (p n) (zero n))
   fac (n : ℤ) : p n ≫ i (n + 1) = K.d n (n + 1)
 
-/-- A cochain complex is **acyclic** for an exact structure `E` when each differential factors as
-a deflation followed by an inflation, `K.X n ↠ Z (n + 1) ↣ K.X (n + 1)`, such that every sequence
-`Z n ↣ K.X n ↠ Z (n + 1)` is a conflation. -/
+/-- A cochain complex is *acyclic* for an exact structure {lean}`E` when each differential factors
+as a deflation followed by an inflation,
+$`K^n \twoheadrightarrow Z(n + 1) \rightarrowtail K^{n + 1}`, such that every sequence
+$`Z(n) \rightarrowtail K^n \twoheadrightarrow Z(n + 1)` is a conflation. -/
 def acyclic : ObjectProperty (CochainComplex C ℤ) := fun K ↦ Nonempty (E.AcyclicData K)
 
 /-- A complex is acyclic exactly when it has acyclicity data. -/
@@ -187,7 +196,9 @@ section descZ
 
 variable {K : CochainComplex C ℤ} (h : E.AcyclicData K)
 
-/-- The morphism out of the cycles `Zⁿ⁺¹` induced by a morphism out of `Kⁿ` killing `Zⁿ ↣ Kⁿ`. -/
+/-- The morphism out of the cycles $`Z^{n+1}` induced by a morphism out of $`K^n` killing
+$`Z^n \rightarrowtail K^n`.
+-/
 noncomputable def descZ {T : C} (n : ℤ) (k : K.X n ⟶ T) (hk : h.i n ≫ k = 0) : h.Z (n + 1) ⟶ T :=
   (E.isKernelCokernelPair _ (h.conflation n)).desc k hk
 
@@ -200,7 +211,8 @@ instance (n : ℤ) : Epi (h.p n) := (E.isDeflation_g (h.conflation n)).epi
 
 instance (n : ℤ) : Mono (h.i n) := (E.isInflation_f (h.conflation n)).mono
 
-/-- The morphism into the cycles `Zⁿ` induced by a morphism into `Kⁿ` killed by `Kⁿ ↠ Zⁿ⁺¹`. -/
+/-- The morphism into the cycles $`Z^n` induced by a morphism into $`K^n` killed by
+$`K^n \twoheadrightarrow Z^{n+1}`. -/
 noncomputable def liftZ {T : C} (n : ℤ) (k : T ⟶ K.X n) (hk : k ≫ h.p n = 0) : T ⟶ h.Z n :=
   (E.isKernelCokernelPair _ (h.conflation n)).lift k hk
 
@@ -215,15 +227,17 @@ section ofTruncation
 
 /-! ### Truncation at an object of cycles
 
-Let `c : K ⟶ L` map a complex `K` vanishing in positive degrees to an acyclic complex `L`, such
-that `c` is an isomorphism in negative degrees and identifies `K⁰` with the cycles `Z⁰ ↣ L⁰`.
-Then `K = (⋯ → L⁻² → L⁻¹ ↠ Z⁰ → 0)` is acyclic, with cycles `Zᵐ` for `m ≤ 0`, and zero above:
-the conflation in degree `0` is `Z⁰ ≅ K⁰ ↠ 0`. -/
+Let $`c : K \longrightarrow L` map a complex $`K` vanishing in positive degrees to an acyclic
+complex $`L`, such that $`c` is an isomorphism in negative degrees and identifies $`K^0` with the
+cycles $`Z^0 \rightarrowtail L^0`. Then
+$`K = (\cdots \to L^{-2} \to L^{-1} \twoheadrightarrow Z^0 \to 0)` is acyclic, with cycles $`Z^m`
+for $`m \le 0`, and zero above: the conflation in degree $`0` is
+$`Z^0 \cong K^0 \twoheadrightarrow 0`. -/
 
 variable {K L : CochainComplex C ℤ} (hL : E.AcyclicData L) (c : K ⟶ L)
   (hc : ∀ m < 0, IsIso (c.f m)) (e : K.X 0 ≅ hL.Z 0)
 
-/-- The cycles of the truncation: those of `L` in degrees `≤ 0`, zero above. -/
+/-- The cycles of the truncation: those of {lean}`L` in degrees $`\le 0`, zero above. -/
 private noncomputable def truncZ : ℤ → C
   | Int.ofNat 0 => hL.Z 0
   | Int.ofNat (_ + 1) => 0
@@ -323,9 +337,10 @@ private noncomputable def ofTruncation : E.AcyclicData K where
   fac m := truncP_truncI hL c hc e he m
 
 include hL hc he in
-/-- **A truncation of an acyclic complex at an object of cycles is acyclic.** If `c : K ⟶ L` is
-an isomorphism in negative degrees, `K` vanishes in positive degrees and `c⁰` is an isomorphism
-`K⁰ ≅ Z⁰` followed by the inflation `Z⁰ ↣ L⁰`, then `K` is acyclic. -/
+/-- *A truncation of an acyclic complex at an object of cycles is acyclic.* If
+$`c : K \longrightarrow L` is an isomorphism in negative degrees, {lean}`K` vanishes in positive
+degrees and $`c^0` is an isomorphism $`K^0 \cong Z^0` followed by the inflation
+$`Z^0 \rightarrowtail L^0`, then {lean}`K` is acyclic. -/
 theorem acyclic_of_truncation : E.acyclic K :=
   (ofTruncation hL c hc e he).acyclic
 
@@ -353,7 +368,7 @@ theorem acyclic_biprod {K L : CochainComplex C ℤ} (hK : E.acyclic K) (hL : E.a
   let ⟨h'⟩ := hL
   ⟨h.biprod h'⟩
 
-/-- **Neeman's lemma**: the mapping cone of a chain map between acyclic complexes is acyclic
+/-- *Neeman's lemma*: the mapping cone of a chain map between acyclic complexes is acyclic
 (Bühler, Lemma 10.3). -/
 theorem acyclic_mappingCone {K L : CochainComplex C ℤ} (φ : K ⟶ L) (hK : E.acyclic K)
     (hL : E.acyclic L) : E.acyclic (CochainComplex.mappingCone φ) := by
@@ -445,18 +460,21 @@ theorem acyclic_mappingCone {K L : CochainComplex C ℤ} (φ : K ⟶ L) (hK : E.
     · simp [reassoc_of% (hke (m + 1))]
     · simp [hkv, B.fac]
 
-/-- **The mapping cone of a map built from pushouts of inflations is acyclic.** Let `φ : K ⟶ L`
-come with objects `Bᵐ`, inflations `j : Bᵐ ↣ Lᵐ` and pushout squares
-```text
+/-- *The mapping cone of a map built from pushouts of inflations is acyclic.* Let
+$`\varphi : K \longrightarrow L` come with objects $`B^m`, inflations $`j : B^m \rightarrowtail L^m`
+and pushout squares
+```
 Bᵐ ──j──▶ Lᵐ
 │q        │u
 ▼         ▼
 Kᵐ⁺¹ ─v─▶ Bᵐ⁺¹
 ```
-such that the differential of `L` is `u ≫ j`, `φ` is `v ≫ j`, the differential of `K` is `v ≫ q`
-and `u ≫ q = 0`. Then the cone of `φ` is acyclic, with cycles `Bᵐ`: the pushout conflations
-`Bᵐ ↣ Lᵐ ⊞ Kᵐ⁺¹ ↠ Bᵐ⁺¹` are its degreewise conflations. This is the dual of the last step of
-Bühler's proof of Theorem 12.7, where such data come from a recursive construction. -/
+such that the differential of {lean}`L` is $`u \gg j`, {lean}`φ` is $`v \gg j`, the differential of
+{lean}`K` is $`v \gg q` and $`u \gg q = 0`. Then the cone of {lean}`φ` is acyclic, with cycles
+$`B^m`: the pushout conflations
+$`B^m \rightarrowtail L^m \boxplus K^{m+1} \twoheadrightarrow B^{m+1}` are its degreewise
+conflations. This is the dual of the last step of Bühler's proof of Theorem 12.7, where such data
+come from a recursive construction. -/
 theorem acyclic_mappingCone_of_isPushout {K L : CochainComplex C ℤ} (φ : K ⟶ L) (B : ℤ → C)
     (j : ∀ m, B m ⟶ L.X m) (q : ∀ m, B m ⟶ K.X (m + 1)) (u : ∀ m, L.X m ⟶ B (m + 1))
     (v : ∀ m, K.X m ⟶ B m) (hj : ∀ m, E.IsInflation (j m))
@@ -510,7 +528,7 @@ theorem acyclic_mappingCone_of_isPushout {K L : CochainComplex C ℤ} (φ : K �
     · simp [hd]
 
 /-- Acyclicity of mapping cones is invariant under isomorphisms of arrows, through Mathlib's
-`HomologicalComplex.homotopyCofiber.mapArrowIso`. -/
+{name}`HomologicalComplex.homotopyCofiber.mapArrowIso`. -/
 theorem acyclic_mappingCone_of_iso {K₁ L₁ K₂ L₂ : CochainComplex C ℤ} {φ₁ : K₁ ⟶ L₁}
     {φ₂ : K₂ ⟶ L₂} (a : K₁ ≅ K₂) (b : L₁ ≅ L₂) (comm : φ₁ ≫ b.hom = a.hom ≫ φ₂)
     (h : E.acyclic (CochainComplex.mappingCone φ₂)) :
@@ -524,7 +542,7 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasBinaryBi
   {E} {E' : ExactStructure D} {F : C ⥤ D} [F.Additive]
 
 /-- Acyclicity data mapped by a conflation-exact functor: the cycles, inflations and deflations
-are the images under `F`. -/
+are the images under {lean}`F`. -/
 def AcyclicData.map (hF : E.IsConflationExact E' F) {K : CochainComplex C ℤ}
     (h : E.AcyclicData K) : E'.AcyclicData ((F.mapHomologicalComplex (.up ℤ)).obj K) where
   Z n := F.obj (h.Z n)
@@ -534,7 +552,7 @@ def AcyclicData.map (hF : E.IsConflationExact E' F) {K : CochainComplex C ℤ}
   conflation n := hF.map_conflation (h.conflation n)
   fac n := by rw [← F.map_comp, h.fac]; rfl
 
-/-- **A conflation-exact functor preserves acyclic complexes.** -/
+/-- *A conflation-exact functor preserves acyclic complexes.* -/
 theorem IsConflationExact.map_acyclic (hF : E.IsConflationExact E' F) {K : CochainComplex C ℤ}
     (hK : E.acyclic K) : E'.acyclic ((F.mapHomologicalComplex (.up ℤ)).obj K) :=
   (((E.acyclic_iff K).1 hK).some.map hF).acyclic
@@ -545,8 +563,8 @@ section Abelian
 
 variable {A : Type*} [Category* A] [Abelian A]
 
-/-- **For the canonical exact structure on an abelian category, a complex is acyclic exactly when
-it is exact in every degree.** -/
+/-- *For the canonical exact structure on an abelian category, a complex is acyclic exactly when
+it is exact in every degree.* -/
 theorem abelian_acyclic_iff (K : CochainComplex A ℤ) : (abelian A).acyclic K ↔ K.Acyclic := by
   -- An exact complex has the conflations `Zⁿ ↣ Kⁿ ↠ Zⁿ⁺¹` of its cycles. Conversely, the
   -- differentials into and out of `Kⁿ⁺¹` are an epimorphism followed by `Zⁿ⁺¹ ↣ Kⁿ⁺¹` and

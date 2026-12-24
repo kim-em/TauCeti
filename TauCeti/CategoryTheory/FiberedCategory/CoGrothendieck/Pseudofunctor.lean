@@ -9,36 +9,51 @@ public import TauCeti.CategoryTheory.FiberedCategory.Pseudofunctor
 public import Mathlib.CategoryTheory.FiberedCategory.Grothendieck
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 
+set_option doc.verso true
+
 /-!
 # A pseudofunctor and the pseudofunctor of a cleavage of its Grothendieck construction
 
-Let `F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat` be a pseudofunctor. Mathlib shows that the projection
-`Pseudofunctor.CoGrothendieck.forget F : ∫ᶜ F ⥤ 𝒮` is fibred, with canonical cartesian lifts
-`CoGrothendieck.cartesianLift`, and that the functors `F.obj S ⥤ Fiber (forget F) S`
-(`CoGrothendieck.toFiber`) are equivalences. For any cleavage `L` of `forget F`, this file
-assembles these functors into a strong transformation
-`CoGrothendieck.toPseudofunctorStrongTrans L : F ⟶ L.pseudofunctor` to the pseudofunctor of the
-cleavage. Its naturality isomorphisms `CoGrothendieck.toFiberPullbackIso` compare the image of
-`f^* b` with the chosen pullback of the image of `b`; both are domains of cartesian lifts of `f`
-([Stacks, Tag 02XJ](https://stacks.math.columbia.edu/tag/02XJ)). With the converse direction
-`Cleavage.fromCoGrothendieck` of `TauCeti.CategoryTheory.FiberedCategory.CoGrothendieck.Basic`, this
-compares pseudofunctors with fibred categories in both directions.
+Let $`F : \operatorname{LocallyDiscrete}(\mathcal{S}^{\mathrm{op}}) \to \mathbf{Cat}` be a
+pseudofunctor. Mathlib shows that the projection
+$`\operatorname{forget} F : \int^{c} F \to \mathcal{S}`
+({name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.forget)}`CoGrothendieck.forget`)
+is fibred, with canonical cartesian lifts
+({name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.cartesianLift)}`CoGrothendieck.cartesianLift`),
+and that the functors $`F(S) \to \operatorname{Fiber}(\operatorname{forget} F, S)`
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toFiber)}`CoGrothendieck.toFiber`)
+are equivalences. For any cleavage $`L` of $`\operatorname{forget} F`, this file assembles these
+functors into a strong transformation
+$`\operatorname{toPseudofunctorStrongTrans} L : F \longrightarrow L.\mathrm{pseudofunctor}`
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toPseudofunctorStrongTrans)}`CoGrothendieck.toPseudofunctorStrongTrans`)
+to the pseudofunctor of the cleavage. Its naturality isomorphisms
+{forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toFiberPullbackIso)}`CoGrothendieck.toFiberPullbackIso`
+compare the image of $`f^* b` with the chosen pullback of the image of $`b`; both are domains of
+cartesian lifts of $`f` ([Stacks, Tag 02XJ](https://stacks.math.columbia.edu/tag/02XJ)). With the
+converse direction, the functor from the Grothendieck construction of the pseudofunctor of a
+cleavage back to the fibred category (constructed in the sibling file on that Grothendieck
+construction), this compares pseudofunctors with fibred categories in both directions.
 
-The components of `toPseudofunctorStrongTrans L` are equivalences, so it is an equivalence in the
-bicategory of pseudofunctors (`CoGrothendieck.toPseudofunctorEquivalence`, by Tau Ceti's
-`StrongTrans.equivalenceOfIsEquivalence`). Hence `F` is a prestack (resp. stack) for a topology `J`
-if and only if the pseudofunctor of any cleavage of `forget F` is
-(`CoGrothendieck.isPrestack_iff_isPrestack_pseudofunctor`,
-`CoGrothendieck.isStack_iff_isStack_pseudofunctor`).
+The components of $`\operatorname{toPseudofunctorStrongTrans} L` are equivalences, so it is an
+equivalence in the bicategory of pseudofunctors
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toPseudofunctorEquivalence)}`CoGrothendieck.toPseudofunctorEquivalence`,
+by Tau Ceti's
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.equivalenceOfIsEquivalence)}`StrongTrans.equivalenceOfIsEquivalence`).
+Hence $`F` is a prestack (resp. stack) for a topology $`J` if and only if the pseudofunctor of any
+cleavage of $`\operatorname{forget} F` is
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.isPrestack_iff_isPrestack_pseudofunctor)}`CoGrothendieck.isPrestack_iff_isPrestack_pseudofunctor`,
+{forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.isStack_iff_isStack_pseudofunctor)}`CoGrothendieck.isStack_iff_isStack_pseudofunctor`).
 
-The fibres of `∫ᶜ F` live in the universes `max u₁ u₂` and `max v₁ v₂`, so `F` is taken with
-values in `Cat.{max v₁ v₂, max u₁ u₂}`, as for pseudofunctors on a large site.
+The fibres of $`\int^{c} F` live in the universes $`\max(u_1, u_2)` and $`\max(v_1, v_2)`, so $`F`
+is taken with values in {name (full := CategoryTheory.Cat)}`Cat` at universe levels
+$`\max(v_1, v_2)` (morphisms) and $`\max(u_1, u_2)` (objects), as for pseudofunctors on a large
+site.
 
 ## References
 
 * [Stacks Project, Section 02XJ](https://stacks.math.columbia.edu/tag/02XJ)
-* [A. Vistoli, *Notes on Grothendieck topologies, fibered categories and descent
-  theory*][vistoli2004]
+* {cite "vistoli2004"}[A. Vistoli, _Notes on Grothendieck topologies, fibered categories and
+  descent theory_]
 -/
 
 public section
@@ -52,12 +67,13 @@ open Opposite Bicategory CategoryTheory.Functor Fiber CategoryTheory.Pseudofunct
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
   (F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{max v₁ v₂, max u₁ u₂})
 
-/-- The functor from `F.obj S` to the fibre of `forget F` over `S`, an equivalence. -/
+/-- The functor from {lean}`F.obj ⟨op S⟩` to the fibre of {lean}`forget F` over {lean}`S`, an
+equivalence. -/
 noncomputable abbrev toFiber (S : 𝒮) : F.obj ⟨op S⟩ ⥤ Fiber (forget F) S :=
   Fiber.inducedFunctor (comp_const F S)
 
-/-- Mathlib's canonical cartesian lift `CoGrothendieck.cartesianLift`, between the images under
-`toFiber`. -/
+/-- Mathlib's canonical cartesian lift {name}`CoGrothendieck.cartesianLift`, between the images
+under {name}`toFiber`. -/
 noncomputable abbrev toFiberLift {R S : 𝒮} (f : R ⟶ S) (b : F.obj ⟨op S⟩) :
     fiberInclusion.obj ((toFiber F R).obj ((F.map f.op.toLoc).toFunctor.obj b)) ⟶
       fiberInclusion.obj ((toFiber F S).obj b) :=
@@ -70,9 +86,9 @@ instance {R S : 𝒮} (f : R ⟶ S) (b : F.obj ⟨op S⟩) :
 
 variable {F} (L : (forget F).Cleavage)
 
-/-- The chosen pullback of `toFiber F S b` along `f` is `toFiber F R (f^* b)`, up to the
-isomorphism comparing the cartesian lift of the cleavage with the canonical cartesian lift
-`CoGrothendieck.cartesianLift`. -/
+/-- The chosen pullback along {lean}`f` of the image under {lean}`toFiber F S` of an object $`b`
+is the image under {lean}`toFiber F R` of $`f^* b`, up to the isomorphism comparing the cartesian
+lift of the cleavage with the canonical cartesian lift {name}`CoGrothendieck.cartesianLift`. -/
 noncomputable def toFiberPullbackIso {R S : 𝒮} (f : R ⟶ S) :
     (F.map f.op.toLoc).toFunctor ⋙ toFiber F R ≅ toFiber F S ⋙ L.pullback f :=
   NatIso.ofComponents
@@ -97,7 +113,7 @@ noncomputable def toFiberPullbackIso {R S : 𝒮} (f : R ⟶ S) :
           ← Cat.Hom₂.comp_app]
         simp [← Functor.map_comp_assoc]))
 
-/-- `toFiberPullbackIso` followed by the cartesian lift of the cleavage is the canonical
+/-- {name}`toFiberPullbackIso` followed by the cartesian lift of the cleavage is the canonical
 cartesian lift. -/
 @[reassoc (attr := simp)]
 lemma toFiberPullbackIso_hom_app_fac {R S : 𝒮} (f : R ⟶ S) (b : F.obj ⟨op S⟩) :
@@ -105,8 +121,8 @@ lemma toFiberPullbackIso_hom_app_fac {R S : 𝒮} (f : R ⟶ S) (b : F.obj ⟨op
       toFiberLift F f b :=
   isoOfIsCartesian_hom_fac _ _ _
 
-/-- `toFiberPullbackIso` is compatible with the composition isomorphisms of `F` and of the
-cleavage. -/
+/-- {name}`toFiberPullbackIso` is compatible with the composition isomorphisms of {lean}`F` and of
+the cleavage. -/
 lemma toFiberPullbackIso_hom_app_pullbackComp'_hom_app {R S T : 𝒮} (f : R ⟶ S) (g : S ⟶ T)
     (b : F.obj ⟨op T⟩) :
     (toFiberPullbackIso L (f ≫ g)).hom.app b ≫
@@ -136,8 +152,8 @@ lemma toFiberPullbackIso_hom_app_pullbackComp'_hom_app {R S T : 𝒮} (f : R ⟶
     rw [mapComp'_eq_mapComp]
     simp [F.mapComp_id_right_inv_app, Strict.rightUnitor_eqToIso, PrelaxFunctor.map₂_eqToHom]
 
-/-- The strong transformation from `F` to the pseudofunctor of a cleavage of `forget F`, with
-components `toFiber F S` and naturality isomorphisms `toFiberPullbackIso`. -/
+/-- The strong transformation from {lean}`F` to the pseudofunctor of a cleavage of {lean}`forget F`,
+with components {lean}`toFiber F` and naturality isomorphisms {name}`toFiberPullbackIso`. -/
 -- The body is exposed so that the naturality isomorphisms can be stated: their endpoints are the
 -- components only by definition.
 @[expose]
@@ -177,19 +193,19 @@ noncomputable def toPseudofunctorStrongTrans : F ⟶ L.pseudofunctor where
     rw [← mapComp'_eq_mapComp]
     exact toFiberPullbackIso_hom_app_pullbackComp'_hom_app L g.as.unop f.as.unop b
 
-/-- The components of `toPseudofunctorStrongTrans`. -/
+/-- The components of {name}`toPseudofunctorStrongTrans`. -/
 @[simp]
 lemma toPseudofunctorStrongTrans_app (S : LocallyDiscrete 𝒮ᵒᵖ) :
     (toPseudofunctorStrongTrans L).app S = (toFiber F S.as.unop).toCatHom :=
   (rfl)
 
-/-- The naturality isomorphisms of `toPseudofunctorStrongTrans`. -/
+/-- The naturality isomorphisms of {name}`toPseudofunctorStrongTrans`. -/
 @[simp]
 lemma toPseudofunctorStrongTrans_naturality {S T : LocallyDiscrete 𝒮ᵒᵖ} (f : S ⟶ T) :
     (toPseudofunctorStrongTrans L).naturality f = Cat.Hom.isoMk (toFiberPullbackIso L f.as.unop) :=
   (rfl)
 
-/-- The components of `toPseudofunctorStrongTrans L` are equivalences. -/
+/-- The components of {lean}`toPseudofunctorStrongTrans L` are equivalences. -/
 lemma isEquivalence_toPseudofunctorStrongTrans_app (U : 𝒮) :
     ((toPseudofunctorStrongTrans L).app (.mk (op U))).toFunctor.IsEquivalence :=
   inferInstanceAs (toFiber F U).IsEquivalence
@@ -198,12 +214,12 @@ instance (a : LocallyDiscrete 𝒮ᵒᵖ) :
     ((toPseudofunctorStrongTrans L).app a).toFunctor.IsEquivalence :=
   isEquivalence_toPseudofunctorStrongTrans_app L a.as.unop
 
-/-- `F` is equivalent to the pseudofunctor of any cleavage of `forget F`, through
-`toPseudofunctorStrongTrans`. -/
+/-- {lean}`F` is equivalent to the pseudofunctor of any cleavage of {lean}`forget F`, through
+{name}`toPseudofunctorStrongTrans`. -/
 noncomputable def toPseudofunctorEquivalence : Bicategory.Equivalence F L.pseudofunctor :=
   (toPseudofunctorStrongTrans L).equivalenceOfIsEquivalence
 
-/-- The forward transformation of `toPseudofunctorEquivalence`. -/
+/-- The forward transformation of {name}`toPseudofunctorEquivalence`. -/
 @[simp]
 lemma toPseudofunctorEquivalence_hom :
     (toPseudofunctorEquivalence L).hom = toPseudofunctorStrongTrans L :=
@@ -211,11 +227,11 @@ lemma toPseudofunctorEquivalence_hom :
 
 variable (J : GrothendieckTopology 𝒮)
 
-/-- `F` is a prestack iff the pseudofunctor of a cleavage of `forget F` is. -/
+/-- {lean}`F` is a prestack iff the pseudofunctor of a cleavage of {lean}`forget F` is. -/
 lemma isPrestack_iff_isPrestack_pseudofunctor : F.IsPrestack J ↔ L.pseudofunctor.IsPrestack J :=
   isPrestack_iff_of_isEquivalence _ (isEquivalence_toPseudofunctorStrongTrans_app L)
 
-/-- `F` is a stack iff the pseudofunctor of a cleavage of `forget F` is. -/
+/-- {lean}`F` is a stack iff the pseudofunctor of a cleavage of {lean}`forget F` is. -/
 lemma isStack_iff_isStack_pseudofunctor : F.IsStack J ↔ L.pseudofunctor.IsStack J :=
   isStack_iff_of_isEquivalence _ (isEquivalence_toPseudofunctorStrongTrans_app L)
 

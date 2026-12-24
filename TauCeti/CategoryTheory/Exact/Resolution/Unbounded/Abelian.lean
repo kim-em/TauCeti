@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Exact.Resolution.Unbounded.Basic
 public import TauCeti.CategoryTheory.Abelian.Projective.Resolution
 public import TauCeti.Algebra.Homology.ChainComplex.Exact
 
+set_option doc.verso true
+
 /-!
 # Relative projective resolutions in an abelian category
 
@@ -18,14 +20,14 @@ conflations can use Mathlib's comparison and Ext APIs, without an enough-project
 on the entire category.
 
 The exactness argument is the unbounded counterpart of
-`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution`. The quasi-isomorphism
-argument follows Mathlib's `CategoryTheory.ProjectiveResolution.of`, by Markus Himmel,
-Kim Morrison, Jakob von Raumer and Joël Riou.
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.ProjectiveResolution")}`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution`.
+The quasi-isomorphism argument follows Mathlib's {name}`CategoryTheory.ProjectiveResolution.of`, by
+Markus Himmel, Kim Morrison, Jakob von Raumer and Joël Riou.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Section 12.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 2.2.
+* Theo Bühler, _Exact categories_, Section 12.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 2.2.
 -/
 
 public section

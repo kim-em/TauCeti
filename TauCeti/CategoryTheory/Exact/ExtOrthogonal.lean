@@ -14,51 +14,58 @@ public import TauCeti.CategoryTheory.Exact.FullSubcategory
 public import TauCeti.CategoryTheory.ObjectProperty.Extensions
 
 import TauCeti.Algebra.Homology.Ext.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext-orthogonal subcategories of an abelian category
 
-Let `C` be an abelian category and `P` a property of objects of `C`. The objects `X` with
-`Extⁿ(X, Y) = 0` for every `Y` satisfying `P` form the `Ext`-left-orthogonal
-`P.extLeftOrthogonal n`. The objects `Y` with `Extⁿ(X, Y) = 0` for every `X` satisfying `P` form
-`P.extRightOrthogonal n`. Both properties and their intersections over all positive degrees are
-closed under extensions, isomorphisms, retracts and finite biproducts. The
-positive left orthogonal is closed under kernels of epimorphisms between its objects, and the
-positive right orthogonal is closed under cokernels of monomorphisms between its objects.
+Let $`C` be an abelian category and $`P` a property of objects of $`C`. The objects $`X` with
+$`\operatorname{Ext}^n(X, Y) = 0` for every $`Y` satisfying $`P` form the
+$`\operatorname{Ext}`-left-orthogonal {forward}`CategoryTheory.ObjectProperty.extLeftOrthogonal` of
+$`P` in degree $`n`. The objects $`Y` with $`\operatorname{Ext}^n(X, Y) = 0` for every $`X`
+satisfying $`P` form {forward}`CategoryTheory.ObjectProperty.extRightOrthogonal` of $`P` in degree
+$`n`. Both properties and their intersections over all positive degrees are closed under extensions,
+isomorphisms, retracts and finite biproducts. The positive left orthogonal is closed under kernels
+of epimorphisms between its objects, and the positive right orthogonal is closed under cokernels of
+monomorphisms between its objects.
 
-The degreewise left orthogonal carries the exact structure inherited from `C`. In degree one,
-a projective object `Q` of `C` satisfying `P` is both projective and injective for this exact
-structure. Every inflation `X ↪ Y` in the orthogonal has a cokernel `Z` with `Ext¹(Z, Q) = 0`,
-so morphisms `X ⟶ Q` extend along it. For `P` the projective objects, this is the setting of
-complete resolutions by projectives.
+The degreewise left orthogonal carries the exact structure inherited from $`C`. In degree one, a
+projective object $`Q` of $`C` satisfying $`P` is both projective and injective for this exact
+structure. Every inflation $`X \hookrightarrow Y` in the orthogonal has a cokernel $`Z` with
+$`\operatorname{Ext}^1(Z, Q) = 0`, so morphisms $`X \longrightarrow Q` extend along it. For $`P` the
+projective objects, this is the setting of complete resolutions by projectives.
 
 ## Main definitions
 
-* `CategoryTheory.ObjectProperty.extLeftOrthogonal` and
-  `CategoryTheory.ObjectProperty.extRightOrthogonal` are the degreewise orthogonals.
-* `CategoryTheory.ObjectProperty.positiveExtLeftOrthogonal` and
-  `CategoryTheory.ObjectProperty.positiveExtRightOrthogonal` impose vanishing in all positive
-  degrees.
-* `CategoryTheory.ObjectProperty.extLeftOrthogonalExactStructure`: its exact structure, inherited
-  from the abelian structure of `C`.
+* {forward}`CategoryTheory.ObjectProperty.extLeftOrthogonal` and
+  {forward}`CategoryTheory.ObjectProperty.extRightOrthogonal` are the degreewise orthogonals.
+* {forward}`CategoryTheory.ObjectProperty.positiveExtLeftOrthogonal` and
+  {forward}`CategoryTheory.ObjectProperty.positiveExtRightOrthogonal` impose vanishing in all
+  positive degrees.
+* {forward}`CategoryTheory.ObjectProperty.extLeftOrthogonalExactStructure`: its exact structure,
+  inherited from the abelian structure of $`C`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isExtensionClosed_extLeftOrthogonal`: the orthogonal is closed
-  under extensions.
-* `CategoryTheory.ObjectProperty.gc_positiveExtRightOrthogonal_positiveExtLeftOrthogonal`
+* {forward}`CategoryTheory.ObjectProperty.isExtensionClosed_extLeftOrthogonal`: the orthogonal is
+  closed under extensions.
+* {forward}`CategoryTheory.ObjectProperty.gc_positiveExtRightOrthogonal_positiveExtLeftOrthogonal`
   relates the two positive orthogonals by a Galois connection with the opposite order.
-* `CategoryTheory.ObjectProperty.positiveExtLeftOrthogonal_kernel` and
-  `CategoryTheory.ObjectProperty.positiveExtRightOrthogonal_cokernel` give the kernel and
+* {forward}`CategoryTheory.ObjectProperty.positiveExtLeftOrthogonal_kernel` and
+  {forward}`CategoryTheory.ObjectProperty.positiveExtRightOrthogonal_cokernel` give the kernel and
   cokernel closure of the positive orthogonals.
-* `extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_exists_epi` and
-  `extLeftOrthogonal_one_eq_positiveExtLeftOrthogonal_of_exists_mono`
+* {forward (full := CategoryTheory.ObjectProperty.extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_exists_epi)}`extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_exists_epi`
+  and
+  {forward (full := CategoryTheory.ObjectProperty.extLeftOrthogonal_one_eq_positiveExtLeftOrthogonal_of_exists_mono)}`extLeftOrthogonal_one_eq_positiveExtLeftOrthogonal_of_exists_mono`
   deduce positive orthogonality from degree one by dimension shifting.
-* `CategoryTheory.ObjectProperty.extLeftOrthogonalExactStructure_conflation_iff`: its conflations
-  are the short exact sequences of `C`.
-* `CategoryTheory.ObjectProperty.isProjective_extLeftOrthogonalExactStructure` and
-  `CategoryTheory.ObjectProperty.isInjective_extLeftOrthogonalExactStructure`: in degree one, a
-  projective object of `C` satisfying `P` is projective and injective for this exact structure.
+* {forward}`CategoryTheory.ObjectProperty.extLeftOrthogonalExactStructure_conflation_iff`: its
+  conflations are the short exact sequences of $`C`.
+* {forward}`CategoryTheory.ObjectProperty.isProjective_extLeftOrthogonalExactStructure` and
+  {forward}`CategoryTheory.ObjectProperty.isInjective_extLeftOrthogonalExactStructure`: in degree
+  one, a projective object of $`C` satisfying $`P` is projective and injective for this exact
+  structure.
 -/
 
 public section
@@ -71,32 +78,33 @@ namespace CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] (P : ObjectProperty C)
 
-/-- The `Ext`-left-orthogonal of `P` in degree `n`: the objects `X` with `Extⁿ(X, Y) = 0` for every
-`Y` satisfying `P`. -/
+/-- The {name}`Ext`-left-orthogonal of {lean}`P` in degree {lean}`n`: the objects $`X` with
+$`\operatorname{Ext}^n(X, Y) = 0` for every $`Y` satisfying {lean}`P`. -/
 def extLeftOrthogonal (n : ℕ) : ObjectProperty C :=
   fun X ↦ ∀ ⦃Y : C⦄, P Y → ∀ x : Ext.{w} X Y n, x = 0
 
-/-- The `Ext`-right-orthogonal of `P` in degree `n` consists of the objects `Y` with
-`Extⁿ(X, Y) = 0` for every `X` satisfying `P`. -/
+/-- The {name}`Ext`-right-orthogonal of {lean}`P` in degree {lean}`n` consists of the objects $`Y`
+with $`\operatorname{Ext}^n(X, Y) = 0` for every $`X` satisfying {lean}`P`. -/
 def extRightOrthogonal (n : ℕ) : ObjectProperty C :=
   fun Y ↦ ∀ ⦃X : C⦄, P X → ∀ x : Ext.{w} X Y n, x = 0
 
 variable {P} in
-/-- An object lies in the `Ext`-left-orthogonal of `P` in degree `n` when it has no `n`-th
-extensions by objects satisfying `P`. -/
+/-- An object lies in the {name}`Ext`-left-orthogonal of {lean}`P` in degree {lean}`n` when it has
+no {lean}`n`-th extensions by objects satisfying {lean}`P`. -/
 theorem extLeftOrthogonal_iff {n : ℕ} {X : C} :
     P.extLeftOrthogonal n X ↔ ∀ ⦃Y : C⦄, P Y → ∀ x : Ext.{w} X Y n, x = 0 :=
   Iff.rfl
 
 variable {P} in
-/-- An object `Y` lies in the `Ext`-right-orthogonal of `P` in degree `n` exactly when every
-`n`-th extension of an object satisfying `P` by `Y` vanishes. -/
+/-- An object {lean}`Y` lies in the {name}`Ext`-right-orthogonal of {lean}`P` in degree {lean}`n`
+exactly when every {lean}`n`-th extension of an object satisfying {lean}`P` by {lean}`Y` vanishes.
+-/
 theorem extRightOrthogonal_iff {n : ℕ} {Y : C} :
     P.extRightOrthogonal n Y ↔ ∀ ⦃X : C⦄, P X → ∀ x : Ext.{w} X Y n, x = 0 :=
   Iff.rfl
 
 /-- A projective object has no extensions of positive degree, so it lies in every positive
-`Ext`-left-orthogonal. -/
+{name}`Ext`-left-orthogonal. -/
 theorem extLeftOrthogonal_of_projective (X : C) [Projective X] (n : ℕ) :
     P.extLeftOrthogonal (n + 1) X :=
   fun _ _ x ↦ Ext.eq_zero_of_projective x
@@ -106,7 +114,7 @@ theorem extRightOrthogonal_of_injective (Y : C) [Injective Y] (n : ℕ) :
     P.extRightOrthogonal (n + 1) Y :=
   fun _ _ x ↦ Ext.eq_zero_of_injective x
 
-/-- **Extension closure**: the `Ext`-left-orthogonal of `P` is closed under extensions. -/
+/-- *Extension closure*: the {name}`Ext`-left-orthogonal of {lean}`P` is closed under extensions. -/
 theorem isExtensionClosed_extLeftOrthogonal (n : ℕ) :
     (ExactStructure.abelian C).IsExtensionClosed (P.extLeftOrthogonal n) where
   prop_X₂ {S} hS h₁ h₃ Y hY x := by
@@ -150,29 +158,29 @@ instance (n : ℕ) : (P.extLeftOrthogonal n).IsClosedUnderBinaryProducts :=
 
 /-! ### Positive Ext orthogonals -/
 
-/-- The left orthogonal of `P` in all positive `Ext` degrees. -/
+/-- The left orthogonal of {lean}`P` in all positive {name}`Ext` degrees. -/
 def positiveExtLeftOrthogonal : ObjectProperty C :=
   ⨅ n : ℕ, P.extLeftOrthogonal (n + 1)
 
-/-- The right orthogonal of `P` in all positive `Ext` degrees. -/
+/-- The right orthogonal of {lean}`P` in all positive {name}`Ext` degrees. -/
 def positiveExtRightOrthogonal : ObjectProperty C :=
   ⨅ n : ℕ, P.extRightOrthogonal (n + 1)
 
 variable {P} in
-/-- An object is in the positive `Ext`-left-orthogonal of `P` exactly when it is in the
+/-- An object is in the positive {name}`Ext`-left-orthogonal of {lean}`P` exactly when it is in the
 degreewise left orthogonal in every positive degree. -/
 theorem positiveExtLeftOrthogonal_iff {X : C} :
     P.positiveExtLeftOrthogonal X ↔ ∀ n : ℕ, P.extLeftOrthogonal (n + 1) X := by
   simp only [positiveExtLeftOrthogonal, iInf_apply, iInf_Prop_eq]
 
 variable {P} in
-/-- An object is in the positive `Ext`-right-orthogonal of `P` exactly when it is in the
+/-- An object is in the positive {name}`Ext`-right-orthogonal of {lean}`P` exactly when it is in the
 degreewise right orthogonal in every positive degree. -/
 theorem positiveExtRightOrthogonal_iff {Y : C} :
     P.positiveExtRightOrthogonal Y ↔ ∀ n : ℕ, P.extRightOrthogonal (n + 1) Y := by
   simp only [positiveExtRightOrthogonal, iInf_apply, iInf_Prop_eq]
 
-/-- Objects satisfying `P` are left orthogonal to its positive `Ext`-right-orthogonal in
+/-- Objects satisfying {lean}`P` are left orthogonal to its positive {name}`Ext`-right-orthogonal in
 every positive degree. -/
 theorem le_extLeftOrthogonal_positiveExtRightOrthogonal (n : ℕ) :
     P ≤ P.positiveExtRightOrthogonal.extLeftOrthogonal (n + 1) := by
@@ -181,7 +189,7 @@ theorem le_extLeftOrthogonal_positiveExtRightOrthogonal (n : ℕ) :
   intro Y hY x
   exact extRightOrthogonal_iff.1 (positiveExtRightOrthogonal_iff.1 hY n) hX x
 
-/-- Objects satisfying `P` are right orthogonal to its positive `Ext`-left-orthogonal in
+/-- Objects satisfying {lean}`P` are right orthogonal to its positive {name}`Ext`-left-orthogonal in
 every positive degree. -/
 theorem le_extRightOrthogonal_positiveExtLeftOrthogonal (n : ℕ) :
     P ≤ P.positiveExtLeftOrthogonal.extRightOrthogonal (n + 1) := by
@@ -190,14 +198,14 @@ theorem le_extRightOrthogonal_positiveExtLeftOrthogonal (n : ℕ) :
   intro X hX x
   exact extLeftOrthogonal_iff.1 (positiveExtLeftOrthogonal_iff.1 hX n) hY x
 
-/-- An object property is contained in the positive `Ext`-left-orthogonal of its positive
-`Ext`-right-orthogonal. -/
+/-- An object property is contained in the positive {name}`Ext`-left-orthogonal of its positive
+{name}`Ext`-right-orthogonal. -/
 theorem le_positiveExtLeftOrthogonal_positiveExtRightOrthogonal :
     P ≤ P.positiveExtRightOrthogonal.positiveExtLeftOrthogonal :=
   le_iInf P.le_extLeftOrthogonal_positiveExtRightOrthogonal
 
-/-- An object property is contained in the positive `Ext`-right-orthogonal of its positive
-`Ext`-left-orthogonal. -/
+/-- An object property is contained in the positive {name}`Ext`-right-orthogonal of its positive
+{name}`Ext`-left-orthogonal. -/
 theorem le_positiveExtRightOrthogonal_positiveExtLeftOrthogonal :
     P ≤ P.positiveExtLeftOrthogonal.positiveExtRightOrthogonal :=
   le_iInf P.le_extRightOrthogonal_positiveExtLeftOrthogonal
@@ -295,8 +303,8 @@ theorem positiveExtLeftOrthogonal_le_positiveExtLeftOrthogonal_iff (Q : ObjectPr
     (Q.le_positiveExtRightOrthogonal_positiveExtLeftOrthogonal.trans h)
 
 /-- Degree-one right orthogonality implies vanishing in all positive degrees if every
-higher extension of an object satisfying `P` pulls back to zero along an epimorphism
-whose kernel satisfies `P`. -/
+higher extension of an object satisfying {lean}`P` pulls back to zero along an epimorphism
+whose kernel satisfies {lean}`P`. -/
 theorem extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_exists_epi
     (h : ∀ (n : ℕ) {X Y : C}, P X → ∀ e : Ext.{w} X Y (n + 2),
       ∃ (Z : C) (f : Z ⟶ X), Epi f ∧ P (kernel f) ∧ (Ext.mk₀ f).comp e (zero_add _) = 0) :
@@ -319,8 +327,8 @@ theorem extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_exists_epi
   · exact fun Y hY ↦ positiveExtRightOrthogonal_iff.1 hY 0
 
 /-- Degree-one left orthogonality implies vanishing in all positive degrees if every
-higher extension by an object satisfying `P` pushes forward to zero along a monomorphism
-whose cokernel satisfies `P`. -/
+higher extension by an object satisfying {lean}`P` pushes forward to zero along a monomorphism
+whose cokernel satisfies {lean}`P`. -/
 theorem extLeftOrthogonal_one_eq_positiveExtLeftOrthogonal_of_exists_mono
     (h : ∀ (n : ℕ) {X Y : C}, P Y → ∀ e : Ext.{w} X Y (n + 2),
       ∃ (Z : C) (f : Y ⟶ Z), Mono f ∧ P (cokernel f) ∧ e.comp (Ext.mk₀ f) (add_zero _) = 0) :
@@ -342,12 +350,12 @@ theorem extLeftOrthogonal_one_eq_positiveExtLeftOrthogonal_of_exists_mono
       exact ha.symm.trans he₀
   · exact fun X hX ↦ positiveExtLeftOrthogonal_iff.1 hX 0
 
-/-- Every projective object lies in the positive `Ext`-left-orthogonal of `P`. -/
+/-- Every projective object lies in the positive {name}`Ext`-left-orthogonal of {lean}`P`. -/
 theorem positiveExtLeftOrthogonal_of_projective (X : C) [Projective X] :
     P.positiveExtLeftOrthogonal X :=
   positiveExtLeftOrthogonal_iff.2 fun n ↦ P.extLeftOrthogonal_of_projective X n
 
-/-- Every injective object lies in the positive `Ext`-right-orthogonal of `P`. -/
+/-- Every injective object lies in the positive {name}`Ext`-right-orthogonal of {lean}`P`. -/
 theorem positiveExtRightOrthogonal_of_injective (Y : C) [Injective Y] :
     P.positiveExtRightOrthogonal Y :=
   positiveExtRightOrthogonal_iff.2 fun n ↦ P.extRightOrthogonal_of_injective Y n
@@ -379,8 +387,8 @@ instance : P.positiveExtRightOrthogonal.IsClosedUnderExtensions where
     exact fun n ↦ (P.extRightOrthogonal (n + 1)).prop_X₂_of_shortExact hS (h₁ n) (h₃ n)
 
 variable {P} in
-/-- In a short exact sequence, left orthogonality of the middle term in degree `n` and of the
-last term in degree `n + 1` implies left orthogonality of the first term in degree `n`. -/
+/-- In a short exact sequence, left orthogonality of the middle term in degree {lean}`n` and of the
+last term in degree $`n + 1` implies left orthogonality of the first term in degree {lean}`n`. -/
 theorem extLeftOrthogonal_prop_X₁_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     {n : ℕ} (h₂ : P.extLeftOrthogonal n S.X₂) (h₃ : P.extLeftOrthogonal (n + 1) S.X₃) :
     P.extLeftOrthogonal n S.X₁ := by
@@ -389,8 +397,8 @@ theorem extLeftOrthogonal_prop_X₁_of_shortExact {S : ShortComplex C} (hS : S.S
   rw [h₂ hY y, Ext.comp_zero]
 
 variable {P} in
-/-- In a short exact sequence, right orthogonality of the middle term in degree `n` and of the
-first term in degree `n + 1` implies right orthogonality of the last term in degree `n`. -/
+/-- In a short exact sequence, right orthogonality of the middle term in degree {lean}`n` and of the
+first term in degree $`n + 1` implies right orthogonality of the last term in degree {lean}`n`. -/
 theorem extRightOrthogonal_prop_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     {n : ℕ} (h₁ : P.extRightOrthogonal (n + 1) S.X₁) (h₂ : P.extRightOrthogonal n S.X₂) :
     P.extRightOrthogonal n S.X₃ := by
@@ -400,7 +408,7 @@ theorem extRightOrthogonal_prop_X₃_of_shortExact {S : ShortComplex C} (hS : S.
 
 variable {P} in
 /-- If the middle and last terms of a short exact sequence are in the positive
-`Ext`-left-orthogonal, then so is its first term. -/
+{name}`Ext`-left-orthogonal, then so is its first term. -/
 theorem positiveExtLeftOrthogonal_prop_X₁_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₂ : P.positiveExtLeftOrthogonal S.X₂) (h₃ : P.positiveExtLeftOrthogonal S.X₃) :
     P.positiveExtLeftOrthogonal S.X₁ := by
@@ -409,7 +417,7 @@ theorem positiveExtLeftOrthogonal_prop_X₁_of_shortExact {S : ShortComplex C} (
 
 variable {P} in
 /-- If the first and middle terms of a short exact sequence are in the positive
-`Ext`-right-orthogonal, then so is its last term. -/
+{name}`Ext`-right-orthogonal, then so is its last term. -/
 theorem positiveExtRightOrthogonal_prop_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
     (h₁ : P.positiveExtRightOrthogonal S.X₁) (h₂ : P.positiveExtRightOrthogonal S.X₂) :
     P.positiveExtRightOrthogonal S.X₃ := by
@@ -417,7 +425,7 @@ theorem positiveExtRightOrthogonal_prop_X₃_of_shortExact {S : ShortComplex C} 
   exact fun n ↦ extRightOrthogonal_prop_X₃_of_shortExact hS (h₁ (n + 1)) (h₂ n)
 
 variable {P} in
-/-- The positive `Ext`-left-orthogonal is closed under kernels of epimorphisms between
+/-- The positive {name}`Ext`-left-orthogonal is closed under kernels of epimorphisms between
 its objects. -/
 theorem positiveExtLeftOrthogonal_kernel {Y Z : C} (p : Y ⟶ Z) [Epi p]
     (hY : P.positiveExtLeftOrthogonal Y) (hZ : P.positiveExtLeftOrthogonal Z) :
@@ -425,7 +433,7 @@ theorem positiveExtLeftOrthogonal_kernel {Y Z : C} (p : Y ⟶ Z) [Epi p]
   positiveExtLeftOrthogonal_prop_X₁_of_shortExact (kernelSequence_shortExact p) hY hZ
 
 variable {P} in
-/-- The positive `Ext`-right-orthogonal is closed under cokernels of monomorphisms between
+/-- The positive {name}`Ext`-right-orthogonal is closed under cokernels of monomorphisms between
 its objects. -/
 theorem positiveExtRightOrthogonal_cokernel {X Y : C} (i : X ⟶ Y) [Mono i]
     (hX : P.positiveExtRightOrthogonal X) (hY : P.positiveExtRightOrthogonal Y) :
@@ -434,31 +442,32 @@ theorem positiveExtRightOrthogonal_cokernel {X Y : C} (i : X ⟶ Y) [Mono i]
 
 /-! ### Exact structure on the degreewise left orthogonal -/
 
-/-- The exact structure on the `Ext`-left-orthogonal of `P` in degree `n`, inherited from the
-abelian structure of `C`. -/
+/-- The exact structure on the {name}`Ext`-left-orthogonal of {lean}`P` in degree {lean}`n`,
+inherited from the abelian structure of {lean}`C`. -/
 noncomputable abbrev extLeftOrthogonalExactStructure (n : ℕ) :
     ExactStructure (P.extLeftOrthogonal n).FullSubcategory :=
   (ExactStructure.abelian C).fullSubcategory _ (P.isExtensionClosed_extLeftOrthogonal n)
 
-/-- The conflations of `P.extLeftOrthogonalExactStructure n` are the short exact sequences of
-`C`. -/
+/-- The conflations of {lean}`P.extLeftOrthogonalExactStructure n` are the short exact sequences of
+{lean}`C`. -/
 theorem extLeftOrthogonalExactStructure_conflation_iff {n : ℕ}
     (S : ShortComplex (P.extLeftOrthogonal n).FullSubcategory) :
     (P.extLeftOrthogonalExactStructure n).Conflation S ↔
       (S.map (P.extLeftOrthogonal n).ι).ShortExact := by
   rw [ExactStructure.fullSubcategory_conflation_iff, ExactStructure.abelian_conflation]
 
-/-- A projective object of `C` is projective for the exact structure on an `Ext`-left-orthogonal,
-by `TauCeti.ExactStructure.isProjective_fullSubcategory_of_isProjective`. -/
+/-- A projective object of {lean}`C` is projective for the exact structure on an
+{name}`Ext`-left-orthogonal, by
+{name}`TauCeti.ExactStructure.isProjective_fullSubcategory_of_isProjective`. -/
 theorem isProjective_extLeftOrthogonalExactStructure {n : ℕ} (Q : C) [Projective Q]
     (hQ : P.extLeftOrthogonal n Q) :
     (P.extLeftOrthogonalExactStructure n).isProjective ⟨Q, hQ⟩ :=
   ExactStructure.isProjective_fullSubcategory_of_isProjective _ _
     ((ExactStructure.abelian_isProjective_iff Q).2 inferInstance)
 
-/-- An object of the degree-one `Ext`-left-orthogonal of `P` that satisfies `P` is injective for
-its exact structure: the cokernel `Z` of an inflation satisfies `Ext¹(Z, Q) = 0`, so morphisms to
-`Q` extend along the inflation. -/
+/-- An object of the degree-one {name}`Ext`-left-orthogonal of {lean}`P` that satisfies {lean}`P` is
+injective for its exact structure: the cokernel $`Z` of an inflation satisfies
+$`\operatorname{Ext}^1(Z, Q) = 0`, so morphisms to {lean}`Q` extend along the inflation. -/
 theorem isInjective_extLeftOrthogonalExactStructure (Q : C) (hQ : P.extLeftOrthogonal 1 Q)
     (hPQ : P Q) : (P.extLeftOrthogonalExactStructure 1).isInjective ⟨Q, hQ⟩ := by
   refine ExactStructure.isInjective_iff.2 fun X Y i hi f ↦ ?_

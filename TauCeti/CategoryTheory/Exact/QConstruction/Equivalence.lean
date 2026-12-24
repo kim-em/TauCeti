@@ -7,62 +7,73 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Equivalence
 public import TauCeti.CategoryTheory.Exact.QConstruction.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Q-construction of exact equivalences
 
-The Q-functors of conflation-exact functors (`TauCeti.ExactStructure.QConstruction.map`) respect
-identities and composition up to natural isomorphism. A natural isomorphism `F ≅ 𝟭 C` induces a
-natural isomorphism from the Q-functor of `F` to the identity
-(`TauCeti.ExactStructure.QConstruction.mapIdIso`), and a natural isomorphism `F ⋙ G ≅ H` induces
-one from the composite of the Q-functors of `F` and `G` to the Q-functor of `H`
-(`TauCeti.ExactStructure.QConstruction.mapCompIso`). Both have the Q-isomorphisms of the given
-isomorphisms as components.
+The Q-functors of conflation-exact functors ({name}`TauCeti.ExactStructure.QConstruction.map`)
+respect identities and composition up to natural isomorphism. A natural isomorphism $`F \cong 𝟭 C`
+induces a natural isomorphism from the Q-functor of $`F` to the identity
+({forward}`TauCeti.ExactStructure.QConstruction.mapIdIso`), and a natural isomorphism
+$`F \ggg G \cong H` induces one from the composite of the Q-functors of $`F` and $`G` to the
+Q-functor of $`H` ({forward}`TauCeti.ExactStructure.QConstruction.mapCompIso`). Both have the
+Q-isomorphisms of the given isomorphisms as components.
 
-An exact equivalence `h` between exact structures `E` and `E'` (`TauCeti.ExactEquiv`) therefore
-induces an equivalence `Q(E) ≌ Q(E')` (`TauCeti.ExactEquiv.qEquivalence`) whose functor and inverse
-are the Q-functors of the functor and the inverse of `h`. For categories in the same universes,
-the classifying spaces of `Q(E)` and `Q(E')` are then homotopy equivalent by
-`CategoryTheory.Equivalence.classifyingSpaceHomotopyEquiv`.
+An exact equivalence $`h` between exact structures $`E` and $`E'` ({name}`TauCeti.ExactEquiv`)
+therefore induces an equivalence $`Q(E) \simeq Q(E')` ({forward}`TauCeti.ExactEquiv.qEquivalence`)
+whose functor and inverse are the Q-functors of the functor and the inverse of $`h`. For categories
+in the same universes, the classifying spaces of $`Q(E)` and $`Q(E')` are then homotopy equivalent
+by
+{name (scope := "TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Homotopy")}`CategoryTheory.Equivalence.classifyingSpaceHomotopyEquiv`.
 
 ## Transport along exact equivalences
 
-Exact equivalences `e : E ≃ E₁` and `f : E' ≃ E₁'` transport a conflation-exact functor `F` from
-`E` to `E'` to the conflation-exact functor `e.equiv.inverse ⋙ F ⋙ f.equiv.functor` from `E₁` to
-`E₁'`; its Q-functor is `e.qMap f hF` (`TauCeti.ExactEquiv.qMap`). This is how Q-functors are
-computed on small exact models (`TauCeti.SmallExactModel`), through their exact equivalences.
-Up to natural isomorphism, these Q-functors respect identities
-(`TauCeti.ExactEquiv.qMapIdIso`), natural isomorphisms of functors
-(`TauCeti.ExactEquiv.qMapNatIso`), composition (`TauCeti.ExactEquiv.qMapCompIso`) and squares
-that commute up to a natural isomorphism (`TauCeti.ExactEquiv.qMapSquareIso`).
+Exact equivalences $`e : E \simeq E_1` and $`f : E' \simeq E_1'` transport a conflation-exact
+functor $`F` from $`E` to $`E'` to the conflation-exact functor
+$`e^{-1} \ggg F \ggg f` from $`E_1` to $`E_1'`; its Q-functor is
+{forward}`TauCeti.ExactEquiv.qMap` of $`e`, $`f` and $`hF` ({forward}`TauCeti.ExactEquiv.qMap`).
+This is how Q-functors are computed on small exact models
+({name (scope := "TauCeti.CategoryTheory.Exact.SmallModel")}`TauCeti.SmallExactModel`), through
+their exact equivalences. Up to natural isomorphism, these Q-functors respect identities
+({forward}`TauCeti.ExactEquiv.qMapIdIso`), natural isomorphisms of functors
+({forward}`TauCeti.ExactEquiv.qMapNatIso`), composition ({forward}`TauCeti.ExactEquiv.qMapCompIso`)
+and squares that commute up to a natural isomorphism ({forward}`TauCeti.ExactEquiv.qMapSquareIso`).
 
-For two exact equivalences `e : E ≃ E₁` and `e' : E ≃ E₁'` out of the same exact structure, the
-exact equivalence `e.symm.trans e'` compares their targets, and its Q-equivalence
-`Q(E₁) ≌ Q(E₁')` has, up to unfolding, the Q-functor `e.qMap e' IsConflationExact.id` of the
-identity transported from `e` to `e'` as its functor. These transported identities satisfy the
-identity law (`TauCeti.ExactEquiv.qMapIdIso`) and, through `TauCeti.ExactEquiv.qMapCompIso` for
-identity functors, the cocycle law for three exact equivalences, and they identify the
-Q-functors of a conflation-exact functor transported along different exact equivalences
-(`TauCeti.ExactEquiv.qCompareQMapIso`). For two small exact models in the same universe, the
-classifying spaces of their Q-constructions are therefore homotopy equivalent.
+For two exact equivalences $`e : E \simeq E_1` and $`e' : E \simeq E_1'` out of the same exact
+structure, the exact equivalence {name}`TauCeti.ExactEquiv.trans` of the inverse
+{name}`TauCeti.ExactEquiv.symm` of $`e` with $`e'` compares their targets, and its Q-equivalence
+$`Q(E_1) \simeq Q(E_1')` has, up to unfolding, the Q-functor {forward}`TauCeti.ExactEquiv.qMap` of
+$`e`, $`e'` and {name}`TauCeti.ExactStructure.IsConflationExact.id` (the identity transported from
+$`e` to $`e'`) as its functor. These transported identities satisfy the
+identity law ({forward}`TauCeti.ExactEquiv.qMapIdIso`) and, through
+{forward}`TauCeti.ExactEquiv.qMapCompIso` for identity functors, the cocycle law for three exact
+equivalences, and they identify the Q-functors of a conflation-exact functor transported along
+different exact equivalences ({forward}`TauCeti.ExactEquiv.qCompareQMapIso`). For two small exact
+models in the same universe, the classifying spaces of their Q-constructions are therefore homotopy
+equivalent.
 
-Each of these natural isomorphisms, and the counit of `TauCeti.ExactEquiv.qEquivalence`, has
-`simp` lemmas computing its components at objects `mk X` as Q-morphisms of inflations.
+Each of these natural isomorphisms, and the counit of {forward}`TauCeti.ExactEquiv.qEquivalence`,
+has {tactic}`simp` lemmas computing its components at objects
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` as Q-morphisms of inflations.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.QConstruction.mapIdIso` and
-  `TauCeti.ExactStructure.QConstruction.mapCompIso`: the natural isomorphisms of Q-functors
-  induced by natural isomorphisms `F ≅ 𝟭 C` and `F ⋙ G ≅ H` of conflation-exact functors.
-* `TauCeti.ExactEquiv.qEquivalence`: the equivalence `Q(E) ≌ Q(E')` induced by an exact
-  equivalence.
-* `TauCeti.ExactEquiv.qMap`: the Q-functor of a conflation-exact functor transported along exact
-  equivalences.
+* {forward}`TauCeti.ExactStructure.QConstruction.mapIdIso` and
+  {forward}`TauCeti.ExactStructure.QConstruction.mapCompIso`: the natural isomorphisms of Q-functors
+  induced by natural isomorphisms $`F \cong 𝟭 C` and $`F \ggg G \cong H` of conflation-exact
+  functors.
+* {forward}`TauCeti.ExactEquiv.qEquivalence`: the equivalence $`Q(E) \simeq Q(E')` induced by an
+  exact equivalence.
+* {forward}`TauCeti.ExactEquiv.qMap`: the Q-functor of a conflation-exact functor transported along
+  exact equivalences.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §2.
-* C. A. Weibel, *The K-book*, Grad. Stud. Math. 145 (2013), Chapter IV, Definition 6.3.1 and the
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §2.
+* C. A. Weibel, _The K-book_, Grad. Stud. Math. 145 (2013), Chapter IV, Definition 6.3.1 and the
   surrounding remark, p. IV.55.
 -/
 
@@ -87,9 +98,11 @@ section MapIdIso
 
 variable {F : C ⥤ C} [F.Additive] (hF : E.IsConflationExact E F) (α : F ≅ 𝟭 C)
 
-/-- **Q-identities.** A natural isomorphism `α : F ≅ 𝟭 C` from a conflation-exact endofunctor
-induces a natural isomorphism from the Q-functor of `F` to the identity, whose component at `X`
-is the Q-isomorphism `ofIso (α.app X)`. -/
+/-- *Q-identities.* A natural isomorphism $`\alpha : F \cong 𝟭 C` from a conflation-exact
+endofunctor induces a natural isomorphism from the Q-functor of {lean}`F` to the identity, whose
+component at $`X` is the Q-isomorphism
+{name (full := TauCeti.ExactStructure.QConstruction.ofIso)}`ofIso` of the component {lean}`α.app` at
+$`X`. -/
 noncomputable def mapIdIso : map hF ≅ 𝟭 E.QConstruction :=
   mkNatIso (fun X => ofIso (α.app X))
     -- Each square is first proved between the objects `mk E (F.obj X)` and `mk E X`, to which
@@ -107,15 +120,15 @@ noncomputable def mapIdIso : map hF ≅ 𝟭 E.QConstruction :=
       rw [map_map_ofDeflation]
       exact h
 
-/-- The component of `mapIdIso hF α` at `mk E X` is the Q-morphism of the inflation
-`α.hom.app X`. -/
+/-- The component of {lean}`mapIdIso hF α` at {lean}`mk E X` is the Q-morphism of the inflation
+{lean}`α.hom.app X`. -/
 @[simp]
 theorem mapIdIso_hom_app_mk (X : C) :
     (mapIdIso hF α).hom.app (mk E X) = ofInflation (α.hom.app X) (E.inflations.of_isIso _) :=
   ofIso_hom _
 
-/-- The inverse component of `mapIdIso hF α` at `mk E X` is the Q-morphism of the inflation
-`α.inv.app X`. -/
+/-- The inverse component of {lean}`mapIdIso hF α` at {lean}`mk E X` is the Q-morphism of the
+inflation {lean}`α.inv.app X`. -/
 @[simp]
 theorem mapIdIso_inv_app_mk (X : C) :
     (mapIdIso hF α).inv.app (mk E X) = ofInflation (α.inv.app X) (E.inflations.of_isIso _) :=
@@ -129,9 +142,11 @@ variable {F : C ⥤ D} {G : D ⥤ K} {H : C ⥤ K} [F.Additive] [G.Additive] [H.
   (hF : E.IsConflationExact E' F) (hG : E'.IsConflationExact E'' G)
   (hH : E.IsConflationExact E'' H) (α : F ⋙ G ≅ H)
 
-/-- **Q-triangles.** A natural isomorphism `α : F ⋙ G ≅ H` of conflation-exact functors induces
-a natural isomorphism from the composite of the Q-functors of `F` and `G` to the Q-functor of `H`,
-whose component at `X` is the Q-isomorphism `ofIso (α.app X)`. -/
+/-- *Q-triangles.* A natural isomorphism {lean}`α : F ⋙ G ≅ H` of conflation-exact functors induces
+a natural isomorphism from the composite of the Q-functors of {lean}`F` and {lean}`G` to the
+Q-functor of {lean}`H`, whose component at $`X` is the Q-isomorphism
+{name (full := TauCeti.ExactStructure.QConstruction.ofIso)}`ofIso` of the component {lean}`α.app` at
+$`X`. -/
 noncomputable def mapCompIso : map hF ⋙ map hG ≅ map hH :=
   mkNatIso (fun X => ofIso (α.app X))
     -- As for `mapIdIso`, each square is first proved between the objects to which those of the
@@ -154,16 +169,16 @@ noncomputable def mapCompIso : map hF ⋙ map hG ≅ map hH :=
       rw [map_map_ofDeflation, map_map_ofDeflation, map_map_ofDeflation]
       exact h
 
-/-- The component of `mapCompIso hF hG hH α` at `mk E X` is the Q-morphism of the inflation
-`α.hom.app X`. -/
+/-- The component of {lean}`mapCompIso hF hG hH α` at {lean}`mk E X` is the Q-morphism of the
+inflation {lean}`α.hom.app X`. -/
 @[simp]
 theorem mapCompIso_hom_app_mk (X : C) :
     (mapCompIso hF hG hH α).hom.app (mk E X) =
       ofInflation (α.hom.app X) (E''.inflations.of_isIso _) :=
   ofIso_hom _
 
-/-- The inverse component of `mapCompIso hF hG hH α` at `mk E X` is the Q-morphism of the
-inflation `α.inv.app X`. -/
+/-- The inverse component of {lean}`mapCompIso hF hG hH α` at {lean}`mk E X` is the Q-morphism of
+the inflation {lean}`α.inv.app X`. -/
 @[simp]
 theorem mapCompIso_inv_app_mk (X : C) :
     (mapCompIso hF hG hH α).inv.app (mk E X) =
@@ -182,11 +197,12 @@ section QEquivalence
 
 variable {E : ExactStructure C} {E' : ExactStructure D}
 
-/-- **The Q-equivalence of an exact equivalence.** An exact equivalence `h` induces an equivalence
-`Q(E) ≌ Q(E')` whose functor and inverse are the Q-functors of the functor and the inverse of `h`.
-Its counit has the Q-isomorphisms of the counit of `h` as components
-(`TauCeti.ExactEquiv.qEquivalence_counit_app_mk`), and so does its unit with the unit of `h`, up to
-the adjustment that `CategoryTheory.Equivalence.mk` makes to obtain the triangle identities. -/
+/-- *The Q-equivalence of an exact equivalence.* An exact equivalence {lean}`h` induces an
+equivalence $`Q(E) \simeq Q(E')` whose functor and inverse are the Q-functors of the functor and the
+inverse of {lean}`h`. Its counit has the Q-isomorphisms of the counit of {lean}`h` as components
+({forward}`TauCeti.ExactEquiv.qEquivalence_counit_app_mk`), and so does its unit with the unit of
+{lean}`h`, up to the adjustment that {name}`CategoryTheory.Equivalence.mk` makes to obtain the
+triangle identities. -/
 @[expose, simps! functor inverse]
 noncomputable def qEquivalence (h : ExactEquiv E E') : E.QConstruction ≌ E'.QConstruction :=
   .mk (QConstruction.map h.isConflationExact) (QConstruction.map h.inverse_isConflationExact)
@@ -199,16 +215,18 @@ noncomputable def qEquivalence (h : ExactEquiv E E') : E.QConstruction ≌ E'.QC
       QConstruction.mapIdIso (h.inverse_isConflationExact.comp h.isConflationExact)
         h.equiv.counitIso)
 
-/-- The component of the counit of `h.qEquivalence` at `mk X` is the Q-morphism of the counit of
-`h` at `X`. -/
+/-- The component of the counit of {lean}`h.qEquivalence` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the counit of
+{lean}`h` at {lean}`X`. -/
 @[simp]
 theorem qEquivalence_counit_app_mk (h : ExactEquiv E E') (X : D) :
     h.qEquivalence.counit.app (QConstruction.mk E' X) =
       QConstruction.ofInflation (h.equiv.counit.app X) (E'.inflations.of_isIso _) := by
   simp [qEquivalence, Equivalence.mk.eq_1]
 
-/-- The component of the inverse of the counit of `h.qEquivalence` at `mk X` is the Q-morphism of
-the inverse of the counit of `h` at `X`. -/
+/-- The component of the inverse of the counit of {lean}`h.qEquivalence` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the inverse
+of the counit of {lean}`h` at {lean}`X`. -/
 @[simp]
 theorem qEquivalence_counitInv_app_mk (h : ExactEquiv E E') (X : D) :
     h.qEquivalence.counitInv.app (QConstruction.mk E' X) =
@@ -227,15 +245,17 @@ variable {C₁ : Type u₄} {D₁ : Type u₅} {K₁ : Type u₆}
   {E₁ : ExactStructure C₁} {E₁' : ExactStructure D₁} {E₁'' : ExactStructure K₁}
   {F G : C ⥤ D} {H : D ⥤ K} [F.Additive] [G.Additive] [H.Additive]
 
-/-- **The Q-functor transported along exact equivalences.** For exact equivalences `e : E ≃ E₁`
-and `f : E' ≃ E₁'` and a conflation-exact functor `F` from `E` to `E'`, the Q-functor
-`Q(E₁) ⥤ Q(E₁')` of the conflation-exact functor `e.equiv.inverse ⋙ F ⋙ f.equiv.functor`. -/
+/-- *The Q-functor transported along exact equivalences.* For exact equivalences $`e : E \simeq E_1`
+and $`f : E' \simeq E_1'` and a conflation-exact functor {lean}`F` from {lean}`E` to {lean}`E'`, the
+Q-functor $`Q(E_1) \to Q(E_1')` of the conflation-exact functor
+{lean}`e.equiv.inverse ⋙ F ⋙ f.equiv.functor`. -/
 @[expose] noncomputable def qMap (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) : E₁.QConstruction ⥤ E₁'.QConstruction :=
   QConstruction.map (e.isConflationExact_conj f hF)
 
-/-- The transported Q-functor `e.qMap f hF` sends `mk X` to `mk` of the image of `X` under the
-transported functor. -/
+/-- The transported Q-functor {lean}`e.qMap f hF` sends
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` to {name}`mk` of the image of
+{lean}`X` under the transported functor. -/
 @[simp]
 theorem qMap_obj_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) (X : C₁) :
@@ -243,8 +263,8 @@ theorem qMap_obj_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
       QConstruction.mk E₁' (f.equiv.functor.obj (F.obj (e.equiv.inverse.obj X))) := by
   simp [qMap]
 
-/-- The transported Q-functor `e.qMap f hF` sends the Q-morphism of an inflation `i` to the
-Q-morphism of the image of `i` under the transported functor. -/
+/-- The transported Q-functor {lean}`e.qMap f hF` sends the Q-morphism of an inflation {lean}`i` to
+the Q-morphism of the image of {lean}`i` under the transported functor. -/
 @[simp]
 theorem qMap_map_ofInflation (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) {X Y : C₁} (i : X ⟶ Y) (hi : E₁.IsInflation i) :
@@ -253,8 +273,8 @@ theorem qMap_map_ofInflation (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
         ((e.isConflationExact_conj f hF).map_isInflation hi) :=
   QConstruction.map_map_ofInflation _ i hi
 
-/-- The transported Q-functor `e.qMap f hF` sends the reversed Q-morphism of a deflation `p` to
-that of the image of `p` under the transported functor. -/
+/-- The transported Q-functor {lean}`e.qMap f hF` sends the reversed Q-morphism of a deflation
+{lean}`p` to that of the image of {lean}`p` under the transported functor. -/
 @[simp]
 theorem qMap_map_ofDeflation (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) {X Y : C₁} (p : X ⟶ Y) (hp : E₁.IsDeflation p) :
@@ -263,37 +283,41 @@ theorem qMap_map_ofDeflation (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
         ((e.isConflationExact_conj f hF).map_isDeflation hp) :=
   QConstruction.map_map_ofDeflation _ p hp
 
-/-- **The identity law.** The Q-functor of the identity transported along an exact equivalence
-`e` and itself is isomorphic to the identity functor, through the counit of `e`. -/
+/-- *The identity law.* The Q-functor of the identity transported along an exact equivalence
+{lean}`e` and itself is isomorphic to the identity functor, through the counit of {lean}`e`. -/
 noncomputable def qMapIdIso (e : ExactEquiv E E₁) :
     e.qMap e (IsConflationExact.id (E := E)) ≅ 𝟭 E₁.QConstruction :=
   QConstruction.mapIdIso (e.isConflationExact_conj e IsConflationExact.id) e.equiv.counitIso
 
-/-- The component of `qMapIdIso e` at `mk X` is the Q-morphism of the counit of `e` at `X`. -/
+/-- The component of {lean}`qMapIdIso e` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the counit of
+{lean}`e` at {lean}`X`. -/
 @[simp]
 theorem qMapIdIso_hom_app_mk (e : ExactEquiv E E₁) (X : C₁) :
     e.qMapIdIso.hom.app (QConstruction.mk E₁ X) =
       QConstruction.ofInflation (e.equiv.counit.app X) (E₁.inflations.of_isIso _) :=
   QConstruction.mapIdIso_hom_app_mk _ _ X
 
-/-- The inverse component of `qMapIdIso e` at `mk X` is the Q-morphism of the inverse of the
-counit of `e` at `X`. -/
+/-- The inverse component of {lean}`qMapIdIso e` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the inverse
+of the counit of {lean}`e` at {lean}`X`. -/
 @[simp]
 theorem qMapIdIso_inv_app_mk (e : ExactEquiv E E₁) (X : C₁) :
     e.qMapIdIso.inv.app (QConstruction.mk E₁ X) =
       QConstruction.ofInflation (e.equiv.counitInv.app X) (E₁.inflations.of_isIso _) :=
   QConstruction.mapIdIso_inv_app_mk _ _ X
 
-/-- A natural isomorphism `α : F ≅ G` of conflation-exact functors induces a natural isomorphism
-between their transported Q-functors. -/
+/-- A natural isomorphism $`\alpha : F \cong G` of conflation-exact functors induces a natural
+isomorphism between their transported Q-functors. -/
 noncomputable def qMapNatIso (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) (hG : E.IsConflationExact E' G) (α : F ≅ G) :
     e.qMap f hF ≅ e.qMap f hG :=
   QConstruction.mapNatIso (e.isConflationExact_conj f hF) (e.isConflationExact_conj f hG)
     (Functor.isoWhiskerLeft e.equiv.inverse (Functor.isoWhiskerRight α f.equiv.functor))
 
-/-- The component of `qMapNatIso e f hF hG α` at `mk X` is the Q-morphism of the image under `f`
-of `α` at the image of `X` under the inverse of `e`. -/
+/-- The component of {lean}`qMapNatIso e f hF hG α` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the image
+under {lean}`f` of {lean}`α` at the image of {lean}`X` under the inverse of {lean}`e`. -/
 @[simp]
 theorem qMapNatIso_hom_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) (hG : E.IsConflationExact E' G) (α : F ≅ G) (X : C₁) :
@@ -302,8 +326,10 @@ theorem qMapNatIso_hom_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
         (E₁'.inflations.of_isIso _) :=
   QConstruction.mapNatIso_hom_app_mk _ _ _ X
 
-/-- The inverse component of `qMapNatIso e f hF hG α` at `mk X` is the Q-morphism of the image
-under `f` of the inverse of `α` at the image of `X` under the inverse of `e`. -/
+/-- The inverse component of {lean}`qMapNatIso e f hF hG α` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the image
+under {lean}`f` of the inverse of {lean}`α` at the image of {lean}`X` under the inverse of
+{lean}`e`. -/
 @[simp]
 theorem qMapNatIso_inv_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (hF : E.IsConflationExact E' F) (hG : E.IsConflationExact E' G) (α : F ≅ G) (X : C₁) :
@@ -312,7 +338,7 @@ theorem qMapNatIso_inv_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
         (E₁'.inflations.of_isIso _) :=
   QConstruction.mapNatIso_inv_app_mk _ _ _ X
 
-/-- **Composition.** The transported Q-functors of two composable conflation-exact functors
+/-- *Composition.* The transported Q-functors of two composable conflation-exact functors
 compose, up to the natural isomorphism given by the unit of the middle exact equivalence, to the
 transported Q-functor of the composite. -/
 noncomputable def qMapCompIso (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
@@ -323,8 +349,9 @@ noncomputable def qMapCompIso (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (Functor.isoWhiskerLeft (e.equiv.inverse ⋙ F)
       (Functor.isoWhiskerRight f.equiv.unitIso.symm (H ⋙ g.equiv.functor)))
 
-/-- The component of `qMapCompIso e f g hF hH` at `mk X` is the Q-morphism of the image of the
-inverse of the unit of `f`. -/
+/-- The component of {lean}`qMapCompIso e f g hF hH` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the image of
+the inverse of the unit of {lean}`f`. -/
 @[simp]
 theorem qMapCompIso_hom_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (g : ExactEquiv E'' E₁'') (hF : E.IsConflationExact E' F) (hH : E'.IsConflationExact E'' H)
@@ -335,8 +362,9 @@ theorem qMapCompIso_hom_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
         (E₁''.inflations.of_isIso _) :=
   QConstruction.mapCompIso_hom_app_mk _ _ _ _ X
 
-/-- The inverse component of `qMapCompIso e f g hF hH` at `mk X` is the Q-morphism of the image
-of the unit of `f`. -/
+/-- The inverse component of {lean}`qMapCompIso e f g hF hH` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the Q-morphism of the image of
+the unit of {lean}`f`. -/
 @[simp]
 theorem qMapCompIso_inv_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (g : ExactEquiv E'' E₁'') (hF : E.IsConflationExact E' F) (hH : E'.IsConflationExact E'' H)
@@ -354,10 +382,10 @@ variable {D' : Type*} {D₁' : Type*} [Category D'] [Preadditive D'] [HasZeroObj
   [HasBinaryBiproducts D₁'] {E₃ : ExactStructure D'} {E₃' : ExactStructure D₁'} {F' : C ⥤ D'}
   {H' : D' ⥤ K} [F'.Additive] [H'.Additive]
 
-/-- **Q-squares.** A square of conflation-exact functors that commutes up to a natural
-isomorphism `α : F ⋙ H ≅ F' ⋙ H'` induces a square of transported Q-functors that commutes up to
-a natural isomorphism: the composite of `qMapCompIso`, `qMapNatIso` for `α` and the inverse of
-`qMapCompIso`. -/
+/-- *Q-squares.* A square of conflation-exact functors that commutes up to a natural isomorphism
+{lean}`α : F ⋙ H ≅ F' ⋙ H'` induces a square of transported Q-functors that commutes up to a natural
+isomorphism: the composite of {name}`qMapCompIso`, {name}`qMapNatIso` for {lean}`α` and the inverse
+of {name}`qMapCompIso`. -/
 noncomputable def qMapSquareIso (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (f' : ExactEquiv E₃ E₃') (g : ExactEquiv E'' E₁'') (hF : E.IsConflationExact E' F)
     (hH : E'.IsConflationExact E'' H) (hF' : E.IsConflationExact E₃ F')
@@ -366,9 +394,10 @@ noncomputable def qMapSquareIso (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁'
   qMapCompIso e f g hF hH ≪≫ qMapNatIso e g (hF.comp hH) (hF'.comp hH') α ≪≫
     (qMapCompIso e f' g hF' hH').symm
 
-/-- The component of `qMapSquareIso e f f' g hF hH hF' hH' α` at `mk X` is the composite of the
-components of its three factors: the Q-morphisms of the images under `g` of the inverse of the
-unit of `f`, of `α`, and of the unit of `f'`. -/
+/-- The component of {lean}`qMapSquareIso e f f' g hF hH hF' hH' α` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the composite of the components
+of its three factors: the Q-morphisms of the images under {lean}`g` of the inverse of the unit of
+{lean}`f`, of {lean}`α`, and of the unit of {lean}`f'`. -/
 @[simp]
 theorem qMapSquareIso_hom_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (f' : ExactEquiv E₃ E₃') (g : ExactEquiv E'' E₁'') (hF : E.IsConflationExact E' F)
@@ -387,9 +416,10 @@ theorem qMapSquareIso_hom_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁
     (congrArg₂ (· ≫ ·) (qMapNatIso_hom_app_mk e g (hF.comp hH) (hF'.comp hH') α X)
       (qMapCompIso_inv_app_mk e f' g hF' hH' X))
 
-/-- The inverse component of `qMapSquareIso e f f' g hF hH hF' hH' α` at `mk X` is the composite
-of the Q-morphisms of the images under `g` of the inverse of the unit of `f'`, of the inverse of
-`α`, and of the unit of `f`. -/
+/-- The inverse component of {lean}`qMapSquareIso e f f' g hF hH hF' hH' α` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the composite of the
+Q-morphisms of the images under {lean}`g` of the inverse of the unit of {lean}`f'`, of the inverse
+of {lean}`α`, and of the unit of {lean}`f`. -/
 @[simp]
 theorem qMapSquareIso_inv_app_mk (e : ExactEquiv E E₁) (f : ExactEquiv E' E₁')
     (f' : ExactEquiv E₃ E₃') (g : ExactEquiv E'' E₁'') (hF : E.IsConflationExact E' F)
@@ -417,11 +447,11 @@ variable {C₂ : Type*} {D₂ : Type*} [Category C₂] [Preadditive C₂] [HasZe
   [HasBinaryBiproducts C₂] [Category D₂] [Preadditive D₂] [HasZeroObject D₂]
   [HasBinaryBiproducts D₂] {E₂ : ExactStructure C₂} {E₂' : ExactStructure D₂}
 
-/-- **The comparisons identify the transported Q-functors.** Changing the exact equivalences
-`e` out of `E` and `f` out of `E'` to `e'` and `f'` conjugates the transported Q-functor
-`e.qMap f hF` into `e'.qMap f' hF` by the transported identities `e.qMap e' IsConflationExact.id`
-and `f.qMap f' IsConflationExact.id`, up to natural isomorphism. Both composites are compared with
-`e.qMap f' hF` by `qMapCompIso`. -/
+/-- *The comparisons identify the transported Q-functors.* Changing the exact equivalences {lean}`e`
+out of {lean}`E` and {lean}`f` out of {lean}`E'` to {lean}`e'` and {lean}`f'` conjugates the
+transported Q-functor {lean}`e.qMap f hF` into {lean}`e'.qMap f' hF` by the transported identities
+{lean}`e.qMap e' IsConflationExact.id` and {lean}`f.qMap f' IsConflationExact.id`, up to natural
+isomorphism. Both composites are compared with {lean}`e.qMap f' hF` by {name}`qMapCompIso`. -/
 noncomputable def qCompareQMapIso (e : ExactEquiv E E₁) (e' : ExactEquiv E E₂)
     (f : ExactEquiv E' E₁') (f' : ExactEquiv E' E₂') (hF : E.IsConflationExact E' F) :
     e.qMap e' IsConflationExact.id ⋙ e'.qMap f' hF ≅
@@ -429,9 +459,10 @@ noncomputable def qCompareQMapIso (e : ExactEquiv E E₁) (e' : ExactEquiv E E�
   qMapCompIso e e' f' IsConflationExact.id hF ≪≫
     (qMapCompIso e f f' hF IsConflationExact.id).symm
 
-/-- The component of `qCompareQMapIso e e' f f' hF` at `mk X` is the composite of the Q-morphisms
-of the images under `f'` of the image under `F` of the inverse of the unit of `e'`, and of the
-unit of `f`. -/
+/-- The component of {lean}`qCompareQMapIso e e' f f' hF` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the composite of the
+Q-morphisms of the images under {lean}`f'` of the image under {lean}`F` of the inverse of the unit
+of {lean}`e'`, and of the unit of {lean}`f`. -/
 @[simp]
 theorem qCompareQMapIso_hom_app_mk (e : ExactEquiv E E₁) (e' : ExactEquiv E E₂)
     (f : ExactEquiv E' E₁') (f' : ExactEquiv E' E₂') (hF : E.IsConflationExact E' F) (X : C₁) :
@@ -445,9 +476,10 @@ theorem qCompareQMapIso_hom_app_mk (e : ExactEquiv E E₁) (e' : ExactEquiv E E�
   congrArg₂ (· ≫ ·) (qMapCompIso_hom_app_mk e e' f' IsConflationExact.id hF X)
     (qMapCompIso_inv_app_mk e f f' hF IsConflationExact.id X)
 
-/-- The inverse component of `qCompareQMapIso e e' f f' hF` at `mk X` is the composite of the
-Q-morphisms of the images under `f'` of the inverse of the unit of `f`, and of the image under `F`
-of the unit of `e'`. -/
+/-- The inverse component of {lean}`qCompareQMapIso e e' f f' hF` at
+{name (full := TauCeti.ExactStructure.QConstruction.mk)}`mk` $`X` is the composite of the
+Q-morphisms of the images under {lean}`f'` of the inverse of the unit of {lean}`f`, and of the image
+under {lean}`F` of the unit of {lean}`e'`. -/
 @[simp]
 theorem qCompareQMapIso_inv_app_mk (e : ExactEquiv E E₁) (e' : ExactEquiv E E₂)
     (f : ExactEquiv E' E₁') (f' : ExactEquiv E' E₂') (hF : E.IsConflationExact E' F) (X : C₁) :

@@ -7,42 +7,56 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lax double functors between equipments
 
-A lax double functor `F : LaxDoubleFunctor D E` between equipments (without assuming normality)
-preserves all cartesian cells (`LaxDoubleFunctor.isCartesianCell_mapCell`), and therefore sends
-restrictions in `D` to restrictions in `E` (`LaxDoubleFunctor.mapRestriction`). Equivalently, on
-categories of loose arrows, `F.mapLooseArrow` sends strongly cartesian morphisms for
-`PseudoDoubleCategory.srcTgt D` to strongly cartesian morphisms for `PseudoDoubleCategory.srcTgt E`,
-so `F` is a morphism of fibrations.
+A lax double functor $`F` from $`D` to $`E` between equipments (without assuming normality)
+preserves all cartesian cells
+({forward (full := TauCeti.LaxDoubleFunctor.isCartesianCell_mapCell)}`LaxDoubleFunctor.isCartesianCell_mapCell`),
+and therefore sends restrictions in $`D` to restrictions in $`E`
+({forward (full := TauCeti.LaxDoubleFunctor.mapRestriction)}`LaxDoubleFunctor.mapRestriction`).
+Equivalently, on categories of loose arrows,
+{name (scope := "TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Prelax")}`TauCeti.LaxDoubleFunctor.mapLooseArrow`
+of $`F` sends strongly cartesian morphisms for {name}`TauCeti.PseudoDoubleCategory.srcTgt` of $`D`
+to strongly cartesian morphisms for {name}`TauCeti.PseudoDoubleCategory.srcTgt` of $`E`, so $`F` is
+a morphism of fibrations.
 
-By uniqueness of restrictions, `F` admits canonical globular comparison isomorphisms
-`F.restrictIso f n g : F.mapLoose (IsEquipment.restrict f n g) ≅
-  IsEquipment.restrict (F.map f) (F.mapLoose n) (F.map g)`,
-natural in `n` (`restrictIso_naturality`) and compatible with tight composition of restrictions
-(`restrictIso_comp`), loose composition of restrictions (`restrictIso_looseComp`), and identity and
-composition of lax double functors (`id_restrictIso`, `comp_restrictIso_hom`).
+By uniqueness of restrictions, $`F` admits canonical globular comparison isomorphisms
+$`\operatorname{restrictIso}_F(f, n, g) : \operatorname{mapLoose}_F(\operatorname{restrict}(f, n, g)) \cong \operatorname{restrict}(F(f), \operatorname{mapLoose}_F(n), F(g))`,
+natural in $`n`
+({forward (full := TauCeti.LaxDoubleFunctor.restrictIso_naturality)}`restrictIso_naturality`) and
+compatible with tight composition of restrictions
+({forward (full := TauCeti.LaxDoubleFunctor.restrictIso_comp)}`restrictIso_comp`), loose composition
+of restrictions
+({forward (full := TauCeti.LaxDoubleFunctor.restrictIso_looseComp)}`restrictIso_looseComp`), and
+identity and composition of lax double functors
+({forward (full := TauCeti.LaxDoubleFunctor.id_restrictIso)}`id_restrictIso`,
+{forward (full := TauCeti.LaxDoubleFunctor.comp_restrictIso_hom)}`comp_restrictIso_hom`).
 
 ## Main declarations
 
-* `TauCeti.LaxDoubleFunctor.isCartesianCell_mapCell_of_companion_of_conjoint` and
-  `TauCeti.LaxDoubleFunctor.isCartesianCell_mapCell`: preservation of cartesian cells by an
+* {forward}`TauCeti.LaxDoubleFunctor.isCartesianCell_mapCell_of_companion_of_conjoint` and
+  {forward}`TauCeti.LaxDoubleFunctor.isCartesianCell_mapCell`: preservation of cartesian cells by an
   arbitrary lax double functor when the relevant companions and conjoints exist.
-* `TauCeti.LaxDoubleFunctor.mapRestriction`: the induced restriction of `F.mapLoose n` along
-  `(F.map f, F.map g)`.
-* `TauCeti.LaxDoubleFunctor.restrictIso`: canonical globular isomorphism between
-  `F.mapLoose (IsEquipment.restrict f n g)` and
-  `IsEquipment.restrict (F.map f) (F.mapLoose n) (F.map g)`, with naturality, tight-composition,
-  loose-composition, and functoriality laws.
-* `TauCeti.LaxDoubleFunctor.isStronglyCartesian_mapLooseArrow_map`: `F.mapLooseArrow` preserves
-  strongly cartesian morphisms for `srcTgt`.
+* {forward}`TauCeti.LaxDoubleFunctor.mapRestriction`: the induced restriction of
+  $`\operatorname{mapLoose}_F(n)` along $`(F(f), F(g))`.
+* {forward}`TauCeti.LaxDoubleFunctor.restrictIso`: canonical globular isomorphism between
+  $`\operatorname{mapLoose}_F(\operatorname{restrict}(f, n, g))` and
+  $`\operatorname{restrict}(F(f), \operatorname{mapLoose}_F(n), F(g))`, with naturality,
+  tight-composition, loose-composition, and functoriality laws.
+* {forward}`TauCeti.LaxDoubleFunctor.isStronglyCartesian_mapLooseArrow_map`:
+  {name (scope := "TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Prelax")}`TauCeti.LaxDoubleFunctor.mapLooseArrow`
+  of $`F` preserves strongly cartesian morphisms for
+  {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 6.8 (Proposition 6.4 in the published version).
 -/
 
@@ -379,8 +393,9 @@ instance isCartesianCell_mapCell [IsEquipment D] [IsEquipment E] (F : LaxDoubleF
     (Companion.choose f) (Conjoint.choose g)
     (Companion.choose (F.map f)) (Conjoint.choose (F.map g)) α
 
-/-- Image of a restriction under a lax double functor between equipments. Exposed so `loose` and
-`cell` retain their definitional types. -/
+/-- Image of a restriction under a lax double functor between equipments. Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` retain their definitional types. -/
 @[expose]
 noncomputable def mapRestriction [IsEquipment D] [IsEquipment E] (F : LaxDoubleFunctor D E)
     {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d} (R : Restriction f n g) :
@@ -397,8 +412,8 @@ theorem mapRestriction_cell [IsEquipment D] [IsEquipment E] (F : LaxDoubleFuncto
     {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d} (R : Restriction f n g) :
     (F.mapRestriction R).cell = F.mapCell R.cell := (rfl)
 
-/-- A lax double functor between equipments sends strongly cartesian morphisms for `srcTgt D` to
-strongly cartesian morphisms for `srcTgt E`. -/
+/-- A lax double functor between equipments sends strongly cartesian morphisms for {lean}`srcTgt D`
+to strongly cartesian morphisms for {lean}`srcTgt E`. -/
 instance isStronglyCartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
     (F : LaxDoubleFunctor D E) {R S : D × D} {X Y : LooseArrow.{u₁, v₁, w₁, x₁} D}
     (u : R ⟶ S) (φ : X ⟶ Y) [h : (PseudoDoubleCategory.srcTgt D).IsStronglyCartesian u φ] :
@@ -422,8 +437,8 @@ variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, 
   {K : Type u₃} [Category.{v₃} K] [PseudoDoubleCategory.{u₃, v₃, w₃, x₃} K]
   [IsEquipment D] [IsEquipment E] [IsEquipment K]
 
-/-- Canonical globular isomorphism comparing `F.mapLoose (IsEquipment.restrict f n g)` with
-`IsEquipment.restrict (F.map f) (F.mapLoose n) (F.map g)`. -/
+/-- Canonical globular isomorphism comparing {lean}`F.mapLoose (IsEquipment.restrict f n g)` with
+{lean}`IsEquipment.restrict (F.map f) (F.mapLoose n) (F.map g)`. -/
 noncomputable def restrictIso (F : LaxDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     GlobularIso (F.mapLoose (IsEquipment.restrict f n g))
@@ -460,7 +475,7 @@ private theorem restrictIso_hom_vcomp_restrictCell_cast (F : LaxDoubleFunctor D 
   subst hf' hg'
   simp
 
-/-- Naturality of `restrictIso` with respect to globular cells. -/
+/-- Naturality of {name}`restrictIso` with respect to globular cells. -/
 theorem restrictIso_naturality (F : LaxDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (g : b ⟶ d) {n n' : Loose c d} (α : Globular n n') :
     Globular.comp (F.mapGlobular (IsEquipment.restrictMap f g α)) (F.restrictIso f n' g).hom =
@@ -504,7 +519,8 @@ private theorem mapGlobular_restrictCompIso_hom_vcomp (F : LaxDoubleFunctor D E)
     PseudoDoubleCategory.vcomp_cast_right]
   exact h0
 
-/-- Compatibility of `restrictIso` with `IsEquipment.restrictCompIso` for composable frames. -/
+/-- Compatibility of {name}`restrictIso` with {name}`IsEquipment.restrictCompIso` for composable
+frames. -/
 theorem restrictIso_comp (F : LaxDoubleFunctor D E) {a' a c b' b d : D}
     (h : a' ⟶ a) (f : a ⟶ c) (n : Loose c d) (k : b' ⟶ b) (g : b ⟶ d) :
     Globular.comp (F.mapGlobular (IsEquipment.restrictCompIso h f n k g).hom)
@@ -586,7 +602,8 @@ private theorem restrictIso_looseComp_right_vcomp (F : LaxDoubleFunctor D E)
   simp only [restrictIso_hom_vcomp_restrictCell_cast,
     PseudoDoubleCategory.hcomp_cast, PseudoDoubleCategory.vcomp_cast_left]
 
-/-- Compatibility of `restrictIso` with `IsEquipment.restrictLooseCompIso` and `F.mapComp`. -/
+/-- Compatibility of {name}`restrictIso` with {name}`IsEquipment.restrictLooseCompIso` and
+{lean}`F.mapComp`. -/
 theorem restrictIso_looseComp (F : LaxDoubleFunctor D E) {a b c d e : D}
     (f : a ⟶ c) (m : Loose c e) (n : Loose e d) (g : b ⟶ d) :
     Globular.comp (F.mapComp (IsEquipment.restrict f m (𝟙 e)) (IsEquipment.restrict (𝟙 e) n g))

@@ -11,37 +11,52 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Monoi
 import TauCeti.CategoryTheory.Bicategory.Basic
 import TauCeti.CategoryTheory.EqToHom
 public import TauCeti.Data.Fin.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interval model of the negative endomorphism category
 
-Composing the finite-ordinal cut duality `Δ₊ᵒᵖ ≅ Δ_∂` with the negative simplex
-isomorphism `Δ₊ᵒᵖ ≅ (minus ⟶ minus)` gives a strict isomorphism of categories
-`intervalSimplexIso : IsoCat EndpointPreserving (minus ⟶ minus)`. Its forward
-functor `intervalSimplex` sends the interval `⦋n⦌` to `(gf)ⁿ`, and in particular
-the one-vertex interval `⦋0⦌` to the empty path `𝟙 minus`, while its strict
-inverse `intervalOrdinal` sends `(gf)ⁿ` to `⦋n⦌`.
+Composing the finite-ordinal cut duality $`\Delta_+^{\mathrm{op}} \cong \Delta_\partial` with the
+negative simplex isomorphism
+$`\Delta_+^{\mathrm{op}} \cong (\mathrm{minus} \longrightarrow \mathrm{minus})` gives a strict
+isomorphism of categories {forward}`TauCeti.WalkingAdjunction.intervalSimplexIso` of type
+{name (full := CategoryTheory.IsoCat)}`IsoCat`
+{name (full := TauCeti.SimplexCategory.EndpointPreserving)}`EndpointPreserving`
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`(minus ⟶ minus)`. Its forward functor
+{forward (full := TauCeti.WalkingAdjunction.intervalSimplex)}`intervalSimplex` sends the interval
+$`[n]` to $`(gf)^n`, and in particular the one-vertex interval $`[0]` to the empty path
+$`\mathbb{1}_{\mathrm{minus}}`, while its strict inverse
+{forward (full := TauCeti.WalkingAdjunction.intervalOrdinal)}`intervalOrdinal` sends $`(gf)^n` to
+$`[n]`.
 
-On morphisms, `intervalOrdinal` sends the generating counit `g ≫ f ⟶ 𝟙 minus`
-to the unique endpoint-preserving map `⦋1⦌ ⟶ ⦋0⦌`, while `intervalSimplex`
-maps inner cofaces `EndpointPreserving.δ` to duals of positive resolution
-degeneracies, codegeneracies `EndpointPreserving.σ` to duals of positive
-resolution faces, and `EndpointPreserving.toZero` to duals of positive
-resolution counits.
+On morphisms, {forward (full := TauCeti.WalkingAdjunction.intervalOrdinal)}`intervalOrdinal` sends
+the generating counit $`g \gg f \longrightarrow \mathbb{1}_{\mathrm{minus}}` to the unique
+endpoint-preserving map $`[1] \to [0]`, while
+{forward (full := TauCeti.WalkingAdjunction.intervalSimplex)}`intervalSimplex` maps inner cofaces
+{name (full := TauCeti.SimplexCategory.EndpointPreserving.δ)}`EndpointPreserving.δ` to duals of
+positive resolution degeneracies, codegeneracies
+{name (full := TauCeti.SimplexCategory.EndpointPreserving.σ)}`EndpointPreserving.σ` to duals of
+positive resolution faces, and
+{name (full := TauCeti.SimplexCategory.EndpointPreserving.toZero)}`EndpointPreserving.toZero` to
+duals of positive resolution counits.
 
-Both functors intertwine horizontal composition in `minus ⟶ minus` with
-interval concatenation in `EndpointPreserving`, in reversed factor order to match
-diagrammatic path composition.
+Both functors intertwine horizontal composition in
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus ⟶ minus` with interval concatenation in
+{name (full := TauCeti.SimplexCategory.EndpointPreserving)}`EndpointPreserving`, in reversed factor
+order to match diagrammatic path composition.
 
-This file builds on Fernando Chu's strict category isomorphism API `IsoCat` and
-Robin Carlier's ordinal-sum monoidal structure in Mathlib.
+This file builds on Fernando Chu's strict category isomorphism API
+{name (full := CategoryTheory.IsoCat)}`IsoCat` and Robin Carlier's ordinal-sum monoidal structure in
+Mathlib.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -65,17 +80,17 @@ def intervalSimplex : EndpointPreserving ⥤ (minus ⟶ minus) :=
 @[simp]
 theorem intervalSimplexIso_functor : intervalSimplexIso.functor = intervalSimplex := (rfl)
 
-/-- `intervalSimplex` unfolds as `uncut` followed by `minusSimplex`. -/
+/-- {name}`intervalSimplex` unfolds as {name}`uncut` followed by {name}`minusSimplex`. -/
 theorem intervalSimplex_def : intervalSimplex = uncut ⋙ minusSimplex := by
   dsimp only [intervalSimplex, intervalSimplexIso]
   rw [IsoCat.trans_functor, IsoCat.symm_functor, cutIsoCat_inverse, minusSimplexIso_functor]
 
-/-- Realizing an interval applies `minusSimplex` to its uncut opposite ordinal. -/
+/-- Realizing an interval applies {name}`minusSimplex` to its uncut opposite ordinal. -/
 theorem intervalSimplex_obj (X : EndpointPreserving) :
     intervalSimplex.obj X = minusSimplex.obj (uncut.obj X) :=
   Functor.congr_obj intervalSimplex_def X
 
-/-- Realizing an endpoint-preserving map applies `minusSimplex` to its uncut map,
+/-- Realizing an endpoint-preserving map applies {name}`minusSimplex` to its uncut map,
 with explicit path boundary transports. -/
 theorem intervalSimplex_map {X Y : EndpointPreserving} (f : X ⟶ Y) :
     intervalSimplex.map f =
@@ -90,11 +105,11 @@ instance : intervalSimplex.IsIso :=
   intervalSimplexIso.isIso_functor
 
 /-- Concrete interpretation of negative walking-adjunction cells in the interval
-category `EndpointPreserving`, obtained by composing `minusOrdinal` with `cut`. -/
+category {name}`EndpointPreserving`, obtained by composing {name}`minusOrdinal` with {name}`cut`. -/
 def intervalOrdinal : (minus ⟶ minus) ⥤ EndpointPreserving :=
   minusOrdinal ⋙ cut
 
-/-- `intervalOrdinal` unfolds as `minusOrdinal` followed by `cut`. -/
+/-- {name}`intervalOrdinal` unfolds as {name}`minusOrdinal` followed by {name}`cut`. -/
 theorem intervalOrdinal_def : intervalOrdinal = minusOrdinal ⋙ cut := (rfl)
 
 /-- The interval interpretation of a negative endopath is the cut chain of its
@@ -124,7 +139,7 @@ theorem intervalSimplex_comp_intervalOrdinal :
     _ = 𝟭 EndpointPreserving := uncut_comp_cut
 
 /-- The strict inverse of interval realization is the concrete interval
-interpretation `intervalOrdinal`. -/
+interpretation {name}`intervalOrdinal`. -/
 @[simp]
 theorem intervalSimplexIso_inverse_eq_intervalOrdinal :
     intervalSimplexIso.inverse = intervalOrdinal := by
@@ -157,13 +172,13 @@ theorem intervalSimplex_obj_intervalOrdinal_obj (p : minus ⟶ minus) :
     intervalSimplex.obj (intervalOrdinal.obj p) = p :=
   Functor.congr_obj intervalOrdinal_comp_intervalSimplex p
 
-/-- The alternating negative endopath `(gf)ⁿ` maps to the interval `⦋n⦌`. -/
+/-- The alternating negative endopath $`(gf)^n` maps to the interval {lean}`⦋n⦌`. -/
 @[simp]
 theorem intervalOrdinal_obj_loopPow (n : ℕ) :
     intervalOrdinal.obj ((g ≫ f).loopPow n) = EndpointPreserving.mk n := by
   rw [intervalOrdinal_obj, minusOrdinal_obj_loopPow, cut_obj, unop_op, card_ofCard]
 
-/-- The empty negative endopath `𝟙 minus` maps to the one-vertex interval `⦋0⦌`. -/
+/-- The empty negative endopath {lean}`𝟙 minus` maps to the one-vertex interval {lean}`⦋0⦌`. -/
 -- Prefer direct normalization over `intervalOrdinal_obj_loopPow` at `n = 0`.
 @[simp high]
 theorem intervalOrdinal_obj_id :
@@ -171,14 +186,14 @@ theorem intervalOrdinal_obj_id :
   rw [intervalOrdinal_obj, minusOrdinal_obj_id, cut_obj, unop_op,
     _root_.AugmentedSimplexCategory.card_star]
 
-/-- The interval `⦋n⦌` realizes to `(gf)ⁿ`. -/
+/-- The interval {lean}`⦋n⦌` realizes to $`(gf)^n`. -/
 @[simp]
 theorem intervalSimplex_obj_mk (n : ℕ) :
     intervalSimplex.obj (EndpointPreserving.mk n) = (g ≫ f).loopPow n := by
   rw [intervalSimplex_obj, uncut_obj, _root_.SimplexCategory.len_mk,
     minusSimplex_obj_ofCard]
 
-/-- The one-vertex interval `⦋0⦌` realizes to the empty negative endopath `𝟙 minus`. -/
+/-- The one-vertex interval {lean}`⦋0⦌` realizes to the empty negative endopath {lean}`𝟙 minus`. -/
 -- Prefer direct normalization over `intervalSimplex_obj_mk` at `n = 0`.
 @[simp high]
 theorem intervalSimplex_obj_zero :
@@ -186,7 +201,7 @@ theorem intervalSimplex_obj_zero :
   rw [intervalSimplex_obj, uncut_obj, _root_.SimplexCategory.len_mk,
     ofCard_zero, minusSimplex_obj_star]
 
-/-- The path length of a realized interval `⦋n⦌` is `2 * n`. -/
+/-- The path length of a realized interval {forward_lean}`⦋n⦌` is $`2 \cdot n`. -/
 @[simp]
 theorem length_intervalSimplex_obj (X : EndpointPreserving) :
     (intervalSimplex.obj X).length = 2 * X.obj.len := by
@@ -199,7 +214,7 @@ theorem length_eq_intervalOrdinal_obj (p : minus ⟶ minus) :
   rw [length_intervalSimplex_obj] at h
   exact h.symm
 
-/-- The generating counit maps to the unique map `⦋1⦌ ⟶ ⦋0⦌` in `Δ_∂`, with its
+/-- The generating counit maps to the unique map {lean}`⦋1⦌ ⟶ ⦋0⦌` in $`\Delta_\partial`, with its
 boundary transports. -/
 @[simp]
 theorem intervalOrdinal_map_counit :
@@ -219,7 +234,7 @@ private theorem intervalSimplex_map_heq_of_uncut {X Y : EndpointPreserving}
   refine (eqToHom_comp_heq _ _).trans ((comp_eqToHom_heq _ _).trans ?_)
   exact minusSimplex.map_heq hX hY h
 
-/-- The terminal map `⦋n + 1⦌ ⟶ ⦋0⦌` realizes to the dual of the positive resolution
+/-- The terminal map {lean}`⦋n + 1⦌ ⟶ ⦋0⦌` realizes to the dual of the positive resolution
 counit, with explicit boundary transports. -/
 @[simp]
 theorem intervalSimplex_map_toZero (n : ℕ) :
@@ -232,8 +247,8 @@ theorem intervalSimplex_map_toZero (n : ℕ) :
   refine (heq_of_eq (minusSimplex_map_homTo n)).trans ?_
   exact (eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _)
 
-/-- The unique map `⦋1⦌ ⟶ ⦋0⦌` in `Δ_∂` realizes to the generating counit, with its
-path boundary transports. -/
+/-- The unique map {lean}`⦋1⦌ ⟶ ⦋0⦌` in $`\Delta_\partial` realizes to the generating counit, with
+its path boundary transports. -/
 theorem intervalSimplex_map_counit :
     intervalSimplex.map (EndpointPreserving.toZero (EndpointPreserving.mk 1)) =
       eqToHom (by
@@ -312,7 +327,7 @@ theorem intervalOrdinal_map_whiskerRight_comp_whiskerLeft {p q r s : minus ⟶ m
     (X := (p, r)) (Y := (q, s)) (α, β)
 
 /-- Right whiskering a negative cell fixes the first interval block and acts on the
-second in `EndpointPreserving`. -/
+second in {name}`EndpointPreserving`. -/
 @[simp]
 theorem intervalOrdinal_map_whiskerRight {p q : minus ⟶ minus}
     (α : p ⟶ q) (r : minus ⟶ minus) :
@@ -325,7 +340,7 @@ theorem intervalOrdinal_map_whiskerRight {p q : minus ⟶ minus}
     MonoidalCategory.id_tensorHom] using h
 
 /-- Left whiskering a negative cell acts on the first interval block and fixes the
-second in `EndpointPreserving`. -/
+second in {name}`EndpointPreserving`. -/
 @[simp]
 theorem intervalOrdinal_map_whiskerLeft (r : minus ⟶ minus) {p q : minus ⟶ minus}
     (α : p ⟶ q) :
@@ -429,12 +444,12 @@ theorem tensorLeft_comp_intervalSimplex (R : EndpointPreserving) :
   intro X Y α
   exact intervalSimplex_map_whiskerLeft R α
 
-/-- Every negative endopath maps under `intervalOrdinal` to `[p.length / 2]`. -/
+/-- Every negative endopath maps under {name}`intervalOrdinal` to {lean}`[p.length / 2]`. -/
 theorem intervalOrdinal_obj_eq (p : minus ⟶ minus) :
     intervalOrdinal.obj p = EndpointPreserving.mk (p.length / 2) := by
   rw [intervalOrdinal_obj, cut_obj, card_minusOrdinal_obj]
 
-/-- A negative endopath of length `2 * n` represents the interval `[n]`. -/
+/-- A negative endopath of length $`2 \cdot n` represents the interval $`[n]`. -/
 theorem intervalOrdinal_obj_eq_of_length {p : minus ⟶ minus} {n : ℕ}
     (h : p.length = 2 * n) : intervalOrdinal.obj p = EndpointPreserving.mk n := by
   rw [intervalOrdinal_obj_eq, h]
@@ -448,7 +463,7 @@ theorem gf_loopPow_length_div_two (p : minus ⟶ minus) :
   conv_rhs => rw [← intervalSimplex_obj_intervalOrdinal_obj p, intervalOrdinal_obj_eq,
       intervalSimplex_obj_mk]
 
-/-- The source boundary of a doubly whiskered unit under `intervalOrdinal`. -/
+/-- The source boundary of a doubly whiskered unit under {name}`intervalOrdinal`. -/
 theorem intervalOrdinal_obj_unit_whiskered_src (a b : ℕ) :
     intervalOrdinal.obj ((((g ≫ f).loopPow a ≫ g) ≫ 𝟙 plus) ≫ (f ≫ (g ≫ f).loopPow b)) =
       EndpointPreserving.mk (a + b + 1) := by
@@ -456,7 +471,7 @@ theorem intervalOrdinal_obj_unit_whiskered_src (a b : ℕ) :
   simp only [length_comp, length_id, length_f, length_g, length_gf_loopPow]
   omega
 
-/-- The target boundary of a doubly whiskered unit under `intervalOrdinal`. -/
+/-- The target boundary of a doubly whiskered unit under {name}`intervalOrdinal`. -/
 theorem intervalOrdinal_obj_unit_whiskered_tgt (a b : ℕ) :
     intervalOrdinal.obj ((((g ≫ f).loopPow a ≫ g) ≫ (f ≫ g)) ≫ (f ≫ (g ≫ f).loopPow b)) =
       EndpointPreserving.mk (a + b + 2) := by
@@ -464,7 +479,7 @@ theorem intervalOrdinal_obj_unit_whiskered_tgt (a b : ℕ) :
   simp only [length_comp, length_f, length_g, length_gf_loopPow]
   omega
 
-/-- The source boundary of a doubly whiskered counit under `intervalOrdinal`. -/
+/-- The source boundary of a doubly whiskered counit under {name}`intervalOrdinal`. -/
 theorem intervalOrdinal_obj_counit_whiskered_src (a b : ℕ) :
     intervalOrdinal.obj (((g ≫ f).loopPow a ≫ (g ≫ f)) ≫ (g ≫ f).loopPow b) =
       EndpointPreserving.mk (a + b + 1) := by
@@ -472,7 +487,7 @@ theorem intervalOrdinal_obj_counit_whiskered_src (a b : ℕ) :
   simp only [length_comp, length_f, length_g, length_gf_loopPow]
   omega
 
-/-- The target boundary of a doubly whiskered counit under `intervalOrdinal`. -/
+/-- The target boundary of a doubly whiskered counit under {name}`intervalOrdinal`. -/
 theorem intervalOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
     intervalOrdinal.obj (((g ≫ f).loopPow a ≫ 𝟙 minus) ≫ (g ≫ f).loopPow b) =
       EndpointPreserving.mk (a + b) := by
@@ -480,8 +495,8 @@ theorem intervalOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
   simp only [length_comp, length_id, length_gf_loopPow]
   omega
 
-/-- Any doubly whiskered generating unit into `minus ⟶ minus` acts under `intervalOrdinal` as
-the corresponding endpoint-preserving inner coface map. -/
+/-- Any doubly whiskered generating unit into {lean}`minus ⟶ minus` acts under
+{name}`intervalOrdinal` as the corresponding endpoint-preserving inner coface map. -/
 theorem intervalOrdinal_map_unit_whiskered (a b : ℕ) :
     intervalOrdinal.map ((((g ≫ f).loopPow a ≫ g) ◁ unit) ▷ (f ≫ (g ≫ f).loopPow b)) ≍
       EndpointPreserving.δ (n := a + b) ⟨b, by omega⟩ := by
@@ -495,8 +510,8 @@ theorem intervalOrdinal_map_unit_whiskered (a b : ℕ) :
     simp only [length_comp, length_f, length_g, length_gf_loopPow]
     omega
 
-/-- Any doubly whiskered generating counit into `minus ⟶ minus` acts under `intervalOrdinal` as
-the corresponding endpoint-preserving codegeneracy map. -/
+/-- Any doubly whiskered generating counit into {lean}`minus ⟶ minus` acts under
+{name}`intervalOrdinal` as the corresponding endpoint-preserving codegeneracy map. -/
 theorem intervalOrdinal_map_counit_whiskered (a b : ℕ) :
     intervalOrdinal.map (((g ≫ f).loopPow a ◁ counit) ▷ (g ≫ f).loopPow b) ≍
       EndpointPreserving.σ (n := a + b) ⟨b, by omega⟩ := by

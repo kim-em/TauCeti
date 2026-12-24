@@ -7,15 +7,20 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fullness of the mixed ordinal interpretations
 
-Every bottom-preserving finite-ordinal map is the interpretation of a cell
-between mixed paths from `plus` to `minus`. Transpose the ordinal map, lift it
-through the positive ordinal interpretation, and transpose the resulting cell
-back. Cell reversal and finite-order adjoint duality give the corresponding
-result for top-preserving maps and paths from `minus` to `plus`.
+Every bottom-preserving finite-ordinal map is the interpretation of a cell between mixed paths from
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus`. Transpose the ordinal map, lift it through
+the positive ordinal interpretation, and transpose the resulting cell back. Cell reversal and
+finite-order adjoint duality give the corresponding result for top-preserving maps and paths from
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus`.
 
 These are the surjectivity statements for the two mixed hom-category models.
 They apply to arbitrary mixed paths, including the generating arrows, whose
@@ -23,10 +28,10 @@ ordinals have a single vertex.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section

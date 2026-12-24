@@ -6,15 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak coherence of represented squares without strictness
 
 In a represented implicit double category whose induced generator bicategories are not assumed
-strict, represented square composition `R.hComp` and `R.vComp` satisfies the associativity and
-unit laws up to the derived unitors and associators of `R.horizontal.GeneratorBicategory` and
-`R.vertical.GeneratorBicategory`. Similarly, reducing triple path pastings along `reduceCellEquiv`
-commutes with the two parenthesized triple concatenation comparisons `repCompIso`.
+strict, represented square composition {name}`TauCeti.ImplicitDoubleCategory.Representation.hComp`
+of $`R` and {name}`TauCeti.ImplicitDoubleCategory.Representation.vComp` of $`R` satisfies the
+associativity and unit laws up to the derived unitors and associators of the generator
+bicategories ({name}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.GeneratorBicategory`)
+of the horizontal and vertical parts of $`R`.
+Similarly, reducing triple path pastings along
+{forward_lean (ns := TauCeti.ImplicitDoubleCategory.Representation)}`reduceCellEquiv` commutes with
+the two parenthesized triple concatenation comparisons
+{name}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso`.
 
 These non-strict coherence identities specialize to the strict associativity and unit laws when
 the generator bicategories are strict, and apply in particular to represented mates double
@@ -22,8 +30,8 @@ categories.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3, Remark 3.5, and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3, Remark 3.5, and Proposition 3.13.
 -/
 
 public section
@@ -42,7 +50,7 @@ variable {O : Type u} {H : Quiver.{h} O} {V : Quiver.{v} O}
 
 section Naturality
 
-/-- Changing the top generator of the left factor in `R.hComp` pulls out as right whiskering
+/-- Changing the top generator of the left factor in {lean}`R.hComp` pulls out as right whiskering
 in the horizontal generator bicategory. -/
 theorem hComp_changeTop_left {a b c d x y : O}
     {p p' : @Quiver.Hom O H a b} {q : @Quiver.Hom O H b c}
@@ -60,7 +68,7 @@ theorem hComp_changeTop_left {a b c d x y : O}
   simp only [hComp_def, D.hComp_changeTop_left, D.changeBottom_changeTop,
     D.changeTop_trans, D.changeTop_symm_changeTop]
 
-/-- Changing the top generator of the right factor in `R.hComp` pulls out as left whiskering
+/-- Changing the top generator of the right factor in {lean}`R.hComp` pulls out as left whiskering
 in the horizontal generator bicategory. -/
 theorem hComp_changeTop_right {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q q' : @Quiver.Hom O H b c}
@@ -78,8 +86,8 @@ theorem hComp_changeTop_right {a b c d x y : O}
   simp only [hComp_def, D.hComp_changeTop_right, D.changeBottom_changeTop,
     D.changeTop_trans, D.changeTop_symm_changeTop]
 
-/-- Changing the bottom generator of the left factor in `R.hComp` pulls out as right whiskering
-in the horizontal generator bicategory. -/
+/-- Changing the bottom generator of the left factor in {lean}`R.hComp` pulls out as right
+whiskering in the horizontal generator bicategory. -/
 theorem hComp_changeBottom_left {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H b c}
     {r r' : @Quiver.Hom O H d x} {t : @Quiver.Hom O H x y}
@@ -96,8 +104,8 @@ theorem hComp_changeBottom_left {a b c d x y : O}
   simp only [hComp_def, D.hComp_changeBottom_left, D.changeBottom_changeTop,
     D.changeBottom_trans, D.changeBottom_symm_changeBottom]
 
-/-- Changing the bottom generator of the right factor in `R.hComp` pulls out as left whiskering
-in the horizontal generator bicategory. -/
+/-- Changing the bottom generator of the right factor in {lean}`R.hComp` pulls out as left
+whiskering in the horizontal generator bicategory. -/
 theorem hComp_changeBottom_right {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H b c}
     {r : @Quiver.Hom O H d x} {t t' : @Quiver.Hom O H x y}
@@ -114,7 +122,7 @@ theorem hComp_changeBottom_right {a b c d x y : O}
   simp only [hComp_def, D.hComp_changeBottom_right, D.changeBottom_changeTop,
     D.changeBottom_trans, D.changeBottom_symm_changeBottom]
 
-/-- Changing the left generator of the top factor in `R.vComp` pulls out as right whiskering
+/-- Changing the left generator of the top factor in {lean}`R.vComp` pulls out as right whiskering
 in the vertical generator bicategory. -/
 theorem vComp_changeLeft_left {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d} {r : @Quiver.Hom O H x y}
@@ -132,7 +140,7 @@ theorem vComp_changeLeft_left {a b c d x y : O}
     ← D.changeLeft_eq_transpose_changeTop, transpose_hComp, transpose_hComp] at h
   exact h
 
-/-- Changing the left generator of the bottom factor in `R.vComp` pulls out as left whiskering
+/-- Changing the left generator of the bottom factor in {lean}`R.vComp` pulls out as left whiskering
 in the vertical generator bicategory. -/
 theorem vComp_changeLeft_right {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d} {r : @Quiver.Hom O H x y}
@@ -150,7 +158,7 @@ theorem vComp_changeLeft_right {a b c d x y : O}
     ← D.changeLeft_eq_transpose_changeTop, transpose_hComp, transpose_hComp] at h
   exact h
 
-/-- Changing the right generator of the top factor in `R.vComp` pulls out as right whiskering
+/-- Changing the right generator of the top factor in {lean}`R.vComp` pulls out as right whiskering
 in the vertical generator bicategory. -/
 theorem vComp_changeRight_left {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d} {r : @Quiver.Hom O H x y}
@@ -168,8 +176,8 @@ theorem vComp_changeRight_left {a b c d x y : O}
     ← D.changeRight_eq_transpose_changeBottom, transpose_hComp, transpose_hComp] at h
   exact h
 
-/-- Changing the right generator of the bottom factor in `R.vComp` pulls out as left whiskering
-in the vertical generator bicategory. -/
+/-- Changing the right generator of the bottom factor in {lean}`R.vComp` pulls out as left
+whiskering in the vertical generator bicategory. -/
 theorem vComp_changeRight_right {a b c d x y : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d} {r : @Quiver.Hom O H x y}
     {l : @Quiver.Hom O V a c} {m : @Quiver.Hom O V b d}
@@ -193,7 +201,7 @@ end Naturality
 section WeakLaws
 
 /-- Normalizing a pasted inverse with a right identity factor as the inverse of the pasted
-isomorphism preserves `HorizontalGlobular.mk` endpoints for boundary-change cancellation. -/
+isomorphism preserves {name}`HorizontalGlobular.mk` endpoints for boundary-change cancellation. -/
 private theorem hCompIso_symm_refl_right {a b c : O} {p p' : Edge (pathCategory O H) a b}
     (ep : D.HorizontalIso p p') (q : Edge (pathCategory O H) b c) :
     D.hCompIso ep.symm (Iso.refl (⟨q⟩ : D.HorizontalGlobular b c)) =
@@ -201,7 +209,7 @@ private theorem hCompIso_symm_refl_right {a b c : O} {p p' : Edge (pathCategory 
   rw [D.hCompIso_symm, Iso.refl_symm]
 
 /-- Normalizing a pasted inverse with a left identity factor as the inverse of the pasted
-isomorphism preserves `HorizontalGlobular.mk` endpoints for boundary-change cancellation. -/
+isomorphism preserves {name}`HorizontalGlobular.mk` endpoints for boundary-change cancellation. -/
 private theorem hCompIso_refl_left_symm {a b c : O} (p : Edge (pathCategory O H) a b)
     {q q' : Edge (pathCategory O H) b c} (eq : D.HorizontalIso q q') :
     D.hCompIso (Iso.refl (⟨p⟩ : D.HorizontalGlobular a b)) eq.symm =
@@ -209,7 +217,7 @@ private theorem hCompIso_refl_left_symm {a b c : O} (p : Edge (pathCategory O H)
   rw [D.hCompIso_symm, Iso.refl_symm]
 
 /-- Horizontal represented square pasting satisfies associativity up to the derived
-associator of `R.horizontal.GeneratorBicategory`, without assuming strictness. -/
+associator of {lean}`R.horizontal.GeneratorBicategory`, without assuming strictness. -/
 theorem changeBottom_changeTop_associator_hComp {a b c d x y z w : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H b c} {r : @Quiver.Hom O H c d}
     {p' : @Quiver.Hom O H x y} {q' : @Quiver.Hom O H y z} {r' : @Quiver.Hom O H z w}
@@ -234,7 +242,7 @@ theorem changeBottom_changeTop_associator_hComp {a b c d x y z w : O}
     D.changeBottom_cast, Cell.cast_cast, Cell.cast_rfl]
 
 /-- The represented horizontal identity square is a left unit up to the derived left unitor
-of `R.horizontal.GeneratorBicategory`, without assuming strictness. -/
+of {lean}`R.horizontal.GeneratorBicategory`, without assuming strictness. -/
 @[simp]
 theorem changeBottom_changeTop_leftUnitor_hId_hComp {a b c d : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d}
@@ -255,7 +263,7 @@ theorem changeBottom_changeTop_leftUnitor_hId_hComp {a b c d : O}
     D.changeBottom_cast, Cell.cast_cast, Cell.cast_rfl]
 
 /-- The represented horizontal identity square is a right unit up to the derived right unitor
-of `R.horizontal.GeneratorBicategory`, without assuming strictness. -/
+of {lean}`R.horizontal.GeneratorBicategory`, without assuming strictness. -/
 @[simp]
 theorem changeBottom_changeTop_rightUnitor_hComp_hId {a b c d : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d}
@@ -276,7 +284,7 @@ theorem changeBottom_changeTop_rightUnitor_hComp_hId {a b c d : O}
     D.changeBottom_cast, Cell.cast_cast, Cell.cast_rfl]
 
 /-- Vertical represented square pasting satisfies associativity up to the derived
-associator of `R.vertical.GeneratorBicategory`, without assuming strictness. -/
+associator of {lean}`R.vertical.GeneratorBicategory`, without assuming strictness. -/
 theorem changeRight_changeLeft_associator_vComp {a b c d x y z w : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d}
     {r : @Quiver.Hom O H x y} {t : @Quiver.Hom O H z w}
@@ -297,7 +305,7 @@ theorem changeRight_changeLeft_associator_vComp {a b c d x y z w : O}
   exact h
 
 /-- The represented vertical identity square is a left unit up to the derived left unitor
-of `R.vertical.GeneratorBicategory`, without assuming strictness. -/
+of {lean}`R.vertical.GeneratorBicategory`, without assuming strictness. -/
 @[simp]
 theorem changeRight_changeLeft_leftUnitor_vId_vComp {a b c d : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d}
@@ -315,7 +323,7 @@ theorem changeRight_changeLeft_leftUnitor_vId_vComp {a b c d : O}
   exact h
 
 /-- The represented vertical identity square is a right unit up to the derived right unitor
-of `R.vertical.GeneratorBicategory`, without assuming strictness. -/
+of {lean}`R.vertical.GeneratorBicategory`, without assuming strictness. -/
 @[simp]
 theorem changeRight_changeLeft_rightUnitor_vComp_vId {a b c d : O}
     {p : @Quiver.Hom O H a b} {q : @Quiver.Hom O H c d}
@@ -334,12 +342,15 @@ theorem changeRight_changeLeft_rightUnitor_vComp_vId {a b c d : O}
 
 end WeakLaws
 
-/-! ### Triple path-pasting reduction via `repCompIso` -/
+/-! ### Triple path-pasting reduction via
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` -/
 
 section TripleReduction
 
-/-- Reducing a left-associated triple horizontal pasting commutes with the left-associated
-triple concatenation comparison `repCompIso`, without assuming strictness. -/
+/-- Reducing a left-associated triple horizontal pasting commutes with the left-associated triple
+concatenation comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`,
+without assuming strictness. -/
 theorem changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp_left {a b c d x y z w : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c} {r : @Quiver.Path O H c d}
     {p' : @Quiver.Path O H x y} {q' : @Quiver.Path O H y z} {r' : @Quiver.Path O H z w}
@@ -367,8 +378,10 @@ theorem changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp_left {a b c d x 
   erw [← R.hComp_changeTop_left, ← R.hComp_changeBottom_left]
   rw [R.changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp]
 
-/-- Reducing a right-associated triple horizontal pasting commutes with the right-associated
-triple concatenation comparison `repCompIso`, without assuming strictness. -/
+/-- Reducing a right-associated triple horizontal pasting commutes with the right-associated triple
+concatenation comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`,
+without assuming strictness. -/
 theorem changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp_right {a b c d x y z w : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c} {r : @Quiver.Path O H c d}
     {p' : @Quiver.Path O H x y} {q' : @Quiver.Path O H y z} {r' : @Quiver.Path O H z w}
@@ -396,8 +409,10 @@ theorem changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp_right {a b c d x
   erw [← R.hComp_changeTop_right, ← R.hComp_changeBottom_right]
   rw [R.changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp]
 
-/-- Reducing a left-associated triple vertical pasting commutes with the left-associated
-triple concatenation comparison `repCompIso`, without assuming strictness. -/
+/-- Reducing a left-associated triple vertical pasting commutes with the left-associated triple
+concatenation comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`,
+without assuming strictness. -/
 theorem changeRight_changeLeft_repCompIso_reduceCellEquiv_vComp_left {a b c d x y z w : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H c d}
     {r : @Quiver.Path O H x y} {t : @Quiver.Path O H z w}
@@ -425,8 +440,10 @@ theorem changeRight_changeLeft_repCompIso_reduceCellEquiv_vComp_left {a b c d x 
   erw [← R.vComp_changeLeft_left, ← R.vComp_changeRight_left]
   rw [R.changeRight_changeLeft_repCompIso_reduceCellEquiv_vComp]
 
-/-- Reducing a right-associated triple vertical pasting commutes with the right-associated
-triple concatenation comparison `repCompIso`, without assuming strictness. -/
+/-- Reducing a right-associated triple vertical pasting commutes with the right-associated triple
+concatenation comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`,
+without assuming strictness. -/
 theorem changeRight_changeLeft_repCompIso_reduceCellEquiv_vComp_right {a b c d x y z w : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H c d}
     {r : @Quiver.Path O H x y} {t : @Quiver.Path O H z w}

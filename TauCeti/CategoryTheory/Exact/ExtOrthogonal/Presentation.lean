@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Ext orthogonals via projective and injective presentations
 
@@ -16,17 +18,18 @@ positive right orthogonal. Dually, injective presentations whose cokernels satis
 give the corresponding left orthogonal equality. Both results use presentations only for objects
 satisfying the property.
 
-For an example in the category of all `R`-modules, let `R = k[x, y]` over a field `k`, and
-let `K = R/(x, y)`. The Koszul resolution gives `Ext¹_R(K, R) = 0` and `Ext²_R(K, R) ≅ k`.
-For the property `Ext¹_R(-, R) = 0`, the degree-one right orthogonal contains `R`, while
-the positive right orthogonal excludes it. The property `Ext¹_R(K, -) = 0` gives the
-corresponding failure of left orthogonality at `K`.
+For an example in the category of all $`R`-modules, let $`R = k[x, y]` over a field $`k`, and let
+$`K = R/(x, y)`. The Koszul resolution gives $`\operatorname{Ext}^1_R(K, R) = 0` and
+$`\operatorname{Ext}^2_R(K, R) \cong k`. For the property $`\operatorname{Ext}^1_R(-, R) = 0`, the
+degree-one right orthogonal contains $`R`, while the positive right orthogonal excludes it. The
+property $`\operatorname{Ext}^1_R(K, -) = 0` gives the corresponding failure of left orthogonality
+at $`K`.
 
 ## References
 
-* Maurice Auslander and Idun Reiten, *Applications of contravariantly finite subcategories*,
+* Maurice Auslander and Idun Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, §3, Lemmas 3.1(a) and 3.2(a) (Artin algebras).
-* Henning Krause, *Homological Theory of Representations*, Cambridge University Press, 2021,
+* Henning Krause, _Homological Theory of Representations_, Cambridge University Press, 2021,
   §7.1, p. 214, immediately before Corollary 7.1.15 (dimension shifting for a resolving
   subcategory).
 -/
@@ -41,8 +44,8 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] (P : ObjectProperty C)
 
-/-- If each object satisfying `P` admits a projective presentation whose kernel satisfies `P`,
-its degree-one right orthogonal is its positive right orthogonal. -/
+/-- If each object satisfying {lean}`P` admits a projective presentation whose kernel satisfies
+{lean}`P`, its degree-one right orthogonal is its positive right orthogonal. -/
 theorem extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_projectivePresentations
     (hP : ∀ X, P X → ∃ p : ProjectivePresentation X, P (kernel p.f)) :
     P.extRightOrthogonal 1 = P.positiveExtRightOrthogonal := by
@@ -51,8 +54,8 @@ theorem extRightOrthogonal_one_eq_positiveExtRightOrthogonal_of_projectivePresen
   obtain ⟨p, hp⟩ := hP X hX
   exact ⟨p.p, p.f, p.epi, hp, Ext.eq_zero_of_projective _⟩
 
-/-- If each object satisfying `P` admits an injective presentation whose cokernel satisfies `P`,
-its degree-one left orthogonal is its positive left orthogonal. -/
+/-- If each object satisfying {lean}`P` admits an injective presentation whose cokernel satisfies
+{lean}`P`, its degree-one left orthogonal is its positive left orthogonal. -/
 theorem extLeftOrthogonal_one_eq_positiveExtLeftOrthogonal_of_injectivePresentations
     (hP : ∀ Y, P Y → ∃ p : InjectivePresentation Y, P (cokernel p.f)) :
     P.extLeftOrthogonal 1 = P.positiveExtLeftOrthogonal := by

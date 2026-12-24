@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loose composition of restriction and extension factorizations
@@ -15,14 +18,15 @@ composite of their loose arrows to a restriction of the composite. Dually, an ex
 composite maps to the composite of two extensions. These comparisons need not be invertible
 when the common frame is arbitrary.
 
-`Restriction.hcomp_lift` and `Extension.hcomp_desc` compute the factorization of a loose
-composite from the individual factorizations. They allow sliding calculations without choosing
-companions or conjoints globally.
+{forward (full := TauCeti.Restriction.hcomp_lift)}`Restriction.hcomp_lift` and
+{forward (full := TauCeti.Extension.hcomp_desc)}`Extension.hcomp_desc` compute the factorization of
+a loose composite from the individual factorizations. They allow sliding calculations without
+choosing companions or conjoints globally.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Proposition 5.5 and Appendix C.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Proposition 5.5 and Appendix C.
 -/
 
 public section

@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact structures
@@ -19,38 +22,42 @@ pairs satisfying Quillen's axioms. This file packages those axioms in their self
 E0/E1/E2 form. In particular, the E2 axioms return actual pushout and pullback squares; they do
 not assume that the ambient category has arbitrary pushouts or pullbacks.
 
-The distinguished short complexes are called *conflations*. Their first maps are
-*inflations*, and their second maps are *deflations*. The structures here contain only this
+The distinguished short complexes are called _conflations_. Their first maps are
+_inflations_, and their second maps are _deflations_. The structures here contain only this
 intrinsic data and the six Quillen axioms. The split and canonical abelian exact structures are
 constructed separately.
 
 ## Main definitions
 
-* `TauCeti.ConflationClass` is an isomorphism-closed class of kernel--cokernel pairs.
-* `TauCeti.ConflationClass.inflations` and `TauCeti.ConflationClass.deflations` are the
-  `CategoryTheory.MorphismProperty` of morphisms occurring as the first, resp. second, map of a
-  conflation. `TauCeti.ConflationClass.IsInflation` and `TauCeti.ConflationClass.IsDeflation`
-  are the corresponding predicates on a single morphism.
-* `TauCeti.ExactStructure` equips a conflation class with E0/E0op, E1/E1op, and E2/E2op.
+* {forward}`TauCeti.ConflationClass` is an isomorphism-closed class of kernel--cokernel pairs.
+* {forward}`TauCeti.ConflationClass.inflations` and {forward}`TauCeti.ConflationClass.deflations`
+  are the {name}`CategoryTheory.MorphismProperty` of morphisms occurring as the first, resp. second,
+  map of a conflation. {forward}`TauCeti.ConflationClass.IsInflation` and
+  {forward}`TauCeti.ConflationClass.IsDeflation` are the corresponding predicates on a single
+  morphism.
+* {forward}`TauCeti.ExactStructure` equips a conflation class with E0/E0op, E1/E1op, and E2/E2op.
 
 ## Implementation notes
 
-The conflations are a `CategoryTheory.ObjectProperty (CategoryTheory.ShortComplex C)` closed
-under isomorphisms in Mathlib's sense, and the inflations and the deflations are each a
-`CategoryTheory.MorphismProperty`, so that the generic API applies: isomorphism-closure of the
+The conflations are a {name}`CategoryTheory.ObjectProperty` of {name}`CategoryTheory.ShortComplex`
+$`C` closed under isomorphisms in Mathlib's sense, and the inflations and the deflations are each a
+{name}`CategoryTheory.MorphismProperty`, so that the generic API applies: isomorphism-closure of the
 conflations makes the inflations and the deflations
-`CategoryTheory.MorphismProperty.RespectsIso`, and E0/E0op and E1/E1op are recorded as
-`CategoryTheory.MorphismProperty.ContainsIdentities` and
-`CategoryTheory.MorphismProperty.IsStableUnderComposition` instances. E2/E2op are recorded by
-the corresponding property-specific `HasPushouts`/`HasPullbacks` and
-`IsStableUnderCobaseChange`/`IsStableUnderBaseChange` classes. These assert existence only for
-pushouts of inflations and pullbacks of deflations, without requiring arbitrary pushouts or
-pullbacks in the ambient category.
+{name}`CategoryTheory.MorphismProperty.RespectsIso`, and E0/E0op and E1/E1op are recorded as
+{name}`CategoryTheory.MorphismProperty.ContainsIdentities` and
+{name}`CategoryTheory.MorphismProperty.IsStableUnderComposition` instances. E2/E2op are recorded by
+the corresponding property-specific
+{name}`CategoryTheory.MorphismProperty.HasPushouts` and
+{name}`CategoryTheory.MorphismProperty.HasPullbacks` classes and the
+{name}`CategoryTheory.MorphismProperty.IsStableUnderCobaseChange` and
+{name}`CategoryTheory.MorphismProperty.IsStableUnderBaseChange` classes. These assert existence
+only for pushouts of inflations and pullbacks of deflations, without requiring arbitrary pushouts
+or pullbacks in the ambient category.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>. Definition 2.1 and Remarks 2.2--2.8 give the axioms used
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`. Definition 2.1 and Remarks 2.2--2.8 give the axioms used
   here.
 -/
 
@@ -187,7 +194,7 @@ theorem IsInflation.neg {E : ConflationClass C} {X Y : C} {i : X ⟶ Y}
 first is a conflation: the conflation witnessing the inflation has the same cokernel, so the two
 short complexes are isomorphic.
 
-Only the cokernel half of `TauCeti.IsKernelCokernelPair` is needed, because the kernel half is
+Only the cokernel half of {name}`TauCeti.IsKernelCokernelPair` is needed, because the kernel half is
 then inherited from the witnessing conflation. -/
 theorem conflation_of_isColimit_of_isInflation (E : ConflationClass C) {S : ShortComplex C}
     (hS : IsColimit (CokernelCofork.ofπ S.g S.zero)) (hf : E.IsInflation S.f) :

@@ -10,58 +10,78 @@ import Mathlib.CategoryTheory.FiberedCategory.HasFibers
 public import TauCeti.CategoryTheory.FiberedCategory.Fiber
 public import TauCeti.CategoryTheory.FiberedCategory.Isofibration
 import TauCeti.CategoryTheory.Equivalence.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fiberwise equivalence criterion and equivalences of fibered categories
 
-Given a strictly commuting square `w : F ⋙ q = p ⋙ f` of functors, `F` restricts to fiber
-functors `CategoryTheory.Functor.Fiber.mapSquare w S : Fiber p S ⥤ Fiber q (f.obj S)`.
+Given a strictly commuting square $`w : F \circ q = p \circ f` (composition in diagrammatic order,
+$`F` then $`q`, and $`p` then $`f`) of functors, $`F` restricts to fiber functors
+{name (full := CategoryTheory.Functor.Fiber.mapSquare)}`Fiber.mapSquare` applied to $`w` and $`S`,
+of type $`\operatorname{Fiber}_p(S) \to \operatorname{Fiber}_q(f(S))`.
 
 This module develops two closely related pieces of fibered-category theory:
 
-1. **Fiberwise detection of equivalences**: when `p` is prefibered, `q` is an isofibration,
-   `f` is an equivalence, and `F` sends `p`-cartesian morphisms to `q`-cartesian morphisms, `F` is
-   an equivalence whenever every fiber functor `Fiber.mapSquare w S` is an equivalence.
-2. **Strictly compatible equivalences (`CompatibleEquivalence`)**: an equivalence `𝒳 ≌ 𝒴`
-   commuting strictly with a base equivalence `e₀ : 𝒮 ≌ 𝒯` on both functors and lifts of units
-   and counits preserves and reflects strongly cartesian and strongly cocartesian morphisms,
-   transports `IsFibered` and `IsFibered p.op` whenever both projections are isofibrations, and
-   induces equivalences on all fibers when `p` is an isofibration. Conversely, when `p` is
-   prefibered and `p`, `q` are isofibrations (in particular, between fibrations), a functor `F`
-   over `f` extends to a `CompatibleEquivalence` iff `f` is an equivalence, `F` preserves
-   cartesian morphisms, and every fiber functor `Fiber.mapSquare w S` is an equivalence; dually,
-   when `p.op` is prefibered and `p`, `q` are isofibrations (in particular, between opfibrations),
-   a functor `F` over `f` extends to a `CompatibleEquivalence` iff `f` is an equivalence, `F`
-   preserves cocartesian morphisms, and every fiber functor `Fiber.mapSquare w S` is an equivalence
-   (Grothendieck–Raynaud *SGA 1* Exposé VI; Shulman, *Framed bicategories and monoidal fibrations*,
-   Propositions 7.5, 7.7, and Corollary 7.9).
+1. *Fiberwise detection of equivalences*: when $`p` is prefibered, $`q` is an isofibration, $`f` is
+   an equivalence, and $`F` sends $`p`-cartesian morphisms to $`q`-cartesian morphisms, $`F` is an
+   equivalence whenever every fiber functor
+   {forward (full := CategoryTheory.Functor.Fiber.mapSquare)}`Fiber.mapSquare` applied to $`w` and
+   $`S` is an equivalence.
+2. *Strictly compatible equivalences
+   ({forward (full := CategoryTheory.Functor.CompatibleEquivalence)}`CompatibleEquivalence`)*: an
+   equivalence $`\mathcal{X} \simeq \mathcal{Y}` commuting strictly with a base equivalence
+   $`e_0 : \mathcal{S} \simeq \mathcal{T}` on both functors and lifts of units and counits preserves
+   and reflects strongly cartesian and strongly cocartesian morphisms, transports
+   {name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` and
+   {name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` for
+   {name}`CategoryTheory.Functor.op` of $`p` whenever both projections are isofibrations, and
+   induces equivalences on all fibers when $`p` is an isofibration. Conversely, when $`p` is
+   prefibered and $`p`, $`q` are isofibrations (in particular, between fibrations), a functor $`F`
+   over $`f` extends to a
+   {forward (full := CategoryTheory.Functor.CompatibleEquivalence)}`CompatibleEquivalence` iff $`f`
+   is an equivalence, $`F` preserves cartesian morphisms, and every fiber functor
+   {forward (full := CategoryTheory.Functor.Fiber.mapSquare)}`Fiber.mapSquare` applied to $`w` and
+   $`S` is an equivalence; dually, when {name}`CategoryTheory.Functor.op` of $`p` is prefibered and
+   $`p`, $`q` are isofibrations (in particular, between opfibrations), a functor $`F` over $`f`
+   extends to a
+   {forward (full := CategoryTheory.Functor.CompatibleEquivalence)}`CompatibleEquivalence` iff $`f`
+   is an equivalence, $`F` preserves cocartesian morphisms, and every fiber functor
+   {forward (full := CategoryTheory.Functor.Fiber.mapSquare)}`Fiber.mapSquare` applied to $`w` and
+   $`S` is an equivalence (Grothendieck–Raynaud _SGA 1_ Exposé VI; Shulman, _Framed bicategories and
+   monoidal fibrations_, Propositions 7.5, 7.7, and Corollary 7.9).
 
-Sharpness examples in `TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Examples` show
-that `IsIsofibration` cannot be dropped from either transfer of fibrations or the fiberwise
-essential-surjectivity criterion.
+Sharpness examples in
+{module -checked}`TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Examples` show that
+{name (full := CategoryTheory.Functor.IsIsofibration)}`IsIsofibration` cannot be dropped from either
+transfer of fibrations or the fiberwise essential-surjectivity criterion.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.isEquivalence_of_mapSquare`: `F` is an equivalence from cartesian
-  preservation, `p.IsPreFibered`, `q.IsIsofibration`, `f.IsEquivalence`, and fiberwise
+* {forward}`CategoryTheory.Functor.isEquivalence_of_mapSquare`: $`F` is an equivalence from
+  cartesian preservation, {name (full := CategoryTheory.Functor.IsPreFibered)}`IsPreFibered` for
+  $`p`, {name (full := CategoryTheory.Functor.IsIsofibration)}`IsIsofibration` for $`q`,
+  {name (full := CategoryTheory.Functor.IsEquivalence)}`IsEquivalence` for $`f`, and fiberwise
   equivalences.
-* `CategoryTheory.Functor.CompatibleEquivalence`: equivalence `𝒳 ≌ 𝒴` strictly compatible
-  with `e₀ : 𝒮 ≌ 𝒯`.
-* `CategoryTheory.Functor.CompatibleEquivalence.isStronglyCartesian_map_iff` and
-  `CategoryTheory.Functor.CompatibleEquivalence.isStronglyCocartesian_map_iff`: invariance of
-  strongly cartesian and strongly cocartesian morphisms.
-* `CategoryTheory.Functor.CompatibleEquivalence.isFibered_iff_of_isIsofibration` and
-  `CategoryTheory.Functor.CompatibleEquivalence.isFibered_op_iff_of_isIsofibration`: transfer of
-  fibrations and opfibrations across a compatible equivalence of isofibrations.
-* `CategoryTheory.Functor.CompatibleEquivalence.exists_compatibleEquivalence_iff` and
-  `CompatibleEquivalence.exists_compatibleEquivalence_iff_of_isPreFibered_op`:
+* {forward}`CategoryTheory.Functor.CompatibleEquivalence`: equivalence
+  $`\mathcal{X} \simeq \mathcal{Y}` strictly compatible with
+  $`e_0 : \mathcal{S} \simeq \mathcal{T}`.
+* {forward}`CategoryTheory.Functor.CompatibleEquivalence.isStronglyCartesian_map_iff` and
+  {forward}`CategoryTheory.Functor.CompatibleEquivalence.isStronglyCocartesian_map_iff`: invariance
+  of strongly cartesian and strongly cocartesian morphisms.
+* {forward}`CategoryTheory.Functor.CompatibleEquivalence.isFibered_iff_of_isIsofibration` and
+  {forward}`CategoryTheory.Functor.CompatibleEquivalence.isFibered_op_iff_of_isIsofibration`:
+  transfer of fibrations and opfibrations across a compatible equivalence of isofibrations.
+* {forward}`CategoryTheory.Functor.CompatibleEquivalence.exists_compatibleEquivalence_iff` and
+  {forward (full := CategoryTheory.Functor.CompatibleEquivalence.exists_compatibleEquivalence_iff_of_isPreFibered_op)}`CompatibleEquivalence.exists_compatibleEquivalence_iff_of_isPreFibered_op`:
   full fiberwise equivalence criteria for fibrations and opfibrations.
 
 ## References
 
-* A. Grothendieck and M. Raynaud, *SGA 1* (Exposé VI).
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
+* A. Grothendieck and M. Raynaud, _SGA 1_ (Exposé VI).
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
 -/
 
 public section
@@ -187,8 +207,8 @@ private noncomputable def mkFiberPreimageLift (w : F ⋙ q = p ⋙ f) [q.IsIsofi
       isHomLift := by
         simpa using (inferInstance : q.IsHomLift (𝟙 (f.obj S) ≫ i.hom) (e₂.hom ≫ e₁.hom)) }
 
-/-- When `q` is an isofibration and `f` is essentially surjective, essential surjectivity on all
-fibers implies essential surjectivity of `F`. -/
+/-- When {lean}`q` is an isofibration and {lean}`f` is essentially surjective, essential
+surjectivity on all fibers implies essential surjectivity of {lean}`F`. -/
 lemma essSurj_of_mapSquare (w : F ⋙ q = p ⋙ f) [q.IsIsofibration] [f.EssSurj]
     (hfib : ∀ S : 𝒮, (Fiber.mapSquare w S).EssSurj) : F.EssSurj where
   mem_essImage y :=
@@ -216,7 +236,7 @@ section CompatibleEquivalence
 
 variable {𝒮 𝒯 𝒳 𝒴 : Type*} [Category* 𝒮] [Category* 𝒯] [Category* 𝒳] [Category* 𝒴]
 
-/-- An equivalence `𝒳 ≌ 𝒴` strictly compatible with a base equivalence `e₀ : 𝒮 ≌ 𝒯`,
+/-- An equivalence {lean}`𝒳 ≌ 𝒴` strictly compatible with a base equivalence {lean}`e₀ : 𝒮 ≌ 𝒯`,
 including lifts of the unit and counit isomorphisms. -/
 @[ext]
 structure CompatibleEquivalence (p : 𝒳 ⥤ 𝒮) (q : 𝒴 ⥤ 𝒯) (e₀ : 𝒮 ≌ 𝒯) where
@@ -226,30 +246,32 @@ structure CompatibleEquivalence (p : 𝒳 ⥤ 𝒮) (q : 𝒴 ⥤ 𝒯) (e₀ : 
   functor_comp : equiv.functor ⋙ q = p ⋙ e₀.functor
   /-- Strict commutativity of the inverse square. -/
   inverse_comp : equiv.inverse ⋙ p = q ⋙ e₀.inverse
-  /-- The unit of `equiv` lifts the unit of `e₀`. -/
+  /-- The unit of {name (full := CategoryTheory.Functor.CompatibleEquivalence.equiv)}`equiv` lifts
+  the unit of {lean}`e₀`. -/
   unit_isHomLift (x : 𝒳) : p.IsHomLift (e₀.unit.app (p.obj x)) (equiv.unit.app x)
-  /-- The counit of `equiv` lifts the counit of `e₀`. -/
+  /-- The counit of {name (full := CategoryTheory.Functor.CompatibleEquivalence.equiv)}`equiv` lifts
+  the counit of {lean}`e₀`. -/
   counit_isHomLift (y : 𝒴) : q.IsHomLift (e₀.counit.app (q.obj y)) (equiv.counit.app y)
 
 namespace CompatibleEquivalence
 
 variable {p : 𝒳 ⥤ 𝒮} {q : 𝒴 ⥤ 𝒯} {e₀ : 𝒮 ≌ 𝒯}
 
-/-- The inverse unit of `equiv` lifts the inverse unit of `e₀`. -/
+/-- The inverse unit of {name}`equiv` lifts the inverse unit of {lean}`e₀`. -/
 lemma unitInv_isHomLift (e : CompatibleEquivalence p q e₀) (x : 𝒳) :
     p.IsHomLift (e₀.unitInv.app (p.obj x)) (e.equiv.unitInv.app x) := by
   have : p.IsHomLift (e₀.unitIso.app (p.obj x)).hom (e.equiv.unitIso.app x).hom :=
     e.unit_isHomLift x
   exact IsHomLift.inv_lift_inv p (e₀.unitIso.app (p.obj x)) (e.equiv.unitIso.app x)
 
-/-- The inverse counit of `equiv` lifts the inverse counit of `e₀`. -/
+/-- The inverse counit of {name}`equiv` lifts the inverse counit of {lean}`e₀`. -/
 lemma counitInv_isHomLift (e : CompatibleEquivalence p q e₀) (y : 𝒴) :
     q.IsHomLift (e₀.counitInv.app (q.obj y)) (e.equiv.counitInv.app y) := by
   have : q.IsHomLift (e₀.counitIso.app (q.obj y)).hom (e.equiv.counitIso.app y).hom :=
     e.counit_isHomLift y
   exact IsHomLift.inv_lift_inv q (e₀.counitIso.app (q.obj y)) (e.equiv.counitIso.app y)
 
-/-- The identity compatible equivalence on `p : 𝒳 ⥤ 𝒮`. -/
+/-- The identity compatible equivalence on {lean}`p : 𝒳 ⥤ 𝒮`. -/
 def refl (p : 𝒳 ⥤ 𝒮) : CompatibleEquivalence p p Equivalence.refl where
   equiv := Equivalence.refl
   functor_comp := rfl
@@ -257,12 +279,12 @@ def refl (p : 𝒳 ⥤ 𝒮) : CompatibleEquivalence p p Equivalence.refl where
   unit_isHomLift _ := IsHomLift.id rfl
   counit_isHomLift _ := IsHomLift.id rfl
 
-/-- The underlying equivalence of `refl p` is `Equivalence.refl`. -/
+/-- The underlying equivalence of {lean}`refl p` is {name}`Equivalence.refl`. -/
 @[simp]
 lemma refl_equiv (p : 𝒳 ⥤ 𝒮) : (refl p).equiv = Equivalence.refl :=
   (rfl)
 
-/-- The symmetric compatible equivalence `q` to `p` over `e₀.symm`. -/
+/-- The symmetric compatible equivalence {lean}`q` to {lean}`p` over {lean}`e₀.symm`. -/
 def symm (e : CompatibleEquivalence p q e₀) : CompatibleEquivalence q p e₀.symm where
   equiv := e.equiv.symm
   functor_comp := e.inverse_comp
@@ -270,7 +292,7 @@ def symm (e : CompatibleEquivalence p q e₀) : CompatibleEquivalence q p e₀.s
   unit_isHomLift y := e.counitInv_isHomLift y
   counit_isHomLift x := e.unitInv_isHomLift x
 
-/-- The underlying equivalence of `e.symm` is `e.equiv.symm`. -/
+/-- The underlying equivalence of {lean}`e.symm` is {lean}`e.equiv.symm`. -/
 @[simp]
 lemma symm_equiv (e : CompatibleEquivalence p q e₀) : e.symm.equiv = e.equiv.symm :=
   (rfl)
@@ -313,7 +335,7 @@ def trans {𝒵 𝒰 : Type*} [Category* 𝒵] [Category* 𝒰] {r : 𝒵 ⥤ �
       inferInstance
     simpa only [Equivalence.trans_counit_app] using hc
 
-/-- The underlying equivalence of `e₁.trans e₂` is `e₁.equiv.trans e₂.equiv`. -/
+/-- The underlying equivalence of {lean}`e₁.trans e₂` is {lean}`e₁.equiv.trans e₂.equiv`. -/
 @[simp]
 lemma trans_equiv {𝒵 𝒰 : Type*} [Category* 𝒵] [Category* 𝒰] {r : 𝒵 ⥤ 𝒰} {e₀' : 𝒯 ≌ 𝒰}
     (e₁ : CompatibleEquivalence p q e₀) (e₂ : CompatibleEquivalence q r e₀') :
@@ -336,7 +358,7 @@ def op (e : CompatibleEquivalence p q e₀) : CompatibleEquivalence p.op q.op e�
     simpa [Equivalence.counit, Equivalence.counitInv] using IsHomLift.op (p := q)
       (e₀.counitInv.app (q.obj y.unop)) (e.equiv.counitInv.app y.unop)
 
-/-- The underlying equivalence of `e.op` is `e.equiv.op`. -/
+/-- The underlying equivalence of {lean}`e.op` is {lean}`e.equiv.op`. -/
 @[simp]
 lemma op_equiv (e : CompatibleEquivalence p q e₀) : e.op.equiv = e.equiv.op :=
   (rfl)
@@ -371,7 +393,7 @@ def unop (e : CompatibleEquivalence p.op q.op e₀.op) : CompatibleEquivalence p
     rw [hbase, htot] at hc
     exact IsHomLift.of_op (p := q) (e₀.counit.app (q.obj y)) (e.equiv.unop.counit.app y)
 
-/-- The underlying equivalence of `e.unop` is `e.equiv.unop`. -/
+/-- The underlying equivalence of {lean}`e.unop` is {lean}`e.equiv.unop`. -/
 @[simp]
 lemma unop_equiv (e : CompatibleEquivalence p.op q.op e₀.op) : e.unop.equiv = e.equiv.unop :=
   (rfl)
@@ -387,7 +409,7 @@ def changeFunctor (e : CompatibleEquivalence p q e₀) {G : 𝒳 ⥤ 𝒴} (h : 
   counit_isHomLift y :=
     IsHomLift.changeFunctor_counit e.equiv h (e₀.counit.app (q.obj y)) y (e.counit_isHomLift y)
 
-/-- The forward functor of `e.changeFunctor h` is `G`. -/
+/-- The forward functor of {lean}`e.changeFunctor h` is {lean}`G`. -/
 @[simp]
 lemma changeFunctor_equiv_functor (e : CompatibleEquivalence p q e₀) {G : 𝒳 ⥤ 𝒴}
     (h : e.equiv.functor = G) : (e.changeFunctor h).equiv.functor = G :=
@@ -419,8 +441,8 @@ lemma isStronglyCocartesian_map_iff (e : CompatibleEquivalence p q e₀) {R S : 
       p.IsStronglyCocartesian u φ :=
   IsStronglyCocartesian.map_of_comp_eq_iff e.functor_comp u φ
 
-/-- Across a compatible equivalence, if `q` is fibered and `p` is an isofibration, then `p` is
-fibered. -/
+/-- Across a compatible equivalence, if {lean}`q` is fibered and {lean}`p` is an isofibration, then
+{lean}`p` is fibered. -/
 lemma isFibered_of_isIsofibration (e : CompatibleEquivalence p q e₀) [q.IsFibered]
     [p.IsIsofibration] : p.IsFibered := by
   refine (IsFibered.iff_exists_isStronglyCartesian p).mpr fun a R u => ?_
@@ -450,19 +472,20 @@ lemma isFibered_of_isIsofibration (e : CompatibleEquivalence p q e₀) [q.IsFibe
   simpa using (inferInstance : p.IsStronglyCartesian (e₀.unit.app R ≫ e₀.unitInv.app R ≫ u)
     (φ₀.hom ≫ e.equiv.inverse.map ψ ≫ e.equiv.unitInv.app a))
 
-/-- Across a compatible equivalence between isofibrations, `p` is fibered iff `q` is fibered. -/
+/-- Across a compatible equivalence between isofibrations, {lean}`p` is fibered iff {lean}`q` is
+fibered. -/
 lemma isFibered_iff_of_isIsofibration (e : CompatibleEquivalence p q e₀) [p.IsIsofibration]
     [q.IsIsofibration] : p.IsFibered ↔ q.IsFibered :=
   ⟨fun _ => e.symm.isFibered_of_isIsofibration, fun _ => e.isFibered_of_isIsofibration⟩
 
-/-- Across a compatible equivalence, if `q.op` is fibered and `p` is an isofibration, then
-`p.op` is fibered. -/
+/-- Across a compatible equivalence, if {lean}`q.op` is fibered and {lean}`p` is an isofibration,
+then {lean}`p.op` is fibered. -/
 lemma isFibered_op_of_isIsofibration (e : CompatibleEquivalence p q e₀) [q.op.IsFibered]
     [p.IsIsofibration] : p.op.IsFibered :=
   e.op.isFibered_of_isIsofibration
 
-/-- Across a compatible equivalence between isofibrations, `p.op` is fibered iff `q.op` is
-fibered. -/
+/-- Across a compatible equivalence between isofibrations, {lean}`p.op` is fibered iff {lean}`q.op`
+is fibered. -/
 lemma isFibered_op_iff_of_isIsofibration (e : CompatibleEquivalence p q e₀) [p.IsIsofibration]
     [q.IsIsofibration] : p.op.IsFibered ↔ q.op.IsFibered :=
   ⟨fun _ => e.symm.isFibered_op_of_isIsofibration, fun _ => e.isFibered_op_of_isIsofibration⟩
@@ -572,8 +595,8 @@ private lemma compatibleInverse_comp {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e�
       (d y₁).obj.property (d y₂).obj.property
   simpa [G] using IsHomLift.fac' p (e₀.inverse.map (q.map g)) (G.map g)
 
-/-- Extend a full, faithful, fiberwise essentially surjective functor `F : 𝒳 ⥤ 𝒴` over
-`e₀.functor` (into an isofibration `q`) to a `CompatibleEquivalence`. -/
+/-- Extend a full, faithful, fiberwise essentially surjective functor {lean}`F : 𝒳 ⥤ 𝒴` over
+{lean}`e₀.functor` (into an isofibration {lean}`q`) to a {name}`CompatibleEquivalence`. -/
 noncomputable def ofFullyFaithfulOfFiberwiseEssSurj {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e₀.functor)
     [F.Full] [F.Faithful] [q.IsIsofibration] (hfib : ∀ S : 𝒮, (Fiber.mapSquare w S).EssSurj) :
     CompatibleEquivalence p q e₀ :=
@@ -613,7 +636,8 @@ noncomputable def ofFullyFaithfulOfFiberwiseEssSurj {F : 𝒳 ⥤ 𝒴} (w : F �
     counit_isHomLift := fun y => by
       simpa [Adjunction.toEquivalence, hcounit] using (d y).isHomLift }
 
-/-- The underlying forward functor of `ofFullyFaithfulOfFiberwiseEssSurj w hfib` is `F`. -/
+/-- The underlying forward functor of {lean}`ofFullyFaithfulOfFiberwiseEssSurj w hfib` is {lean}`F`.
+-/
 @[simp]
 lemma ofFullyFaithfulOfFiberwiseEssSurj_equiv_functor {F : 𝒳 ⥤ 𝒴}
     (w : F ⋙ q = p ⋙ e₀.functor) [F.Full] [F.Faithful] [q.IsIsofibration]
@@ -621,8 +645,9 @@ lemma ofFullyFaithfulOfFiberwiseEssSurj_equiv_functor {F : 𝒳 ⥤ 𝒴}
     (ofFullyFaithfulOfFiberwiseEssSurj w hfib).equiv.functor = F :=
   (rfl)
 
-/-- Extend a cartesian functor `F : 𝒳 ⥤ 𝒴` over `e₀.functor` (from a prefibered category `p`
-to an isofibration `q`) that is an equivalence on every fiber to a `CompatibleEquivalence`. -/
+/-- Extend a cartesian functor {lean}`F : 𝒳 ⥤ 𝒴` over {lean}`e₀.functor` (from a prefibered category
+{lean}`p` to an isofibration {lean}`q`) that is an equivalence on every fiber to a
+{name}`CompatibleEquivalence`. -/
 noncomputable def ofMapSquare {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e₀.functor) [p.IsPreFibered]
     [q.IsIsofibration]
     (hcart : ∀ {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsCartesian u φ],
@@ -632,7 +657,7 @@ noncomputable def ofMapSquare {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e₀.func
   have : F.Faithful := faithful_of_mapSquare w hcart fun S => (hfib S).faithful
   ofFullyFaithfulOfFiberwiseEssSurj w fun S => (hfib S).essSurj
 
-/-- The underlying forward functor of `ofMapSquare w hcart hfib` is `F`. -/
+/-- The underlying forward functor of {lean}`ofMapSquare w hcart hfib` is {lean}`F`. -/
 @[simp]
 lemma ofMapSquare_equiv_functor {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e₀.functor) [p.IsPreFibered]
     [q.IsIsofibration]
@@ -643,8 +668,8 @@ lemma ofMapSquare_equiv_functor {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e₀.fu
   (rfl)
 
 /-- Between isofibrations with prefibered domain (in particular, between fibrations), a functor
-`F` over a base equivalence `e₀` extends to a compatible equivalence iff `F` preserves cartesian
-morphisms and every induced fiber functor is an equivalence. -/
+{lean}`F` over a base equivalence {lean}`e₀` extends to a compatible equivalence iff {lean}`F`
+preserves cartesian morphisms and every induced fiber functor is an equivalence. -/
 lemma exists_compatibleEquivalence_over_iff {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p ⋙ e₀.functor)
     [p.IsPreFibered] [p.IsIsofibration] [q.IsIsofibration] :
     (∃ e : CompatibleEquivalence p q e₀, e.equiv.functor = F) ↔
@@ -658,9 +683,9 @@ lemma exists_compatibleEquivalence_over_iff {F : 𝒳 ⥤ 𝒴} (w : F ⋙ q = p
     exact ⟨ofMapSquare w hcart hfib, rfl⟩
 
 /-- Between isofibrations with prefibered domain (in particular, between fibrations), a functor
-`F` over `f` extends to a compatible equivalence over some base equivalence extending `f` iff `f`
-is an equivalence, `F` preserves cartesian morphisms, and every fiber functor is an equivalence
-(Shulman [Sh, Corollary 7.9]). -/
+{lean}`F` over {lean}`f` extends to a compatible equivalence over some base equivalence extending
+{lean}`f` iff {lean}`f` is an equivalence, {lean}`F` preserves cartesian morphisms, and every fiber
+functor is an equivalence (Shulman \[Sh, Corollary 7.9\]). -/
 lemma exists_compatibleEquivalence_iff {F : 𝒳 ⥤ 𝒴} {f : 𝒮 ⥤ 𝒯} (w : F ⋙ q = p ⋙ f)
     [p.IsPreFibered] [p.IsIsofibration] [q.IsIsofibration] :
     (∃ (e₀ : 𝒮 ≌ 𝒯) (_ : e₀.functor = f) (e : CompatibleEquivalence p q e₀),
@@ -677,9 +702,9 @@ lemma exists_compatibleEquivalence_iff {F : 𝒳 ⥤ 𝒴} {f : 𝒮 ⥤ 𝒯} (
     exact ⟨f.asEquivalence, rfl,
       (exists_compatibleEquivalence_over_iff (e₀ := f.asEquivalence) w).mpr ⟨hcart, hfib⟩⟩
 
-/-- Dual over a base equivalence for isofibrations with `p.op.IsPreFibered` (in particular,
-opfibrations): a functor `F` over `e₀` extends to a compatible equivalence iff `F` preserves
-cocartesian morphisms and every induced fiber functor is an equivalence. -/
+/-- Dual over a base equivalence for isofibrations with {lean}`p.op.IsPreFibered` (in particular,
+opfibrations): a functor {lean}`F` over {lean}`e₀` extends to a compatible equivalence iff {lean}`F`
+preserves cocartesian morphisms and every induced fiber functor is an equivalence. -/
 lemma exists_compatibleEquivalence_over_iff_of_isPreFibered_op {F : 𝒳 ⥤ 𝒴}
     (w : F ⋙ q = p ⋙ e₀.functor) [p.op.IsPreFibered] [p.IsIsofibration] [q.IsIsofibration] :
     (∃ e : CompatibleEquivalence p q e₀, e.equiv.functor = F) ↔
@@ -705,9 +730,10 @@ lemma exists_compatibleEquivalence_over_iff_of_isPreFibered_op {F : 𝒳 ⥤ �
       exact Functor.ext (fun _ => rfl) (by intros; simp)
     exact ⟨eop.unop.changeFunctor hfun, rfl⟩
 
-/-- Dual for isofibrations with `p.op.IsPreFibered` (in particular, opfibrations): a functor `F`
-over `f` extends to a compatible equivalence over some base equivalence extending `f` iff `f` is an
-equivalence, `F` preserves cocartesian morphisms, and every fiber functor is an equivalence. -/
+/-- Dual for isofibrations with {lean}`p.op.IsPreFibered` (in particular, opfibrations): a functor
+{lean}`F` over {lean}`f` extends to a compatible equivalence over some base equivalence extending
+{lean}`f` iff {lean}`f` is an equivalence, {lean}`F` preserves cocartesian morphisms, and every
+fiber functor is an equivalence. -/
 lemma exists_compatibleEquivalence_iff_of_isPreFibered_op {F : 𝒳 ⥤ 𝒴} {f : 𝒮 ⥤ 𝒯}
     (w : F ⋙ q = p ⋙ f) [p.op.IsPreFibered] [p.IsIsofibration] [q.IsIsofibration] :
     (∃ (e₀ : 𝒮 ≌ 𝒯) (_ : e₀.functor = f) (e : CompatibleEquivalence p q e₀),

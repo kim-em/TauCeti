@@ -10,70 +10,80 @@ public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.CategoryTheory.Widesubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting categorical morphisms along object equalities
 
-This file provides general lemmas for removing and rearranging the conjugations by `eqToHom` that
-arise when categorical objects are identified propositionally. They apply in an arbitrary category
-and avoid exposing the definitional equality of the objects being transported.
+This file provides general lemmas for removing and rearranging the conjugations by
+{name}`CategoryTheory.eqToHom` that arise when categorical objects are identified propositionally.
+They apply in an arbitrary category and avoid exposing the definitional equality of the objects
+being transported.
 
 ## Main results
 
-* `TauCeti.eqToHom_self_comp`: transporting along an equality of an object with itself, which may
-  only be definitional, leaves a composite unchanged.
-* `TauCeti.eqToHom_conjugate_cancel`: transporting a morphism and then transporting it back leaves
-  it unchanged.
-* `TauCeti.eqToHom_conjugate_eq_id_iff`, `TauCeti.eqToHom_conjugate_eq_comp_iff` and
-  `TauCeti.eqToHom_conjugate_add_iff`: the transport of a morphism is the identity, the composite
-  of the transports of two morphisms or the sum of their transports if and only if the morphism
-  itself is the identity, their composite or their sum.
-* `TauCeti.eqToHom_conjugate_square`: conjugating every edge preserves and reflects commutativity of
-  a square.
-* `TauCeti.eqToHom_conjugate_inj`: two morphisms have equal conjugates if and only if they are
-  equal.
-* `TauCeti.eqToHom_conjugate_vertical_square_iff_horizontal_square`: a square with conjugated
-  vertical edges commutes if and only if the square obtained by moving the conjugations to the
-  horizontal edges does.
-* `TauCeti.eqToHom_eq_iso_hom_map_eqToHom`: transport along an index equality is conjugate, through
-  identifications `Y i ≅ F.obj (X i)`, to the image under a functor `F` of the transport.
-* `TauCeti.eqToIso_conjugate_trans`: conjugating an isomorphism in two stages by `eqToIso` agrees
-  with conjugating along the composite object equalities.
-* `CategoryTheory.Functor.map_heq`: a functor sends morphisms which agree up to equalities of their
-  endpoints to morphisms which agree in the same way.
-* `CategoryTheory.Functor.mono_of_map_heq` and `CategoryTheory.Functor.epi_of_map_heq`: a faithful
-  functor reflects monomorphisms and epimorphisms up to heterogeneous equality of morphisms.
-* `CategoryTheory.MorphismProperty.map_of_heq_of_comp_eq_id`: transport morphism properties along
-  heterogeneous equalities and strict functor retractions.
-* `CategoryTheory.Functor.eqToHom_conjugate_map_conjugate`: transporting a morphism along object
-  equalities, applying a functor, and transporting along equalities of the images agrees with
+* {forward}`TauCeti.eqToHom_self_comp`: transporting along an equality of an object with itself,
+  which may only be definitional, leaves a composite unchanged.
+* {forward}`TauCeti.eqToHom_conjugate_cancel`: transporting a morphism and then transporting it back
+  leaves it unchanged.
+* {forward}`TauCeti.eqToHom_conjugate_eq_id_iff`, {forward}`TauCeti.eqToHom_conjugate_eq_comp_iff`
+  and {forward}`TauCeti.eqToHom_conjugate_add_iff`: the transport of a morphism is the identity, the
+  composite of the transports of two morphisms or the sum of their transports if and only if the
+  morphism itself is the identity, their composite or their sum.
+* {forward}`TauCeti.eqToHom_conjugate_square`: conjugating every edge preserves and reflects
+  commutativity of a square.
+* {forward}`TauCeti.eqToHom_conjugate_inj`: two morphisms have equal conjugates if and only if they
+  are equal.
+* {forward}`TauCeti.eqToHom_conjugate_vertical_square_iff_horizontal_square`: a square with
+  conjugated vertical edges commutes if and only if the square obtained by moving the conjugations
+  to the horizontal edges does.
+* {forward}`TauCeti.eqToHom_eq_iso_hom_map_eqToHom`: transport along an index equality is conjugate,
+  through identifications $`Y(i) \cong F(X(i))`, to the image under a functor $`F` of the transport.
+* {forward}`TauCeti.eqToIso_conjugate_trans`: conjugating an isomorphism in two stages by
+  {name}`CategoryTheory.eqToIso` agrees with conjugating along the composite object equalities.
+* {forward}`CategoryTheory.Functor.map_heq`: a functor sends morphisms which agree up to equalities
+  of their endpoints to morphisms which agree in the same way.
+* {forward}`CategoryTheory.Functor.mono_of_map_heq` and
+  {forward}`CategoryTheory.Functor.epi_of_map_heq`: a faithful functor reflects monomorphisms and
+  epimorphisms up to heterogeneous equality of morphisms.
+* {forward}`CategoryTheory.MorphismProperty.map_of_heq_of_comp_eq_id`: transport morphism properties
+  along heterogeneous equalities and strict functor retractions.
+* {forward}`CategoryTheory.Functor.eqToHom_conjugate_map_conjugate`: transporting a morphism along
+  object equalities, applying a functor, and transporting along equalities of the images agrees with
   applying the functor and transporting directly along the composed equalities.
-* `CategoryTheory.Functor.map_comp_eqToHom_of_isThin`: on a thin category, the images under a
-  functor of two morphisms between equal endpoints agree up to the transports along those
+* {forward}`CategoryTheory.Functor.map_comp_eqToHom_of_isThin`: on a thin category, the images under
+  a functor of two morphisms between equal endpoints agree up to the transports along those
   equalities.
-* `CategoryTheory.Functor.map_homOfLE_eq` and `CategoryTheory.Functor.unop_map_homOfLE_eq`: a
-  functor out of a preorder sends inequalities with equal endpoints to the same morphism, up to the
-  identifications of the endpoints.
-* `CategoryTheory.Functor.eqToHom_conjugate_map_eqToHom_conjugate`: transporting `F.map` of a
-  conjugated morphism back along the induced object equalities recovers the conjugate of `F.map`.
-* `CategoryTheory.Functor.map_comp_eq_iff_of_eqToHom_conjugate`: after an epimorphism, a
-  triangle of conjugated images under a functor `F` commutes if and only if the corresponding
-  triangle of images under `F` does.
-* `CategoryTheory.Functor.whiskeringLeft_eqToIso_hom_app_app`,
-  `CategoryTheory.Functor.map_comp_whiskeringLeft_eqToIso_op_id_app` and
-  `CategoryTheory.Functor.whiskeringLeft_transport_comp_hom_app`: components of precomposition
-  comparisons that transport along an equality of functors.
-* `TauCeti.unop_heq`: `Quiver.Hom.unop` preserves heterogeneous equality of morphisms between
-  equal endpoints.
-* `TauCeti.comp_eqToHom_eq_eqToHom_comp_iff`: equality of morphisms up to endpoint transports is
-  equivalent to the corresponding equation factored through intermediate equal objects.
-* `TauCeti.natTrans_eq_of_app_eqToHom`, `TauCeti.eqToIso_hom_app_eqToHom`,
-  `TauCeti.natTrans_comp_app_eqToHom`, `TauCeti.whiskerRight_app_eqToHom` and
-  `TauCeti.whiskerLeft_app_eqToHom`: uniqueness of natural transformations whose components are
-  `eqToHom`, together with closure under `eqToIso`, vertical composition and left/right
-  whiskering.
-* `CategoryTheory.WideSubcategory.eqToHom_hom`: the underlying morphism of an `eqToHom` in a
-  wide subcategory is `eqToHom` on the underlying objects.
+* {forward}`CategoryTheory.Functor.map_homOfLE_eq` and
+  {forward}`CategoryTheory.Functor.unop_map_homOfLE_eq`: a functor out of a preorder sends
+  inequalities with equal endpoints to the same morphism, up to the identifications of the
+  endpoints.
+* {forward}`CategoryTheory.Functor.eqToHom_conjugate_map_eqToHom_conjugate`: transporting
+  the {name (full := CategoryTheory.Functor.map)}`Functor.map` image of a conjugated morphism
+  back along the induced object equalities recovers the conjugate of the
+  {name (full := CategoryTheory.Functor.map)}`Functor.map` image.
+* {forward}`CategoryTheory.Functor.map_comp_eq_iff_of_eqToHom_conjugate`: after an epimorphism, a
+  triangle of conjugated images under a functor $`F` commutes if and only if the corresponding
+  triangle of images under $`F` does.
+* {forward}`CategoryTheory.Functor.whiskeringLeft_eqToIso_hom_app_app`,
+  {forward}`CategoryTheory.Functor.map_comp_whiskeringLeft_eqToIso_op_id_app` and
+  {forward}`CategoryTheory.Functor.whiskeringLeft_transport_comp_hom_app`: components of
+  precomposition comparisons that transport along an equality of functors.
+* {forward}`TauCeti.unop_heq`: {name}`Quiver.Hom.unop` preserves heterogeneous equality of morphisms
+  between equal endpoints.
+* {forward}`TauCeti.comp_eqToHom_eq_eqToHom_comp_iff`: equality of morphisms up to endpoint
+  transports is equivalent to the corresponding equation factored through intermediate equal
+  objects.
+* {forward}`TauCeti.natTrans_eq_of_app_eqToHom`, {forward}`TauCeti.eqToIso_hom_app_eqToHom`,
+  {forward}`TauCeti.natTrans_comp_app_eqToHom`, {forward}`TauCeti.whiskerRight_app_eqToHom` and
+  {forward}`TauCeti.whiskerLeft_app_eqToHom`: uniqueness of natural transformations whose components
+  are {name}`CategoryTheory.eqToHom`, together with closure under {name}`CategoryTheory.eqToIso`,
+  vertical composition and left/right whiskering.
+* {forward}`CategoryTheory.WideSubcategory.eqToHom_hom`: the underlying morphism of an
+  {name}`CategoryTheory.eqToHom` in a wide subcategory is {name}`CategoryTheory.eqToHom` on the
+  underlying objects.
 -/
 
 public section
@@ -82,9 +92,9 @@ namespace TauCeti
 
 open CategoryTheory
 
-/-- Composing with `eqToHom h` for `h : Y = Y` does nothing. This is useful when `h` is a proof
-between objects that are definitionally equal but not syntactically equal, so that `simp` with
-`eqToHom_refl` does not apply. -/
+/-- Composing with {lean}`eqToHom h` for $`h : Y = Y` does nothing. This is useful when {lean}`h` is
+a proof between objects that are definitionally equal but not syntactically equal, so that
+{tactic}`simp` with {name}`eqToHom_refl` does not apply. -/
 theorem eqToHom_self_comp {C : Type*} [Category* C] {Y Z : C} (h : Y = Y) (f : Y ⟶ Z) :
     eqToHom h ≫ f = f := by simp
 
@@ -96,15 +106,15 @@ theorem eqToHom_conjugate_cancel {C : Type*} [Category* C] {X X' Y Y' : C}
   subst Y'
   simp
 
-/-- **Transport detects the identity**: conjugating `f : Y ⟶ Y` by the object equality `X = Y`
-gives `𝟙 X` if and only if `f = 𝟙 Y`. -/
+/-- *Transport detects the identity*: conjugating $`f : Y \longrightarrow Y` by the object equality
+$`X = Y` gives {lean}`𝟙 X` if and only if {lean}`f = 𝟙 Y`. -/
 theorem eqToHom_conjugate_eq_id_iff {C : Type*} [Category* C] {X Y : C} (h : X = Y)
     (f : Y ⟶ Y) : eqToHom h ≫ f ≫ eqToHom h.symm = 𝟙 X ↔ f = 𝟙 Y := by
   subst h
   simp
 
-/-- **Transport respects composition**: the transport of `f` is the composite of the transports
-of `g` and `h` if and only if `f = g ≫ h`. -/
+/-- *Transport respects composition*: the transport of {lean}`f` is the composite of the transports
+of {lean}`g` and {lean}`h` if and only if $`f = g \gg h`. -/
 theorem eqToHom_conjugate_eq_comp_iff {C : Type*} [Category* C] {X X' Y Y' Z Z' : C}
     (hX : X = X') (hY : Y = Y') (hZ : Z = Z') (f : X' ⟶ Z') (g : X' ⟶ Y') (h : Y' ⟶ Z') :
     eqToHom hX ≫ f ≫ eqToHom hZ.symm =
@@ -113,8 +123,8 @@ theorem eqToHom_conjugate_eq_comp_iff {C : Type*} [Category* C] {X X' Y Y' Z Z' 
   subst hX hY hZ
   simp
 
-/-- **Transport respects addition**: in a preadditive category, the transport of `f` is the sum of
-the transports of `g` and `h` if and only if `f = g + h`. -/
+/-- *Transport respects addition*: in a preadditive category, the transport of {lean}`f` is the sum
+of the transports of {lean}`g` and {lean}`h` if and only if $`f = g + h`. -/
 theorem eqToHom_conjugate_add_iff {C : Type*} [Category* C] [Preadditive C] {X X' Y Y' : C}
     (hX : X = X') (hY : Y' = Y) {f g h : X' ⟶ Y'} :
     eqToHom hX ≫ f ≫ eqToHom hY = (eqToHom hX ≫ g ≫ eqToHom hY) + (eqToHom hX ≫ h ≫ eqToHom hY) ↔
@@ -122,7 +132,7 @@ theorem eqToHom_conjugate_add_iff {C : Type*} [Category* C] [Preadditive C] {X X
   subst hX hY
   simp
 
-/-- **Conjugating a commuting square by object equalities leaves it commuting**, and nothing else
+/-- *Conjugating a commuting square by object equalities leaves it commuting*, and nothing else
 becomes commuting that way: the square of transported edges commutes exactly when the original
 one does. -/
 theorem eqToHom_conjugate_square {C : Type*} [Category* C] {X X' Y Y' Z Z' W W' : C}
@@ -137,7 +147,7 @@ theorem eqToHom_conjugate_square {C : Type*} [Category* C] {X X' Y Y' Z Z' W W' 
   subst hW
   simp
 
-/-- **Conjugation by object equalities is injective**: two morphisms have the same conjugate if
+/-- *Conjugation by object equalities is injective*: two morphisms have the same conjugate if
 and only if they are equal. -/
 theorem eqToHom_conjugate_inj {C : Type*} [Category* C] {X X' Y Y' : C} (hX : X' = X)
     (hY : Y = Y') {f g : X ⟶ Y} :
@@ -145,9 +155,10 @@ theorem eqToHom_conjugate_inj {C : Type*} [Category* C] {X X' Y Y' : C} (hX : X'
   subst hX hY
   simp
 
-/-- **Conjugations may be moved between the horizontal and the vertical edges of a square**: the
-square with horizontal edges `p`, `q` and conjugated vertical edges `f`, `g` commutes if and only
-if the square with conjugated horizontal edges `p`, `q` and vertical edges `f`, `g` does. -/
+/-- *Conjugations may be moved between the horizontal and the vertical edges of a square*: the
+square with horizontal edges {lean}`p`, {lean}`q` and conjugated vertical edges {lean}`f`, {lean}`g`
+commutes if and only if the square with conjugated horizontal edges {lean}`p`, {lean}`q` and
+vertical edges {lean}`f`, {lean}`g` does. -/
 theorem eqToHom_conjugate_vertical_square_iff_horizontal_square {C : Type*} [Category* C]
     {A A' B B' D D' E E' : C} (hA : A = A') (hB : B = B') (hD : D = D') (hE : E = E')
     (p : A' ⟶ B') (q : E' ⟶ D') (f : B ⟶ D) (g : A ⟶ E) :
@@ -156,19 +167,19 @@ theorem eqToHom_conjugate_vertical_square_iff_horizontal_square {C : Type*} [Cat
   subst hA hB hD hE
   simp
 
-/-- **Transport along an index equality commutes with identifications through a functor**: given
-families `X` in `C` and `Y` in `D` with isomorphisms `e i : Y i ≅ F.obj (X i)`, the transport
-`Y i ⟶ Y j` along `i = j` is the conjugate by `e` of the image under `F` of the transport
-`X i ⟶ X j`. -/
+/-- *Transport along an index equality commutes with identifications through a functor*: given
+families {lean}`X` in {lean}`C` and {lean}`Y` in {lean}`D` with isomorphisms
+{lean}`e i : Y i ≅ F.obj (X i)`, the transport {lean}`Y i ⟶ Y j` along $`i = j` is the conjugate by
+{lean}`e` of the image under {lean}`F` of the transport {lean}`X i ⟶ X j`. -/
 theorem eqToHom_eq_iso_hom_map_eqToHom {ι C D : Type*} [Category* C] [Category* D]
     (F : C ⥤ D) {X : ι → C} {Y : ι → D} (e : ∀ i, Y i ≅ F.obj (X i)) {i j : ι} (h : i = j) :
     eqToHom (congrArg Y h) = (e i).hom ≫ F.map (eqToHom (congrArg X h)) ≫ (e j).inv := by
   subst h
   simp
 
-/-- **Two-stage transport of an isomorphism**: conjugating `e : Y ≅ Z` by `eqToIso` along
-`X = Y` and `Z = V`, and then along `W = X` and `V = U`, agrees with conjugating along the
-composite equalities `W = Y` and `Z = U`. -/
+/-- *Two-stage transport of an isomorphism*: conjugating $`e : Y \cong Z` by {name}`eqToIso` along
+$`X = Y` and $`Z = V`, and then along $`W = X` and $`V = U`, agrees with conjugating along the
+composite equalities $`W = Y` and $`Z = U`. -/
 theorem eqToIso_conjugate_trans {C : Type*} [Category* C] {U V W X Y Z : C}
     (h₁ : W = X) (h₂ : X = Y) (e : Y ≅ Z) (h₃ : Z = V) (h₄ : V = U) :
     eqToIso (h₁.trans h₂) ≪≫ e ≪≫ eqToIso (h₃.trans h₄) =
@@ -177,7 +188,7 @@ theorem eqToIso_conjugate_trans {C : Type*} [Category* C] {U V W X Y Z : C}
   simp
 
 open Opposite in
-/-- Taking `Quiver.Hom.unop` of heterogeneously equal morphisms in the opposite quiver between
+/-- Taking {name}`Quiver.Hom.unop` of heterogeneously equal morphisms in the opposite quiver between
 equal endpoints yields heterogeneously equal morphisms. -/
 theorem unop_heq {C : Type*} [Quiver C] {X₁ X₂ Y₁ Y₂ : Cᵒᵖ}
     {f₁ : X₁ ⟶ Y₁} {f₂ : X₂ ⟶ Y₂}
@@ -187,9 +198,9 @@ theorem unop_heq {C : Type*} [Quiver C] {X₁ X₂ Y₁ Y₂ : Cᵒᵖ}
   obtain rfl := eq_of_heq hf
   rfl
 
-/-- Two morphisms between equal endpoints satisfy `f ≫ eqToHom hY = eqToHom hX ≫ g` if and only
-if the equation holds after factoring the left and right transports through intermediate equal
-objects `X₀` and `Y₀`. -/
+/-- Two morphisms between equal endpoints satisfy {lean}`f ≫ eqToHom hY = eqToHom hX ≫ g` if and
+only if the equation holds after factoring the left and right transports through intermediate equal
+objects {lean}`X₀` and {lean}`Y₀`. -/
 theorem comp_eqToHom_eq_eqToHom_comp_iff {C : Type*} [Category* C]
     {X₁ X₂ X₀ Y₁ Y₂ Y₀ : C} {f : X₁ ⟶ Y₁} {g : X₂ ⟶ Y₂}
     (hX : X₁ = X₂) (hY : Y₁ = Y₂)
@@ -199,7 +210,7 @@ theorem comp_eqToHom_eq_eqToHom_comp_iff {C : Type*} [Category* C]
   subst hX hY hX₁ hY₁
   simp
 
-/-- Two natural transformations whose components are all `eqToHom` are equal. -/
+/-- Two natural transformations whose components are all {name}`eqToHom` are equal. -/
 theorem natTrans_eq_of_app_eqToHom {C D : Type*} [Category* C] [Category* D]
     {F G : C ⥤ D} {α β : F ⟶ G}
     (hα : ∀ X, ∃ h, α.app X = eqToHom h)
@@ -210,14 +221,15 @@ theorem natTrans_eq_of_app_eqToHom {C D : Type*} [Category* C] [Category* D]
   obtain ⟨_, hβX⟩ := hβ X
   simp [hαX, hβX]
 
-/-- The components of `eqToIso h` for an equality of functors `h : F = G` are `eqToHom`. -/
+/-- The components of {lean}`eqToIso h` for an equality of functors $`h : F = G` are
+{name}`eqToHom`. -/
 theorem eqToIso_hom_app_eqToHom {C D : Type*} [Category* C] [Category* D]
     {F G : C ⥤ D} (h : F = G) (X : C) :
     ∃ hX, (eqToIso h).hom.app X = eqToHom hX :=
   ⟨congrArg (fun K : C ⥤ D ↦ K.obj X) h, by simp⟩
 
 /-- Vertical composition preserves the property that a natural transformation's component is
-`eqToHom`. -/
+{name}`eqToHom`. -/
 theorem natTrans_comp_app_eqToHom {C D : Type*} [Category* C] [Category* D]
     {F G H : C ⥤ D} {α : F ⟶ G} {β : G ⟶ H} {X : C}
     (hα : ∃ h, α.app X = eqToHom h)
@@ -228,7 +240,7 @@ theorem natTrans_comp_app_eqToHom {C D : Type*} [Category* C] [Category* D]
   exact ⟨h₁.trans h₂, by simp [hα, hβ]⟩
 
 /-- Right whiskering preserves the property that a natural transformation's component is
-`eqToHom`. -/
+{name}`eqToHom`. -/
 theorem whiskerRight_app_eqToHom {C D E : Type*}
     [Category* C] [Category* D] [Category* E]
     {F G : C ⥤ D} {α : F ⟶ G} {H : D ⥤ E} {X : C}
@@ -238,7 +250,7 @@ theorem whiskerRight_app_eqToHom {C D E : Type*}
   exact ⟨congrArg H.obj h₁, by simp [hα, eqToHom_map]⟩
 
 /-- Left whiskering preserves the property that a natural transformation's component is
-`eqToHom`. -/
+{name}`eqToHom`. -/
 theorem whiskerLeft_app_eqToHom {C D E : Type*}
     [Category* C] [Category* D] [Category* E]
     {H : C ⥤ D} {F G : D ⥤ E} {α : F ⟶ G} {X : C}
@@ -277,9 +289,9 @@ theorem epi_of_map_heq {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) [
     rwa [eq_of_heq h]
   exact F.epi_of_epi_map this
 
-/-- Transporting a morphism along object equalities, applying a functor `F`, and transporting along
-equalities of the images agrees with applying `F` and transporting directly along the composed
-equalities. -/
+/-- Transporting a morphism along object equalities, applying a functor {lean}`F`, and transporting
+along equalities of the images agrees with applying {lean}`F` and transporting directly along the
+composed equalities. -/
 theorem eqToHom_conjugate_map_conjugate {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D)
     {X X' Y Y' : C} {A B : D} (hX : X = X') (hY : Y = Y')
     (hA : A = F.obj X) (hB : B = F.obj Y) (f : X' ⟶ Y') :
@@ -289,9 +301,9 @@ theorem eqToHom_conjugate_map_conjugate {C D : Type*} [Category* C] [Category* D
   subst hX hY hA hB
   simp
 
-/-- On a thin category, such as a preorder, the images under a functor `F` of two morphisms
-`f : X ⟶ Y` and `g : X' ⟶ Y'` between equal endpoints agree up to the transports along those
-equalities, since `f` and `g` agree up to the same transports. -/
+/-- On a thin category, such as a preorder, the images under a functor {lean}`F` of two morphisms
+$`f : X \longrightarrow Y` and $`g : X' \longrightarrow Y'` between equal endpoints agree up to the
+transports along those equalities, since {lean}`f` and {lean}`g` agree up to the same transports. -/
 theorem map_comp_eqToHom_of_isThin {C D : Type*} [Category* C] [Category* D] [Quiver.IsThin C]
     (F : C ⥤ D) {X Y X' Y' : C} (f : X ⟶ Y) (g : X' ⟶ Y') (hX : X = X') (hY : Y = Y') :
     F.map f ≫ eqToHom (congrArg F.obj hY) = eqToHom (congrArg F.obj hX) ≫ F.map g := by
@@ -308,8 +320,8 @@ theorem map_homOfLE_eq {α D : Type*} [Preorder α] [Category* D] (G : α ⥤ D)
   subst ha hb
   simp
 
-/-- The variant of `CategoryTheory.Functor.map_homOfLE_eq` for the opposites of the morphisms given
-by a functor `α ⥤ Dᵒᵖ`. -/
+/-- The variant of {name}`CategoryTheory.Functor.map_homOfLE_eq` for the opposites of the morphisms
+given by a functor {lean}`α ⥤ Dᵒᵖ`. -/
 theorem unop_map_homOfLE_eq {α D : Type*} [Preorder α] [Category* D] (G : α ⥤ Dᵒᵖ)
     {a a' b b' : α} (ha : a = a') (hb : b = b') (h : a ≤ b) :
     (G.map (homOfLE h)).unop =
@@ -319,8 +331,8 @@ theorem unop_map_homOfLE_eq {α D : Type*} [Preorder α] [Category* D] (G : α �
   subst ha hb
   simp
 
-/-- Transporting `F.map` of a conjugated morphism back along the induced object equalities
-recovers the conjugate of `F.map u`. -/
+/-- Transporting {lean}`F.map` of a conjugated morphism back along the induced object equalities
+recovers the conjugate of {lean}`F.map u`. -/
 theorem eqToHom_conjugate_map_eqToHom_conjugate {C D : Type*} [Category* C] [Category* D]
     (F : C ⥤ D) {A₁ A₂ B₁ B₂ : C} {P Q : D}
     (hA : A₁ = A₂) (hB : B₁ = B₂) (hP : P = F.obj A₁) (hQ : Q = F.obj B₁)
@@ -330,9 +342,10 @@ theorem eqToHom_conjugate_map_eqToHom_conjugate {C D : Type*} [Category* C] [Cat
   subst hA hB hP hQ
   simp
 
-/-- Given an epimorphism `u : J ⟶ F.obj I` and the composites `ηB`, `ηA`, `ψ` of `u` and
-`eqToHom`s with the images under `F` of `eB`, `eA`, `f`, the functor `F` identifies `eB ≫ f` with
-`eA` if and only if the triangle `ηB ≫ ψ = ηA` commutes. -/
+/-- Given an epimorphism {lean}`u : J ⟶ F.obj I` and the composites {lean}`ηB`, {lean}`ηA`,
+{lean}`ψ` of {lean}`u` and {name}`eqToHom`s with the images under {lean}`F` of {lean}`eB`,
+{lean}`eA`, {lean}`f`, the functor {lean}`F` identifies {lean}`eB ≫ f` with {lean}`eA` if and only
+if the triangle {lean}`ηB ≫ ψ = ηA` commutes. -/
 theorem map_comp_eq_iff_of_eqToHom_conjugate {C D : Type*} [Category* C] [Category* D]
     (F : C ⥤ D) {I B A : C} {J B' A' : D}
     {hB : B' = F.obj B} {hA : F.obj A = A'}
@@ -372,9 +385,10 @@ theorem whiskeringLeft_eqToIso_hom_app_app
   subst G
   simp
 
-/-- The component at `P` of a successive precomposition comparison `α`, `β`, followed by the
-composition comparison, equality transport along `q : F ⋙ G = H` and a final isomorphism `ε`,
-is the composite of the components of `α`, `β`, the transported equality and `ε`. -/
+/-- The component at {lean}`P` of a successive precomposition comparison {lean}`α`, {lean}`β`,
+followed by the composition comparison, equality transport along {lean}`q : F ⋙ G = H` and a final
+isomorphism {lean}`ε`, is the composite of the components of {lean}`α`, {lean}`β`, the transported
+equality and {lean}`ε`. -/
 theorem whiskeringLeft_transport_comp_hom_app
     {C : Type*} [Category* C] {D : Type*} [Category* D]
     {E : Type*} [Category* E] {A : Type*} [Category* A]
@@ -408,8 +422,8 @@ end CategoryTheory.Functor
 
 namespace CategoryTheory.WideSubcategory
 
-/-- The underlying morphism of an `eqToHom` in a wide subcategory is the `eqToHom` on the
-underlying objects. -/
+/-- The underlying morphism of an {name}`eqToHom` in a wide subcategory is the {name}`eqToHom` on
+the underlying objects. -/
 @[simp]
 lemma eqToHom_hom {C : Type*} [Category* C] {P : MorphismProperty C} [P.IsMultiplicative]
     {X Y : WideSubcategory P} (h : X = Y) :
@@ -421,8 +435,8 @@ end CategoryTheory.WideSubcategory
 
 namespace CategoryTheory.MorphismProperty
 
-/-- Transport a morphism property along a strict functor retraction `G ⋙ F = 𝟭 D` and a
-heterogeneous equality `G.map f ≍ g`. -/
+/-- Transport a morphism property along a strict functor retraction {lean}`G ⋙ F = 𝟭 D` and a
+heterogeneous equality {lean}`G.map f ≍ g`. -/
 theorem map_of_heq_of_comp_eq_id {C D : Type*} [Category* C] [Category* D] (W : MorphismProperty D)
     {F : C ⥤ D} {G : D ⥤ C} (hGF : G ⋙ F = 𝟭 D) {X Y : D} {f : X ⟶ Y} (hf : W f)
     {A B : C} {g : A ⟶ B} (hA : G.obj X = A) (hB : G.obj Y = B) (h : G.map f ≍ g) :

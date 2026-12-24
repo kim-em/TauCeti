@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Pasting
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Square
 
+set_option doc.verso true
+
 /-!
 # Strict represented square composition
 
@@ -19,8 +21,8 @@ with transport along the corresponding edge equalities.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Proposition 3.13.
 -/
 
 public section

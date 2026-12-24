@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 
+set_option doc.verso true
+
 /-!
 # Involutivity of double category duals
 
@@ -18,8 +20,8 @@ their loose identity and composition comparisons are identities.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, §2.
 -/
 
 public section

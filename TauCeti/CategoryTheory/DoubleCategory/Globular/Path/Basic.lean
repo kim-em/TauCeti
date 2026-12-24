@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Path.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Represented globular paths in a bicategory
 
@@ -18,16 +20,18 @@ generators. Its horizontal representation chooses the original identities and co
 The nullary and binary comparison cells are identities between equal evaluated arrows,
 although their path boundaries are distinct. No vertical representation is required.
 
-The resulting bicategory on horizontal generators recovers the original bicategory,
-including its whiskering and coherence maps. Evaluation of the recursive `repIso` comparisons
-is an equality transport, and evaluation of the length-three `rightReductionIso` is the
-ambient associator. Generator unitors and associators evaluate to those of the original
+The resulting bicategory on horizontal generators recovers the original bicategory, including its
+whiskering and coherence maps. Evaluation of the recursive
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repIso)}`repIso` comparisons is
+an equality transport, and evaluation of the length-three
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rightReductionIso)}`rightReductionIso`
+is the ambient associator. Generator unitors and associators evaluate to those of the original
 bicategory.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.5 and comparisons 2.7, 2.9–2.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.5 and comparisons 2.7, 2.9–2.10.
 -/
 
 public section
@@ -73,16 +77,17 @@ private theorem unwrappedStrict : @Bicategory.Strict B (@unwrapped.{w, v, u} B b
   · exact fun _ ↦ rfl
   · exact fun _ _ _ ↦ rfl
 
-/-- The implicit double presentation of paths in `B`, with empty vertical generators.
-Its horizontal boundaries are paths of the original 1-cells of `B`. -/
+/-- The implicit double presentation of paths in {lean}`B`, with empty vertical generators.
+Its horizontal boundaries are paths of the original 1-cells of {lean}`B`. -/
 def implicitDoubleCategory :
     ImplicitDoubleCategory.{w} B (inferInstance : Quiver B) (GlobularDouble.emptyQuiver B) := by
   letI := @unwrapped.{w, v, u} B bicB
   letI := @unwrappedStrict.{w, v, u} B bicB
   exact GlobularDouble.doubleCategory B
 
-/-- On a nonempty bicategory, the empty-vertical globular path double presentation admits
-no two-directional `Representation`, because it has no vertical generators at all. -/
+/-- On a nonempty bicategory, the empty-vertical globular path double presentation admits no
+two-directional {name (full := TauCeti.ImplicitDoubleCategory.Representation)}`Representation`,
+because it has no vertical generators at all. -/
 theorem isEmpty_representation [Nonempty B] :
     IsEmpty (implicitDoubleCategory B).Representation := by
   obtain ⟨a⟩ := ‹Nonempty B›
@@ -92,7 +97,7 @@ theorem isEmpty_representation [Nonempty B] :
 
 variable {B} {a b c : B}
 
-/-- A globular path cell is exactly a 2-cell between the evaluated paths in `B`. -/
+/-- A globular path cell is exactly a 2-cell between the evaluated paths in {lean}`B`. -/
 def pathCellEquiv (p q : Quiver.Path a b) :
     (implicitDoubleCategory B).Cell p q
       (@Quiver.Path.nil B (GlobularDouble.emptyQuiver B) a)
@@ -162,7 +167,7 @@ theorem horizontalEvaluation_map {p q : (implicitDoubleCategory B).HorizontalGlo
     (horizontalEvaluation B a b).map α = pathCellEquiv p.edge q.edge α.cell := (rfl)
 
 variable (B) in
-/-- Evaluation retains every genuine 2-cell of `B`, and is fully faithful. -/
+/-- Evaluation retains every genuine 2-cell of {lean}`B`, and is fully faithful. -/
 def fullyFaithfulHorizontalEvaluation (a b : B) :
     (horizontalEvaluation B a b).FullyFaithful where
   preimage α := ⟨(pathCellEquiv _ _).symm α⟩
@@ -284,7 +289,8 @@ theorem pathCellEquiv_heq {a b : B}
   cases h
   rfl
 
-/-- Left whiskering in the globular path 2-category evaluates to `Quiver.Path.whiskerLeftEval`. -/
+/-- Left whiskering in the globular path 2-category evaluates to
+{name}`Quiver.Path.whiskerLeftEval`. -/
 theorem pathCellEquiv_whiskerLeft
     {a b c : (implicitDoubleCategory B).HorizontalBicategory}
     (p : a ⟶ b) {q q' : b ⟶ c} (α : q ⟶ q') :
@@ -296,7 +302,8 @@ theorem pathCellEquiv_whiskerLeft
   dsimp only [pathEvaluation_map₂, pathEvaluation_map, Paths.whiskerLeft_def] at h'
   exact eq_of_heq h'
 
-/-- Right whiskering in the globular path 2-category evaluates to `Quiver.Path.whiskerRightEval`. -/
+/-- Right whiskering in the globular path 2-category evaluates to
+{name}`Quiver.Path.whiskerRightEval`. -/
 theorem pathCellEquiv_whiskerRight
     {a b c : (implicitDoubleCategory B).HorizontalBicategory}
     {p p' : a ⟶ b} (α : p ⟶ p') (q : b ⟶ c) :
@@ -328,7 +335,7 @@ theorem horizontalRepresentation_unit (a : B) :
 theorem horizontalRepresentation_mul (f : a ⟶ b) (g : b ⟶ c) :
     (horizontalRepresentation B).mul f g = f ≫ g := (rfl)
 
-/-- The empty path and the singleton identity are compared by the identity 2-cell of `B`. -/
+/-- The empty path and the singleton identity are compared by the identity 2-cell of {lean}`B`. -/
 theorem horizontalRepresentation_unitIso_hom (a : B) :
     (horizontalEvaluation B a a).map ((horizontalRepresentation B).unitIso a).hom =
       𝟙 (𝟙 a) := by
@@ -454,7 +461,7 @@ private theorem generatorEvaluationAux_mapComp
   change (𝟙 (f ≫ g : a.obj ⟶ c.obj) ≫ 𝟙 _) ≫ 𝟙 _ = 𝟙 _
   simp only [Category.id_comp]
 
-/-- Evaluate the bicategory recovered from the canonical horizontal representation in `B`.
+/-- Evaluate the bicategory recovered from the canonical horizontal representation in {lean}`B`.
 This strictly preserves identities and composition, including their comparison 2-cells.
 Its body is exposed because the object and arrow maps occur in mapped-cell types. -/
 @[expose]
@@ -577,7 +584,7 @@ theorem generatorHomEquivalence_functor :
 theorem generatorHomEquivalence_inverse_obj (f : x.obj ⟶ y.obj) :
     (generatorHomEquivalence B x y).inverse.obj f = (f : x ⟶ y) := (rfl)
 
-/-- The recovered bicategory is locally equivalent to `B` through strict evaluation. -/
+/-- The recovered bicategory is locally equivalent to {lean}`B` through strict evaluation. -/
 instance : ((generatorEvaluation B).mapFunctor x y).IsEquivalence := by
   rw [← generatorHomEquivalence_functor]
   exact (generatorHomEquivalence B x y).isEquivalence_functor

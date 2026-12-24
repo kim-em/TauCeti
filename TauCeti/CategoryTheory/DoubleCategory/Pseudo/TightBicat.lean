@@ -8,35 +8,42 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.UnitPure
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tight 2-category of a pseudo double category
 
-Given a pseudo double category `D`, its tight objects and tight arrows form a strict bicategory
-(strict 2-category) `TauCeti.TightBicat D`, whose 2-morphisms `f ⟶ g` between tight arrows
-`f g : a ⟶ b` are cells `Cell (looseId a) (looseId b) g f`.
+Given a pseudo double category $`D`, its tight objects and tight arrows form a strict bicategory
+(strict 2-category) {forward_lean}`TauCeti.TightBicat D`, whose 2-morphisms $`f \longrightarrow g`
+between tight arrows $`f g : a \longrightarrow b` are cells
+$`\operatorname{Cell}(\operatorname{looseId}(a), \operatorname{looseId}(b), g, f)`.
 
-This orientation matches both vertical pasting of cells between loose identities (with `β` on the
-left and `α` on the right in `hcomp β α` so the middle frame `g` agrees) and the framed cell
-calculus of proarrow equipments, where a cell `Cell U_a U_b g f` corresponds to a 2-cell
-`f ⟶ g` in the tight 2-category.
+This orientation matches both vertical pasting of cells between loose identities (with $`\beta` on
+the left and $`\alpha` on the right in $`\operatorname{hcomp}(\beta, \alpha)` so the middle frame
+$`g` agrees) and the framed cell calculus of proarrow equipments, where a cell
+$`\operatorname{Cell}(U_a, U_b, g, f)` corresponds to a 2-cell $`f \longrightarrow g` in the tight
+2-category.
 
 ## Main declarations
 
-* `TauCeti.TightBicat` and `TauCeti.TightBicat.Hom`: the object and 1-morphism wrappers for the
-  tight 2-category of `D`.
-* `TauCeti.TightBicat.instBicategory` and `TauCeti.TightBicat.instStrict`: the strict bicategory
-  structure on `TightBicat D`.
-* `TauCeti.TightBicat.whiskerRight_comp_whiskerLeft` and
-  `TauCeti.TightBicat.whiskerLeft_comp_whiskerRight`: identification of horizontal composition of
-  2-cells with `vcomp`.
-* `TauCeti.TightBicat.isLocallyDiscrete_iff_full_unit`: `TightBicat D` is locally discrete iff
-  `PseudoDoubleCategory.unit D : D ⥤ LooseArrow D` is full.
+* {forward}`TauCeti.TightBicat` and {forward}`TauCeti.TightBicat.Hom`: the object and 1-morphism
+  wrappers for the tight 2-category of $`D`.
+* {forward}`TauCeti.TightBicat.instBicategory` and {forward}`TauCeti.TightBicat.instStrict`: the
+  strict bicategory structure on {forward_lean (ns := TauCeti.TightBicat.Hom)}`TightBicat D`.
+* {forward}`TauCeti.TightBicat.whiskerRight_comp_whiskerLeft` and
+  {forward}`TauCeti.TightBicat.whiskerLeft_comp_whiskerRight`: identification of horizontal
+  composition of 2-cells with {name}`TauCeti.PseudoDoubleCategoryStruct.vcomp`.
+* {forward}`TauCeti.TightBicat.isLocallyDiscrete_iff_full_unit`:
+  {forward_lean (ns := TauCeti.TightBicat.Hom)}`TightBicat D` is locally discrete iff
+  {name}`TauCeti.PseudoDoubleCategory.unit` of $`D`, a functor from $`D` to
+  {name}`TauCeti.LooseArrow` $`D`, is full.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2 and
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2 and
   Appendix C.
 -/
 
@@ -48,7 +55,7 @@ namespace TauCeti
 
 open CategoryTheory PseudoDoubleCategoryStruct Bicategory
 
-/-- The objects of a pseudo double category `D`, equipped with tight morphisms as 1-morphisms
+/-- The objects of a pseudo double category {lean}`D`, equipped with tight morphisms as 1-morphisms
 and cells between loose identities as 2-morphisms. -/
 @[ext]
 structure TightBicat (D : Type u) : Type u where
@@ -61,11 +68,11 @@ section CategoryStruct
 
 variable {D : Type u} [Category.{v} D]
 
-/-- A 1-morphism in `TightBicat D` is a tight morphism in `D`, wrapped to avoid a `Category`
-diamond on `a.obj ⟶ b.obj`. -/
+/-- A 1-morphism in {lean}`TightBicat D` is a tight morphism in {lean}`D`, wrapped to avoid a
+{name}`Category` diamond on {lean}`a.obj ⟶ b.obj`. -/
 @[ext]
 structure Hom (a b : TightBicat D) : Type v where
-  /-- The underlying tight morphism in `D`. -/
+  /-- The underlying tight morphism in {lean}`D`. -/
   hom : a.obj ⟶ b.obj
 
 instance categoryStruct : CategoryStruct.{v} (TightBicat D) where
@@ -213,8 +220,8 @@ private theorem comp₂_assoc_aux {a b : D} {f g h k : a ⟶ b}
   rw [hcomp_comp₂_right, hcomp_comp₂_left]
   exact (comp₂_assoc_lhs α β γ).trans (comp₂_assoc_rhs α β γ)
 
-/-- The hom-categories of `TightBicat D`, with 2-morphisms `f ⟶ g` given by cells
-`Cell (looseId a.obj) (looseId b.obj) g.hom f.hom`. -/
+/-- The hom-categories of {lean}`TightBicat D`, with 2-morphisms $`f \longrightarrow g` given by
+cells {lean}`fun (f g : a ⟶ b) => Cell (looseId a.obj) (looseId b.obj) g.hom f.hom`. -/
 instance homCategory (a b : TightBicat D) : Category.{x} (a ⟶ b) where
   Hom f g := Cell (looseId a.obj) (looseId b.obj) g.hom f.hom
   id f := unitCell f.hom
@@ -408,7 +415,7 @@ private theorem whiskerLeft_comp_whiskerRight_aux {a b c : TightBicat D}
   simp only [PseudoDoubleCategory.vcomp_assoc_globular_left,
     PseudoDoubleCategory.leftUnitorInv_vcomp_hcomp_unitCell_vcomp_leftUnitor]
 
-/-- The strict bicategory structure on `TightBicat D`. -/
+/-- The strict bicategory structure on {lean}`TightBicat D`. -/
 instance instBicategory : Bicategory.{x, v} (TightBicat D) where
   toCategoryStruct := categoryStruct
   homCategory := homCategory
@@ -432,7 +439,7 @@ instance instBicategory : Bicategory.{x, v} (TightBicat D) where
   pentagon := by intros; exact pentagon_aux _ _ _ _
   triangle := by intros; exact triangle_aux _ _
 
-/-- `TightBicat D` is a strict bicategory. -/
+/-- {lean}`TightBicat D` is a strict bicategory. -/
 instance instStrict : Bicategory.Strict (TightBicat D) where
   id_comp f := hom_ext (Category.id_comp f.hom)
   comp_id f := hom_ext (Category.comp_id f.hom)
@@ -445,7 +452,7 @@ theorem whiskerRight_def {a b c : TightBicat D} {f g : a ⟶ b} (α : f ⟶ g) (
     α ▷ q = vcomp α (unitCell q.hom) rfl rfl := (rfl)
 
 /-- Horizontal composition of a right-whiskered 2-cell and a left-whiskered 2-cell in
-`TightBicat D` equals `vcomp`. -/
+{lean}`TightBicat D` equals {name}`vcomp`. -/
 @[simp]
 theorem whiskerRight_comp_whiskerLeft {a b c : TightBicat D} {f₁ f₂ : a ⟶ b} {g₁ g₂ : b ⟶ c}
     (α : f₁ ⟶ f₂) (β : g₁ ⟶ g₂) :
@@ -453,7 +460,7 @@ theorem whiskerRight_comp_whiskerLeft {a b c : TightBicat D} {f₁ f₂ : a ⟶ 
   whiskerRight_comp_whiskerLeft_aux α β
 
 /-- Horizontal composition of a left-whiskered 2-cell and a right-whiskered 2-cell in
-`TightBicat D` equals `vcomp`. -/
+{lean}`TightBicat D` equals {name}`vcomp`. -/
 @[simp]
 theorem whiskerLeft_comp_whiskerRight {a b c : TightBicat D} {f₁ f₂ : a ⟶ b} {g₁ g₂ : b ⟶ c}
     (α : f₁ ⟶ f₂) (β : g₁ ⟶ g₂) :
@@ -484,8 +491,8 @@ theorem associator_hom {a b c d : TightBicat D} (f : a ⟶ b) (g : b ⟶ c) (h :
 theorem associator_inv {a b c d : TightBicat D} (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
     (Bicategory.associator f g h).inv = eqToHom (Bicategory.Strict.assoc f g h).symm := (rfl)
 
-/-- The tight 2-category `TightBicat D` is locally discrete iff the unit functor
-`PseudoDoubleCategory.unit D : D ⥤ LooseArrow D` is full. -/
+/-- The tight 2-category {lean}`TightBicat D` is locally discrete iff the unit functor
+{lean}`PseudoDoubleCategory.unit D : D ⥤ LooseArrow D` is full. -/
 theorem isLocallyDiscrete_iff_full_unit :
     Bicategory.IsLocallyDiscrete (TightBicat D) ↔ (PseudoDoubleCategory.unit D).Full := by
   constructor

@@ -11,12 +11,15 @@ import TauCeti.CategoryTheory.Adjunction.HEq
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 import TauCeti.CategoryTheory.Bicategory.Functor.Cat
 import TauCeti.CategoryTheory.Equivalence.HEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unpacked equivalences in `DblCat`
 
 This module proves Shulman's unpacked characterization of equivalences of pseudo double
-categories in the strict `2`-category `DblCat` [Sh, Theorem 7.8]:
+categories in the strict `2`-category `DblCat` \[Sh, Theorem 7.8\]:
 
 * `TauCeti.DblCat.CompatibleEquivalences`: ordinary equivalences on tight categories and
   categories of loose arrows whose inverse functors strictly preserve `src` and `tgt` and whose
@@ -31,8 +34,8 @@ categories in the strict `2`-category `DblCat` [Sh, Theorem 7.8]:
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), Theorem 7.8.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), Theorem 7.8.
 -/
 
 public section
@@ -45,23 +48,28 @@ open CategoryTheory Bicategory
 
 variable {D E : DblCat.{u, v, w, x}}
 
-/-- Unpacked equivalence data for a pseudo double functor `F : D ⟶ E` (Shulman [Sh, Theorem 7.8]):
-ordinary equivalences on tight categories and on categories of loose arrows whose inverse functors
-commute strictly with `src` and `tgt` and whose units agree over `src` and `tgt`. -/
+/-- Unpacked equivalence data for a pseudo double functor $`F : D \longrightarrow E` (Shulman \[Sh,
+Theorem 7.8\]): ordinary equivalences on tight categories and on categories of loose arrows whose
+inverse functors commute strictly with {name}`TauCeti.PseudoDoubleCategory.src` and
+{name}`TauCeti.PseudoDoubleCategory.tgt` and whose units agree over
+{name}`TauCeti.PseudoDoubleCategory.src` and {name}`TauCeti.PseudoDoubleCategory.tgt`.
+-/
 structure CompatibleEquivalences (F : D ⟶ E) where
   /-- The equivalence on tight categories. -/
   tight : CategoryTheory.Equivalence D E
   /-- The equivalence on categories of loose arrows. -/
   looseArrow : CategoryTheory.Equivalence (LooseArrow D) (LooseArrow E)
-  /-- The forward tight functor is `F.toFunctor`. -/
+  /-- The forward tight functor is {lean}`F.toFunctor`. -/
   tight_functor : tight.functor = F.toFunctor
-  /-- The forward loose-arrow functor is `F.mapLooseArrow`. -/
+  /-- The forward loose-arrow functor is {lean}`F.mapLooseArrow`. -/
   looseArrow_functor : looseArrow.functor = F.toPrelaxDoubleFunctor.mapLooseArrow
-  /-- The inverse loose-arrow functor commutes strictly with `src`. -/
+  /-- The inverse loose-arrow functor commutes strictly with
+  {name}`TauCeti.PseudoDoubleCategory.src`. -/
   inverse_src :
     looseArrow.inverse ⋙ PseudoDoubleCategory.src D =
       PseudoDoubleCategory.src E ⋙ tight.inverse
-  /-- The inverse loose-arrow functor commutes strictly with `tgt`. -/
+  /-- The inverse loose-arrow functor commutes strictly with
+  {name}`TauCeti.PseudoDoubleCategory.tgt`. -/
   inverse_tgt :
     looseArrow.inverse ⋙ PseudoDoubleCategory.tgt D =
       PseudoDoubleCategory.tgt E ⋙ tight.inverse
@@ -74,8 +82,8 @@ structure CompatibleEquivalences (F : D ⟶ E) where
 
 namespace CompatibleEquivalences
 
-/-- Two `CompatibleEquivalences` for `F` are equal when their tight and loose-arrow equivalences
-are equal. -/
+/-- Two {name}`CompatibleEquivalences` for {lean}`F` are equal when their tight and loose-arrow
+equivalences are equal. -/
 @[ext]
 theorem ext {F : D ⟶ E} {C₁ C₂ : CompatibleEquivalences F}
     (ht : C₁.tight = C₂.tight) (hl : C₁.looseArrow = C₂.looseArrow) : C₁ = C₂ := by
@@ -143,8 +151,8 @@ theorem counitIso_inv_right {F : D ⟶ E} (C : CompatibleEquivalences F) (Y : Lo
     (C.looseArrow_functor_comp_proj _ _ F.toPrelaxDoubleFunctor.mapLooseArrow_comp_tgt)
     C.inverse_tgt (C.counitIso_hom_right Y)
 
-/-- Dual constructor for `CompatibleEquivalences`, specifying counit frame compatibility instead
-of unit frame compatibility. -/
+/-- Dual constructor for {name}`CompatibleEquivalences`, specifying counit frame compatibility
+instead of unit frame compatibility. -/
 def ofCounit {F : D ⟶ E} (tight : CategoryTheory.Equivalence D E)
     (looseArrow : CategoryTheory.Equivalence (LooseArrow D) (LooseArrow E))
     (tight_functor : tight.functor = F.toFunctor)
@@ -175,7 +183,8 @@ def ofCounit {F : D ⟶ E} (tight : CategoryTheory.Equivalence D E)
     (by rw [looseArrow_functor, tight_functor, F.toPrelaxDoubleFunctor.mapLooseArrow_comp_tgt])
     inverse_tgt hcounit_right
 
-/-- The tight equivalence of `CompatibleEquivalences.ofCounit` is the supplied tight equivalence. -/
+/-- The tight equivalence of {name}`CompatibleEquivalences.ofCounit` is the supplied tight
+equivalence. -/
 @[simp]
 theorem ofCounit_tight {F : D ⟶ E} (tight : CategoryTheory.Equivalence D E)
     (looseArrow : CategoryTheory.Equivalence (LooseArrow D) (LooseArrow E))
@@ -195,8 +204,8 @@ theorem ofCounit_tight {F : D ⟶ E} (tight : CategoryTheory.Equivalence D E)
       hcounit_left hcounit_right).tight = tight :=
   (rfl)
 
-/-- The loose-arrow equivalence of `CompatibleEquivalences.ofCounit` is the supplied loose-arrow
-equivalence. -/
+/-- The loose-arrow equivalence of {name}`CompatibleEquivalences.ofCounit` is the supplied
+loose-arrow equivalence. -/
 @[simp]
 theorem ofCounit_looseArrow {F : D ⟶ E} (tight : CategoryTheory.Equivalence D E)
     (looseArrow : CategoryTheory.Equivalence (LooseArrow D) (LooseArrow E))
@@ -245,8 +254,8 @@ private theorem symmPrelaxAdj_unit_app_proj {F : D ⟶ E} (C : CompatibleEquival
   rw [← hc]
   simp [Category.assoc]
 
-/-- The prelax adjunction `C.tight.inverse ⊣ F.toFunctor` /
-`C.looseArrow.inverse ⊣ F.mapLooseArrow` induced by compatible equivalences for `F`. -/
+/-- The prelax adjunction {lean}`C.tight.inverse ⊣ F.toFunctor` /
+{lean}`C.looseArrow.inverse ⊣ F.mapLooseArrow` induced by compatible equivalences for {lean}`F`. -/
 def symmPrelaxAdj {F : D ⟶ E} (C : CompatibleEquivalences F) :
     PrelaxAdjunction
       (PrelaxDoubleFunctor.ofLooseArrow C.tight.inverse C.looseArrow.inverse
@@ -282,38 +291,39 @@ private theorem isEquivalence_toLax_mapLooseArrow {F : D ⟶ E} (C : CompatibleE
   rw [PseudoDoubleFunctor.toLax_toPrelaxDoubleFunctor, ← C.looseArrow_functor]
   infer_instance
 
-/-- Supplies invertibility of the unit of `C.symmPrelaxAdj.adj₁` for
-`adjunctionOfLaxRightAdjoint`. -/
+/-- Supplies invertibility of the unit of {lean}`C.symmPrelaxAdj.adj₁` for
+{name}`adjunctionOfLaxRightAdjoint`. -/
 instance symmPrelaxAdj_isIso_adj₁_unit {F : D ⟶ E} (C : CompatibleEquivalences F) :
     IsIso C.symmPrelaxAdj.adj₁.unit := by
   have := C.isEquivalence_toLax_mapLooseArrow
   infer_instance
 
-/-- Supplies invertibility of the counit of `C.symmPrelaxAdj.adj₁` for
-`adjunctionOfLaxRightAdjoint`. -/
+/-- Supplies invertibility of the counit of {lean}`C.symmPrelaxAdj.adj₁` for
+{name}`adjunctionOfLaxRightAdjoint`. -/
 instance symmPrelaxAdj_isIso_adj₁_counit {F : D ⟶ E} (C : CompatibleEquivalences F) :
     IsIso C.symmPrelaxAdj.adj₁.counit := by
   have := C.isEquivalence_toLax_mapLooseArrow
   infer_instance
 
-/-- Supplies invertibility of the unit inverse-mate transformation for `pseudoInverse` and
-`symmAdj`. -/
+/-- Supplies invertibility of the unit inverse-mate transformation for {forward}`pseudoInverse` and
+{forward}`symmAdj`. -/
 instance symmPrelaxAdj_isIso_unit_mate {F : D ⟶ E} (C : CompatibleEquivalences F) :
     IsIso ((mateEquiv C.symmPrelaxAdj.adj₀ C.symmPrelaxAdj.adj₁).symm F.toLax.mapUnitNatTrans) :=
   isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit F.toLax C.symmPrelaxAdj
 
-/-- Supplies invertibility of the composition inverse-mate transformation for `pseudoInverse` and
-`symmAdj`. -/
+/-- Supplies invertibility of the composition inverse-mate transformation for
+{forward}`pseudoInverse` and {forward}`symmAdj`. -/
 instance symmPrelaxAdj_isIso_comp_mate {F : D ⟶ E} (C : CompatibleEquivalences F) :
     IsIso ((mateEquiv C.symmPrelaxAdj.adjPair C.symmPrelaxAdj.adj₁).symm
       F.toLax.mapCompNatTrans) :=
   isIso_mateEquiv_symm_mapCompNatTrans F.toLax C.symmPrelaxAdj
 
-/-- The pseudo double inverse constructed from compatible equivalences for `F : D ⟶ E`. -/
+/-- The pseudo double inverse constructed from compatible equivalences for
+$`F : D \longrightarrow E`. -/
 noncomputable def pseudoInverse {F : D ⟶ E} (C : CompatibleEquivalences F) : E ⟶ D :=
   PseudoDoubleFunctor.ofLaxRightAdjoint F.toLax C.symmPrelaxAdj
 
-/-- The underlying tight functor of `C.pseudoInverse` is `C.tight.inverse`. -/
+/-- The underlying tight functor of {lean}`C.pseudoInverse` is {lean}`C.tight.inverse`. -/
 @[simp]
 theorem pseudoInverse_toFunctor {F : D ⟶ E} (C : CompatibleEquivalences F) :
     C.pseudoInverse.toFunctor = C.tight.inverse := by
@@ -321,7 +331,8 @@ theorem pseudoInverse_toFunctor {F : D ⟶ E} (C : CompatibleEquivalences F) :
   rw [PseudoDoubleFunctor.ofLaxRightAdjoint_toPrelaxDoubleFunctor,
     PrelaxDoubleFunctor.ofLooseArrow_toFunctor]
 
-/-- The underlying loose-arrow functor of `C.pseudoInverse` is `C.looseArrow.inverse`. -/
+/-- The underlying loose-arrow functor of {lean}`C.pseudoInverse` is {lean}`C.looseArrow.inverse`.
+-/
 @[simp]
 theorem pseudoInverse_mapLooseArrow {F : D ⟶ E} (C : CompatibleEquivalences F) :
     C.pseudoInverse.toPrelaxDoubleFunctor.mapLooseArrow = C.looseArrow.inverse := by
@@ -329,22 +340,22 @@ theorem pseudoInverse_mapLooseArrow {F : D ⟶ E} (C : CompatibleEquivalences F)
   rw [PseudoDoubleFunctor.ofLaxRightAdjoint_toPrelaxDoubleFunctor,
     PrelaxDoubleFunctor.ofLooseArrow_mapLooseArrow]
 
-/-- The adjunction `C.pseudoInverse ⊣ F` in `DblCat`. -/
+/-- The adjunction {lean}`C.pseudoInverse ⊣ F` in {name}`DblCat`. -/
 noncomputable def symmAdj {F : D ⟶ E} (C : CompatibleEquivalences F) :
     Bicategory.Adjunction C.pseudoInverse F :=
   adjunctionOfLaxRightAdjoint F C.symmPrelaxAdj
     (hUnit := C.symmPrelaxAdj_isIso_unit_mate) (hComp := C.symmPrelaxAdj_isIso_comp_mate)
 
-/-- The loose-arrow functor of `C.pseudoInverse` is an equivalence of categories (it is
-`C.looseArrow.inverse`). -/
+/-- The loose-arrow functor of {lean}`C.pseudoInverse` is an equivalence of categories (it is
+{lean}`C.looseArrow.inverse`). -/
 noncomputable instance isEquivalence_pseudoInverse_mapLooseArrow {F : D ⟶ E}
     (C : CompatibleEquivalences F) :
     C.pseudoInverse.toPrelaxDoubleFunctor.mapLooseArrow.IsEquivalence := by
   rw [C.pseudoInverse_mapLooseArrow]
   infer_instance
 
-/-- Reconstruct an equivalence `Bicategory.Equivalence D E` in `DblCat` from compatible
-equivalences for `F`. -/
+/-- Reconstruct an equivalence {lean}`Bicategory.Equivalence D E` in {name}`DblCat` from compatible
+equivalences for {lean}`F`. -/
 noncomputable def toEquivalence {F : D ⟶ E} (C : CompatibleEquivalences F) :
     Bicategory.Equivalence D E :=
   (@Bicategory.Adjunction.toDoubleEquivalence _ _ _ _ C.symmAdj
@@ -360,7 +371,7 @@ theorem toEquivalence_inv {F : D ⟶ E} (C : CompatibleEquivalences F) :
     C.toEquivalence.inv = C.pseudoInverse :=
   (rfl)
 
-/-- The tight adjunction underlying `C.symmAdj` is `C.tight.symm.toAdjunction`, up to
+/-- The tight adjunction underlying {lean}`C.symmAdj` is {lean}`C.tight.symm.toAdjunction`, up to
 heterogeneous equality across the functor equalities. -/
 theorem symmAdj_toTight_heq {F : D ⟶ E} (C : CompatibleEquivalences F) :
     HEq C.symmAdj.toTight C.tight.symm.toAdjunction := by
@@ -370,8 +381,9 @@ theorem symmAdj_toTight_heq {F : D ⟶ E} (C : CompatibleEquivalences F) :
   rw [C.symmPrelaxAdj_adj₀]
   exact CategoryTheory.Adjunction.ofNatIsoRight_eqToIso_heq _ C.tight_functor
 
-/-- The loose-arrow adjunction underlying `C.symmAdj` is `C.looseArrow.symm.toAdjunction`, up to
-heterogeneous equality across the functor equalities. -/
+/-- The loose-arrow adjunction underlying {lean}`C.symmAdj` is
+{lean}`C.looseArrow.symm.toAdjunction`, up to heterogeneous equality across the functor equalities.
+-/
 theorem symmAdj_toLooseArrow_heq {F : D ⟶ E} (C : CompatibleEquivalences F) :
     HEq C.symmAdj.toLooseArrow C.looseArrow.symm.toAdjunction := by
   rw [symmAdj]
@@ -416,7 +428,7 @@ private theorem equivalence_eq_of_strictPseudofunctor
       (heq_of_eq C.symmAdj.toDoubleEquivalence_unit_hom) hdom₂ hcod₂ e₂.counitIso.symm hu
   exact CategoryTheory.Equivalence.hext (hf₁.trans hf₂.symm) (hi₁.trans hi₂.symm) hunit hcounit
 
-/-- The tight equivalence underlying `C.toEquivalence` recovers `C.tight`. -/
+/-- The tight equivalence underlying {lean}`C.toEquivalence` recovers {lean}`C.tight`. -/
 @[simp]
 theorem toEquivalence_toTight {F : D ⟶ E} (C : CompatibleEquivalences F) :
     C.toEquivalence.toTight = C.tight :=
@@ -441,7 +453,7 @@ theorem toEquivalence_toTight {F : D ⟶ E} (C : CompatibleEquivalences F) :
       (CategoryTheory.Adjunction.unit_heq C.pseudoInverse_toFunctor C.tight_functor.symm
         C.symmAdj_toTight_heq))
 
-/-- The loose-arrow equivalence underlying `C.toEquivalence` recovers `C.looseArrow`. -/
+/-- The loose-arrow equivalence underlying {lean}`C.toEquivalence` recovers {lean}`C.looseArrow`. -/
 @[simp]
 theorem toEquivalence_toLooseArrow {F : D ⟶ E} (C : CompatibleEquivalences F) :
     C.toEquivalence.toLooseArrow = C.looseArrow :=
@@ -477,7 +489,7 @@ open TauCeti
 
 variable {D E : DblCat.{u, v, w, x}}
 
-/-- Unpack a double equivalence `e : Bicategory.Equivalence D E` into compatible ordinary
+/-- Unpack a double equivalence {lean}`e : Bicategory.Equivalence D E` into compatible ordinary
 equivalences on tight categories and categories of loose arrows. -/
 noncomputable def toCompatibleEquivalences (e : Bicategory.Equivalence D E) :
     DblCat.CompatibleEquivalences e.hom where
@@ -629,16 +641,16 @@ private theorem CompatibleEquivalences.hext {F₁ F₂ : D ⟶ E} (hF : F₁ = F
   exact heq_of_eq (CompatibleEquivalences.ext ht hl)
 
 /-- Unpacking a reconstructed double equivalence recovers the original compatible equivalences
-up to the forward-functor equality `C.toEquivalence_hom`. -/
+up to the forward-functor equality {lean}`C.toEquivalence_hom`. -/
 theorem CompatibleEquivalences.toCompatibleEquivalences_toEquivalence_heq {F : D ⟶ E}
     (C : CompatibleEquivalences F) :
     C.toEquivalence.toCompatibleEquivalences ≍ C :=
   CompatibleEquivalences.hext C.toEquivalence_hom
     C.toEquivalence_toTight C.toEquivalence_toLooseArrow
 
-/-- Specified equivalences in `DblCat` with forward functor `F` are equivalent to compatible
-ordinary equivalences on tight categories and categories of loose arrows
-(Shulman [Sh, Theorem 7.8]). -/
+/-- Specified equivalences in {name}`DblCat` with forward functor {lean}`F` are equivalent to
+compatible ordinary equivalences on tight categories and categories of loose arrows (Shulman \[Sh,
+Theorem 7.8\]). -/
 noncomputable def compatibleEquivalencesEquiv (F : D ⟶ E) :
     { e : Bicategory.Equivalence D E // e.hom = F } ≃ CompatibleEquivalences F where
   toFun e := e.property ▸ e.val.toCompatibleEquivalences
@@ -660,9 +672,9 @@ theorem compatibleEquivalencesEquiv_symm_apply {F : D ⟶ E} (C : CompatibleEqui
     (compatibleEquivalencesEquiv F).symm C = ⟨C.toEquivalence, C.toEquivalence_hom⟩ :=
   (rfl)
 
-/-- A pseudo double functor `F : D ⟶ E` is the forward part of an equivalence in `DblCat` iff it
-admits compatible ordinary equivalences on tight categories and categories of loose arrows
-(Shulman [Sh, Theorem 7.8]). -/
+/-- A pseudo double functor $`F : D \longrightarrow E` is the forward part of an equivalence in
+{name}`DblCat` iff it admits compatible ordinary equivalences on tight categories and categories of
+loose arrows (Shulman \[Sh, Theorem 7.8\]). -/
 theorem exists_equivalence_hom_eq_iff_nonempty_compatibleEquivalences (F : D ⟶ E) :
     (∃ e : Bicategory.Equivalence D E, e.hom = F) ↔ Nonempty (CompatibleEquivalences F) :=
   ⟨fun ⟨e, he⟩ => ⟨he ▸ e.toCompatibleEquivalences⟩,

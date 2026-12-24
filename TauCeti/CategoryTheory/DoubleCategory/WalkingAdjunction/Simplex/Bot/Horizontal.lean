@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Simplex.Bot
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Mixed
 
+set_option doc.verso true
+
 /-!
 # Realization of bottom-preserving ordinal sum
 
@@ -20,10 +22,10 @@ one-vertex ordinal, realizing to the generating left adjoint.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal sum in Mathlib through its bottom-preserving
 restriction and Fernando Chu's strict category isomorphism cancellation API.

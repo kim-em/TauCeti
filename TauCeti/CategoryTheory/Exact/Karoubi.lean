@@ -10,40 +10,48 @@ public import TauCeti.CategoryTheory.Exact.Functor
 public import TauCeti.CategoryTheory.Idempotents.Karoubi
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Retract
 import TauCeti.CategoryTheory.Retract.Biproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idempotent completion of an exact category
 
-Let `E` be an exact structure on an additive category `C`. Its idempotent completion
-`Karoubi C` carries an exact structure whose conflations are the retracts, in the category of
-short complexes, of the images of conflations of `E` under `toKaroubi`.
+Let $`E` be an exact structure on an additive category $`C`. Its idempotent completion
+{name}`CategoryTheory.Idempotents.Karoubi` of $`C` carries an exact structure whose conflations are
+the retracts, in the category of short complexes, of the images of conflations of $`E` under
+{name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.karoubi`: the exact structure on `Karoubi C` induced by `E`.
+* {forward}`TauCeti.ExactStructure.karoubi`: the exact structure on
+  {name}`CategoryTheory.Idempotents.Karoubi` of $`C` induced by $`E`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.karoubi_isInflation_iff`,
-  `TauCeti.ExactStructure.karoubi_isDeflation_iff`: the inflations (deflations) of `E.karoubi`
-  are the retracts, in the arrow category, of images of inflations (deflations) of `E`.
-* `TauCeti.ExactStructure.isConflationExact_toKaroubi`: the embedding `toKaroubi` is exact.
-* `TauCeti.ExactStructure.karoubi_isDeflation_decompId_p` and
-  `TauCeti.ExactStructure.karoubi_isInflation_decompId_i`: every object `X` is split off
-  `toKaroubi X.X` by a deflation and an inflation.
+* {forward}`TauCeti.ExactStructure.karoubi_isInflation_iff`,
+  {forward}`TauCeti.ExactStructure.karoubi_isDeflation_iff`: the inflations (deflations) of
+  the induced exact structure are the retracts, in the arrow category, of images of inflations
+  (deflations) of $`E`.
+* {forward}`TauCeti.ExactStructure.isConflationExact_toKaroubi`: the embedding
+  {name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi` is exact.
+* {forward}`TauCeti.ExactStructure.karoubi_isDeflation_decompId_p` and
+  {forward}`TauCeti.ExactStructure.karoubi_isInflation_decompId_i`: every object $`X` is split off
+  the image under {name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi` of its underlying
+  object by a deflation and an inflation.
 
 ## Implementation notes
 
-A retract of the image of an inflation `a` is an inflation: its cokernel is the image of the
-idempotent induced on the cokernel of `a`. Composition uses
-`CategoryTheory.RetractArrow.compBiprodPreimage`, and (co)base change
-uses `CategoryTheory.IsPushout.retractArrowOfRetract` and
-`CategoryTheory.IsPushout.hasPushout_of_retract` with their pullback duals. No complements of
+A retract of the image of an inflation $`a` is an inflation: its cokernel is the image of the
+idempotent induced on the cokernel of $`a`. Composition uses
+{name}`CategoryTheory.RetractArrow.compBiprodPreimage`, and (co)base change
+uses {name}`CategoryTheory.IsPushout.retractArrowOfRetract` and
+{name}`CategoryTheory.IsPushout.hasPushout_of_retract` with their pullback duals. No complements of
 short complexes are formed.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Section 6,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Section 6,
   Proposition 6.13, for the exact structure on the idempotent completion.
 -/
 
@@ -64,20 +72,21 @@ variable [HasZeroObject C] [HasBinaryBiproducts C]
 variable (E : ExactStructure C)
 
 /-- The conflation class on the idempotent completion: the retracts, in the category of short
-complexes, of the images of conflations of `E` under `toKaroubi`. -/
+complexes, of the images of conflations of {lean}`E` under {name}`toKaroubi`. -/
 private def karoubiConflations : ConflationClass (Karoubi C) where
   Conflation S := ∃ T : ShortComplex C, E.Conflation T ∧ Nonempty (Retract S (T.map (toKaroubi C)))
   isKernelCokernelPair _ := fun ⟨_, hT, ⟨e⟩⟩ ↦
     ((E.isKernelCokernelPair _ hT).map (toKaroubi C)).of_retract e
   isClosedUnderIsomorphisms := ⟨fun e ⟨T, hT, ⟨r⟩⟩ ↦ ⟨T, hT, ⟨(Retract.ofIso e.symm).trans r⟩⟩⟩
 
-/-- The image of a conflation of `E` is a conflation of the idempotent completion. -/
+/-- The image of a conflation of {lean}`E` is a conflation of the idempotent completion. -/
 private theorem karoubiConflations_map_toKaroubi {T : ShortComplex C} (hT : E.Conflation T) :
     E.karoubiConflations.Conflation (T.map (toKaroubi C)) :=
   ⟨T, hT, ⟨Retract.refl _⟩⟩
 
-/-- A retract of the image of an inflation of `E` is an inflation of the idempotent completion.
-The cokernel is the image of the idempotent induced on the cokernel of the inflation of `E`. -/
+/-- A retract of the image of an inflation of {lean}`E` is an inflation of the idempotent
+completion. The cokernel is the image of the idempotent induced on the cokernel of the inflation of
+{lean}`E`. -/
 private theorem karoubiConflations_isInflation_of_retract {P Q : Karoubi C} {f : P ⟶ Q} {A B : C}
     {a : A ⟶ B} (ha : E.IsInflation a) (h : RetractArrow f ((toKaroubi C).map a)) :
     E.karoubiConflations.IsInflation f := by
@@ -120,7 +129,7 @@ private theorem karoubiConflations_isInflation_of_retract {P Q : Karoubi C} {f :
   · ext <;> simp [h₁]
 
 /-- A morphism of the idempotent completion is an inflation if and only if it is a retract of the
-image of an inflation of `E`. -/
+image of an inflation of {lean}`E`. -/
 private theorem karoubiConflations_isInflation_iff {P Q : Karoubi C} (f : P ⟶ Q) :
     E.karoubiConflations.IsInflation f ↔ ∃ (A B : C) (a : A ⟶ B),
       E.IsInflation a ∧ Nonempty (RetractArrow f ((toKaroubi C).map a)) := by
@@ -131,8 +140,8 @@ private theorem karoubiConflations_isInflation_iff {P Q : Karoubi C} (f : P ⟶ 
   · rintro ⟨_, _, _, ha, ⟨h⟩⟩
     exact E.karoubiConflations_isInflation_of_retract ha h
 
-/-- A retract of the image of a deflation of `E` is a deflation of the idempotent completion.
-The kernel is the image of the idempotent induced on the kernel of the deflation of `E`. -/
+/-- A retract of the image of a deflation of {lean}`E` is a deflation of the idempotent completion.
+The kernel is the image of the idempotent induced on the kernel of the deflation of {lean}`E`. -/
 private theorem karoubiConflations_isDeflation_of_retract {Q R : Karoubi C} {g : Q ⟶ R} {B D : C}
     {d : B ⟶ D} (hd : E.IsDeflation d) (h : RetractArrow g ((toKaroubi C).map d)) :
     E.karoubiConflations.IsDeflation g := by
@@ -177,7 +186,7 @@ private theorem karoubiConflations_isDeflation_of_retract {Q R : Karoubi C} {g :
   · ext <;> simp [h₁]
 
 /-- A morphism of the idempotent completion is a deflation if and only if it is a retract of the
-image of a deflation of `E`. -/
+image of a deflation of {lean}`E`. -/
 private theorem karoubiConflations_isDeflation_iff {Q R : Karoubi C} (g : Q ⟶ R) :
     E.karoubiConflations.IsDeflation g ↔ ∃ (B D : C) (d : B ⟶ D),
       E.IsDeflation d ∧ Nonempty (RetractArrow g ((toKaroubi C).map d)) := by
@@ -188,7 +197,8 @@ private theorem karoubiConflations_isDeflation_iff {Q R : Karoubi C} (g : Q ⟶ 
   · rintro ⟨_, _, _, hd, ⟨h⟩⟩
     exact E.karoubiConflations_isDeflation_of_retract hd h
 
-/-- Identities are inflations of the idempotent completion: `𝟙 P` is a retract of `𝟙 P.X`. -/
+/-- Identities are inflations of the idempotent completion: {lean}`𝟙 P` is a retract of
+{lean}`𝟙 P.X`. -/
 private theorem karoubiConflations_isInflation_id (P : Karoubi C) :
     E.karoubiConflations.IsInflation (𝟙 P) :=
   E.karoubiConflations_isInflation_of_retract (E.isInflation_id P.X)
@@ -196,7 +206,8 @@ private theorem karoubiConflations_isInflation_id (P : Karoubi C) :
       Arrow.homMk (Karoubi.decompId_p P) (Karoubi.decompId_p P),
       by ext <;> simp⟩
 
-/-- Identities are deflations of the idempotent completion: `𝟙 P` is a retract of `𝟙 P.X`. -/
+/-- Identities are deflations of the idempotent completion: {lean}`𝟙 P` is a retract of
+{lean}`𝟙 P.X`. -/
 private theorem karoubiConflations_isDeflation_id (P : Karoubi C) :
     E.karoubiConflations.IsDeflation (𝟙 P) :=
   E.karoubiConflations_isDeflation_of_retract (E.isDeflation_id P.X)
@@ -226,9 +237,9 @@ private theorem karoubiConflations_isDeflation_comp {P Q R : Karoubi C} {p : P �
       (E.isDeflation_comp _ _ (E.deflations.of_isIso _) (E.isDeflation_id_biprod hd' B)))
     (hp.compBiprodPreimage hq)
 
-/-- Pushouts of inflations of the idempotent completion exist. If `i` is a retract of the image of
-an inflation `a` of `E`, the span `(i, h)` is a retract of the image of a span `(a, k)`, whose
-pushout in `C` exists by `E`. -/
+/-- Pushouts of inflations of the idempotent completion exist. If {lean}`i` is a retract of the
+image of an inflation $`a` of {lean}`E`, the span $`(i, h)` is a retract of the image of a span
+$`(a, k)`, whose pushout in {lean}`C` exists by {lean}`E`. -/
 private theorem karoubiConflations_hasPushout {P Q P' : Karoubi C} {i : P ⟶ Q}
     (hi : E.karoubiConflations.IsInflation i) (h : P ⟶ P') : HasPushout i h := by
   obtain ⟨A, B, a, ha, ⟨r⟩⟩ := (E.karoubiConflations_isInflation_iff i).mp hi
@@ -238,8 +249,8 @@ private theorem karoubiConflations_hasPushout {P Q P' : Karoubi C} {i : P ⟶ Q}
     r.retract_right P'.retract.retract r.i_w.symm r.r_w.symm (by simp [k]) (by simp [k])
 
 /-- Inflations of the idempotent completion are stable under cobase change. The cobase change of
-`i` along `h` is a retract of the image of the cobase change in `C` of the corresponding
-inflation of `E`. -/
+{lean}`i` along {lean}`h` is a retract of the image of the cobase change in {lean}`C` of the
+corresponding inflation of {lean}`E`. -/
 private theorem karoubiConflations_isInflation_of_isPushout {P Q P' Z : Karoubi C} {i : P ⟶ Q}
     {h : P ⟶ P'} {h' : Q ⟶ Z} {i' : P' ⟶ Z} (sq : IsPushout h i i' h')
     (hi : E.karoubiConflations.IsInflation i) : E.karoubiConflations.IsInflation i' := by
@@ -253,7 +264,7 @@ private theorem karoubiConflations_isInflation_of_isPushout {P Q P' Z : Karoubi 
       P'.retract.retract r.i_w.symm r.r_w.symm (by simp [k]) (by simp [k]))
 
 /-- Pullbacks of deflations of the idempotent completion exist; dual to
-`karoubiConflations_hasPushout`. -/
+{name}`karoubiConflations_hasPushout`. -/
 private theorem karoubiConflations_hasPullback {Q P P' : Karoubi C} {p : Q ⟶ P}
     (hp : E.karoubiConflations.IsDeflation p) (h : P' ⟶ P) : HasPullback p h := by
   obtain ⟨B, D, d, hd, ⟨r⟩⟩ := (E.karoubiConflations_isDeflation_iff p).mp hp
@@ -263,7 +274,7 @@ private theorem karoubiConflations_hasPullback {Q P P' : Karoubi C} {p : Q ⟶ P
     r.retract_left P'.retract.retract r.i_w r.r_w (by simp [k]) (by simp [k])
 
 /-- Deflations of the idempotent completion are stable under base change; dual to
-`karoubiConflations_isInflation_of_isPushout`. -/
+{name}`karoubiConflations_isInflation_of_isPushout`. -/
 private theorem karoubiConflations_isDeflation_of_isPullback {Q P P' Z : Karoubi C} {p : Q ⟶ P}
     {h : P' ⟶ P} {h' : Z ⟶ Q} {p' : Z ⟶ P'} (sq : IsPullback h' p' p h)
     (hp : E.karoubiConflations.IsDeflation p) : E.karoubiConflations.IsDeflation p' := by
@@ -277,7 +288,7 @@ private theorem karoubiConflations_isDeflation_of_isPullback {Q P P' Z : Karoubi
       P'.retract.retract r.i_w r.r_w (by simp [k]) (by simp [k]))
 
 /-- The exact structure on the idempotent completion (Bühler, Proposition 6.13). Its conflations
-are the retracts, in the category of short complexes, of images of conflations of `E`. -/
+are the retracts, in the category of short complexes, of images of conflations of {lean}`E`. -/
 def karoubi : ExactStructure (Karoubi C) where
   toConflationClass := E.karoubiConflations
   isInflation_id := E.karoubiConflations_isInflation_id
@@ -291,32 +302,33 @@ def karoubi : ExactStructure (Karoubi C) where
   isStableUnderBaseChange_deflations :=
     ⟨fun sq hg ↦ E.karoubiConflations_isDeflation_of_isPullback sq hg⟩
 
-/-- The conflations of `E.karoubi` are the retracts of images of conflations of `E`. -/
+/-- The conflations of {lean}`E.karoubi` are the retracts of images of conflations of {lean}`E`. -/
 @[simp]
 theorem karoubi_conflation_iff (S : ShortComplex (Karoubi C)) :
     E.karoubi.Conflation S ↔
       ∃ T : ShortComplex C, E.Conflation T ∧ Nonempty (Retract S (T.map (toKaroubi C))) :=
   Iff.rfl
 
-/-- The inflations of `E.karoubi` are the retracts of images of inflations of `E`. -/
+/-- The inflations of {lean}`E.karoubi` are the retracts of images of inflations of {lean}`E`. -/
 @[simp]
 theorem karoubi_isInflation_iff {P Q : Karoubi C} (f : P ⟶ Q) :
     E.karoubi.IsInflation f ↔ ∃ (A B : C) (a : A ⟶ B),
       E.IsInflation a ∧ Nonempty (RetractArrow f ((toKaroubi C).map a)) :=
   E.karoubiConflations_isInflation_iff f
 
-/-- The deflations of `E.karoubi` are the retracts of images of deflations of `E`. -/
+/-- The deflations of {lean}`E.karoubi` are the retracts of images of deflations of {lean}`E`. -/
 @[simp]
 theorem karoubi_isDeflation_iff {Q R : Karoubi C} (g : Q ⟶ R) :
     E.karoubi.IsDeflation g ↔ ∃ (B D : C) (d : B ⟶ D),
       E.IsDeflation d ∧ Nonempty (RetractArrow g ((toKaroubi C).map d)) :=
   E.karoubiConflations_isDeflation_iff g
 
-/-- The embedding of `C` into its idempotent completion is exact. -/
+/-- The embedding of {lean}`C` into its idempotent completion is exact. -/
 theorem isConflationExact_toKaroubi : E.IsConflationExact E.karoubi (toKaroubi C) where
   map_conflation hT := E.karoubiConflations_map_toKaroubi hT
 
-/-- The projection of `toKaroubi X.X` onto its summand `X` is a split deflation. -/
+/-- The projection of {lean}`(toKaroubi C).obj X.X` onto its summand {lean}`X` is a split deflation.
+-/
 theorem karoubi_isDeflation_decompId_p (X : Karoubi C) : E.karoubi.IsDeflation X.decompId_p := by
   have h : X.decompId_p = X.decomposition.inv ≫ biprod.fst := (biprod.lift_fst _ _).symm
   rw [h]
@@ -327,7 +339,8 @@ theorem karoubi_isDeflation_decompId_p (X : Karoubi C) : E.karoubi.IsDeflation X
   rw [add_comm]
   exact biprod.total
 
-/-- The inclusion of the summand `X` into `toKaroubi X.X` is a split inflation. -/
+/-- The inclusion of the summand {lean}`X` into {lean}`(toKaroubi C).obj X.X` is a split inflation.
+-/
 theorem karoubi_isInflation_decompId_i (X : Karoubi C) : E.karoubi.IsInflation X.decompId_i := by
   have h : X.decompId_i = biprod.inl ≫ X.decomposition.hom := (biprod.inl_desc _ _).symm
   rw [h]

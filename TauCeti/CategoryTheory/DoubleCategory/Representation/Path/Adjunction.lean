@@ -7,26 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Path.Pseudofunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing adjunctions between arbitrary paths
 
-Recursive representation transfers specified adjunctions between arbitrary horizontal
-paths to adjunctions between their representing generators. This is an equivalence on
-the full unit and counit data, obtained from the locally fully faithful reduction
-pseudofunctor. For singleton paths it agrees with `singletonAdjunctionEquiv`.
+Recursive representation transfers specified adjunctions between arbitrary horizontal paths to
+adjunctions between their representing generators. This is an equivalence on the full unit and
+counit data, obtained from the locally fully faithful reduction pseudofunctor. For singleton paths
+it agrees with
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`singletonAdjunctionEquiv`.
 
-The formulas below describe both directions directly in globular cells. Identity
-and composite adjunction comparisons are supplied by the general pseudofunctor API
-`CategoryTheory.Pseudofunctor.mapAdjunctionIdIso` and
-`CategoryTheory.Pseudofunctor.mapAdjunctionCompIso`; for composable path adjunctions
-`adj₁ : f₁ ⊣ g₁` and `adj₂ : f₂ ⊣ g₂`, the forward composite comparison has left
-component `(R.repCompIso f₁ f₂).hom` and right component `(R.repCompIso g₂ g₁).inv`.
+The formulas below describe both directions directly in globular cells. Identity and composite
+adjunction comparisons are supplied by the general pseudofunctor API
+{name}`CategoryTheory.Pseudofunctor.mapAdjunctionIdIso` and
+{name}`CategoryTheory.Pseudofunctor.mapAdjunctionCompIso`; for composable path adjunctions
+$`\mathrm{adj}_1 : f_1 \dashv g_1` and $`\mathrm{adj}_2 : f_2 \dashv g_2`, the forward composite
+comparison has left component the forward map of the composition isomorphism
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso` of
+$`R` at $`f_1` and $`f_2`, and right component the inverse map of the composition isomorphism of
+$`R` at $`g_2` and $`g_1`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Proposition 2.7 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Proposition 2.7 and
   comparisons 2.9–2.10.
 
 The construction reuses Mathlib's pseudofunctor action on adjunctions and Tau Ceti's

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Evaluation
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory
 
+set_option doc.verso true
+
 /-!
 # Strictness of represented generators in an expansion
 
@@ -17,8 +19,8 @@ derived bicategory coherence with the equality isomorphisms of those laws.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Proposition 3.13.
 -/
 
 public section

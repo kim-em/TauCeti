@@ -6,35 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence between discrete-vertical double categories and strict 2-categories
 
-For any strict double category `D`, the globular double presentation of its horizontal
-strict bicategory embeds into `D` via `TauCeti.StrictDoubleCategory.ofGlobularDouble`,
-naturally in strict double functors. This exhibits `GlobularDouble.doubleCategory` as a
-fully faithful left adjoint to the horizontal strict 2-category construction
-`StrictDoubleCategory.HorizontalBicategory`, with counit `ofGlobularDouble`: strict double
-functors from `GlobularDouble.doubleCategory B` to `D` correspond bijectively to strict
-2-functors from `B` to `D.HorizontalBicategory`, naturally in both arguments. In particular,
-`StrictPseudofunctor.globularDoubleFunctor` is a bijection on strict 2-functors.
+For any strict double category $`D`, the globular double presentation of its horizontal strict
+bicategory embeds into $`D` via {name}`TauCeti.StrictDoubleCategory.ofGlobularDouble`, naturally in
+strict double functors. This exhibits
+{name (full := TauCeti.StrictDoubleCategory.GlobularDouble.doubleCategory)}`GlobularDouble.doubleCategory`
+as a fully faithful left adjoint to the horizontal strict 2-category construction
+{name (full := TauCeti.StrictDoubleCategory.HorizontalBicategory)}`StrictDoubleCategory.HorizontalBicategory`,
+with counit {forward_lean (ns := TauCeti.StrictDoubleCategory.GlobularDouble)}`ofGlobularDouble`:
+strict double functors from
+{name (full := TauCeti.StrictDoubleCategory.GlobularDouble.doubleCategory)}`GlobularDouble.doubleCategory`
+of $`B` to $`D` correspond bijectively to strict 2-functors from $`B` to
+{name (full := TauCeti.StrictDoubleCategory.HorizontalBicategory)}`HorizontalBicategory` of $`D`,
+naturally in both arguments. In particular,
+{name (full := CategoryTheory.StrictPseudofunctor.globularDoubleFunctor)}`StrictPseudofunctor.globularDoubleFunctor`
+is a bijection on strict 2-functors.
 
-When the vertical category of `D` is discrete (`CategoryTheory.IsDiscrete O`), `D` has no
-nontrivial vertical morphisms, so `TauCeti.StrictDoubleCategory.toGlobularDouble` provides a
-strict two-sided inverse to `ofGlobularDouble`, yielding a strict double isomorphism
-`TauCeti.StrictDoubleCategory.globularDoubleIso` between `D` and
-`GlobularDouble.doubleCategory D.HorizontalBicategory`. This applies both to empty-vertical
-path categories (such as implicit 2-categories) and to `StrictDoubleCategory.terminal`.
-Consequently, strict double functors out of a discrete-vertical strict double category `D₁`
-into any strict double category `D₂` correspond bijectively to strict 2-functors from
-`D₁.HorizontalBicategory` to `D₂.HorizontalBicategory`.
+When the vertical category of $`D` is discrete ({name}`CategoryTheory.IsDiscrete` on $`O`), $`D` has
+no nontrivial vertical morphisms, so {forward}`TauCeti.StrictDoubleCategory.toGlobularDouble`
+provides a strict two-sided inverse to
+{forward_lean (ns := TauCeti.StrictDoubleCategory.GlobularDouble)}`ofGlobularDouble`, yielding a
+strict double isomorphism {forward}`TauCeti.StrictDoubleCategory.globularDoubleIso` between $`D` and
+{name (full := TauCeti.StrictDoubleCategory.GlobularDouble.doubleCategory)}`GlobularDouble.doubleCategory`
+applied to the
+{name (full := TauCeti.StrictDoubleCategory.HorizontalBicategory)}`HorizontalBicategory` of $`D`.
+This applies both to empty-vertical path categories (such as implicit 2-categories) and to
+{name (scope := "TauCeti.CategoryTheory.DoubleCategory.Terminal.Basic")}`TauCeti.StrictDoubleCategory.terminal`.
+Consequently, strict double functors out of a discrete-vertical strict double category $`D_1` into
+any strict double category $`D_2` correspond bijectively to strict 2-functors from the
+{name (full := TauCeti.StrictDoubleCategory.HorizontalBicategory)}`HorizontalBicategory` of $`D_1`
+to the {name (full := TauCeti.StrictDoubleCategory.HorizontalBicategory)}`HorizontalBicategory` of
+$`D_2`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 * T. M. Fiore, S. Paoli, and D. A. Pronk, *Model structures on the category of small double
-  categories*, Algebraic & Geometric Topology **8** (2008), 1855–1959; Proposition 2.5.
+  categories*, Algebraic & Geometric Topology *8* (2008), 1855–1959; Proposition 2.5.
 -/
 
 public section
@@ -54,8 +69,8 @@ variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
   {O : Type u'} {H : Category.{h} O} {V : Category.{v'} O}
   {D : StrictDoubleCategory.{s} O H V}
 
-/-- Strict double functors out of `GlobularDouble.doubleCategory B` correspond bijectively to
-strict 2-functors out of `B` into `D.HorizontalBicategory`. -/
+/-- Strict double functors out of {lean}`GlobularDouble.doubleCategory B` correspond bijectively to
+strict 2-functors out of {lean}`B` into {lean}`D.HorizontalBicategory`. -/
 noncomputable def functorEquiv :
     StrictDoubleFunctor (doubleCategory B) D ≃ StrictPseudofunctor B D.HorizontalBicategory where
   toFun F := (inclusion B).comp F.mapHorizontalBicategory
@@ -118,7 +133,7 @@ theorem functorEquiv_apply_symm_apply (G : StrictPseudofunctor B D.HorizontalBic
     functorEquiv (functorEquiv.symm G) = G :=
   functorEquiv.apply_symm_apply G
 
-/-- `functorEquiv` is natural under precomposition by a strict 2-functor. -/
+/-- {name}`functorEquiv` is natural under precomposition by a strict 2-functor. -/
 theorem functorEquiv_comp_left {B' : Type u''} [Bicategory.{w', v''} B'] [Bicategory.Strict B']
     (K : StrictPseudofunctor B' B) (F : StrictDoubleFunctor (doubleCategory B) D) :
     functorEquiv (K.globularDoubleFunctor.comp F) = K.comp (functorEquiv F) := by
@@ -126,7 +141,7 @@ theorem functorEquiv_comp_left {B' : Type u''} [Bicategory.{w', v''} B'] [Bicate
     ← StrictPseudofunctor.comp_assoc]
   rw [K.globularDoubleFunctor_inclusion_naturality]
 
-/-- The inverse of `functorEquiv` is natural under precomposition by a strict 2-functor. -/
+/-- The inverse of {name}`functorEquiv` is natural under precomposition by a strict 2-functor. -/
 theorem functorEquiv_symm_comp_left {B' : Type u''} [Bicategory.{w', v''} B']
     [Bicategory.Strict B'] (K : StrictPseudofunctor B' B)
     (G : StrictPseudofunctor B D.HorizontalBicategory) :
@@ -134,7 +149,7 @@ theorem functorEquiv_symm_comp_left {B' : Type u''} [Bicategory.{w', v''} B']
   simp only [functorEquiv_symm_apply, StrictPseudofunctor.comp_globularDoubleFunctor,
     StrictDoubleFunctor.comp_assoc]
 
-/-- `functorEquiv` is natural under postcomposition by a strict double functor. -/
+/-- {name}`functorEquiv` is natural under postcomposition by a strict double functor. -/
 theorem functorEquiv_comp_right {O' : Type u''} {H' : Category.{h₁} O'} {V' : Category.{v''} O'}
     {D' : StrictDoubleCategory.{s₁} O' H' V'}
     (F : StrictDoubleFunctor (doubleCategory B) D) (L : StrictDoubleFunctor D D') :
@@ -142,7 +157,7 @@ theorem functorEquiv_comp_right {O' : Type u''} {H' : Category.{h₁} O'} {V' : 
   simp only [functorEquiv_apply, StrictDoubleFunctor.comp_mapHorizontalBicategory,
     ← StrictPseudofunctor.comp_assoc]
 
-/-- The inverse of `functorEquiv` is natural under postcomposition by a strict double
+/-- The inverse of {name}`functorEquiv` is natural under postcomposition by a strict double
 functor. -/
 theorem functorEquiv_symm_comp_right {O' : Type u''} {H' : Category.{h₁} O'}
     {V' : Category.{v''} O'} {D' : StrictDoubleCategory.{s₁} O' H' V'}
@@ -155,7 +170,8 @@ theorem functorEquiv_symm_comp_right {O' : Type u''} {H' : Category.{h₁} O'}
 variable {C : Type u'} [Bicategory.{w', v'} C] [Bicategory.Strict C]
 
 /-- Passing to globular double presentations is a bijection between strict 2-functors
-`StrictPseudofunctor B C` and strict double functors `doubleCategory B → doubleCategory C`. -/
+{lean}`StrictPseudofunctor B C` and strict double functors
+$`\operatorname{doubleCategory}(B) \to \operatorname{doubleCategory}(C)`. -/
 noncomputable def strictPseudofunctorEquiv :
     StrictPseudofunctor B C ≃ StrictDoubleFunctor (doubleCategory B) (doubleCategory C) where
   toFun F := F.globularDoubleFunctor
@@ -178,15 +194,15 @@ noncomputable def strictPseudofunctorEquiv :
 theorem strictPseudofunctorEquiv_apply (F : StrictPseudofunctor B C) :
     strictPseudofunctorEquiv F = F.globularDoubleFunctor := (rfl)
 
-/-- Explicit formula for the inverse of `strictPseudofunctorEquiv`. Kept non-`simp` so the
-identity and composition `simp` rules remain in normal form. -/
+/-- Explicit formula for the inverse of {name}`strictPseudofunctorEquiv`. Kept non-{tactic}`simp` so
+the identity and composition {tactic}`simp` rules remain in normal form. -/
 theorem strictPseudofunctorEquiv_symm_apply
     (F : StrictDoubleFunctor (doubleCategory B) (doubleCategory C)) :
     strictPseudofunctorEquiv.symm F = (functorEquiv F).comp (evaluation C) := (rfl)
 
-/-- Applying the inverse of `strictPseudofunctorEquiv` to `F.globularDoubleFunctor` recovers
-`F`, simplifying `strictPseudofunctorEquiv.symm (strictPseudofunctorEquiv F)` after the
-forward application expands. -/
+/-- Applying the inverse of {name}`strictPseudofunctorEquiv` to {lean}`F.globularDoubleFunctor`
+recovers {lean}`F`, simplifying {lean}`strictPseudofunctorEquiv.symm (strictPseudofunctorEquiv F)`
+after the forward application expands. -/
 @[simp]
 theorem strictPseudofunctorEquiv_symm_globularDoubleFunctor (F : StrictPseudofunctor B C) :
     strictPseudofunctorEquiv.symm F.globularDoubleFunctor = F :=
@@ -391,8 +407,10 @@ theorem toGlobularDouble_obj (a : O) : D.toGlobularDouble.obj a = ⟨a⟩ := (rf
 theorem toGlobularDouble_hMap {a b : O} (p : Edge H a b) :
     D.toGlobularDouble.hMap p = ⟨p⟩ := (rfl)
 
-/-- Explicit formula for `toGlobularDouble.vMap` on identity vertical edges. Kept non-`simp`
-because `StrictDoubleFunctor.vMap_id` and `Quiver.pathCategory_id` already simplify it. -/
+/-- Explicit formula for {lean}`D.toGlobularDouble.vMap` on identity vertical edges. Kept
+non-{tactic}`simp` because {name}`StrictDoubleFunctor.vMap_id` and {name}`Quiver.pathCategory_id`
+already simplify it.
+-/
 theorem toGlobularDouble_vMap_id (a : O) :
     D.toGlobularDouble.vMap (edgeId V a) =
       @Quiver.Path.nil D.HorizontalBicategory
@@ -425,8 +443,8 @@ theorem toGlobularDouble_comp_ofGlobularDouble :
     -- Unfold the identity-boundary maps of `toGlobularDouble`.
     erw [toGlobularDouble_map, ofGlobularDouble_map, Equiv.apply_symm_apply]
 
-/-- Including the globular double presentation of `D.HorizontalBicategory` into a
-discrete-vertical `D` and projecting back is the identity strict double functor. -/
+/-- Including the globular double presentation of {lean}`D.HorizontalBicategory` into a
+discrete-vertical {lean}`D` and projecting back is the identity strict double functor. -/
 @[simp]
 theorem ofGlobularDouble_comp_toGlobularDouble :
     D.ofGlobularDouble.comp D.toGlobularDouble =
@@ -465,8 +483,8 @@ theorem globularDoubleIso_hom : D.globularDoubleIso.hom = D.toGlobularDouble := 
 @[simp]
 theorem globularDoubleIso_inv : D.globularDoubleIso.inv = D.ofGlobularDouble := (rfl)
 
-/-- Evaluating the horizontal bicategory after `toGlobularDouble` recovers
-`GlobularDouble.inclusion` on `D.HorizontalBicategory`. -/
+/-- Evaluating the horizontal bicategory after {name}`toGlobularDouble` recovers
+{name}`GlobularDouble.inclusion` on {lean}`D.HorizontalBicategory`. -/
 @[simp]
 theorem toGlobularDouble_mapHorizontalBicategory :
     D.toGlobularDouble.mapHorizontalBicategory =
@@ -489,7 +507,7 @@ variable {O₁ : Type u₁} {H₁ : Category.{h₁} O₁} {V₁ : Category.{v₁
   {O₂ : Type u₂} {H₂ : Category.{h₂} O₂} {V₂ : Category.{v₂} O₂}
   [@CategoryTheory.IsDiscrete O₂ V₂] {D₂ : StrictDoubleCategory.{s₂} O₂ H₂ V₂}
 
-/-- The projection `toGlobularDouble` is natural in strict double functors between
+/-- The projection {name}`toGlobularDouble` is natural in strict double functors between
 discrete-vertical strict double categories. -/
 theorem toGlobularDouble_naturality (F : StrictDoubleFunctor D₁ D₂) :
     F.comp D₂.toGlobularDouble =
@@ -519,8 +537,8 @@ namespace GlobularDouble
 
 variable (B : Type u) [Bicategory.{w, v} B] [Bicategory.Strict B]
 
-/-- For the globular double presentation of a strict bicategory `B`, `toGlobularDouble`
-agrees with the double functor induced by `inclusion B`. -/
+/-- For the globular double presentation of a strict bicategory {lean}`B`, {name}`toGlobularDouble`
+agrees with the double functor induced by {lean}`inclusion B`. -/
 @[simp]
 theorem toGlobularDouble_doubleCategory :
     (doubleCategory B).toGlobularDouble = (inclusion B).globularDoubleFunctor := by
@@ -543,9 +561,9 @@ variable {O₁ : Type u₁} {H₁ : Category.{h₁} O₁} {V₁ : Category.{v₁
   {O₂ : Type u₂} {H₂ : Category.{h₂} O₂} {V₂ : Category.{v₂} O₂}
   {D₂ : StrictDoubleCategory.{s₂} O₂ H₂ V₂}
 
-/-- Strict double functors out of a discrete-vertical strict double category `D₁` into any
-strict double category `D₂` correspond bijectively to strict 2-functors from
-`D₁.HorizontalBicategory` to `D₂.HorizontalBicategory`. -/
+/-- Strict double functors out of a discrete-vertical strict double category {lean}`D₁` into any
+strict double category {lean}`D₂` correspond bijectively to strict 2-functors from
+{lean}`D₁.HorizontalBicategory` to {lean}`D₂.HorizontalBicategory`. -/
 noncomputable def discreteVerticalFunctorEquiv :
     StrictDoubleFunctor D₁ D₂ ≃
       StrictPseudofunctor D₁.HorizontalBicategory D₂.HorizontalBicategory where
@@ -572,16 +590,17 @@ noncomputable def discreteVerticalFunctorEquiv :
 theorem discreteVerticalFunctorEquiv_apply (F : StrictDoubleFunctor D₁ D₂) :
     discreteVerticalFunctorEquiv F = F.mapHorizontalBicategory := (rfl)
 
-/-- Explicit formula for the inverse of `discreteVerticalFunctorEquiv`. Kept non-`simp` so the
-identity and composition `simp` rules remain in normal form. -/
+/-- Explicit formula for the inverse of {name}`discreteVerticalFunctorEquiv`. Kept
+non-{tactic}`simp` so the identity and composition {tactic}`simp` rules remain in normal form. -/
 theorem discreteVerticalFunctorEquiv_symm_apply
     (G : StrictPseudofunctor D₁.HorizontalBicategory D₂.HorizontalBicategory) :
     discreteVerticalFunctorEquiv.symm G =
       (D₁.toGlobularDouble.comp G.globularDoubleFunctor).comp D₂.ofGlobularDouble := (rfl)
 
-/-- Applying the inverse of `discreteVerticalFunctorEquiv` to `F.mapHorizontalBicategory`
-recovers `F`, simplifying `discreteVerticalFunctorEquiv.symm (discreteVerticalFunctorEquiv F)`
-after the forward application expands. -/
+/-- Applying the inverse of {name}`discreteVerticalFunctorEquiv` to
+{lean}`F.mapHorizontalBicategory` recovers {lean}`F`, simplifying
+{lean}`discreteVerticalFunctorEquiv.symm (discreteVerticalFunctorEquiv F)` after the forward
+application expands. -/
 @[simp]
 theorem discreteVerticalFunctorEquiv_symm_mapHorizontalBicategory
     (F : StrictDoubleFunctor D₁ D₂) :
@@ -595,7 +614,7 @@ theorem discreteVerticalFunctorEquiv_symm_id :
   rw [← StrictDoubleFunctor.id_mapHorizontalBicategory]
   exact discreteVerticalFunctorEquiv_symm_mapHorizontalBicategory (StrictDoubleFunctor.id D₁)
 
-/-- The inverse of `discreteVerticalFunctorEquiv` commutes with postcomposition by any strict
+/-- The inverse of {name}`discreteVerticalFunctorEquiv` commutes with postcomposition by any strict
 double functor. -/
 @[simp]
 theorem discreteVerticalFunctorEquiv_symm_comp_right

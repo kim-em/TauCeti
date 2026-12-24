@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.MinusSimpl
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.MinusSimplex.Ordinal
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Negative
 
+set_option doc.verso true
+
 /-!
 # Realization of negative horizontal composition
 
@@ -24,10 +26,10 @@ specializations of negative horizontal composition.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal-sum tensor product and Fernando Chu's strict
 isomorphism cancellation in Mathlib, together with the negative ordinal

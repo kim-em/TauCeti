@@ -9,46 +9,54 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.FiberedCategory.Cleavage
 public import TauCeti.CategoryTheory.FiberedCategory.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocleavages and pushforward functors between fibres
 
-Let `p : 𝒳 ⥤ 𝒮` be a functor. A *cocleavage* of `p` is a choice, for every `f : R ⟶ S` in `𝒮`
-and every object `a` of the fibre `Fiber p R`, of a cocartesian morphism over `f` with domain `a`.
-By opposite duality, cocleavages of `p` correspond bijectively to cleavages of `p.op`. A cocleavage
-induces pushforward functors `Fiber p R ⥤ Fiber p S`. When `p` is opfibred (`p.op.IsFibered`),
-these come with identity and composition isomorphisms satisfying the unit and associativity laws of
-a covariant pseudofunctor `LocallyDiscrete 𝒮 ⥤ᵖ Cat`, and different cocleavages yield equivalent
-pseudofunctors.
+Let $`p \colon \mathcal{X} \to \mathcal{S}` be a functor. A _cocleavage_ of $`p` is a choice, for
+every $`f \colon R \to S` in $`\mathcal{S}` and every object $`a` of the fibre
+$`\operatorname{Fiber}(p, R)`, of a cocartesian morphism over $`f` with domain $`a`. By opposite
+duality, cocleavages of $`p` correspond bijectively to cleavages of $`p^{\mathrm{op}}`. A
+cocleavage induces pushforward functors
+$`\operatorname{Fiber}(p, R) \to \operatorname{Fiber}(p, S)`. When $`p` is opfibred
+($`p^{\mathrm{op}}` is {name}`CategoryTheory.Functor.IsFibered`), these come with identity and
+composition isomorphisms satisfying the unit and associativity laws of a covariant pseudofunctor
+$`\operatorname{LocallyDiscrete}(\mathcal{S}) \to \mathbf{Cat}`, and different cocleavages yield
+equivalent pseudofunctors.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.Cocleavage`: a choice of cocartesian lifts for `p`.
-* `CategoryTheory.Functor.IsPreFibered.cocleavage`: the cocleavage given by choice when `p.op` is
-  prefibred.
-* `CategoryTheory.Functor.cocleavageEquivOpCleavage`: the equivalence between cocleavages of `p`
-  and cleavages of `p.op`.
-* `CategoryTheory.Functor.Cocleavage.homEquiv`: morphisms in the fibre over `S` out of the chosen
-  pushforward along `f : R ⟶ S` correspond to morphisms lying over `f`.
-* `CategoryTheory.Functor.Cocleavage.pushforward`: the pushforward functor `Fiber p R ⥤ Fiber p S`.
-* `CategoryTheory.Functor.Cocleavage.pushforwardId`: pushforward along `𝟙 R` is isomorphic to the
-  identity.
-* `CategoryTheory.Functor.Cocleavage.pushforwardComp'`: pushforward along a composite is the
-  composite of the pushforwards, when `p.op` is fibred.
-* `CategoryTheory.Functor.Cocleavage.pushforwardIso`: the pushforward functors of two cocleavages
-  are isomorphic, compatibly with the identity and composition isomorphisms.
-* `CategoryTheory.Functor.Cocleavage.pseudofunctor`: the covariant pseudofunctor
-  `LocallyDiscrete 𝒮 ⥤ᵖ Cat` of fibres and pushforward functors.
-* `CategoryTheory.Functor.Cocleavage.pushforwardCommSqIso`: the comparison of composite
+* {forward}`CategoryTheory.Functor.Cocleavage`: a choice of cocartesian lifts for $`p`.
+* {forward}`CategoryTheory.Functor.IsPreFibered.cocleavage`: the cocleavage given by choice when
+  $`p^{\mathrm{op}}` is prefibred.
+* {forward}`CategoryTheory.Functor.cocleavageEquivOpCleavage`: the equivalence between
+  cocleavages of $`p` and cleavages of $`p^{\mathrm{op}}`.
+* {forward}`CategoryTheory.Functor.Cocleavage.homEquiv`: morphisms in the fibre over $`S` out of
+  the chosen pushforward along $`f \colon R \to S` correspond to morphisms lying over $`f`.
+* {forward}`CategoryTheory.Functor.Cocleavage.pushforward`: the pushforward functor
+  $`\operatorname{Fiber}(p, R) \to \operatorname{Fiber}(p, S)`.
+* {forward}`CategoryTheory.Functor.Cocleavage.pushforwardId`: pushforward along $`\mathrm{id}_R`
+  is isomorphic to the identity.
+* {forward}`CategoryTheory.Functor.Cocleavage.pushforwardComp'`: pushforward along a composite is
+  the composite of the pushforwards, when $`p^{\mathrm{op}}` is fibred.
+* {forward}`CategoryTheory.Functor.Cocleavage.pushforwardIso`: the pushforward functors of two
+  cocleavages are isomorphic, compatibly with the identity and composition isomorphisms.
+* {forward}`CategoryTheory.Functor.Cocleavage.pseudofunctor`: the covariant pseudofunctor
+  $`\operatorname{LocallyDiscrete}(\mathcal{S}) \to \mathbf{Cat}` of fibres and pushforward
+  functors.
+* {forward}`CategoryTheory.Functor.Cocleavage.pushforwardCommSqIso`: the comparison of composite
   pushforwards attached to a commutative square, obtained from the pseudofunctor.
-* `CategoryTheory.Functor.Cocleavage.pseudofunctorEquivalence`: the equivalence between the
-  pseudofunctors of two cocleavages.
+* {forward}`CategoryTheory.Functor.Cocleavage.pseudofunctorEquivalence`: the equivalence between
+  the pseudofunctors of two cocleavages.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203), Exposé VI
-* [A. Vistoli, *Notes on Grothendieck topologies, fibered categories and descent
-  theory*][vistoli2004], §3
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203), Exposé VI
+* {cite "vistoli2004"}[A. Vistoli, _Notes on Grothendieck topologies, fibered categories and
+  descent theory_], §3
 * [Stacks Project, Tags 02XJ, 02XK](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -63,21 +71,21 @@ open Category Opposite Bicategory Fiber Pseudofunctor.StrongTrans
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒮}
 
 variable (p) in
-/-- A *cocleavage* of `p : 𝒳 ⥤ 𝒮`: for every `f : R ⟶ S` and every `a` in the fibre over `R`, a
-chosen object of the fibre over `S` together with a cocartesian morphism over `f` from `a` to
-it. -/
+/-- A _cocleavage_ of {lean}`p : 𝒳 ⥤ 𝒮`: for every $`f : R \longrightarrow S` and every $`a` in the
+fibre over $`R`, a chosen object of the fibre over $`S` together with a cocartesian morphism over
+$`f` from $`a` to it. -/
 @[ext]
 structure Cocleavage where
-  /-- The codomain of the chosen cocartesian lift of `f` with domain `a`. -/
+  /-- The codomain of the chosen cocartesian lift of {lean}`f` with domain {lean}`a`. -/
   obj {R S : 𝒮} (f : R ⟶ S) (a : Fiber p R) : Fiber p S
-  /-- The chosen cocartesian lift of `f` with domain `a`. -/
+  /-- The chosen cocartesian lift of {lean}`f` with domain {lean}`a`. -/
   hom {R S : 𝒮} (f : R ⟶ S) (a : Fiber p R) : fiberInclusion.obj a ⟶ fiberInclusion.obj (obj f a)
   isCocartesian {R S : 𝒮} (f : R ⟶ S) (a : Fiber p R) : IsCocartesian p f (hom f a)
 
 variable (p) in
-/-- The cocleavage of an op-prefibred functor given by `IsPreFibered.pushforwardObj` and
-`IsPreFibered.pushforwardMap`. Its body is exposed so that `IsPreFibered.cocleavage_hom` can be
-stated, mirroring `IsPreFibered.cleavage`. -/
+/-- The cocleavage of an op-prefibred functor given by {name}`IsPreFibered.pushforwardObj` and
+{name}`IsPreFibered.pushforwardMap`. Its body is exposed so that
+{forward}`IsPreFibered.cocleavage_hom` can be stated, mirroring {name}`IsPreFibered.cleavage`. -/
 @[expose]
 noncomputable def IsPreFibered.cocleavage [p.op.IsPreFibered] : p.Cocleavage where
   obj f a := Fiber.mk (IsPreFibered.pushforwardObj_proj a.property f)
@@ -99,7 +107,7 @@ lemma IsPreFibered.cocleavage_hom [p.op.IsPreFibered] {R S : 𝒮} (f : R ⟶ S)
 
 section Opposite
 
-/-- A cocleavage of `p` induces a cleavage of `p.op`. -/
+/-- A cocleavage of {lean}`p` induces a cleavage of {lean}`p.op`. -/
 -- Exposed so that `toOpCleavage_hom` can be stated directly.
 @[expose]
 def Cocleavage.toOpCleavage (K : p.Cocleavage) : p.op.Cleavage where
@@ -109,7 +117,7 @@ def Cocleavage.toOpCleavage (K : p.Cocleavage) : p.op.Cleavage where
     have := K.isCocartesian f.unop ((unopFunctor p _).obj a).unop
     IsCartesian.op_of_isCocartesian f.unop _
 
-/-- A cleavage of `p.op` induces a cocleavage of `p`. -/
+/-- A cleavage of {lean}`p.op` induces a cocleavage of {lean}`p`. -/
 -- Exposed so that `toCocleavage_hom` can be stated directly.
 @[expose]
 def Cleavage.toCocleavage (L : p.op.Cleavage) : p.Cocleavage where
@@ -142,7 +150,7 @@ lemma Cleavage.toCocleavage_hom (L : p.op.Cleavage) {R S : 𝒮} (f : R ⟶ S) (
   (rfl)
 
 variable (p) in
-/-- Cocleavages of `p` correspond bijectively to cleavages of `p.op`. -/
+/-- Cocleavages of {lean}`p` correspond bijectively to cleavages of {lean}`p.op`. -/
 def cocleavageEquivOpCleavage : p.Cocleavage ≃ p.op.Cleavage where
   toFun := Cocleavage.toOpCleavage
   invFun := Cleavage.toCocleavage
@@ -172,8 +180,8 @@ section desc
 
 variable {R S : 𝒮} (f : R ⟶ S) {a : Fiber p R} {b : Fiber p S}
 
-/-- The morphism in the fibre over `S` out of the chosen pushforward of `a` along `f` induced by
-a morphism lying over `f`. -/
+/-- The morphism in the fibre over {lean}`S` out of the chosen pushforward of {lean}`a` along
+{lean}`f` induced by a morphism lying over {lean}`f`. -/
 noncomputable def desc (φ : fiberInclusion.obj a ⟶ fiberInclusion.obj b) [IsHomLift p f φ] :
     K.obj f a ⟶ b :=
   homOfLift (IsCocartesian.map p f (K.hom f a) φ)
@@ -194,8 +202,8 @@ lemma desc_uniq (φ : fiberInclusion.obj a ⟶ fiberInclusion.obj b) [IsHomLift 
     (ψ : K.obj f a ⟶ b) (h : K.hom f a ≫ fiberInclusion.map ψ = φ) : ψ = K.desc f φ :=
   K.hom_ext (by rw [h, desc_fac])
 
-/-- Morphisms in the fibre over `S` out of the chosen pushforward of `a` along `f` correspond to
-morphisms lying over `f`. -/
+/-- Morphisms in the fibre over {lean}`S` out of the chosen pushforward of {lean}`a` along {lean}`f`
+correspond to morphisms lying over {lean}`f`. -/
 noncomputable def homEquiv :
     (K.obj f a ⟶ b) ≃ { φ : fiberInclusion.obj a ⟶ fiberInclusion.obj b // IsHomLift p f φ } where
   toFun ψ := ⟨K.hom f a ≫ fiberInclusion.map ψ, inferInstance⟩
@@ -220,8 +228,8 @@ lemma homEquiv_symm_apply
 
 end desc
 
-/-- The pushforward functor `Fiber p R ⥤ Fiber p S` along `f : R ⟶ S` determined by a
-cocleavage. -/
+/-- The pushforward functor {lean}`Fiber p R ⥤ Fiber p S` along $`f : R \longrightarrow S`
+determined by a cocleavage. -/
 @[expose, implicit_reducible]
 noncomputable def pushforward {R S : 𝒮} (f : R ⟶ S) : Fiber p R ⥤ Fiber p S where
   obj := K.obj f
@@ -269,8 +277,8 @@ lemma isCocartesian_hom_comp_hom (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h :
   subst h
   infer_instance
 
-/-- Pushforward along a composite `f ≫ g = fg` is isomorphic to pushforward along `f` followed by
-pushforward along `g`. -/
+/-- Pushforward along a composite $`f \gg g = fg` is isomorphic to pushforward along {lean}`f`
+followed by pushforward along {lean}`g`. -/
 noncomputable def pushforwardComp' (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h : f ≫ g = fg) :
     K.pushforward fg ≅ K.pushforward f ⋙ K.pushforward g :=
   NatIso.ofComponents
@@ -280,8 +288,8 @@ noncomputable def pushforwardComp' (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h
       dsimp only [Functor.comp_obj, pushforward]
       simp))
 
-/-- Pushforward along `f ≫ g` is isomorphic to pushforward along `f` followed by pushforward
-along `g`. -/
+/-- Pushforward along $`f \gg g` is isomorphic to pushforward along {lean}`f` followed by
+pushforward along {lean}`g`. -/
 noncomputable abbrev pushforwardComp (f : R ⟶ S) (g : S ⟶ T) :
     K.pushforward (f ≫ g) ≅ K.pushforward f ⋙ K.pushforward g :=
   K.pushforwardComp' f g _ rfl
@@ -309,8 +317,8 @@ section coherence
 
 variable [p.op.IsFibered] {R S T U : 𝒮}
 
-/-- The left unit law: the composition isomorphism for `𝟙 R ≫ f = f` followed by the pushforward
-along `f` of the identity isomorphism of `𝟙 R` is the identity. -/
+/-- The left unit law: the composition isomorphism for $`𝟙 R \gg f = f` followed by the pushforward
+along {lean}`f` of the identity isomorphism of {lean}`𝟙 R` is the identity. -/
 @[reassoc (attr := simp)]
 lemma pushforwardComp'_hom_app_map_pushforwardId_hom_app (f : R ⟶ S) (h : 𝟙 R ≫ f = f)
     (a : Fiber p R) :
@@ -321,8 +329,8 @@ lemma pushforwardComp'_hom_app_map_pushforwardId_hom_app (f : R ⟶ S) (h : 𝟙
   apply K.hom_ext
   simp
 
-/-- The right unit law: the composition isomorphism for `f ≫ 𝟙 S = f` followed by the identity
-isomorphism of `𝟙 S` is the identity. -/
+/-- The right unit law: the composition isomorphism for $`f \gg 𝟙 S = f` followed by the identity
+isomorphism of {lean}`𝟙 S` is the identity. -/
 @[reassoc (attr := simp)]
 lemma pushforwardComp'_hom_app_pushforwardId_hom_app (f : R ⟶ S) (h : f ≫ 𝟙 S = f)
     (a : Fiber p R) :
@@ -409,10 +417,11 @@ section pseudofunctor
 
 variable [p.op.IsFibered]
 
-/-- The covariant pseudofunctor `LocallyDiscrete 𝒮 ⥤ᵖ Cat` determined by a cocleavage of an
-opfibred functor `p`: it sends `S` to the fibre `Fiber p S`, a morphism `f` to the pushforward
-functor `K.pushforward f`, and its identity and composition isomorphisms are `K.pushforwardId`
-and `K.pushforwardComp'`. -/
+/-- The covariant pseudofunctor {lean}`LocallyDiscrete 𝒮 ⥤ᵖ Cat` determined by a cocleavage of an
+opfibred functor {lean}`p`: it sends $`S` to the fibre
+{name (full := CategoryTheory.Functor.Fiber)}`Fiber` of $`p` over $`S`, a morphism $`f` to the
+pushforward functor {lean}`K.pushforward` applied to $`f`, and its identity and composition
+isomorphisms are {lean}`K.pushforwardId` and {lean}`K.pushforwardComp'`. -/
 -- Exposed so that the fibres and pushforward functors are definitionally `Fiber p S` and
 -- `K.pushforward f`, mirroring `Cleavage.pseudofunctor`.
 @[expose, simps! obj map mapId mapComp]
@@ -455,14 +464,14 @@ section CommSqIso
 variable {R' R S' S : 𝒮} {h : R' ⟶ R} {f : R' ⟶ S'} {q : R ⟶ S} {u : S' ⟶ S}
   (sq : CommSq h f q u)
 
-/-- For a commutative square `h ≫ q = f ≫ u`, the canonical isomorphism
-`K.pushforward f ⋙ K.pushforward u ≅ K.pushforward h ⋙ K.pushforward q`. -/
+/-- For a commutative square $`h \gg q = f \gg u`, the canonical isomorphism
+{lean}`K.pushforward f ⋙ K.pushforward u ≅ K.pushforward h ⋙ K.pushforward q`. -/
 noncomputable def pushforwardCommSqIso :
     K.pushforward f ⋙ K.pushforward u ≅ K.pushforward h ⋙ K.pushforward q :=
   Cat.Hom.toNatIso (K.pseudofunctor.isoMapOfCommSq sq.flip.toLoc)
 
 /-- The square comparison component factors through the chosen comparison for the common
-composite `f ≫ u`. -/
+composite $`f \gg u`. -/
 lemma pushforwardCommSqIso_hom_app (a : Fiber p R') :
     (K.pushforwardCommSqIso sq).hom.app a =
       (K.pushforwardComp' f u (f ≫ u) rfl).inv.app a ≫
@@ -499,9 +508,9 @@ end CommSqIso
 
 variable (K' : p.Cocleavage)
 
-/-- The strong transformation between the pseudofunctors of two cocleavages `K` and `K'`. Its
-components are identity functors and its naturality isomorphisms are given by
-`K.pushforwardIso K'`. -/
+/-- The strong transformation between the pseudofunctors of two cocleavages {lean}`K` and
+{lean}`K'`. Its components are identity functors and its naturality isomorphisms are given by
+{lean}`K.pushforwardIso K'`. -/
 -- Exposed so that the naturality isomorphisms can be stated with the identity components as
 -- endpoints, mirroring `Cleavage.pseudofunctorStrongTrans`.
 @[expose, simps app naturality]
@@ -538,9 +547,9 @@ noncomputable def pseudofunctorStrongTransSelfIso :
     exact Cat.rightUnitor_trans_leftUnitor_symm_id_modification
       (Cat.Hom.isoMk (K.pushforwardIso K f.as)) fun a ↦ by simp
 
-/-- The strong transformations between the pseudofunctors of cocleavages compose: the
-transformation from `K` to `K''` is isomorphic to the composite of the transformations from `K`
-to `K'` and from `K'` to `K''`. -/
+/-- The strong transformations between the pseudofunctors of cocleavages compose: the transformation
+from {lean}`K` to {lean}`K''` is isomorphic to the composite of the transformations from {lean}`K`
+to {lean}`K'` and from {lean}`K'` to {lean}`K''`. -/
 noncomputable def pseudofunctorStrongTransCompIso :
     K.pseudofunctorStrongTrans K'' ≅
       K.pseudofunctorStrongTrans K' ≫ K'.pseudofunctorStrongTrans K'' :=

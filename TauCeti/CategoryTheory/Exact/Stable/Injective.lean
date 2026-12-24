@@ -11,27 +11,30 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.FactorThrough
 public import TauCeti.CategoryTheory.Linear.HomCokernel.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Injective stable Hom spaces
 
-For an exact structure `E`, the injective stable category is the additive quotient by
+For an exact structure $`E`, the injective stable category is the additive quotient by
 maps factoring through relatively injective objects. This is the costable category used
 on the Hom side of Auslander–Reiten duality; the algebra need not be self-injective.
 
-An inflation `i : X ⟶ I` with relatively injective target computes its Hom spaces:
-`HomCokernel R i Y` is canonically the space of maps `X ⟶ Y` in the injective stable
-category. Indeed, a map factors through a relative injective exactly when it extends
-across `i`. The comparison works for any such inflation, so it does not depend on a
-choice of injective envelope or a minimal presentation. It is natural in the target.
+An inflation $`i : X \longrightarrow I` with relatively injective target computes its Hom spaces:
+$`\operatorname{HomCokernel}(R, i, Y)` is canonically the space of maps $`X \longrightarrow Y` in
+the injective stable category. Indeed, a map factors through a relative injective exactly when it
+extends across $`i`. The comparison works for any such inflation, so it does not depend on a choice
+of injective envelope or a minimal presentation. It is natural in the target.
 
 The quotient category and its additive and linear structures use
-`ObjectProperty.factorIdeal` and `MorphismIdeal.quotientFunctor`.
+{name (full := CategoryTheory.ObjectProperty.factorIdeal)}`ObjectProperty.factorIdeal` and
+{name (full := TauCeti.MorphismIdeal.quotientFunctor)}`MorphismIdeal.quotientFunctor`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections IV.1–IV.2.
-* T. Bühler, *Exact Categories*, Expositiones Mathematicae **28** (2010), 1–69,
+* T. Bühler, _Exact Categories_, Expositiones Mathematicae *28* (2010), 1–69,
   Section 11.
 -/
 
@@ -46,7 +49,7 @@ universe u v t
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C] (E : ExactStructure C)
 
-/-- The ideal of morphisms factoring through objects injective relative to `E`. -/
+/-- The ideal of morphisms factoring through objects injective relative to {lean}`E`. -/
 def injectiveStableIdeal : MorphismIdeal C :=
   E.isInjective.factorIdeal
 

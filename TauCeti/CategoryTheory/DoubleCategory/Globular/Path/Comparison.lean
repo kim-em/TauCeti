@@ -8,26 +8,34 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Path.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering a bicategory and its path 2-category from the globular path presentation
 
-The strict path 2-category `TauCeti.Bicategory.Paths B` embeds into the horizontal globular
-bicategory of `TauCeti.Bicategory.Paths.implicitDoubleCategory B` via `pathInclusion`,
-constructed using `StrictPseudofunctor.sectionOf` as a strict two-sided inverse to
-`pathEvaluation`.
+The strict path 2-category {forward_lean}`TauCeti.Bicategory.Paths B` embeds into the horizontal
+globular bicategory of {name}`TauCeti.Bicategory.Paths.implicitDoubleCategory` applied to $`B` via
+{forward (full := TauCeti.Bicategory.Paths.pathInclusion)}`pathInclusion`, constructed using
+{name (full := CategoryTheory.StrictPseudofunctor.sectionOf)}`StrictPseudofunctor.sectionOf` as a
+strict two-sided inverse to {forward_lean (ns := TauCeti.Bicategory.Paths)}`pathEvaluation`.
 
 Similarly, inserting original arrows and 2-cells as singleton horizontal globular cells via
-`generatorInclusion`, also constructed via `StrictPseudofunctor.sectionOf` as a strict two-sided
-inverse to `generatorEvaluation`, identifies the represented generator bicategory strictly with
-`B` (preserving whiskering, unitors, associators, and strictness). Composing
-`generatorInclusion` with the singleton inclusion and `pathEvaluation` recovers
-`Paths.singleton`.
+{forward (full := TauCeti.Bicategory.Paths.generatorInclusion)}`generatorInclusion`, also
+constructed via
+{name (full := CategoryTheory.StrictPseudofunctor.sectionOf)}`StrictPseudofunctor.sectionOf` as a
+strict two-sided inverse to {forward_lean (ns := TauCeti.Bicategory.Paths)}`generatorEvaluation`,
+identifies the represented generator bicategory strictly with $`B` (preserving whiskering, unitors,
+associators, and strictness). Composing
+{forward (full := TauCeti.Bicategory.Paths.generatorInclusion)}`generatorInclusion` with the
+singleton inclusion and {forward_lean (ns := TauCeti.Bicategory.Paths)}`pathEvaluation` recovers
+{name (full := TauCeti.Bicategory.Paths.singleton)}`Paths.singleton`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.5, Proposition 2.7, and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.5, Proposition 2.7, and
   comparisons 2.9–2.10.
 * Calle Sönne's strict pseudofunctor constructors in Mathlib.
 -/
@@ -43,7 +51,7 @@ open scoped Bicategory
 
 variable (B : Type u) [bicB : Bicategory.{w, v} B]
 
-/-! ### Strict 2-isomorphism between `Paths B` and `HorizontalBicategory` -/
+/-! ### Strict 2-isomorphism between {forward_lean}`Paths B` and {name}`HorizontalBicategory` -/
 
 /-- Insert the strict path bicategory into the horizontal globular bicategory of its
 empty-vertical double presentation. The object and arrow maps compute in dependent 2-cell
@@ -60,7 +68,7 @@ theorem pathInclusion_obj (a : Paths B) : ((pathInclusion B).obj a).obj = a.as :
 @[simp]
 theorem pathInclusion_map {a b : Paths B} (p : a ⟶ b) : ((pathInclusion B).map p).edge = p := (rfl)
 
-/-- Evaluating an inserted path cell recovers the original 2-cell in `B`. -/
+/-- Evaluating an inserted path cell recovers the original 2-cell in {lean}`B`. -/
 @[simp]
 theorem pathInclusion_map₂ {a b : Paths B} {p q : a ⟶ b} (θ : p ⟶ q) :
     pathCellEquiv p q ((pathInclusion B).map₂ θ).cell = θ :=
@@ -68,7 +76,7 @@ theorem pathInclusion_map₂ {a b : Paths B} {p q : a ⟶ b} (θ : p ⟶ q) :
     (fullyFaithfulPathEvaluation B) (fun a ↦ ⟨a.as⟩) (fun p ↦ ⟨p⟩)
     (fun _ ↦ rfl) (fun _ ↦ HEq.rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl) θ)
 
-/-- Evaluating an inserted path cell along `pathEvaluation` recovers the original 2-cell. -/
+/-- Evaluating an inserted path cell along {name}`pathEvaluation` recovers the original 2-cell. -/
 -- The evaluation formula is the simp normal form; use cancellation explicitly.
 theorem pathEvaluation_pathInclusion_map₂ {a b : Paths B} {p q : a ⟶ b} (θ : p ⟶ q) :
     (pathEvaluation B).map₂ ((pathInclusion B).map₂ θ) = θ :=
@@ -84,7 +92,7 @@ theorem pathInclusion_pathEvaluation_map₂
     (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ HEq.rfl) (fun _ ↦ HEq.rfl)
     (fun _ ↦ rfl) (fun _ _ ↦ rfl) α)
 
-/-- Evaluating after insertion is the identity strict 2-functor on `Paths B`. -/
+/-- Evaluating after insertion is the identity strict 2-functor on {lean}`Paths B`. -/
 @[simp]
 theorem pathInclusion_comp_pathEvaluation :
     (pathInclusion B).comp (pathEvaluation B) = StrictPseudofunctor.id (Paths B) :=
@@ -103,7 +111,9 @@ theorem pathEvaluation_comp_pathInclusion :
     (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ HEq.rfl) (fun _ ↦ HEq.rfl)
     (fun _ ↦ rfl) (fun _ _ ↦ rfl)
 
-/-! ### Strict 2-isomorphism between `B` and `GeneratorBicategory` -/
+/-! ### Strict 2-isomorphism between $`B` and
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.GeneratorBicategory)}`GeneratorBicategory`
+-/
 
 /-- Insert each original arrow and 2-cell as a singleton horizontal globular square.
 The object and arrow maps compute in dependent cell types. -/
@@ -155,23 +165,23 @@ theorem generatorEvaluation_comp_generatorInclusion :
     (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ HEq.rfl) (fun _ ↦ HEq.rfl)
     (fun _ ↦ rfl) (fun _ _ ↦ rfl)
 
-/-- The represented generator bicategory is strict whenever `B` is strict. -/
+/-- The represented generator bicategory is strict whenever {lean}`B` is strict. -/
 instance instStrictGeneratorBicategory [Bicategory.Strict B] :
     Bicategory.Strict (horizontalRepresentation B).GeneratorBicategory :=
   (generatorEvaluation B).strict_of_comp_eq_id (generatorInclusion B)
     (generatorEvaluation_comp_generatorInclusion B)
 
-/-- Strictness of the represented generator bicategory is equivalent to strictness of `B`. -/
+/-- Strictness of the represented generator bicategory is equivalent to strictness of {lean}`B`. -/
 theorem strict_generatorBicategory_iff :
     Bicategory.Strict (horizontalRepresentation B).GeneratorBicategory ↔ Bicategory.Strict B :=
   ⟨fun _ ↦ (generatorInclusion B).strict_of_comp_eq_id (generatorEvaluation B)
       (generatorInclusion_comp_generatorEvaluation B),
     fun _ ↦ instStrictGeneratorBicategory B⟩
 
-/-! ### Compatibility with `Paths.singleton` -/
+/-! ### Compatibility with {name}`Paths.singleton` -/
 
-/-- Passing from represented generators to `Paths B` via singleton inclusion agrees with
-evaluating to `B` and applying `Paths.singleton B`. -/
+/-- Passing from represented generators to {lean}`Paths B` via singleton inclusion agrees with
+evaluating to {lean}`B` and applying {lean}`Paths.singleton B`. -/
 theorem singletonPseudofunctor_comp_pathEvaluation :
     (horizontalRepresentation B).singletonPseudofunctor.comp (pathEvaluation B).toPseudofunctor =
       (generatorEvaluation B).toPseudofunctor.comp (Paths.singleton B) := by
@@ -209,8 +219,8 @@ theorem singletonPseudofunctor_comp_pathEvaluation :
       rfl
     exact hl.trans hr.symm
 
-/-- Inserting generators, passing to singleton paths, and evaluating to `Paths B` recovers
-`Paths.singleton B`, including its identity and composition comparisons. -/
+/-- Inserting generators, passing to singleton paths, and evaluating to {lean}`Paths B` recovers
+{lean}`Paths.singleton B`, including its identity and composition comparisons. -/
 theorem generatorInclusion_comp_singletonPseudofunctor_comp_pathEvaluation :
     (generatorInclusion B).toPseudofunctor.comp
         ((horizontalRepresentation B).singletonPseudofunctor.comp

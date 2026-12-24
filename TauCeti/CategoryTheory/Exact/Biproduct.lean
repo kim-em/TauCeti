@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Exact.ExactStructure
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biproducts of conflations
@@ -17,30 +20,28 @@ uses only Quillen's axioms.  First, E2 shows that adjoining an identity summand 
 again gives an inflation: the relevant square is a biproduct pushout.  E1 then gives the direct
 sum of two inflations by factoring it as
 
-```text
-X₁ ⊞ X₂  --(i₁ ⊞ 1)-->  Y₁ ⊞ X₂  --(1 ⊞ i₂)-->  Y₁ ⊞ Y₂.
-```
+$$`X_1 \oplus X_2 \xrightarrow{i_1 \oplus 1} Y_1 \oplus X_2 \xrightarrow{1 \oplus i_2} Y_1 \oplus Y_2.`
 
-The dual argument applies to deflations.  Finally, the direct sum of the two underlying
-kernel--cokernel pairs identifies the cokernel supplied by E1 with the componentwise direct sum,
-so the componentwise short complex `CategoryTheory.ShortComplex.biprod` itself is a conflation.
+The dual argument applies to deflations. Finally, the direct sum of the two underlying
+kernel--cokernel pairs identifies the cokernel supplied by E1 with the componentwise direct sum, so
+the componentwise short complex {name}`CategoryTheory.ShortComplex.biprod` itself is a conflation.
 
 Bühler's Proposition 2.9 gives the binary step. Mathlib's
-`CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts.mk'` combines it with the zero
+{name}`CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts.mk'` combines it with the zero
 conflation to give closure under finite products. The indexed direct sum and its two maps then
 inherit the corresponding closure for any conflation class with this finite-product property.
 
 ## Main declarations
 
-* `TauCeti.ExactStructure.isInflation_biprod`: binary direct sums preserve inflations.
-* `TauCeti.ExactStructure.isDeflation_biprod`: binary direct sums preserve deflations.
-* `TauCeti.ExactStructure.conflation_biprod`: binary direct sums preserve conflations.
-* `TauCeti.ConflationClass.conflation_biproduct`: finite direct sums preserve conflations in a class
-  closed under finite products.
+* {forward}`TauCeti.ExactStructure.isInflation_biprod`: binary direct sums preserve inflations.
+* {forward}`TauCeti.ExactStructure.isDeflation_biprod`: binary direct sums preserve deflations.
+* {forward}`TauCeti.ExactStructure.conflation_biprod`: binary direct sums preserve conflations.
+* {forward}`TauCeti.ConflationClass.conflation_biproduct`: finite direct sums preserve conflations
+  in a class closed under finite products.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), Proposition 2.9.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), Proposition 2.9.
 -/
 
 public section

@@ -6,24 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.FiberedCategory.CoGrothendieck.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The round trip from pseudofunctors through fibred categories
 
-Let `F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `L` a cleavage of the fibred projection
-`CoGrothendieck.forget F : ∫ᶜ F ⥤ 𝒮`. By
-`TauCeti.CategoryTheory.FiberedCategory.CoGrothendieck.Pseudofunctor`, the strong transformation
-`CoGrothendieck.toPseudofunctorStrongTrans L : F ⟶ L.pseudofunctor` is an equivalence
-(`CoGrothendieck.toPseudofunctorEquivalence`).
+Let $`F : \operatorname{LocallyDiscrete}(\mathcal{S}^{\mathrm{op}}) \to \mathbf{Cat}` be a
+pseudofunctor and $`L` a cleavage of the fibred projection
+$`\operatorname{forget}(F) : \int^{c} F \to \mathcal{S}`
+({name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.forget)}`CoGrothendieck.forget`). By
+{module}`TauCeti.CategoryTheory.FiberedCategory.CoGrothendieck.Pseudofunctor`, the strong
+transformation $`F \longrightarrow \operatorname{pseudofunctor}(L)` of
+{name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toPseudofunctorStrongTrans)}`CoGrothendieck.toPseudofunctorStrongTrans`
+is an equivalence
+({name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toPseudofunctorEquivalence)}`CoGrothendieck.toPseudofunctorEquivalence`).
 
 This file shows that this round trip is compatible with strong transformations. A morphism of
-`∫ᶜ F` is strongly cartesian iff its fibre component is an isomorphism
-(`CoGrothendieck.isStronglyCartesian_iff_isIso_fiber`). Hence, for `α : F ⟶ G`, Mathlib's
-functor `CoGrothendieck.map α` is a cartesian functor over `𝒮` (`CoGrothendieck.basedMap α`). On
-fibres it is `α` itself (`CoGrothendieck.toFiberCompFiberFunctorIso`), and the strong
-transformation it induces between the pseudofunctors of cleavages commutes with
-`toPseudofunctorStrongTrans` up to an invertible modification with identity components
-(`CoGrothendieck.toPseudofunctorStrongTransCompIso`).
+$`\int^{c} F` is strongly cartesian iff its fibre component is an isomorphism
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.isStronglyCartesian_iff_isIso_fiber)}`CoGrothendieck.isStronglyCartesian_iff_isIso_fiber`).
+Hence, for $`\alpha : F \longrightarrow G`, Mathlib's functor
+{name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.map)}`CoGrothendieck.map` applied to
+$`\alpha` is a cartesian functor over $`\mathcal{S}`
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.basedMap)}`CoGrothendieck.basedMap`).
+On fibres it is $`\alpha` itself
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toFiberCompFiberFunctorIso)}`CoGrothendieck.toFiberCompFiberFunctorIso`),
+and the strong transformation it induces between the pseudofunctors of cleavages commutes with
+{name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toPseudofunctorStrongTrans)}`toPseudofunctorStrongTrans`
+up to an invertible modification with identity components
+({forward (full := CategoryTheory.Pseudofunctor.CoGrothendieck.toPseudofunctorStrongTransCompIso)}`CoGrothendieck.toPseudofunctorStrongTransCompIso`).
 
 ## References
 
@@ -40,8 +52,8 @@ open Opposite Bicategory CategoryTheory.Functor Fiber CategoryTheory.Pseudofunct
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
 
-/-- A morphism of `∫ᶜ F` factors as `ι` of its fibre component followed by the canonical cartesian
-lift of its base. -/
+/-- A morphism of {lean}`∫ᶜ F` factors as {name}`ι` of its fibre component followed by the canonical
+cartesian lift of its base. -/
 lemma eq_ι_map_comp_cartesianLift {a b : ∫ᶜ F} (φ : a ⟶ b) :
     φ = (ι F a.base).map φ.fiber ≫ cartesianLift b.fiber φ.base := by
   ext
@@ -59,9 +71,9 @@ lemma eq_ι_map_comp_cartesianLift {a b : ∫ᶜ F} (φ : a ⟶ b) :
       Cat.Hom.inv_hom_id_toNatTrans_app]
     erw [eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-/-- A morphism `φ` of `∫ᶜ F` is strongly cartesian over `φ.base` iff `ι` of its fibre component is
-strongly cartesian over the identity, since `φ` is that morphism followed by the canonical
-cartesian lift (`eq_ι_map_comp_cartesianLift`). -/
+/-- A morphism {lean}`φ` of {lean}`∫ᶜ F` is strongly cartesian over {lean}`φ.base` iff {name}`ι` of
+its fibre component is strongly cartesian over the identity, since {lean}`φ` is that morphism
+followed by the canonical cartesian lift ({name}`eq_ι_map_comp_cartesianLift`). -/
 lemma isStronglyCartesian_iff_ι_map_fiber {a b : ∫ᶜ F} (φ : a ⟶ b) :
     IsStronglyCartesian (forget F) φ.base φ ↔
       IsStronglyCartesian (forget F) (𝟙 a.base) ((ι F a.base).map φ.fiber) := by
@@ -79,14 +91,14 @@ lemma isStronglyCartesian_iff_ι_map_fiber {a b : ∫ᶜ F} (φ : a ⟶ b) :
   · have h := @IsStronglyCartesian.comp _ _ _ _ (forget F) _ _ _ _ _ _ _ _ _ _ h₃ h₁
     rwa [Category.id_comp, ← eq_ι_map_comp_cartesianLift] at h
 
-/-- A morphism of `∫ᶜ F` whose fibre component is an isomorphism is strongly cartesian. -/
+/-- A morphism of {lean}`∫ᶜ F` whose fibre component is an isomorphism is strongly cartesian. -/
 lemma isStronglyCartesian_of_isIso_fiber {a b : ∫ᶜ F} (φ : a ⟶ b) [IsIso φ.fiber] :
     IsStronglyCartesian (forget F) φ.base φ :=
   have : IsHomLift (forget F) (𝟙 a.base) ((ι F a.base).map φ.fiber) :=
     IsHomLift.map (forget F) ((ι F a.base).map φ.fiber)
   (isStronglyCartesian_iff_ι_map_fiber φ).2 (IsStronglyCartesian.of_isIso (forget F) (𝟙 a.base) _)
 
-/-- The fibre component of a strongly cartesian morphism of `∫ᶜ F` is an isomorphism. -/
+/-- The fibre component of a strongly cartesian morphism of {lean}`∫ᶜ F` is an isomorphism. -/
 lemma isIso_fiber_of_isStronglyCartesian {a b : ∫ᶜ F} (φ : a ⟶ b)
     [IsStronglyCartesian (forget F) φ.base φ] : IsIso φ.fiber := by
   have := (isStronglyCartesian_iff_ι_map_fiber φ).1 inferInstance
@@ -100,20 +112,20 @@ lemma isIso_fiber_of_isStronglyCartesian {a b : ∫ᶜ F} (φ : a ⟶ b)
     isIso_of_reflects_iso _ fiberInclusion
   exact isIso_of_reflects_iso _ (Fiber.inducedFunctor (comp_const F a.base))
 
-/-- A morphism `φ` of `∫ᶜ F` is strongly cartesian over `φ.base` iff its fibre component is an
-isomorphism. -/
+/-- A morphism {lean}`φ` of {lean}`∫ᶜ F` is strongly cartesian over {lean}`φ.base` iff its fibre
+component is an isomorphism. -/
 lemma isStronglyCartesian_iff_isIso_fiber {a b : ∫ᶜ F} (φ : a ⟶ b) :
     IsStronglyCartesian (forget F) φ.base φ ↔ IsIso φ.fiber :=
   ⟨fun _ ↦ isIso_fiber_of_isStronglyCartesian φ, fun _ ↦ isStronglyCartesian_of_isIso_fiber φ⟩
 
 variable (F) in
-/-- `∫ᶜ F` as a category over `𝒮`. -/
+/-- {lean}`∫ᶜ F` as a category over {lean}`𝒮`. -/
 noncomputable abbrev basedCategory : BasedCategory.{max v₁ v₂, max u₁ u₂} 𝒮 :=
   ⟨∫ᶜ F, inferInstance, forget F⟩
 
 variable {G : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
 
-/-- The functor `CoGrothendieck.map α` as a functor over `𝒮`. -/
+/-- The functor {lean}`CoGrothendieck.map α` as a functor over {lean}`𝒮`. -/
 -- The body is exposed: the components of `toFiberCompFiberFunctorIso` are stated with the
 -- identity between objects of `(basedMap α).fiberFunctor S`, which holds only by unfolding.
 @[expose]
@@ -121,20 +133,21 @@ noncomputable def basedMap (α : F ⟶ G) : basedCategory F ⥤ᵇ basedCategory
   toFunctor := map α
   w := map_comp_forget α
 
-/-- The underlying functor of `basedMap α`. -/
+/-- The underlying functor of {lean}`basedMap α`. -/
 @[simp]
 lemma basedMap_toFunctor (α : F ⟶ G) : (basedMap α).toFunctor = map α := (rfl)
 
-/-- `CoGrothendieck.map α` sends the canonical cartesian lift of `f` at `x` to a morphism whose
-fibre component is the naturality isomorphism of `α` at `f`. Not `@[simp]`: `simp` proves it from
-Mathlib's `map_map_fiber`. -/
+/-- {lean}`CoGrothendieck.map α` sends the canonical cartesian lift of {lean}`f` at {lean}`x` to a
+morphism whose fibre component is the naturality isomorphism of {lean}`α` at {lean}`f`. Not
+{attr}`@[simp]`: {tactic}`simp` proves it from Mathlib's {name}`map_map_fiber`. -/
 lemma map_map_cartesianLift_fiber (α : F ⟶ G) {R S : 𝒮} (x : F.obj ⟨op S⟩) (f : R ⟶ S) :
     ((map α).map (cartesianLift x f)).fiber = (α.naturality f.op.toLoc).hom.toNatTrans.app x := by
   rw [map_map_fiber]
   -- The fibre component of `cartesianLift` is `𝟙 _`, and `(α.app _).toFunctor` preserves it.
   erw [Functor.map_id, Category.id_comp]
 
-/-- `CoGrothendieck.map α` sends strongly cartesian morphisms to strongly cartesian morphisms. -/
+/-- {lean}`CoGrothendieck.map α` sends strongly cartesian morphisms to strongly cartesian morphisms.
+-/
 lemma isStronglyCartesian_map_map (α : F ⟶ G) {a b : ∫ᶜ F} (φ : a ⟶ b)
     [IsStronglyCartesian (forget F) φ.base φ] :
     IsStronglyCartesian (forget G) φ.base ((map α).map φ) := by
@@ -148,7 +161,7 @@ lemma isStronglyCartesian_map_map (α : F ⟶ G) {a b : ∫ᶜ F} (φ : a ⟶ b)
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ (Functor.map_isIso _ _) this
   exact isStronglyCartesian_of_isIso_fiber ((map α).map φ)
 
-/-- `CoGrothendieck.map α` is a cartesian functor. -/
+/-- {lean}`CoGrothendieck.map α` is a cartesian functor. -/
 instance (α : F ⟶ G) : (basedMap α).IsCartesian where
   isCartesian_map {R S a b} f φ hφc := by
     obtain rfl := IsHomLift.domain_eq (forget F) f φ
@@ -169,8 +182,9 @@ section
 
 variable {F G : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{max v₁ v₂, max u₁ u₂}} (α : F ⟶ G)
 
-/-- On fibres, `CoGrothendieck.map α` is `α` itself: the fibre functor of `basedMap α` composed with
-`toFiber F S` is `toFiber G S` composed with the component of `α`. -/
+/-- On fibres, {lean}`CoGrothendieck.map α` is {lean}`α` itself: the fibre functor of
+{lean}`basedMap α` composed with {lean}`toFiber F S` is {lean}`toFiber G S` composed with the
+component of {lean}`α`. -/
 noncomputable def toFiberCompFiberFunctorIso (S : 𝒮) :
     toFiber F S ⋙ (basedMap α).fiberFunctor S ≅ (α.app ⟨op S⟩).toFunctor ⋙ toFiber G S :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun {b b'} ψ ↦ by
@@ -186,21 +200,21 @@ noncomputable def toFiberCompFiberFunctorIso (S : 𝒮) :
         ((α.app ⟨op S⟩).toFunctor.map ψ ≫ (G.mapId ⟨op S⟩).inv.toNatTrans.app _) ≫ eqToHom _
       simp [naturality_id_hom_app, Cat.Hom.comp_toFunctor, ← Functor.map_comp_assoc])
 
-/-- The components of `toFiberCompFiberFunctorIso` are identities. -/
+/-- The components of {name}`toFiberCompFiberFunctorIso` are identities. -/
 @[simp]
 lemma toFiberCompFiberFunctorIso_hom_app (S : 𝒮) (b : F.obj ⟨op S⟩) :
     (toFiberCompFiberFunctorIso α S).hom.app b = 𝟙 _ := (rfl)
 
-/-- The components of the inverse of `toFiberCompFiberFunctorIso` are identities. -/
+/-- The components of the inverse of {name}`toFiberCompFiberFunctorIso` are identities. -/
 @[simp]
 lemma toFiberCompFiberFunctorIso_inv_app (S : 𝒮) (b : F.obj ⟨op S⟩) :
     (toFiberCompFiberFunctorIso α S).inv.app b = 𝟙 _ := (rfl)
 
 variable (L : (forget F).Cleavage) (L' : (forget G).Cleavage)
 
-/-- `toPseudofunctorStrongTrans` is compatible with transformations: followed by the strong
-transformation of the cartesian functor `basedMap α`, it is isomorphic to `α` followed by
-`toPseudofunctorStrongTrans` for `G`. -/
+/-- {name}`toPseudofunctorStrongTrans` is compatible with transformations: followed by the strong
+transformation of the cartesian functor {lean}`basedMap α`, it is isomorphic to {lean}`α` followed
+by {name}`toPseudofunctorStrongTrans` for {lean}`G`. -/
 noncomputable def toPseudofunctorStrongTransCompIso :
     toPseudofunctorStrongTrans L ≫ (basedMap α).pseudofunctorStrongTrans L L' ≅
       α ≫ toPseudofunctorStrongTrans L' :=
@@ -231,13 +245,14 @@ noncomputable def toPseudofunctorStrongTransCompIso :
     -- `cartesianLift`.
     rfl
 
-/-- The components of `toPseudofunctorStrongTransCompIso` are `toFiberCompFiberFunctorIso`. -/
+/-- The components of {name}`toPseudofunctorStrongTransCompIso` are
+{name}`toFiberCompFiberFunctorIso`. -/
 @[simp]
 lemma toPseudofunctorStrongTransCompIso_hom_as_app (S : LocallyDiscrete 𝒮ᵒᵖ) :
     (toPseudofunctorStrongTransCompIso α L L').hom.as.app S =
       (Cat.Hom.isoMk (toFiberCompFiberFunctorIso α S.as.unop)).hom := (rfl)
 
-/-- The components of the inverse of `toPseudofunctorStrongTransCompIso`. -/
+/-- The components of the inverse of {name}`toPseudofunctorStrongTransCompIso`. -/
 @[simp]
 lemma toPseudofunctorStrongTransCompIso_inv_as_app (S : LocallyDiscrete 𝒮ᵒᵖ) :
     (toPseudofunctorStrongTransCompIso α L L').inv.as.app S =

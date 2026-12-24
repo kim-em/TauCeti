@@ -8,23 +8,26 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Basic
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.Basic
 public import TauCeti.CategoryTheory.Monad.KleisliComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed hom-category as a Kleisli category
 
-The hom-category from `plus` to `minus` in the walking adjunction is isomorphic
-to the Kleisli category of the monad obtained by postcomposition with `f,g`.
-Every mixed path ends in a unique final `f`. On cells, the comparison is the
-adjunction transpose, so it retains the actual presented cells and their
-composition. This reduces a finite-ordinal description of the mixed hom-category
-to a comparison of monads on the positive endomorphism category.
+The hom-category from {forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` in the walking adjunction is isomorphic to
+the Kleisli category of the monad obtained by postcomposition with $`f,g`. Every mixed path ends in
+a unique final $`f`. On cells, the comparison is the adjunction transpose, so it retains the actual
+presented cells and their composition. This reduces a finite-ordinal description of the mixed
+hom-category to a comparison of monads on the positive endomorphism category.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -58,7 +61,7 @@ theorem mixedKleisliIso_functor_map
   -- definitionally equal object boundaries without transporting the cell.
   rfl
 
-/-- The inverse removes the unique final `f` from a mixed path. -/
+/-- The inverse removes the unique final {name}`f` from a mixed path. -/
 @[simp]
 theorem mixedKleisliIso_inverse_obj_comp_f (p : plus ⟶ plus) :
     mixedKleisliIso.inverse.obj (p ≫ f) = Kleisli.mk _ p := by

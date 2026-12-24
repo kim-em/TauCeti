@@ -7,24 +7,27 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Iso
 public import Mathlib.CategoryTheory.Functor.Currying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loose composition on globular hom-categories
 
 Loose composition in a pseudo double category is a functor on the product of its
-globular hom-categories. `TauCeti.LooseHom.hcompFunctor` sends a pair of loose arrows
+globular hom-categories. {forward}`TauCeti.LooseHom.hcompFunctor` sends a pair of loose arrows
 to their loose composite and a pair of globular cells to their horizontal pasting.
 It therefore lets constructions on hom-categories use loose composition as an
 ordinary bifunctor, including its action on isomorphisms.
 
-The construction reuses Mathlib's `CategoryTheory.Bicategory.precomposing` and
-`CategoryTheory.Functor.uncurry`; the map formula identifies their composite
+The construction reuses Mathlib's {name}`CategoryTheory.Bicategory.precomposing` and
+{name}`CategoryTheory.Functor.uncurry`; the map formula identifies their composite
 whiskerings with the original double-category cell operation.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications
-  of Categories **20** (2008), no. 18, 650–738, §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications
+  of Categories *20* (2008), no. 18, 650–738, §2.
 -/
 
 public section

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Represented
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.TwoCategory.Represented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the represented walking-adjunction correspondence
@@ -24,16 +27,19 @@ vertical representation or strictness of either generator bicategory.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.7.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.7.
 
-Use `representedAdjunctionEquiv_comp` to rewrite the extension of an adjunction
-followed by postcomposition as the extension of the mapped adjunction. This rule
-simplifies before its arguments, so it also applies to composite represented functors.
-Use `representedAdjunctionEquiv_symm_comp` explicitly to recover an adjunction after
-postcomposition; leaving this direction out of simp preserves equivalence cancellation.
+Use
+{forward (full := TauCeti.WalkingAdjunction.representedAdjunctionEquiv_comp)}`representedAdjunctionEquiv_comp`
+to rewrite the extension of an adjunction followed by postcomposition as the extension of the mapped
+adjunction. This rule simplifies before its arguments, so it also applies to composite represented
+functors. Use
+{forward (full := TauCeti.WalkingAdjunction.representedAdjunctionEquiv_symm_comp)}`representedAdjunctionEquiv_symm_comp`
+explicitly to recover an adjunction after postcomposition; leaving this direction out of simp
+preserves equivalence cancellation.
 -/
 
 public section

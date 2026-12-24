@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Cat
 import TauCeti.CategoryTheory.Category.Cat
 
+set_option doc.verso true
+
 /-!
 # Adjunctions of pseudo double categories
 
@@ -21,8 +23,8 @@ can be checked on loose arrows, because that projection is locally faithful.
 
 ## References
 
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §3.2(c–d) for the unpacked
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §3.2(c–d) for the unpacked
   characterization and §4.1 for its interpretation in the 2-category of pseudo double categories.
 -/
 
@@ -45,12 +47,13 @@ def toLooseArrow (adj : Bicategory.Adjunction F G) :
     F.toPrelaxDoubleFunctor.mapLooseArrow ⊣ G.toPrelaxDoubleFunctor.mapLooseArrow :=
   CategoryTheory.Adjunction.ofCat (DblCat.looseArrow.mapAdjunction adj)
 
-/-- The tight adjunction is `Adjunction.ofCat` of the tight-projected bicategorical adjunction. -/
+/-- The tight adjunction is {name}`Adjunction.ofCat` of the tight-projected bicategorical
+adjunction. -/
 theorem toTight_def (adj : Bicategory.Adjunction F G) :
     adj.toTight = CategoryTheory.Adjunction.ofCat (DblCat.tight.mapAdjunction adj) := (rfl)
 
-/-- The loose-arrow adjunction is `Adjunction.ofCat` of the loose-arrow-projected bicategorical
-adjunction. -/
+/-- The loose-arrow adjunction is {name}`Adjunction.ofCat` of the loose-arrow-projected
+bicategorical adjunction. -/
 theorem toLooseArrow_def (adj : Bicategory.Adjunction F G) :
     adj.toLooseArrow = CategoryTheory.Adjunction.ofCat (DblCat.looseArrow.mapAdjunction adj) :=
   (rfl)
@@ -345,8 +348,9 @@ theorem toDoubleAdjunctionData_tight (adj : Bicategory.Adjunction F G) :
 theorem toDoubleAdjunctionData_looseArrow (adj : Bicategory.Adjunction F G) :
     adj.toDoubleAdjunctionData.looseArrow = adj.toLooseArrow := (rfl)
 
-/-- Reconstructing a double adjunction from its unpacked `AdjunctionData` recovers the original
-double adjunction. -/
+/-- Reconstructing a double adjunction from its unpacked
+{name (full := TauCeti.DblCat.AdjunctionData)}`AdjunctionData` recovers the original double
+adjunction. -/
 @[simp]
 theorem toAdjunction_toDoubleAdjunctionData (adj : Bicategory.Adjunction F G) :
     adj.toDoubleAdjunctionData.toAdjunction = adj := by
@@ -360,7 +364,7 @@ open CategoryTheory
 
 variable {D E : DblCat.{u, v, w, x}} {F : D ⟶ E} {G : E ⟶ D}
 
-/-- Unpacking the reconstructed double adjunction recovers the full supplied `AdjunctionData`
+/-- Unpacking the reconstructed double adjunction recovers the full supplied {name}`AdjunctionData`
 bundle. -/
 @[simp]
 theorem AdjunctionData.toDoubleAdjunctionData_toAdjunction (A : AdjunctionData F G) :

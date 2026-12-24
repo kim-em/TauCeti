@@ -9,34 +9,48 @@ public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
 public import TauCeti.CategoryTheory.FiberedCategory.Cartesian.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.Fibered.Basic
 
+set_option doc.verso true
+
 /-!
 # Opposite duality for fibered categories and opfibrations
 
-A functor `p : 𝒳 ⥤ 𝒮` is an opfibration when its opposite `p.op : 𝒳ᵒᵖ ⥤ 𝒮ᵒᵖ` is a fibered
-category (`Functor.IsFibered p.op`). This file develops the opposite-category duality between
-`p` and `p.op` for (strongly) cartesian/cocartesian morphisms and opfibrations:
+A functor $`p \colon \mathcal{X} \to \mathcal{S}` is an opfibration when its opposite
+$`p^{\mathrm{op}} \colon \mathcal{X}^{\mathrm{op}} \to \mathcal{S}^{\mathrm{op}}` is a fibered
+category ({name}`CategoryTheory.Functor.IsFibered` holds for $`p^{\mathrm{op}}`). This file develops
+the opposite-category duality between $`p` and $`p^{\mathrm{op}}` for (strongly)
+cartesian/cocartesian morphisms and opfibrations:
 
-* `IsCartesian` / `IsCocartesian` and `IsStronglyCartesian` / `IsStronglyCocartesian`:
-  cartesian morphisms for `p.op` correspond to cocartesian morphisms for `p`, and dually,
-  together with compatibility of the induced universal maps and uniqueness isomorphisms.
-* `IsPreFibered` / `IsFibered` for `p.op`: characterization of opfibrations in terms of
-  existence and composition of (strongly) cocartesian lifts, together with chosen cocartesian
-  pushforwards `IsPreFibered.pushforwardObj`, `IsPreFibered.pushforwardMap`, and
-  `IsFibered.pushforwardPushforwardIso`.
-* Commuting squares `w : F ⋙ q = p ⋙ f`: reflection and preservation of cocartesian and
-  strongly cocartesian morphisms (`IsCocartesian.of_map_of_comp_eq`,
-  `IsStronglyCocartesian.of_map_of_comp_eq`, `IsStronglyCocartesian.map_of_comp_eq`,
-  `IsStronglyCocartesian.map_of_comp_eq_iff`).
+* {name (full := CategoryTheory.Functor.IsCartesian)}`IsCartesian` /
+  {name (full := CategoryTheory.Functor.IsCocartesian)}`IsCocartesian` and
+  {name (full := CategoryTheory.Functor.IsStronglyCartesian)}`IsStronglyCartesian` /
+  {name (full := CategoryTheory.Functor.IsStronglyCocartesian)}`IsStronglyCocartesian`:
+  cartesian morphisms for $`p^{\mathrm{op}}` correspond to cocartesian morphisms for $`p`, and
+  dually, together with compatibility of the induced universal maps and uniqueness isomorphisms.
+* {name (full := CategoryTheory.Functor.IsPreFibered)}`IsPreFibered` /
+  {name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` for $`p^{\mathrm{op}}`:
+  characterization of opfibrations in terms of existence and composition of (strongly)
+  cocartesian lifts, together with chosen cocartesian pushforwards
+  {forward}`CategoryTheory.Functor.IsPreFibered.pushforwardObj`,
+  {forward}`CategoryTheory.Functor.IsPreFibered.pushforwardMap`, and
+  {forward}`CategoryTheory.Functor.IsFibered.pushforwardPushforwardIso`.
+* Commuting squares $`w \colon F \ggg q = p \ggg f`: reflection and preservation of cocartesian
+  and strongly cocartesian morphisms
+  ({forward}`CategoryTheory.Functor.IsCocartesian.of_map_of_comp_eq`,
+  {forward}`CategoryTheory.Functor.IsStronglyCocartesian.of_map_of_comp_eq`,
+  {forward}`CategoryTheory.Functor.IsStronglyCocartesian.map_of_comp_eq`,
+  {forward}`CategoryTheory.Functor.IsStronglyCocartesian.map_of_comp_eq_iff`).
 
-For the underlying `op`/`unop` constructions on `IsHomLift` and fibers
-(`Fiber.opEquivalence`), see `TauCeti.CategoryTheory.FiberedCategory.HomLift` and
-`TauCeti.CategoryTheory.FiberedCategory.Fiber`.
+For the underlying constructions {name}`CategoryTheory.IsHomLift.op` and
+{name}`CategoryTheory.IsHomLift.unop` on {name}`CategoryTheory.Functor.IsHomLift` and on fibers
+({name}`CategoryTheory.Functor.Fiber.opEquivalence`), see
+{module}`TauCeti.CategoryTheory.FiberedCategory.HomLift` and
+{module}`TauCeti.CategoryTheory.FiberedCategory.Fiber`.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203), Exposé VI
-* [A. Vistoli, *Notes on Grothendieck topologies, fibered categories and descent
-  theory*][vistoli2004], §3
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203), Exposé VI
+* {cite "vistoli2004"}[A. Vistoli, _Notes on Grothendieck topologies, fibered categories and
+  descent theory_], §3
 * [Stacks Project, Tags 02XJ, 02XK](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -56,7 +70,8 @@ namespace Functor
 
 section IsCartesianCocartesian
 
-/-- A cocartesian morphism `φ` for `p` over `f` becomes cartesian for `p.op` over `f.op`. -/
+/-- A cocartesian morphism {lean}`φ` for {lean}`p` over {lean}`f` becomes cartesian for {lean}`p.op`
+over {lean}`f.op`. -/
 instance IsCartesian.op_of_isCocartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     [p.IsCocartesian f φ] : p.op.IsCartesian f.op φ.op where
   universal_property {b'} φ' hφ' := by
@@ -69,7 +84,8 @@ instance IsCartesian.op_of_isCocartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S)
       exact Quiver.Hom.unop_inj
         (IsCocartesian.map_uniq p f φ φ'.unop χ.unop (congrArg Quiver.Hom.unop hχ₂))
 
-/-- If `φ.op` is cartesian for `p.op` over `f.op`, then `φ` is cocartesian for `p` over `f`. -/
+/-- If {lean}`φ.op` is cartesian for {lean}`p.op` over {lean}`f.op`, then {lean}`φ` is cocartesian
+for {lean}`p` over {lean}`f`. -/
 lemma IsCocartesian.of_isCartesian_op {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     [p.op.IsCartesian f.op φ.op] : p.IsCocartesian f φ where
   toIsHomLift := IsHomLift.of_op f φ
@@ -83,27 +99,29 @@ lemma IsCocartesian.of_isCartesian_op {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (�
       exact Quiver.Hom.op_inj
         (IsCartesian.map_uniq p.op f.op φ.op φ'.op χ.op (congrArg Quiver.Hom.op hχ₂))
 
-/-- A morphism `φ.op` is cartesian for `p.op` over `f.op` iff `φ` is cocartesian for `p` over
-`f`. -/
+/-- A morphism {lean}`φ.op` is cartesian for {lean}`p.op` over {lean}`f.op` iff {lean}`φ` is
+cocartesian for {lean}`p` over {lean}`f`. -/
 @[simp]
 lemma isCartesian_op_iff {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) :
     p.op.IsCartesian f.op φ.op ↔ p.IsCocartesian f φ :=
   ⟨fun _ => IsCocartesian.of_isCartesian_op f φ, fun _ => inferInstance⟩
 
-/-- A cartesian morphism `φ` for `p.op` over `f` becomes cocartesian for `p` over `f.unop`. -/
+/-- A cartesian morphism {lean}`φ` for {lean}`p.op` over {lean}`f` becomes cocartesian for {lean}`p`
+over {lean}`f.unop`. -/
 instance IsCocartesian.unop_of_isCartesian {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S) (φ : a ⟶ b)
     [p.op.IsCartesian f φ] : p.IsCocartesian f.unop φ.unop := by
   have : p.op.IsCartesian f.unop.op φ.unop.op := ‹p.op.IsCartesian f φ›
   exact IsCocartesian.of_isCartesian_op f.unop φ.unop
 
-/-- A morphism `φ.unop` is cocartesian for `p` over `f.unop` iff `φ` is cartesian for `p.op`
-over `f`. -/
+/-- A morphism {lean}`φ.unop` is cocartesian for {lean}`p` over {lean}`f.unop` iff {lean}`φ` is
+cartesian for {lean}`p.op` over {lean}`f`. -/
 @[simp]
 lemma isCocartesian_unop_iff {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S) (φ : a ⟶ b) :
     p.IsCocartesian f.unop φ.unop ↔ p.op.IsCartesian f φ :=
   ⟨fun _ => IsCartesian.op_of_isCocartesian f.unop φ.unop, fun _ => inferInstance⟩
 
-/-- A cartesian morphism `φ` for `p` over `f` becomes cocartesian for `p.op` over `f.op`. -/
+/-- A cartesian morphism {lean}`φ` for {lean}`p` over {lean}`f` becomes cocartesian for {lean}`p.op`
+over {lean}`f.op`. -/
 instance IsCocartesian.op_of_isCartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     [p.IsCartesian f φ] : p.op.IsCocartesian f.op φ.op where
   universal_property {a'} φ' hφ' := by
@@ -116,7 +134,8 @@ instance IsCocartesian.op_of_isCartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S)
       exact Quiver.Hom.unop_inj
         (IsCartesian.map_uniq p f φ φ'.unop χ.unop (congrArg Quiver.Hom.unop hχ₂))
 
-/-- If `φ.op` is cocartesian for `p.op` over `f.op`, then `φ` is cartesian for `p` over `f`. -/
+/-- If {lean}`φ.op` is cocartesian for {lean}`p.op` over {lean}`f.op`, then {lean}`φ` is cartesian
+for {lean}`p` over {lean}`f`. -/
 lemma IsCartesian.of_isCocartesian_op {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     [p.op.IsCocartesian f.op φ.op] : p.IsCartesian f φ where
   toIsHomLift := IsHomLift.of_op f φ
@@ -130,28 +149,29 @@ lemma IsCartesian.of_isCocartesian_op {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (�
       exact Quiver.Hom.op_inj
         (IsCocartesian.map_uniq p.op f.op φ.op φ'.op χ.op (congrArg Quiver.Hom.op hχ₂))
 
-/-- A morphism `φ.op` is cocartesian for `p.op` over `f.op` iff `φ` is cartesian for `p` over
-`f`. -/
+/-- A morphism {lean}`φ.op` is cocartesian for {lean}`p.op` over {lean}`f.op` iff {lean}`φ` is
+cartesian for {lean}`p` over {lean}`f`. -/
 @[simp]
 lemma isCocartesian_op_iff {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) :
     p.op.IsCocartesian f.op φ.op ↔ p.IsCartesian f φ :=
   ⟨fun _ => IsCartesian.of_isCocartesian_op f φ, fun _ => inferInstance⟩
 
-/-- A cocartesian morphism `φ` for `p.op` over `f` becomes cartesian for `p` over `f.unop`. -/
+/-- A cocartesian morphism {lean}`φ` for {lean}`p.op` over {lean}`f` becomes cartesian for {lean}`p`
+over {lean}`f.unop`. -/
 instance IsCartesian.unop_of_isCocartesian {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S) (φ : a ⟶ b)
     [p.op.IsCocartesian f φ] : p.IsCartesian f.unop φ.unop := by
   have : p.op.IsCocartesian f.unop.op φ.unop.op := ‹p.op.IsCocartesian f φ›
   exact IsCartesian.of_isCocartesian_op f.unop φ.unop
 
-/-- A morphism `φ.unop` is cartesian for `p` over `f.unop` iff `φ` is cocartesian for `p.op`
-over `f`. -/
+/-- A morphism {lean}`φ.unop` is cartesian for {lean}`p` over {lean}`f.unop` iff {lean}`φ` is
+cocartesian for {lean}`p.op` over {lean}`f`. -/
 @[simp]
 lemma isCartesian_unop_iff {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S) (φ : a ⟶ b) :
     p.IsCartesian f.unop φ.unop ↔ p.op.IsCocartesian f φ :=
   ⟨fun _ => IsCocartesian.op_of_isCartesian f.unop φ.unop, fun _ => inferInstance⟩
 
-/-- The cartesian universal map for `p.op` is the opposite of the cocartesian universal map
-for `p`. -/
+/-- The cartesian universal map for {lean}`p.op` is the opposite of the cocartesian universal map
+for {lean}`p`. -/
 @[simp]
 lemma IsCartesian.map_op {R S : 𝒮} {a b b' : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     [p.IsCocartesian f φ] (φ' : a ⟶ b') [p.IsHomLift f φ'] :
@@ -162,8 +182,8 @@ lemma IsCartesian.map_op {R S : 𝒮} {a b b' : 𝒳} (f : R ⟶ S) (φ : a ⟶ 
   apply IsCartesian.map_uniq
   exact Quiver.Hom.unop_inj (IsCocartesian.fac p f φ φ')
 
-/-- The cocartesian universal map for `p.op` is the opposite of the cartesian universal map
-for `p`. -/
+/-- The cocartesian universal map for {lean}`p.op` is the opposite of the cartesian universal map
+for {lean}`p`. -/
 @[simp]
 lemma IsCocartesian.map_op {R S : 𝒮} {a a' b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     [p.IsCartesian f φ] (φ' : a' ⟶ b) [p.IsHomLift f φ'] :
@@ -174,8 +194,8 @@ lemma IsCocartesian.map_op {R S : 𝒮} {a a' b : 𝒳} (f : R ⟶ S) (φ : a �
   apply IsCocartesian.map_uniq
   exact Quiver.Hom.unop_inj (IsCartesian.fac p f φ φ')
 
-/-- The cartesian domain uniqueness isomorphism for `p.op` is the opposite of the cocartesian
-codomain uniqueness isomorphism for `p`. -/
+/-- The cartesian domain uniqueness isomorphism for {lean}`p.op` is the opposite of the cocartesian
+codomain uniqueness isomorphism for {lean}`p`. -/
 @[simp]
 lemma IsCartesian.domainUniqueUpToIso_op {R S : 𝒮} {a b b' : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     (φ' : a ⟶ b') [p.IsCocartesian f φ] [p.IsCocartesian f φ'] :
@@ -184,8 +204,8 @@ lemma IsCartesian.domainUniqueUpToIso_op {R S : 𝒮} {a b b' : 𝒳} (f : R ⟶
   ext
   simp [IsCocartesian.codomainUniqueUpToIso]
 
-/-- The cocartesian codomain uniqueness isomorphism for `p.op` is the opposite of the cartesian
-domain uniqueness isomorphism for `p`. -/
+/-- The cocartesian codomain uniqueness isomorphism for {lean}`p.op` is the opposite of the
+cartesian domain uniqueness isomorphism for {lean}`p`. -/
 @[simp]
 lemma IsCocartesian.codomainUniqueUpToIso_op {R S : 𝒮} {a a' b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b)
     (φ' : a' ⟶ b) [p.IsCartesian f φ] [p.IsCartesian f φ'] :
@@ -200,8 +220,8 @@ end IsCartesianCocartesian
 
 section IsStronglyCartesianCocartesian
 
-/-- A strongly cocartesian morphism `φ` for `p` over `f` becomes strongly cartesian for `p.op`
-over `f.op`. -/
+/-- A strongly cocartesian morphism {lean}`φ` for {lean}`p` over {lean}`f` becomes strongly
+cartesian for {lean}`p.op` over {lean}`f.op`. -/
 instance IsStronglyCartesian.op_of_isStronglyCocartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S)
     (φ : a ⟶ b) [p.IsStronglyCocartesian f φ] : p.op.IsStronglyCartesian f.op φ.op where
   universal_property' {b'} g φ' hφ' := by
@@ -215,8 +235,8 @@ instance IsStronglyCartesian.op_of_isStronglyCocartesian {R S : 𝒮} {a b : �
       exact Quiver.Hom.unop_inj
         (IsStronglyCocartesian.map_uniq p f φ rfl φ'.unop χ.unop (congrArg Quiver.Hom.unop hχ₂))
 
-/-- If `φ.op` is strongly cartesian for `p.op` over `f.op`, then `φ` is strongly cocartesian
-for `p` over `f`. -/
+/-- If {lean}`φ.op` is strongly cartesian for {lean}`p.op` over {lean}`f.op`, then {lean}`φ` is
+strongly cocartesian for {lean}`p` over {lean}`f`. -/
 lemma IsStronglyCocartesian.of_isStronglyCartesian_op {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S)
     (φ : a ⟶ b) [p.op.IsStronglyCartesian f.op φ.op] : p.IsStronglyCocartesian f φ where
   toIsHomLift := IsHomLift.of_op f φ
@@ -230,29 +250,29 @@ lemma IsStronglyCocartesian.of_isStronglyCartesian_op {R S : 𝒮} {a b : 𝒳} 
       exact Quiver.Hom.op_inj
         (IsStronglyCartesian.map_uniq p.op f.op φ.op rfl φ'.op χ.op (congrArg Quiver.Hom.op hχ₂))
 
-/-- A morphism `φ.op` is strongly cartesian for `p.op` over `f.op` iff `φ` is strongly
-cocartesian for `p` over `f`. -/
+/-- A morphism {lean}`φ.op` is strongly cartesian for {lean}`p.op` over {lean}`f.op` iff {lean}`φ`
+is strongly cocartesian for {lean}`p` over {lean}`f`. -/
 @[simp]
 lemma isStronglyCartesian_op_iff {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) :
     p.op.IsStronglyCartesian f.op φ.op ↔ p.IsStronglyCocartesian f φ :=
   ⟨fun _ => IsStronglyCocartesian.of_isStronglyCartesian_op f φ, fun _ => inferInstance⟩
 
-/-- A strongly cartesian morphism `φ` for `p.op` over `f` becomes strongly cocartesian for `p`
-over `f.unop`. -/
+/-- A strongly cartesian morphism {lean}`φ` for {lean}`p.op` over {lean}`f` becomes strongly
+cocartesian for {lean}`p` over {lean}`f.unop`. -/
 instance IsStronglyCocartesian.unop_of_isStronglyCartesian {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S)
     (φ : a ⟶ b) [p.op.IsStronglyCartesian f φ] : p.IsStronglyCocartesian f.unop φ.unop := by
   have : p.op.IsStronglyCartesian f.unop.op φ.unop.op := ‹p.op.IsStronglyCartesian f φ›
   exact IsStronglyCocartesian.of_isStronglyCartesian_op f.unop φ.unop
 
-/-- A morphism `φ.unop` is strongly cocartesian for `p` over `f.unop` iff `φ` is strongly
-cartesian for `p.op` over `f`. -/
+/-- A morphism {lean}`φ.unop` is strongly cocartesian for {lean}`p` over {lean}`f.unop` iff
+{lean}`φ` is strongly cartesian for {lean}`p.op` over {lean}`f`. -/
 @[simp]
 lemma isStronglyCocartesian_unop_iff {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S) (φ : a ⟶ b) :
     p.IsStronglyCocartesian f.unop φ.unop ↔ p.op.IsStronglyCartesian f φ :=
   ⟨fun _ => IsStronglyCartesian.op_of_isStronglyCocartesian f.unop φ.unop, fun _ => inferInstance⟩
 
-/-- A strongly cartesian morphism `φ` for `p` over `f` becomes strongly cocartesian for `p.op`
-over `f.op`. -/
+/-- A strongly cartesian morphism {lean}`φ` for {lean}`p` over {lean}`f` becomes strongly
+cocartesian for {lean}`p.op` over {lean}`f.op`. -/
 instance IsStronglyCocartesian.op_of_isStronglyCartesian {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S)
     (φ : a ⟶ b) [p.IsStronglyCartesian f φ] : p.op.IsStronglyCocartesian f.op φ.op where
   universal_property' {a'} g φ' hφ' := by
@@ -266,8 +286,8 @@ instance IsStronglyCocartesian.op_of_isStronglyCartesian {R S : 𝒮} {a b : �
       exact Quiver.Hom.unop_inj
         (IsStronglyCartesian.map_uniq p f φ rfl φ'.unop χ.unop (congrArg Quiver.Hom.unop hχ₂))
 
-/-- If `φ.op` is strongly cocartesian for `p.op` over `f.op`, then `φ` is strongly cartesian
-for `p` over `f`. -/
+/-- If {lean}`φ.op` is strongly cocartesian for {lean}`p.op` over {lean}`f.op`, then {lean}`φ` is
+strongly cartesian for {lean}`p` over {lean}`f`. -/
 lemma IsStronglyCartesian.of_isStronglyCocartesian_op {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S)
     (φ : a ⟶ b) [p.op.IsStronglyCocartesian f.op φ.op] : p.IsStronglyCartesian f φ where
   toIsHomLift := IsHomLift.of_op f φ
@@ -281,29 +301,29 @@ lemma IsStronglyCartesian.of_isStronglyCocartesian_op {R S : 𝒮} {a b : 𝒳} 
       exact Quiver.Hom.op_inj
         (IsStronglyCocartesian.map_uniq p.op f.op φ.op rfl φ'.op χ.op (congrArg Quiver.Hom.op hχ₂))
 
-/-- A morphism `φ.op` is strongly cocartesian for `p.op` over `f.op` iff `φ` is strongly
-cartesian for `p` over `f`. -/
+/-- A morphism {lean}`φ.op` is strongly cocartesian for {lean}`p.op` over {lean}`f.op` iff {lean}`φ`
+is strongly cartesian for {lean}`p` over {lean}`f`. -/
 @[simp]
 lemma isStronglyCocartesian_op_iff {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) :
     p.op.IsStronglyCocartesian f.op φ.op ↔ p.IsStronglyCartesian f φ :=
   ⟨fun _ => IsStronglyCartesian.of_isStronglyCocartesian_op f φ, fun _ => inferInstance⟩
 
-/-- A strongly cocartesian morphism `φ` for `p.op` over `f` becomes strongly cartesian for `p`
-over `f.unop`. -/
+/-- A strongly cocartesian morphism {lean}`φ` for {lean}`p.op` over {lean}`f` becomes strongly
+cartesian for {lean}`p` over {lean}`f.unop`. -/
 instance IsStronglyCartesian.unop_of_isStronglyCocartesian {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S)
     (φ : a ⟶ b) [p.op.IsStronglyCocartesian f φ] : p.IsStronglyCartesian f.unop φ.unop := by
   have : p.op.IsStronglyCocartesian f.unop.op φ.unop.op := ‹p.op.IsStronglyCocartesian f φ›
   exact IsStronglyCartesian.of_isStronglyCocartesian_op f.unop φ.unop
 
-/-- A morphism `φ.unop` is strongly cartesian for `p` over `f.unop` iff `φ` is strongly
-cocartesian for `p.op` over `f`. -/
+/-- A morphism {lean}`φ.unop` is strongly cartesian for {lean}`p` over {lean}`f.unop` iff {lean}`φ`
+is strongly cocartesian for {lean}`p.op` over {lean}`f`. -/
 @[simp]
 lemma isStronglyCartesian_unop_iff {R S : 𝒮ᵒᵖ} {a b : 𝒳ᵒᵖ} (f : R ⟶ S) (φ : a ⟶ b) :
     p.IsStronglyCartesian f.unop φ.unop ↔ p.op.IsStronglyCocartesian f φ :=
   ⟨fun _ => IsStronglyCocartesian.op_of_isStronglyCartesian f.unop φ.unop, fun _ => inferInstance⟩
 
-/-- The strongly cartesian universal map for `p.op` is the opposite of the strongly cocartesian
-universal map for `p`. -/
+/-- The strongly cartesian universal map for {lean}`p.op` is the opposite of the strongly
+cocartesian universal map for {lean}`p`. -/
 lemma IsStronglyCartesian.map_op {R S S' : 𝒮} {a b b' : 𝒳} {f : R ⟶ S} {g : S ⟶ S'}
     {f' : R ⟶ S'} (hf' : f' = f ≫ g) (φ : a ⟶ b) [p.IsStronglyCocartesian f φ] (φ' : a ⟶ b')
     [p.IsHomLift f' φ'] :
@@ -315,8 +335,8 @@ lemma IsStronglyCartesian.map_op {R S S' : 𝒮} {a b b' : 𝒳} {f : R ⟶ S} {
   apply IsStronglyCartesian.map_uniq
   exact Quiver.Hom.unop_inj (IsStronglyCocartesian.fac p f φ hf' φ')
 
-/-- The strongly cocartesian universal map for `p.op` is the opposite of the strongly cartesian
-universal map for `p`. -/
+/-- The strongly cocartesian universal map for {lean}`p.op` is the opposite of the strongly
+cartesian universal map for {lean}`p`. -/
 lemma IsStronglyCocartesian.map_op {R' R S : 𝒮} {a' a b : 𝒳} {f : R ⟶ S} {g : R' ⟶ R}
     {f' : R' ⟶ S} (hf' : f' = g ≫ f) (φ : a ⟶ b) [p.IsStronglyCartesian f φ] (φ' : a' ⟶ b)
     [p.IsHomLift f' φ'] :
@@ -329,8 +349,8 @@ lemma IsStronglyCocartesian.map_op {R' R S : 𝒮} {a' a b : 𝒳} {f : R ⟶ S}
   apply IsStronglyCocartesian.map_uniq
   exact Quiver.Hom.unop_inj (IsStronglyCartesian.fac p f φ hf' φ')
 
-/-- The strongly cartesian domain isomorphism over a base isomorphism for `p.op` is the opposite
-of the strongly cocartesian codomain isomorphism for `p`. -/
+/-- The strongly cartesian domain isomorphism over a base isomorphism for {lean}`p.op` is the
+opposite of the strongly cocartesian codomain isomorphism for {lean}`p`. -/
 lemma IsStronglyCartesian.domainIsoOfBaseIso_op {R S S' : 𝒮} {a b b' : 𝒳} {f : R ⟶ S}
     {f' : R ⟶ S'} {g : S ≅ S'} (h : f' = f ≫ g.hom) (φ : a ⟶ b) (φ' : a ⟶ b')
     [p.IsStronglyCocartesian f φ] [p.IsStronglyCocartesian f' φ'] :
@@ -340,8 +360,8 @@ lemma IsStronglyCartesian.domainIsoOfBaseIso_op {R S S' : 𝒮} {a b b' : 𝒳} 
   ext
   simp [IsStronglyCocartesian.codomainIsoOfBaseIso, IsStronglyCartesian.map_op h φ φ']
 
-/-- The strongly cocartesian codomain isomorphism over a base isomorphism for `p.op` is the opposite
-of the strongly cartesian domain isomorphism for `p`. -/
+/-- The strongly cocartesian codomain isomorphism over a base isomorphism for {lean}`p.op` is the
+opposite of the strongly cartesian domain isomorphism for {lean}`p`. -/
 lemma IsStronglyCocartesian.codomainIsoOfBaseIso_op {R R' S : 𝒮} {a a' b : 𝒳} {f : R ⟶ S}
     {f' : R' ⟶ S} {g : R' ≅ R} (h : f' = g.hom ≫ f) (φ : a ⟶ b) (φ' : a' ⟶ b)
     [p.IsStronglyCartesian f φ] [p.IsStronglyCartesian f' φ'] :
@@ -357,8 +377,8 @@ end IsStronglyCartesianCocartesian
 
 section Opfibration
 
-/-- `p.op` is prefibered iff every morphism `f : p.obj a ⟶ S` in `𝒮` admits a cocartesian
-lift out of `a`. -/
+/-- {lean}`p.op` is prefibered iff every morphism $`f : p(a) \to S` in {lean}`𝒮` admits a
+cocartesian lift out of $`a`. -/
 lemma IsPreFibered.op_iff (p : 𝒳 ⥤ 𝒮) :
     p.op.IsPreFibered ↔
       ∀ {a : 𝒳} {S : 𝒮} (f : p.obj a ⟶ S), ∃ (b : 𝒳) (φ : a ⟶ b), p.IsCocartesian f φ := by
@@ -371,8 +391,8 @@ lemma IsPreFibered.op_iff (p : 𝒳 ⥤ 𝒮) :
     obtain ⟨b, φ, hφ⟩ := h f.unop
     exact ⟨op b, φ.op, IsCartesian.op_of_isCocartesian f.unop φ⟩
 
-/-- Given `[p.op.IsPreFibered]` and `f : R ⟶ S` with `p.obj a = R`, there exists a cocartesian
-lift of `f` with domain `a`. -/
+/-- Given {lean}`[p.op.IsPreFibered]` and $`f : R \longrightarrow S` with {lean}`p.obj a = R`, there
+exists a cocartesian lift of {lean}`f` with domain {lean}`a`. -/
 lemma IsPreFibered.exists_isCocartesian (p : 𝒳 ⥤ 𝒮) [p.op.IsPreFibered] {a : 𝒳} {R S : 𝒮}
     (ha : p.obj a = R) (f : R ⟶ S) : ∃ (b : 𝒳) (φ : a ⟶ b), p.IsCocartesian f φ := by
   subst ha
@@ -382,13 +402,13 @@ section Pushforward
 
 variable [p.op.IsPreFibered] {R S : 𝒮} {a : 𝒳} (ha : p.obj a = R) (f : R ⟶ S)
 
-/-- A chosen codomain for a cocartesian lift of `f : R ⟶ S` with domain `a` over `R`, obtained
-via `IsPreFibered.pullbackObj` on `p.op`. -/
+/-- A chosen codomain for a cocartesian lift of $`f : R \longrightarrow S` with domain {lean}`a`
+over {lean}`R`, obtained via {name}`IsPreFibered.pullbackObj` on {lean}`p.op`. -/
 noncomputable def IsPreFibered.pushforwardObj : 𝒳 :=
   (IsPreFibered.pullbackObj (p := p.op) (congrArg op ha) f.op).unop
 
-/-- A chosen cocartesian lift of `f : R ⟶ S` with domain `a` over `R`, obtained via
-`IsPreFibered.pullbackMap` on `p.op`. -/
+/-- A chosen cocartesian lift of $`f : R \longrightarrow S` with domain {lean}`a` over {lean}`R`,
+obtained via {name}`IsPreFibered.pullbackMap` on {lean}`p.op`. -/
 noncomputable def IsPreFibered.pushforwardMap : a ⟶ IsPreFibered.pushforwardObj ha f :=
   (IsPreFibered.pullbackMap (p := p.op) (congrArg op ha) f.op).unop
 
@@ -402,15 +422,16 @@ lemma IsPreFibered.pushforwardObj_proj : p.obj (IsPreFibered.pushforwardObj ha f
 
 end Pushforward
 
-/-- When `p.op` is fibered, every cocartesian morphism for `p` is strongly cocartesian. -/
+/-- When {lean}`p.op` is fibered, every cocartesian morphism for {lean}`p` is strongly cocartesian.
+-/
 instance IsFibered.isStronglyCocartesian_of_isCocartesian (p : 𝒳 ⥤ 𝒮) [p.op.IsFibered]
     {R S : 𝒮} (f : R ⟶ S) {a b : 𝒳} (φ : a ⟶ b) [p.IsCocartesian f φ] :
     p.IsStronglyCocartesian f φ := by
   have : p.op.IsStronglyCartesian f.op φ.op := inferInstance
   exact IsStronglyCocartesian.of_isStronglyCartesian_op f φ
 
-/-- `p.op` is fibered iff `p.op` is prefibered and cocartesian morphisms for `p` are closed under
-composition. -/
+/-- {lean}`p.op` is fibered iff {lean}`p.op` is prefibered and cocartesian morphisms for {lean}`p`
+are closed under composition. -/
 lemma IsFibered.op_iff (p : 𝒳 ⥤ 𝒮) :
     p.op.IsFibered ↔
       p.op.IsPreFibered ∧
@@ -428,14 +449,14 @@ lemma IsFibered.op_iff (p : 𝒳 ⥤ 𝒮) :
       hcomp g.unop f.unop ψ.unop φ.unop
     exact IsCartesian.op_of_isCocartesian (f ≫ g).unop (φ ≫ ψ).unop
 
-/-- Given `[p.op.IsFibered]` and `f : R ⟶ S` with `p.obj a = R`, there exists a strongly
-cocartesian lift of `f` with domain `a`. -/
+/-- Given {lean}`[p.op.IsFibered]` and $`f : R \longrightarrow S` with {lean}`p.obj a = R`, there
+exists a strongly cocartesian lift of {lean}`f` with domain {lean}`a`. -/
 lemma IsFibered.exists_isStronglyCocartesian (p : 𝒳 ⥤ 𝒮) [p.op.IsFibered] {a : 𝒳} {R S : 𝒮}
     (ha : p.obj a = R) (f : R ⟶ S) : ∃ (b : 𝒳) (φ : a ⟶ b), p.IsStronglyCocartesian f φ := by
   obtain ⟨b, φ, hφ⟩ := IsPreFibered.exists_isCocartesian p ha f
   exact ⟨b, φ, inferInstance⟩
 
-/-- `p.op` is fibered iff every morphism out of the image of an object admits a strongly
+/-- {lean}`p.op` is fibered iff every morphism out of the image of an object admits a strongly
 cocartesian lift. -/
 lemma IsFibered.op_iff_exists_isStronglyCocartesian (p : 𝒳 ⥤ 𝒮) :
     p.op.IsFibered ↔
@@ -450,8 +471,8 @@ lemma IsFibered.op_iff_exists_isStronglyCocartesian (p : 𝒳 ⥤ 𝒮) :
     obtain ⟨b, φ, hφ⟩ := h a.unop S.unop f.unop
     exact ⟨op b, φ.op, IsStronglyCartesian.op_of_isStronglyCocartesian f.unop φ⟩
 
-/-- If `p` admits strongly cocartesian lifts for all morphisms out of images of objects, then any
-cocartesian morphism for `p` is strongly cocartesian. -/
+/-- If {lean}`p` admits strongly cocartesian lifts for all morphisms out of images of objects, then
+any cocartesian morphism for {lean}`p` is strongly cocartesian. -/
 lemma IsFibered.isStronglyCocartesian_of_exists_isCocartesian (p : 𝒳 ⥤ 𝒮)
     (h : ∀ (a : 𝒳) (S : 𝒮) (f : p.obj a ⟶ S),
       ∃ (b : 𝒳) (φ : a ⟶ b), p.IsStronglyCocartesian f φ)
@@ -460,8 +481,9 @@ lemma IsFibered.isStronglyCocartesian_of_exists_isCocartesian (p : 𝒳 ⥤ 𝒮
   letI : p.op.IsFibered := (IsFibered.op_iff_exists_isStronglyCocartesian p).mpr h
   inferInstance
 
-/-- Given `a` over `R` and composable arrows `R —f→ S —g→ T`, the canonical isomorphism between
-the cocartesian pushforward along `f ≫ g` and the iterated cocartesian pushforward. -/
+/-- Given {lean}`a` over {lean}`R` and composable arrows $`R \xrightarrow{f} S \xrightarrow{g} T`,
+the canonical isomorphism between the cocartesian pushforward along $`f \gg g` and the iterated
+cocartesian pushforward. -/
 noncomputable def IsFibered.pushforwardPushforwardIso {p : 𝒳 ⥤ 𝒮} [p.op.IsFibered]
     {R S T : 𝒮} {a : 𝒳} (ha : p.obj a = R) (f : R ⟶ S) (g : S ⟶ T) :
     IsPreFibered.pushforwardObj ha (f ≫ g) ≅
@@ -497,8 +519,8 @@ section SquareDuality
 
 variable {𝒯 𝒴 : Type*} [Category* 𝒯] [Category* 𝒴] {q : 𝒴 ⥤ 𝒯} {F : 𝒳 ⥤ 𝒴} {f : 𝒮 ⥤ 𝒯}
 
-/-- When `F` and `f` are faithful and `F` is full, a commuting square reflects cocartesian
-morphisms. -/
+/-- When {lean}`F` and {lean}`f` are faithful and {lean}`F` is full, a commuting square reflects
+cocartesian morphisms. -/
 lemma IsCocartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful] (w : F ⋙ q = p ⋙ f)
     {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsHomLift u φ]
     [q.IsCocartesian (f.map u) (F.map φ)] : p.IsCocartesian u φ := by
@@ -509,8 +531,8 @@ lemma IsCocartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful] (w : F 
   have : p.op.IsCartesian u.op φ.op := IsCartesian.of_map_of_comp_eq wop u.op φ.op
   exact IsCocartesian.of_isCartesian_op u φ
 
-/-- When `F` and `f` are faithful and `F` is full, a commuting square reflects strongly cocartesian
-morphisms. -/
+/-- When {lean}`F` and {lean}`f` are faithful and {lean}`F` is full, a commuting square reflects
+strongly cocartesian morphisms. -/
 lemma IsStronglyCocartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful]
     (w : F ⋙ q = p ⋙ f) {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b) [p.IsHomLift u φ]
     [q.IsStronglyCocartesian (f.map u) (F.map φ)] : p.IsStronglyCocartesian u φ := by
@@ -521,8 +543,8 @@ lemma IsStronglyCocartesian.of_map_of_comp_eq [F.Full] [F.Faithful] [f.Faithful]
   have : p.op.IsStronglyCartesian u.op φ.op := IsStronglyCartesian.of_map_of_comp_eq wop u.op φ.op
   exact IsStronglyCocartesian.of_isStronglyCartesian_op u φ
 
-/-- When `F` is full, faithful, and essentially surjective and `f` is full and faithful, a
-commuting square preserves strongly cocartesian morphisms. -/
+/-- When {lean}`F` is full, faithful, and essentially surjective and {lean}`f` is full and faithful,
+a commuting square preserves strongly cocartesian morphisms. -/
 lemma IsStronglyCocartesian.map_of_comp_eq [F.Full] [F.Faithful] [F.EssSurj] [f.Full]
     [f.Faithful] (w : F ⋙ q = p ⋙ f) {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b)
     [p.IsStronglyCocartesian u φ] : q.IsStronglyCocartesian (f.map u) (F.map φ) := by
@@ -533,8 +555,8 @@ lemma IsStronglyCocartesian.map_of_comp_eq [F.Full] [F.Faithful] [F.EssSurj] [f.
   simp only [Functor.op_map, Quiver.Hom.unop_op] at hq
   exact IsStronglyCocartesian.of_isStronglyCartesian_op (f.map u) (F.map φ)
 
-/-- When `F` is full, faithful, and essentially surjective and `f` is full and faithful, a
-commuting square preserves and reflects strongly cocartesian morphisms. -/
+/-- When {lean}`F` is full, faithful, and essentially surjective and {lean}`f` is full and faithful,
+a commuting square preserves and reflects strongly cocartesian morphisms. -/
 lemma IsStronglyCocartesian.map_of_comp_eq_iff [F.Full] [F.Faithful] [F.EssSurj] [f.Full]
     [f.Faithful] (w : F ⋙ q = p ⋙ f) {R S : 𝒮} {a b : 𝒳} (u : R ⟶ S) (φ : a ⟶ b)
     [p.IsHomLift u φ] : q.IsStronglyCocartesian (f.map u) (F.map φ) ↔ p.IsStronglyCocartesian u φ :=

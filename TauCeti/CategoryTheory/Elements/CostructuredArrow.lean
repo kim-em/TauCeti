@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 
 import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+
 /-! # Hom families and comma categories for Kan extensions -/
 
 public section
@@ -49,7 +51,8 @@ theorem oppositeElementsEquiv_comp_π_map
     Category.comp_id, Category.id_comp] at h
   exact h.symm
 
-/-- Elements of the family of maps from `X` to the values of `F` are structured arrows. -/
+/-- Elements of the family of maps from {lean}`X` to the values of {lean}`F` are structured arrows.
+-/
 def coyonedaStructuredArrowEquiv (F : C ⥤ D) (X : D) :
     (F ⋙ coyoneda.obj (op X)).Elements ≌ StructuredArrow X F where
   functor :=

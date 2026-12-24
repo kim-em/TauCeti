@@ -8,22 +8,25 @@ module
 public import Mathlib.CategoryTheory.EffectiveEpi.Extensive
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite effective epimorphic families in regular extensive categories
 
-In a finitary pre-extensive category in which every epimorphism is regular, such as a
-Grothendieck topos, a finite family of morphisms `π a : X a ⟶ B` is an effective epimorphic family
-if and only if the induced map `∐ X ⟶ B` out of the coproduct is an epimorphism
-(`CategoryTheory.effectiveEpiFamily_iff_epi_sigmaDesc`).
+In a finitary pre-extensive category in which every epimorphism is regular, such as a Grothendieck
+topos, a finite family of morphisms $`\pi a : X a \longrightarrow B` is an effective epimorphic
+family if and only if the induced map $`\coprod X \longrightarrow B` out of the coproduct is an
+epimorphism ({forward}`CategoryTheory.effectiveEpiFamily_iff_epi_sigmaDesc`).
 
-Mathlib proves that effective epimorphic families with finite index types in `Type` are the
+Mathlib proves that effective epimorphic families with finite index types in {lean}`Type` are the
 families whose induced map out of the coproduct is an effective epimorphism
-(`CategoryTheory.effectiveEpi_desc_iff_effectiveEpiFamily`). In any finitary pre-extensive
+({name}`CategoryTheory.effectiveEpi_desc_iff_effectiveEpiFamily`). In any finitary pre-extensive
 category this holds for finite index types in any universe
-(`CategoryTheory.effectiveEpi_sigmaDesc_iff_effectiveEpiFamily`), by reindexing along `Fin n`. For
-instance, the covers of a condensed set are indexed by types in the universe of its sections, so
-finite subcovers are indexed by subtypes of such types.
+({forward}`CategoryTheory.effectiveEpi_sigmaDesc_iff_effectiveEpiFamily`), by reindexing along
+{forward_lean}`Fin n`. For instance, the covers of a condensed set are indexed by types in the
+universe of its sections, so finite subcovers are indexed by subtypes of such types.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Ho
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.BotOrdinal
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.OrdinalSum
 
+set_option doc.verso true
+
 /-!
 # Left whiskering of bottom-preserving ordinal maps
 
@@ -19,12 +21,12 @@ empty positive paths and arbitrary mixed cells.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-Reuse Robin Carlier's ordinal-sum tensor product in Mathlib. Appending `g`
+Reuse Robin Carlier's ordinal-sum tensor product in Mathlib. Appending $`g`
 forgets bottom preservation, reducing the comparison to positive left whiskering.
 -/
 

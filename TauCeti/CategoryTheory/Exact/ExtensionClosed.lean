@@ -13,16 +13,21 @@ public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact structure induced on an extension-closed full subcategory
 
-Let `E` be a Quillen exact structure on an additive category `C` and let `P : ObjectProperty C`
-be closed under extensions: whenever `X ⟶ Y ⟶ Z` is an `E`-conflation with `P X` and `P Z`,
-also `P Y`. If moreover `P` holds for a zero object and is closed under binary products — the
-explicit form of "the full subcategory is additive" — then `P.FullSubcategory` carries an exact
-structure whose conflations are the conflations of `E` all of whose terms lie in `P`, and the
-inclusion functor both preserves and reflects conflations.
+Let $`E` be a Quillen exact structure on an additive category $`C` and let $`P` a
+{name}`CategoryTheory.ObjectProperty` of $`C` be closed under extensions: whenever
+$`X \longrightarrow Y \longrightarrow Z` is an $`E`-conflation with $`P(X)` and $`P(Z)`, also
+$`P(Y)`. If moreover $`P` holds for a zero object and is closed under binary products — the explicit
+form of "the full subcategory is additive" — then
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P` carries an exact structure whose
+conflations are the conflations of $`E` all of whose terms lie in $`P`, and the inclusion functor
+both preserves and reflects conflations.
 
 This is the third of the three fundamental constructions of exact structures, after the split
 structure on an additive category and the canonical structure on an abelian category. It is what
@@ -31,36 +36,38 @@ finite projective resolution, be treated as an exact category in its own right.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsExtensionClosed`: closure of an object property under extensions in
-  a given exact structure.
-* `TauCeti.ExactStructure.fullSubcategory`: the induced exact structure.
+* {forward}`TauCeti.ExactStructure.IsExtensionClosed`: closure of an object property under
+  extensions in a given exact structure.
+* {forward}`TauCeti.ExactStructure.fullSubcategory`: the induced exact structure.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsExtensionClosed.prop_biprod`: extension closure implies closure under
-  binary biproducts, so additivity of the subcategory only has to be assumed for the zero object.
-* `TauCeti.ExactStructure.IsExtensionClosed.isClosedUnderIsomorphisms`: an extension-closed
+* {forward}`TauCeti.ExactStructure.IsExtensionClosed.prop_biprod`: extension closure implies closure
+  under binary biproducts, so additivity of the subcategory only has to be assumed for the zero
+  object.
+* {forward}`TauCeti.ExactStructure.IsExtensionClosed.isClosedUnderIsomorphisms`: an extension-closed
   property holding for a zero object is closed under isomorphisms.
-* `TauCeti.ExactStructure.isExtensionClosed_split_iff` and
-  `TauCeti.ExactStructure.isExtensionClosed_abelian_iff`: for the split exact structure extension
-  closure is closure under binary biproducts, and for the canonical exact structure of an abelian
-  category it agrees with Mathlib's
-  `CategoryTheory.ObjectProperty.IsClosedUnderExtensions`.
-* `TauCeti.ExactStructure.isConflationExact_ι`,
-  `TauCeti.ExactStructure.isConflationExact_ιOfLE`,
-  `TauCeti.ExactStructure.isConflationExact_lift`, and
-  `TauCeti.ExactStructure.reflectsConflations_ι`: the inclusion of the subcategory is
+* {forward}`TauCeti.ExactStructure.isExtensionClosed_split_iff` and
+  {forward}`TauCeti.ExactStructure.isExtensionClosed_abelian_iff`: for the split exact structure
+  extension closure is closure under binary biproducts, and for the canonical exact structure of an
+  abelian category it agrees with Mathlib's
+  {name}`CategoryTheory.ObjectProperty.IsClosedUnderExtensions`.
+* {forward}`TauCeti.ExactStructure.isConflationExact_ι`,
+  {forward}`TauCeti.ExactStructure.isConflationExact_ιOfLE`,
+  {forward}`TauCeti.ExactStructure.isConflationExact_lift`, and
+  {forward}`TauCeti.ExactStructure.reflectsConflations_ι`: the inclusion of the subcategory is
   conflation-exact and reflects conflations, and a conflation-exact functor restricting to two
   extension-closed properties remains conflation-exact on their full subcategories.
-* `TauCeti.ExactStructure.isConflationExact_congrFullSubcategory_functor` and
-  `TauCeti.ExactStructure.isConflationExact_congrFullSubcategory_inverse`: an exact equivalence
-  restricts to an exact equivalence between corresponding extension-closed full subcategories.
+* {forward}`TauCeti.ExactStructure.isConflationExact_congrFullSubcategory_functor` and
+  {forward}`TauCeti.ExactStructure.isConflationExact_congrFullSubcategory_inverse`: an exact
+  equivalence restricts to an exact equivalence between corresponding extension-closed full
+  subcategories.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>. Lemma 10.20 is the statement proved here; the proof of E1
-  uses the Noether conflation of `TauCeti/CategoryTheory/Exact/BaseChange.lean`.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`. Lemma 10.20 is the statement proved here; the proof of E1
+  uses the Noether conflation of {module}`TauCeti.CategoryTheory.Exact.BaseChange`.
 -/
 
 public section
@@ -83,14 +90,14 @@ instance (P : ObjectProperty C) [P.IsClosedUnderBinaryProducts] :
 
 namespace ExactStructure
 
-/-- An object property is **extension closed** for an exact structure `E` when the middle term of
-every `E`-conflation whose outer terms satisfy the property satisfies the property.
+/-- An object property is *extension closed* for an exact structure {lean}`E` when the middle term
+of every {lean}`E`-conflation whose outer terms satisfy the property satisfies the property.
 
 For the canonical exact structure of an abelian category this is Mathlib's
-`CategoryTheory.ObjectProperty.IsClosedUnderExtensions`; see
-`TauCeti.ExactStructure.isExtensionClosed_abelian_iff`. -/
+{name}`CategoryTheory.ObjectProperty.IsClosedUnderExtensions`; see
+{forward}`TauCeti.ExactStructure.isExtensionClosed_abelian_iff`. -/
 structure IsExtensionClosed (E : ExactStructure C) (P : ObjectProperty C) : Prop where
-  /-- The middle term of a conflation with outer terms in `P` lies in `P`. -/
+  /-- The middle term of a conflation with outer terms in {lean}`P` lies in {lean}`P`. -/
   prop_X₂ {S : ShortComplex C} (hS : E.Conflation S) (h₁ : P S.X₁) (h₃ : P S.X₃) : P S.X₂
 
 namespace IsExtensionClosed
@@ -113,14 +120,14 @@ theorem prop_biprod (hP : E.IsExtensionClosed P) {X Y : C} (hX : P X) (hY : P Y)
   hP.prop_X₂ (E.conflation_biprodShortComplex X Y) hX hY
 
 /-- A replete extension-closed property is closed under binary products. Together with
-`CategoryTheory.ObjectProperty.ContainsZero` this is exactly the additivity of the full
+{name}`CategoryTheory.ObjectProperty.ContainsZero` this is exactly the additivity of the full
 subcategory, so no separate closure hypothesis on biproducts is needed. -/
 theorem isClosedUnderBinaryProducts (hP : E.IsExtensionClosed P) [P.IsClosedUnderIsomorphisms] :
     P.IsClosedUnderBinaryProducts :=
   P.isClosedUnderBinaryProducts_of_prop_biprod fun _ _ hX hY => hP.prop_biprod hX hY
 
 /-- An extension-closed property holding for some zero object is closed under isomorphisms: an
-isomorphism `X ≅ Y` followed by the zero map to a zero object is a split conflation. -/
+isomorphism $`X \cong Y` followed by the zero map to a zero object is a split conflation. -/
 theorem isClosedUnderIsomorphisms (hP : E.IsExtensionClosed P) [P.ContainsZero] :
     P.IsClosedUnderIsomorphisms where
   of_iso {X Y} e hX := by
@@ -139,8 +146,10 @@ theorem isClosedUnderFiniteCoproducts (hP : E.IsExtensionClosed P) [P.ContainsZe
   have := hasFiniteCoproducts_of_has_binary_and_initial (C := C)
   exact .mk'
 
-/-- Given conflations `K ↪ A ↠ M` and `K ↪ X ↠ Z` with `A` and `Z` in an extension-closed
-class `P`, there is a conflation `X ↪ Y ↠ M` with `Y` in `P`. -/
+/-- Given conflations $`K \hookrightarrow A \twoheadrightarrow M` and
+$`K \hookrightarrow X \twoheadrightarrow Z` with {lean}`A` and {lean}`Z` in an extension-closed
+class {lean}`P`, there is a conflation $`X \hookrightarrow Y \twoheadrightarrow M` with $`Y` in
+{lean}`P`. -/
 theorem exists_conflation_of_common_source (hP : E.IsExtensionClosed P)
     {K A M X Z : C} {i : K ⟶ A} {p : A ⟶ M} {w : i ≫ p = 0}
     {j : K ⟶ X} {q : X ⟶ Z} {v : j ≫ q = 0}
@@ -167,7 +176,7 @@ theorem isExtensionClosed_split_iff (P : ObjectProperty C) [P.IsClosedUnderIsomo
   exact P.prop_of_iso s.isoBinaryBiproduct.symm (h _ _ h₁ h₃)
 
 /-- For the canonical exact structure of an abelian category, extension closure agrees with
-Mathlib's `CategoryTheory.ObjectProperty.IsClosedUnderExtensions`. -/
+Mathlib's {name}`CategoryTheory.ObjectProperty.IsClosedUnderExtensions`. -/
 theorem isExtensionClosed_abelian_iff {A : Type u} [Category.{v} A] [Abelian A]
     (P : ObjectProperty A) :
     (ExactStructure.abelian A).IsExtensionClosed P ↔ P.IsClosedUnderExtensions := by
@@ -226,7 +235,7 @@ end ZeroObject
 
 /-- E1 for the induced class: a composite of inflations is an inflation. This is where extension
 closure is needed — the cokernel of the composite is an extension of the two cokernels, by the
-Noether conflation `TauCeti.ExactStructure.exists_conflation_comp`. -/
+Noether conflation {name}`TauCeti.ExactStructure.exists_conflation_comp`. -/
 private theorem isInflation_comp_fullSubcategory (hP : E.IsExtensionClosed P)
     {X Y W : P.FullSubcategory} (i : X ⟶ Y) (j : Y ⟶ W)
     (hi : (E.conflationClassFullSubcategory P).IsInflation i)
@@ -258,8 +267,8 @@ private theorem isDeflation_comp_fullSubcategory (hP : E.IsExtensionClosed P)
 the subcategory, and the cobase-changed morphism is again an inflation.
 
 The pushout is computed in the ambient category; extension closure is what places it back in the
-subcategory, since by `TauCeti.ExactStructure.conflation_cobaseChange` it is an extension of the
-cokernel of the inflation by the target of the arbitrary morphism. -/
+subcategory, since by {name}`TauCeti.ExactStructure.conflation_cobaseChange` it is an extension of
+the cokernel of the inflation by the target of the arbitrary morphism. -/
 private theorem exists_isPushout_fullSubcategory (hP : E.IsExtensionClosed P)
     {X Y T : P.FullSubcategory}
     {i : X ⟶ Y} (hi : (E.conflationClassFullSubcategory P).IsInflation i) (f : X ⟶ T) :
@@ -304,13 +313,13 @@ private theorem exists_isPullback_fullSubcategory (hP : E.IsExtensionClosed P)
   exact ObjectProperty.hom_ext _ (baseChangeι_snd ((ShortComplex.mk i p hip).map P.ι) sqC)
 
 variable (P) in
-/-- **The exact structure induced on an extension-closed full subcategory.** Its conflations are
-the conflations of `E` all of whose terms lie in `P`.
+/-- *The exact structure induced on an extension-closed full subcategory.* Its conflations are
+the conflations of {lean}`E` all of whose terms lie in {lean}`P`.
 
 The subcategory is required to be additive in the explicit form of containing a zero object and
 being closed under binary products; by
-`TauCeti.ExactStructure.IsExtensionClosed.isClosedUnderBinaryProducts` the second condition is
-automatic for a replete extension-closed `P`. -/
+{name}`TauCeti.ExactStructure.IsExtensionClosed.isClosedUnderBinaryProducts` the second condition is
+automatic for a replete extension-closed {lean}`P`. -/
 noncomputable def fullSubcategory [P.ContainsZero] [P.IsClosedUnderBinaryProducts]
     (hP : E.IsExtensionClosed P) : ExactStructure P.FullSubcategory where
   toConflationClass := E.conflationClassFullSubcategory P
@@ -408,8 +417,9 @@ theorem isConflationExact_congrFullSubcategory_inverse
       exact Q.prop_of_iso (e.counitIso.app Y).symm hY)).of_iso
   exact eqToIso (e.congrFullSubcategory_inverse h).symm
 
-/-- The inclusion of an extension-closed full subcategory reflects conflations: a short complex
-of the subcategory whose image is a conflation of `E` is a conflation of the induced structure. -/
+/-- The inclusion of an extension-closed full subcategory reflects conflations: a short complex of
+the subcategory whose image is a conflation of {lean}`E` is a conflation of the induced structure.
+-/
 theorem reflectsConflations_ι : (E.fullSubcategory P hP).ReflectsConflations E P.ι where
   reflects_conflation hS := hS
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Functor
 
+set_option doc.verso true
+
 /-!
 # Functorial expansion of strict double categories
 
@@ -18,10 +20,10 @@ identity and composite double functors as equalities of generator-preserving fun
 Double isomorphisms therefore expand to double isomorphisms, with the original inverse laws
 holding on arbitrary path cells.
 
-The expansion follows A. D. Fairbanks and M. Shulman, *Doubly weak double categories*,
-Applied Categorical Structures **34** (2026), article 26; arXiv:2506.23651, Definition 3.12.
-Path evaluation and its naturality are Mathlib's `composePath` and
-`CategoryTheory.Quiv.pathComposition_naturality`.
+The expansion follows A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+Categorical Structures *34* (2026), article 26; arXiv:2506.23651, Definition 3.12. Path evaluation
+and its naturality are Mathlib's {name (full := CategoryTheory.composePath)}`composePath` and
+{name}`CategoryTheory.Quiv.pathComposition_naturality`.
 -/
 
 public section

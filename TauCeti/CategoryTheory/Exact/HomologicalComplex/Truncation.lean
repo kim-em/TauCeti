@@ -7,34 +7,38 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Acyclic
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded truncations of maps with acyclic mapping cone
 
-Let `E` be an exact structure and `r : Y ⟶ I` a map of complexes whose mapping cone `C` is
-acyclic, with `Y` vanishing in degrees `> n`. Above `n` the cone is `I` itself, so `I` is acyclic
-there, and it can be cut off at the cycles `Zⁿ⁺¹(C) ↣ Iⁿ⁺¹`:
+Let $`E` be an exact structure and $`r : Y \longrightarrow I` a map of complexes whose mapping cone
+$`C` is acyclic, with $`Y` vanishing in degrees $`> n`. Above $`n` the cone is $`I` itself, so $`I`
+is acyclic there, and it can be cut off at the cycles $`Z^{n+1}(C) \rightarrowtail I^{n+1}`:
 
-```text
+```
 T = (⋯ → Iⁿ⁻¹ → Iⁿ ↠ Zⁿ⁺¹(C) → 0),      j : T ⟶ I,
 ```
 
-with `j` the identity in degrees `≤ n` and the inflation in degree `n + 1`. The map `r` factors as
-`Y ⟶ T ⟶ I`, and the mapping cone of `Y ⟶ T` is acyclic: it is the truncation of `C` at its
-cycles `Zⁿ⁺¹(C)`, `TauCeti.ExactStructure.AcyclicData.acyclic_of_truncation`. When `Y` is bounded
-and `I` is bounded below, `T` is bounded, so this replaces a bounded below resolution of a bounded
-complex by a bounded one, compatibly with the original.
+with $`j` the identity in degrees $`\le n` and the inflation in degree $`n + 1`. The map $`r`
+factors as $`Y \longrightarrow T \longrightarrow I`, and the mapping cone of $`Y \longrightarrow T`
+is acyclic: it is the truncation of $`C` at its cycles $`Z^{n+1}(C)`,
+{name}`TauCeti.ExactStructure.AcyclicData.acyclic_of_truncation`. When $`Y` is bounded and $`I` is
+bounded below, $`T` is bounded, so this replaces a bounded below resolution of a bounded complex by
+a bounded one, compatibly with the original.
 
-The truncation is constructed for `n = -1` and moved to any `n` by shifting.
+The truncation is constructed for $`n = -1` and moved to any $`n` by shifting.
 
 ## Main results
 
-* `TauCeti.ExactStructure.exists_truncation_of_acyclic_mappingCone`: the truncation, with its
-  properties.
+* {forward}`TauCeti.ExactStructure.exists_truncation_of_acyclic_mappingCone`: the truncation, with
+  its properties.
 
 ## References
 
-* Bernhard Keller, *Derived categories and their uses*, Handbook of Algebra 1 (1996),
+* Bernhard Keller, _Derived categories and their uses_, Handbook of Algebra 1 (1996),
   Lemma 11.7, for the comparison of bounded and bounded below derived categories of an exact
   category, which these truncations serve.
 -/
@@ -55,14 +59,15 @@ namespace TruncationAtZero
 variable {Y I : CochainComplex C ℤ} {r : Y ⟶ I}
   (hC : E.AcyclicData (CochainComplex.mappingCone r))
 
-/-- The terms of the truncation: those of `I` in negative degrees, the cycles `Z⁰` of the cone in
-degree `0`, and zero above. -/
+/-- The terms of the truncation: those of {lean}`I` in negative degrees, the cycles $`Z^0` of the
+cone in degree $`0`, and zero above. -/
 private noncomputable def X : ℤ → C
   | Int.negSucc k => I.X (Int.negSucc k)
   | Int.ofNat 0 => hC.Z 0
   | Int.ofNat (_ + 1) => 0
 
-/-- The differentials of the truncation: those of `I` below `-1`, and `I⁻¹ ⟶ C⁻¹ ↠ Z⁰`. -/
+/-- The differentials of the truncation: those of {lean}`I` below $`-1`, and
+$`I^{-1} \longrightarrow C^{-1} \twoheadrightarrow Z^0`. -/
 private noncomputable def d : ∀ m, X hC m ⟶ X hC (m + 1)
   | Int.negSucc 0 => (inr r).f (Int.negSucc 0) ≫ hC.p (Int.negSucc 0)
   | Int.negSucc (k + 1) => I.d (Int.negSucc (k + 1)) (Int.negSucc k)
@@ -83,7 +88,7 @@ private theorem d_comp_d (m : ℤ) : d hC m ≫ d hC (m + 1) = 0 :=
   | Int.negSucc (k + 2) => I.d_comp_d _ _ _
   | Int.ofNat _ => zero_comp
 
-/-- The truncation `(⋯ → I⁻² → I⁻¹ ↠ Z⁰ → 0)`. -/
+/-- The truncation $`(\cdots \to I^{-2} \to I^{-1} \twoheadrightarrow Z^0 \to 0)`. -/
 private noncomputable def complex : CochainComplex C ℤ :=
   CochainComplex.of (X hC) (d hC) (d_comp_d hC)
 
@@ -91,14 +96,14 @@ private noncomputable def complex : CochainComplex C ℤ :=
 variable [Y.IsStrictlyLE (-1)]
 
 omit [HasZeroObject C] in
-/-- The second projection of the cone in degree `0` is split by the inclusion, since `Y¹ = 0`. -/
+/-- The second projection of the cone in degree $`0` is split by the inclusion, since $`Y^1 = 0`. -/
 private theorem snd_inr (φ : Y ⟶ I) :
     (snd φ).v 0 0 (add_zero 0) ≫ (inr φ).f 0 = 𝟙 _ := by
   rw [← id_X φ 0 1 rfl,
     (Y.isZero_of_isStrictlyLE (-1) 1 (by lia)).eq_of_tgt ((fst φ).val.v 0 1 rfl) 0, zero_comp,
     zero_add]
 
-/-- The components of the inclusion `T ⟶ I`. -/
+/-- The components of the inclusion $`T \longrightarrow I`. -/
 private noncomputable def jf : ∀ m, X hC m ⟶ I.X m
   | Int.negSucc _ => 𝟙 _
   | Int.ofNat 0 => hC.i 0 ≫ (snd r).v 0 0 (add_zero 0)
@@ -111,7 +116,7 @@ private theorem mono_jf_zero : Mono (jf hC 0) := by
   exact mono_comp (hC.i 0) ((snd r).v 0 0 (add_zero 0))
 
 omit [Y.IsStrictlyLE (-1)] in
-/-- The differential of the truncation followed by the inclusion in degree `0`. -/
+/-- The differential of the truncation followed by the inclusion in degree $`0`. -/
 private theorem d_jf_neg_one :
     (inr r).f (Int.negSucc 0) ≫ hC.p (Int.negSucc 0) ≫ jf hC 0 = I.d (Int.negSucc 0) 0 := by
   have h : hC.p (Int.negSucc 0) ≫ hC.i 0 =
@@ -143,7 +148,8 @@ private theorem jf_comm (m : ℤ) :
     rw [zero_comp, Category.assoc, ← h, reassoc_of% hz, zero_comp]
   | Int.ofNat (k + 1) => (isZero_zero C).eq_of_src _ _
 
-/-- The inclusion `T ⟶ I`: the identity in negative degrees and `Z⁰ ↣ C⁰ = I⁰` in degree `0`. -/
+/-- The inclusion $`T \longrightarrow I`: the identity in negative degrees and
+$`Z^0 \rightarrowtail C^0 = I^0` in degree $`0`. -/
 private noncomputable def j : complex hC ⟶ I where
   f := jf hC
   comm' := by
@@ -152,7 +158,7 @@ private noncomputable def j : complex hC ⟶ I where
     rw [CochainComplex.of_d]
     exact (jf_comm hC m).symm
 
-/-- The components of the factorization `Y ⟶ T`. -/
+/-- The components of the factorization $`Y \longrightarrow T`. -/
 private noncomputable def rf : ∀ m, Y.X m ⟶ X hC m
   | Int.negSucc _ => r.f _
   | Int.ofNat _ => 0
@@ -177,7 +183,7 @@ private theorem rf_comm (m : ℤ) : Y.d m (m + 1) ≫ rf hC (m + 1) = rf hC m �
   | Int.negSucc (k + 1) => (r.comm (Int.negSucc (k + 1)) (Int.negSucc k)).symm
   | Int.ofNat _ => (Y.isZero_of_isStrictlyLE (-1) _ (by lia)).eq_of_src _ _
 
-/-- The factorization `Y ⟶ T` of `r`. -/
+/-- The factorization $`Y \longrightarrow T` of {lean}`r`. -/
 private noncomputable def r' : Y ⟶ complex hC where
   f := rf hC
   comm' := by
@@ -195,7 +201,9 @@ private theorem r'_j : r' hC ≫ j hC = r := by
 private theorem r'_j_comm : r' hC ≫ j hC = 𝟙 Y ≫ r := by
   rw [r'_j, Category.id_comp]
 
-/-- The map of mapping cones `Cone(Y ⟶ T) ⟶ Cone(Y ⟶ I)` induced by the inclusion. -/
+/-- The map of mapping cones
+$`\operatorname{Cone}(Y \longrightarrow T) \longrightarrow \operatorname{Cone}(Y \longrightarrow I)`
+induced by the inclusion. -/
 private noncomputable abbrev coneMap :
     CochainComplex.mappingCone (r' hC) ⟶ CochainComplex.mappingCone r :=
   map (r' hC) r (𝟙 Y) (j hC) (r'_j_comm hC)
@@ -216,7 +224,8 @@ private theorem isIso_coneMap_f (m : ℤ) (hm : m < 0) : IsIso ((coneMap hC).f m
   have : IsIso ((j hC).f (Int.negSucc k)) := inferInstanceAs (IsIso (𝟙 _))
   exact isIso_map_f _ _ _ _ _ _ _ rfl
 
-/-- The degree-`0` term of `Cone(Y ⟶ T)` is `T⁰ = Z⁰`, since `Y¹ = 0`. -/
+/-- The degree-$`0` term of $`\operatorname{Cone}(Y \longrightarrow T)` is $`T^0 = Z^0`, since
+$`Y^1 = 0`. -/
 private noncomputable def coneIso : (CochainComplex.mappingCone (r' hC)).X 0 ≅ hC.Z 0 where
   hom := (snd (r' hC)).v 0 0 (add_zero 0)
   inv := (inr (r' hC)).f 0
@@ -236,7 +245,7 @@ private theorem acyclic_mappingCone_r' : E.acyclic (CochainComplex.mappingCone (
 end TruncationAtZero
 
 open TruncationAtZero in
-/-- The truncation for `n = -1`. -/
+/-- The truncation for $`n = -1`. -/
 private theorem exists_truncation_zero {Y I : CochainComplex C ℤ} (r : Y ⟶ I)
     (hr : E.acyclic (CochainComplex.mappingCone r)) [Y.IsStrictlyLE (-1)] :
     ∃ (T : CochainComplex C ℤ) (j : T ⟶ I) (r' : Y ⟶ T), r' ≫ j = r ∧
@@ -259,14 +268,16 @@ private theorem exists_truncation_zero {Y I : CochainComplex C ℤ} (r : Y ⟶ I
     exact ha _ (by lia)
 
 
-/-- **Bounded truncations of maps with acyclic mapping cone.** Let `r : Y ⟶ I` have acyclic
-mapping cone, with `Y` vanishing in degrees `> n`. Then `r` factors as `r' ≫ j` with these
-properties:
-* `j : T ⟶ I` is an isomorphism in degrees `≤ n` and a monomorphism in degree `n + 1`;
-* `T` vanishes in degrees `> n + 1`, and is bounded below whenever `I` is;
-* the mapping cone of `r' : Y ⟶ T` is acyclic.
+/-- *Bounded truncations of maps with acyclic mapping cone.* Let $`r : Y \longrightarrow I` have
+acyclic mapping cone, with {lean}`Y` vanishing in degrees $`> n`. Then {lean}`r` factors as
+$`r' \gg j` with these properties:
+* $`j : T \longrightarrow I` is an isomorphism in degrees $`\le n` and a monomorphism in degree
+  $`n + 1`;
+* $`T` vanishes in degrees $`> n + 1`, and is bounded below whenever {lean}`I` is;
+* the mapping cone of $`r' : Y \longrightarrow T` is acyclic.
 
-Here `T` is `I` cut off at the cycles `Zⁿ⁺¹ ↣ Iⁿ⁺¹` of the mapping cone of `r`. -/
+Here $`T` is {lean}`I` cut off at the cycles $`Z^{n+1} \rightarrowtail I^{n+1}` of the mapping cone
+of {lean}`r`. -/
 theorem exists_truncation_of_acyclic_mappingCone {Y I : CochainComplex C ℤ} (r : Y ⟶ I)
     (hr : E.acyclic (CochainComplex.mappingCone r)) (n : ℤ) [Y.IsStrictlyLE n] :
     ∃ (T : CochainComplex C ℤ) (j : T ⟶ I) (r' : Y ⟶ T), r' ≫ j = r ∧

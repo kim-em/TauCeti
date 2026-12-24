@@ -7,20 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Terminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double functors to the terminal pseudo double category
 
 Every pseudo double category admits a unique pseudo double functor to the terminal pseudo double
-category `Discrete PUnit`, and this functor is strict (`StrictPseudoDoubleFunctor.toTerminal`).
-We also record the uniqueness instances for both pseudo and strict double functors into the
-terminal double category, together with the strict composition and identity laws, allowing
-independent universes for the source and target.
+category {lean}`CategoryTheory.Discrete PUnit`, and this functor is strict
+({forward (full := TauCeti.StrictPseudoDoubleFunctor.toTerminal)}`StrictPseudoDoubleFunctor.toTerminal`).
+We also record the uniqueness instances for both pseudo and strict double functors into the terminal
+double category, together with the strict composition and identity laws, allowing independent
+universes for the source and target.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §2 and Proposition 6.17.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §2 and Proposition 6.17.
 -/
 
 public section

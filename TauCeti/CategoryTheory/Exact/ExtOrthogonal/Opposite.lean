@@ -8,14 +8,19 @@ module
 public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 import TauCeti.Algebra.Homology.Ext.Opposite
 
+set_option doc.verso true
+
 /-!
 # Ext orthogonals in the opposite category
 
 Passing to the opposite category interchanges the two arguments of Ext. The simplification
 lemmas below turn left orthogonality in the opposite category into right orthogonality in
 the original category, and right into left. They apply in a fixed degree and in all positive
-degrees. The simp lemmas preserve the Ext universe. To change universes, use the
-`_op_iff` lemmas explicitly.
+degrees. The simp lemmas preserve the Ext universe. To change universes, use
+{forward}`CategoryTheory.ObjectProperty.extLeftOrthogonal_op_iff`,
+{forward}`CategoryTheory.ObjectProperty.extRightOrthogonal_op_iff`,
+{forward}`CategoryTheory.ObjectProperty.positiveExtLeftOrthogonal_op_iff` and
+{forward}`CategoryTheory.ObjectProperty.positiveExtRightOrthogonal_op_iff` explicitly.
 -/
 
 public section

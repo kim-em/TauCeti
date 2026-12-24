@@ -7,17 +7,21 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Directed
 public import TauCeti.Order.CofiniteDirected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofinite directed presentations of filtered categories
 
-Mathlib's `CategoryTheory.IsFiltered.exists_directed` presents a small filtered category by a
+Mathlib's {name}`CategoryTheory.IsFiltered.exists_directed` presents a small filtered category by a
 final functor from a directed partial order. Precomposing with the cofinite refinement
-`TauCeti.FinsetWithGreatest` of that order, which is final by `Monotone.final_functor_iff`,
-every small filtered category receives a final functor from a cofinite directed partial order
-in the same universe. Dually, every small cofiltered category receives an initial functor from the
-opposite of a cofinite directed partial order. Cofiniteness is expressed by Mathlib's
-`LocallyFiniteOrderBot`: every element has only finitely many elements below it.
+{name}`TauCeti.FinsetWithGreatest` of that order, which is final by
+{name}`Monotone.final_functor_iff`, every small filtered category receives a final functor from a
+cofinite directed partial order in the same universe. Dually, every small cofiltered category
+receives an initial functor from the opposite of a cofinite directed partial order. Cofiniteness is
+expressed by Mathlib's {name}`LocallyFiniteOrderBot`: every element has only finitely many elements
+below it.
 
 Diagrams over a cofiltered category may thus be restricted to cofinite directed index sets
 without changing their limits, which is how pro-objects are presented in inductive
@@ -25,20 +29,20 @@ constructions over finitely many predecessors.
 
 ## Main results
 
-* `TauCeti.FinsetWithGreatest.greatestFunctor`: the greatest-element functor, final when the
-  order is directed (`TauCeti.FinsetWithGreatest.final_greatestFunctor`).
-* `TauCeti.IsFiltered.exists_cofinite_directed`: a small filtered category receives a final
+* {forward}`TauCeti.FinsetWithGreatest.greatestFunctor`: the greatest-element functor, final when
+  the order is directed ({forward}`TauCeti.FinsetWithGreatest.final_greatestFunctor`).
+* {forward}`TauCeti.IsFiltered.exists_cofinite_directed`: a small filtered category receives a final
   functor from a cofinite directed partial order.
-* `TauCeti.IsCofiltered.exists_cofinite_directed`: a small cofiltered category receives an
+* {forward}`TauCeti.IsCofiltered.exists_cofinite_directed`: a small cofiltered category receives an
   initial functor from the opposite of a cofinite directed partial order.
 
 ## References
 
-* A. Grothendieck and J.-L. Verdier, *Exposé I : Préfaisceaux*, SGA 4, I 8.1.6.
+* A. Grothendieck and J.-L. Verdier, _Exposé I : Préfaisceaux_, SGA 4, I 8.1.6.
 * D. A. Edwards and H. M. Hastings, *Čech and Steenrod homotopy theories with applications to
   geometric topology*, Lecture Notes in Mathematics 542, §2.1.
-* M. Artin and B. Mazur, *Étale homotopy*, Lecture Notes in Math. 100, Appendix, §2.
-* D. Isaksen, *A model structure on the category of pro-simplicial sets*, Trans. Amer. Math.
+* M. Artin and B. Mazur, _Étale homotopy_, Lecture Notes in Math. 100, Appendix, §2.
+* D. Isaksen, _A model structure on the category of pro-simplicial sets_, Trans. Amer. Math.
   Soc. 353 (2001), §2.
 -/
 
@@ -62,13 +66,13 @@ noncomputable def greatestFunctor : FinsetWithGreatest α ⥤ α :=
 theorem greatestFunctor_obj (s : FinsetWithGreatest α) :
     (greatestFunctor α).obj s = s.greatest := (rfl)
 
-/-- For directed `α`, the greatest-element functor is final, since its range is cofinal. -/
+/-- For directed {lean}`α`, the greatest-element functor is final, since its range is cofinal. -/
 instance final_greatestFunctor [IsDirected α (· ≤ ·)] : (greatestFunctor α).Final :=
   greatest_monotone.final_functor_iff.2 fun a ↦ ⟨singleton a, (greatest_singleton a).ge⟩
 
 end FinsetWithGreatest
 
-/-- **Cofinite directed presentations.** A small filtered category receives a final functor
+/-- *Cofinite directed presentations.* A small filtered category receives a final functor
 from a nonempty directed partial order in the same universe in which every element has only
 finitely many elements below it. -/
 theorem IsFiltered.exists_cofinite_directed (J : Type w) [SmallCategory J] [IsFiltered J] :
@@ -78,7 +82,7 @@ theorem IsFiltered.exists_cofinite_directed (J : Type w) [SmallCategory J] [IsFi
   exact ⟨FinsetWithGreatest β, inferInstance, inferInstance, inferInstance, inferInstance,
     FinsetWithGreatest.greatestFunctor β ⋙ F, inferInstance⟩
 
-/-- **Cofinite directed presentations, cofiltered form.** A small cofiltered category receives
+/-- *Cofinite directed presentations, cofiltered form.* A small cofiltered category receives
 an initial functor from the opposite of a nonempty directed partial order in the same universe
 in which every element has only finitely many elements below it. Precomposing a cofiltered
 diagram with this functor gives a presentation of the same limit indexed by a cofinite directed

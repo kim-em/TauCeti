@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective presentations in a projective stable category
 
-Let `E` be an exact structure and let `P` and `Q` be relative projective presentations
-`P.K ⟶ P.P ⟶ X` and `Q.K ⟶ Q.P ⟶ Y`. A morphism `f : X ⟶ Y` lifts to the
-projective middle terms and hence induces `ProjectivePresentation.kernelMap` on the kernel terms.
-The lift is not unique, but the induced kernel map is unique in the projective stable quotient.
+Let $`E` be an exact structure and let $`P` and $`Q` be relative projective presentations
+$`K_P \longrightarrow P_P \longrightarrow X` and $`K_Q \longrightarrow P_Q \longrightarrow Y`. A
+morphism $`f : X \longrightarrow Y` lifts to the projective middle terms and hence induces
+{name (full := TauCeti.ExactStructure.ProjectivePresentation.kernelMap)}`ProjectivePresentation.kernelMap`
+on the kernel terms. The lift is not unique, but the induced kernel map is unique in the projective
+stable quotient.
 
 Consequently, the kernel terms of two projective presentations of the same object are canonically
 isomorphic in the stable category. A choice of projective presentation for every object produces
@@ -23,27 +28,28 @@ before it is descended to an endofunctor of the stable category.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.ProjectivePresentation.projectiveStableIso`: the canonical isomorphism
-  between the kernel terms of two relative projective presentations of the same object, in the
-  projective stable category.
-* `TauCeti.ExactStructure.loopToStableOfPresentations`: the functor to the projective stable
-  category determined by a choice of relative projective presentation for every object.
-* `TauCeti.ExactStructure.loopToStableOfPresentationsIso`: the canonical natural isomorphism
-  comparing two choices.
+* {forward}`TauCeti.ExactStructure.ProjectivePresentation.projectiveStableIso`: the canonical
+  isomorphism between the kernel terms of two relative projective presentations of the same object,
+  in the projective stable category.
+* {forward}`TauCeti.ExactStructure.loopToStableOfPresentations`: the functor to the projective
+  stable category determined by a choice of relative projective presentation for every object.
+* {forward}`TauCeti.ExactStructure.loopToStableOfPresentationsIso`: the canonical natural
+  isomorphism comparing two choices.
 
 ## Main results
 
-* `TauCeti.ExactStructure.projectiveStableFunctor_map_kernelMap_eq`: any compatible maps between
-  projective presentations inducing `f` give `ProjectivePresentation.kernelMap` in the projective
-  stable category.
+* {forward}`TauCeti.ExactStructure.projectiveStableFunctor_map_kernelMap_eq`: any compatible maps
+  between projective presentations inducing $`f` give
+  {name (full := TauCeti.ExactStructure.ProjectivePresentation.kernelMap)}`ProjectivePresentation.kernelMap`
+  in the projective stable category.
 
 ## References
 
-* `TauCeti.CategoryTheory.Exact.Stable.Presentation`, whose injective-presentation comparison
-  API is the dual template for this projective-presentation construction.
+* {module -checked}`TauCeti.CategoryTheory.Exact.Stable.Presentation`, whose injective-presentation
+  comparison API is the dual template for this projective-presentation construction.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 -/
 
@@ -62,9 +68,9 @@ namespace ExactStructure
 
 variable {E : ExactStructure C} {X Y Z : C}
 
-/-- Any compatible maps `a` and `g` between relative projective presentations `P` of `X` and
-`Q` of `Y` inducing `f : X ⟶ Y` give `ProjectivePresentation.kernelMap` on the kernel terms in
-the projective stable category. -/
+/-- Any compatible maps {lean}`a` and {lean}`g` between relative projective presentations {lean}`P`
+of {lean}`X` and {lean}`Q` of {lean}`Y` inducing $`f : X \longrightarrow Y` give
+{name}`ProjectivePresentation.kernelMap` on the kernel terms in the projective stable category. -/
 theorem projectiveStableFunctor_map_kernelMap_eq (P : E.ProjectivePresentation X)
     (Q : E.ProjectivePresentation Y) (f : X ⟶ Y) (a : P.P ⟶ Q.P) (g : P.K ⟶ Q.K)
     (ha : a ≫ Q.p = P.p ≫ f) (hg : g ≫ Q.i = P.i ≫ a) :

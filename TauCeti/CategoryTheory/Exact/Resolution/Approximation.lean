@@ -8,15 +8,18 @@ module
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.Exact.Resolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Approximation sequences from finite resolutions
 
-Let `P` be an extension-closed class in an exact category. Suppose each object of `P`
-embeds by an inflation into an object of `W` with cokernel in `P`. Given a `P`-resolution
-of `M` of length `n`, the Auslander–Buchweitz construction yields a conflation
-`M ↪ X ↠ Y` with `Y` in `P` and a `W`-resolution of `X` of length `n`. For positive `n`
-it also gives a conflation `X' ↪ Y' ↠ M` with `Y'` in `P` and a `W`-resolution of `X'`
-of length `n - 1`.
+Let $`P` be an extension-closed class in an exact category. Suppose each object of $`P` embeds by an
+inflation into an object of $`W` with cokernel in $`P`. Given a $`P`-resolution of $`M` of length
+$`n`, the Auslander–Buchweitz construction yields a conflation
+$`M \hookrightarrow X \twoheadrightarrow Y` with $`Y` in $`P` and a $`W`-resolution of $`X` of
+length $`n`. For positive $`n` it also gives a conflation
+$`X' \hookrightarrow Y' \twoheadrightarrow M` with $`Y'` in $`P` and a $`W`-resolution of $`X'` of
+length $`n - 1`.
 
 The construction uses only pushouts of inflations. Whether the maps are left or right
 approximations depends on additional orthogonality hypotheses.
@@ -39,8 +42,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C] {E : ExactStructure C} {P W : ObjectProperty C} {M : C}
 
-/-- From a finite `P`-resolution of `M`, construct an inflation of `M` whose target has a
-`W`-resolution of the same length and whose cokernel belongs to `P`. -/
+/-- From a finite {lean}`P`-resolution of {lean}`M`, construct an inflation of {lean}`M` whose
+target has a {lean}`W`-resolution of the same length and whose cokernel belongs to {lean}`P`. -/
 theorem exists_conflation_inflation (r : E.FiniteResolution P M) (hP : E.IsExtensionClosed P)
     (hstep : ∀ M, P M → ∃ (B Y : C) (i : M ⟶ B) (p : B ⟶ Y) (w : i ≫ p = 0),
       E.Conflation (ShortComplex.mk i p w) ∧ W B ∧ P Y) :
@@ -58,8 +61,8 @@ theorem exists_conflation_inflation (r : E.FiniteResolution P M) (hP : E.IsExten
     obtain ⟨X', c, f, g, hc, hfg, h₁, h₂, -⟩ := E.exists_conflation_comp hU hV
     exact ⟨X', Y', f, g, hfg, h₂, ⟨.step hB (a ≫ k) c hc h₁ s, by simp [hs]⟩, hY'⟩
 
-/-- From a `P`-resolution of `M` of length `n + 1`, construct a deflation from
-an object of `P` onto `M`. Its kernel has a `W`-resolution of length `n`. -/
+/-- From a {lean}`P`-resolution of {lean}`M` of length $`n + 1`, construct a deflation from
+an object of {lean}`P` onto {lean}`M`. Its kernel has a {lean}`W`-resolution of length {lean}`n`. -/
 theorem exists_conflation_deflation (r : E.FiniteResolution P M) (hP : E.IsExtensionClosed P)
     (hstep : ∀ M, P M → ∃ (B Y : C) (i : M ⟶ B) (p : B ⟶ Y) (w : i ≫ p = 0),
       E.Conflation (ShortComplex.mk i p w) ∧ W B ∧ P Y)

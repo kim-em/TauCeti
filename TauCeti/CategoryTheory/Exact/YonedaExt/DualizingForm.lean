@@ -9,46 +9,54 @@ public import TauCeti.CategoryTheory.Exact.YonedaExt.LocalDuality
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Biproduct
 import TauCeti.CategoryTheory.Exact.YonedaExt.Vanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dualizing forms on `Ext¹`
+# Dualizing forms on $`\operatorname{Ext}^1`
 
-Let `E` be an exact structure on an `R`-linear category and `D = Hom_R(-, Q)` a duality as in
-`TauCeti/CategoryTheory/Exact/YonedaExt/LocalDuality.lean`. A linear form
-`φ : Ext¹_E(Z, T) → Q` is *dualizing* when both pairings it induces are bijective:
+Let $`E` be an exact structure on an $`R`-linear category and $`D = \operatorname{Hom}_R(-, Q)` a
+duality as in {module}`TauCeti.CategoryTheory.Exact.YonedaExt.LocalDuality`. A linear form
+$`\varphi : \operatorname{Ext}^1_E(Z, T) \to Q` is _dualizing_ when both pairings it induces are
+bijective:
 
-* `(E/ℐ)(X, T) ≅ D Ext¹_E(Z, X)` for every `X`, so that `T` represents `D Ext¹_E(Z, -)` on `E/ℐ`;
-* `(E/𝒫)(Z, B) ≅ D Ext¹_E(B, T)` for every `B`, so that `Z` represents `D Ext¹_E(-, T)` on `E/𝒫`.
+* $`(E/\mathcal{I})(X, T) \cong D \operatorname{Ext}^1_E(Z, X)` for every $`X`, so that $`T`
+  represents $`D \operatorname{Ext}^1_E(Z, -)` on $`E/\mathcal{I}`;
+* $`(E/\mathcal{P})(Z, B) \cong D \operatorname{Ext}^1_E(B, T)` for every $`B`, so that $`Z`
+  represents $`D \operatorname{Ext}^1_E(-, T)` on $`E/\mathcal{P}`.
 
 These are the pointwise data from which the Auslander–Reiten translate is assembled into a fully
-faithful functor `E/𝒫 ⥤ E/ℐ`, following the proof of [INP, Prop. 3.7].
+faithful functor $`E/\mathcal{P} \to E/\mathcal{I}`, following the proof of \[INP, Prop. 3.7\].
 
-This file shows that, when every `Ext¹` has finite length, dualizing forms exist at every object of
-a Krull–Schmidt category in which every indecomposable non-projective object ends an almost-split
-conflation. The local theorem gives them at such objects; the zero form from a projective to an
-injective object is dualizing; and dualizing forms are transported along isomorphisms and
-assembled over finite biproducts, by the sum of the forms of the summands. The last step needs no
-finiteness: a morphism or class into or out of a biproduct is determined by its components.
+This file shows that, when every $`\operatorname{Ext}^1` has finite length, dualizing forms exist at
+every object of a Krull–Schmidt category in which every indecomposable non-projective object ends an
+almost-split conflation. The local theorem gives them at such objects; the zero form from a
+projective to an injective object is dualizing; and dualizing forms are transported along
+isomorphisms and assembled over finite biproducts, by the sum of the forms of the summands. The last
+step needs no finiteness: a morphism or class into or out of a biproduct is determined by its
+components.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsDualizingForm φ`: both pairings induced by `φ` are bijective.
+* {forward}`TauCeti.ExactStructure.IsDualizingForm` $`\varphi`: both pairings induced by
+  $`\varphi` are bijective.
 
 ## Main results
 
-* `TauCeti.ExactStructure.isDualizingForm_of_isAlmostSplit`: a linear form not vanishing on an
-  almost-split class is dualizing.
-* `TauCeti.ExactStructure.isDualizingForm_zero`,
-  `TauCeti.ExactStructure.IsDualizingForm.comp_pullback`,
-  `TauCeti.ExactStructure.IsDualizingForm.comp_pushout` and
-  `TauCeti.ExactStructure.IsDualizingForm.biproduct`: the closure properties.
-* `TauCeti.ExactStructure.exists_isDualizingForm`: in a Krull–Schmidt category with almost-split
-  conflations ending at every indecomposable non-projective object, every object carries a
-  dualizing form.
+* {forward}`TauCeti.ExactStructure.isDualizingForm_of_isAlmostSplit`: a linear form not vanishing on
+  an almost-split class is dualizing.
+* {forward}`TauCeti.ExactStructure.isDualizingForm_zero`,
+  {forward}`TauCeti.ExactStructure.IsDualizingForm.comp_pullback`,
+  {forward}`TauCeti.ExactStructure.IsDualizingForm.comp_pushout` and
+  {forward}`TauCeti.ExactStructure.IsDualizingForm.biproduct`: the closure properties.
+* {forward}`TauCeti.ExactStructure.exists_isDualizingForm`: in a Krull–Schmidt category with
+  almost-split conflations ending at every indecomposable non-projective object, every object
+  carries a dualizing form.
 
 ## References
 
-* O. Iyama, H. Nakaoka, Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka, Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   arXiv:1805.03776 (v3), Proposition 3.7 and Lemma 3.10, over a field.
 -/
 
@@ -67,16 +75,18 @@ namespace ExactStructure
 variable {E : ExactStructure C} {R : Type*} [CommRing R] [Linear R C] {Q : Type w}
   [AddCommGroup Q] [Module R Q]
 
-/-- A linear form `φ : Ext¹_E(Z, T) → Q` is **dualizing** when both pairings it induces are
-bijective: `(E/ℐ)(X, T) ≅ D Ext¹_E(Z, X)` for every `X`, and `(E/𝒫)(Z, B) ≅ D Ext¹_E(B, T)` for
-every `B`. -/
+/-- A linear form $`\varphi : \operatorname{Ext}^1_E(Z, T) \to Q` is *dualizing* when both pairings
+it induces are bijective: $`(E/\mathcal{I})(X, T) \cong D \operatorname{Ext}^1_E(Z, X)` for every
+$`X`, and $`(E/\mathcal{P})(Z, B) \cong D \operatorname{Ext}^1_E(B, T)` for every $`B`. -/
 structure IsDualizingForm {Z T : C} (φ : E.Ext1 Z T →ₗ[R] Q) : Prop where
-  /-- `T` represents `D Ext¹_E(Z, -)` on `E/ℐ`, with universal element `φ`. -/
+  /-- {lean}`T` represents $`D \operatorname{Ext}^1_E(Z, -)` on $`E/\mathcal{I}`, with universal
+  element {lean}`φ`. -/
   bijective_costablePairing (X : C) : Function.Bijective (costablePairing φ X)
-  /-- `Z` represents `D Ext¹_E(-, T)` on `E/𝒫`, with universal element `φ`. -/
+  /-- {lean}`Z` represents $`D \operatorname{Ext}^1_E(-, T)` on $`E/\mathcal{P}`, with universal
+  element {lean}`φ`. -/
   bijective_stablePairing (B : C) : Function.Bijective (stablePairing φ B)
 
-/-- **The zero form between a projective and an injective object** is dualizing. -/
+/-- *The zero form between a projective and an injective object* is dualizing. -/
 theorem isDualizingForm_zero {Z T : C} (hZ : E.isProjective Z) (hT : E.isInjective T) :
     IsDualizingForm (0 : E.Ext1 Z T →ₗ[R] Q) := by
   refine ⟨fun X ↦ ?_, fun B ↦ ?_⟩
@@ -93,8 +103,9 @@ theorem isDualizingForm_zero {Z T : C} (hZ : E.isProjective Z) (hT : E.isInjecti
         ((id_mem_projectivelyTrivialIdeal_iff Z).mpr hZ)).eq_of_src⟩
     exact Function.bijective_of_subsingleton' _
 
-/-- **Transport along an isomorphism.** If `φ : Ext¹_E(Z, T) → Q` is dualizing and `e : Z ≅ Z'`,
-then `ξ ↦ φ(e^* ξ)` on `Ext¹_E(Z', T)` is dualizing. -/
+/-- *Transport along an isomorphism.* If $`\varphi : \operatorname{Ext}^1_E(Z, T) \to Q` is
+dualizing and $`e : Z \cong Z'`, then $`\xi \mapsto \varphi(e^* \xi)` on
+$`\operatorname{Ext}^1_E(Z', T)` is dualizing. -/
 theorem IsDualizingForm.comp_pullback {Z Z' T : C} {φ : E.Ext1 Z T →ₗ[R] Q}
     (hφ : IsDualizingForm φ) (e : Z ≅ Z') :
     IsDualizingForm (φ ∘ₗ Ext1.pullbackLinearMap R e.hom) := by
@@ -110,8 +121,9 @@ theorem IsDualizingForm.comp_pullback {Z Z' T : C} {φ : E.Ext1 Z T →ₗ[R] Q}
     exact (LinearEquiv.bijective _).comp (hφ.bijective_costablePairing X)
   · exact bijective_stablePairing_comp_pullback (hφ.bijective_stablePairing B) inferInstance
 
-/-- **Transport along an isomorphism.** If `φ : Ext¹_E(Z, T) → Q` is dualizing and `e : T' ≅ T`,
-then `ξ ↦ φ(e_* ξ)` on `Ext¹_E(Z, T')` is dualizing. -/
+/-- *Transport along an isomorphism.* If $`\varphi : \operatorname{Ext}^1_E(Z, T) \to Q` is
+dualizing and $`e : T' \cong T`, then $`\xi \mapsto \varphi(e_* \xi)` on
+$`\operatorname{Ext}^1_E(Z, T')` is dualizing. -/
 theorem IsDualizingForm.comp_pushout {Z T T' : C} {φ : E.Ext1 Z T →ₗ[R] Q}
     (hφ : IsDualizingForm φ) (e : T' ≅ T) :
     IsDualizingForm (φ ∘ₗ Ext1.pushoutLinearMap R e.hom) := by
@@ -134,7 +146,8 @@ section Biproduct
 variable {J : Type*} [Fintype J] {Z T : J → C} [HasBiproduct Z] [HasBiproduct T]
   (φ : ∀ j, E.Ext1 (Z j) (T j) →ₗ[R] Q)
 
-/-- The sum of the forms `φ j`, evaluated on a class pulled back from the summand `Z j`. -/
+/-- The sum of the forms {lean}`φ j`, evaluated on a class pulled back from the summand {lean}`Z j`.
+-/
 private theorem sum_apply_pushout_pullback_π (j : J) {X : C} (ζ : E.Ext1 (Z j) X)
     (a : X ⟶ ⨁ T) :
     (∑ k, φ k ∘ₗ Ext1.pushoutLinearMap R (biproduct.π T k) ∘ₗ
@@ -147,7 +160,7 @@ private theorem sum_apply_pushout_pullback_π (j : J) {X : C} (ζ : E.Ext1 (Z j)
     simp [Ext1.pushout_pullback, biproduct.ι_π_ne _ hk]
   · simp
 
-/-- The sum of the forms `φ j`, evaluated on a class pushed out to the summand `T j`. -/
+/-- The sum of the forms {lean}`φ j`, evaluated on a class pushed out to the summand {lean}`T j`. -/
 private theorem sum_apply_pullback_pushout_ι (j : J) {B : C} (η : E.Ext1 B (T j))
     (c : ⨁ Z ⟶ B) :
     (∑ k, φ k ∘ₗ Ext1.pushoutLinearMap R (biproduct.π T k) ∘ₗ
@@ -160,9 +173,10 @@ private theorem sum_apply_pullback_pushout_ι (j : J) {B : C} (η : E.Ext1 B (T 
     simp [← Ext1.pushout_pullback, biproduct.ι_π_ne _ hk.symm]
   · simp
 
-/-- **The costable pairing of a sum over a finite biproduct.** If `costablePairing (φ j) X` is
-bijective for every `j`, so is the costable pairing at `X` of the form
-`ξ ↦ ∑ j, φ j (π_j (ξ ι_j))` on `Ext¹_E(⨁ Z, ⨁ T)`. -/
+/-- *The costable pairing of a sum over a finite biproduct.* If
+$`\operatorname{costablePairing}(\varphi(j), X)` is bijective for every $`j`, so is the costable
+pairing at {lean}`X` of the form $`\xi \mapsto \sum_j \varphi(j)(\pi_j(\xi \iota_j))` on
+$`\operatorname{Ext}^1_E(\bigoplus Z, \bigoplus T)`. -/
 theorem bijective_costablePairing_biproduct {X : C}
     (hφ : ∀ j, Function.Bijective (costablePairing (φ j) X)) :
     Function.Bijective (costablePairing (∑ j, φ j ∘ₗ Ext1.pushoutLinearMap R (biproduct.π T j) ∘ₗ
@@ -191,9 +205,10 @@ theorem bijective_costablePairing_biproduct {X : C}
     rw [← Ext1.pullback_pullback, sum_apply_pushout_pullback_π, biproduct.lift_π,
       ← costablePairing_map, hb, LinearMap.comp_apply, Ext1.pullbackLinearMap_apply]
 
-/-- **The stable pairing of a sum over a finite biproduct.** If `stablePairing (φ j) B` is
-bijective for every `j`, so is the stable pairing at `B` of the form
-`ξ ↦ ∑ j, φ j (π_j (ξ ι_j))` on `Ext¹_E(⨁ Z, ⨁ T)`. -/
+/-- *The stable pairing of a sum over a finite biproduct.* If
+$`\operatorname{stablePairing}(\varphi(j), B)` is bijective for every $`j`, so is the stable pairing
+at {lean}`B` of the form $`\xi \mapsto \sum_j \varphi(j)(\pi_j(\xi \iota_j))` on
+$`\operatorname{Ext}^1_E(\bigoplus Z, \bigoplus T)`. -/
 theorem bijective_stablePairing_biproduct {B : C}
     (hφ : ∀ j, Function.Bijective (stablePairing (φ j) B)) :
     Function.Bijective (stablePairing (∑ j, φ j ∘ₗ Ext1.pushoutLinearMap R (biproduct.π T j) ∘ₗ
@@ -223,8 +238,9 @@ theorem bijective_stablePairing_biproduct {B : C}
       ← stablePairing_map, hc, LinearMap.comp_apply, Ext1.pushoutLinearMap_apply]
 
 variable {φ} in
-/-- **Assembly over a finite biproduct.** If `φ j : Ext¹_E(Z j, T j) → Q` is dualizing for every
-`j`, then `ξ ↦ ∑ j, φ j (π_j (ξ ι_j))` on `Ext¹_E(⨁ Z, ⨁ T)` is dualizing. -/
+/-- *Assembly over a finite biproduct.* If $`\varphi j : \operatorname{Ext}^1_E(Z j, T j) \to Q` is
+dualizing for every $`j`, then $`\xi \mapsto \sum_j \varphi(j)(\pi_j(\xi \iota_j))` on
+$`\operatorname{Ext}^1_E(\bigoplus Z, \bigoplus T)` is dualizing. -/
 theorem IsDualizingForm.biproduct (hφ : ∀ j, IsDualizingForm (φ j)) :
     IsDualizingForm (∑ j, φ j ∘ₗ Ext1.pushoutLinearMap R (biproduct.π T j) ∘ₗ
       Ext1.pullbackLinearMap R (biproduct.ι Z j)) :=
@@ -239,8 +255,8 @@ variable [Module.Injective R Q] [Small.{w} R]
   (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1)
 include hQ
 
-/-- **A form not vanishing on an almost-split class is dualizing**, when every `Ext¹` into the
-left-hand end and out of the right-hand end has finite length. -/
+/-- *A form not vanishing on an almost-split class is dualizing*, when every $`\operatorname{Ext}^1`
+into the left-hand end and out of the right-hand end has finite length. -/
 theorem isDualizingForm_of_isAlmostSplit {Z T : C} (e : E.Extension Z T)
     (he : e.shortComplex.IsAlmostSplit) {φ : E.Ext1 Z T →ₗ[R] Q} (hφ : φ (Ext1.mk e) ≠ 0)
     (hB : ∀ B, IsFiniteLength R (E.Ext1 B T)) (hX : ∀ X, IsFiniteLength R (E.Ext1 Z X)) :
@@ -248,9 +264,9 @@ theorem isDualizingForm_of_isAlmostSplit {Z T : C} (e : E.Extension Z T)
   ⟨fun X ↦ (bijective_costablePairing_of_isAlmostSplit hQ e he hφ (hX X)).1,
     fun B ↦ (bijective_stablePairing_of_isAlmostSplit hQ e he hφ (hB B)).1⟩
 
-/-- **Dualizing forms exist everywhere** in a Krull–Schmidt exact category in which every `Ext¹`
-has finite length and every indecomposable non-projective object ends an almost-split
-conflation. -/
+/-- *Dualizing forms exist everywhere* in a Krull–Schmidt exact category in which every
+$`\operatorname{Ext}^1` has finite length and every indecomposable non-projective object ends an
+almost-split conflation. -/
 theorem exists_isDualizingForm [HasFiniteBiproducts C] [IsKrullSchmidt C]
     (hfin : ∀ Z X : C, IsFiniteLength R (E.Ext1 Z X))
     (hAR : ∀ Z : C, Indecomposable Z → ¬ E.isProjective Z →

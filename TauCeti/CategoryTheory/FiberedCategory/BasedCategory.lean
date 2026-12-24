@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based functors
 
-Supplements to Mathlib's `BasedFunctor` API.
+Supplements to Mathlib's {name (full := CategoryTheory.BasedFunctor)}`BasedFunctor` API.
 
 ## Main declarations
 
-* `CategoryTheory.BasedFunctor.toFunctor_injective`: a based functor is determined by its
+* {forward}`CategoryTheory.BasedFunctor.toFunctor_injective`: a based functor is determined by its
   underlying functor.
 -/
 

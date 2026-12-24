@@ -10,73 +10,86 @@ public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Exact.Stable.Injective
 import TauCeti.CategoryTheory.Linear.FullyFaithful
 import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ext-trivial ideals of an exact category
 
-For an exact structure `E`, a morphism `f : X ⟶ Y` is *projectively trivial* when it kills
-`Ext¹` from the left, `f^* = 0 : Ext¹_E(Y, W) → Ext¹_E(X, W)` for every object `W`, and
-*injectively trivial* when it kills `Ext¹` from the right, `f_* = 0 : Ext¹_E(W, X) → Ext¹_E(W, Y)`
-for every `W`. These morphisms form two-sided ideals `𝒫_E` and `ℐ_E` of the category, and the
-quotients `E/𝒫_E` and `E/ℐ_E` are the categories between which an Auslander–Reiten duality is an
-equivalence, in exact categories that need not have enough projectives or injectives.
+For an exact structure $`E`, a morphism $`f : X \longrightarrow Y` is _projectively trivial_ when it
+kills $`\operatorname{Ext}^1` from the left,
+$`f^* = 0 : \operatorname{Ext}^1_E(Y, W) \to \operatorname{Ext}^1_E(X, W)` for every object $`W`,
+and _injectively trivial_ when it kills $`\operatorname{Ext}^1` from the right,
+$`f_* = 0 : \operatorname{Ext}^1_E(W, X) \to \operatorname{Ext}^1_E(W, Y)` for every $`W`. These
+morphisms form two-sided ideals $`\mathcal{P}_E` and $`\mathcal{I}_E` of the category, and the
+quotients $`E/\mathcal{P}_E` and $`E/\mathcal{I}_E` are the categories between which an
+Auslander–Reiten duality is an equivalence, in exact categories that need not have enough
+projectives or injectives.
 
-By exactness of the `Hom`–`Ext` sequences at `Hom(X, Y)`, `f` is projectively trivial exactly when
-it factors through every deflation onto `Y`, and injectively trivial exactly when it extends
-across every inflation out of `X`. The ideals are defined by these lifting and extension
-properties, and the `Ext¹` descriptions are theorems. The lifting description compares them with
-the ideals of morphisms factoring through relative projectives and relative injectives: those lie
-in `𝒫_E` and `ℐ_E` respectively, with equality when `E` has enough relative projectives,
-respectively injectives. In that case `E/𝒫_E` is the projective stable category
-`TauCeti.ExactStructure.ProjectiveStableCategory`, and `E/ℐ_E` the injective stable category
-`TauCeti.ExactStructure.InjectiveStableCategory`. In general an object `X` is relatively projective
-exactly when its identity is projectively trivial, that is, when `Ext¹_E(X, -)` vanishes; dually
-for relative injectives.
+By exactness of the $`\operatorname{Hom}`–$`\operatorname{Ext}` sequences at
+$`\operatorname{Hom}(X, Y)`, $`f` is projectively trivial exactly when it factors through every
+deflation onto $`Y`, and injectively trivial exactly when it extends across every inflation out of
+$`X`. The ideals are defined by these lifting and extension properties, and the
+$`\operatorname{Ext}^1` descriptions are theorems. The lifting description compares them with the
+ideals of morphisms factoring through relative projectives and relative injectives: those lie in
+$`\mathcal{P}_E` and $`\mathcal{I}_E` respectively, with equality when $`E` has enough relative
+projectives, respectively injectives. In that case $`E/\mathcal{P}_E` is the projective stable
+category {name}`TauCeti.ExactStructure.ProjectiveStableCategory`, and $`E/\mathcal{I}_E` the
+injective stable category {name}`TauCeti.ExactStructure.InjectiveStableCategory`. In general an
+object $`X` is relatively projective exactly when its identity is projectively trivial, that is,
+when $`\operatorname{Ext}^1_E(X, -)` vanishes; dually for relative injectives.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.projectivelyTrivialIdeal E`: the ideal `𝒫_E` of the morphisms that
-  factor through every deflation onto their target.
-* `TauCeti.ExactStructure.injectivelyTrivialIdeal E`: the ideal `ℐ_E` of the morphisms that extend
-  across every inflation out of their source.
-* `TauCeti.ExactStructure.projectiveStableToTrivialFunctor E` and
-  `TauCeti.ExactStructure.injectiveStableToTrivialFunctor E`: the full comparison functors from
-  the stable categories to `E/𝒫_E` and `E/ℐ_E`, respectively. They are equivalences with enough
-  relative projectives and injectives, respectively.
-* `TauCeti.ExactStructure.EnoughProjectives.projectiveStableHomLinearEquiv`: with enough relative
-  projectives, morphisms of the projective stable category are morphisms modulo `𝒫_E`.
-* `TauCeti.ExactStructure.EnoughInjectives.injectiveStableHomLinearEquiv`: with enough relative
-  injectives, morphisms of the injective stable category are morphisms modulo `ℐ_E`.
+* {forward}`TauCeti.ExactStructure.projectivelyTrivialIdeal` of $`E`: the ideal $`\mathcal{P}_E` of
+  the morphisms that factor through every deflation onto their target.
+* {forward}`TauCeti.ExactStructure.injectivelyTrivialIdeal` of $`E`: the ideal $`\mathcal{I}_E` of
+  the morphisms that extend across every inflation out of their source.
+* {forward}`TauCeti.ExactStructure.projectiveStableToTrivialFunctor` of $`E` and
+  {forward}`TauCeti.ExactStructure.injectiveStableToTrivialFunctor` of $`E`: the full comparison
+  functors from the stable categories to $`E/\mathcal{P}_E` and $`E/\mathcal{I}_E`, respectively.
+  They are equivalences with enough relative projectives and injectives, respectively.
+* {forward}`TauCeti.ExactStructure.EnoughProjectives.projectiveStableHomLinearEquiv`: with enough
+  relative projectives, morphisms of the projective stable category are morphisms modulo
+  $`\mathcal{P}_E`.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.injectiveStableHomLinearEquiv`: with enough
+  relative injectives, morphisms of the injective stable category are morphisms modulo
+  $`\mathcal{I}_E`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.mem_projectivelyTrivialIdeal_iff_forall_ext1` and
-  `TauCeti.ExactStructure.mem_injectivelyTrivialIdeal_iff_forall_ext1`: `f ∈ 𝒫_E` exactly when
-  `f^* = 0` on `Ext¹_E(-, W)` for every `W`, and `f ∈ ℐ_E` exactly when `f_* = 0` on
-  `Ext¹_E(W, -)` for every `W`.
-* `TauCeti.ExactStructure.projectiveStableIdeal_le_projectivelyTrivialIdeal` and
-  `TauCeti.ExactStructure.EnoughProjectives.projectivelyTrivialIdeal_eq`: a morphism factoring
-  through a relative projective is projectively trivial, and conversely with enough projectives.
-* `TauCeti.ExactStructure.injectiveStableIdeal_le_injectivelyTrivialIdeal` and
-  `TauCeti.ExactStructure.EnoughInjectives.injectivelyTrivialIdeal_eq`: the dual statements.
-* `TauCeti.ExactStructure.isProjective_iff_forall_ext1_eq_zero` and
-  `TauCeti.ExactStructure.isInjective_iff_forall_ext1_eq_zero`: relative projectives and
-  injectives are detected by the vanishing of `Ext¹`.
+* {forward}`TauCeti.ExactStructure.mem_projectivelyTrivialIdeal_iff_forall_ext1` and
+  {forward}`TauCeti.ExactStructure.mem_injectivelyTrivialIdeal_iff_forall_ext1`:
+  $`f \in \mathcal{P}_E` exactly when $`f^* = 0` on $`\operatorname{Ext}^1_E(-, W)` for every $`W`,
+  and $`f \in \mathcal{I}_E` exactly when $`f_* = 0` on $`\operatorname{Ext}^1_E(W, -)` for every
+  $`W`.
+* {forward}`TauCeti.ExactStructure.projectiveStableIdeal_le_projectivelyTrivialIdeal` and
+  {forward}`TauCeti.ExactStructure.EnoughProjectives.projectivelyTrivialIdeal_eq`: a morphism
+  factoring through a relative projective is projectively trivial, and conversely with enough
+  projectives.
+* {forward}`TauCeti.ExactStructure.injectiveStableIdeal_le_injectivelyTrivialIdeal` and
+  {forward}`TauCeti.ExactStructure.EnoughInjectives.injectivelyTrivialIdeal_eq`: the dual
+  statements.
+* {forward}`TauCeti.ExactStructure.isProjective_iff_forall_ext1_eq_zero` and
+  {forward}`TauCeti.ExactStructure.isInjective_iff_forall_ext1_eq_zero`: relative projectives and
+  injectives are detected by the vanishing of $`\operatorname{Ext}^1`.
 * For the split exact structure both ideals are the ideal of all morphisms.
-* `TauCeti.ExactStructure.Ext1.pushout_eq_of_quotientFunctor_map_eq` and
-  `TauCeti.ExactStructure.Ext1.pushoutLinearEquivOfIso`: cobase change depends only on the class
-  of a morphism modulo `ℐ_E`, so an isomorphism modulo `ℐ_E` induces an isomorphism of `Ext¹`.
+* {forward}`TauCeti.ExactStructure.Ext1.pushout_eq_of_quotientFunctor_map_eq` and
+  {forward}`TauCeti.ExactStructure.Ext1.pushoutLinearEquivOfIso`: cobase change depends only on the
+  class of a morphism modulo $`\mathcal{I}_E`, so an isomorphism modulo $`\mathcal{I}_E` induces an
+  isomorphism of $`\operatorname{Ext}^1`.
 
 ## References
 
-* Osamu Iyama, Hiroyuki Nakaoka, Yann Palu, *Auslander–Reiten theory in extriangulated
-  categories*, <https://arxiv.org/abs/1805.03776> (v3). Definition 1.21 and Remark 1.22 define the
-  two ideals, there for extriangulated categories.
-* Haruhisa Enomoto, *Classifications of exact structures and Cohen–Macaulay-finite algebras*,
-  Adv. Math. **335** (2018), 838–877, <https://arxiv.org/abs/1705.02163>. Section A.2 treats the
+* Osamu Iyama, Hiroyuki Nakaoka, Yann Palu, *Auslander–Reiten theory in extriangulated categories*,
+  {url}`https://arxiv.org/abs/1805.03776` (v3). Definition 1.21 and Remark 1.22 define the two
+  ideals, there for extriangulated categories.
+* Haruhisa Enomoto, _Classifications of exact structures and Cohen–Macaulay-finite algebras_,
+  Adv. Math. *335* (2018), 838–877, {url}`https://arxiv.org/abs/1705.02163`. Section A.2 treats the
   Ext-trivial morphisms of an exact category.
-* Helmut Lenzing, Rosa Zuazua, *Auslander–Reiten duality for abelian categories*, Bol. Soc. Mat.
-  Mexicana (3) **10** (2004), 169–177, Section 2, for projectively and injectively trivial
+* Helmut Lenzing, Rosa Zuazua, _Auslander–Reiten duality for abelian categories_, Bol. Soc. Mat.
+  Mexicana (3) *10* (2004), 169–177, Section 2, for projectively and injectively trivial
   morphisms of an abelian category.
 -/
 
@@ -97,10 +110,10 @@ variable {E : ExactStructure C} {X Y : C}
 /-! ### Projectively trivial morphisms -/
 
 variable (E) in
-/-- The ideal `𝒫_E` of **projectively trivial** morphisms: the `f : X ⟶ Y` that factor through
-every deflation onto `Y`. Equivalently, the base change `f^* : Ext¹_E(Y, W) → Ext¹_E(X, W)` is
-zero for every object `W`
-(`TauCeti.ExactStructure.mem_projectivelyTrivialIdeal_iff_forall_ext1`). -/
+/-- The ideal $`\mathcal{P}_E` of *projectively trivial* morphisms: the $`f : X \longrightarrow Y`
+that factor through every deflation onto $`Y`. Equivalently, the base change
+$`f^* : \operatorname{Ext}^1_E(Y, W) \to \operatorname{Ext}^1_E(X, W)` is zero for every object $`W`
+({forward}`TauCeti.ExactStructure.mem_projectivelyTrivialIdeal_iff_forall_ext1`). -/
 def projectivelyTrivialIdeal : MorphismIdeal C where
   hom X Y :=
     { carrier := {f | ∀ ⦃Y' : C⦄ {p : Y' ⟶ Y}, E.IsDeflation p → ∃ t : X ⟶ Y', t ≫ p = f}
@@ -129,9 +142,12 @@ theorem mem_projectivelyTrivialIdeal_iff {f : X ⟶ Y} :
       ∀ ⦃Y' : C⦄ {p : Y' ⟶ Y}, E.IsDeflation p → ∃ t : X ⟶ Y', t ≫ p = f :=
   Iff.rfl
 
-/-- **The `Ext¹` description of `𝒫_E`.** A morphism `f : X ⟶ Y` is projectively trivial exactly
-when its base change `f^* : Ext¹_E(Y, W) → Ext¹_E(X, W)` vanishes for every `W`. This is the
-exactness of `Hom(X, Y') → Hom(X, Y) → Ext¹_E(X, K)` for every conflation `K ⟶ Y' ⟶ Y`. -/
+/-- *The $`\operatorname{Ext}^1` description of $`\mathcal{P}_E`.* A morphism
+$`f : X \longrightarrow Y` is projectively trivial exactly when its base change
+$`f^* : \operatorname{Ext}^1_E(Y, W) \to \operatorname{Ext}^1_E(X, W)` vanishes for every $`W`. This
+is the exactness of
+$`\operatorname{Hom}(X, Y') \to \operatorname{Hom}(X, Y) \to \operatorname{Ext}^1_E(X, K)` for every
+conflation $`K \longrightarrow Y' \longrightarrow Y`. -/
 theorem mem_projectivelyTrivialIdeal_iff_forall_ext1 {f : X ⟶ Y} :
     f ∈ E.projectivelyTrivialIdeal.hom X Y ↔ ∀ (W : C) (ξ : E.Ext1 Y W), ξ.pullback f = 0 := by
   refine ⟨fun h W ξ ↦ ?_, fun h Y' p hp ↦ ?_⟩
@@ -149,8 +165,8 @@ theorem projectiveStableIdeal_le_projectivelyTrivialIdeal :
   exact mem_projectivelyTrivialIdeal_iff.mpr fun _ q hq ↦
     ⟨i ≫ hQ.factorThru hq p, by simp⟩
 
-/-- **With enough relative projectives, the projectively trivial morphisms are those factoring
-through a relative projective**, so that `E/𝒫_E` is the projective stable category. -/
+/-- *With enough relative projectives, the projectively trivial morphisms are those factoring
+through a relative projective*, so that $`E/\mathcal{P}_E` is the projective stable category. -/
 theorem EnoughProjectives.projectivelyTrivialIdeal_eq (h : E.EnoughProjectives) :
     E.projectivelyTrivialIdeal = E.projectiveStableIdeal := by
   refine le_antisymm (MorphismIdeal.le_def.mpr fun X Y f hf ↦ ?_)
@@ -191,8 +207,8 @@ section LinearProjective
 
 variable (R : Type*) [Semiring R] [Linear R C]
 
-/-- With enough relative projectives, the morphisms between the stable classes of `X` and `Y`
-are the morphisms from `X` to `Y` modulo projectively trivial morphisms. -/
+/-- With enough relative projectives, the morphisms between the stable classes of {lean}`X` and
+{lean}`Y` are the morphisms from {lean}`X` to {lean}`Y` modulo projectively trivial morphisms. -/
 noncomputable def EnoughProjectives.projectiveStableHomLinearEquiv (h : E.EnoughProjectives)
     (X Y : C) :
     (E.projectiveStableFunctor.obj X ⟶ E.projectiveStableFunctor.obj Y) ≃ₗ[R]
@@ -233,7 +249,7 @@ theorem EnoughProjectives.projectiveStableHomLinearEquiv_symm_map (h : E.EnoughP
 
 end LinearProjective
 
-/-- **An object is relatively projective exactly when its identity is projectively trivial.** -/
+/-- *An object is relatively projective exactly when its identity is projectively trivial.* -/
 @[simp high]
 theorem id_mem_projectivelyTrivialIdeal_iff (X : C) :
     𝟙 X ∈ E.projectivelyTrivialIdeal.hom X X ↔ E.isProjective X := by
@@ -253,7 +269,8 @@ theorem isZero_projectivelyTrivialIdeal_quotientFunctor_obj_iff (X : C) :
   (E.projectivelyTrivialIdeal.isZero_quotientFunctor_obj_iff X).trans
     (E.id_mem_projectivelyTrivialIdeal_iff X)
 
-/-- **An object `X` is relatively projective exactly when `Ext¹_E(X, -)` vanishes.** -/
+/-- *An object {lean}`X` is relatively projective exactly when $`\operatorname{Ext}^1_E(X, -)`
+vanishes.* -/
 theorem isProjective_iff_forall_ext1_eq_zero (X : C) :
     E.isProjective X ↔ ∀ (W : C) (ξ : E.Ext1 X W), ξ = 0 := by
   rw [← id_mem_projectivelyTrivialIdeal_iff, mem_projectivelyTrivialIdeal_iff_forall_ext1]
@@ -262,10 +279,10 @@ theorem isProjective_iff_forall_ext1_eq_zero (X : C) :
 /-! ### Injectively trivial morphisms -/
 
 variable (E) in
-/-- The ideal `ℐ_E` of **injectively trivial** morphisms: the `f : X ⟶ Y` that extend across
-every inflation out of `X`. Equivalently, the cobase change `f_* : Ext¹_E(W, X) → Ext¹_E(W, Y)`
-is zero for every object `W`
-(`TauCeti.ExactStructure.mem_injectivelyTrivialIdeal_iff_forall_ext1`). -/
+/-- The ideal $`\mathcal{I}_E` of *injectively trivial* morphisms: the $`f : X \longrightarrow Y`
+that extend across every inflation out of $`X`. Equivalently, the cobase change
+$`f_* : \operatorname{Ext}^1_E(W, X) \to \operatorname{Ext}^1_E(W, Y)` is zero for every object $`W`
+({forward}`TauCeti.ExactStructure.mem_injectivelyTrivialIdeal_iff_forall_ext1`). -/
 def injectivelyTrivialIdeal : MorphismIdeal C where
   hom X Y :=
     { carrier := {f | ∀ ⦃X' : C⦄ {i : X ⟶ X'}, E.IsInflation i → ∃ t : X' ⟶ Y, i ≫ t = f}
@@ -294,9 +311,12 @@ theorem mem_injectivelyTrivialIdeal_iff {f : X ⟶ Y} :
       ∀ ⦃X' : C⦄ {i : X ⟶ X'}, E.IsInflation i → ∃ t : X' ⟶ Y, i ≫ t = f :=
   Iff.rfl
 
-/-- **The `Ext¹` description of `ℐ_E`.** A morphism `f : X ⟶ Y` is injectively trivial exactly
-when its cobase change `f_* : Ext¹_E(W, X) → Ext¹_E(W, Y)` vanishes for every `W`. This is the
-exactness of `Hom(X', Y) → Hom(X, Y) → Ext¹_E(Z, Y)` for every conflation `X ⟶ X' ⟶ Z`. -/
+/-- *The $`\operatorname{Ext}^1` description of $`\mathcal{I}_E`.* A morphism
+$`f : X \longrightarrow Y` is injectively trivial exactly when its cobase change
+$`f_* : \operatorname{Ext}^1_E(W, X) \to \operatorname{Ext}^1_E(W, Y)` vanishes for every $`W`. This
+is the exactness of
+$`\operatorname{Hom}(X', Y) \to \operatorname{Hom}(X, Y) \to \operatorname{Ext}^1_E(Z, Y)` for every
+conflation $`X \longrightarrow X' \longrightarrow Z`. -/
 theorem mem_injectivelyTrivialIdeal_iff_forall_ext1 {f : X ⟶ Y} :
     f ∈ E.injectivelyTrivialIdeal.hom X Y ↔ ∀ (W : C) (ξ : E.Ext1 W X), ξ.pushout f = 0 := by
   refine ⟨fun h W ξ ↦ ?_, fun h X' i hi ↦ ?_⟩
@@ -314,8 +334,8 @@ theorem injectiveStableIdeal_le_injectivelyTrivialIdeal :
   exact mem_injectivelyTrivialIdeal_iff.mpr fun _ i hi ↦
     ⟨hI.factorThru hi a ≫ b, by simp⟩
 
-/-- **With enough relative injectives, the injectively trivial morphisms are those factoring
-through a relative injective**, so that `E/ℐ_E` is the injective stable category. -/
+/-- *With enough relative injectives, the injectively trivial morphisms are those factoring
+through a relative injective*, so that $`E/\mathcal{I}_E` is the injective stable category. -/
 theorem EnoughInjectives.injectivelyTrivialIdeal_eq (h : E.EnoughInjectives) :
     E.injectivelyTrivialIdeal = E.injectiveStableIdeal := by
   refine le_antisymm (MorphismIdeal.le_def.mpr fun X Y f hf ↦ ?_)
@@ -357,8 +377,8 @@ section Linear
 
 variable (R : Type*) [Semiring R] [Linear R C]
 
-/-- With enough relative injectives, the morphisms between the stable classes of `X` and `Y`
-are the morphisms from `X` to `Y` modulo injectively trivial morphisms. -/
+/-- With enough relative injectives, the morphisms between the stable classes of {lean}`X` and
+{lean}`Y` are the morphisms from {lean}`X` to {lean}`Y` modulo injectively trivial morphisms. -/
 noncomputable def EnoughInjectives.injectiveStableHomLinearEquiv (h : E.EnoughInjectives)
     (X Y : C) :
     (E.injectiveStableFunctor.obj X ⟶ E.injectiveStableFunctor.obj Y) ≃ₗ[R]
@@ -399,7 +419,7 @@ theorem EnoughInjectives.injectiveStableHomLinearEquiv_symm_map (h : E.EnoughInj
 
 end Linear
 
-/-- **An object is relatively injective exactly when its identity is injectively trivial.** -/
+/-- *An object is relatively injective exactly when its identity is injectively trivial.* -/
 @[simp high]
 theorem id_mem_injectivelyTrivialIdeal_iff (X : C) :
     𝟙 X ∈ E.injectivelyTrivialIdeal.hom X X ↔ E.isInjective X := by
@@ -419,7 +439,8 @@ theorem isZero_injectivelyTrivialIdeal_quotientFunctor_obj_iff (X : C) :
   (E.injectivelyTrivialIdeal.isZero_quotientFunctor_obj_iff X).trans
     (E.id_mem_injectivelyTrivialIdeal_iff X)
 
-/-- **An object `X` is relatively injective exactly when `Ext¹_E(-, X)` vanishes.** -/
+/-- *An object {lean}`X` is relatively injective exactly when $`\operatorname{Ext}^1_E(-, X)`
+vanishes.* -/
 theorem isInjective_iff_forall_ext1_eq_zero (X : C) :
     E.isInjective X ↔ ∀ (W : C) (ξ : E.Ext1 W X), ξ = 0 := by
   rw [← id_mem_injectivelyTrivialIdeal_iff, mem_injectivelyTrivialIdeal_iff_forall_ext1]
@@ -427,16 +448,16 @@ theorem isInjective_iff_forall_ext1_eq_zero (X : C) :
 
 /-! ### The split exact structure -/
 
-/-- For the split exact structure every morphism is projectively trivial, since every `Ext¹`
-vanishes. -/
+/-- For the split exact structure every morphism is projectively trivial, since every
+$`\operatorname{Ext}^1` vanishes. -/
 @[simp]
 theorem split_projectivelyTrivialIdeal :
     (ExactStructure.split C).projectivelyTrivialIdeal = ⊤ :=
   eq_top_iff.mpr <| MorphismIdeal.le_def.mpr fun _ _ _ _ ↦
     mem_projectivelyTrivialIdeal_iff_forall_ext1.mpr fun _ _ ↦ Subsingleton.elim _ _
 
-/-- For the split exact structure every morphism is injectively trivial, since every `Ext¹`
-vanishes. -/
+/-- For the split exact structure every morphism is injectively trivial, since every
+$`\operatorname{Ext}^1` vanishes. -/
 @[simp]
 theorem split_injectivelyTrivialIdeal :
     (ExactStructure.split C).injectivelyTrivialIdeal = ⊤ :=
@@ -448,9 +469,9 @@ namespace Ext1
 variable {I : MorphismIdeal C} (hI : I ≤ E.injectivelyTrivialIdeal) {X' Z Z' : C}
 include hI
 
-/-- **Cobase change depends only on the class of a morphism modulo injectively trivial
-morphisms**, or modulo any smaller ideal `I`, such as the maps through relative injectives
-(`TauCeti.ExactStructure.injectiveStableIdeal_le_injectivelyTrivialIdeal`). -/
+/-- *Cobase change depends only on the class of a morphism modulo injectively trivial
+morphisms*, or modulo any smaller ideal {lean}`I`, such as the maps through relative injectives
+({name}`TauCeti.ExactStructure.injectiveStableIdeal_le_injectivelyTrivialIdeal`). -/
 theorem pushout_eq_of_quotientFunctor_map_eq (ξ : E.Ext1 Z X) {f g : X ⟶ X'}
     (h : I.quotientFunctor.map f = I.quotientFunctor.map g) :
     ξ.pushout f = ξ.pushout g := by
@@ -460,9 +481,10 @@ theorem pushout_eq_of_quotientFunctor_map_eq (ξ : E.Ext1 Z X) {f g : X ⟶ X'}
 
 variable (R : Type*) [Semiring R] [Linear R C]
 
-/-- **Cobase change along an isomorphism modulo injectively trivial morphisms**: for
-`α : X ≅ X'` in the quotient by an ideal `I ⊆ ℐ_E`, cobase change along representatives of `α`
-and `α⁻¹` is an `R`-linear equivalence `Ext¹_E(Z, X) ≃ Ext¹_E(Z, X')`. -/
+/-- *Cobase change along an isomorphism modulo injectively trivial morphisms*: for
+$`\alpha : X \cong X'` in the quotient by an ideal $`I \subseteq \mathcal{I}_E`, cobase change along
+representatives of {lean}`α` and $`\alpha^{-1}` is an {lean}`R`-linear equivalence
+$`\operatorname{Ext}^1_E(Z, X) \simeq \operatorname{Ext}^1_E(Z, X')`. -/
 noncomputable def pushoutLinearEquivOfIso (α : I.quotientFunctor.obj X ≅ I.quotientFunctor.obj X') :
     E.Ext1 Z X ≃ₗ[R] E.Ext1 Z X' :=
   { pushoutLinearMap R (I.quotientFunctor.preimage α.hom) with
@@ -476,14 +498,15 @@ noncomputable def pushoutLinearEquivOfIso (α : I.quotientFunctor.obj X ≅ I.qu
         pushout_pushout]
       rw [pushout_eq_of_quotientFunctor_map_eq hI ξ (g := 𝟙 X') (by simp), pushout_id] }
 
-/-- Cobase change along an isomorphism modulo `I` is cobase change along any representative. -/
+/-- Cobase change along an isomorphism modulo {lean}`I` is cobase change along any representative.
+-/
 theorem pushoutLinearEquivOfIso_apply (α : I.quotientFunctor.obj X ≅ I.quotientFunctor.obj X')
     (a : X ⟶ X') (ha : I.quotientFunctor.map a = α.hom) (ξ : E.Ext1 Z X) :
     pushoutLinearEquivOfIso hI R α ξ = ξ.pushout a :=
   (pushoutLinearMap_apply R _ ξ).trans
     (pushout_eq_of_quotientFunctor_map_eq hI ξ (by rw [Functor.map_preimage, ha]))
 
-/-- The inverse of cobase change along an isomorphism modulo `I` is cobase change along any
+/-- The inverse of cobase change along an isomorphism modulo {lean}`I` is cobase change along any
 representative of the inverse. -/
 theorem pushoutLinearEquivOfIso_symm_apply
     (α : I.quotientFunctor.obj X ≅ I.quotientFunctor.obj X') (b : X' ⟶ X)
@@ -491,7 +514,7 @@ theorem pushoutLinearEquivOfIso_symm_apply
     (pushoutLinearEquivOfIso hI R α).symm ξ = ξ.pushout b :=
   pushout_eq_of_quotientFunctor_map_eq hI ξ (by rw [Functor.map_preimage, hb])
 
-/-- Cobase change along an isomorphism modulo `I` commutes with base change. -/
+/-- Cobase change along an isomorphism modulo {lean}`I` commutes with base change. -/
 theorem pushoutLinearEquivOfIso_pullback
     (α : I.quotientFunctor.obj X ≅ I.quotientFunctor.obj X') (ξ : E.Ext1 Z X) (u : Z' ⟶ Z) :
     (pushoutLinearEquivOfIso hI R α ξ).pullback u =
@@ -500,7 +523,7 @@ theorem pushoutLinearEquivOfIso_pullback
   rw [pushoutLinearEquivOfIso_apply hI R α _ ha, pushoutLinearEquivOfIso_apply hI R α _ ha,
     pushout_pullback]
 
-/-- The inverse of cobase change along an isomorphism modulo `I` commutes with base change. -/
+/-- The inverse of cobase change along an isomorphism modulo {lean}`I` commutes with base change. -/
 theorem pushoutLinearEquivOfIso_symm_pullback
     (α : I.quotientFunctor.obj X ≅ I.quotientFunctor.obj X') (ξ : E.Ext1 Z X') (u : Z' ⟶ Z) :
     (pushoutLinearEquivOfIso hI R α).symm (ξ.pullback u) =
@@ -509,9 +532,11 @@ theorem pushoutLinearEquivOfIso_symm_pullback
   rw [pushoutLinearEquivOfIso_symm_apply hI R α _ hb,
     pushoutLinearEquivOfIso_symm_apply hI R α _ hb, pushout_pullback]
 
-/-- **A commuting square modulo `I` gives a commuting square on `Ext¹`.** If `a : X ⟶ Y` and
-`a' : X' ⟶ Y'` are compatible with isomorphisms `α : X ≅ X'` and `β : Y ≅ Y'` modulo `I`, then
-cobase change along `a` and along `a'` correspond under the induced isomorphisms of `Ext¹`. -/
+/-- *A commuting square modulo {lean}`I` gives a commuting square on $`\operatorname{Ext}^1`.* If
+$`a : X \longrightarrow Y` and $`a' : X' \longrightarrow Y'` are compatible with isomorphisms
+$`\alpha : X \cong X'` and $`\beta : Y \cong Y'` modulo {lean}`I`, then cobase change along
+{lean}`a` and along {lean}`a'` correspond under the induced isomorphisms of $`\operatorname{Ext}^1`.
+-/
 theorem pushoutLinearEquivOfIso_symm_pushout {Y Y' : C}
     (α : I.quotientFunctor.obj X ≅ I.quotientFunctor.obj X')
     (β : I.quotientFunctor.obj Y ≅ I.quotientFunctor.obj Y') {a : X ⟶ Y} {a' : X' ⟶ Y'}

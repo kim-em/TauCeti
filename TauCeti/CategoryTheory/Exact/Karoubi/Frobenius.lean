@@ -7,40 +7,50 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Frobenius
 public import TauCeti.CategoryTheory.Exact.Karoubi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idempotent completion of a Frobenius exact category
 
-Let `E` be an exact structure on an additive category `C` and `E.karoubi` the induced exact
-structure on the idempotent completion `Karoubi C`. This file proves that `E.karoubi` is
-Frobenius when `E` is.
+Let $`E` be an exact structure on an additive category $`C` and
+{name}`TauCeti.ExactStructure.karoubi` of $`E` the induced exact structure on the idempotent
+completion {name}`CategoryTheory.Idempotents.Karoubi` of $`C`. This file proves that
+{name}`TauCeti.ExactStructure.karoubi` of $`E` is Frobenius when $`E` is.
 
-* The image `toKaroubi P` of a relatively projective object `P` is relatively projective: a
-  deflation of `E.karoubi` is a retract of the image of a deflation `d` of `E`, and a morphism
-  out of `toKaroubi P` lifts through `d` since `toKaroubi` is fully faithful.
-* Every object `X` of `Karoubi C` is a direct summand of `toKaroubi X.X`, and the projection is
-  a split deflation (`TauCeti.ExactStructure.karoubi_isDeflation_decompId_p`). Composing it
-  with the image of a projective presentation of `X.X` gives a projective presentation of `X`.
-* Hence the relative projectives of `E.karoubi` are the retracts of images of relative
-  projectives of `E`, and dually for injectives. When `E` is Frobenius these two classes agree.
+* The image $`\operatorname{toKaroubi}(P)` of a relatively projective object $`P` is relatively
+  projective: a deflation of {name}`TauCeti.ExactStructure.karoubi` of $`E` is a retract of the
+  image of a deflation $`d` of $`E`, and a morphism out of $`\operatorname{toKaroubi}(P)` lifts
+  through $`d` since {name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi` is fully
+  faithful.
+* Every object $`X` of $`\operatorname{Karoubi}(C)` is a direct summand of
+  $`\operatorname{toKaroubi}(X.X)`, where its underlying object $`X.X` is
+  {name (full := CategoryTheory.Idempotents.Karoubi.X)}`Karoubi.X` of $`X`, and the projection is
+  a split deflation ({name}`TauCeti.ExactStructure.karoubi_isDeflation_decompId_p`). Composing it
+  with the image of a projective presentation of $`X.X` gives a projective presentation of $`X`.
+* Hence the relative projectives of {name}`TauCeti.ExactStructure.karoubi` of $`E` are the
+  retracts of images of relative projectives of $`E`, and dually for injectives. When $`E` is
+  Frobenius these two classes agree.
 
 ## Main results
 
-* `TauCeti.ExactStructure.karoubi_isProjective_toKaroubi_obj` and
-  `TauCeti.ExactStructure.karoubi_isInjective_toKaroubi_obj`: `toKaroubi` preserves relative
-  projectives and injectives.
-* `TauCeti.ExactStructure.karoubi_enoughProjectives`,
-  `TauCeti.ExactStructure.karoubi_enoughInjectives`: enough projectives and injectives pass to
-  the idempotent completion.
-* `TauCeti.ExactStructure.karoubi_isProjective_iff` and
-  `TauCeti.ExactStructure.karoubi_isInjective_iff`: the relative projectives (injectives) of the
-  idempotent completion are the retracts of images of relative projectives (injectives).
-* `TauCeti.ExactStructure.IsFrobenius.karoubi`: the idempotent completion of a Frobenius exact
-  category is Frobenius.
+* {forward}`TauCeti.ExactStructure.karoubi_isProjective_toKaroubi_obj` and
+  {forward}`TauCeti.ExactStructure.karoubi_isInjective_toKaroubi_obj`:
+  {name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi` preserves relative projectives
+  and injectives.
+* {forward}`TauCeti.ExactStructure.karoubi_enoughProjectives`,
+  {forward}`TauCeti.ExactStructure.karoubi_enoughInjectives`: enough projectives and injectives pass
+  to the idempotent completion.
+* {forward}`TauCeti.ExactStructure.karoubi_isProjective_iff` and
+  {forward}`TauCeti.ExactStructure.karoubi_isInjective_iff`: the relative projectives (injectives)
+  of the idempotent completion are the retracts of images of relative projectives (injectives).
+* {forward}`TauCeti.ExactStructure.IsFrobenius.karoubi`: the idempotent completion of a Frobenius
+  exact category is Frobenius.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Section 6,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Section 6,
   Proposition 6.13, for the exact structure on the idempotent completion.
 -/
 
@@ -58,9 +68,9 @@ namespace ExactStructure
 
 variable (E : ExactStructure C)
 
-/-- **`toKaroubi` preserves relative projectives**: a morphism out of `toKaroubi P` lifts through a
-deflation of the idempotent completion, a retract of the image of a deflation `d` of `E`, by
-lifting its preimage through `d`. -/
+/-- *{name}`toKaroubi` preserves relative projectives*: a morphism out of
+$`\operatorname{toKaroubi}(P)` lifts through a deflation of the idempotent completion, a retract of
+the image of a deflation $`d` of {lean}`E`, by lifting its preimage through $`d`. -/
 theorem karoubi_isProjective_toKaroubi_obj {P : C} (hP : E.isProjective P) :
     E.karoubi.isProjective ((toKaroubi C).obj P) := by
   refine isProjective_iff.2 fun X Y p hp f ↦ ?_
@@ -70,9 +80,9 @@ theorem karoubi_isProjective_toKaroubi_obj {P : C} (hP : E.isProjective P) :
     rw [← Functor.map_comp, hh, Functor.map_preimage]
   exact ⟨(toKaroubi C).map h ≫ r.r.left, by simp [r.r_w, reassoc_of% hh']⟩
 
-/-- **`toKaroubi` preserves relative injectives**: a morphism into `toKaroubi I` extends along an
-inflation of the idempotent completion, a retract of the image of an inflation `a` of `E`, by
-extending its preimage along `a`. -/
+/-- *{name}`toKaroubi` preserves relative injectives*: a morphism into
+$`\operatorname{toKaroubi}(I)` extends along an inflation of the idempotent completion, a retract of
+the image of an inflation $`a` of {lean}`E`, by extending its preimage along $`a`. -/
 theorem karoubi_isInjective_toKaroubi_obj {I : C} (hI : E.isInjective I) :
     E.karoubi.isInjective ((toKaroubi C).obj I) := by
   refine isInjective_iff.2 fun X Y i hi f ↦ ?_
@@ -86,7 +96,7 @@ variable {E}
 
 /-- With enough projectives, every object of the idempotent completion is the target of a
 deflation from the image of a relative projective: the image of a projective presentation of
-`X.X`, followed by the projection onto the summand `X`. -/
+{lean}`X.X`, followed by the projection onto the summand {lean}`X`. -/
 theorem karoubi_exists_isDeflation (h : E.EnoughProjectives) (X : Karoubi C) :
     ∃ (P : C) (p : (toKaroubi C).obj P ⟶ X), E.isProjective P ∧ E.karoubi.IsDeflation p := by
   obtain ⟨P⟩ := h.presentation X.X
@@ -104,7 +114,7 @@ theorem karoubi_exists_isInflation (h : E.EnoughInjectives) (X : Karoubi C) :
     E.karoubi.isInflation_comp _ _ (E.karoubi_isInflation_decompId_i X)
       (E.karoubi.isInflation_f (E.isConflationExact_toKaroubi.map_conflation I.conflation))⟩
 
-/-- **Enough projectives pass to the idempotent completion.** -/
+/-- *Enough projectives pass to the idempotent completion.* -/
 theorem karoubi_enoughProjectives (h : E.EnoughProjectives) : E.karoubi.EnoughProjectives where
   presentation X := by
     obtain ⟨P, p, hP, hp⟩ := karoubi_exists_isDeflation h X
@@ -112,7 +122,7 @@ theorem karoubi_enoughProjectives (h : E.EnoughProjectives) : E.karoubi.EnoughPr
     exact ⟨{ K := K, P := (toKaroubi C).obj P, i := i, p := p, zero := zero, conflation := hK
              isProjective := E.karoubi_isProjective_toKaroubi_obj hP }⟩
 
-/-- **Enough injectives pass to the idempotent completion.** -/
+/-- *Enough injectives pass to the idempotent completion.* -/
 theorem karoubi_enoughInjectives (h : E.EnoughInjectives) : E.karoubi.EnoughInjectives where
   presentation X := by
     obtain ⟨I, i, hI, hi⟩ := karoubi_exists_isInflation h X
@@ -142,7 +152,7 @@ theorem karoubi_isInjective_iff (h : E.EnoughInjectives) (J : Karoubi C) :
   obtain ⟨r, hr⟩ := isInjective_iff.1 hJ hi (𝟙 J)
   exact ⟨I, hI, ⟨⟨i, r, hr⟩⟩⟩
 
-/-- **The idempotent completion of a Frobenius exact category is Frobenius.** -/
+/-- *The idempotent completion of a Frobenius exact category is Frobenius.* -/
 theorem IsFrobenius.karoubi (hE : E.IsFrobenius) : E.karoubi.IsFrobenius where
   enoughProjectives := karoubi_enoughProjectives hE.enoughProjectives
   enoughInjectives := karoubi_enoughInjectives hE.enoughInjectives

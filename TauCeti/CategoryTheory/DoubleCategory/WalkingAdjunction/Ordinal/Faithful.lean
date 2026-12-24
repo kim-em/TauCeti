@@ -8,26 +8,30 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness of the mixed ordinal interpretations
 
-The finite-ordinal interpretations `botOrdinal` and `topOrdinal` detect equality
-of all cells in the two mixed hom-categories of the walking adjunction. Thus
-an equality between such cells can be proved using `Functor.map_injective`
-after interpreting it as an equality of endpoint-preserving ordinal maps.
+The finite-ordinal interpretations {forward_lean (ns := TauCeti.WalkingAdjunction)}`botOrdinal` and
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`topOrdinal` detect equality of all cells in the two
+mixed hom-categories of the walking adjunction. Thus an equality between such cells can be proved
+using {name (full := CategoryTheory.Functor.map_injective)}`Functor.map_injective` after
+interpreting it as an equality of endpoint-preserving ordinal maps.
 
-For bottom-preserving maps, append `g` and use the faithful positive ordinal
+For bottom-preserving maps, append $`g` and use the faithful positive ordinal
 interpretation. Faithfulness of this whiskering then detects the original
 mixed cells. Reversing cells and taking finite-order adjoints transfers the
 result to the top-preserving interpretation.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 -/
 

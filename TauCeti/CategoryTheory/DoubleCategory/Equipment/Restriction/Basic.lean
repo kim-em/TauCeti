@@ -6,42 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions and extensions along tight arrows
 
-A *restriction* (`TauCeti.Restriction f n g`) of a loose arrow `n : Loose c d` along tight arrows
-`f : a ⟶ c` and `g : b ⟶ d` is a loose arrow `loose : Loose a b` equipped with a cartesian cell
-`cell : Cell loose n f g` and its chosen factorization `lift`. Dually, an *extension*
-(`TauCeti.Extension f m g`) of `m : Loose a b` along `f : a ⟶ c` and `g : b ⟶ d` is a loose arrow
-`loose : Loose c d` equipped with an opcartesian cell `cell : Cell m loose f g` and its chosen
-factorization `desc`.
+A _restriction_ ({forward}`TauCeti.Restriction` $`f`, $`n`, $`g`) of a loose arrow
+$`n : \operatorname{Loose}(c, d)` along tight arrows $`f : a \longrightarrow c` and
+$`g : b \longrightarrow d` is a loose arrow {forward (full := TauCeti.Restriction.loose)}`loose`
+$`: \operatorname{Loose}(a, b)` equipped with a cartesian cell
+{forward (full := TauCeti.Restriction.cell)}`cell`
+$`: \operatorname{Cell}(\operatorname{loose}, n, f, g)` and its chosen factorization
+{forward (full := TauCeti.Restriction.lift)}`lift`. Dually, an _extension_
+({forward}`TauCeti.Extension` $`f`, $`m`, $`g`) of $`m : \operatorname{Loose}(a, b)` along
+$`f : a \longrightarrow c` and $`g : b \longrightarrow d` is a loose arrow
+{forward (full := TauCeti.Extension.loose)}`loose` $`: \operatorname{Loose}(c, d)` equipped with an
+opcartesian cell {forward (full := TauCeti.Extension.cell)}`cell`
+$`: \operatorname{Cell}(m, \operatorname{loose}, f, g)` and its chosen factorization
+{forward (full := TauCeti.Extension.desc)}`desc`.
 
-Both structures are extensional in their loose arrow and universal cell (`Restriction.ext`,
-`Extension.ext`), unique up to unique globular isomorphism (`Restriction.uniqueUpToIso`,
-`Extension.uniqueUpToIso`), send identity frames and invertible cells to globular/cell isomorphisms
-(`Restriction.id`, `Restriction.toGlobularIso`, `Extension.id`, `Extension.toGlobularIso`), and
-compose along composable tight frames (`Restriction.comp`, `Extension.comp`).
+Both structures are extensional in their loose arrow and universal cell
+({forward (full := TauCeti.Restriction.ext)}`Restriction.ext`,
+{forward (full := TauCeti.Extension.ext)}`Extension.ext`), unique up to unique globular isomorphism
+({forward (full := TauCeti.Restriction.uniqueUpToIso)}`Restriction.uniqueUpToIso`,
+{forward (full := TauCeti.Extension.uniqueUpToIso)}`Extension.uniqueUpToIso`), send identity frames
+and invertible cells to globular/cell isomorphisms
+({forward (full := TauCeti.Restriction.id)}`Restriction.id`,
+{forward (full := TauCeti.Restriction.toGlobularIso)}`Restriction.toGlobularIso`,
+{forward (full := TauCeti.Extension.id)}`Extension.id`,
+{forward (full := TauCeti.Extension.toGlobularIso)}`Extension.toGlobularIso`), and compose along
+composable tight frames ({forward (full := TauCeti.Restriction.comp)}`Restriction.comp`,
+{forward (full := TauCeti.Extension.comp)}`Extension.comp`).
 
 ## Main declarations
 
-* `TauCeti.Restriction` and `TauCeti.Extension`: bundled restrictions and extensions carrying
-  their universal factorizations.
-* `TauCeti.Restriction.uniqueUpToIso` and `TauCeti.Extension.uniqueUpToIso`: canonical globular
-  isomorphisms between any two restrictions or extensions with the same boundary.
-* `TauCeti.Restriction.ofCellIso`, `TauCeti.Restriction.id`, `TauCeti.Restriction.toCellIso`,
-  `TauCeti.Restriction.toGlobularIso`, and their duals for `Extension`: invertible-frame and
-  identity restrictions and extensions.
-* `TauCeti.Restriction.comp`, `TauCeti.Restriction.compIso`, `TauCeti.Extension.comp`, and
-  `TauCeti.Extension.compIso`: composition of restrictions and extensions along tight arrows.
-* `TauCeti.isFibered_srcTgt_iff_nonempty_restriction` and
-  `TauCeti.isFibered_srcTgt_op_iff_nonempty_extension`: fibration and opfibration
-  characterizations of `srcTgt D` via existence of restrictions and extensions.
+* {forward}`TauCeti.Restriction` and {forward}`TauCeti.Extension`: bundled restrictions and
+  extensions carrying their universal factorizations.
+* {forward}`TauCeti.Restriction.uniqueUpToIso` and {forward}`TauCeti.Extension.uniqueUpToIso`:
+  canonical globular isomorphisms between any two restrictions or extensions with the same boundary.
+* {forward}`TauCeti.Restriction.ofCellIso`, {forward}`TauCeti.Restriction.id`,
+  {forward}`TauCeti.Restriction.toCellIso`, {forward}`TauCeti.Restriction.toGlobularIso`, and their
+  duals for {forward (full := TauCeti.Extension)}`Extension`: invertible-frame and identity
+  restrictions and extensions.
+* {forward}`TauCeti.Restriction.comp`, {forward}`TauCeti.Restriction.compIso`,
+  {forward}`TauCeti.Extension.comp`, and {forward}`TauCeti.Extension.compIso`: composition of
+  restrictions and extensions along tight arrows.
+* {forward}`TauCeti.isFibered_srcTgt_iff_nonempty_restriction` and
+  {forward}`TauCeti.isFibered_srcTgt_op_iff_nonempty_extension`: fibration and opfibration
+  characterizations of $`\operatorname{srcTgt}(D)` via existence of restrictions and extensions.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
 -/
 
 public section
@@ -59,14 +78,17 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A restriction of `n : Loose c d` along tight arrows `f : a ⟶ c` and `g : b ⟶ d`: a loose
-arrow `loose : Loose a b` with a cartesian cell `cell : Cell loose n f g`. -/
+/-- A restriction of {lean}`n : Loose c d` along tight arrows $`f : a \longrightarrow c` and
+$`g : b \longrightarrow d`: a loose arrow {forward (full := TauCeti.Restriction.loose)}`loose`
+$`: \operatorname{Loose}(a, b)` with a cartesian cell
+{forward (full := TauCeti.Restriction.cell)}`cell`
+$`: \operatorname{Cell}(\operatorname{loose}, n, f, g)`. -/
 structure Restriction {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) where
   /-- The restricted loose arrow. -/
   loose : Loose a b
   /-- The cartesian cell witnessing the restriction. -/
   cell : Cell loose n f g
-  /-- Factorization of a cell into `n` through `cell`. -/
+  /-- Factorization of a cell into {lean}`n` through $`\operatorname{cell}`. -/
   lift : ∀ {a' b' : D} {p : Loose a' b'} {h : a' ⟶ a} {k : b' ⟶ b}
     {f' : a' ⟶ c} {g' : b' ⟶ d}, Cell p n f' g' →
     (hf : h ≫ f = f' := by cat_disch) → (hg : k ≫ g = g' := by cat_disch) → Cell p loose h k
@@ -105,7 +127,8 @@ theorem lift_vcomp_self {a b c d a' b' : D} {f : a ⟶ c} {n : Loose c d} {g : b
     R.lift (vcomp φ R.cell hf hg) hf hg = φ :=
   (R.lift_unique _ hf hg φ rfl).symm
 
-/-- The bijection between cells into `R.loose` and cells into `n` along composed frames. -/
+/-- The bijection between cells into {lean}`R.loose` and cells into {lean}`n` along composed frames.
+-/
 def homEquiv {a b c d a' b' : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d}
     (R : Restriction f n g) (p : Loose a' b') (h : a' ⟶ a) (k : b' ⟶ b)
     {f' : a' ⟶ c} {g' : b' ⟶ d}
@@ -134,7 +157,7 @@ instance isCartesianCell {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ 
     (R : Restriction f n g) : IsCartesianCell R.cell where
   universal_property θ hf hg := ⟨R.lift θ hf hg, R.lift_vcomp θ hf hg, R.lift_unique θ hf hg⟩
 
-/-- Package a cartesian cell as a `Restriction`.
+/-- Package a cartesian cell as a {name}`Restriction`.
 Its body is exposed so the restricted loose arrow retains its definitional type. -/
 @[expose]
 noncomputable def ofIsCartesianCell {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d}
@@ -205,22 +228,25 @@ theorem cast_lift {a b c d a' b' : D}
 
 end Restriction
 
-/-- A restriction of `n` along `(f, g)` exists iff `n` admits a cartesian cell with frames
-`(f, g)`. -/
+/-- A restriction of {lean}`n` along $`(f, g)` exists iff {lean}`n` admits a cartesian cell with
+frames $`(f, g)`. -/
 theorem nonempty_restriction_iff_exists_isCartesianCell {a b c d : D}
     (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     Nonempty (Restriction f n g) ↔ ∃ (m : Loose a b) (α : Cell m n f g), IsCartesianCell α :=
   ⟨fun ⟨R⟩ => ⟨R.loose, R.cell, inferInstance⟩,
     fun ⟨_, α, _⟩ => ⟨Restriction.ofIsCartesianCell α⟩⟩
 
-/-- An extension of `m : Loose a b` along tight arrows `f : a ⟶ c` and `g : b ⟶ d`: a loose
-arrow `loose : Loose c d` with an opcartesian cell `cell : Cell m loose f g`. -/
+/-- An extension of {lean}`m : Loose a b` along tight arrows $`f : a \longrightarrow c` and
+$`g : b \longrightarrow d`: a loose arrow {forward (full := TauCeti.Extension.loose)}`loose`
+$`: \operatorname{Loose}(c, d)` with an opcartesian cell
+{forward (full := TauCeti.Extension.cell)}`cell`
+$`: \operatorname{Cell}(m, \operatorname{loose}, f, g)`. -/
 structure Extension {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) where
   /-- The extended loose arrow. -/
   loose : Loose c d
   /-- The opcartesian cell witnessing the extension. -/
   cell : Cell m loose f g
-  /-- Factorization of a cell out of `m` through `cell`. -/
+  /-- Factorization of a cell out of {lean}`m` through $`\operatorname{cell}`. -/
   desc : ∀ {c' d' : D} {p : Loose c' d'} {h : c ⟶ c'} {k : d ⟶ d'}
     {f' : a ⟶ c'} {g' : b ⟶ d'}, Cell m p f' g' →
     (hf : f ≫ h = f' := by cat_disch) → (hg : g ≫ k = g' := by cat_disch) → Cell loose p h k
@@ -259,7 +285,8 @@ theorem desc_vcomp_self {a b c d c' d' : D} {f : a ⟶ c} {m : Loose a b} {g : b
     E.desc (vcomp E.cell φ hf hg) hf hg = φ :=
   (E.desc_unique _ hf hg φ rfl).symm
 
-/-- The bijection between cells out of `E.loose` and cells out of `m` along composed frames. -/
+/-- The bijection between cells out of {lean}`E.loose` and cells out of {lean}`m` along composed
+frames. -/
 def homEquiv {a b c d c' d' : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d}
     (E : Extension f m g) (p : Loose c' d') (h : c ⟶ c') (k : d ⟶ d')
     {f' : a ⟶ c'} {g' : b ⟶ d'}
@@ -288,7 +315,7 @@ instance isOpcartesianCell {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b �
     (E : Extension f m g) : IsOpcartesianCell E.cell where
   universal_property θ hf hg := ⟨E.desc θ hf hg, E.vcomp_desc θ hf hg, E.desc_unique θ hf hg⟩
 
-/-- Package an opcartesian cell as an `Extension`.
+/-- Package an opcartesian cell as an {name}`Extension`.
 Its body is exposed so the extended loose arrow retains its definitional type. -/
 @[expose]
 noncomputable def ofIsOpcartesianCell {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d}
@@ -359,8 +386,8 @@ theorem cast_desc {a b c d c' d' : D}
 
 end Extension
 
-/-- An extension of `m` along `(f, g)` exists iff `m` admits an opcartesian cell with frames
-`(f, g)`. -/
+/-- An extension of {lean}`m` along $`(f, g)` exists iff {lean}`m` admits an opcartesian cell with
+frames $`(f, g)`. -/
 theorem nonempty_extension_iff_exists_isOpcartesianCell {a b c d : D}
     (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     Nonempty (Extension f m g) ↔ ∃ (n : Loose c d) (α : Cell m n f g), IsOpcartesianCell α :=
@@ -427,8 +454,8 @@ theorem isCartesianCell_of_comparison {a b c d : D} {f f' : a ⟶ c} {g g' : b �
   have : IsIsoCell e.hom := e.isIsoCell
   exact (IsCartesianCell.iso_vcomp_iff e.hom R.cell _ _).mpr R.isCartesianCell
 
-/-- A cell into `n` with the frames `(f, g)` of a restriction is cartesian iff its factorization
-through the restriction is an invertible globular cell. -/
+/-- A cell into {lean}`n` with the frames $`(f, g)` of a restriction is cartesian iff its
+factorization through the restriction is an invertible globular cell. -/
 theorem isCartesianCell_iff_isIsoCell_lift {a b c d : D} {f : a ⟶ c} {n : Loose c d}
     {g : b ⟶ d} (R : Restriction f n g) {m : Loose a b} (θ : Cell m n f g) :
     IsCartesianCell θ ↔ IsIsoCell (R.lift θ (Category.id_comp f) (Category.id_comp g)) := by
@@ -441,7 +468,7 @@ theorem isCartesianCell_iff_isIsoCell_lift {a b c d : D} {f : a ⟶ c} {n : Loos
   · rw [← R.lift_vcomp θ (Category.id_comp f) (Category.id_comp g)]
     exact isCartesianCell_vcomp_of_eq _ _ _ _
 
-/-- Any two restrictions of `n` along `(f, g)` are isomorphic by a canonical globular
+/-- Any two restrictions of {lean}`n` along $`(f, g)` are isomorphic by a canonical globular
 isomorphism commuting with their cartesian cells. -/
 def uniqueUpToIso {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d}
     (R₁ R₂ : Restriction f n g) : GlobularIso R₁.loose R₂.loose where
@@ -587,7 +614,7 @@ theorem toCellIso_inv {a b c d : D} {e₁ : a ≅ c} {e₂ : b ≅ d} {n : Loose
     (R : Restriction e₁.hom n e₂.hom) :
     R.toCellIso.inv = R.lift (cellId n) e₁.inv_hom_id e₂.inv_hom_id := (rfl)
 
-/-- A restriction along `(𝟙, 𝟙)` is canonically globularly isomorphic to the original loose
+/-- A restriction along $`(𝟙, 𝟙)` is canonically globularly isomorphic to the original loose
 arrow. -/
 def toGlobularIso {c d : D} {n : Loose c d} (R : Restriction (𝟙 c) n (𝟙 d)) :
     GlobularIso R.loose n :=
@@ -602,8 +629,8 @@ theorem toGlobularIso_inv {c d : D} {n : Loose c d} (R : Restriction (𝟙 c) n 
     R.toGlobularIso.inv =
       R.lift (cellId n) (Category.id_comp _) (Category.id_comp _) := (rfl)
 
-/-- Restricting along `(h, k)` after restricting along `(f, g)` is a restriction along
-`(h ≫ f, k ≫ g)`. Its body is exposed so the restricted loose arrow retains its definitional
+/-- Restricting along $`(h, k)` after restricting along $`(f, g)` is a restriction along
+$`(h \gg f, k \gg g)`. Its body is exposed so the restricted loose arrow retains its definitional
 type. -/
 @[expose]
 def comp {a b c d a' b' : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d}
@@ -649,7 +676,7 @@ theorem comp_lift {a b c d a' b' a'' b'' : D} {f : a ⟶ c} {n : Loose c d} {g :
       R₁.lift (R₂.lift θ (by rw [← hf', ← hf, Category.assoc])
         (by rw [← hg', ← hg, Category.assoc])) rfl rfl := (rfl)
 
-/-- The canonical globular isomorphism comparing a restriction along `(h ≫ f, k ≫ g)` with an
+/-- The canonical globular isomorphism comparing a restriction along $`(h \gg f, k \gg g)` with an
 iterated restriction. -/
 def compIso {a b c d a' b' : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d}
     {h : a' ⟶ a} {k : b' ⟶ b} {f' : a' ⟶ c} {g' : b' ⟶ d}
@@ -678,8 +705,8 @@ theorem compIso_inv_vcomp_cell {a b c d a' b' : D} {f : a ⟶ c} {n : Loose c d}
 
 end Restriction
 
-/-- `srcTgt D` is a fibration iff every loose arrow admits a restriction along every pair of
-target tight arrows. -/
+/-- $`\operatorname{srcTgt}(D)` is a fibration iff every loose arrow admits a restriction along
+every pair of target tight arrows. -/
 theorem isFibered_srcTgt_iff_nonempty_restriction (D : Type u) [Category.{v} D]
     [PseudoDoubleCategory.{u, v, w, x} D] :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).IsFibered ↔
@@ -753,7 +780,7 @@ theorem isOpcartesianCell_of_comparison {a b c d : D} {f f' : a ⟶ c} {g g' : b
     exact e.symm.isIsoCell
   exact (IsOpcartesianCell.vcomp_iso_iff E.cell e.inv _ _).mpr E.isOpcartesianCell
 
-/-- A cell out of `m` with the frames `(f, g)` of an extension is opcartesian iff its
+/-- A cell out of {lean}`m` with the frames $`(f, g)` of an extension is opcartesian iff its
 factorization through the extension is an invertible globular cell. -/
 theorem isOpcartesianCell_iff_isIsoCell_desc {a b c d : D} {f : a ⟶ c} {m : Loose a b}
     {g : b ⟶ d} (E : Extension f m g) {n : Loose c d} (θ : Cell m n f g) :
@@ -767,7 +794,7 @@ theorem isOpcartesianCell_iff_isIsoCell_desc {a b c d : D} {f : a ⟶ c} {m : Lo
   · rw [← E.vcomp_desc θ (Category.comp_id f) (Category.comp_id g)]
     exact isOpcartesianCell_vcomp_of_eq _ _ _ _
 
-/-- Any two extensions of `m` along `(f, g)` are isomorphic by a canonical globular
+/-- Any two extensions of {lean}`m` along $`(f, g)` are isomorphic by a canonical globular
 isomorphism commuting with their opcartesian cells. -/
 def uniqueUpToIso {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d}
     (E₁ E₂ : Extension f m g) : GlobularIso E₁.loose E₂.loose where
@@ -913,7 +940,7 @@ theorem toCellIso_inv {a b c d : D} {e₁ : a ≅ c} {e₂ : b ≅ d} {m : Loose
     (E : Extension e₁.hom m e₂.hom) :
     E.toCellIso.inv = E.desc (cellId m) e₁.hom_inv_id e₂.hom_inv_id := (rfl)
 
-/-- An extension along `(𝟙, 𝟙)` is canonically globularly isomorphic to the original loose
+/-- An extension along $`(𝟙, 𝟙)` is canonically globularly isomorphic to the original loose
 arrow. -/
 def toGlobularIso {a b : D} {m : Loose a b} (E : Extension (𝟙 a) m (𝟙 b)) :
     GlobularIso m E.loose :=
@@ -928,8 +955,8 @@ theorem toGlobularIso_inv {a b : D} {m : Loose a b} (E : Extension (𝟙 a) m (�
     E.toGlobularIso.inv =
       E.desc (cellId m) (Category.id_comp _) (Category.id_comp _) := (rfl)
 
-/-- Extending along `(h, k)` after extending along `(f, g)` is an extension along
-`(f ≫ h, g ≫ k)`. Its body is exposed so the extended loose arrow retains its definitional
+/-- Extending along $`(h, k)` after extending along $`(f, g)` is an extension along
+$`(f \gg h, g \gg k)`. Its body is exposed so the extended loose arrow retains its definitional
 type. -/
 @[expose]
 def comp {a b c d c' d' : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d}
@@ -975,7 +1002,7 @@ theorem comp_desc {a b c d c' d' c'' d'' : D} {f : a ⟶ c} {m : Loose a b} {g :
       E₂.desc (E₁.desc θ (by rw [← hf', ← hf, Category.assoc])
         (by rw [← hg', ← hg, Category.assoc])) rfl rfl := (rfl)
 
-/-- The canonical globular isomorphism comparing an extension along `(f ≫ h, g ≫ k)` with an
+/-- The canonical globular isomorphism comparing an extension along $`(f \gg h, g \gg k)` with an
 iterated extension. -/
 def compIso {a b c d c' d' : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d}
     {h : c ⟶ c'} {k : d ⟶ d'} {f' : a ⟶ c'} {g' : b ⟶ d'}
@@ -1004,8 +1031,8 @@ theorem cell_vcomp_compIso_inv {a b c d c' d' : D} {f : a ⟶ c} {m : Loose a b}
 
 end Extension
 
-/-- `(srcTgt D).op` is a fibration iff every loose arrow admits an extension along every pair of
-source tight arrows. -/
+/-- {lean}`(PseudoDoubleCategory.srcTgt D).op` is a fibration iff every loose arrow admits an
+extension along every pair of source tight arrows. -/
 theorem isFibered_srcTgt_op_iff_nonempty_extension (D : Type u) [Category.{v} D]
     [PseudoDoubleCategory.{u, v, w, x} D] :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).op.IsFibered ↔

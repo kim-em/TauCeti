@@ -11,58 +11,64 @@ import TauCeti.CategoryTheory.Exact.DerivedCategory.BoundedPlus
 import TauCeti.CategoryTheory.Exact.HomologicalComplex.Injective.Stalk
 import TauCeti.CategoryTheory.Exact.Stable.Autoequivalence
 import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Keller–Vossieck theorem
 
-Let `E` be a Frobenius exact structure. The functor `stable(E) ⥤ D_sg(E)` placing an object in
-degree zero is an equivalence onto the singularity category `Dᵇ(E) / Kᵇ(proj E)` (Keller–Vossieck,
-Example 2.3). No idempotent completeness is assumed.
+Let $`E` be a Frobenius exact structure. The functor $`\operatorname{stable}(E) \to D_{sg}(E)`
+placing an object in degree zero is an equivalence onto the singularity category
+$`D^b(E) / K^b(\operatorname{proj}(E))` (Keller–Vossieck, Example 2.3). No idempotent completeness
+is assumed.
 
-Morphisms of `D_sg(E)` are computed through the bounded below derived category
-`D⁺(E) ≃ K⁺(inj E)`, in which `Dᵇ(E)` is a full subcategory.
+Morphisms of $`D_{sg}(E)` are computed through the bounded below derived category
+$`D^+(E) \simeq K^+(\operatorname{inj}(E))`, in which $`D^b(E)` is a full subcategory.
 
-* **Faithfulness.** A morphism `f : M ⟶ N` vanishing in `D_sg(E)` factors in `Dᵇ(E)` through a
-  bounded complex of projectives. Passing to injective resolutions `I_M` and `I_N`, the induced map
-  `I_M ⟶ I_N` factors in the homotopy category through a bounded complex, so it is eventually
-  null-homotopic, and its restriction `f` to the cycles in degree `0` factors through a
-  projective object.
-* **Fullness.** Truncating `I_M` above a degree `k + 1` gives a bounded complex `T ≃ M` whose
-  lower terms are projective and whose top term is the object of cycles `Zᵏ⁺¹` of `I_M`; the
-  inclusion `δₖ : Zᵏ⁺¹[-k-1] ⟶ T ≃ M` of the top term is inverted in `D_sg(E)`. A map from `M` to a
-  bounded complex of projectives `K` is killed by `δₖ` once `k` lies beyond `K`, so every morphism
-  `M ⟶ N` of `D_sg(E)` becomes, after composing with `δₖ`, a morphism `Zᵏ⁺¹[-k-1] ⟶ N` of `Dᵇ(E)`
-  (`ObjectProperty.TrWLocalization.exists_map_comp_eq_map`). This is a map of cycles of injective
-  resolutions, which lifts to a map `I_M ⟶ I_N`.
-* **Essential surjectivity.** The same truncation of the injective resolution of a bounded complex
-  shows that it is isomorphic in `D_sg(E)` to an object placed in a positive degree `t`, and
-  `Zᵗ ≃ Σᵗ` together with stable loops brings it to degree zero.
+* *Faithfulness.* A morphism $`f : M \longrightarrow N` vanishing in $`D_{sg}(E)` factors in
+  $`D^b(E)` through a bounded complex of projectives. Passing to injective resolutions $`I_M` and
+  $`I_N`, the induced map $`I_M \longrightarrow I_N` factors in the homotopy category through a
+  bounded complex, so it is eventually null-homotopic, and its restriction $`f` to the cycles in
+  degree $`0` factors through a projective object.
+* *Fullness.* Truncating $`I_M` above a degree $`k + 1` gives a bounded complex $`T \simeq M` whose
+  lower terms are projective and whose top term is the object of cycles $`Z^{k+1}` of $`I_M`; the
+  inclusion $`\delta_k : Z^{k+1}[-k-1] \longrightarrow T \simeq M` of the top term is inverted in
+  $`D_{sg}(E)`. A map from $`M` to a bounded complex of projectives $`K` is killed by $`\delta_k`
+  once $`k` lies beyond $`K`, so every morphism $`M \longrightarrow N` of $`D_{sg}(E)` becomes,
+  after composing with $`\delta_k`, a morphism $`Z^{k+1}[-k-1] \longrightarrow N` of $`D^b(E)`
+  ({name (full := CategoryTheory.ObjectProperty.TrWLocalization.exists_map_comp_eq_map)}`ObjectProperty.TrWLocalization.exists_map_comp_eq_map`).
+  This is a map of cycles of injective resolutions, which lifts to a map $`I_M \longrightarrow I_N`.
+* *Essential surjectivity.* The same truncation of the injective resolution of a bounded complex
+  shows that it is isomorphic in $`D_{sg}(E)` to an object placed in a positive degree $`t`, and
+  $`Z^t \simeq \Sigma^t` together with stable loops brings it to degree zero.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsFrobenius.mem_projectiveStableIdeal_of_singleToSingularity_map_eq_zero`:
+* {forward}`TauCeti.ExactStructure.IsFrobenius.mem_projectiveStableIdeal_of_singleToSingularity_map_eq_zero`:
   a morphism vanishing in the singularity category factors through a projective object.
-* `TauCeti.ExactStructure.IsFrobenius.kerIdeal_singleToSingularity`: the kernel of `C ⥤ D_sg(E)`
-  is the ideal of morphisms factoring through a projective object.
-* `TauCeti.ExactStructure.IsFrobenius.singleToSingularity_map_surjective`: every morphism of the
-  singularity category between objects in degree zero comes from the category.
-* `TauCeti.ExactStructure.IsFrobenius.essSurj_singleToSingularity`: every object of the
+* {forward}`TauCeti.ExactStructure.IsFrobenius.kerIdeal_singleToSingularity`: the kernel of
+  $`C \to D_{sg}(E)` is the ideal of morphisms factoring through a projective object.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.singleToSingularity_map_surjective`: every morphism
+  of the singularity category between objects in degree zero comes from the category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.essSurj_singleToSingularity`: every object of the
   singularity category is isomorphic to an object placed in degree zero.
-* `TauCeti.ExactStructure.IsFrobenius.fullyFaithfulStableToSingularity`: `stable(E) ⥤ D_sg(E)` is
-  fully faithful.
-* `TauCeti.ExactStructure.IsFrobenius.essSurj_stableToSingularity`: it is essentially surjective.
-* `TauCeti.ExactStructure.IsFrobenius.isEquivalence_stableToSingularity`: **the Keller–Vossieck
-  theorem**, it is an equivalence.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.fullyFaithfulStableToSingularity`:
+  $`\operatorname{stable}(E) \to D_{sg}(E)` is fully faithful.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.essSurj_stableToSingularity`: it is essentially
+  surjective.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.isEquivalence_stableToSingularity`: *the
+  Keller–Vossieck theorem*, it is an equivalence.
 
 ## References
 
-* Bernhard Keller, Dieter Vossieck, *Sous les catégories dérivées*, C. R. Acad. Sci. Paris
-  **305** (1987), 225--228, Example 2.3.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Math. **67** (1990),
-  379--417, Section 4, for morphisms of `Dᵇ(E)` computed in `D⁺(E) ≃ K⁺(inj E)` without
-  idempotent completeness.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Sections 10--13, for acyclic complexes, resolutions and
+* Bernhard Keller, Dieter Vossieck, _Sous les catégories dérivées_, C. R. Acad. Sci. Paris
+  *305* (1987), 225--228, Example 2.3.
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Math. *67* (1990), 379--417,
+  Section 4, for morphisms of $`D^b(E)` computed in $`D^+(E) \simeq K^+(\operatorname{inj}(E))`
+  without idempotent completeness.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Sections 10--13, for acyclic complexes, resolutions and
   Frobenius exact categories.
 -/
 
@@ -77,22 +83,22 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
 
-/-! ### Injective resolutions in `K⁺(C)` -/
+/-! ### Injective resolutions in $`K^+(C)` -/
 
 section Resolutions
 
-/-- The object `M` in degree zero, in `K⁺(C)`. -/
+/-- The object {lean}`M` in degree zero, in $`K^+(C)`. -/
 private noncomputable abbrev singlePlus (M : C) : _root_.HomotopyCategory.Plus C :=
   (HomotopyCategory.Bounded.toPlus C).obj ((HomotopyCategory.Bounded.singleFunctor C 0).obj M)
 
 variable {E : ExactStructure C} (hE : E.EnoughInjectives)
 
-/-- The injective resolution of `M`, in `K⁺(C)`. -/
+/-- The injective resolution of {lean}`M`, in $`K^+(C)`. -/
 private noncomputable abbrev resPlus (M : C) : _root_.HomotopyCategory.Plus C :=
   ⟨(_root_.HomotopyCategory.quotient C (.up ℤ)).obj (hE.stalkResolution M),
     (_root_.HomotopyCategory.plus_quotient_obj_iff _).2 ⟨0, inferInstance⟩⟩
 
-/-- The injective resolution of `M`, as a morphism of `K⁺(C)`. -/
+/-- The injective resolution of {lean}`M`, as a morphism of $`K^+(C)`. -/
 private noncomputable abbrev resHom (M : C) : singlePlus M ⟶ resPlus hE M :=
   (HomotopyCategory.Bounded.toPlus C).map (singleFunctorObjIsoMk 0 M).hom ≫
     ObjectProperty.homMk
@@ -112,8 +118,9 @@ private theorem injectivePlus_resPlus (M : C) : E.injectivePlus (resPlus hE M) :
   (E.injectivePlus_iff _).2 ((E.plusInjective_iff _).2
     ⟨_, ⟨0, inferInstance⟩, hE.isInjective_stalkResolution_X M, ⟨Iso.refl _⟩⟩)
 
-/-- The square of resolutions of `f : M ⟶ N` along `φ : I_M ⟶ I_N` commutes in `K⁺(C)` exactly
-when the corresponding square of complexes commutes in the homotopy category. -/
+/-- The square of resolutions of $`f : M \longrightarrow N` along
+$`\varphi : I_M \longrightarrow I_N` commutes in $`K^+(C)` exactly when the corresponding square of
+complexes commutes in the homotopy category. -/
 private theorem toPlus_map_comp_resHom_eq_iff {M N : C} (f : M ⟶ N)
     (φ : hE.stalkResolution M ⟶ hE.stalkResolution N) :
     (HomotopyCategory.Bounded.toPlus C).map ((HomotopyCategory.Bounded.singleFunctor C 0).map f) ≫
@@ -130,8 +137,8 @@ private theorem toPlus_map_comp_resHom_eq_iff {M N : C} (f : M ⟶ N)
   simp only [ObjectProperty.hom_ext_iff, ObjectProperty.FullSubcategory.comp_hom,
     ObjectProperty.homMk_hom, ObjectProperty.ιOfLE_map, ← Functor.map_comp]
 
-/-- A map of injective resolutions lifting the image of `f : M ⟶ N` in `K⁺(C)` restricts to `f`
-on the cycles in degree zero. -/
+/-- A map of injective resolutions lifting the image of $`f : M \longrightarrow N` in $`K^+(C)`
+restricts to {lean}`f` on the cycles in degree zero. -/
 private theorem cyclesMap_zero_eq {M N : C} (f : M ⟶ N)
     (φ : hE.stalkResolution M ⟶ hE.stalkResolution N)
     (h : resHom hE M ≫ ObjectProperty.homMk ((_root_.HomotopyCategory.quotient C (.up ℤ)).map φ) =
@@ -145,9 +152,10 @@ private theorem cyclesMap_zero_eq {M N : C} (f : M ⟶ N)
       ((toPlus_map_comp_resHom_eq_iff hE f φ).1 h.symm).symm)
 
 include hE in
-/-- Let `s : X ⟶ Z` be inverted in `Dᵇ(E)` and `ρ : X' ⟶ R` in `D⁺(E)`. If `J : Z ⟶ R`
-satisfies `f ≫ ρ = s ≫ J` in `K⁺(C)`, and `t ≫ J` is the image of `γ` followed by `ρ` in
-`D⁺(E)`, then `t ≫ s⁻¹ ≫ f = γ` in `Dᵇ(E)`. -/
+/-- Let $`s : X \longrightarrow Z` be inverted in $`D^b(E)` and $`\rho : X' \longrightarrow R` in
+$`D^+(E)`. If $`J : Z \longrightarrow R` satisfies $`f \gg \rho = s \gg J` in $`K^+(C)`, and
+$`t \gg J` is the image of {lean}`γ` followed by {lean}`ρ` in $`D^+(E)`, then
+$`t \gg s^{-1} \gg f = \gamma` in $`D^b(E)`. -/
 private theorem Q_map_comp_inv_comp_eq {X X' Y Z : HomotopyCategory.Bounded C}
     {R : _root_.HomotopyCategory.Plus C} (s : X ⟶ Z) [IsIso ((BoundedDerivedCategory.Q E).map s)]
     (t : Y ⟶ Z) (f : X ⟶ X') (ρ : (HomotopyCategory.Bounded.toPlus C).obj X' ⟶ R)
@@ -191,8 +199,9 @@ section Faithfulness
 variable {E : ExactStructure C} (hF : E.IsFrobenius)
 include hF
 
-/-- If the image of `f : M ⟶ N` in `Dᵇ(E)` factors through the class of a bounded complex of
-projectives, then `f` lifts to an eventually null-homotopic map of injective resolutions. -/
+/-- If the image of $`f : M \longrightarrow N` in $`D^b(E)` factors through the class of a bounded
+complex of projectives, then {lean}`f` lifts to an eventually null-homotopic map of injective
+resolutions. -/
 private theorem exists_isEventuallyNullHomotopic {M N : C} (f : M ⟶ N)
     (K : CochainComplex.Bounded C) (hK : ∀ n, E.isProjective (K.obj.X n))
     (a : (BoundedDerivedCategory.Q E).obj ((HomotopyCategory.Bounded.singleFunctor C 0).obj M) ⟶
@@ -244,7 +253,7 @@ private theorem exists_isEventuallyNullHomotopic {M N : C} (f : M ⟶ N)
   congr 1
   exact ObjectProperty.hom_ext _ hφ
 
-/-- **Faithfulness in the Keller–Vossieck theorem**: a morphism of a Frobenius exact category which
+/-- *Faithfulness in the Keller–Vossieck theorem*: a morphism of a Frobenius exact category which
 vanishes in the singularity category factors through a projective object. -/
 theorem mem_projectiveStableIdeal_of_singleToSingularity_map_eq_zero {M N : C} (f : M ⟶ N)
     (hf : E.singleToSingularity.map f = 0) : f ∈ E.projectiveStableIdeal.hom M N := by
@@ -265,14 +274,15 @@ theorem mem_projectiveStableIdeal_of_singleToSingularity_map_eq_zero {M N : C} (
     (fun k ↦ (hF.injective_iff_projective _).1 (hE.isInjective_stalkResolution_X M k))
       hnull).comp_right _).comp_left _
 
-/-- **The kernel of `C ⥤ D_sg(E)`** for a Frobenius exact structure: a morphism vanishes in the
+/-- *The kernel of $`C \to D_{sg}(E)`* for a Frobenius exact structure: a morphism vanishes in the
 singularity category exactly when it factors through a projective object. -/
 theorem kerIdeal_singleToSingularity :
     E.singleToSingularity.kerIdeal = E.projectiveStableIdeal :=
   le_antisymm (fun _ _ f hf ↦ hF.mem_projectiveStableIdeal_of_singleToSingularity_map_eq_zero f
     ((Functor.mem_kerIdeal_hom _).1 hf)) E.projectiveStableIdeal_le_kerIdeal_singleToSingularity
 
-/-- **The functor `stable(E) ⥤ D_sg(E)` is faithful** for a Frobenius exact structure. -/
+/-- *The functor $`\operatorname{stable}(E) \to D_{sg}(E)` is faithful* for a Frobenius exact
+structure. -/
 theorem faithful_stableToSingularity : E.stableToSingularity.Faithful := by
   rw [stableToSingularity_eq, MorphismIdeal.faithful_lift_iff, hF.kerIdeal_singleToSingularity]
 
@@ -289,9 +299,12 @@ private theorem isProjective_X_of_isIso (hF : E.IsFrobenius) {T I : CochainCompl
     (hI : ∀ l, E.isInjective (I.X l)) (l : ℤ) [IsIso (j.f l)] : E.isProjective (T.X l) :=
   E.isProjective.prop_of_iso (asIso (j.f l)).symm ((hF.injective_iff_projective _).1 (hI l))
 
-/-- **The truncated resolution of an object.** The injective resolution `I_M` of `M`, cut off above
-degree `k + 1`, is a bounded complex `T` under `M` with acyclic mapping cone, whose terms below
-`k + 1` are projective and whose top term is the object of cycles `Zᵏ⁺¹` of `I_M`. -/
+/-- *The truncated resolution of an object.* The injective resolution $`I_M` of {lean}`M`, cut off
+above degree $`k + 1`, is a bounded complex
+{name (full := TauCeti.ExactStructure.IsFrobenius.StalkTruncation.T)}`T` under {lean}`M` with
+acyclic mapping cone, whose terms below $`k + 1` are projective and whose top term is the object of
+cycles $`Z^{k+1}` of $`I_M`.
+-/
 private structure StalkTruncation (hF : E.IsFrobenius) (M : C) (k : ℕ) where
   T : CochainComplex C ℤ
   j : T ⟶ hF.enoughInjectives.stalkResolution M
@@ -327,19 +340,23 @@ private theorem nonempty_stalkTruncation (hF : E.IsFrobenius) (M : C) (k : ℕ) 
   have := hiso l (by lia)
   exact isProjective_X_of_isIso hF j (hE.isInjective_stalkResolution_X M) l
 
-/-- The class of the truncated resolution `T` in `Kᵇ(C)`. -/
+/-- The class of the truncated resolution
+{name (full := TauCeti.ExactStructure.IsFrobenius.StalkTruncation.T)}`T` in $`K^b(C)`. -/
 private abbrev StalkTruncation.obj {hF : E.IsFrobenius} {M : C} {k : ℕ}
     (τ : StalkTruncation hF M k) : HomotopyCategory.Bounded C :=
   HomotopyCategory.Bounded.mk τ.T τ.bounded
 
-/-- The inclusion of the top term of `T`, placed in degree `k + 1`, into `T` in `Kᵇ(C)`. -/
+/-- The inclusion of the top term of
+{name (full := TauCeti.ExactStructure.IsFrobenius.StalkTruncation.T)}`T`, placed in degree $`k + 1`,
+into {name (full := TauCeti.ExactStructure.IsFrobenius.StalkTruncation.T)}`T` in $`K^b(C)`. -/
 private noncomputable abbrev StalkTruncation.sT {hF : E.IsFrobenius} {M : C} {k : ℕ}
     (τ : StalkTruncation hF M k) :
     HomotopyCategory.Bounded.mk _
       (CochainComplex.bounded_single ((k + 1 : ℕ) : ℤ) (τ.T.X ((k + 1 : ℕ) : ℤ))) ⟶ τ.obj :=
   mkMap (τ.T.ιTop _)
 
-/-- The quasi-isomorphism from `M` in degree zero to the truncated resolution `T` in `Kᵇ(C)`. -/
+/-- The quasi-isomorphism from {lean}`M` in degree zero to the truncated resolution
+{name (full := TauCeti.ExactStructure.IsFrobenius.StalkTruncation.T)}`T` in $`K^b(C)`. -/
 private noncomputable abbrev StalkTruncation.sR {hF : E.IsFrobenius} {M : C} {k : ℕ}
     (τ : StalkTruncation hF M k) :
     (HomotopyCategory.Bounded.singleFunctor C 0).obj M ⟶ τ.obj :=
@@ -353,7 +370,9 @@ private instance {hF : E.IsFrobenius} {M : C} {k : ℕ} (τ : StalkTruncation hF
         (X := HomotopyCategory.Bounded.mk _ (CochainComplex.bounded_single 0 M))
         (Y := τ.obj) τ.r' τ.acyclic))
 
-/-- The inclusion of the top term of `T` into `M` in `Dᵇ(E)`, inverted in `D_sg(E)`. -/
+/-- The inclusion of the top term of
+{name (full := TauCeti.ExactStructure.IsFrobenius.StalkTruncation.T)}`T` into {lean}`M` in
+$`D^b(E)`, inverted in $`D_{sg}(E)`. -/
 private noncomputable abbrev StalkTruncation.δ {hF : E.IsFrobenius} {M : C} {k : ℕ}
     (τ : StalkTruncation hF M k) :
     (BoundedDerivedCategory.Q E).obj (HomotopyCategory.Bounded.mk _
@@ -369,8 +388,9 @@ private instance {hF : E.IsFrobenius} {M : C} {k : ℕ} (τ : StalkTruncation hF
   simp only [StalkTruncation.δ, Functor.map_comp, Functor.map_inv]
   infer_instance
 
-/-- Every map from the top term of a truncated resolution of `M`, placed in degree `k + 1`, to the
-injective resolution of `N` factors as `ιTop ≫ j ≫ Φ` through a map of resolutions `Φ`. -/
+/-- Every map from the top term of a truncated resolution of {lean}`M`, placed in degree $`k + 1`,
+to the injective resolution of {lean}`N` factors as $`\iota_{\mathrm{Top}} \gg j \gg \Phi` through a
+map of resolutions $`\Phi`. -/
 private theorem StalkTruncation.exists_ιTop_comp_eq {hF : E.IsFrobenius} {M N : C} {k : ℕ}
     (τ : StalkTruncation hF M k)
     (g : (HomologicalComplex.single C (.up ℤ) ((k + 1 : ℕ) : ℤ)).obj
@@ -402,8 +422,8 @@ private theorem StalkTruncation.exists_ιTop_comp_eq {hF : E.IsFrobenius} {M N :
   rw [Iso.inv_hom_id_assoc, ← τ.θ_hom_comp_i, Category.assoc, ← TailData.cyclesMap_i, hΦ]
   simp only [Category.assoc, TailData.liftZ_i, Iso.hom_inv_id_assoc, y]
 
-/-- A map of resolutions `Φ : I_M ⟶ I_N`, restricted along a truncated resolution of `M`, extends
-in `K⁺(C)` the image of its map of cycles in degree zero. -/
+/-- A map of resolutions $`\Phi : I_M \longrightarrow I_N`, restricted along a truncated resolution
+of {lean}`M`, extends in $`K^+(C)` the image of its map of cycles in degree zero. -/
 private theorem StalkTruncation.toPlus_map_comp_resHom {hF : E.IsFrobenius} {M N : C} {k : ℕ}
     (τ : StalkTruncation hF M k)
     (Φ : hF.enoughInjectives.stalkResolution M ⟶ hF.enoughInjectives.stalkResolution N)
@@ -439,8 +459,8 @@ section Fullness
 variable {E : ExactStructure C} (hF : E.IsFrobenius)
 include hF
 
-/-- In `Dᵇ(E)`, every morphism from an object placed in degree `n` to the class of a bounded
-complex of projectives vanishing above degree `b < n` is zero. -/
+/-- In $`D^b(E)`, every morphism from an object placed in degree {lean}`n` to the class of a bounded
+complex of projectives vanishing above degree $`b < n` is zero. -/
 private theorem eq_zero_of_isStrictlyLE {n b : ℤ} (hbn : b < n) (A : C)
     (K : CochainComplex.Bounded C) [K.obj.IsStrictlyLE b] (hK : ∀ l, E.isProjective (K.obj.X l))
     (z : (BoundedDerivedCategory.Q E).obj
@@ -465,8 +485,8 @@ private theorem eq_zero_of_isStrictlyLE {n b : ℤ} (hbn : b < n) (A : C)
     simp
   rw [hg0, Functor.map_zero]
 
-/-- Given maps `δ k` to `X₀` from objects placed in degree `k + 1`, every map from `X₀` to an
-object of `Kᵇ(proj E)` is killed by some `δ k`. -/
+/-- Given maps $`\delta k` to {lean}`X₀` from objects placed in degree $`k + 1`, every map from
+{lean}`X₀` to an object of $`K^b(\operatorname{proj}(E))` is killed by some $`\delta k`. -/
 private theorem exists_comp_eq_zero_of_boundedProjective {X₀ : E.BoundedDerivedCategory}
     (A : ℕ → C) (δ : ∀ k : ℕ, (BoundedDerivedCategory.Q E).obj (HomotopyCategory.Bounded.mk _
       (CochainComplex.bounded_single ((k + 1 : ℕ) : ℤ) (A k))) ⟶ X₀)
@@ -479,7 +499,7 @@ private theorem exists_comp_eq_zero_of_boundedProjective {X₀ : E.BoundedDerive
   rw [← cancel_mono e.hom, zero_comp, Category.assoc]
   exact eq_zero_of_isStrictlyLE hF (by lia : b < ((b.toNat + 1 : ℕ) : ℤ)) _ K' hK' _
 
-/-- **Fullness in the Keller–Vossieck theorem**: every morphism between objects of a Frobenius exact
+/-- *Fullness in the Keller–Vossieck theorem*: every morphism between objects of a Frobenius exact
 category in the singularity category comes from a morphism of the category. -/
 theorem singleToSingularity_map_surjective (M N : C) :
     Function.Surjective (E.singleToSingularity.map : (M ⟶ N) → _) := by
@@ -514,17 +534,19 @@ theorem singleToSingularity_map_surjective (M N : C) :
   rw [← cancel_epi ((SingularityCategory.Q E).map (τ k).δ), hh, ← key]
   simp only [StalkTruncation.δ, Functor.comp_map, Functor.map_comp, Category.assoc]
 
-/-- The functor `C ⥤ D_sg(E)` is full for a Frobenius exact structure. -/
+/-- The functor $`C \to D_{sg}(E)` is full for a Frobenius exact structure. -/
 theorem full_singleToSingularity : E.singleToSingularity.Full :=
   ⟨hF.singleToSingularity_map_surjective _ _⟩
 
-/-- **The functor `stable(E) ⥤ D_sg(E)` is full** for a Frobenius exact structure. -/
+/-- *The functor $`\operatorname{stable}(E) \to D_{sg}(E)` is full* for a Frobenius exact structure.
+-/
 theorem full_stableToSingularity : E.stableToSingularity.Full := by
   have := hF.full_singleToSingularity
   rw [stableToSingularity_eq]
   infer_instance
 
-/-- **The functor `stable(E) ⥤ D_sg(E)` is fully faithful** for a Frobenius exact structure. -/
+/-- *The functor $`\operatorname{stable}(E) \to D_{sg}(E)` is fully faithful* for a Frobenius exact
+structure. -/
 noncomputable def fullyFaithfulStableToSingularity : E.stableToSingularity.FullyFaithful :=
   have := hF.full_stableToSingularity
   have := hF.faithful_stableToSingularity
@@ -536,7 +558,7 @@ end Fullness
 
 section SingularitySingle
 
-/-- The object `X` placed in degree `a`, in the singularity category. -/
+/-- The object {lean}`X` placed in degree {lean}`a`, in the singularity category. -/
 private noncomputable abbrev sg (E : ExactStructure C) (a : ℤ) (X : C) : E.SingularityCategory :=
   (SingularityCategory.Q E).obj ((BoundedDerivedCategory.Q E).obj
     ((HomotopyCategory.Bounded.singleFunctor C a).obj X))
@@ -556,9 +578,10 @@ private noncomputable def sgIsoOfStableIso (a : ℤ) {X Y : C}
       E.stableToSingularity.mapIso e ≪≫ E.stableToSingularityObjIso Y ≪≫
         ((S.shiftIso a 0 a (add_zero a)).app Y).symm)
 
-/-- Let `r : L ⟶ T` be a map of bounded complexes with acyclic mapping cone, where `T` vanishes
-above degree `n` and its terms below `n` are projective. Then `L` is isomorphic in the singularity
-category to the top term `Tⁿ` placed in degree `n`. -/
+/-- Let $`r : L \longrightarrow T` be a map of bounded complexes with acyclic mapping cone, where
+{lean}`T` vanishes above degree {lean}`n` and its terms below {lean}`n` are projective. Then
+{lean}`L` is isomorphic in the singularity category to the top term $`T^n` placed in degree
+{lean}`n`. -/
 private noncomputable def sgIsoOfTruncation {L T : CochainComplex C ℤ}
     (hL : CochainComplex.bounded C L) (hT : CochainComplex.bounded C T) (n : ℤ)
     [T.IsStrictlyLE n] (hP : ∀ l < n, E.isProjective (T.X l)) (r : L ⟶ T)
@@ -589,8 +612,8 @@ section EssentialSurjectivity
 variable {E : ExactStructure C} (hF : E.IsFrobenius)
 include hF
 
-/-- The object of cycles `Zᵏ⁺¹` of the injective resolution of `M`, placed in degree `k + 1`, is
-isomorphic to `M` in the singularity category. -/
+/-- The object of cycles $`Z^{k+1}` of the injective resolution of {lean}`M`, placed in degree
+$`k + 1`, is isomorphic to {lean}`M` in the singularity category. -/
 private theorem nonempty_sg_Z_iso (M : C) (k : ℕ) :
     Nonempty (sg E ((k + 1 : ℕ) : ℤ) ((hF.enoughInjectives.stalkTailData M).Z (k + 1)) ≅
       sg E 0 M) := by
@@ -602,7 +625,7 @@ private theorem nonempty_sg_Z_iso (M : C) (k : ℕ) :
         (BoundedDerivedCategory.Q E ⋙ SingularityCategory.Q E).mapIso
           (singleFunctorObjIsoMk 0 M).symm⟩
 
-/-- Every object is, in the stable category, isomorphic to the object of cycles `Zᵗ` of the
+/-- Every object is, in the stable category, isomorphic to the object of cycles $`Z^t` of the
 injective resolution of some object. -/
 private theorem exists_Z_iso (t : ℕ) (Z : C) : ∃ M : C,
     Nonempty (E.projectiveStableFunctor.obj ((hF.enoughInjectives.stalkTailData M).Z t) ≅
@@ -640,7 +663,7 @@ private theorem exists_sg_iso_of_bounded (L : CochainComplex C ℤ)
       have := hiso l (by lia)
       exact isProjective_X_of_isIso hF j hI l) r' hcone⟩⟩
 
-/-- **Essential surjectivity in the Keller–Vossieck theorem**: every object of the singularity
+/-- *Essential surjectivity in the Keller–Vossieck theorem*: every object of the singularity
 category of a Frobenius exact category is isomorphic to an object of the category placed in degree
 zero. -/
 theorem essSurj_singleToSingularity : E.singleToSingularity.EssSurj where
@@ -659,15 +682,15 @@ theorem essSurj_singleToSingularity : E.singleToSingularity.EssSurj where
     exact ⟨M, ⟨eqToIso (E.singleToSingularity_obj M) ≪≫ e''.symm ≪≫ sgIsoOfStableIso _ e' ≪≫
       e.symm ≪≫ e₀⟩⟩
 
-/-- The functor `stable(E) ⥤ D_sg(E)` is essentially surjective for a Frobenius exact
-structure. -/
+/-- The functor $`\operatorname{stable}(E) \to D_{sg}(E)` is essentially surjective for a Frobenius
+exact structure. -/
 theorem essSurj_stableToSingularity : E.stableToSingularity.EssSurj := by
   have := hF.essSurj_singleToSingularity
   rw [stableToSingularity_eq]
   infer_instance
 
-/-- **The Keller–Vossieck theorem**: for a Frobenius exact category, the functor
-`stable(E) ⥤ D_sg(E)` placing an object in degree zero is an equivalence. -/
+/-- *The Keller–Vossieck theorem*: for a Frobenius exact category, the functor
+$`\operatorname{stable}(E) \to D_{sg}(E)` placing an object in degree zero is an equivalence. -/
 theorem isEquivalence_stableToSingularity : E.stableToSingularity.IsEquivalence :=
   { faithful := hF.faithful_stableToSingularity
     full := hF.full_stableToSingularity

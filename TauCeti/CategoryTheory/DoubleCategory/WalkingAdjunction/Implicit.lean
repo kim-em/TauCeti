@@ -9,6 +9,9 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Universal
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Comparison
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Adjunction
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The walking adjunction in implicit 2-categories
@@ -19,20 +22,30 @@ uses only the empty-vertical presentation; it requires no representation or chos
 composites of generators. Forgetting the presentations recovers the universal
 extension of the full specified adjunction, including its unit and counit.
 
-Packaging the generating adjunction inside `implicitTwoCategory` as `implicitAdjunction`
-and `implicitSingletonAdjunction` yields direct unit and counit evaluation lemmas
-(`implicitExtension_map₂_unit`, `implicitExtension_map₂_counit`), a bijective
-correspondence `implicitAdjunctionEquiv` between horizontal singleton-path adjunctions
-in `D` and `ImplicitTwoFunctor implicitTwoCategory D` functorially in `D`
-(`implicitExtension_id`, `implicitExtension_comp`, `implicitAdjunctionEquiv_comp`), and
-extensionality from unit and counit images (`implicitTwoFunctor_ext_unit_counit`).
+Packaging the generating adjunction inside
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`implicitTwoCategory` as
+{forward (full := TauCeti.WalkingAdjunction.implicitAdjunction)}`implicitAdjunction` and
+{forward (full := TauCeti.WalkingAdjunction.implicitSingletonAdjunction)}`implicitSingletonAdjunction`
+yields direct unit and counit evaluation lemmas
+({forward (full := TauCeti.WalkingAdjunction.implicitExtension_map₂_unit)}`implicitExtension_map₂_unit`,
+{forward (full := TauCeti.WalkingAdjunction.implicitExtension_map₂_counit)}`implicitExtension_map₂_counit`),
+a bijective correspondence
+{forward (full := TauCeti.WalkingAdjunction.implicitAdjunctionEquiv)}`implicitAdjunctionEquiv`
+between horizontal singleton-path adjunctions in $`D` and
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`ImplicitTwoFunctor implicitTwoCategory D`
+functorially in $`D`
+({forward (full := TauCeti.WalkingAdjunction.implicitExtension_id)}`implicitExtension_id`,
+{forward (full := TauCeti.WalkingAdjunction.implicitExtension_comp)}`implicitExtension_comp`,
+{forward (full := TauCeti.WalkingAdjunction.implicitAdjunctionEquiv_comp)}`implicitAdjunctionEquiv_comp`),
+and extensionality from unit and counit images
+({forward (full := TauCeti.WalkingAdjunction.implicitTwoFunctor_ext_unit_counit)}`implicitTwoFunctor_ext_unit_counit`).
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 -/
 
 public section
@@ -153,7 +166,7 @@ theorem implicitExtension_unique (K : ImplicitTwoFunctor implicitTwoCategory D)
   apply ImplicitTwoFunctor.ext
   rw [← recover K.toStrictPseudofunctor, h, implicitExtension_toStrictPseudofunctor]
 
-/-- The generating adjunction `f ⊣ g` inside the empty-vertical implicit 2-category
+/-- The generating adjunction {lean}`f ⊣ g` inside the empty-vertical implicit 2-category
 presentation of the walking adjunction. -/
 @[expose]
 def implicitAdjunction :
@@ -183,7 +196,8 @@ private theorem cellEquiv_eqToHom_inclusion_map₂_eqToHom
   erw [GlobularDouble.cellEquiv_cast, GlobularDouble.inclusion_map₂, eqToHom_refl,
     eqToHom_refl, Category.id_comp, Category.comp_id]
 
-/-- Removing the empty-vertical presentation from `implicitAdjunction`'s unit recovers `unit`. -/
+/-- Removing the empty-vertical presentation from {name}`implicitAdjunction`'s unit recovers
+{name}`unit`. -/
 @[simp]
 theorem implicitAdjunction_unit_cell :
     GlobularDouble.cellEquiv WalkingAdjunction (𝟙 plus) (f ≫ g)
@@ -192,8 +206,8 @@ theorem implicitAdjunction_unit_cell :
   rw [StrictPseudofunctor.mapAdjunction_unit']
   exact cellEquiv_eqToHom_inclusion_map₂_eqToHom _ _ adjunction.unit (heq_of_eq adjunction_unit)
 
-/-- Removing the empty-vertical presentation from `implicitAdjunction`'s counit recovers
-`counit`. -/
+/-- Removing the empty-vertical presentation from {name}`implicitAdjunction`'s counit recovers
+{name}`counit`. -/
 @[simp]
 theorem implicitAdjunction_counit_cell :
     GlobularDouble.cellEquiv WalkingAdjunction (g ≫ f) (𝟙 minus)
@@ -202,7 +216,7 @@ theorem implicitAdjunction_counit_cell :
   rw [StrictPseudofunctor.mapAdjunction_counit']
   exact cellEquiv_eqToHom_inclusion_map₂_eqToHom _ _ adjunction.counit (heq_of_eq adjunction_counit)
 
-/-- Evaluating the implicit generating adjunction recovers `WalkingAdjunction.adjunction`. -/
+/-- Evaluating the implicit generating adjunction recovers {name}`WalkingAdjunction.adjunction`. -/
 @[simp]
 theorem evaluation_mapAdjunction_implicitAdjunction :
     (GlobularDouble.evaluation WalkingAdjunction).mapAdjunction implicitAdjunction =
@@ -217,7 +231,7 @@ theorem evaluation_mapAdjunction_implicitAdjunction :
   exact HEq.rfl
 
 /-- The generating adjunction packaged as a horizontal singleton-path adjunction in
-`implicitTwoCategory`. Its body is exposed so its endpoints and generating arrows compute in
+{name}`implicitTwoCategory`. Its body is exposed so its endpoints and generating arrows compute in
 dependent adjunction types. -/
 @[expose]
 def implicitSingletonAdjunction :
@@ -246,8 +260,8 @@ theorem implicitSingletonAdjunction_right :
 theorem implicitSingletonAdjunction_adj :
     implicitSingletonAdjunction.adj = implicitAdjunction := (rfl)
 
-/-- Evaluating `implicitExtension` on the generating unit recovers `A.unit` up to free-path
-evaluation equalities. -/
+/-- Evaluating {name}`implicitExtension` on the generating unit recovers {lean}`A.unit` up to
+free-path evaluation equalities. -/
 @[simp]
 theorem implicitExtension_map₂_unit :
     (implicitExtension D F G A).map₂ implicitAdjunction.unit =
@@ -259,8 +273,8 @@ theorem implicitExtension_map₂_unit :
   erw [implicitAdjunction_unit_cell]
   exact A.walkingExtension_map₂_unit
 
-/-- Evaluating `implicitExtension` on the generating counit recovers `A.counit` up to free-path
-evaluation equalities. -/
+/-- Evaluating {name}`implicitExtension` on the generating counit recovers {lean}`A.counit` up to
+free-path evaluation equalities. -/
 @[simp]
 theorem implicitExtension_map₂_counit :
     (implicitExtension D F G A).map₂ implicitAdjunction.counit =
@@ -272,8 +286,8 @@ theorem implicitExtension_map₂_counit :
   erw [implicitAdjunction_counit_cell]
   exact A.walkingExtension_map₂_counit
 
-/-- Restricting the implicit extension along `implicitSingletonAdjunction` recovers
-`⟨a, b, F, G, A⟩`. -/
+/-- Restricting the implicit extension along {name}`implicitSingletonAdjunction` recovers
+$`\langle a, b, F, G, A\rangle`. -/
 @[simp]
 theorem implicitExtension_mapSingletonAdjunction :
     (implicitExtension D F G A).mapSingletonAdjunction implicitSingletonAdjunction =
@@ -287,8 +301,8 @@ theorem implicitExtension_mapSingletonAdjunction :
     heq_of_eq (StrictPseudofunctor.comp_mapAdjunction _ _ _).symm
   exact h.trans (implicitExtension_mapAdjunction_heq D F G A)
 
-/-- Every generator-preserving strict 2-functor from `implicitTwoCategory` is the universal
-implicit extension of its image of `implicitSingletonAdjunction`. -/
+/-- Every generator-preserving strict 2-functor from {name}`implicitTwoCategory` is the universal
+implicit extension of its image of {name}`implicitSingletonAdjunction`. -/
 @[simp]
 theorem implicitExtension_restrict (K : ImplicitTwoFunctor implicitTwoCategory D) :
     implicitExtension D (K.generator .f) (K.generator .g)
@@ -303,7 +317,7 @@ theorem implicitExtension_restrict (K : ImplicitTwoFunctor implicitTwoCategory D
   rw [implicitSingletonAdjunction_adj] at h
   exact h
 
-/-- Extending the generating singleton-path adjunction inside `implicitTwoCategory` gives the
+/-- Extending the generating singleton-path adjunction inside {name}`implicitTwoCategory` gives the
 identity implicit 2-functor. -/
 @[simp]
 theorem implicitExtension_id :
@@ -351,8 +365,8 @@ theorem implicitExtension_comp {O₂ : Type u₂} {H₂ : Quiver.{h₂} O₂}
       A.walkingExtension_mapAdjunction_heq).trans
       (ImplicitTwoFunctor.mapSingletonAdjunction_adj_heq K ⟨a, b, F, G, A⟩).symm
 
-/-- Generator-preserving strict 2-functors out of the walking adjunction into an implicit
-2-category `D` correspond bijectively to horizontal singleton-path adjunctions in `D`. Its body is
+/-- Generator-preserving strict 2-functors out of the walking adjunction into an implicit 2-category
+{lean}`D` correspond bijectively to horizontal singleton-path adjunctions in {lean}`D`. Its body is
 exposed so object and generator projections compute in dependent adjunction types. -/
 @[expose]
 def implicitAdjunctionEquiv (D : ImplicitTwoCategory.{s} O H) :
@@ -373,14 +387,14 @@ theorem implicitAdjunctionEquiv_symm_apply (K : ImplicitTwoFunctor implicitTwoCa
     (implicitAdjunctionEquiv D).symm K =
       K.mapSingletonAdjunction implicitSingletonAdjunction := (rfl)
 
-/-- Under `implicitAdjunctionEquiv`, the generating singleton-path adjunction corresponds to
+/-- Under {name}`implicitAdjunctionEquiv`, the generating singleton-path adjunction corresponds to
 the identity implicit 2-functor. -/
 theorem implicitAdjunctionEquiv_id :
     implicitAdjunctionEquiv implicitTwoCategory implicitSingletonAdjunction =
       ImplicitTwoFunctor.id implicitTwoCategory :=
   implicitExtension_id
 
-/-- Postcomposition with an implicit 2-functor commutes with `implicitAdjunctionEquiv`. -/
+/-- Postcomposition with an implicit 2-functor commutes with {name}`implicitAdjunctionEquiv`. -/
 theorem implicitAdjunctionEquiv_comp {O₂ : Type u₂} {H₂ : Quiver.{h₂} O₂}
     {D₂ : ImplicitTwoCategory.{s₂} O₂ H₂}
     (A : StrictDoubleCategory.HorizontalSingletonAdjunction D)
@@ -390,7 +404,7 @@ theorem implicitAdjunctionEquiv_comp {O₂ : Type u₂} {H₂ : Quiver.{h₂} O�
   implicitExtension_comp D A.left A.right A.adj K
 
 /-- Postcomposition with an implicit 2-functor commutes with the inverse of
-`implicitAdjunctionEquiv`. -/
+{name}`implicitAdjunctionEquiv`. -/
 theorem implicitAdjunctionEquiv_symm_comp {O₂ : Type u₂} {H₂ : Quiver.{h₂} O₂}
     {D₂ : ImplicitTwoCategory.{s₂} O₂ H₂}
     (K₁ : ImplicitTwoFunctor implicitTwoCategory D) (K₂ : ImplicitTwoFunctor D D₂) :
@@ -398,7 +412,7 @@ theorem implicitAdjunctionEquiv_symm_comp {O₂ : Type u₂} {H₂ : Quiver.{h�
       K₂.mapSingletonAdjunction ((implicitAdjunctionEquiv D).symm K₁) := by
   simp
 
-/-- Two generator-preserving strict 2-functors from `implicitTwoCategory` are equal if they
+/-- Two generator-preserving strict 2-functors from {name}`implicitTwoCategory` are equal if they
 agree on the two objects, the two generating arrows, and the generating unit and counit. -/
 theorem implicitTwoFunctor_ext_unit_counit
     {K₁ K₂ : ImplicitTwoFunctor implicitTwoCategory D}

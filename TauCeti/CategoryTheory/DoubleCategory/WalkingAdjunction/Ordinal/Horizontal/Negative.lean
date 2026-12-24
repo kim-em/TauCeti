@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Ne
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal
 public import Mathlib.CategoryTheory.Functor.Currying
 
+set_option doc.verso true
+
 /-!
 # Horizontal composition of negative walking-adjunction cells
 
@@ -20,10 +22,10 @@ transports. They identify the full two-variable composition functor.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse cell reversal and the positive ordinal comparisons, together with Mathlib's
 opposite monoidal structure and Robin Carlier's ordinal-sum tensor product.

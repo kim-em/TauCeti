@@ -16,34 +16,45 @@ import Mathlib.Algebra.DirectSum.Finsupp
 import TauCeti.GroupTheory.FreeGroup.GeneratorEquiv
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Left Kan extension of free abelian and tensor functors along a category of elements
 
-For a set-valued functor `X : C ⥤ Type w` with projection
-`π := Functor.Elements.π X : X.Elements ⥤ C`, this file establishes the natural identifications
-of `CategoryTheory.Functor.elementsLeftKan X` on restricted functors and on fibrewise free abelian
-group functors:
+For a set-valued functor
+{forward_lean (ns := CategoryTheory.Functor)}`X : C ⥤ Type w` with projection
+{forward_lean (ns := CategoryTheory.Functor)}`Functor.Elements.π X : X.Elements ⥤ C`,
+written $`\pi` below, this file establishes the natural identifications of
+{forward_lean (ns := CategoryTheory.Functor)}`elementsLeftKan X` on restricted functors and on
+fibrewise free abelian group functors:
 
-* `CategoryTheory.Functor.tensorTautologicalSection` and
-  `CategoryTheory.Functor.elementsLeftKanCompIso`: for any `N : C ⥤ AddCommGrpCat.{w}`,
-  `(elementsLeftKan X).obj (π ⋙ N) ≅ N ⊗ ℤ[X]`, built objectwise from
-  `finsuppLEquivDirectSum` and `TensorProduct.equivFinsuppOfBasisRight`.
-* `CategoryTheory.Functor.elementsLeftKanFreeFiberIso`: for any morphism `f : Y ⟶ X` of
-  set-valued functors, applying `elementsLeftKan X` to the free abelian group functor on
-  `fiberFunctor X f` recovers `Y ⋙ AddCommGrpCat.free`.
-* `CategoryTheory.Functor.elementsLeftKanFreeSubfunctorIso` and
-  `CategoryTheory.Functor.elementsLeftKanFreeConstIso`: specializations of
-  `elementsLeftKanFreeFiberIso` to `U.ι` (for a subfunctor `U : Subfunctor X`) and `𝟙 X`.
-* `CategoryTheory.Functor.relTautologicalSection`: the induced map of relative chains
-  `ℤ[pt] / ℤ[U'] ⟶ π ⋙ (ℤ[X] / ℤ[U])`.
+* {forward}`CategoryTheory.Functor.tensorTautologicalSection` and
+  {forward}`CategoryTheory.Functor.elementsLeftKanCompIso`: for any
+  {forward_lean (ns := CategoryTheory.Functor)}`N : C ⥤ AddCommGrpCat.{w}`,
+  $`(\operatorname{elementsLeftKan} X)(N \circ \pi) \cong N \otimes \mathbb{Z}[X]`, built
+  objectwise from {name}`finsuppLEquivDirectSum` and
+  {name}`TensorProduct.equivFinsuppOfBasisRight`.
+* {forward}`CategoryTheory.Functor.elementsLeftKanFreeFiberIso`: for any morphism
+  {forward_lean (ns := CategoryTheory.Functor)}`f : Y ⟶ X` of set-valued functors, applying
+  {forward_lean (ns := CategoryTheory.Functor)}`elementsLeftKan X` to the free abelian group
+  functor on {forward_lean (ns := CategoryTheory.Functor)}`fiberFunctor X f` recovers
+  {forward_lean (ns := CategoryTheory.Functor)}`Y ⋙ AddCommGrpCat.free`.
+* {forward}`CategoryTheory.Functor.elementsLeftKanFreeSubfunctorIso` and
+  {forward}`CategoryTheory.Functor.elementsLeftKanFreeConstIso`: specializations
+  of {forward}`CategoryTheory.Functor.elementsLeftKanFreeFiberIso` to
+  {forward_lean (ns := CategoryTheory.Functor)}`U.ι` (for a subfunctor
+  {forward_lean (ns := CategoryTheory.Functor)}`U : Subfunctor X`) and
+  {forward_lean (ns := CategoryTheory.Functor)}`𝟙 X`.
+* {forward}`CategoryTheory.Functor.relTautologicalSection`: the induced map of relative chains
+  $`\mathbb{Z}[\mathrm{pt}] / \mathbb{Z}[U'] \to (\mathbb{Z}[X] / \mathbb{Z}[U]) \circ \pi`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/TorsionTheories.lean` (declarations `New.Variety.tautologicalSection`,
-  `New.Variety.isBijective_relFreeAb_tautologicalSection`, `New.Variety.sliceEquiv`);
-  Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted and generalized to arbitrary categories,
-  morphisms of set-valued functors, and universe levels.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/TorsionTheories.lean (its declarations for the tautological section, for the
+  bijectivity of the tautological section on relative free abelian groups, and for the slice
+  equivalence); Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted and generalized to arbitrary
+  categories, morphisms of set-valued functors, and universe levels.
 -/
 
 public section
@@ -56,8 +67,9 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] (X : C ⥤ Type w)
 
-/-- For `N : C ⥤ AddCommGrpCat.{w}`, the natural map `π ⋙ N ⟶ π ⋙ (N ⊗ ℤ[X])` sending `n` at
-`(c, x)` to `n ⊗ₜ [x]`. -/
+/-- For {lean}`N : C ⥤ AddCommGrpCat.{w}`, the natural map
+$`\pi \ggg N \longrightarrow \pi \ggg (N \otimes \mathbb{Z}[X])` sending $`n` at $`(c, x)` to
+$`n \otimes [x]`. -/
 noncomputable def tensorTautologicalSection (N : C ⥤ AddCommGrpCat.{w}) :
     Elements.π X ⋙ N ⟶
       Elements.π X ⋙ ((objectwiseTensor C).obj N).obj (X ⋙ AddCommGrpCat.free) where
@@ -75,7 +87,8 @@ noncomputable def tensorTautologicalSection (N : C ⥤ AddCommGrpCat.{w}) :
     rw [hmap] at h
     exact h.symm
 
-/-- Evaluating `tensorTautologicalSection X N` at `(c, x)` sends `n` to `n ⊗ₜ [x]`. -/
+/-- Evaluating {lean}`tensorTautologicalSection X N` at $`(c, x)` sends {lean}`n` to
+$`n \otimes [x]`. -/
 -- `show` normalizes the `(Elements.π X ⋙ _).obj a` domain/codomain wrappers for `simpNF`.
 @[simp]
 lemma tensorTautologicalSection_app_apply (N : C ⥤ AddCommGrpCat.{w}) (a : X.Elements)
@@ -86,8 +99,9 @@ lemma tensorTautologicalSection_app_apply (N : C ⥤ AddCommGrpCat.{w}) (a : X.E
   rfl
 
 open Classical in
-/-- Objectwise isomorphism `((elementsLeftKan X).obj (π ⋙ N)).obj c ≅ (N ⊗ ℤ[X]).obj c`,
-constructed from `finsuppLEquivDirectSum` and `TensorProduct.equivFinsuppOfBasisRight`. -/
+/-- Objectwise isomorphism
+$`\operatorname{elementsLeftKan}(X)(\pi \ggg N)(c) \cong (N \otimes \mathbb{Z}[X])(c)`, constructed
+from {name}`finsuppLEquivDirectSum` and {name}`TensorProduct.equivFinsuppOfBasisRight`. -/
 private noncomputable def elementsLeftKanCompIsoObj (N : C ⥤ AddCommGrpCat.{w}) (c : C) :
     ((elementsLeftKan X).obj (Elements.π X ⋙ N)).obj c ≅
       (((objectwiseTensor C).obj N).obj (X ⋙ AddCommGrpCat.free)).obj c :=
@@ -98,7 +112,8 @@ private noncomputable def elementsLeftKanCompIsoObj (N : C ⥤ AddCommGrpCat.{w}
   elementsLeftKan.objIsoDirectSum X (Elements.π X ⋙ N) c ≪≫ e.toAddCommGrpIso
 
 open Classical in
-/-- Action of `(elementsLeftKanCompIsoObj X N c).hom` on the `x`-th summand inclusion. -/
+/-- Action of {lean}`(elementsLeftKanCompIsoObj X N c).hom` on the {lean}`x`-th summand inclusion.
+-/
 private lemma ι_comp_elementsLeftKanCompIsoObj_hom (N : C ⥤ AddCommGrpCat.{w}) (c : C)
     (x : X.obj c) :
     elementsLeftKan.ι X (Elements.π X ⋙ N) c x ≫ (elementsLeftKanCompIsoObj X N c).hom =
@@ -122,8 +137,9 @@ private lemma ι_comp_elementsLeftKanCompIsoObj_hom (N : C ⥤ AddCommGrpCat.{w}
   exact (congrArg (TensorProduct.equivFinsuppOfBasisRight
     (FreeAddCommGroup.basis (X.obj c))).symm h1).trans h2
 
-/-- Natural isomorphism `(elementsLeftKan X).obj (π ⋙ N) ≅ N ⊗ ℤ[X]` sending the summand at `x`
-to `n ⊗ₜ [x]`. -/
+/-- Natural isomorphism
+$`\operatorname{elementsLeftKan}(X)(\pi \ggg N) \cong N \otimes \mathbb{Z}[X]` sending the summand
+at $`x` to $`n \otimes [x]`. -/
 noncomputable def elementsLeftKanCompIso (N : C ⥤ AddCommGrpCat.{w}) :
     (elementsLeftKan X).obj (Elements.π X ⋙ N) ≅
       ((objectwiseTensor C).obj N).obj (X ⋙ AddCommGrpCat.free) :=
@@ -134,15 +150,17 @@ noncomputable def elementsLeftKanCompIso (N : C ⥤ AddCommGrpCat.{w}) :
       exact (tensorTautologicalSection X N).naturality
         (⟨f, rfl⟩ : X.elementsMk c x ⟶ X.elementsMk c' (X.map f x))
 
-/-- Action of `(elementsLeftKanCompIso X N).hom.app c` on the `x`-th summand inclusion. -/
+/-- Action of {lean}`(elementsLeftKanCompIso X N).hom.app c` on the {lean}`x`-th summand inclusion.
+-/
 @[reassoc (attr := simp)]
 lemma ι_comp_elementsLeftKanCompIso_hom_app (N : C ⥤ AddCommGrpCat.{w}) (c : C) (x : X.obj c) :
     elementsLeftKan.ι X (Elements.π X ⋙ N) c x ≫ (elementsLeftKanCompIso X N).hom.app c =
       (tensorTautologicalSection X N).app (X.elementsMk c x) :=
   ι_comp_elementsLeftKanCompIsoObj_hom X N c x
 
-/-- Inverse map for `elementsLeftKanFreeFiberIsoObj`: sends each generator `y : Y.obj c` to the
-generator `⟨y, rfl⟩` in the `f.app c y`-th summand of the direct sum. -/
+/-- Inverse map for {forward}`CategoryTheory.Functor.elementsLeftKanFreeFiberIsoObj`: sends each
+generator $`y` of type {lean}`Y.obj c` to the generator $`\langle y, \operatorname{rfl} \rangle` in
+the $`f_c(y)`-th summand of the direct sum. -/
 private noncomputable def elementsLeftKanFreeFiberIsoObjInv {Y : C ⥤ Type w} (f : Y ⟶ X) (c : C) :
     (Y ⋙ AddCommGrpCat.free).obj c ⟶
       ((elementsLeftKan X).obj (fiberFunctor X f ⋙ AddCommGrpCat.free)).obj c :=
@@ -151,8 +169,10 @@ private noncomputable def elementsLeftKanFreeFiberIsoObjInv {Y : C ⥤ Type w} (
       (elementsLeftKan.ι X (fiberFunctor X f ⋙ AddCommGrpCat.free) c (f.app c y)))
       ((fiberFunctor.objEquiv X f (X.elementsMk c (f.app c y))).symm ⟨y, rfl⟩)
 
-/-- Summand round-trip for `elementsLeftKanFreeFiberIsoObj`: projecting a fiber generator to
-`Y.obj c` and re-inserting it via `elementsLeftKanFreeFiberIsoObjInv` is the identity. -/
+/-- Summand round-trip for {forward}`CategoryTheory.Functor.elementsLeftKanFreeFiberIsoObj`:
+projecting a fiber generator to {lean}`Y.obj c` and re-inserting it via
+{name}`elementsLeftKanFreeFiberIsoObjInv` is the identity.
+-/
 private lemma elementsLeftKanFreeFiberIsoObj_hom_inv_id {Y : C ⥤ Type w} (f : Y ⟶ X) (c : C) :
     (elementsLeftKan.desc X fun x ↦
       AddCommGrpCat.free.map ((fiberFunctor.proj X f).app (X.elementsMk c x))) ≫
@@ -175,8 +195,9 @@ private lemma elementsLeftKanFreeFiberIsoObj_hom_inv_id {Y : C ⥤ Type w} (f : 
         ((fiberFunctor.objEquiv X f (X.elementsMk c z)).symm ⟨y, hz⟩)
     exact Eq.rec (motive := fun z hz ↦ φ (f.app c y) rfl = φ z hz) rfl hy
 
-/-- Generator round-trip for `elementsLeftKanFreeFiberIsoObj`: inserting `y : Y.obj c` into the
-`f.app c y`-th summand and projecting back recovers `y`. -/
+/-- Generator round-trip for {forward}`CategoryTheory.Functor.elementsLeftKanFreeFiberIsoObj`:
+inserting $`y` of type {lean}`Y.obj c` into the $`f_c(y)`-th summand and projecting back recovers
+$`y`. -/
 private lemma elementsLeftKanFreeFiberIsoObj_inv_hom_id {Y : C ⥤ Type w} (f : Y ⟶ X) (c : C) :
     elementsLeftKanFreeFiberIsoObjInv X f c ≫
       (elementsLeftKan.desc X fun x ↦
@@ -204,8 +225,9 @@ private lemma elementsLeftKanFreeFiberIsoObj_inv_hom_id {Y : C ⥤ Type w} (f : 
   simp only [Functor.id_map, ConcreteCategory.comp_apply, Functor.comp_map, hgy] at hnat
   exact hι.trans hnat.symm
 
-/-- Component isomorphism `((elementsLeftKan X).obj (fiberFunctor X f ⋙ free)).obj c ≅ ℤ[Y(c)]`
-for any morphism `f : Y ⟶ X` of set-valued functors. -/
+/-- Component isomorphism
+$`\operatorname{elementsLeftKan}(X)(\operatorname{fiberFunctor}(X, f) \ggg \operatorname{free})(c) \cong \mathbb{Z}[Y(c)]`
+for any morphism $`f : Y \longrightarrow X` of set-valued functors. -/
 private noncomputable def elementsLeftKanFreeFiberIsoObj {Y : C ⥤ Type w} (f : Y ⟶ X) (c : C) :
     ((elementsLeftKan X).obj (fiberFunctor X f ⋙ AddCommGrpCat.free)).obj c ≅
       (Y ⋙ AddCommGrpCat.free).obj c where
@@ -215,8 +237,9 @@ private noncomputable def elementsLeftKanFreeFiberIsoObj {Y : C ⥤ Type w} (f :
   hom_inv_id := elementsLeftKanFreeFiberIsoObj_hom_inv_id X f c
   inv_hom_id := elementsLeftKanFreeFiberIsoObj_inv_hom_id X f c
 
-/-- Natural isomorphism `(elementsLeftKan X).obj (fiberFunctor X f ⋙ ℤ[-]) ≅ ℤ[Y]` for any
-morphism `f : Y ⟶ X` of set-valued functors. -/
+/-- Natural isomorphism
+$`\operatorname{elementsLeftKan}(X)(\operatorname{fiberFunctor}(X, f) \ggg \mathbb{Z}[-]) \cong \mathbb{Z}[Y]`
+for any morphism $`f : Y \longrightarrow X` of set-valued functors. -/
 noncomputable def elementsLeftKanFreeFiberIso {Y : C ⥤ Type w} (f : Y ⟶ X) :
     (elementsLeftKan X).obj (fiberFunctor X f ⋙ AddCommGrpCat.free) ≅ Y ⋙ AddCommGrpCat.free :=
   NatIso.ofComponents (elementsLeftKanFreeFiberIsoObj X f) fun {c c'} g ↦
@@ -228,7 +251,8 @@ noncomputable def elementsLeftKanFreeFiberIso {Y : C ⥤ Type w} (f : Y ⟶ X) :
         ((fiberFunctor.proj X f).naturality
           (⟨g, rfl⟩ : X.elementsMk c x ⟶ X.elementsMk c' (X.map g x)))
 
-/-- Action of `(elementsLeftKanFreeFiberIso X f).hom.app c` on the `x`-th summand inclusion. -/
+/-- Action of {lean}`(elementsLeftKanFreeFiberIso X f).hom.app c` on the {lean}`x`-th summand
+inclusion. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_elementsLeftKanFreeFiberIso_hom_app {Y : C ⥤ Type w} (f : Y ⟶ X) (c : C)
     (x : X.obj c) :
@@ -237,8 +261,8 @@ lemma ι_comp_elementsLeftKanFreeFiberIso_hom_app {Y : C ⥤ Type w} (f : Y ⟶ 
       AddCommGrpCat.free.map ((fiberFunctor.proj X f).app (X.elementsMk c x)) :=
   elementsLeftKan.ι_comp_desc X _ x
 
-/-- General summand action for `elementsLeftKanFreeFiberIso` precomposed with an isomorphism
-`e : F ≅ fiberFunctor X f`. -/
+/-- General summand action for {name}`elementsLeftKanFreeFiberIso` precomposed with an isomorphism
+{lean}`e : F ≅ fiberFunctor X f`. -/
 private lemma ι_comp_mapIso_isoWhiskerRight_elementsLeftKanFreeFiberIso_hom_app
     {F : X.Elements ⥤ Type w} {Y : C ⥤ Type w} (f : Y ⟶ X)
     (e : F ≅ fiberFunctor X f) (c : C) (x : X.obj c) :
@@ -256,8 +280,9 @@ private lemma ι_comp_mapIso_isoWhiskerRight_elementsLeftKanFreeFiberIso_hom_app
     TypeCat.Fun.coe_mk]
   rw [fiberFunctor.proj_app_apply]
 
-/-- Natural isomorphism `(elementsLeftKan X).obj (ℤ[U']) ≅ ℤ[U]` for a subfunctor `U` of `X`,
-where `U'` is the preimage of `U` along `tautologicalSection X`. -/
+/-- Natural isomorphism $`\operatorname{elementsLeftKan}(X)(\mathbb{Z}[U']) \cong \mathbb{Z}[U]` for
+a subfunctor {lean}`U` of {lean}`X`, where $`U'` is the preimage of {lean}`U` along
+{lean}`tautologicalSection X`. -/
 noncomputable def elementsLeftKanFreeSubfunctorIso (U : Subfunctor X) :
     (elementsLeftKan X).obj
         (((U.whiskerLeft (Elements.π X)).preimage (tautologicalSection X)).toFunctor ⋙
@@ -266,7 +291,7 @@ noncomputable def elementsLeftKanFreeSubfunctorIso (U : Subfunctor X) :
   (elementsLeftKan X).mapIso (isoWhiskerRight (preimageTautologicalIsoFiber X U) AddCommGrpCat.free)
     ≪≫ elementsLeftKanFreeFiberIso X U.ι
 
-/-- Action of `(elementsLeftKanFreeSubfunctorIso X U).hom.app c` on the `x`-th summand
+/-- Action of {lean}`(elementsLeftKanFreeSubfunctorIso X U).hom.app c` on the {lean}`x`-th summand
 inclusion. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_elementsLeftKanFreeSubfunctorIso_hom_app (U : Subfunctor X) (c : C) (x : X.obj c) :
@@ -284,14 +309,16 @@ lemma ι_comp_elementsLeftKanFreeSubfunctorIso_hom_app (U : Subfunctor X) (c : C
   simp only [TypeCat.hom_ofHom]
   exact objEquiv_preimageTautologicalIsoFiber_hom_app X U (X.elementsMk c x) h
 
-/-- Natural isomorphism `(elementsLeftKan X).obj ℤ[pt] ≅ ℤ[X]`. -/
+/-- Natural isomorphism
+$`\operatorname{elementsLeftKan}(X)(\mathbb{Z}[\mathrm{pt}]) \cong \mathbb{Z}[X]`. -/
 noncomputable def elementsLeftKanFreeConstIso :
     (elementsLeftKan X).obj ((Functor.const X.Elements).obj PUnit.{w + 1} ⋙ AddCommGrpCat.free) ≅
       X ⋙ AddCommGrpCat.free :=
   (elementsLeftKan X).mapIso (isoWhiskerRight (constPUnitIsoFiber X) AddCommGrpCat.free) ≪≫
     elementsLeftKanFreeFiberIso X (𝟙 X)
 
-/-- Action of `(elementsLeftKanFreeConstIso X).hom.app c` on the `x`-th summand inclusion. -/
+/-- Action of {lean}`(elementsLeftKanFreeConstIso X).hom.app c` on the {lean}`x`-th summand
+inclusion. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_elementsLeftKanFreeConstIso_hom_app (c : C) (x : X.obj c) :
     elementsLeftKan.ι X ((Functor.const X.Elements).obj PUnit.{w + 1} ⋙ AddCommGrpCat.free) c x ≫
@@ -304,8 +331,8 @@ lemma ι_comp_elementsLeftKanFreeConstIso_hom_app (c : C) (x : X.obj c) :
   simp only [TypeCat.hom_ofHom]
   exact objEquiv_constPUnitIsoFiber_hom_app X (X.elementsMk c x) p
 
-/-- Compatibility of `elementsLeftKanFreeConstIso X` with the adjunction unit and
-`tautologicalSection X`. -/
+/-- Compatibility of {lean}`elementsLeftKanFreeConstIso X` with the adjunction unit and
+{lean}`tautologicalSection X`. -/
 lemma unit_comp_whiskerLeft_elementsLeftKanFreeConstIso_hom :
     (elementsLeftKanAdjunction X).unit.app
         ((Functor.const X.Elements).obj PUnit.{w + 1} ⋙ AddCommGrpCat.free) ≫
@@ -320,7 +347,8 @@ lemma unit_comp_whiskerLeft_elementsLeftKanFreeConstIso_hom :
   simp only [TypeCat.hom_ofHom]
   exact (tautologicalSection_app_apply X a p).symm
 
-/-- Cokernel vanishing condition verifying that `relTautologicalSection X U` is well-defined. -/
+/-- Cokernel vanishing condition verifying that {lean}`relTautologicalSection X U` is well-defined.
+-/
 private lemma relTautologicalSection_condition (U : Subfunctor X) :
     whiskerRight
         ((U.whiskerLeft (Elements.π X)).preimage (tautologicalSection X)).ι AddCommGrpCat.free ≫
@@ -346,8 +374,10 @@ private lemma relTautologicalSection_condition (U : Subfunctor X) :
     simp only [← whiskerRight_comp, preimage_tautologicalSection_ι_comp]
   simp only [reassoc_of% hfac', h0, comp_zero]
 
-/-- The induced map of relative chains `ℤ[pt] / ℤ[U'] ⟶ π ⋙ (ℤ[X] / ℤ[U])` for a subfunctor
-`U : Subfunctor X`, where `U'` is the preimage of `U` along `tautologicalSection X`. -/
+/-- The induced map of relative chains
+$`\mathbb{Z}[\mathrm{pt}] / \mathbb{Z}[U'] \longrightarrow \pi \ggg (\mathbb{Z}[X] / \mathbb{Z}[U])`
+for a subfunctor {lean}`U : Subfunctor X`, where $`U'` is the preimage of {lean}`U` along
+{lean}`tautologicalSection X`. -/
 noncomputable def relTautologicalSection (U : Subfunctor X) :
     cokernel (whiskerRight
         ((U.whiskerLeft (Elements.π X)).preimage (tautologicalSection X)).ι AddCommGrpCat.free) ⟶
@@ -358,7 +388,7 @@ noncomputable def relTautologicalSection (U : Subfunctor X) :
       (Elements.π X).whiskerLeft (cokernel.π (whiskerRight U.ι AddCommGrpCat.free)))
     (relTautologicalSection_condition X U)
 
-/-- Precomposing `relTautologicalSection X U` with the cokernel projection recovers the free
+/-- Precomposing {lean}`relTautologicalSection X U` with the cokernel projection recovers the free
 tautological section composed with the target cokernel projection. -/
 @[reassoc (attr := simp)]
 lemma cokernel_π_comp_relTautologicalSection (U : Subfunctor X) :

@@ -8,19 +8,22 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Evaluation
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Restrict
 
+set_option doc.verso true
+
 /-!
 # Wide-subquiver restrictions for expanded double categories
 
-Restricting the expansion of a strict double category `D` to wide subquivers of
-horizontal and vertical arrows retains all strict double-category laws and the evaluation
-functor to `D`. The non-representable restrictions of the terminal expansion are developed
-in `TauCeti.Examples.CategoryTheory.DoubleCategory.NonRepresentable`; their obstruction
-follows from `ImplicitDoubleCategory.not_representable_of_isEmpty_horizontal_hom`.
+Restricting the expansion of a strict double category $`D` to wide subquivers of horizontal and
+vertical arrows retains all strict double-category laws and the evaluation functor to $`D`. The
+non-representable restrictions of the terminal expansion are developed in
+{module -checked}`TauCeti.Examples.CategoryTheory.DoubleCategory.NonRepresentable`; their
+obstruction follows from
+{name (full := TauCeti.ImplicitDoubleCategory.not_representable_of_isEmpty_horizontal_hom)}`ImplicitDoubleCategory.not_representable_of_isEmpty_horizontal_hom`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12.
 -/
 
 public section
@@ -37,13 +40,13 @@ variable {O : Type u} {H : Category.{h} O} {V : Category.{v} O}
   (D : StrictDoubleCategory.{s} O H V)
   (H₀ : @WideSubquiver O H.toQuiver) (V₀ : @WideSubquiver O V.toQuiver)
 
-/-- Restrict the expansion of `D` to wide subquivers of horizontal and vertical edges. -/
+/-- Restrict the expansion of {lean}`D` to wide subquivers of horizontal and vertical edges. -/
 abbrev expandRestrict :
     ImplicitDoubleCategory.{s} O
       (Quiver.wideSubquiver H.toQuiver H₀) (Quiver.wideSubquiver V.toQuiver V₀) :=
   D.expand.restrict H₀ V₀
 
-/-- Evaluate a wide-subquiver restriction of `D.expand` back into `D`. Exposed so
+/-- Evaluate a wide-subquiver restriction of {lean}`D.expand` back into {lean}`D`. Exposed so
 boundary maps compute in dependent cell types. -/
 @[expose]
 def expandRestrictEval : StrictDoubleFunctor (D.expandRestrict H₀ V₀) D :=

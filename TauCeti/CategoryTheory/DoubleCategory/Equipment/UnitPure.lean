@@ -8,47 +8,50 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Inclusion
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Proarrow.FromEquipment
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.UnitPure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-purity in terms of companions and conjoints
 
-A pseudo double category `D` is *unit-pure* when `(PseudoDoubleCategory.unit D).Full`
-(see `TauCeti.full_unit_iff`). Through the sliding bijections
-`Cell (looseId a) (looseId b) f g ≃ (g_! ⟶ f_!) ≃ (f^* ⟶ g^*)` of
-`TauCeti.TightBicat.companionMap₂Equiv` and `TauCeti.TightBicat.conjointMap₂Equiv`, unit-purity
-says equivalently that a globular cell between companions, or between conjoints, of parallel tight
-arrows exists only when the two arrows are equal, and is then unique
-(`TauCeti.full_unit_iff_companion`, `TauCeti.full_unit_iff_conjoint`). In particular, in a
-unit-pure equipment `f_! ≅ g_!` forces `f = g`, and every globular cell between two companions or
-two conjoints of the same tight arrow is the canonical comparison
-(`TauCeti.globular_companion_eq_uniqueUpToIso_hom`,
-`TauCeti.globular_conjoint_eq_uniqueUpToIso_hom`); so every globular endomorphism of a
+A pseudo double category $`D` is _unit-pure_ when the unit functor $`\operatorname{unit}(D)` is full
+(see {name}`TauCeti.full_unit_iff`). Through the sliding bijections
+$`\operatorname{Cell}(\operatorname{looseId}(a), \operatorname{looseId}(b), f, g) \simeq (g_! \longrightarrow f_!) \simeq (f^* \longrightarrow g^*)`
+of {name}`TauCeti.TightBicat.companionMap₂Equiv` and {name}`TauCeti.TightBicat.conjointMap₂Equiv`,
+unit-purity says equivalently that a globular cell between companions, or between conjoints, of
+parallel tight arrows exists only when the two arrows are equal, and is then unique
+({forward}`TauCeti.full_unit_iff_companion`, {forward}`TauCeti.full_unit_iff_conjoint`). In
+particular, in a unit-pure equipment $`f_! \cong g_!` forces $`f = g`, and every globular cell
+between two companions or two conjoints of the same tight arrow is the canonical comparison
+({forward}`TauCeti.globular_companion_eq_uniqueUpToIso_hom`,
+{forward}`TauCeti.globular_conjoint_eq_uniqueUpToIso_hom`); so every globular endomorphism of a
 companion or conjoint is the identity. A flat equipment is unit-pure iff a globular cell
-`f_! ⟶ g_!` forces `f = g` (`TauCeti.full_unit_iff_of_isFlat_companion`).
+$`f_! \longrightarrow g_!` forces $`f = g` ({forward}`TauCeti.full_unit_iff_of_isFlat_companion`).
 
-In a unit-pure double category every inclusion is a monomorphism and every cover is an
-epimorphism of the tight category (`TauCeti.mono_of_isInclusion`, `TauCeti.epi_of_isCover`): if
-`u ≫ f = v ≫ f`, the unit cell of `u ≫ f` factors through the cartesian unit cell of `f` as a cell
-between loose identities with frames `u` and `v`.
+In a unit-pure double category every inclusion is a monomorphism and every cover is an epimorphism
+of the tight category ({forward}`TauCeti.mono_of_isInclusion`, {forward}`TauCeti.epi_of_isCover`):
+if $`u \gg f = v \gg f`, the unit cell of $`u \gg f` factors through the cartesian unit cell of $`f`
+as a cell between loose identities with frames $`u` and $`v`.
 
 ## Main declarations
 
-* `TauCeti.full_unit_iff_companion`, `TauCeti.full_unit_iff_conjoint`: unit-purity in terms of
-  globular cells between companions or between conjoints.
-* `TauCeti.full_unit_iff_of_isFlat_companion`: unit-purity of a flat equipment in terms of
+* {forward}`TauCeti.full_unit_iff_companion`, {forward}`TauCeti.full_unit_iff_conjoint`: unit-purity
+  in terms of globular cells between companions or between conjoints.
+* {forward}`TauCeti.full_unit_iff_of_isFlat_companion`: unit-purity of a flat equipment in terms of
   globular cells between companions.
-* `TauCeti.mono_of_isInclusion`, `TauCeti.epi_of_isCover`.
+* {forward}`TauCeti.mono_of_isInclusion`, {forward}`TauCeti.epi_of_isCover`.
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*, PhD thesis,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_, PhD thesis,
   Dalhousie University, 2018 ([arXiv:1809.06940](https://arxiv.org/abs/1809.06940)),
   Definition 4.3.7 and Remark 4.3.8.
-* M. Lambert, *Double categories of relations*, Theory and Applications of Categories **38**
+* M. Lambert, _Double categories of relations_, Theory and Applications of Categories *38*
   (2022), no. 33, 1249–1283 ([arXiv:2107.07621](https://arxiv.org/abs/2107.07621)),
   Definition 4.3 and Lemma 4.6.
-* K. Hoshino and H. Nasu, *Double categories of relations relative to factorisation systems*,
-  Applied Categorical Structures **33** (2025), no. 2
+* K. Hoshino and H. Nasu, _Double categories of relations relative to factorisation systems_,
+  Applied Categorical Structures *33* (2025), no. 2
   ([arXiv:2310.19428v3](https://arxiv.org/abs/2310.19428v3)), Definition 4.1.1 and Lemma 4.1.4
   (arXiv numbering).
 -/
@@ -74,8 +77,8 @@ section Full
 
 variable [(PseudoDoubleCategory.unit D).Full]
 
-/-- In a unit-pure pseudo double category, a globular cell `f_! ⟶ g_!` between companions of
-parallel tight arrows forces `f = g`. -/
+/-- In a unit-pure pseudo double category, a globular cell $`f_! \longrightarrow g_!` between
+companions of parallel tight arrows forces $`f = g`. -/
 theorem eq_of_globular_companion {a b : D} {f g : a ⟶ b} (F : Companion f) (G : Companion g)
     (φ : Globular F.loose G.loose) : f = g :=
   (eq_of_cell_looseId ((companionMap₂Equiv F G).symm φ)).symm
@@ -98,8 +101,8 @@ theorem globular_companion_eq_uniqueUpToIso_hom {a b : D} {f : a ⟶ b} (F G : C
     (φ : Globular F.loose G.loose) : φ = (F.uniqueUpToIso G).hom :=
   Subsingleton.elim _ _
 
-/-- In a unit-pure pseudo double category, a globular cell `f^* ⟶ g^*` between conjoints of
-parallel tight arrows forces `f = g`. -/
+/-- In a unit-pure pseudo double category, a globular cell $`f^* \longrightarrow g^*` between
+conjoints of parallel tight arrows forces $`f = g`. -/
 theorem eq_of_globular_conjoint {a b : D} {f g : a ⟶ b} (F' : Conjoint f) (G' : Conjoint g)
     (φ : Globular F'.loose G'.loose) : f = g :=
   eq_of_cell_looseId ((conjointMap₂Equiv G' F').symm φ)
@@ -125,7 +128,7 @@ theorem globular_conjoint_eq_uniqueUpToIso_hom {a b : D} {f : a ⟶ b} (F' G' : 
 end Full
 
 /-- A pseudo double category with companions is unit-pure iff a globular cell between companions
-of parallel tight arrows `f` and `g` exists only when `f = g`, and is then unique. -/
+of parallel tight arrows $`f` and $`g` exists only when $`f = g`, and is then unique. -/
 theorem full_unit_iff_companion [HasCompanions D] :
     (PseudoDoubleCategory.unit D).Full ↔
       ∀ {a b : D} {f g : a ⟶ b} (F : Companion f) (G : Companion g),
@@ -139,7 +142,7 @@ theorem full_unit_iff_companion [HasCompanions D] :
       (Subsingleton.elim _ _)
 
 /-- A pseudo double category with conjoints is unit-pure iff a globular cell between conjoints
-of parallel tight arrows `f` and `g` exists only when `f = g`, and is then unique. -/
+of parallel tight arrows $`f` and $`g` exists only when $`f = g`, and is then unique. -/
 theorem full_unit_iff_conjoint [HasConjoints D] :
     (PseudoDoubleCategory.unit D).Full ↔
       ∀ {a b : D} {f g : a ⟶ b} (F' : Conjoint f) (G' : Conjoint g),
@@ -152,8 +155,8 @@ theorem full_unit_iff_conjoint [HasConjoints D] :
     exact (conjointMap₂Equiv (Conjoint.choose f) (Conjoint.choose f)).injective
       (Subsingleton.elim _ _)
 
-/-- A flat pseudo double category with companions is unit-pure iff a globular cell `f_! ⟶ g_!`
-between companions of parallel tight arrows exists only when `f = g`. -/
+/-- A flat pseudo double category with companions is unit-pure iff a globular cell
+$`f_! \longrightarrow g_!` between companions of parallel tight arrows exists only when $`f = g`. -/
 theorem full_unit_iff_of_isFlat_companion [IsFlat D] [HasCompanions D] :
     (PseudoDoubleCategory.unit D).Full ↔
       ∀ {a b : D} {f g : a ⟶ b} (F : Companion f) (G : Companion g),

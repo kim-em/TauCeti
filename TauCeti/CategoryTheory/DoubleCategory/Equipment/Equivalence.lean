@@ -8,36 +8,44 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Preservation.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of the equipment property along equivalences
 
-Let `D` and `E` be pseudo double categories, `G : E → D` a normal lax double functor and
-`F : D ⥤ E` a functor of tight categories with a natural isomorphism `η : 𝟭 D ≅ F ⋙ G`.
-Every tight arrow `f : a ⟶ b` of `D` then factors as `η_a ≫ G (F f) ≫ η_b⁻¹`. Since `G` sends
-companions to companions and companions compose, `f` has a companion as soon as `F f`, `η_a`
-and `η_b⁻¹` do; likewise for conjoints. Applied to the unit of an equivalence in
-`DblCat`, this shows that a pseudo double category equivalent to an equipment is an equipment
-precisely when each of its tight isomorphisms has a companion.
+Let $`D` and $`E` be pseudo double categories, $`G : E \to D` a normal lax double functor and
+$`F : D \to E` a functor of tight categories with a natural isomorphism
+$`\eta : \mathbb{1}_D \cong F \ggg G`. Every tight arrow $`f : a \longrightarrow b` of $`D` then
+factors as $`\eta_a \gg G(F(f)) \gg \eta_b^{-1}`. Since $`G` sends companions to companions and
+companions compose, $`f` has a companion as soon as $`F(f)`, $`\eta_a` and $`\eta_b^{-1}` do;
+likewise for conjoints. Applied to the unit of an equivalence in
+{forward_lean (ns := TauCeti.IsEquipment)}`DblCat`, this shows that a pseudo double category
+equivalent to an equipment is an equipment precisely when each of its tight isomorphisms has a
+companion.
 
-The hypothesis on tight isomorphisms cannot be dropped: an equivalence need not provide loose
-arrows between distinct isomorphic objects. `TauCeti.CodiscreteTightDouble Bool` is equivalent
-in `DblCat` to the terminal double category, which is an equipment, but its tight isomorphism
-between the two distinct objects has no companion.
+The hypothesis on tight isomorphisms cannot be dropped: an equivalence need not provide loose arrows
+between distinct isomorphic objects. {forward}`TauCeti.CodiscreteTightDouble` applied to
+{name}`Bool` is equivalent in {forward_lean (ns := TauCeti.IsEquipment)}`DblCat` to the terminal
+double category, which is an equipment, but its tight isomorphism between the two distinct objects
+has no companion.
 
 ## Main declarations
 
-* `TauCeti.HasCompanions.of_natIso`, `TauCeti.HasConjoints.of_natIso`: every tight arrow of `D`
-  has a companion (conjoint) when those of `E` and the components of `η` and `η⁻¹` do.
-* `TauCeti.IsEquipment.of_equivalence`: a pseudo double category equivalent in `DblCat` to an
-  equipment, whose tight isomorphisms have companions, is an equipment.
-* `TauCeti.isEquipment_iff_of_equivalence`: for `D` equivalent to an equipment, `D` is an
-  equipment iff every tight isomorphism of `D` has a companion.
+* {forward}`TauCeti.HasCompanions.of_natIso`, {forward}`TauCeti.HasConjoints.of_natIso`: every tight
+  arrow of $`D` has a companion (conjoint) when those of $`E` and the components of $`\eta` and
+  $`\eta^{-1}` do.
+* {forward}`TauCeti.IsEquipment.of_equivalence`: a pseudo double category equivalent in
+  {forward_lean (ns := TauCeti.IsEquipment)}`DblCat` to an equipment, whose tight isomorphisms have
+  companions, is an equipment.
+* {forward}`TauCeti.isEquipment_iff_of_equivalence`: for $`D` equivalent to an equipment, $`D` is an
+  equipment iff every tight isomorphism of $`D` has a companion.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, §7, for equivalences of double categories
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, §7, for equivalences of double categories
   ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)).
 -/
 
@@ -54,9 +62,10 @@ section NatIso
 variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
   {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
 
-/-- Let `G : E → D` be a normal lax double functor and `η : 𝟭 D ≅ F ⋙ G` a natural isomorphism
-of tight functors. If every tight arrow of `E` has a companion and the components of `η` and of
-its inverse have companions, then every tight arrow of `D` has a companion. -/
+/-- Let $`G : E \to D` be a normal lax double functor and $`\eta : \mathbb{1}_D \cong F \ggg G` a
+natural isomorphism of tight functors. If every tight arrow of {lean}`E` has a companion and the
+components of {lean}`η` and of its inverse have companions, then every tight arrow of {lean}`D` has
+a companion. -/
 theorem HasCompanions.of_natIso [HasCompanions E] (G : LaxDoubleFunctor E D) [G.IsNormal]
     {F : D ⥤ E} (η : 𝟭 D ≅ F ⋙ G.toFunctor) (hhom : ∀ a, Nonempty (Companion (η.hom.app a)))
     (hinv : ∀ a, Nonempty (Companion (η.inv.app a))) : HasCompanions D where
@@ -68,9 +77,10 @@ theorem HasCompanions.of_natIso [HasCompanions E] (G : LaxDoubleFunctor E D) [G.
     -- `Functor.comp_map` and `Functor.id_map`.
     exact ⟨(Ca.comp ((G.mapCompanion CF).comp Cb)).cast (NatIso.naturality_2 η f)⟩
 
-/-- Let `G : E → D` be a normal lax double functor and `η : 𝟭 D ≅ F ⋙ G` a natural isomorphism
-of tight functors. If every tight arrow of `E` has a conjoint and the components of `η` and of
-its inverse have conjoints, then every tight arrow of `D` has a conjoint. -/
+/-- Let $`G : E \to D` be a normal lax double functor and $`\eta : \mathbb{1}_D \cong F \ggg G` a
+natural isomorphism of tight functors. If every tight arrow of {lean}`E` has a conjoint and the
+components of {lean}`η` and of its inverse have conjoints, then every tight arrow of {lean}`D` has a
+conjoint. -/
 theorem HasConjoints.of_natIso [HasConjoints E] (G : LaxDoubleFunctor E D) [G.IsNormal]
     {F : D ⥤ E} (η : 𝟭 D ≅ F ⋙ G.toFunctor) (hhom : ∀ a, Nonempty (Conjoint (η.hom.app a)))
     (hinv : ∀ a, Nonempty (Conjoint (η.inv.app a))) : HasConjoints D where
@@ -88,8 +98,8 @@ section Equivalence
 
 variable {D E : DblCat.{u, v, w, x}}
 
-/-- A pseudo double category `D` equivalent in `DblCat` to an equipment is an equipment, provided
-every tight isomorphism of `D` has a companion. -/
+/-- A pseudo double category {lean}`D` equivalent in {name}`DblCat` to an equipment is an equipment,
+provided every tight isomorphism of {lean}`D` has a companion. -/
 theorem IsEquipment.of_equivalence (e : Bicategory.Equivalence D E) [IsEquipment E]
     (h : ∀ {a b : D} (i : a ≅ b), Nonempty (Companion i.hom)) : IsEquipment D :=
   let η := e.toTight.unitIso
@@ -102,8 +112,8 @@ theorem IsEquipment.of_equivalence (e : Bicategory.Equivalence D E) [IsEquipment
     (fun a => (h (η.app a)).map (Companion.toConjointInv (η.app a)))
   ⟨⟩
 
-/-- A pseudo double category equivalent in `DblCat` to an equipment is an equipment iff each of
-its tight isomorphisms has a companion. -/
+/-- A pseudo double category equivalent in {name}`DblCat` to an equipment is an equipment iff each
+of its tight isomorphisms has a companion. -/
 theorem isEquipment_iff_of_equivalence (e : Bicategory.Equivalence D E) [IsEquipment E] :
     IsEquipment D ↔ ∀ {a b : D} (i : a ≅ b), Nonempty (Companion i.hom) :=
   ⟨fun _ _ _ i => HasCompanions.nonempty_companion i.hom, IsEquipment.of_equivalence e⟩

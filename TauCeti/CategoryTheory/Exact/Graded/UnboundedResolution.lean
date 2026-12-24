@@ -8,20 +8,24 @@ module
 public import TauCeti.CategoryTheory.Exact.Resolution.Unbounded.Basic
 public import TauCeti.CategoryTheory.Exact.Graded.Projective
 
+set_option doc.verso true
+
 /-!
 # Internal shifts of unbounded relative projective resolutions
 
-The internal grading autoequivalence and its inverse transport every conflation and projective
-term of an unbounded resolution. `ProjectiveResolution.mapComplexIso` identifies their spliced
-complexes with the termwise images of the original complex, using
-`GradedExactStructure.shift_exact` or `GradedExactStructure.shift_inverse_exact` and the
-corresponding projectivity-invariance theorem. These are internal grading shifts, not
+The internal grading autoequivalence and its inverse transport every conflation and projective term
+of an unbounded resolution.
+{name (full := TauCeti.ExactStructure.ProjectiveResolution.mapComplexIso)}`ProjectiveResolution.mapComplexIso`
+identifies their spliced complexes with the termwise images of the original complex, using
+{name (full := TauCeti.GradedExactStructure.shift_exact)}`GradedExactStructure.shift_exact` or
+{name (full := TauCeti.GradedExactStructure.shift_inverse_exact)}`GradedExactStructure.shift_inverse_exact`
+and the corresponding projectivity-invariance theorem. These are internal grading shifts, not
 homological translations.
 
 ## References
 
-* C. Năstăsescu and F. Van Oystaeyen, *Methods of Graded Rings*, Section 2.3.
-* Theo Bühler, *Exact categories*, Section 12.
+* C. Năstăsescu and F. Van Oystaeyen, _Methods of Graded Rings_, Section 2.3.
+* Theo Bühler, _Exact categories_, Section 12.
 -/
 
 public section

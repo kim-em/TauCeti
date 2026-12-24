@@ -8,15 +8,17 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Whiskering
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.BotOrdinal
 
+set_option doc.verso true
+
 /-!
 # Ordinal formulas for mixed right whiskering
 
 Right whiskering acts on the ordinal of a cell by adding a fixed block on the
-left. When the whiskering path ends in `f`, freely adjoin a bottom vertex after
+left. When the whiskering path ends in $`f`, freely adjoin a bottom vertex after
 adding the block. For a nonempty negative endopath, first forget bottom
 preservation, then add the block and adjoin a bottom vertex. Right whiskering
 by a negative-to-positive path is described by endpoint gluing in
-`TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Gluing`.
+{module -checked}`TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Gluing`.
 The empty negative whiskering path is governed by the right unitor.
 
 The positive endopath parameter is arbitrary, including the empty path. Thus
@@ -27,10 +29,10 @@ functors between the simplex models of the hom-categories.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal-sum tensor product in Mathlib and the existing
 finite-ordinal interpretation of the generating adjunction.
@@ -44,7 +46,7 @@ open CategoryTheory CategoryTheory.Bicategory MonoidalCategory
 open TauCeti.AugmentedSimplexCategory _root_.AugmentedSimplexCategory
 open TauCeti.SimplexCategory
 
-/-- A positive endopath followed by `f` acts by left ordinal sum and then freely
+/-- A positive endopath followed by {name}`f` acts by left ordinal sum and then freely
 adjoining a bottom vertex, on both objects and maps. -/
 theorem ordinalInterpretation_map_comp_f_eq (r : plus ⟶ plus) :
     (ordinalInterpretation.map (r ≫ f)).toFunctor =
@@ -55,7 +57,7 @@ theorem ordinalInterpretation_map_comp_f_eq (r : plus ⟶ plus) :
   exact congrArg (tensorLeft (plusOrdinal.obj r) ⋙ ·)
     (Functor.toCatHom_toFunctor adjoinBot)
 
-/-- A path starting with `g` and followed by a positive endopath acts by
+/-- A path starting with {name}`g` and followed by a positive endopath acts by
 forgetting bottom preservation and then left ordinal sum. -/
 theorem ordinalInterpretation_map_g_comp_eq (r : plus ⟶ plus) :
     (ordinalInterpretation.map (g ≫ r)).toFunctor =
@@ -77,7 +79,7 @@ theorem ordinalInterpretation_map_g_comp_comp_f_eq (r : plus ⟶ plus) :
   exact congrArg (· ⋙ tensorLeft (plusOrdinal.obj r) ⋙ adjoinBot)
     (Functor.toCatHom_toFunctor forgetBot)
 
-/-- Appending a positive block and `f` to a positive path adds the block on the
+/-- Appending a positive block and {name}`f` to a positive path adds the block on the
 left and freely adjoins a bottom vertex. -/
 @[simp]
 theorem botOrdinal_obj_comp_comp_f (p r : plus ⟶ plus) :

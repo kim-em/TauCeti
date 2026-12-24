@@ -8,55 +8,77 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.OplaxLax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 import TauCeti.CategoryTheory.Adjunction.Mates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doctrinal adjunction for double categories
 
-By the doctrinal adjunction construction for double categories (Grandis–Paré [GP04, §3.3(a)] for the
-mate correspondence and the dual of [GP04, Theorem 3.6] for the construction from underlying
-adjoints), given a prelax adjunction `adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor` where
-`G : LaxDoubleFunctor E D` is lax, taking mates of `G.mapUnitNatTrans` and `G.mapCompNatTrans`
-endows `F` with a canonical oplax double functor structure
-`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` such that `adj` upgrades to an oplax–lax adjunction
-`OplaxLaxAdjunction.ofLaxRightAdjoint G adj`. Moreover, this oplax structure is unique
-(`OplaxDoubleFunctor.eq_ofLaxRightAdjoint`).
+By the doctrinal adjunction construction for double categories (Grandis–Paré \[GP04, §3.3(a)\] for
+the mate correspondence and the dual of \[GP04, Theorem 3.6\] for the construction from underlying
+adjoints), given a prelax adjunction $`\mathrm{adj}` of type {name}`TauCeti.PrelaxAdjunction` from
+$`F` to {name}`TauCeti.LaxDoubleFunctor.toPrelaxDoubleFunctor` of $`G` where $`G`, a
+{name}`TauCeti.LaxDoubleFunctor` from $`E` to $`D`, is lax, taking mates of
+{name}`TauCeti.LaxDoubleFunctor.mapUnitNatTrans` of $`G` and
+{name}`TauCeti.LaxDoubleFunctor.mapCompNatTrans` of $`G` endows $`F` with a canonical oplax double
+functor structure {forward}`TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint` applied to $`G` and
+$`\mathrm{adj}` such that $`\mathrm{adj}` upgrades to an oplax–lax adjunction
+{forward}`TauCeti.OplaxLaxAdjunction.ofLaxRightAdjoint` applied to $`G` and $`\mathrm{adj}`.
+Moreover, this oplax structure is unique
+({forward (full := TauCeti.OplaxDoubleFunctor.eq_ofLaxRightAdjoint)}`OplaxDoubleFunctor.eq_ofLaxRightAdjoint`).
 
-When both inverse-mate natural transformations are invertible (`IsIso` instances on
-`(mateEquiv adj.adj₀ adj.adj₁).symm G.mapUnitNatTrans` and
-`(mateEquiv adj.adjPair adj.adj₁).symm G.mapCompNatTrans`), `F` upgrades to a pseudo double functor
-`PseudoDoubleFunctor.ofLaxRightAdjoint G adj`
-(`PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff`). Callers can install those two local
-`IsIso` instances (for instance via `have : IsIso ... := ...`) using
-`isIso_mateEquiv_symm_mapUnitNatTrans` or `isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit`
-and `isIso_mateEquiv_symm_mapCompNatTrans` whenever `G` has invertible unit and composition
-comparisons (`G.IsNormal` and invertible `G.mapComp` cells) and the corresponding adjunction units
-and counits are isomorphisms.
+When both inverse-mate natural transformations are invertible ({name}`CategoryTheory.IsIso`
+instances on the inverse images under {name}`CategoryTheory.mateEquiv` of
+{name}`TauCeti.LaxDoubleFunctor.mapUnitNatTrans` of $`G`, along
+{name}`TauCeti.PrelaxAdjunction.adj₀` and {name}`TauCeti.PrelaxAdjunction.adj₁` of
+$`\mathrm{adj}`, and of {name}`TauCeti.LaxDoubleFunctor.mapCompNatTrans` of $`G`, along
+{name}`TauCeti.PrelaxAdjunction.adjPair` and {name}`TauCeti.PrelaxAdjunction.adj₁` of
+$`\mathrm{adj}`), $`F` upgrades to a pseudo double functor
+{forward}`TauCeti.PseudoDoubleFunctor.ofLaxRightAdjoint` applied to $`G` and $`\mathrm{adj}`
+({forward (full := TauCeti.PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff)}`PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff`).
+Callers can install those two local {name}`CategoryTheory.IsIso` instances (for instance via
+{tactic}`have`) using
+{forward (full := TauCeti.isIso_mateEquiv_symm_mapUnitNatTrans)}`isIso_mateEquiv_symm_mapUnitNatTrans`
+or
+{forward (full := TauCeti.isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit)}`isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit`
+and
+{forward (full := TauCeti.isIso_mateEquiv_symm_mapCompNatTrans)}`isIso_mateEquiv_symm_mapCompNatTrans`
+whenever $`G` has invertible unit and composition comparisons
+({name}`TauCeti.LaxDoubleFunctor.IsNormal` of $`G` and invertible
+{name}`TauCeti.LaxDoubleFunctor.mapComp` (of $`G`) cells) and the corresponding adjunction units and
+counits are isomorphisms.
 
 ## Main declarations
 
-* `TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint`: canonical oplax double functor structure on the
-  left adjoint of a lax double functor, characterized by `ofLaxRightAdjoint_mapUnit`,
-  `ofLaxRightAdjoint_mapComp`, `ofLaxRightAdjoint_mapUnitNatTrans`, and
-  `ofLaxRightAdjoint_mapCompNatTrans`.
-* `TauCeti.OplaxLaxAdjunction.ofLaxRightAdjoint`: canonical oplax–lax adjunction extending `adj`.
-* `TauCeti.OplaxDoubleFunctor.eq_ofLaxRightAdjoint`: uniqueness of the oplax structure on the left
-  adjoint in an oplax–lax adjunction.
-* `TauCeti.PseudoDoubleFunctor.ofLaxRightAdjoint`: upgrade to a pseudo double functor, taking
-  `IsIso` instances for both inverse-mate natural transformations.
-* `TauCeti.PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff`: existence of a pseudo lift
-  is equivalent to the conjunction of invertibility of the two inverse-mate transformations.
-* `TauCeti.isIso_mateEquiv_symm_mapUnitNatTrans`,
-  `TauCeti.isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit`, and
-  `TauCeti.isIso_mateEquiv_symm_mapCompNatTrans`: criteria proving invertibility, which callers
-  can use to provide local instances when `G` has invertible unit/composition comparisons and the
-  relevant adjunction units and counits are isomorphisms.
+* {forward}`TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint`: canonical oplax double functor structure
+  on the left adjoint of a lax double functor, characterized by
+  {forward (full := TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnit)}`ofLaxRightAdjoint_mapUnit`,
+  {forward (full := TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint_mapComp)}`ofLaxRightAdjoint_mapComp`,
+  {forward (full := TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnitNatTrans)}`ofLaxRightAdjoint_mapUnitNatTrans`,
+  and
+  {forward (full := TauCeti.OplaxDoubleFunctor.ofLaxRightAdjoint_mapCompNatTrans)}`ofLaxRightAdjoint_mapCompNatTrans`.
+* {forward}`TauCeti.OplaxLaxAdjunction.ofLaxRightAdjoint`: canonical oplax–lax adjunction extending
+  $`\mathrm{adj}`.
+* {forward}`TauCeti.OplaxDoubleFunctor.eq_ofLaxRightAdjoint`: uniqueness of the oplax structure on
+  the left adjoint in an oplax–lax adjunction.
+* {forward}`TauCeti.PseudoDoubleFunctor.ofLaxRightAdjoint`: upgrade to a pseudo double functor,
+  taking {name}`CategoryTheory.IsIso` instances for both inverse-mate natural transformations.
+* {forward}`TauCeti.PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff`: existence of a
+  pseudo lift is equivalent to the conjunction of invertibility of the two inverse-mate
+  transformations.
+* {forward}`TauCeti.isIso_mateEquiv_symm_mapUnitNatTrans`,
+  {forward}`TauCeti.isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit`, and
+  {forward}`TauCeti.isIso_mateEquiv_symm_mapCompNatTrans`: criteria proving invertibility, which
+  callers can use to provide local instances when $`G` has invertible unit/composition comparisons
+  and the relevant adjunction units and counits are isomorphisms.
 
 ## References
 
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §3.3(a), Theorem 3.6.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §3.3(a), Theorem 3.6.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
 -/
 
 public section
@@ -114,7 +136,8 @@ private theorem mateEquiv_symm_map_eq_id {A B : Type*} [Category A] [Category B]
   exact (conj_eqToHom_iff_heq' (eqToHom (h₀.trans h₃.symm)) (𝟙 (F.obj x)) h₀ h₃.symm).mp
     (by simp)
 
-/-- The left tight frame of the inverse mate of `G.mapUnitNatTrans` at `a` is the identity. -/
+/-- The left tight frame of the inverse mate of {lean}`G.mapUnitNatTrans` at {lean}`a` is the
+identity. -/
 theorem mateEquiv_symm_mapUnitNatTrans_app_left_eq_id {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) (a : D) :
     (((mateEquiv adj.adj₀ adj.adj₁).symm G.mapUnitNatTrans).app a).left = 𝟙 (F.obj a) :=
@@ -124,7 +147,8 @@ theorem mateEquiv_symm_mapUnitNatTrans_app_left_eq_id {F : PrelaxDoubleFunctor D
       LaxDoubleFunctor.mapUnitNatTrans_app]; exact F.map_id _))
     (heq_of_eq (adj.adj₁_counit_app_left _))
 
-/-- The right tight frame of the inverse mate of `G.mapUnitNatTrans` at `a` is the identity. -/
+/-- The right tight frame of the inverse mate of {lean}`G.mapUnitNatTrans` at {lean}`a` is the
+identity. -/
 theorem mateEquiv_symm_mapUnitNatTrans_app_right_eq_id {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) (a : D) :
     (((mateEquiv adj.adj₀ adj.adj₁).symm G.mapUnitNatTrans).app a).right = 𝟙 (F.obj a) :=
@@ -134,7 +158,8 @@ theorem mateEquiv_symm_mapUnitNatTrans_app_right_eq_id {F : PrelaxDoubleFunctor 
       LaxDoubleFunctor.mapUnitNatTrans_app]; exact F.map_id _))
     (heq_of_eq (adj.adj₁_counit_app_right _))
 
-/-- The left tight frame of the inverse mate of `G.mapCompNatTrans` at `X` is the identity. -/
+/-- The left tight frame of the inverse mate of {lean}`G.mapCompNatTrans` at {lean}`X` is the
+identity. -/
 theorem mateEquiv_symm_mapCompNatTrans_app_left_eq_id {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     (X : LooseArrow.ComposablePair D) :
@@ -146,7 +171,8 @@ theorem mateEquiv_symm_mapCompNatTrans_app_left_eq_id {F : PrelaxDoubleFunctor D
       LaxDoubleFunctor.mapCompNatTrans_app]; exact F.map_id _))
     (heq_of_eq (adj.adj₁_counit_app_left _))
 
-/-- The right tight frame of the inverse mate of `G.mapCompNatTrans` at `X` is the identity. -/
+/-- The right tight frame of the inverse mate of {lean}`G.mapCompNatTrans` at {lean}`X` is the
+identity. -/
 theorem mateEquiv_symm_mapCompNatTrans_app_right_eq_id {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     (X : LooseArrow.ComposablePair D) :
@@ -655,8 +681,8 @@ end Helpers
 
 /-! ### Doctrinal construction and uniqueness -/
 
-/-- By doctrinal adjunction, a prelax left adjoint to a lax double functor `G` inherits a
-canonical oplax double functor structure whose comparison cells are the inverse mates of `G`'s
+/-- By doctrinal adjunction, a prelax left adjoint to a lax double functor {lean}`G` inherits a
+canonical oplax double functor structure whose comparison cells are the inverse mates of {lean}`G`'s
 lax comparisons. -/
 -- Exposed so `toPrelaxDoubleFunctor`, `obj`, and `mapLoose` reduce in the dependent types of
 -- `ofLaxRightAdjoint_mapUnit`, `ofLaxRightAdjoint_mapComp`, `ofLaxRightAdjoint_mapUnitNatTrans`,
@@ -679,8 +705,8 @@ theorem OplaxDoubleFunctor.ofLaxRightAdjoint_toPrelaxDoubleFunctor {F : PrelaxDo
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
     (OplaxDoubleFunctor.ofLaxRightAdjoint G adj).toPrelaxDoubleFunctor = F := (rfl)
 
-/-- The unit comparison cell of `OplaxDoubleFunctor.ofLaxRightAdjoint G adj` at `a` is the
-inverse mate of `G.mapUnitNatTrans` at `a`, cast along the identity tight frames. -/
+/-- The unit comparison cell of {lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` at {lean}`a` is
+the inverse mate of {lean}`G.mapUnitNatTrans` at {lean}`a`, cast along the identity tight frames. -/
 @[simp]
 theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnit {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) (a : D) :
@@ -690,9 +716,9 @@ theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnit {F : PrelaxDoubleFunctor D 
         (mateEquiv_symm_mapUnitNatTrans_app_right_eq_id G adj a) :=
   (rfl)
 
-/-- The composition comparison cell of `OplaxDoubleFunctor.ofLaxRightAdjoint G adj` on `(m, n)` is
-the inverse mate of `G.mapCompNatTrans` at `⟨a, b, c, m, n⟩`, cast along the identity tight
-frames. -/
+/-- The composition comparison cell of {lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` on
+$`(m, n)` is the inverse mate of {lean}`G.mapCompNatTrans` at $`\langle a, b, c, m, n\rangle`, cast
+along the identity tight frames. -/
 @[simp]
 theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapComp {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
@@ -704,8 +730,8 @@ theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapComp {F : PrelaxDoubleFunctor D 
   (rfl)
 
 /-- The bundled unit comparison natural transformation of
-`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` equals the inverse mate
-`(mateEquiv adj.adj₀ adj.adj₁).symm G.mapUnitNatTrans`. -/
+{lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` equals the inverse mate
+{lean}`(mateEquiv adj.adj₀ adj.adj₁).symm G.mapUnitNatTrans`. -/
 @[simp]
 theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnitNatTrans {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
@@ -721,8 +747,8 @@ theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnitNatTrans {F : PrelaxDoubleFu
   exact Cell.cast_heq _ _ _
 
 /-- The bundled composition comparison natural transformation of
-`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` equals the inverse mate
-`(mateEquiv adj.adjPair adj.adj₁).symm G.mapCompNatTrans`. -/
+{lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` equals the inverse mate
+{lean}`(mateEquiv adj.adjPair adj.adj₁).symm G.mapCompNatTrans`. -/
 @[simp]
 theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapCompNatTrans {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
@@ -737,8 +763,8 @@ theorem OplaxDoubleFunctor.ofLaxRightAdjoint_mapCompNatTrans {F : PrelaxDoubleFu
   rw [OplaxDoubleFunctor.ofLaxRightAdjoint_mapComp]
   exact Cell.cast_heq _ _ _
 
-/-- The canonical oplax–lax adjunction witnessing `OplaxDoubleFunctor.ofLaxRightAdjoint G adj` as
-left adjoint to `G`. -/
+/-- The canonical oplax–lax adjunction witnessing {lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj`
+as left adjoint to {lean}`G`. -/
 def OplaxLaxAdjunction.ofLaxRightAdjoint {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
     OplaxLaxAdjunction (OplaxDoubleFunctor.ofLaxRightAdjoint G adj) G where
@@ -779,8 +805,8 @@ theorem OplaxDoubleFunctor.eq_ofLaxRightAdjoint {F : OplaxDoubleFunctor D E}
 
 /-! ### Invertibility criteria and pseudo left adjoints -/
 
-/-- The doctrinal oplax functor `OplaxDoubleFunctor.ofLaxRightAdjoint G adj` is normal iff the
-inverse mate of `G.mapUnitNatTrans` is an isomorphism. -/
+/-- The doctrinal oplax functor {lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` is normal iff the
+inverse mate of {lean}`G.mapUnitNatTrans` is an isomorphism. -/
 theorem OplaxDoubleFunctor.isNormal_ofLaxRightAdjoint_iff {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
     (OplaxDoubleFunctor.ofLaxRightAdjoint G adj).IsNormal ↔
@@ -789,8 +815,8 @@ theorem OplaxDoubleFunctor.isNormal_ofLaxRightAdjoint_iff {F : PrelaxDoubleFunct
     OplaxDoubleFunctor.ofLaxRightAdjoint_mapUnitNatTrans]
   exact Iff.rfl
 
-/-- Every composition comparison cell of `OplaxDoubleFunctor.ofLaxRightAdjoint G adj` is
-invertible iff the inverse mate of `G.mapCompNatTrans` is an isomorphism. -/
+/-- Every composition comparison cell of {lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` is
+invertible iff the inverse mate of {lean}`G.mapCompNatTrans` is an isomorphism. -/
 theorem OplaxDoubleFunctor.isIsoCell_ofLaxRightAdjoint_mapComp_iff {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
     (∀ {a b c : D} (m : Loose a b) (n : Loose b c),
@@ -800,12 +826,12 @@ theorem OplaxDoubleFunctor.isIsoCell_ofLaxRightAdjoint_mapComp_iff {F : PrelaxDo
     OplaxDoubleFunctor.ofLaxRightAdjoint_mapCompNatTrans]
   exact Iff.rfl
 
-/-- Given `IsIso` instances for the inverse mates of `G.mapUnitNatTrans` and `G.mapCompNatTrans`,
-upgrade a prelax left adjoint `F` to a pseudo double functor
-`PseudoDoubleFunctor.ofLaxRightAdjoint G adj`. Callers can install those two local `IsIso`
-instances using `isIso_mateEquiv_symm_mapUnitNatTrans` /
-`isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit` and
-`isIso_mateEquiv_symm_mapCompNatTrans`. -/
+/-- Given {name}`IsIso` instances for the inverse mates of {lean}`G.mapUnitNatTrans` and
+{lean}`G.mapCompNatTrans`, upgrade a prelax left adjoint {lean}`F` to a pseudo double functor
+{lean}`PseudoDoubleFunctor.ofLaxRightAdjoint G adj`. Callers can install those two local
+{name}`IsIso` instances using {forward}`isIso_mateEquiv_symm_mapUnitNatTrans` /
+{forward}`isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit` and
+{forward}`isIso_mateEquiv_symm_mapCompNatTrans`. -/
 noncomputable def PseudoDoubleFunctor.ofLaxRightAdjoint {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [hUnit : IsIso ((mateEquiv adj.adj₀ adj.adj₁).symm G.mapUnitNatTrans)]
@@ -833,7 +859,7 @@ theorem PseudoDoubleFunctor.ofLaxRightAdjoint_toOplax {F : PrelaxDoubleFunctor D
     ((OplaxDoubleFunctor.isNormal_ofLaxRightAdjoint_iff G adj).mpr hUnit)
     ((OplaxDoubleFunctor.isIsoCell_ofLaxRightAdjoint_mapComp_iff G adj).mpr hComp)
 
-/-- The doctrinal oplax left adjoint `OplaxDoubleFunctor.ofLaxRightAdjoint G adj` lifts to a
+/-- The doctrinal oplax left adjoint {lean}`OplaxDoubleFunctor.ofLaxRightAdjoint G adj` lifts to a
 pseudo double functor iff both inverse-mate comparison natural transformations are
 isomorphisms. -/
 theorem PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff
@@ -853,12 +879,13 @@ theorem PseudoDoubleFunctor.exists_toOplax_eq_ofLaxRightAdjoint_iff
     exact ⟨PseudoDoubleFunctor.ofLaxRightAdjoint G adj,
       PseudoDoubleFunctor.ofLaxRightAdjoint_toOplax G adj⟩
 
-/-! ### Automatic invertibility for invertible comparisons of `G` and equivalences -/
+/-! ### Automatic invertibility for invertible comparisons of $`G` and equivalences -/
 
 section IsIso
 
-/-- When `adj₀.unit` and `adj₁.counit` are isomorphisms and `G` is normal, the inverse mate
-giving the unit comparison of `OplaxDoubleFunctor.ofLaxRightAdjoint` is an isomorphism. -/
+/-- When {lean}`adj.adj₀.unit` and {lean}`adj.adj₁.counit` are isomorphisms and {lean}`G` is normal,
+the inverse mate giving the unit comparison of {name}`OplaxDoubleFunctor.ofLaxRightAdjoint` is an
+isomorphism. -/
 theorem isIso_mateEquiv_symm_mapUnitNatTrans {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [IsIso adj.adj₀.unit] [IsIso adj.adj₁.counit] [G.IsNormal] :
@@ -866,9 +893,9 @@ theorem isIso_mateEquiv_symm_mapUnitNatTrans {F : PrelaxDoubleFunctor D E}
   have : IsIso G.mapUnitNatTrans := G.isIso_mapUnitNatTrans_iff.mpr inferInstance
   Adjunction.isIso_mateEquiv_symm adj.adj₀ adj.adj₁ G.mapUnitNatTrans
 
-/-- When `adj₁.unit` and `adj₁.counit` are isomorphisms and `G` is normal, the inverse mate
-giving the unit comparison of `OplaxDoubleFunctor.ofLaxRightAdjoint` is an isomorphism
-(deriving invertibility of `adj₀.unit` from `adj₁.unit`). -/
+/-- When {lean}`adj.adj₁.unit` and {lean}`adj.adj₁.counit` are isomorphisms and {lean}`G` is normal,
+the inverse mate giving the unit comparison of {name}`OplaxDoubleFunctor.ofLaxRightAdjoint` is an
+isomorphism (deriving invertibility of {lean}`adj.adj₀.unit` from {lean}`adj.adj₁.unit`). -/
 theorem isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [IsIso adj.adj₁.unit] [IsIso adj.adj₁.counit] [G.IsNormal] :
@@ -876,9 +903,9 @@ theorem isIso_mateEquiv_symm_mapUnitNatTrans_of_isIso_adj₁_unit {F : PrelaxDou
   have : IsIso adj.adj₀.unit := adj.isIso_adj₀_unit_of_isIso_adj₁_unit
   isIso_mateEquiv_symm_mapUnitNatTrans G adj
 
-/-- When `adj₁.unit` and `adj₁.counit` are isomorphisms and `G.mapComp` cells are invertible, the
-inverse mate giving the composition comparison of `OplaxDoubleFunctor.ofLaxRightAdjoint` is an
-isomorphism. -/
+/-- When {lean}`adj.adj₁.unit` and {lean}`adj.adj₁.counit` are isomorphisms and {lean}`G.mapComp`
+cells are invertible, the inverse mate giving the composition comparison of
+{name}`OplaxDoubleFunctor.ofLaxRightAdjoint` is an isomorphism. -/
 theorem isIso_mateEquiv_symm_mapCompNatTrans {F : PrelaxDoubleFunctor D E}
     (G : LaxDoubleFunctor E D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [IsIso adj.adj₁.unit] [IsIso adj.adj₁.counit]

@@ -9,6 +9,9 @@ public import TauCeti.CategoryTheory.Exact.Opposite
 public import TauCeti.CategoryTheory.Exact.Projective
 public import TauCeti.CategoryTheory.ObjectProperty.FactorsThrough
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative injectives in an exact category
@@ -19,24 +22,24 @@ exact structure: every object is injective for the split structure, while the ca
 on an abelian category recovers Mathlib's ordinary injective objects.
 
 Relative injectivity is the formal dual of relative projectivity. The equivalence is made explicit
-by `TauCeti.ExactStructure.isInjective_iff_isProjective_op`, so results about projectives can be
-transported through the opposite exact structure without maintaining parallel hypotheses.
+by {forward}`TauCeti.ExactStructure.isInjective_iff_isProjective_op`, so results about projectives
+can be transported through the opposite exact structure without maintaining parallel hypotheses.
 
 The splitting API is also dual. A conflation whose first term is injective splits because its
 inflation has a retraction.
 
-The bundled `TauCeti.ExactStructure.InjectivePresentation` records a conflation into a relatively
-injective object, and `TauCeti.ExactStructure.EnoughInjectives` says that every object admits one.
-A morphism of the presented objects extends to the injective middle terms and hence induces a
-morphism of the cokernel terms; both are recorded as
-`TauCeti.ExactStructure.InjectivePresentation.middleMap` and
-`TauCeti.ExactStructure.InjectivePresentation.cokernelMap`. They depend on a choice of extension,
-which only the stable quotient removes.
+The bundled {forward}`TauCeti.ExactStructure.InjectivePresentation` records a conflation into a
+relatively injective object, and {forward}`TauCeti.ExactStructure.EnoughInjectives` says that every
+object admits one. A morphism of the presented objects extends to the injective middle terms and
+hence induces a morphism of the cokernel terms; both are recorded as
+{forward}`TauCeti.ExactStructure.InjectivePresentation.middleMap` and
+{forward}`TauCeti.ExactStructure.InjectivePresentation.cokernelMap`. They depend on a choice of
+extension, which only the stable quotient removes.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
-  <https://arxiv.org/abs/0811.1480>, Sections 11–12.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
+  {url}`https://arxiv.org/abs/0811.1480`, Sections 11–12.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
 -/
@@ -56,8 +59,8 @@ namespace ExactStructure
 
 variable {E : ExactStructure C}
 
-/-- The objects injective relative to `E`: maps into such an object extend across every inflation
-of the exact structure. -/
+/-- The objects injective relative to {lean}`E`: maps into such an object extend across every
+inflation of the exact structure. -/
 def isInjective (E : ExactStructure C) : ObjectProperty C := fun I =>
   ∀ ⦃X Y : C⦄ {i : X ⟶ Y}, E.IsInflation i → ∀ f : X ⟶ I, ∃ g : Y ⟶ I, i ≫ g = f
 
@@ -69,7 +72,8 @@ theorem isInjective_iff {I : C} :
 
 namespace isInjective
 
-/-- The chosen extension of `f : X ⟶ I` across an inflation `i : X ⟶ Y`. -/
+/-- The chosen extension of $`f : X \longrightarrow I` across an inflation
+$`i : X \longrightarrow Y`. -/
 noncomputable def factorThru {I : C} (hI : E.isInjective I) {X Y : C} {i : X ⟶ Y}
     (hi : E.IsInflation i) (f : X ⟶ I) : Y ⟶ I :=
   (hI hi f).choose
@@ -171,8 +175,8 @@ theorem abelian_isInjective_iff {A : Type u} [Category.{v} A] [Abelian A] (X : A
     have : Mono i := (abelian_isInflation_iff i).mp hi
     exact h.factors f i
 
-/-- An injective presentation of `X` relative to `E` is a conflation `X → I → K` whose
-middle term is `E`-injective. -/
+/-- An injective presentation of {lean}`X` relative to {lean}`E` is a conflation $`X \to I \to K`
+whose middle term is {lean}`E`-injective. -/
 structure InjectivePresentation (E : ExactStructure C) (X : C) where
   /-- The relatively injective middle term. -/
   I : C
@@ -184,9 +188,9 @@ structure InjectivePresentation (E : ExactStructure C) (X : C) where
   p : I ⟶ K
   /-- The two presentation maps form a short complex. -/
   zero : i ≫ p = 0
-  /-- The presentation is a conflation of `E`. -/
+  /-- The presentation is a conflation of {lean}`E`. -/
   conflation : E.Conflation (ShortComplex.mk i p zero)
-  /-- The middle term is injective relative to `E`. -/
+  /-- The middle term is injective relative to {lean}`E`. -/
   isInjective : E.isInjective I
 
 /-- An exact structure has enough injectives if every object admits a relative injective
@@ -260,21 +264,22 @@ section Comparison
 
 variable {X Y : C}
 
-/-- The extension of `f : X ⟶ Y` to the injective middle terms of relative injective
-presentations `P` of `X` and `Q` of `Y`, chosen by relative injectivity of `Q.I`. -/
+/-- The extension of $`f : X \longrightarrow Y` to the injective middle terms of relative injective
+presentations {lean}`P` of {lean}`X` and {lean}`Q` of {lean}`Y`, chosen by relative injectivity of
+{lean}`Q.I`. -/
 noncomputable def middleMap (P : E.InjectivePresentation X) (Q : E.InjectivePresentation Y)
     (f : X ⟶ Y) : P.I ⟶ Q.I :=
   Q.isInjective.factorThru (E.isInflation_f P.conflation) (f ≫ Q.i)
 
-/-- The chosen extension of `f` does extend `f` across the two inflations. -/
+/-- The chosen extension of {lean}`f` does extend {lean}`f` across the two inflations. -/
 @[reassoc (attr := simp)]
 theorem i_comp_middleMap (P : E.InjectivePresentation X) (Q : E.InjectivePresentation Y)
     (f : X ⟶ Y) : P.i ≫ P.middleMap Q f = f ≫ Q.i :=
   Q.isInjective.comp_factorThru (E.isInflation_f P.conflation) (f ≫ Q.i)
 
-/-- The morphism induced by `f : X ⟶ Y` on the cokernel terms of relative injective
-presentations, through the chosen extension `TauCeti.ExactStructure.InjectivePresentation.middleMap`
-of the injective middle terms. -/
+/-- The morphism induced by $`f : X \longrightarrow Y` on the cokernel terms of relative injective
+presentations, through the chosen extension
+{name}`TauCeti.ExactStructure.InjectivePresentation.middleMap` of the injective middle terms. -/
 noncomputable def cokernelMap (P : E.InjectivePresentation X) (Q : E.InjectivePresentation Y)
     (f : X ⟶ Y) : P.K ⟶ Q.K :=
   (E.isKernelCokernelPair _ P.conflation).desc (P.middleMap Q f ≫ Q.p) (by
@@ -309,7 +314,7 @@ noncomputable def injectivePresentation (h : E.EnoughInjectives) (X : C) :
 
 end EnoughInjectives
 
-/-- Relative injectivity in `C` is relative projectivity in the opposite exact category. -/
+/-- Relative injectivity in {lean}`C` is relative projectivity in the opposite exact category. -/
 theorem isInjective_iff_isProjective_op (I : C) :
     E.isInjective I ↔ E.op.isProjective (Opposite.op I) := by
   constructor
@@ -324,7 +329,7 @@ theorem isInjective_iff_isProjective_op (I : C) :
     obtain ⟨g, hg⟩ := hI ((E.op_isDeflation_iff i.op).mpr (by simpa)) f.op
     exact ⟨g.unop, Quiver.Hom.op_inj (by simpa using hg)⟩
 
-/-- Relative projectivity in `C` is relative injectivity in the opposite exact category. -/
+/-- Relative projectivity in {lean}`C` is relative injectivity in the opposite exact category. -/
 theorem isProjective_iff_isInjective_op (P : C) :
     E.isProjective P ↔ E.op.isInjective (Opposite.op P) := by
   constructor
@@ -341,7 +346,7 @@ theorem isProjective_iff_isInjective_op (P : C) :
 
 namespace InjectivePresentation
 
-/-- An injective presentation in `C` is a projective presentation in `Cᵒᵖ`. -/
+/-- An injective presentation in {lean}`C` is a projective presentation in $`C^{\mathrm{op}}`. -/
 def op {X : C} (P : E.InjectivePresentation X) :
     E.op.ProjectivePresentation (Opposite.op X) where
   K := Opposite.op P.K
@@ -367,7 +372,7 @@ end InjectivePresentation
 
 namespace ProjectivePresentation
 
-/-- A projective presentation in `C` is an injective presentation in `Cᵒᵖ`. -/
+/-- A projective presentation in {lean}`C` is an injective presentation in $`C^{\mathrm{op}}`. -/
 def op {X : C} (P : E.ProjectivePresentation X) :
     E.op.InjectivePresentation (Opposite.op X) where
   I := Opposite.op P.P
@@ -411,7 +416,8 @@ def unop {X : Cᵒᵖ} (P : E.op.ProjectivePresentation X) :
 
 end ProjectivePresentation
 
-/-- Enough relative injectives in `C` are equivalent to enough relative projectives in `Cᵒᵖ`. -/
+/-- Enough relative injectives in {lean}`C` are equivalent to enough relative projectives in
+$`C^{\mathrm{op}}`. -/
 theorem enoughInjectives_iff_op_enoughProjectives :
     E.EnoughInjectives ↔ E.op.EnoughProjectives := by
   constructor
@@ -420,7 +426,8 @@ theorem enoughInjectives_iff_op_enoughProjectives :
   · intro h
     exact ⟨fun X ↦ ⟨(h.projectivePresentation (Opposite.op X)).unop⟩⟩
 
-/-- Enough relative projectives in `C` are equivalent to enough relative injectives in `Cᵒᵖ`. -/
+/-- Enough relative projectives in {lean}`C` are equivalent to enough relative injectives in
+$`C^{\mathrm{op}}`. -/
 theorem enoughProjectives_iff_op_enoughInjectives :
     E.EnoughProjectives ↔ E.op.EnoughInjectives := by
   constructor
@@ -431,12 +438,13 @@ theorem enoughProjectives_iff_op_enoughInjectives :
 
 section Horseshoe
 
-/-- **The injective horseshoe lemma**, dual to
-`TauCeti.ExactStructure.exists_conflation_biprod_of_conflation_of_projective`. Let
-`S : X ↪ Y ↠ Z` be a conflation and let `X ↪ I_X ↠ C_X` and `Z ↪ I_Z ↠ C_Z` be conflations
-with `I_X` injective. Then `Y` is the first term of a conflation whose middle term `M` is an
-extension of `I_Z` by `I_X` split by `j` and `q`, and whose third term is an extension of `C_Z`
-by `C_X`, compatibly with the given conflations. -/
+/-- *The injective horseshoe lemma*, dual to
+{name}`TauCeti.ExactStructure.exists_conflation_biprod_of_conflation_of_projective`. Let
+$`S : X \hookrightarrow Y \twoheadrightarrow Z` be a conflation and let
+$`X \hookrightarrow I_X \twoheadrightarrow C_X` and $`Z \hookrightarrow I_Z \twoheadrightarrow C_Z`
+be conflations with $`I_X` injective. Then $`Y` is the first term of a conflation whose middle term
+$`M` is an extension of $`I_Z` by $`I_X` split by $`j` and $`q`, and whose third term is an
+extension of $`C_Z` by $`C_X`, compatibly with the given conflations. -/
 theorem exists_conflation_of_conflation_of_injective {S : ShortComplex C}
     (hS : E.Conflation S) {IX CX : C} {iX : S.X₁ ⟶ IX} {pX : IX ⟶ CX} {hX : iX ≫ pX = 0}
     (hcX : E.Conflation (ShortComplex.mk iX pX hX))

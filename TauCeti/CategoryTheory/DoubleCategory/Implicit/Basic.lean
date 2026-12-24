@@ -7,57 +7,64 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Basic
 public import TauCeti.CategoryTheory.PathCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Implicit double categories and their representations
 
 An implicit double category, in the sense of Fairbanks and Shulman, is a strict double category
 whose horizontal and vertical edge categories are the free path categories on two generating
-quivers `H` and `V` on the same objects. Its edges are paths of generating arrows, and they
+quivers $`H` and $`V` on the same objects. Its edges are paths of generating arrows, and they
 concatenate strictly, so the cells form a strict double category even when the generating
 arrows are only meant to compose weakly.
 
-Weak composition of generators is expressed by a representation: chosen composites `f ⋆ g` and
-identity generators `1ₐ`, with invertible globular cells `[f, g] ≅ [f ⋆ g]` and `[] ≅ [1ₐ]`
-comparing a path of length two or zero with a path `[·]` of length one. These comparisons are
-part of the data. In particular the empty path `[]` and the path `[1ₐ]` remain distinct
-(`Quiver.Path.cons_ne_nil`), and the representation supplies a chosen globular isomorphism
-between them.
+Weak composition of generators is expressed by a representation: chosen composites $`f \star g` and
+identity generators $`1_a`, with invertible globular cells $`[f, g] \cong [f \star g]` and
+$`[] \cong [1_a]` comparing a path of length two or zero with a path $`[\cdot]` of length one. These
+comparisons are part of the data. In particular the empty path {lean}`[]` and the path $`[1_a]`
+remain distinct ({name}`Quiver.Path.cons_ne_nil`), and the representation supplies a chosen globular
+isomorphism between them.
 
-From the binary and nullary choices, every path `p` is compared with a single generator
-`HorizontalRepresentation.rep p`, the left-associated chosen composite of its arrows, by the
-invertible globular cell `HorizontalRepresentation.repIso p`. Hence a represented implicit
-double category is representable: every path is isomorphic to a path of length one. Conversely,
-representability gives a representation by choice. If there is a path from `a` to `b` but no
-generator from `a` to `b`, for instance the empty path at an object without a generating loop,
-that path is not isomorphic to any path of length one, so no representation exists.
+From the binary and nullary choices, every path $`p` is compared with a single generator
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`HorizontalRepresentation.rep p`,
+the left-associated chosen composite of its arrows, by the invertible globular cell
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation)}`HorizontalRepresentation.repIso p`.
+Hence a represented implicit double category is representable: every path is isomorphic to a path of
+length one. Conversely, representability gives a representation by choice. If there is a path from
+$`a` to $`b` but no generator from $`a` to $`b`, for instance the empty path at an object without a
+generating loop, that path is not isomorphic to any path of length one, so no representation exists.
 
 The horizontal part of this theory only uses that the horizontal edges are paths, so it is
 stated for every strict double category whose horizontal edge category is a path category. The
 vertical direction is handled through the transpose: a representation of the vertical paths of
-`D` is a horizontal representation of `D.transpose`.
+$`D` is a horizontal representation of the transpose of $`D`
+({name (full := TauCeti.StrictDoubleCategory.transpose)}`transpose`).
 
 ## Main declarations
 
-* `TauCeti.StrictDoubleCategory.HorizontalRepresentation`: chosen binary and nullary
+* {forward}`TauCeti.StrictDoubleCategory.HorizontalRepresentation`: chosen binary and nullary
   composites of horizontal generators with their comparison cells, for any strict double
   category whose horizontal edges are paths.
-* `TauCeti.StrictDoubleCategory.HorizontalRepresentation.repIso`: the comparison of an
+* {forward}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repIso`: the comparison of an
   arbitrary horizontal path with its chosen composite.
-* `TauCeti.StrictDoubleCategory.HorizontalRepresentation.rep_cons_comp` and
-  `TauCeti.StrictDoubleCategory.HorizontalRepresentation.repIso_cons_comp`: the concatenation
-  formulas, folding a suffix with `foldRep` and `foldIso`.
-* `TauCeti.ImplicitDoubleCategory`: strict double categories on two free path categories.
-* `TauCeti.ImplicitDoubleCategory.Representation`: representations in both directions.
-* `TauCeti.ImplicitDoubleCategory.Representable`: every horizontal and every vertical path is
-  isomorphic to a path of length one.
-* `TauCeti.ImplicitDoubleCategory.representable_of_representation` and
-  `TauCeti.ImplicitDoubleCategory.representable_iff_nonempty_representation`.
+* {forward}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.rep_cons_comp` and
+  {forward}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repIso_cons_comp`: the
+  concatenation formulas, folding a suffix with
+  {forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.foldRep)}`foldRep` and
+  {forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.foldIso)}`foldIso`.
+* {forward}`TauCeti.ImplicitDoubleCategory`: strict double categories on two free path categories.
+* {forward}`TauCeti.ImplicitDoubleCategory.Representation`: representations in both directions.
+* {forward}`TauCeti.ImplicitDoubleCategory.Representable`: every horizontal and every vertical path
+  is isomorphic to a path of length one.
+* {forward}`TauCeti.ImplicitDoubleCategory.representable_of_representation` and
+  {forward}`TauCeti.ImplicitDoubleCategory.representable_iff_nonempty_representation`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651. Definitions 3.1–3.3 and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651. Definitions 3.1–3.3 and Remark 3.5.
 -/
 
 public section
@@ -73,8 +80,8 @@ namespace StrictDoubleCategory
 variable {O : Type u} {H : Quiver.{h} O} {V : Category.{v} O}
   (D : StrictDoubleCategory.{s} O (pathCategory O H) V)
 
-/-- Every horizontal path of `D` is isomorphic, by an invertible horizontal globular cell, to a
-path of length one. -/
+/-- Every horizontal path of {lean}`D` is isomorphic, by an invertible horizontal globular cell, to
+a path of length one. -/
 def HorizontallyRepresentable : Prop :=
   ∀ {a b : O} (p : Edge (pathCategory O H) a b),
     ∃ f : @Quiver.Hom O H a b, Nonempty (D.HorizontalIso p (@Quiver.Hom.toPath O H a b f))
@@ -87,7 +94,7 @@ theorem horizontallyRepresentable_iff :
   Iff.rfl
 
 variable {D} in
-/-- In horizontally representable `D`, a horizontal path is isomorphic to a path of length
+/-- In horizontally representable {lean}`D`, a horizontal path is isomorphic to a path of length
 one. -/
 theorem HorizontallyRepresentable.exists_iso (hD : D.HorizontallyRepresentable) {a b : O}
     (p : Edge (pathCategory O H) a b) :
@@ -95,18 +102,18 @@ theorem HorizontallyRepresentable.exists_iso (hD : D.HorizontallyRepresentable) 
   hD p
 
 /-- A horizontal representation of a strict double category whose horizontal edges are paths: a
-chosen identity generator `1ₐ` on every object and a chosen composite `f ⋆ g` of every
+chosen identity generator $`1_a` on every object and a chosen composite $`f \star g` of every
 composable pair of horizontal generators, with invertible horizontal globular cells
-`[] ≅ [1ₐ]` and `[f, g] ≅ [f ⋆ g]`. -/
+$`[] \cong [1_a]` and $`[f, g] \cong [f \star g]`. -/
 structure HorizontalRepresentation where
-  /-- The chosen identity generator `1ₐ` on `a`. -/
+  /-- The chosen identity generator $`1_a` on {lean}`a`. -/
   unit (a : O) : @Quiver.Hom O H a a
-  /-- The chosen composite `f ⋆ g` of composable generators. -/
+  /-- The chosen composite $`f \star g` of composable generators. -/
   mul {a b c : O} : @Quiver.Hom O H a b → @Quiver.Hom O H b c → @Quiver.Hom O H a c
-  /-- The nullary comparison `[] ≅ [1ₐ]`. -/
+  /-- The nullary comparison $`[] \cong [1_a]`. -/
   unitIso (a : O) :
     D.HorizontalIso (edgeId (pathCategory O H) a) (@Quiver.Hom.toPath O H a a (unit a))
-  /-- The binary comparison `[f, g] ≅ [f ⋆ g]`. -/
+  /-- The binary comparison $`[f, g] \cong [f \star g]`. -/
   mulIso {a b c : O} (f : @Quiver.Hom O H a b) (g : @Quiver.Hom O H b c) :
     D.HorizontalIso
       (edgeComp (pathCategory O H) (@Quiver.Hom.toPath O H a b f) (@Quiver.Hom.toPath O H b c g))
@@ -139,9 +146,10 @@ theorem mulIso_hom_cell_congr_heq {a b c a' b' c' : O}
   cases hg
   rfl
 
-/-- Fold a horizontal path `q = [f₁, …, fₙ]` into a generator, starting from the generator `x`:
-the left-associated chosen composite `(⋯((x ⋆ f₁) ⋆ f₂) ⋯) ⋆ fₙ`. Its body is exposed because
-the type of `foldIso` computes with it. -/
+/-- Fold a horizontal path $`q = [f_1, \ldots, f_n]` into a generator, starting from the generator
+{lean}`x`: the left-associated chosen composite
+$`(\cdots((x \star f_1) \star f_2) \cdots) \star f_n`. Its body is exposed because the type of
+{forward}`foldIso` computes with it. -/
 @[expose]
 def foldRep {a b : O} (x : @Quiver.Hom O H a b) :
     {c : O} → Edge (pathCategory O H) b c → @Quiver.Hom O H a c
@@ -159,9 +167,9 @@ theorem foldRep_cons {a b c d : O} (x : @Quiver.Hom O H a b) (q : Edge (pathCate
     R.foldRep x (@Quiver.Path.cons O H b c d q f) = R.mul (R.foldRep x q) f :=
   rfl
 
-/-- Fold a comparison `e : p ≅ [x]` along a horizontal path `q = [f₁, …, fₙ]`: the comparison of
-`p ++ q` with `[R.foldRep x q]` that whiskers `e` by `q` and then applies the binary comparison
-once for each arrow of `q`. -/
+/-- Fold a comparison $`e : p \cong [x]` along a horizontal path $`q = [f_1, \ldots, f_n]`: the
+comparison of $`p ++ q` with {lean}`[R.foldRep x q]` that whiskers {lean}`e` by {lean}`q` and then
+applies the binary comparison once for each arrow of {lean}`q`. -/
 def foldIso {a b : O} {p : Edge (pathCategory O H) a b} {x : @Quiver.Hom O H a b}
     (e : D.HorizontalIso p (@Quiver.Hom.toPath O H a b x)) :
     {c : O} → (q : Edge (pathCategory O H) b c) →
@@ -187,11 +195,11 @@ theorem foldIso_cons {a b c d : O} {p : Edge (pathCategory O H) a b} {x : @Quive
         R.mulIso (R.foldRep x q) f :=
   (rfl)
 
-/-- The generator representing a horizontal path: the chosen identity generator for the empty
-path, `f` for the path `[f]`, and the left-associated chosen composite
-`(⋯((f₁ ⋆ f₂) ⋆ f₃) ⋯) ⋆ fₙ` for a path `[f₁, …, fₙ]` with `n ≥ 2`, obtained by folding the
-last arrow into the generator representing the rest with `foldRep`. Its body is exposed because
-the type of `repIso` computes with it. -/
+/-- The generator representing a horizontal path: the chosen identity generator for the empty path,
+$`f` for the path $`[f]`, and the left-associated chosen composite
+$`(\cdots((f_1 \star f_2) \star f_3) \cdots) \star f_n` for a path $`[f_1, \ldots, f_n]` with
+$`n \ge 2`, obtained by folding the last arrow into the generator representing the rest with
+{name}`foldRep`. Its body is exposed because the type of {forward}`repIso` computes with it. -/
 @[expose]
 def rep {a : O} : {b : O} → Edge (pathCategory O H) a b → @Quiver.Hom O H a b
   | _, @Quiver.Path.nil _ .(H) _ => R.unit a
@@ -199,10 +207,11 @@ def rep {a : O} : {b : O} → Edge (pathCategory O H) a b → @Quiver.Hom O H a 
   | _, @Quiver.Path.cons _ .(H) _ _ _ (@Quiver.Path.cons _ .(H) _ _ _ p g) f =>
     R.foldRep (rep (@Quiver.Path.cons _ H _ _ _ p g)) (@Quiver.Hom.toPath O H _ _ f)
 
-/-- The comparison of a horizontal path with its chosen composite: the nullary comparison for
-the empty path, the identity for a path of length one, and for a longer path `p ++ [f]` the
-fold `foldIso` of the comparison for `p` along `[f]`: the comparison for `p`, whiskered by `[f]`,
-followed by the binary comparison `[rep p, f] ≅ [rep p ⋆ f]`. -/
+/-- The comparison of a horizontal path with its chosen composite: the nullary comparison for the
+empty path, the identity for a path of length one, and for a longer path $`p ++ [f]` the fold
+{name}`foldIso` of the comparison for {lean}`p` along $`[f]`: the comparison for {lean}`p`,
+whiskered by $`[f]`, followed by the binary comparison
+$`[\operatorname{rep}(p), f] \cong [\operatorname{rep}(p) \star f]`. -/
 def repIso {a : O} : {b : O} → (p : Edge (pathCategory O H) a b) →
     D.HorizontalIso p (@Quiver.Hom.toPath O H a b (R.rep p))
   | _, @Quiver.Path.nil _ .(H) _ => R.unitIso a
@@ -215,14 +224,14 @@ def repIso {a : O} : {b : O} → (p : Edge (pathCategory O H) a b) →
 theorem rep_nil (a : O) : R.rep (@Quiver.Path.nil O H a) = R.unit a :=
   rfl
 
-/-- The generator representing the path `[f]`, written with constructors, is `f`. -/
+/-- The generator representing the path $`[f]`, written with constructors, is {lean}`f`. -/
 @[simp]
 theorem rep_cons_nil {a b : O} (f : @Quiver.Hom O H a b) :
     R.rep (@Quiver.Path.cons O H a a b (@Quiver.Path.nil O H a) f) = f :=
   rfl
 
-/-- Appending a generator `f` to a nonempty path `p ++ [g]` composes its representing generator
-with `f`. -/
+/-- Appending a generator {lean}`f` to a nonempty path $`p ++ [g]` composes its representing
+generator with {lean}`f`. -/
 @[simp]
 theorem rep_cons_cons {a b c d : O} (p : Edge (pathCategory O H) a b)
     (g : @Quiver.Hom O H b c) (f : @Quiver.Hom O H c d) :
@@ -235,14 +244,14 @@ theorem rep_cons_cons {a b c d : O} (p : Edge (pathCategory O H) a b)
 theorem repIso_nil (a : O) : R.repIso (@Quiver.Path.nil O H a) = R.unitIso a :=
   (rfl)
 
-/-- The recursive comparison of the path `[f]`, written with constructors, is its identity. -/
+/-- The recursive comparison of the path $`[f]`, written with constructors, is its identity. -/
 @[simp]
 theorem repIso_cons_nil {a b : O} (f : @Quiver.Hom O H a b) :
     R.repIso (@Quiver.Path.cons O H a a b (@Quiver.Path.nil O H a) f) = Iso.refl _ :=
   (rfl)
 
-/-- The recursive comparison of a nonempty path `p ++ [g]` followed by a generator `f` is the
-comparison of `p ++ [g]`, whiskered by `[f]`, followed by the binary comparison. -/
+/-- The recursive comparison of a nonempty path $`p ++ [g]` followed by a generator {lean}`f` is the
+comparison of $`p ++ [g]`, whiskered by $`[f]`, followed by the binary comparison. -/
 @[simp]
 theorem repIso_cons_cons {a b c d : O} (p : Edge (pathCategory O H) a b)
     (g : @Quiver.Hom O H b c) (f : @Quiver.Hom O H c d) :
@@ -314,9 +323,9 @@ theorem rightReductionIso_inv {a b c d : O} (f : @Quiver.Hom O H a b)
         (D.hWhiskerLeft (@Quiver.Hom.toPath O H _ _ f)).map (R.mulIso g h).inv :=
   (rfl)
 
-/-- Concatenation formula: the generator representing a nonempty path `p ++ [g]` followed by a
-path `q` folds `q` starting from the generator representing `p ++ [g]`. (For the empty prefix,
-`Quiver.Path.nil_comp` reduces `[] ++ q` to `q`.) -/
+/-- Concatenation formula: the generator representing a nonempty path $`p ++ [g]` followed by a path
+{lean}`q` folds {lean}`q` starting from the generator representing $`p ++ [g]`. (For the empty
+prefix, {name}`Quiver.Path.nil_comp` reduces $`[] ++ q` to {lean}`q`.) -/
 @[simp]
 theorem rep_cons_comp {a b c d : O} (p : Edge (pathCategory O H) a b) (g : @Quiver.Hom O H b c)
     (q : Edge (pathCategory O H) c d) :
@@ -330,7 +339,7 @@ theorem rep_cons_comp {a b c d : O} (p : Edge (pathCategory O H) a b) (g : @Quiv
     | nil => rw [Quiver.Path.comp_nil, rep_cons_cons]
     | cons q f' => rw [Quiver.Path.comp_cons, rep_cons_cons]
 
-/-- Whiskering a transported comparison by `[f]` and applying the binary comparison transports
+/-- Whiskering a transported comparison by $`[f]` and applying the binary comparison transports
 the binary comparison of the original generator. -/
 private theorem mapIso_trans_eqToIso_trans_mulIso {a c d : O} {P : Edge (pathCategory O H) a c}
     {y z : @Quiver.Hom O H a c} (h : z = y)
@@ -344,9 +353,10 @@ private theorem mapIso_trans_eqToIso_trans_mulIso {a c d : O} {P : Edge (pathCat
   subst h
   simp
 
-/-- Concatenation formula: the comparison of a nonempty path `p ++ [g]` followed by a path `q`
-folds `q` starting from the comparison of `p ++ [g]`, followed by the transport along
-`rep_cons_comp`. (For the empty prefix, `Quiver.Path.nil_comp` reduces `[] ++ q` to `q`.) -/
+/-- Concatenation formula: the comparison of a nonempty path $`p ++ [g]` followed by a path
+{lean}`q` folds {lean}`q` starting from the comparison of $`p ++ [g]`, followed by the transport
+along {name}`rep_cons_comp`. (For the empty prefix, {name}`Quiver.Path.nil_comp` reduces $`[] ++ q`
+to {lean}`q`.) -/
 theorem repIso_cons_comp {a b c d : O} (p : Edge (pathCategory O H) a b)
     (g : @Quiver.Hom O H b c) (q : Edge (pathCategory O H) c d) :
     R.repIso ((@Quiver.Path.cons O H a b c p g).comp q) =
@@ -377,7 +387,7 @@ theorem HorizontalRepresentation.horizontallyRepresentable
 
 variable {D} in
 /-- A horizontal representation chosen from horizontal representability: the identity generator
-represents the empty path and the composite of `f` and `g` represents the path `[f, g]`. -/
+represents the empty path and the composite of $`f` and $`g` represents the path $`[f, g]`. -/
 noncomputable def HorizontallyRepresentable.representation (hD : D.HorizontallyRepresentable) :
     D.HorizontalRepresentation where
   unit a := (hD.exists_iso (edgeId (pathCategory O H) a)).choose
@@ -387,22 +397,22 @@ noncomputable def HorizontallyRepresentable.representation (hD : D.HorizontallyR
   mulIso f g := (hD.exists_iso (edgeComp (pathCategory O H) (@Quiver.Hom.toPath O H _ _ f)
     (@Quiver.Hom.toPath O H _ _ g))).choose_spec.some
 
-/-- The horizontal paths of `D` are representable if and only if `D` admits a horizontal
+/-- The horizontal paths of {lean}`D` are representable if and only if {lean}`D` admits a horizontal
 representation. -/
 theorem horizontallyRepresentable_iff_nonempty_horizontalRepresentation :
     D.HorizontallyRepresentable ↔ Nonempty D.HorizontalRepresentation :=
   ⟨fun hD ↦ ⟨hD.representation⟩, fun ⟨R⟩ ↦ R.horizontallyRepresentable⟩
 
-/-- If there is a horizontal path `p` from `a` to `b` but no horizontal generator from `a` to `b`,
-then `p` is isomorphic to no path of length one, so the horizontal paths of `D` are not
-representable. Taking `p` to be the empty path, this applies to an object without a horizontal
-generating loop. -/
+/-- If there is a horizontal path {lean}`p` from {lean}`a` to {lean}`b` but no horizontal generator
+from {lean}`a` to {lean}`b`, then {lean}`p` is isomorphic to no path of length one, so the
+horizontal paths of {lean}`D` are not representable. Taking {lean}`p` to be the empty path, this
+applies to an object without a horizontal generating loop. -/
 theorem not_horizontallyRepresentable_of_isEmpty_hom {a b : O} (p : Edge (pathCategory O H) a b)
     [IsEmpty (@Quiver.Hom O H a b)] : ¬ D.HorizontallyRepresentable :=
   fun hD ↦ isEmptyElim (hD.exists_iso p).choose
 
-/-- If there is a horizontal path from `a` to `b` but no horizontal generator from `a` to `b`,
-then `D` has no horizontal representation. -/
+/-- If there is a horizontal path from {lean}`a` to {lean}`b` but no horizontal generator from
+{lean}`a` to {lean}`b`, then {lean}`D` has no horizontal representation. -/
 theorem isEmpty_horizontalRepresentation_of_isEmpty_hom {a b : O}
     (p : Edge (pathCategory O H) a b) [IsEmpty (@Quiver.Hom O H a b)] :
     IsEmpty D.HorizontalRepresentation :=
@@ -412,9 +422,9 @@ end StrictDoubleCategory
 
 open StrictDoubleCategory
 
-/-- An implicit double category on objects `O` with horizontal generating quiver `H` and
-vertical generating quiver `V`: a strict double category whose horizontal and vertical edges are
-the paths of `H` and of `V`. -/
+/-- An implicit double category on objects {lean}`O` with horizontal generating quiver {lean}`H` and
+vertical generating quiver {lean}`V`: a strict double category whose horizontal and vertical edges
+are the paths of {lean}`H` and of {lean}`V`. -/
 abbrev ImplicitDoubleCategory (O : Type u) (H : Quiver.{h} O) (V : Quiver.{v} O) :=
   StrictDoubleCategory.{s} O (pathCategory O H) (pathCategory O V)
 
@@ -487,27 +497,27 @@ theorem representable_iff_nonempty_representation :
       HorizontallyRepresentable.representation hD.verticallyRepresentable⟩⟩,
     fun ⟨R⟩ ↦ D.representable_of_representation R⟩
 
-/-- If there is a horizontal path from `a` to `b` but no horizontal generator from `a` to `b`,
-then `D` is not representable. -/
+/-- If there is a horizontal path from {lean}`a` to {lean}`b` but no horizontal generator from
+{lean}`a` to {lean}`b`, then {lean}`D` is not representable. -/
 theorem not_representable_of_isEmpty_horizontal_hom {a b : O} (p : Edge (pathCategory O H) a b)
     [IsEmpty (@Quiver.Hom O H a b)] : ¬ D.Representable :=
   fun hD ↦ D.not_horizontallyRepresentable_of_isEmpty_hom p hD.horizontallyRepresentable
 
-/-- If there is a vertical path from `a` to `b` but no vertical generator from `a` to `b`, then
-`D` is not representable. -/
+/-- If there is a vertical path from {lean}`a` to {lean}`b` but no vertical generator from {lean}`a`
+to {lean}`b`, then {lean}`D` is not representable. -/
 theorem not_representable_of_isEmpty_vertical_hom {a b : O} (p : Edge (pathCategory O V) a b)
     [IsEmpty (@Quiver.Hom O V a b)] : ¬ D.Representable :=
   fun hD ↦ D.transpose.not_horizontallyRepresentable_of_isEmpty_hom p hD.verticallyRepresentable
 
-/-- If there is a horizontal path from `a` to `b` but no horizontal generator from `a` to `b`,
-then `D` has no representation. -/
+/-- If there is a horizontal path from {lean}`a` to {lean}`b` but no horizontal generator from
+{lean}`a` to {lean}`b`, then {lean}`D` has no representation. -/
 theorem isEmpty_representation_of_isEmpty_horizontal_hom {a b : O}
     (p : Edge (pathCategory O H) a b) [IsEmpty (@Quiver.Hom O H a b)] :
     IsEmpty D.Representation :=
   ⟨fun R ↦ D.not_representable_of_isEmpty_horizontal_hom p (D.representable_of_representation R)⟩
 
-/-- If there is a vertical path from `a` to `b` but no vertical generator from `a` to `b`, then
-`D` has no representation. -/
+/-- If there is a vertical path from {lean}`a` to {lean}`b` but no vertical generator from {lean}`a`
+to {lean}`b`, then {lean}`D` has no representation. -/
 theorem isEmpty_representation_of_isEmpty_vertical_hom {a b : O}
     (p : Edge (pathCategory O V) a b) [IsEmpty (@Quiver.Hom O V a b)] :
     IsEmpty D.Representation :=

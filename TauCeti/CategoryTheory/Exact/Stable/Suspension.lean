@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension on a Frobenius stable category
 
-Let `E` be a Frobenius exact structure. For every object `X`, choose a conflation
+Let $`E` be a Frobenius exact structure. For every object $`X`, choose a conflation
 
-`X ⟶ I(X) ⟶ ΣX`
+$`X \longrightarrow I(X) \longrightarrow \Sigma X`
 
-with injective middle term. A morphism `f : X ⟶ Y` extends to a map `I(X) ⟶ I(Y)`, hence
-induces a map `ΣX ⟶ ΣY`. Neither extension is unique in the original category, but any
-two choices differ by a morphism through an injective, which is projective under the Frobenius
-hypothesis. The induced map is therefore canonical in the projective stable quotient.
+with injective middle term. A morphism $`f : X \longrightarrow Y` extends to a map
+$`I(X) \longrightarrow I(Y)`, hence induces a map $`\Sigma X \longrightarrow \Sigma Y`. Neither
+extension is unique in the original category, but any two choices differ by a morphism through an
+injective, which is projective under the Frobenius hypothesis. The induced map is therefore
+canonical in the projective stable quotient.
 
 This file carries out that construction and obtains the additive suspension endofunctor of the
 stable category. The loop functor and the proof that the two are quasi-inverse are developed
 separately.
 
-The choice of conflation is immaterial: the cokernel term of *any* relative injective
-presentation of `X` is canonically isomorphic to `ΣX` in the stable category, naturally in `X`.
+The choice of conflation is immaterial: the cokernel term of _any_ relative injective presentation
+of $`X` is canonically isomorphic to $`\Sigma X` in the stable category, naturally in $`X`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsFrobenius.suspensionPresentation`: the chosen injective conflation.
-* `TauCeti.ExactStructure.IsFrobenius.suspensionObj`: its cokernel term `ΣX`.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspension`: the additive suspension endofunctor of
-  the projective stable category.
-* `TauCeti.ExactStructure.IsFrobenius.projectiveStableIsoSuspensionObj`: the comparison of the
-  cokernel term of an arbitrary relative injective presentation with `ΣX`.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspensionIsoOfPresentations`: stable suspension is
-  naturally the image of an endofunctor computed by a family of relative injective presentations.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompIsoOfFactorization`: such a comparison
-  transported along a functor out of the stable category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.suspensionPresentation`: the chosen injective
+  conflation.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.suspensionObj`: its cokernel term $`\Sigma X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableSuspension`: the additive suspension
+  endofunctor of the projective stable category.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.projectiveStableIsoSuspensionObj`: the comparison of
+  the cokernel term of an arbitrary relative injective presentation with $`\Sigma X`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableSuspensionIsoOfPresentations`: stable
+  suspension is naturally the image of an endofunctor computed by a family of relative injective
+  presentations.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompIsoOfFactorization`: such a
+  comparison transported along a functor out of the stable category.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 -/
 
@@ -62,28 +68,31 @@ namespace ExactStructure.IsFrobenius
 
 variable {E : ExactStructure C} (hE : E.IsFrobenius)
 
-/-- The chosen conflation `X ⟶ I(X) ⟶ ΣX` used to construct suspension. -/
+/-- The chosen conflation $`X \longrightarrow I(X) \longrightarrow \Sigma X` used to construct
+suspension. -/
 noncomputable def suspensionPresentation (X : C) : E.InjectivePresentation X :=
   hE.enoughInjectives.injectivePresentation X
 
-/-- The chosen injective object in the suspension presentation of `X`. -/
+/-- The chosen injective object in the suspension presentation of {lean}`X`. -/
 noncomputable abbrev suspensionInjective (X : C) : C :=
   (hE.suspensionPresentation X).I
 
-/-- The suspension object `ΣX`, defined as the third term of the chosen injective conflation. -/
+/-- The suspension object $`\Sigma X`, defined as the third term of the chosen injective conflation.
+-/
 noncomputable abbrev suspensionObj (X : C) : C :=
   (hE.suspensionPresentation X).K
 
-/-- The inflation `X ⟶ I(X)` in the chosen suspension presentation. -/
+/-- The inflation $`X \longrightarrow I(X)` in the chosen suspension presentation. -/
 noncomputable abbrev suspensionInflation (X : C) : X ⟶ hE.suspensionInjective X :=
   (hE.suspensionPresentation X).i
 
-/-- The deflation `I(X) ⟶ ΣX` in the chosen suspension presentation. -/
+/-- The deflation $`I(X) \longrightarrow \Sigma X` in the chosen suspension presentation. -/
 noncomputable abbrev suspensionDeflation (X : C) :
     hE.suspensionInjective X ⟶ hE.suspensionObj X :=
   (hE.suspensionPresentation X).p
 
-/-- The inflation of the chosen suspension presentation of `X` is an inflation of `E`. -/
+/-- The inflation of the chosen suspension presentation of {lean}`X` is an inflation of {lean}`E`.
+-/
 theorem isInflation_suspensionInflation (X : C) :
     E.IsInflation (hE.suspensionInflation X) :=
   E.isInflation_f (hE.suspensionPresentation X).conflation
@@ -94,14 +103,14 @@ public noncomputable def suspensionToStable : C ⥤ E.ProjectiveStableCategory :
   E.suspensionToStableOfPresentations hE.suspensionPresentation
     (fun X ↦ hE.isProjective_I (hE.suspensionPresentation X))
 
-/-- Suspension to the stable quotient sends `X` to the image of `ΣX`. -/
+/-- Suspension to the stable quotient sends {lean}`X` to the image of $`\Sigma X`. -/
 @[simp]
 public theorem suspensionToStable_obj (X : C) :
     hE.suspensionToStable.obj X =
       E.projectiveStableFunctor.obj (hE.suspensionObj X) :=
   E.suspensionToStableOfPresentations_obj _ _ X
 
-/-- Suspension to the stable quotient sends `f` to the image of the map induced between the
+/-- Suspension to the stable quotient sends {lean}`f` to the image of the map induced between the
 chosen injective presentations. -/
 @[simp]
 public theorem suspensionToStable_map {X Y : C} (f : X ⟶ Y) :
@@ -153,7 +162,7 @@ public noncomputable instance stableSuspension_additive : (hE.stableSuspension).
   rw [stableSuspension]
   infer_instance
 
-/-- On objects represented by `X`, stable suspension is represented by `ΣX`. -/
+/-- On objects represented by {lean}`X`, stable suspension is represented by $`\Sigma X`. -/
 @[simp]
 public theorem stableSuspension_obj_projectiveStableFunctor_obj (X : C) :
     hE.stableSuspension.obj (E.projectiveStableFunctor.obj X) =
@@ -180,9 +189,9 @@ public theorem stableSuspension_map_projectiveStableFunctor_map {X Y : C} (f : X
       ((conj_eqToHom_iff_heq _ _ (hE.suspensionToStable_obj X)
         (hE.suspensionToStable_obj Y)).1 (hE.suspensionToStable_map f)))
 
-/-- The cokernel term of an arbitrary relative injective presentation of `X` represents the
-suspension `ΣX` in the projective stable category: the chosen presentation enjoys no privilege
-there. -/
+/-- The cokernel term of an arbitrary relative injective presentation of {lean}`X` represents the
+suspension $`\Sigma X` in the projective stable category: the chosen presentation enjoys no
+privilege there. -/
 noncomputable def projectiveStableIsoSuspensionObj {X : C} (P : E.InjectivePresentation X) :
     E.projectiveStableFunctor.obj P.K ≅ E.projectiveStableFunctor.obj (hE.suspensionObj X) :=
   P.projectiveStableIso (hE.suspensionPresentation X) (hE.isProjective_I P)
@@ -205,7 +214,7 @@ theorem projectiveStableIsoSuspensionObj_inv {X : C} (P : E.InjectivePresentatio
     (hE.isProjective_I (hE.suspensionPresentation X))
 
 /-- Representing the suspension by an arbitrary relative injective presentation is natural: it
-carries the morphism induced by `f` on cokernel terms to the suspension of `f`. -/
+carries the morphism induced by {lean}`f` on cokernel terms to the suspension of {lean}`f`. -/
 @[reassoc]
 theorem projectiveStableIsoSuspensionObj_hom_naturality {X Y : C}
     (P : E.InjectivePresentation X) (Q : E.InjectivePresentation Y) (f : X ⟶ Y) :
@@ -219,9 +228,9 @@ theorem projectiveStableIsoSuspensionObj_hom_naturality {X Y : C}
     (hE.isProjective_I (hE.suspensionPresentation X)) (hE.isProjective_I Q)
     (hE.isProjective_I (hE.suspensionPresentation Y)) f
 
-/-- **Stable suspension from a family of presentations.** If every object `X` has a relative
-injective presentation `P X` whose cokernel term represents `G.obj X` in the stable category,
-naturally in `X`, then stable suspension is naturally the image of `G`. -/
+/-- *Stable suspension from a family of presentations.* If every object $`X` has a relative
+injective presentation $`P(X)` whose cokernel term represents {lean}`G.obj` of $`X` in the stable
+category, naturally in $`X`, then stable suspension is naturally the image of {lean}`G`. -/
 noncomputable def stableSuspensionIsoOfPresentations (G : C ⥤ C)
     (P : ∀ X, E.InjectivePresentation X)
     (e : ∀ X, E.projectiveStableFunctor.obj (P X).K ≅ E.projectiveStableFunctor.obj (G.obj X))
@@ -245,9 +254,9 @@ noncomputable def stableSuspensionIsoOfPresentations (G : C ⥤ C)
       Iso.symm_hom, Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rw [← he, reassoc_of% h])
 
-/-- The component of `stableSuspensionIsoOfPresentations` at `X` is the cokernel map induced by
-the identity of `X`, from the chosen suspension presentation to the presentation `P X`, followed
-by the comparison `e X` from `(P X).K` to `G.obj X`. -/
+/-- The component of {name}`stableSuspensionIsoOfPresentations` at {lean}`X` is the cokernel map
+induced by the identity of {lean}`X`, from the chosen suspension presentation to the presentation
+{lean}`P X`, followed by the comparison {lean}`e X` from {lean}`(P X).K` to {lean}`G.obj X`. -/
 @[simp]
 theorem stableSuspensionIsoOfPresentations_hom_app (G : C ⥤ C)
     (P : ∀ X, E.InjectivePresentation X)
@@ -261,9 +270,9 @@ theorem stableSuspensionIsoOfPresentations_hom_app (G : C ⥤ C)
           ((hE.suspensionPresentation X).cokernelMap (P X) (𝟙 X)) ≫ (e X).hom := by
   simp [stableSuspensionIsoOfPresentations]
 
-/-- The inverse component of `stableSuspensionIsoOfPresentations` at `X` is the inverse of the
-comparison `e X`, followed by the cokernel map induced by the identity of `X`, from the
-presentation `P X` to the chosen suspension presentation. -/
+/-- The inverse component of {name}`stableSuspensionIsoOfPresentations` at {lean}`X` is the inverse
+of the comparison {lean}`e X`, followed by the cokernel map induced by the identity of {lean}`X`,
+from the presentation {lean}`P X` to the chosen suspension presentation. -/
 @[simp]
 theorem stableSuspensionIsoOfPresentations_inv_app (G : C ⥤ C)
     (P : ∀ X, E.InjectivePresentation X)
@@ -282,10 +291,10 @@ section Factorization
 variable {D : Type u'} [Category.{v'} D] {F : E.ProjectiveStableCategory ⥤ D} {Q : C ⥤ D}
   (hF : E.projectiveStableFunctor ⋙ F = Q) {G : C ⥤ C} {T : D ⥤ D}
 
-/-- **Transporting a suspension comparison along a factorization.** Let `F` be a functor out of
-the stable category through which `Q` factors. If stable suspension is naturally the image of an
-endofunctor `G`, and `Q` intertwines `G` with an endofunctor `T` of the target, then `F`
-intertwines stable suspension with `T`. -/
+/-- *Transporting a suspension comparison along a factorization.* Let {lean}`F` be a functor out of
+the stable category through which {lean}`Q` factors. If stable suspension is naturally the image of
+an endofunctor {lean}`G`, and {lean}`Q` intertwines {lean}`G` with an endofunctor {lean}`T` of the
+target, then {lean}`F` intertwines stable suspension with {lean}`T`. -/
 noncomputable def stableSuspensionCompIsoOfFactorization
     (σ : E.projectiveStableFunctor ⋙ hE.stableSuspension ≅ G ⋙ E.projectiveStableFunctor)
     (β : G ⋙ Q ≅ Q ⋙ T) :
@@ -295,8 +304,8 @@ noncomputable def stableSuspensionCompIsoOfFactorization
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft G (eqToIso hF) ≪≫ β ≪≫
       Functor.isoWhiskerRight (eqToIso hF.symm) T ≪≫ Functor.associator _ _ _
 
-/-- On a represented object, the transported suspension comparison is the image of `σ`, followed
-by `β`. -/
+/-- On a represented object, the transported suspension comparison is the image of {lean}`σ`,
+followed by {lean}`β`. -/
 @[simp]
 theorem stableSuspensionCompIsoOfFactorization_hom_app
     (σ : E.projectiveStableFunctor ⋙ hE.stableSuspension ≅ G ⋙ E.projectiveStableFunctor)
@@ -307,8 +316,8 @@ theorem stableSuspensionCompIsoOfFactorization_hom_app
         eqToHom (by rw [← hF]; rfl) := by
   simp [stableSuspensionCompIsoOfFactorization, eqToHom_map]
 
-/-- On a represented object, the inverse transported suspension comparison is the inverse of `β`,
-followed by the image of the inverse of `σ`. -/
+/-- On a represented object, the inverse transported suspension comparison is the inverse of
+{lean}`β`, followed by the image of the inverse of {lean}`σ`. -/
 @[simp]
 theorem stableSuspensionCompIsoOfFactorization_inv_app
     (σ : E.projectiveStableFunctor ⋙ hE.stableSuspension ≅ G ⋙ E.projectiveStableFunctor)

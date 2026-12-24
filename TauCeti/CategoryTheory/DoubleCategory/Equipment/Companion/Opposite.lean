@@ -68,8 +68,8 @@ variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} 
 
 /-- A companion of {lean}`LooseOp.lopHom f` in {lean}`LooseOp D` is equivalently a conjoint of
 {lean}`f` in {lean}`D`. Exposed so consumers can compute
-{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
-types from the underlying loose arrow. -/
+{name (full := CategoryTheory.Equivalence.unit)}`unit` and
+{name (full := CategoryTheory.Equivalence.counit)}`counit` types from the underlying loose arrow. -/
 @[expose]
 def Companion.looseOpEquivConjoint {a b : D} (f : a ⟶ b) :
     Companion (LooseOp.lopHom f) ≃ Conjoint f where
@@ -123,8 +123,8 @@ theorem Companion.looseOpEquivConjoint_symm_unit {a b : D} {f : a ⟶ b} (G : Co
 
 /-- A conjoint of {lean}`LooseOp.lopHom f` in {lean}`LooseOp D` is equivalently a companion of
 {lean}`f` in {lean}`D`. Exposed so consumers can compute
-{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
-types from the underlying loose arrow. -/
+{name (full := CategoryTheory.Equivalence.unit)}`unit` and
+{name (full := CategoryTheory.Equivalence.counit)}`counit` types from the underlying loose arrow. -/
 @[expose]
 def Conjoint.looseOpEquivCompanion {a b : D} (f : a ⟶ b) :
     Conjoint (LooseOp.lopHom f) ≃ Companion f where
@@ -212,8 +212,8 @@ variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
 /-- A companion of {lean}`f.op` in $`D^{\mathrm{op}}` is equivalently a conjoint of {lean}`f` in
 {lean}`D`, with unit and counit interchanged. Exposed so consumers can compute
-{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
-types from the underlying loose arrow. -/
+{name (full := CategoryTheory.Equivalence.unit)}`unit` and
+{name (full := CategoryTheory.Equivalence.counit)}`counit` types from the underlying loose arrow. -/
 @[expose]
 def Companion.tightOpEquivConjoint {a b : D} (f : a ⟶ b) :
     Companion f.op ≃ Conjoint f where
@@ -273,8 +273,8 @@ theorem Companion.tightOpEquivConjoint_symm_unit {a b : D} {f : a ⟶ b} (G : Co
 
 /-- A conjoint of {lean}`f.op` in $`D^{\mathrm{op}}` is equivalently a companion of {lean}`f` in
 {lean}`D`, with unit and counit interchanged. Exposed so consumers can compute
-{name (full := CategoryTheory.Equivalence.unit)}`unit`/{name (full := CategoryTheory.Equivalence.counit)}`counit`
-types from the underlying loose arrow. -/
+{name (full := CategoryTheory.Equivalence.unit)}`unit` and
+{name (full := CategoryTheory.Equivalence.counit)}`counit` types from the underlying loose arrow. -/
 @[expose]
 def Conjoint.tightOpEquivCompanion {a b : D} (f : a ⟶ b) :
     Conjoint f.op ≃ Companion f where

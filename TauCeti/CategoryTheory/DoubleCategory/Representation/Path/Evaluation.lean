@@ -7,23 +7,27 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Concatenation
 public import TauCeti.CategoryTheory.Bicategory.Path.Strict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of represented horizontal paths
 
-A horizontal representation evaluated in a bicategory has identity nullary and binary
-comparisons when its chosen generators are the ambient identities and composites.
-Such a representation already has the left-associated evaluation as its recursive
-representative (`HorizontalRepresentation.rep_eq_eval`).
-The recursive comparison then evaluates to an equality map, the concatenation
-comparison `repCompIso` evaluates to `Quiver.Path.evalComp`, and the right-associated
-length-three reduction evaluates to the ambient associator. These calculations apply
-both to globular path presentations and to horizontal paths of adjunction squares.
+A horizontal representation evaluated in a bicategory has identity nullary and binary comparisons
+when its chosen generators are the ambient identities and composites. Such a representation already
+has the left-associated evaluation as its recursive representative
+({forward (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rep_eq_eval)}`HorizontalRepresentation.rep_eq_eval`).
+The recursive comparison then evaluates to an equality map, the concatenation comparison
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalRepresentation.PathEvaluation)}`repCompIso`
+evaluates to {name}`Quiver.Path.evalComp`, and the right-associated length-three reduction evaluates
+to the ambient associator. These calculations apply both to globular path presentations and to
+horizontal paths of adjunction squares.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; comparisons 2.9–2.10 and Example 3.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; comparisons 2.9–2.10 and Example 3.10.
 -/
 
 public section
@@ -155,7 +159,7 @@ theorem map_rightReductionIso {a b c d : B} (f : a ⟶ b) (g : b ⟶ c) (h : c �
   exact E.map_rightReductionIso_hom f g h
 
 /-- Pasting two horizontal globular cells evaluates to horizontal composition of the
-evaluated 2-cells conjugated by `Quiver.Path.evalComp`. -/
+evaluated 2-cells conjugated by {name}`Quiver.Path.evalComp`. -/
 theorem map_hCompHom {a b c : B} {p p' : Path a b} {q q' : Path b c}
     (σp : (⟨p⟩ : D.HorizontalGlobular a b) ⟶ ⟨p'⟩)
     (σq : (⟨q⟩ : D.HorizontalGlobular b c) ⟶ ⟨q'⟩) :
@@ -181,7 +185,7 @@ theorem map_hCompHom {a b c : B} {p p' : Path a b} {q q' : Path b c}
   rw [h, E.map_comp, h1, h2, Path.whiskerRightEval_def, Path.whiskerLeftEval_def]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
-/-- Evaluating the forward concatenation comparison `repCompIso` yields `Path.evalComp`,
+/-- Evaluating the forward concatenation comparison {name}`repCompIso` yields {name}`Path.evalComp`,
 flanked by the equality transports identifying path evaluation with chosen representatives. -/
 theorem map_repCompIso_hom {a b c : B} (p : Path a b) (q : Path b c) :
     E.map (R.repCompIso ⟨p⟩ ⟨q⟩).hom.hom =
@@ -204,7 +208,7 @@ theorem map_repCompIso_hom {a b c : B} (p : Path a b) (q : Path b c) :
       eqToHom _ = _
   simp only [Category.comp_id, Category.assoc, eqToHom_trans]
 
-/-- Isomorphism form of `PathEvaluation.map_repCompIso_hom`. -/
+/-- Isomorphism form of {name}`PathEvaluation.map_repCompIso_hom`. -/
 theorem map_repCompIso {a b c : B} (p : Path a b) (q : Path b c) :
     (E.toFunctor a c).mapIso ((D.singletonFunctor a c).mapIso (R.repCompIso ⟨p⟩ ⟨q⟩)) =
       eqToIso (E.rep_eq_eval (p.comp q)) ≪≫ Path.evalComp p q ≪≫
@@ -212,8 +216,8 @@ theorem map_repCompIso {a b c : B} (p : Path a b) (q : Path b c) :
           (congrArg₂ (· ≫ ·) (E.rep_eq_eval p) (E.rep_eq_eval q))).symm :=
   Iso.ext (E.map_repCompIso_hom p q)
 
-/-- Evaluating the inverse concatenation comparison `repCompIso` yields the inverse of
-`Path.evalComp`. -/
+/-- Evaluating the inverse concatenation comparison {name}`repCompIso` yields the inverse of
+{name}`Path.evalComp`. -/
 theorem map_repCompIso_inv {a b c : B} (p : Path a b) (q : Path b c) :
     E.map (R.repCompIso ⟨p⟩ ⟨q⟩).inv.hom =
       eqToHom ((E.mul_eq (R.rep p) (R.rep q)).trans

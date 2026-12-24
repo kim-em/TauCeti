@@ -8,46 +8,59 @@ module
 public import TauCeti.Algebra.Homology.ShortComplex.Biproduct
 public import TauCeti.Algebra.Homology.ShortComplex.Preadditive
 public import TauCeti.CategoryTheory.Exact.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The componentwise exact structure on short complexes
 
-Let `E` be a Quillen exact structure on an additive category `C`. The category `ShortComplex C`
-carries the **componentwise exact structure** `E.shortComplex`. A short complex of short
-complexes `D : ShortComplex (ShortComplex C)` is a commutative `3 × 3` diagram with rows `D.X₁`,
-`D.X₂`, `D.X₃` and columns `D.map ShortComplex.π₁`, `D.map ShortComplex.π₂`,
-`D.map ShortComplex.π₃`; it is a conflation when its three columns are conflations of `E`.
+Let $`E` be a Quillen exact structure on an additive category $`C`. The category
+{name}`CategoryTheory.ShortComplex` of $`C` carries the *componentwise exact structure*
+{forward}`TauCeti.ExactStructure.shortComplex` of $`E`. A short complex of short complexes
+$`D : \operatorname{ShortComplex}(\operatorname{ShortComplex}(C))` is a commutative $`3 \times 3`
+diagram with rows {name}`CategoryTheory.ShortComplex.X₁` of $`D`,
+{name}`CategoryTheory.ShortComplex.X₂` of $`D`, {name}`CategoryTheory.ShortComplex.X₃` of $`D` and
+columns {name}`CategoryTheory.ShortComplex.map` of $`D` along
+{name}`CategoryTheory.ShortComplex.π₁`, {name}`CategoryTheory.ShortComplex.map` of $`D` along
+{name}`CategoryTheory.ShortComplex.π₂`, {name}`CategoryTheory.ShortComplex.map` of $`D` along
+{name}`CategoryTheory.ShortComplex.π₃`; it is a conflation when its three columns are conflations of
+$`E`.
 
-No limits or colimits are assumed in `C`: the kernels, cokernels, pushouts and pullbacks that the
-axioms require are those supplied by `E` in each component, assembled into short complexes by
-Mathlib's componentwise (co)limits in `ShortComplex C`, which the three projections preserve. The
-construction follows the degreewise exact structure `TauCeti.ExactStructure.homologicalComplex` of
-`TauCeti/CategoryTheory/Exact/HomologicalComplex.lean`, with the three projections in place of the
-evaluations.
+No limits or colimits are assumed in $`C`: the kernels, cokernels, pushouts and pullbacks that the
+axioms require are those supplied by $`E` in each component, assembled into short complexes by
+Mathlib's componentwise (co)limits in {name}`CategoryTheory.ShortComplex` of $`C`, which the three
+projections preserve. The construction follows the degreewise exact structure
+{name (scope := "TauCeti.CategoryTheory.Exact.HomologicalComplex")}`TauCeti.ExactStructure.homologicalComplex`
+of {module -checked}`TauCeti.CategoryTheory.Exact.HomologicalComplex`, with the three projections in
+place of the evaluations.
 
-By the `3 × 3` lemma the conflations of `E` form an extension-closed full subcategory of
-`ShortComplex C` for this structure, which is the exact category of conflations
-`TauCeti.ExactStructure.conflationCategory`.
+By the $`3 \times 3` lemma the conflations of $`E` form an extension-closed full subcategory of
+$`\operatorname{ShortComplex}(C)` for this structure, which is the exact category of conflations
+{name (scope := "TauCeti.CategoryTheory.Exact.Conflation.ExactStructure")}`TauCeti.ExactStructure.conflationCategory`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.shortComplex`: the componentwise exact structure on `ShortComplex C`.
+* {forward}`TauCeti.ExactStructure.shortComplex`: the componentwise exact structure on
+  {name}`CategoryTheory.ShortComplex` of $`C`.
 
 ## Main results
 
-* `TauCeti.IsKernelCokernelPair.of_π`: a short complex of short complexes whose three columns
-  are kernel–cokernel pairs is a kernel–cokernel pair.
-* `TauCeti.ExactStructure.shortComplex_conflation_iff`,
-  `TauCeti.ExactStructure.shortComplex_isInflation_iff` and
-  `TauCeti.ExactStructure.shortComplex_isDeflation_iff`: conflations, inflations and deflations
-  are detected componentwise.
-* `TauCeti.ExactStructure.isConflationExact_π₁_shortComplex`, `.isConflationExact_π₂_shortComplex`
-  and `.isConflationExact_π₃_shortComplex`: the three projections preserve conflations.
+* {forward}`TauCeti.IsKernelCokernelPair.of_π`: a short complex of short complexes whose three
+  columns are kernel–cokernel pairs is a kernel–cokernel pair.
+* {forward}`TauCeti.ExactStructure.shortComplex_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.shortComplex_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.shortComplex_isDeflation_iff`: conflations, inflations and
+  deflations are detected componentwise.
+* {forward}`TauCeti.ExactStructure.isConflationExact_π₁_shortComplex`,
+  {forward}`TauCeti.ExactStructure.isConflationExact_π₂_shortComplex` and
+  {forward}`TauCeti.ExactStructure.isConflationExact_π₃_shortComplex`: the three projections
+  preserve conflations.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Definition 2.1.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Definition 2.1.
 -/
 
 public section
@@ -94,7 +107,7 @@ variable {E}
 
 /-- A span of short complexes whose first leg is an inflation in each component is computed
 componentwise: its composites with the three projections have colimits, namely the pushouts of
-those inflations supplied by `E`. -/
+those inflations supplied by {lean}`E`. -/
 private theorem hasColimit_span_comp_π {S T U : ShortComplex C} {f : S ⟶ T} (g : S ⟶ U)
     (hf : E.IsInflation f.τ₁ ∧ E.IsInflation f.τ₂ ∧ E.IsInflation f.τ₃) :
     HasColimit (span f g ⋙ ShortComplex.π₁) ∧ HasColimit (span f g ⋙ ShortComplex.π₂) ∧
@@ -108,7 +121,7 @@ private theorem hasColimit_span_comp_π {S T U : ShortComplex C} {f : S ⟶ T} (
 
 /-- A cospan of short complexes whose first leg is a deflation in each component is computed
 componentwise: its composites with the three projections have limits, namely the pullbacks of
-those deflations supplied by `E`. -/
+those deflations supplied by {lean}`E`. -/
 private theorem hasLimit_cospan_comp_π {S T U : ShortComplex C} {f : S ⟶ T} (g : U ⟶ T)
     (hf : E.IsDeflation f.τ₁ ∧ E.IsDeflation f.τ₂ ∧ E.IsDeflation f.τ₃) :
     HasLimit (cospan f g ⋙ ShortComplex.π₁) ∧ HasLimit (cospan f g ⋙ ShortComplex.π₂) ∧
@@ -121,7 +134,7 @@ private theorem hasLimit_cospan_comp_π {S T U : ShortComplex C} {f : S ⟶ T} (
     hasLimit_of_iso (F := cospan f.τ₃ g.τ₃) (cospanCompIso ShortComplex.π₃ f g).symm⟩
 
 /-- A morphism of short complexes which is an inflation in each component is the first map of a
-componentwise conflation, whose second map is its cokernel in `ShortComplex C`. -/
+componentwise conflation, whose second map is its cokernel in {lean}`ShortComplex C`. -/
 private theorem shortComplexConflationClass_isInflation_iff {S T : ShortComplex C}
     (φ : S ⟶ T) : (shortComplexConflationClass E).IsInflation φ ↔
       E.IsInflation φ.τ₁ ∧ E.IsInflation φ.τ₂ ∧ E.IsInflation φ.τ₃ := by
@@ -149,7 +162,7 @@ private theorem shortComplexConflationClass_isInflation_iff {S T : ShortComplex 
   exact ⟨cokernel φ, cokernel.π φ, cokernel.condition φ, hS _ h₁, hS _ h₂, hS _ h₃⟩
 
 /-- A morphism of short complexes which is a deflation in each component is the second map of a
-componentwise conflation, whose first map is its kernel in `ShortComplex C`. -/
+componentwise conflation, whose first map is its kernel in {lean}`ShortComplex C`. -/
 private theorem shortComplexConflationClass_isDeflation_iff {S T : ShortComplex C}
     (φ : S ⟶ T) : (shortComplexConflationClass E).IsDeflation φ ↔
       E.IsDeflation φ.τ₁ ∧ E.IsDeflation φ.τ₂ ∧ E.IsDeflation φ.τ₃ := by
@@ -220,8 +233,8 @@ private theorem shortComplex_isStableUnderBaseChange :
         E.isStableUnderBaseChange_deflations.of_isPullback (sq.map ShortComplex.π₂) h₂,
         E.isStableUnderBaseChange_deflations.of_isPullback (sq.map ShortComplex.π₃) h₃⟩
 
-/-- **The componentwise exact structure on short complexes.** A short complex of short complexes
-is a conflation when its three columns are conflations of `E`. -/
+/-- *The componentwise exact structure on short complexes.* A short complex of short complexes
+is a conflation when its three columns are conflations of {lean}`E`. -/
 noncomputable def shortComplex : ExactStructure (ShortComplex C) where
   toConflationClass := shortComplexConflationClass E
   isInflation_id S := (shortComplexConflationClass_isInflation_iff _).2

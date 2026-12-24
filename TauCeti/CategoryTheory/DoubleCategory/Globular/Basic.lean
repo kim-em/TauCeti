@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.Products.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Globular cells of a strict double category
 
-A horizontal globular cell of a strict double category `D` is a cell whose two vertical
+A horizontal globular cell of a strict double category $`D` is a cell whose two vertical
 boundaries are identity edges:
 
-```text
+```
        p
   a ──────→ b
   ‖         ‖
@@ -25,16 +28,19 @@ boundaries are identity edges:
        q
 ```
 
-For fixed objects `a` and `b`, the horizontal edges `a ⟶ b` and the horizontal globular cells
-between them form a category `D.HorizontalGlobular a b`, composed by vertical pasting and read
-from top to bottom. Horizontal pasting is a functor `D.hCompFunctor` from the product of two
-such categories, and restricting it to the vertical identity cell of a fixed edge gives the
-whiskering functors `D.hWhiskerLeft` and `D.hWhiskerRight`.
+For fixed objects $`a` and $`b`, the horizontal edges $`a \longrightarrow b` and the horizontal
+globular cells between them form a category
+{forward}`TauCeti.StrictDoubleCategory.HorizontalGlobular` of $`D` at $`a` and $`b`, composed by
+vertical pasting and read from top to bottom. Horizontal pasting is a functor
+{forward}`TauCeti.StrictDoubleCategory.hCompFunctor` of $`D` from the product of two such
+categories, and restricting it to the vertical identity cell of a fixed edge gives the whiskering
+functors {forward}`TauCeti.StrictDoubleCategory.hWhiskerLeft` of $`D` and
+{forward}`TauCeti.StrictDoubleCategory.hWhiskerRight` of $`D`.
 
 Dually, a vertical globular cell has identity horizontal boundaries; these form the category
-`D.VerticalGlobular a b` of vertical edges `a ⟶ b`, composed by horizontal pasting and read from
-left to right. It is the horizontal globular category of the transpose of `D`, so that every
-construction on horizontal globular cells applies to vertical ones.
+$`\operatorname{VerticalGlobular}_D(a, b)` of vertical edges $`a \longrightarrow b`, composed by
+horizontal pasting and read from left to right. It is the horizontal globular category of the
+transpose of $`D`, so that every construction on horizontal globular cells applies to vertical ones.
 
 Isomorphisms in these categories are the invertible globular cells, through which a represented
 double category compares an edge path with a single generating edge. Pasting an arbitrary
@@ -44,37 +50,72 @@ an isomorphism.
 
 ## Main declarations
 
-* `TauCeti.StrictDoubleCategory.HorizontalGlobular` and its `Category` instance;
-* `TauCeti.StrictDoubleCategory.hCompFunctor`: horizontal pasting of horizontal globular cells,
-  as a functor in both arguments;
-* `TauCeti.StrictDoubleCategory.hWhiskerLeft` and `TauCeti.StrictDoubleCategory.hWhiskerRight`;
-* `TauCeti.StrictDoubleCategory.VerticalGlobular`, with `VerticalGlobular.homEquiv_comp`
+* {forward}`TauCeti.StrictDoubleCategory.HorizontalGlobular` and its {name}`CategoryTheory.Category`
+  instance;
+* {forward}`TauCeti.StrictDoubleCategory.hCompFunctor`: horizontal pasting of horizontal globular
+  cells, as a functor in both arguments;
+* {forward}`TauCeti.StrictDoubleCategory.hWhiskerLeft` and
+  {forward}`TauCeti.StrictDoubleCategory.hWhiskerRight`;
+* {forward}`TauCeti.StrictDoubleCategory.VerticalGlobular`, with
+  {forward (full := TauCeti.StrictDoubleCategory.VerticalGlobular.homEquiv_comp)}`VerticalGlobular.homEquiv_comp`
   describing its composition by horizontal pasting;
-* `TauCeti.StrictDoubleCategory.HorizontalIso` and `TauCeti.StrictDoubleCategory.VerticalIso`:
-  invertible globular cells;
-* `TauCeti.StrictDoubleCategory.prependTop`, `appendBottom`, `prependLeft` and `appendRight`:
-  pasting an arbitrary globular cell onto a side of a square, functorially in the globular
-  morphism. `prependTop_vComp`, `appendBottom_vComp`, `prependLeft_hComp` and `appendRight_hComp`
-  move a boundary action onto the participating cell of a pasting, and
-  `vComp_appendBottom_eq_vComp_prependTop` and `hComp_appendRight_eq_hComp_prependLeft` move a
-  globular cell across a shared boundary. Actions on distinct boundaries commute:
-  `appendBottom_prependTop` and `appendRight_prependLeft` for opposite boundaries, and
-  `prependLeft_prependTop`, `appendRight_prependTop`, `appendRight_appendBottom` and
-  `prependLeft_appendBottom` for adjacent ones;
-* `TauCeti.StrictDoubleCategory.changeTop`, `changeBottom`, `changeLeft` and `changeRight`:
-  replacing a boundary of a cell along an invertible globular cell, obtained by applying the
-  arbitrary boundary actions to the isomorphism components. `changeTop_vComp`, `changeBottom_vComp`,
-  `changeLeft_hComp` and `changeRight_hComp` move a change of an outer edge of a pasting onto the
-  cell carrying that edge, and `vComp_changeBottom_changeTop` and `hComp_changeRight_changeLeft`
+* {forward}`TauCeti.StrictDoubleCategory.HorizontalIso` and
+  {forward}`TauCeti.StrictDoubleCategory.VerticalIso`: invertible globular cells;
+* {forward}`TauCeti.StrictDoubleCategory.prependTop`,
+  {forward (full := TauCeti.StrictDoubleCategory.appendBottom)}`appendBottom`,
+  {forward (full := TauCeti.StrictDoubleCategory.prependLeft)}`prependLeft` and
+  {forward (full := TauCeti.StrictDoubleCategory.appendRight)}`appendRight`: pasting an arbitrary
+  globular cell onto a side of a square, functorially in the globular morphism.
+  {forward (full := TauCeti.StrictDoubleCategory.prependTop_vComp)}`prependTop_vComp`,
+  {forward (full := TauCeti.StrictDoubleCategory.appendBottom_vComp)}`appendBottom_vComp`,
+  {forward (full := TauCeti.StrictDoubleCategory.prependLeft_hComp)}`prependLeft_hComp` and
+  {forward (full := TauCeti.StrictDoubleCategory.appendRight_hComp)}`appendRight_hComp` move a
+  boundary action onto the participating cell of a pasting, and
+  {forward (full := TauCeti.StrictDoubleCategory.vComp_appendBottom_eq_vComp_prependTop)}`vComp_appendBottom_eq_vComp_prependTop`
+  and
+  {forward (full := TauCeti.StrictDoubleCategory.hComp_appendRight_eq_hComp_prependLeft)}`hComp_appendRight_eq_hComp_prependLeft`
+  move a globular cell across a shared boundary. Actions on distinct boundaries commute:
+  {forward (full := TauCeti.StrictDoubleCategory.appendBottom_prependTop)}`appendBottom_prependTop`
+  and
+  {forward (full := TauCeti.StrictDoubleCategory.appendRight_prependLeft)}`appendRight_prependLeft`
+  for opposite boundaries, and
+  {forward (full := TauCeti.StrictDoubleCategory.prependLeft_prependTop)}`prependLeft_prependTop`,
+  {forward (full := TauCeti.StrictDoubleCategory.appendRight_prependTop)}`appendRight_prependTop`,
+  {forward (full := TauCeti.StrictDoubleCategory.appendRight_appendBottom)}`appendRight_appendBottom`
+  and
+  {forward (full := TauCeti.StrictDoubleCategory.prependLeft_appendBottom)}`prependLeft_appendBottom`
+  for adjacent ones;
+* {forward}`TauCeti.StrictDoubleCategory.changeTop`,
+  {forward (full := TauCeti.StrictDoubleCategory.changeBottom)}`changeBottom`,
+  {forward (full := TauCeti.StrictDoubleCategory.changeLeft)}`changeLeft` and
+  {forward (full := TauCeti.StrictDoubleCategory.changeRight)}`changeRight`: replacing a boundary of
+  a cell along an invertible globular cell, obtained by applying the arbitrary boundary actions to
+  the isomorphism components.
+  {forward (full := TauCeti.StrictDoubleCategory.changeTop_vComp)}`changeTop_vComp`,
+  {forward (full := TauCeti.StrictDoubleCategory.changeBottom_vComp)}`changeBottom_vComp`,
+  {forward (full := TauCeti.StrictDoubleCategory.changeLeft_hComp)}`changeLeft_hComp` and
+  {forward (full := TauCeti.StrictDoubleCategory.changeRight_hComp)}`changeRight_hComp` move a
+  change of an outer edge of a pasting onto the cell carrying that edge, and
+  {forward (full := TauCeti.StrictDoubleCategory.vComp_changeBottom_changeTop)}`vComp_changeBottom_changeTop`
+  and
+  {forward (full := TauCeti.StrictDoubleCategory.hComp_changeRight_changeLeft)}`hComp_changeRight_changeLeft`
   show that changing a shared edge on both sides leaves a pasting unchanged. Changes of two
-  different boundaries commute: `changeBottom_changeTop` and `changeRight_changeLeft` for opposite
-  boundaries, and `changeLeft_changeTop`, `changeRight_changeTop`, `changeRight_changeBottom` and
-  `changeLeft_changeBottom` for adjacent ones.
+  different boundaries commute:
+  {forward (full := TauCeti.StrictDoubleCategory.changeBottom_changeTop)}`changeBottom_changeTop`
+  and
+  {forward (full := TauCeti.StrictDoubleCategory.changeRight_changeLeft)}`changeRight_changeLeft`
+  for opposite boundaries, and
+  {forward (full := TauCeti.StrictDoubleCategory.changeLeft_changeTop)}`changeLeft_changeTop`,
+  {forward (full := TauCeti.StrictDoubleCategory.changeRight_changeTop)}`changeRight_changeTop`,
+  {forward (full := TauCeti.StrictDoubleCategory.changeRight_changeBottom)}`changeRight_changeBottom`
+  and
+  {forward (full := TauCeti.StrictDoubleCategory.changeLeft_changeBottom)}`changeLeft_changeBottom`
+  for adjacent ones.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651.
 -/
 
 public section
@@ -90,8 +131,8 @@ namespace StrictDoubleCategory
 variable {O : Type u} {H : Category.{h} O} {V : Category.{v} O}
   (D : StrictDoubleCategory.{s} O H V)
 
-/-- The horizontal edges from `a` to `b` of a strict double category `D`, as the objects of the
-category of horizontal globular cells between them. -/
+/-- The horizontal edges from {lean}`a` to {lean}`b` of a strict double category {lean}`D`, as the
+objects of the category of horizontal globular cells between them. -/
 @[ext]
 structure HorizontalGlobular (D : StrictDoubleCategory.{s} O H V) (a b : O) : Type h where
   /-- Regard a horizontal edge as an object of the horizontal globular category. -/
@@ -99,16 +140,16 @@ structure HorizontalGlobular (D : StrictDoubleCategory.{s} O H V) (a b : O) : Ty
   /-- The underlying horizontal edge. -/
   edge : Edge H a b
 
-/-- A horizontal globular cell from `p` to `q`: a cell with top `p`, bottom `q` and identity
-vertical boundaries. -/
+/-- A horizontal globular cell from {lean}`p` to {lean}`q`: a cell with top {lean}`p`, bottom
+{lean}`q` and identity vertical boundaries. -/
 @[ext]
 structure HorizontalGlobular.Hom {a b : O} (p q : D.HorizontalGlobular a b) where
-  /-- The underlying cell of `D`. -/
+  /-- The underlying cell of {lean}`D`. -/
   cell : D.Cell p.edge q.edge (edgeId V a) (edgeId V b)
 
-/-- The horizontal globular cells between horizontal edges `a ⟶ b`, composed by vertical
-pasting. The composite cell has vertical boundaries `𝟙 ≫ 𝟙`, which are transported back to
-the identity edges. -/
+/-- The horizontal globular cells between horizontal edges $`a \longrightarrow b`, composed by
+vertical pasting. The composite cell has vertical boundaries $`𝟙 \gg 𝟙`, which are transported back
+to the identity edges. -/
 instance (a b : O) : Category.{s} (D.HorizontalGlobular a b) where
   Hom := HorizontalGlobular.Hom D
   id p := ⟨D.vId p.edge⟩
@@ -143,8 +184,8 @@ theorem comp_cell {p q r : D.HorizontalGlobular a b} (α : p ⟶ q) (β : q ⟶ 
       (Category.id_comp (self := V) _) :=
   rfl
 
-/-- Horizontal globular cells from `p` to `q` are the cells of `D` with boundary
-`(p, q, 𝟙, 𝟙)`. -/
+/-- Horizontal globular cells from {lean}`p` to {lean}`q` are the cells of {lean}`D` with boundary
+$`(p, q, 𝟙, 𝟙)`. -/
 def homEquiv (p q : D.HorizontalGlobular a b) :
     (p ⟶ q) ≃ D.Cell p.edge q.edge (edgeId V a) (edgeId V b) where
   toFun α := α.cell
@@ -191,16 +232,16 @@ theorem hCompFunctor_map_cell {p q : D.HorizontalGlobular a b × D.HorizontalGlo
     (α : p ⟶ q) : (D.hCompFunctor.map α).cell = D.hComp α.1.cell α.2.cell :=
   rfl
 
-/-- Right whiskering of horizontal globular cells by a horizontal edge `r`: composition with
-`r` on edges, and horizontal pasting with the vertical identity cell of `r` on cells. It is the
-restriction of `D.hCompFunctor` to the identity of `r` in the second argument. -/
+/-- Right whiskering of horizontal globular cells by a horizontal edge {lean}`r`: composition with
+{lean}`r` on edges, and horizontal pasting with the vertical identity cell of {lean}`r` on cells. It
+is the restriction of {lean}`D.hCompFunctor` to the identity of {lean}`r` in the second argument. -/
 @[expose]
 def hWhiskerRight (r : Edge H b c) : D.HorizontalGlobular a b ⥤ D.HorizontalGlobular a c :=
   Prod.sectL _ (⟨r⟩ : D.HorizontalGlobular b c) ⋙ D.hCompFunctor
 
-/-- Left whiskering of horizontal globular cells by a horizontal edge `p`: composition with
-`p` on edges, and horizontal pasting with the vertical identity cell of `p` on cells. It is the
-restriction of `D.hCompFunctor` to the identity of `p` in the first argument. -/
+/-- Left whiskering of horizontal globular cells by a horizontal edge {lean}`p`: composition with
+{lean}`p` on edges, and horizontal pasting with the vertical identity cell of {lean}`p` on cells. It
+is the restriction of {lean}`D.hCompFunctor` to the identity of {lean}`p` in the first argument. -/
 @[expose]
 def hWhiskerLeft (p : Edge H a b) : D.HorizontalGlobular b c ⥤ D.HorizontalGlobular a c :=
   Prod.sectR (⟨p⟩ : D.HorizontalGlobular a b) _ ⋙ D.hCompFunctor
@@ -270,15 +311,15 @@ theorem cell_heq {p₁ p₂ q₁ q₂ : D.HorizontalGlobular a b} (hp : p₁ = p
 
 end HorizontalGlobular
 
-/-- An invertible horizontal globular cell between the horizontal edges `p` and `q`: an
-isomorphism from `p` to `q` in the horizontal globular category. -/
+/-- An invertible horizontal globular cell between the horizontal edges {lean}`p` and {lean}`q`: an
+isomorphism from {lean}`p` to {lean}`q` in the horizontal globular category. -/
 abbrev HorizontalIso (p q : Edge H a b) : Type s :=
   (⟨p⟩ : D.HorizontalGlobular a b) ≅ ⟨q⟩
 
-/-- The vertical edges from `a` to `b` of a strict double category `D`, as the objects of the
-category of vertical globular cells between them: cells with identity horizontal boundaries,
-composed by horizontal pasting. It is the horizontal globular category of the transpose of
-`D`. -/
+/-- The vertical edges from {lean}`a` to {lean}`b` of a strict double category {lean}`D`, as the
+objects of the category of vertical globular cells between them: cells with identity horizontal
+boundaries, composed by horizontal pasting. It is the horizontal globular category of the transpose
+of {lean}`D`. -/
 abbrev VerticalGlobular (a b : O) : Type v :=
   D.transpose.HorizontalGlobular a b
 
@@ -286,8 +327,8 @@ namespace VerticalGlobular
 
 variable {D} {a b : O}
 
-/-- Vertical globular cells from `l` to `r` are the cells of `D` with boundary
-`(𝟙, 𝟙, l, r)`. -/
+/-- Vertical globular cells from {lean}`l` to {lean}`r` are the cells of {lean}`D` with boundary
+$`(𝟙, 𝟙, l, r)`. -/
 def homEquiv (l r : D.VerticalGlobular a b) :
     (l ⟶ r) ≃ D.Cell (edgeId H a) (edgeId H b) l.edge r.edge :=
   HorizontalGlobular.homEquiv l r
@@ -308,7 +349,7 @@ theorem homEquiv_id (l : D.VerticalGlobular a b) : homEquiv l l (𝟙 l) = D.hId
   exact DoubleCategoryStruct.transpose_vId D.toDoubleCategoryStruct l.edge
 
 /-- Composition of vertical globular cells is horizontal pasting, transported back from the
-horizontal boundaries `𝟙 ≫ 𝟙` to identity edges. -/
+horizontal boundaries $`𝟙 \gg 𝟙` to identity edges. -/
 @[simp]
 theorem homEquiv_comp {l r t : D.VerticalGlobular a b} (α : l ⟶ r) (β : r ⟶ t) :
     homEquiv l t (α ≫ β) = (D.hComp (homEquiv l r α) (homEquiv r t β)).cast
@@ -319,8 +360,8 @@ theorem homEquiv_comp {l r t : D.VerticalGlobular a b} (α : l ⟶ r) (β : r �
 
 end VerticalGlobular
 
-/-- An invertible vertical globular cell between the vertical edges `l` and `r`: an isomorphism
-from `l` to `r` in the vertical globular category. -/
+/-- An invertible vertical globular cell between the vertical edges {lean}`l` and {lean}`r`: an
+isomorphism from {lean}`l` to {lean}`r` in the vertical globular category. -/
 abbrev VerticalIso (l r : Edge V a b) : Type s :=
   D.transpose.HorizontalIso l r
 
@@ -329,26 +370,28 @@ section BoundaryChange
 variable {a b c d : O} {p p' p'' : Edge H a b} {q q' q'' : Edge H c d} {l l' l'' : Edge V a c}
   {r r' r'' : Edge V b d}
 
-/-- Paste a horizontal globular cell `σ : p' ⟶ p` onto the top boundary of a cell. -/
+/-- Paste a horizontal globular cell $`\sigma : p' \longrightarrow p` onto the top boundary of a
+cell. -/
 def prependTop (σ : (⟨p'⟩ : D.HorizontalGlobular a b) ⟶ ⟨p⟩) (α : D.Cell p q l r) :
     D.Cell p' q l r :=
   (D.vComp σ.cell α).cast rfl rfl (Category.id_comp (self := V) l)
     (Category.id_comp (self := V) r)
 
-/-- Paste a horizontal globular cell `σ : q ⟶ q'` onto the bottom boundary of a cell. -/
+/-- Paste a horizontal globular cell $`\sigma : q \longrightarrow q'` onto the bottom boundary of a
+cell. -/
 def appendBottom (σ : (⟨q⟩ : D.HorizontalGlobular c d) ⟶ ⟨q'⟩) (α : D.Cell p q l r) :
     D.Cell p q' l r :=
   (D.vComp α σ.cell).cast rfl rfl (Category.comp_id (self := V) l)
     (Category.comp_id (self := V) r)
 
-/-- Paste a vertical globular cell `τ : l' ⟶ l` onto the left boundary of a cell. It is
-`prependTop` in the transpose. -/
+/-- Paste a vertical globular cell $`\tau : l' \longrightarrow l` onto the left boundary of a cell.
+It is {name}`prependTop` in the transpose. -/
 def prependLeft (τ : (⟨l'⟩ : D.VerticalGlobular a c) ⟶ ⟨l⟩) (α : D.Cell p q l r) :
     D.Cell p q l' r :=
   D.transpose.prependTop τ α
 
-/-- Paste a vertical globular cell `τ : r ⟶ r'` onto the right boundary of a cell. It is
-`appendBottom` in the transpose. -/
+/-- Paste a vertical globular cell $`\tau : r \longrightarrow r'` onto the right boundary of a cell.
+It is {name}`appendBottom` in the transpose. -/
 def appendRight (τ : (⟨r⟩ : D.VerticalGlobular b d) ⟶ ⟨r'⟩) (α : D.Cell p q l r) :
     D.Cell p q l r' :=
   D.transpose.appendBottom τ α
@@ -374,7 +417,7 @@ theorem appendBottom_def (σ : (⟨q⟩ : D.HorizontalGlobular c d) ⟶ ⟨q'⟩
       (Category.comp_id (self := V) r) := (rfl)
 
 /-- Prepending on the left pastes the vertical globular cell on the left, by horizontal pasting
-in `D`. -/
+in {lean}`D`. -/
 theorem prependLeft_def (τ : (⟨l'⟩ : D.VerticalGlobular a c) ⟶ ⟨l⟩) (α : D.Cell p q l r) :
     D.prependLeft τ α = (D.hComp τ.cell α).cast (Category.id_comp (self := H) p)
       (Category.id_comp (self := H) q) rfl rfl :=
@@ -382,7 +425,7 @@ theorem prependLeft_def (τ : (⟨l'⟩ : D.VerticalGlobular a c) ⟶ ⟨l⟩) (
     (DoubleCategoryStruct.transpose_cast D.toDoubleCategoryStruct _ _ _ _ _)
 
 /-- Appending on the right pastes the vertical globular cell on the right, by horizontal pasting
-in `D`. -/
+in {lean}`D`. -/
 theorem appendRight_def (τ : (⟨r⟩ : D.VerticalGlobular b d) ⟶ ⟨r'⟩) (α : D.Cell p q l r) :
     D.appendRight τ α = (D.hComp α τ.cell).cast (Category.comp_id (self := H) p)
       (Category.comp_id (self := H) q) rfl rfl :=
@@ -645,25 +688,25 @@ theorem prependLeft_appendBottom (σ : (⟨q⟩ : D.HorizontalGlobular c d) ⟶ 
     D.prependLeft τ (D.appendBottom σ α) = D.appendBottom σ (D.prependLeft τ α) :=
   (D.transpose.appendRight_prependTop τ σ α).symm
 
-/-- Replace the top boundary `p` of a cell by `p'` along an invertible horizontal globular cell
-`e : p ≅ p'`, by pasting the inverse of `e` on top of the cell. -/
+/-- Replace the top boundary {lean}`p` of a cell by {lean}`p'` along an invertible horizontal
+globular cell $`e : p \cong p'`, by pasting the inverse of {lean}`e` on top of the cell. -/
 def changeTop (e : D.HorizontalIso p p') (α : D.Cell p q l r) : D.Cell p' q l r :=
   D.prependTop e.inv α
 
-/-- Replace the bottom boundary `q` of a cell by `q'` along an invertible horizontal globular cell
-`e : q ≅ q'`, by pasting `e` below the cell. -/
+/-- Replace the bottom boundary {lean}`q` of a cell by {lean}`q'` along an invertible horizontal
+globular cell $`e : q \cong q'`, by pasting {lean}`e` below the cell. -/
 def changeBottom (e : D.HorizontalIso q q') (α : D.Cell p q l r) : D.Cell p q' l r :=
   D.appendBottom e.hom α
 
-/-- Replace the left boundary `l` of a cell by `l'` along an invertible vertical globular cell
-`e : l ≅ l'`, by pasting the inverse of `e` to the left of the cell. It is the change of top
-boundary in the transpose. -/
+/-- Replace the left boundary {lean}`l` of a cell by {lean}`l'` along an invertible vertical
+globular cell $`e : l \cong l'`, by pasting the inverse of {lean}`e` to the left of the cell. It is
+the change of top boundary in the transpose. -/
 def changeLeft (e : D.VerticalIso l l') (α : D.Cell p q l r) : D.Cell p q l' r :=
   D.prependLeft e.inv α
 
-/-- Replace the right boundary `r` of a cell by `r'` along an invertible vertical globular cell
-`e : r ≅ r'`, by pasting `e` to the right of the cell. It is the change of bottom boundary in the
-transpose. -/
+/-- Replace the right boundary {lean}`r` of a cell by {lean}`r'` along an invertible vertical
+globular cell $`e : r \cong r'`, by pasting {lean}`e` to the right of the cell. It is the change of
+bottom boundary in the transpose. -/
 def changeRight (e : D.VerticalIso r r') (α : D.Cell p q l r) : D.Cell p q l r' :=
   D.appendRight e.hom α
 
@@ -704,14 +747,14 @@ theorem changeBottom_def (e : D.HorizontalIso q q') (α : D.Cell p q l r) :
   D.appendBottom_def e.hom α
 
 /-- Changing the left boundary pastes the inverse vertical globular cell on the left, by
-horizontal pasting in `D`. -/
+horizontal pasting in {lean}`D`. -/
 theorem changeLeft_def (e : D.VerticalIso l l') (α : D.Cell p q l r) :
     D.changeLeft e α = (D.hComp e.inv.cell α).cast (Category.id_comp (self := H) p)
       (Category.id_comp (self := H) q) rfl rfl :=
   D.prependLeft_def e.inv α
 
 /-- Changing the right boundary pastes the vertical globular cell on the right, by horizontal
-pasting in `D`. -/
+pasting in {lean}`D`. -/
 theorem changeRight_def (e : D.VerticalIso r r') (α : D.Cell p q l r) :
     D.changeRight e α = (D.hComp α e.hom.cell).cast (Category.comp_id (self := H) p)
       (Category.comp_id (self := H) q) rfl rfl :=
@@ -879,9 +922,9 @@ theorem changeRight_hComp {x y : O} {s : Edge H b x} {t : Edge H d y} {n n' : Ed
     D.changeRight e (D.hComp α β) = D.hComp α (D.changeRight e β) :=
   D.appendRight_hComp e.hom α β
 
-/-- Pasting an invertible globular cell `e` on top of a cell whose top boundary was changed along
-`e` recovers the original cell, up to the unit law on the vertical boundaries. This is
-`changeTop_symm_changeTop` written as a pasting. -/
+/-- Pasting an invertible globular cell {lean}`e` on top of a cell whose top boundary was changed
+along {lean}`e` recovers the original cell, up to the unit law on the vertical boundaries. This is
+{name}`changeTop_symm_changeTop` written as a pasting. -/
 theorem vComp_hom_cell_changeTop {x y : O} {s : Edge H x y} {n : Edge V c x} {t : Edge V d y}
     (e : D.HorizontalIso q q') (β : D.Cell q s n t) :
     D.vComp e.hom.cell (D.changeTop e β) =
@@ -891,8 +934,8 @@ theorem vComp_hom_cell_changeTop {x y : O} {s : Edge H x y} {n : Edge V c x} {t 
   rw [changeTop_symm_changeTop, Iso.symm_inv, eq_comm, Cell.cast_eq_iff] at h
   exact h
 
-/-- Pasting an invertible vertical globular cell `e` to the left of a cell whose left boundary
-was changed along `e` recovers the original cell, up to the unit law on the horizontal
+/-- Pasting an invertible vertical globular cell {lean}`e` to the left of a cell whose left boundary
+was changed along {lean}`e` recovers the original cell, up to the unit law on the horizontal
 boundaries. -/
 theorem hComp_hom_cell_changeLeft {x y : O} {s : Edge H b x} {t : Edge H d y} {n : Edge V x y}
     (e : D.VerticalIso r r') (β : D.Cell s t r n) :

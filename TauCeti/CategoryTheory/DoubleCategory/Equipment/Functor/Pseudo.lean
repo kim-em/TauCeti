@@ -8,34 +8,44 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Functor.Lax
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Functor.Oplax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo double functors between equipments
 
-Every pseudo double functor `F : PseudoDoubleFunctor D E` between equipments has underlying lax and
-oplax double functors `F.toLax` and `F.toOplax`, so it preserves both cartesian cells (and hence
-restrictions) and opcartesian cells (and hence extensions). Equivalently, `F.toPrelaxDoubleFunctor`
-induces both a morphism of fibrations `srcTgt D → srcTgt E` and a morphism of opfibrations.
+Every pseudo double functor $`F`, a {name}`TauCeti.PseudoDoubleFunctor` from $`D` to $`E`, between
+equipments has underlying lax and oplax double functors {name}`TauCeti.PseudoDoubleFunctor.toLax` of
+$`F` and {name}`TauCeti.PseudoDoubleFunctor.toOplax` of $`F`, so it preserves both cartesian cells
+(and hence restrictions) and opcartesian cells (and hence extensions). Equivalently,
+{name}`TauCeti.PseudoDoubleFunctor.toPrelaxDoubleFunctor` of $`F` induces both a morphism of
+fibrations $`\operatorname{srcTgt}(D) \to \operatorname{srcTgt}(E)` and a morphism of opfibrations.
 
-The preservation API and the canonical comparison isomorphisms `restrictIso` and `extendIso` are
-the lax and oplax APIs applied to `F.toLax` and `F.toOplax`, respectively.
+The preservation API and the canonical comparison isomorphisms
+{forward (full := TauCeti.PseudoDoubleFunctor.restrictIso)}`restrictIso` and
+{forward (full := TauCeti.PseudoDoubleFunctor.extendIso)}`extendIso` are the lax and oplax APIs
+applied to {name}`TauCeti.PseudoDoubleFunctor.toLax` of $`F` and
+{name}`TauCeti.PseudoDoubleFunctor.toOplax` of $`F`, respectively.
 
 ## Main declarations
 
-* `TauCeti.PseudoDoubleFunctor.isCartesianCell_mapCell`: preservation of cartesian cells.
-* `TauCeti.PseudoDoubleFunctor.isOpcartesianCell_mapCell`: preservation of opcartesian cells.
-* `TauCeti.PseudoDoubleFunctor.mapRestriction`, `TauCeti.PseudoDoubleFunctor.mapExtension`:
-  mapped restrictions and extensions.
-* `TauCeti.PseudoDoubleFunctor.isStronglyCartesian_mapLooseArrow_map`,
-  `TauCeti.PseudoDoubleFunctor.isStronglyCocartesian_mapLooseArrow_map`: fibration and
-  opfibration morphism instances on `mapLooseArrow`.
-* `TauCeti.PseudoDoubleFunctor.restrictIso`, `TauCeti.PseudoDoubleFunctor.extendIso`: canonical
-  natural comparison isomorphisms for chosen restrictions and extensions.
+* {forward}`TauCeti.PseudoDoubleFunctor.isCartesianCell_mapCell`: preservation of cartesian cells.
+* {forward}`TauCeti.PseudoDoubleFunctor.isOpcartesianCell_mapCell`: preservation of opcartesian
+  cells.
+* {forward}`TauCeti.PseudoDoubleFunctor.mapRestriction`,
+  {forward}`TauCeti.PseudoDoubleFunctor.mapExtension`: mapped restrictions and extensions.
+* {forward}`TauCeti.PseudoDoubleFunctor.isStronglyCartesian_mapLooseArrow_map`,
+  {forward}`TauCeti.PseudoDoubleFunctor.isStronglyCocartesian_mapLooseArrow_map`: fibration and
+  opfibration morphism instances on {name}`TauCeti.PrelaxDoubleFunctor.mapLooseArrow`.
+* {forward}`TauCeti.PseudoDoubleFunctor.restrictIso`,
+  {forward}`TauCeti.PseudoDoubleFunctor.extendIso`: canonical natural comparison isomorphisms for
+  chosen restrictions and extensions.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, Proposition 6.4
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, Proposition 6.4
   ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Proposition 6.8).
 -/
 
@@ -64,8 +74,9 @@ instance isOpcartesianCell_mapCell [IsEquipment D] [IsEquipment E] (F : PseudoDo
     (α : Cell m n f g) [IsOpcartesianCell α] : IsOpcartesianCell (F.mapCell α) :=
   F.toOplax.isOpcartesianCell_mapCell α
 
-/-- Image of a restriction under a pseudo double functor between equipments. Exposed so `loose` and
-`cell` retain their definitional types. -/
+/-- Image of a restriction under a pseudo double functor between equipments. Exposed so
+{name}`TauCeti.Restriction.loose`/{name}`TauCeti.Extension.loose` and
+{name}`TauCeti.Restriction.cell`/{name}`TauCeti.Extension.cell` retain their definitional types. -/
 @[expose]
 noncomputable def mapRestriction [IsEquipment D] [IsEquipment E] (F : PseudoDoubleFunctor D E)
     {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d} (R : Restriction f n g) :
@@ -82,8 +93,9 @@ theorem mapRestriction_cell [IsEquipment D] [IsEquipment E] (F : PseudoDoubleFun
     {a b c d : D} {f : a ⟶ c} {n : Loose c d} {g : b ⟶ d} (R : Restriction f n g) :
     (F.mapRestriction R).cell = F.mapCell R.cell := (rfl)
 
-/-- Image of an extension under a pseudo double functor between equipments. Exposed so `loose` and
-`cell` retain their definitional types. -/
+/-- Image of an extension under a pseudo double functor between equipments. Exposed so
+{name}`TauCeti.Restriction.loose`/{name}`TauCeti.Extension.loose` and
+{name}`TauCeti.Restriction.cell`/{name}`TauCeti.Extension.cell` retain their definitional types. -/
 @[expose]
 noncomputable def mapExtension [IsEquipment D] [IsEquipment E] (F : PseudoDoubleFunctor D E)
     {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d} (Ext : Extension f m g) :
@@ -100,8 +112,8 @@ theorem mapExtension_cell [IsEquipment D] [IsEquipment E] (F : PseudoDoubleFunct
     {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d} (Ext : Extension f m g) :
     (F.mapExtension Ext).cell = F.mapCell Ext.cell := (rfl)
 
-/-- A pseudo double functor between equipments sends strongly cartesian morphisms for `srcTgt D`
-to strongly cartesian morphisms for `srcTgt E`. -/
+/-- A pseudo double functor between equipments sends strongly cartesian morphisms for
+{lean}`srcTgt D` to strongly cartesian morphisms for {lean}`srcTgt E`. -/
 instance isStronglyCartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
     (F : PseudoDoubleFunctor D E) {R S : D × D} {X Y : LooseArrow.{u₁, v₁, w₁, x₁} D}
     (u : R ⟶ S) (φ : X ⟶ Y) [(PseudoDoubleCategory.srcTgt D).IsStronglyCartesian u φ] :
@@ -110,8 +122,8 @@ instance isStronglyCartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
       (F.toPrelaxDoubleFunctor.mapLooseArrow.map φ) :=
   F.toLax.isStronglyCartesian_mapLooseArrow_map u φ
 
-/-- A pseudo double functor between equipments sends strongly cocartesian morphisms for `srcTgt D`
-to strongly cocartesian morphisms for `srcTgt E`. -/
+/-- A pseudo double functor between equipments sends strongly cocartesian morphisms for
+{lean}`srcTgt D` to strongly cocartesian morphisms for {lean}`srcTgt E`. -/
 instance isStronglyCocartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
     (F : PseudoDoubleFunctor D E) {R S : D × D} {X Y : LooseArrow.{u₁, v₁, w₁, x₁} D}
     (u : R ⟶ S) (φ : X ⟶ Y) [(PseudoDoubleCategory.srcTgt D).IsStronglyCocartesian u φ] :
@@ -120,8 +132,9 @@ instance isStronglyCocartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
       (F.toPrelaxDoubleFunctor.mapLooseArrow.map φ) :=
   F.toOplax.isStronglyCocartesian_mapLooseArrow_map u φ
 
-/-- Fibration morphism instance on `(PseudoDoubleCategory.srcTgt _).op`, equivalently an
-opfibration morphism on `PseudoDoubleCategory.srcTgt _`, induced by a pseudo double functor. -/
+/-- Fibration morphism instance on the opposite of {name}`TauCeti.PseudoDoubleCategory.srcTgt`,
+equivalently an opfibration morphism from {lean}`srcTgt D` to {lean}`srcTgt E`, induced by a pseudo
+double functor. -/
 instance isStronglyCartesian_mapLooseArrow_op_map [IsEquipment D] [IsEquipment E]
     (F : PseudoDoubleFunctor D E) {R S : (D × D)ᵒᵖ} {X Y : (LooseArrow.{u₁, v₁, w₁, x₁} D)ᵒᵖ}
     (u : R ⟶ S) (φ : X ⟶ Y) [(PseudoDoubleCategory.srcTgt D).op.IsStronglyCartesian u φ] :
@@ -139,8 +152,8 @@ variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, 
   {K : Type u₃} [Category.{v₃} K] [PseudoDoubleCategory.{u₃, v₃, w₃, x₃} K]
   [IsEquipment D] [IsEquipment E] [IsEquipment K]
 
-/-- Canonical globular isomorphism comparing `F.mapLoose (IsEquipment.restrict f n g)` with
-`IsEquipment.restrict (F.map f) (F.mapLoose n) (F.map g)`. -/
+/-- Canonical globular isomorphism comparing {lean}`F.mapLoose (IsEquipment.restrict f n g)` with
+{lean}`IsEquipment.restrict (F.map f) (F.mapLoose n) (F.map g)`. -/
 noncomputable def restrictIso (F : PseudoDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     GlobularIso (F.mapLoose (IsEquipment.restrict f n g))
@@ -164,7 +177,7 @@ theorem restrictIso_inv_vcomp_mapCell (F : PseudoDoubleFunctor D E) {a b c d : D
       IsEquipment.restrictCell (F.map f) (F.mapLoose n) (F.map g) :=
   F.toLax.restrictIso_inv_vcomp_mapCell f n g
 
-/-- Naturality of `restrictIso` with respect to globular cells. -/
+/-- Naturality of {name}`restrictIso` with respect to globular cells. -/
 theorem restrictIso_naturality (F : PseudoDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (g : b ⟶ d) {n n' : Loose c d} (α : Globular n n') :
     Globular.comp (F.mapGlobular (IsEquipment.restrictMap f g α)) (F.restrictIso f n' g).hom =
@@ -172,7 +185,8 @@ theorem restrictIso_naturality (F : PseudoDoubleFunctor D E) {a b c d : D}
         (IsEquipment.restrictMap (F.map f) (F.map g) (F.mapGlobular α)) :=
   F.toLax.restrictIso_naturality f g α
 
-/-- Compatibility of `restrictIso` with `IsEquipment.restrictCompIso` for composable frames. -/
+/-- Compatibility of {name}`restrictIso` with {name}`IsEquipment.restrictCompIso` for composable
+frames. -/
 theorem restrictIso_comp (F : PseudoDoubleFunctor D E) {a' a c b' b d : D}
     (h : a' ⟶ a) (f : a ⟶ c) (n : Loose c d) (k : b' ⟶ b) (g : b ⟶ d) :
     Globular.comp (F.mapGlobular (IsEquipment.restrictCompIso h f n k g).hom)
@@ -184,7 +198,8 @@ theorem restrictIso_comp (F : PseudoDoubleFunctor D E) {a' a c b' b d : D}
             (F.map k) (F.map g)).hom) :=
   F.toLax.restrictIso_comp h f n k g
 
-/-- Compatibility of `restrictIso` with `IsEquipment.restrictLooseCompIso` and `F.mapComp`. -/
+/-- Compatibility of {name}`restrictIso` with {name}`IsEquipment.restrictLooseCompIso` and
+{lean}`F.mapComp`. -/
 theorem restrictIso_looseComp (F : PseudoDoubleFunctor D E) {a b c d e : D}
     (f : a ⟶ c) (m : Loose c e) (n : Loose e d) (g : b ⟶ d) :
     Globular.comp (F.mapComp (IsEquipment.restrict f m (𝟙 e)) (IsEquipment.restrict (𝟙 e) n g)).hom
@@ -230,8 +245,8 @@ theorem comp_restrictIso_hom (F : PseudoDoubleFunctor D E) (G : PseudoDoubleFunc
         (LaxDoubleFunctor.restrictIso_hom_vcomp_restrictCell (F.toLax.comp G.toLax) f n g).symm)
   exact h.trans (F.toLax.comp_restrictIso_hom G.toLax f n g)
 
-/-- Canonical globular isomorphism comparing `F.mapLoose (IsEquipment.extend f m g)` with
-`IsEquipment.extend (F.map f) (F.mapLoose m) (F.map g)`. -/
+/-- Canonical globular isomorphism comparing {lean}`F.mapLoose (IsEquipment.extend f m g)` with
+{lean}`IsEquipment.extend (F.map f) (F.mapLoose m) (F.map g)`. -/
 noncomputable def extendIso (F : PseudoDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     GlobularIso (F.mapLoose (IsEquipment.extend f m g))
@@ -254,7 +269,7 @@ theorem extendCell_vcomp_extendIso_inv (F : PseudoDoubleFunctor D E) {a b c d : 
       F.mapCell (IsEquipment.extendCell f m g) :=
   F.toOplax.extendCell_vcomp_extendIso_inv f m g
 
-/-- Naturality of `extendIso` with respect to globular cells. -/
+/-- Naturality of {name}`extendIso` with respect to globular cells. -/
 theorem extendIso_naturality (F : PseudoDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (g : b ⟶ d) {m m' : Loose a b} (α : Globular m m') :
     Globular.comp (F.mapGlobular (IsEquipment.extendMap f g α)) (F.extendIso f m' g).hom =
@@ -262,7 +277,8 @@ theorem extendIso_naturality (F : PseudoDoubleFunctor D E) {a b c d : D}
         (IsEquipment.extendMap (F.map f) (F.map g) (F.mapGlobular α)) :=
   F.toOplax.extendIso_naturality f g α
 
-/-- Compatibility of `extendIso` with `IsEquipment.extendCompIso` for composable frames. -/
+/-- Compatibility of {name}`extendIso` with {name}`IsEquipment.extendCompIso` for composable frames.
+-/
 theorem extendIso_comp (F : PseudoDoubleFunctor D E) {a c e b d e' : D}
     (f : a ⟶ c) (h : c ⟶ e) (m : Loose a b) (g : b ⟶ d) (k : d ⟶ e') :
     Globular.comp (F.mapGlobular (IsEquipment.extendCompIso f h m g k).hom)
@@ -274,7 +290,8 @@ theorem extendIso_comp (F : PseudoDoubleFunctor D E) {a c e b d e' : D}
             (F.map g) (F.map k)).hom) :=
   F.toOplax.extendIso_comp f h m g k
 
-/-- Compatibility of `extendIso` with `IsEquipment.extendLooseCompIso` and `F.mapComp`. -/
+/-- Compatibility of {name}`extendIso` with {name}`IsEquipment.extendLooseCompIso` and
+{lean}`F.mapComp`. -/
 theorem extendIso_looseComp (F : PseudoDoubleFunctor D E) {a b c d e : D}
     (f : a ⟶ c) (m : Loose a e) (n : Loose e b) (g : b ⟶ d) :
     Globular.comp (F.mapGlobular (IsEquipment.extendLooseCompIso f m n g).hom)

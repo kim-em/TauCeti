@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Extraction.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Representation
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.CellEquiv
 
+set_option doc.verso true
+
 /-!
 # Expansion after extraction
 
@@ -27,8 +29,8 @@ the outer binary comparison, in both directions and for each of the four sides.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Proposition 3.13.
 -/
 
 public section

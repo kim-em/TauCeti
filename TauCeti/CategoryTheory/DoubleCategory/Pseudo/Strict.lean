@@ -9,36 +9,46 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict pseudo double categories and strict double categories
 
-A pseudo double category is *strict* (`TauCeti.PseudoDoubleCategory.Strict`) when loose identities
-and loose composition satisfy strict unitality and associativity and the unitors and associator are
-equality morphisms in the globular hom-categories. This matches `CategoryTheory.Bicategory.Strict`
-on `TauCeti.LooseBicat D`, and we establish the equivalence `strict_iff_looseBicat_strict`.
+A pseudo double category is _strict_ ({forward}`TauCeti.PseudoDoubleCategory.Strict`) when loose
+identities and loose composition satisfy strict unitality and associativity and the unitors and
+associator are equality morphisms in the globular hom-categories. This matches
+{name}`CategoryTheory.Bicategory.Strict` on {forward_lean}`TauCeti.LooseBicat D`, and we establish
+the equivalence
+{forward (full := TauCeti.PseudoDoubleCategory.strict_iff_looseBicat_strict)}`strict_iff_looseBicat_strict`.
 
-Every strict double category `S` in the sense of `TauCeti.StrictDoubleCategory` (with its vertical
-edge category designated tight and its horizontal edge category designated loose; use `S.transpose`
-to designate the horizontal edges tight) induces a strict pseudo double category
-`TauCeti.OfStrictDouble S`, and conversely every strict pseudo double category `D` gives a
-`TauCeti.StrictDoubleCategory` (`TauCeti.PseudoDoubleCategory.Strict.toStrictDoubleCategory D`).
-The round-trip comparisons are:
-* `TauCeti.OfStrictDouble.strictDoubleIso`: a strict double isomorphism between `S` and the strict
-  double category associated to `OfStrictDouble S`.
-* Inverse tight functors and inverse strict pseudofunctors on `LooseBicat` compare `D` with
-  `OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D)`.
-* Inverse strict pseudofunctors compare `LooseBicat (OfStrictDouble S)` with
-  `S.HorizontalBicategory`.
+Every strict double category $`S` in the sense of {name}`TauCeti.StrictDoubleCategory` (with its
+vertical edge category designated tight and its horizontal edge category designated loose; use
+{name}`TauCeti.StrictDoubleCategory.transpose` of $`S` to designate the horizontal edges tight)
+induces a strict pseudo double category {forward_lean}`TauCeti.OfStrictDouble S`, and conversely
+every strict pseudo double category $`D` gives a {name}`TauCeti.StrictDoubleCategory`
+({forward}`TauCeti.PseudoDoubleCategory.Strict.toStrictDoubleCategory` applied to $`D`). The
+round-trip comparisons are:
+* {forward}`TauCeti.OfStrictDouble.strictDoubleIso`: a strict double isomorphism between $`S` and
+  the strict double category associated to
+  {forward_lean (ns := TauCeti.PseudoDoubleCategory.Strict)}`OfStrictDouble S`.
+* Inverse tight functors and inverse strict pseudofunctors on
+  {forward_lean (ns := TauCeti.PseudoDoubleCategory.Strict)}`LooseBicat` compare $`D` with
+  {forward}`TauCeti.OfStrictDouble` of
+  {forward}`TauCeti.PseudoDoubleCategory.Strict.toStrictDoubleCategory` applied to $`D`.
+* Inverse strict pseudofunctors compare
+  {forward_lean (ns := TauCeti.PseudoDoubleCategory.Strict)}`LooseBicat (OfStrictDouble S)` with
+  {name}`TauCeti.StrictDoubleCategory.HorizontalBicategory` of $`S`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651.
 -/
 
 public section
@@ -55,7 +65,7 @@ open scoped PseudoDoubleCategoryStruct
 namespace PseudoDoubleCategory
 
 /-- A pseudo double category is strict when loose composition is strictly unital and associative
-and the left unitor, right unitor, and associator cells are `eqToHom` in the globular
+and the left unitor, right unitor, and associator cells are {name}`eqToHom` in the globular
 hom-categories. -/
 class Strict (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] : Prop where
   /-- Loose identities are strict left units for loose composition. -/
@@ -65,13 +75,13 @@ class Strict (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
   /-- Loose composition is strictly associative. -/
   looseComp_assoc : ∀ {a b c d : D} (m : Loose a b) (n : Loose b c) (p : Loose c d),
     (m ⊙ n) ⊙ p = m ⊙ (n ⊙ p) := by cat_disch
-  /-- The left unitor is the equality morphism in `LooseHom`. -/
+  /-- The left unitor is the equality morphism in {name}`LooseHom`. -/
   leftUnitor_eqToHom : ∀ {a b : D} (m : Loose a b),
     leftUnitor m = eqToHom (C := LooseHom a b) (looseId_looseComp m) := by cat_disch
-  /-- The right unitor is the equality morphism in `LooseHom`. -/
+  /-- The right unitor is the equality morphism in {name}`LooseHom`. -/
   rightUnitor_eqToHom : ∀ {a b : D} (m : Loose a b),
     rightUnitor m = eqToHom (C := LooseHom a b) (looseComp_looseId m) := by cat_disch
-  /-- The associator is the equality morphism in `LooseHom`. -/
+  /-- The associator is the equality morphism in {name}`LooseHom`. -/
   associator_eqToHom : ∀ {a b c d : D} (m : Loose a b) (n : Loose b c) (p : Loose c d),
     associator m n p = eqToHom (C := LooseHom a d) (looseComp_assoc m n p) := by cat_disch
 
@@ -172,9 +182,10 @@ namespace PseudoDoubleCategory.Strict
 variable (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
   [PseudoDoubleCategory.Strict D]
 
-/-- The loose arrow category on `D` for a strict pseudo double category. This is a `def` rather
-than an instance so it does not compete with the tight `Category` instance on `D`.
-Exposed so `Edge (looseCategory D) a b` computes directly to `Loose a b`. -/
+/-- The loose arrow category on {lean}`D` for a strict pseudo double category. This is a definition
+rather than an instance so it does not compete with the tight {name}`Category` instance on
+{lean}`D`. Exposed so that
+{lean}`∀ a b : D, StrictDoubleCategory.Edge (looseCategory D) a b = Loose a b` holds directly. -/
 @[expose, implicit_reducible]
 def looseCategory : Category.{w} D where
   Hom := Loose
@@ -184,8 +195,8 @@ def looseCategory : Category.{w} D where
   comp_id := looseComp_looseId
   assoc := looseComp_assoc
 
-/-- The `DoubleCategoryStruct` associated to a strict pseudo double category `D`, with
-horizontal edges `looseCategory D` and vertical edges the tight category `D`. -/
+/-- The {name}`DoubleCategoryStruct` associated to a strict pseudo double category {lean}`D`, with
+horizontal edges {lean}`looseCategory D` and vertical edges the tight category {lean}`D`. -/
 @[expose]
 def toStrictDoubleStruct :
     DoubleCategoryStruct.{x} D (looseCategory D) (inferInstance : Category.{v} D) where
@@ -195,9 +206,9 @@ def toStrictDoubleStruct :
   hComp := hcomp
   vComp α β := vcomp α β rfl rfl
 
-/-- The `StrictDoubleCategory` associated to a strict pseudo double category `D`, with
-horizontal edges `looseCategory D` and vertical edges the tight category `D`.
-Exposed so its cells and operations compute directly to those of `D`. -/
+/-- The {name}`StrictDoubleCategory` associated to a strict pseudo double category {lean}`D`, with
+horizontal edges {lean}`looseCategory D` and vertical edges the tight category {lean}`D`.
+Exposed so its cells and operations compute directly to those of {lean}`D`. -/
 @[expose]
 def toStrictDoubleCategory :
     StrictDoubleCategory.{x} D (looseCategory D) (inferInstance : Category.{v} D) where
@@ -276,9 +287,10 @@ end PseudoDoubleCategory.Strict
 
 /-! ### From a strict double category to a strict pseudo double category -/
 
-/-- Wrap the object type of a `StrictDoubleCategory` to equip it with a `PseudoDoubleCategory`
-instance whose tight arrows are the vertical edges and whose loose arrows are the horizontal
-edges. Apply this to `S.transpose` to designate the horizontal edges as tight instead. -/
+/-- Wrap the object type of a {name}`StrictDoubleCategory` to equip it with a
+{name}`PseudoDoubleCategory` instance whose tight arrows are the vertical edges and whose loose
+arrows are the horizontal edges. Apply this to {lean}`S.transpose` to designate the horizontal edges
+as tight instead. -/
 @[ext]
 structure OfStrictDouble {O : Type u} {H : Category.{w} O} {V : Category.{v} O}
     (S : StrictDoubleCategory.{x} O H V) where
@@ -460,7 +472,7 @@ instance instPseudoDoubleCategoryStruct :
   associator m n p := vIdCast S (Category.assoc (self := H) m n p)
   associatorInv m n p := vIdCast S (Category.assoc (self := H) m n p).symm
 
-/-- A strict double category induces a pseudo double category on `OfStrictDouble S`, with
+/-- A strict double category induces a pseudo double category on {lean}`OfStrictDouble S`, with
 vertical edges as tight arrows and horizontal edges as loose arrows. -/
 instance instPseudoDoubleCategory : PseudoDoubleCategory.{u, v, w, x} (OfStrictDouble S) where
   id_vcomp α := by exact ofStrict_id_vcomp S α
@@ -540,8 +552,8 @@ section RoundTrip
 variable {O : Type u} {H : Category.{w} O} {V : Category.{v} O}
   (S : StrictDoubleCategory.{x} O H V)
 
-/-- A strict double category `S` is strictly double-isomorphic to the strict double category
-recovered from `OfStrictDouble S`. -/
+/-- A strict double category {lean}`S` is strictly double-isomorphic to the strict double category
+recovered from {lean}`OfStrictDouble S`. -/
 @[expose, simps hom_hMap hom_vMap hom_map inv_hMap inv_vMap inv_map]
 def strictDoubleIso :
     StrictDoubleIso S (PseudoDoubleCategory.Strict.toStrictDoubleCategory (OfStrictDouble S)) where
@@ -584,8 +596,8 @@ theorem strictDoubleIso_hom_obj (a : O) : (strictDoubleIso S).hom.obj a = ⟨a�
 theorem strictDoubleIso_inv_obj (a : OfStrictDouble S) : (strictDoubleIso S).inv.obj a = a.obj :=
   (rfl)
 
-/-- The identity-on-data strict pseudofunctor from `LooseBicat (OfStrictDouble S)` to the
-horizontal globular bicategory `S.HorizontalBicategory`. -/
+/-- The identity-on-data strict pseudofunctor from {lean}`LooseBicat (OfStrictDouble S)` to the
+horizontal globular bicategory {lean}`S.HorizontalBicategory`. -/
 @[expose]
 def toHorizontalBicategory :
     StrictPseudofunctor (LooseBicat (OfStrictDouble S)) S.HorizontalBicategory :=
@@ -610,8 +622,8 @@ def toHorizontalBicategory :
       apply StrictDoubleCategory.HorizontalGlobular.hom_ext
       simp [LooseBicat.whiskerRight_def, Globular.whiskerRight_def] }
 
-/-- The identity-on-data strict pseudofunctor from `S.HorizontalBicategory` to
-`LooseBicat (OfStrictDouble S)`. -/
+/-- The identity-on-data strict pseudofunctor from {lean}`S.HorizontalBicategory` to
+{lean}`LooseBicat (OfStrictDouble S)`. -/
 @[expose]
 def ofHorizontalBicategory :
     StrictPseudofunctor S.HorizontalBicategory (LooseBicat (OfStrictDouble S)) :=
@@ -662,7 +674,7 @@ theorem ofHorizontalBicategory_map₂ {a b : S.HorizontalBicategory} {m n : a �
   (rfl)
 
 /-- The strict pseudofunctors to and from the horizontal bicategory compose to the
-identity on `LooseBicat (OfStrictDouble S)`. -/
+identity on {lean}`LooseBicat (OfStrictDouble S)`. -/
 @[simp]
 theorem toHorizontalBicategory_comp_ofHorizontalBicategory :
     (toHorizontalBicategory S).comp (ofHorizontalBicategory S) = StrictPseudofunctor.id _ :=
@@ -685,15 +697,16 @@ section DoubleRoundTrip
 variable (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
   [PseudoDoubleCategory.Strict D]
 
-/-- The tight-category isomorphism from `D` to `OfStrictDouble (toStrictDoubleCategory D)`. -/
+/-- The tight-category isomorphism from {lean}`D` to
+{lean}`OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D)`. -/
 @[expose]
 def PseudoDoubleCategory.Strict.toOfStrictDoubleFunctor :
     D ⥤ OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D) where
   obj := OfStrictDouble.mk
   map f := f
 
-/-- The inverse tight-category isomorphism from `OfStrictDouble (toStrictDoubleCategory D)` to
-`D`. -/
+/-- The inverse tight-category isomorphism from
+{lean}`OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D)` to {lean}`D`. -/
 @[expose]
 def PseudoDoubleCategory.Strict.ofStrictDoubleFunctor :
     OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D) ⥤ D where
@@ -722,16 +735,16 @@ theorem PseudoDoubleCategory.Strict.ofStrictDoubleFunctor_map
     (PseudoDoubleCategory.Strict.ofStrictDoubleFunctor D).map f = f :=
   rfl
 
-/-- For a strict pseudo double category `D`, the tight-category comparison functors
-compose to the identity on `D`. -/
+/-- For a strict pseudo double category {lean}`D`, the tight-category comparison functors
+compose to the identity on {lean}`D`. -/
 @[simp]
 theorem PseudoDoubleCategory.Strict.toOfStrictDoubleFunctor_comp_ofStrictDoubleFunctor :
     PseudoDoubleCategory.Strict.toOfStrictDoubleFunctor D ⋙
       PseudoDoubleCategory.Strict.ofStrictDoubleFunctor D = 𝟭 D :=
   rfl
 
-/-- For a strict pseudo double category `D`, the reverse tight-category comparison
-composite is the identity on `OfStrictDouble (toStrictDoubleCategory D)`. -/
+/-- For a strict pseudo double category {lean}`D`, the reverse tight-category comparison composite
+is the identity on {lean}`OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D)`. -/
 @[simp]
 theorem PseudoDoubleCategory.Strict.ofStrictDoubleFunctor_comp_toOfStrictDoubleFunctor :
     PseudoDoubleCategory.Strict.ofStrictDoubleFunctor D ⋙
@@ -846,8 +859,8 @@ theorem PseudoDoubleCategory.Strict.ofStrictDouble_associatorInv
 
 variable (D)
 
-/-- The strict pseudofunctor identifying `LooseBicat D` with
-`LooseBicat (OfStrictDouble (toStrictDoubleCategory D))`. -/
+/-- The strict pseudofunctor identifying {lean}`LooseBicat D` with
+{lean}`LooseBicat (OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D))`. -/
 @[expose]
 def PseudoDoubleCategory.Strict.toOfStrictDoubleBicat :
     StrictPseudofunctor (LooseBicat D)
@@ -887,7 +900,8 @@ def PseudoDoubleCategory.Strict.toOfStrictDoubleBicat :
         ((conj_eqToHom_iff_heq' _ _ _ _).2 HEq.rfl)) }
 
 /-- The inverse strict pseudofunctor identifying
-`LooseBicat (OfStrictDouble (toStrictDoubleCategory D))` with `LooseBicat D`. -/
+{lean}`LooseBicat (OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D))` with
+{lean}`LooseBicat D`. -/
 @[expose]
 def PseudoDoubleCategory.Strict.ofStrictDoubleBicat :
     StrictPseudofunctor
@@ -961,8 +975,8 @@ theorem PseudoDoubleCategory.Strict.ofStrictDoubleBicat_map₂
     (PseudoDoubleCategory.Strict.ofStrictDoubleBicat D).map₂ α = α :=
   (rfl)
 
-/-- For a strict pseudo double category `D`, the comparison strict pseudofunctors
-compose to the identity on `LooseBicat D`. -/
+/-- For a strict pseudo double category {lean}`D`, the comparison strict pseudofunctors
+compose to the identity on {lean}`LooseBicat D`. -/
 @[simp]
 theorem PseudoDoubleCategory.Strict.toOfStrictDoubleBicat_comp_ofStrictDoubleBicat :
     (PseudoDoubleCategory.Strict.toOfStrictDoubleBicat D).comp
@@ -970,8 +984,8 @@ theorem PseudoDoubleCategory.Strict.toOfStrictDoubleBicat_comp_ofStrictDoubleBic
   -- Projection equations leave reflexive HEq goals: both maps retain the underlying cell.
   StrictPseudofunctor.hext (fun _ ↦ rfl) (fun _ ↦ .rfl) (fun _ ↦ by simp; rfl)
 
-/-- For a strict pseudo double category `D`, the reverse comparison composite is the
-identity on `LooseBicat (OfStrictDouble (toStrictDoubleCategory D))`. -/
+/-- For a strict pseudo double category {lean}`D`, the reverse comparison composite is the identity
+on {lean}`LooseBicat (OfStrictDouble (PseudoDoubleCategory.Strict.toStrictDoubleCategory D))`. -/
 @[simp]
 theorem PseudoDoubleCategory.Strict.ofStrictDoubleBicat_comp_toOfStrictDoubleBicat :
     (PseudoDoubleCategory.Strict.ofStrictDoubleBicat D).comp

@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Implicit.GeneratorFunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Bicategory
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso true
+
 /-!
 # Represented double functors on generator bicategories
 
@@ -22,8 +24,8 @@ comparison cells. Transposition gives the corresponding vertical construction.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
 -/
 
 public section
@@ -299,8 +301,9 @@ theorem map_rightReduction_heq {a b c d : O₁}
       (congr_arg_heq (fun k ↦ (R₂.mulIso (F.hGenerator f) k).hom.cell) (hF.map_mul g h)))
 
 include hF in
-/-- Preservation of the right-associated triple reduction `rightReductionIso` as an isomorphism in
-the horizontal globular category, flanked by endpoint transports. -/
+/-- Preservation of the right-associated triple reduction
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.rightReductionIso)}`rightReductionIso`
+as an isomorphism in the horizontal globular category, flanked by endpoint transports. -/
 theorem map_rightReductionIso {a b c d : O₁}
     (f : @Quiver.Hom O₁ H₁ a b) (g : @Quiver.Hom O₁ H₁ b c) (h : @Quiver.Hom O₁ H₁ c d) :
     (F.toStrictDoubleFunctor.horizontalGlobularFunctor a d).mapIso

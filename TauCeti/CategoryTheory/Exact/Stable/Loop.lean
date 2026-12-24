@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.Stable.ProjectivePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops on a projective stable category
 
-For an exact structure with enough projectives, choose conflations `ΩX ⟶ P(X) ⟶ X`.
-Lifting a morphism `X ⟶ Y` to the projective middle terms induces a map `ΩX ⟶ ΩY`.
-Different lifts induce the same map modulo morphisms factoring through projectives. This
-constructs the additive loop endofunctor on the projective stable category.
+For an exact structure with enough projectives, choose conflations
+$`\Omega X \longrightarrow P(X) \longrightarrow X`. Lifting a morphism $`X \longrightarrow Y` to the
+projective middle terms induces a map $`\Omega X \longrightarrow \Omega Y`. Different lifts induce
+the same map modulo morphisms factoring through projectives. This constructs the additive loop
+endofunctor on the projective stable category.
 
 Only enough projectives are needed for the construction. In a Frobenius exact category this is
 the loop functor used with suspension to construct the stable triangulation; the one statement
@@ -22,28 +26,29 @@ relatively injective, is recorded at the end of the file. Neither a quasi-invers
 a triangulated structure is asserted in this file.
 
 The API follows the suspension construction in
-`TauCeti.CategoryTheory.Exact.Stable.Suspension`, but works without the Frobenius hypothesis.
-It exposes the chosen presentation and its commuting squares for subsequent comparisons.
+{module -checked}`TauCeti.CategoryTheory.Exact.Stable.Suspension`, but works without the Frobenius
+hypothesis. It exposes the chosen presentation and its commuting squares for subsequent comparisons.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.EnoughProjectives.loopObj`: the kernel of the chosen presentation.
-* `TauCeti.ExactStructure.EnoughProjectives.loopMap`: the induced map on kernels.
-* `TauCeti.ExactStructure.EnoughProjectives.stableLoop`: the additive stable loop functor.
-* `TauCeti.ExactStructure.EnoughProjectives.stableLoopObjIso`: the stable loop object is the
-  kernel term of any relative projective presentation.
+* {forward}`TauCeti.ExactStructure.EnoughProjectives.loopObj`: the kernel of the chosen
+  presentation.
+* {forward}`TauCeti.ExactStructure.EnoughProjectives.loopMap`: the induced map on kernels.
+* {forward}`TauCeti.ExactStructure.EnoughProjectives.stableLoop`: the additive stable loop functor.
+* {forward}`TauCeti.ExactStructure.EnoughProjectives.stableLoopObjIso`: the stable loop object is
+  the kernel term of any relative projective presentation.
 
 ## Main results
 
-* `TauCeti.ExactStructure.EnoughProjectives.stableLoop_map_comp_stableLoopObjIso_hom`: under
-  these identifications, the stable loop functor acts on a morphism by the map it induces between
-  the kernel terms of arbitrary presentations.
+* {forward}`TauCeti.ExactStructure.EnoughProjectives.stableLoop_map_comp_stableLoopObjIso_hom`:
+  under these identifications, the stable loop functor acts on a morphism by the map it induces
+  between the kernel terms of arbitrary presentations.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1.
 -/
 
@@ -62,23 +67,23 @@ namespace ExactStructure.EnoughProjectives
 
 variable {E : ExactStructure C} (hE : E.EnoughProjectives)
 
-/-- The chosen projective middle term in the loop presentation of `X`. -/
+/-- The chosen projective middle term in the loop presentation of {lean}`X`. -/
 noncomputable abbrev loopProjective (X : C) : C :=
   (hE.projectivePresentation X).P
 
-/-- The loop object `ΩX`, the kernel term of the chosen projective presentation. -/
+/-- The loop object $`\Omega X`, the kernel term of the chosen projective presentation. -/
 noncomputable abbrev loopObj (X : C) : C :=
   (hE.projectivePresentation X).K
 
-/-- The inflation `ΩX ⟶ P(X)` in the chosen loop presentation. -/
+/-- The inflation $`\Omega X \longrightarrow P(X)` in the chosen loop presentation. -/
 noncomputable abbrev loopInflation (X : C) : hE.loopObj X ⟶ hE.loopProjective X :=
   (hE.projectivePresentation X).i
 
-/-- The deflation `P(X) ⟶ X` in the chosen loop presentation. -/
+/-- The deflation $`P(X) \longrightarrow X` in the chosen loop presentation. -/
 noncomputable abbrev loopDeflation (X : C) : hE.loopProjective X ⟶ X :=
   (hE.projectivePresentation X).p
 
-/-- The middle term of the chosen loop presentation is projective relative to `E`. -/
+/-- The middle term of the chosen loop presentation is projective relative to {lean}`E`. -/
 theorem isProjective_loopProjective (X : C) : E.isProjective (hE.loopProjective X) :=
   (hE.projectivePresentation X).isProjective
 
@@ -88,18 +93,18 @@ theorem loopInflation_comp_loopDeflation (X : C) :
     hE.loopInflation X ≫ hE.loopDeflation X = 0 :=
   (hE.projectivePresentation X).zero
 
-/-- The chosen loop presentation is a conflation of `E`. -/
+/-- The chosen loop presentation is a conflation of {lean}`E`. -/
 theorem conflation_loopInflation_loopDeflation (X : C) :
     E.Conflation (ShortComplex.mk (hE.loopInflation X) (hE.loopDeflation X)
       (hE.loopInflation_comp_loopDeflation X)) :=
   (hE.projectivePresentation X).conflation
 
-/-- The chosen lift of `f : X ⟶ Y` between the projective middle terms. -/
+/-- The chosen lift of $`f : X \longrightarrow Y` between the projective middle terms. -/
 noncomputable def loopMiddleMap {X Y : C} (f : X ⟶ Y) :
     hE.loopProjective X ⟶ hE.loopProjective Y :=
   (hE.projectivePresentation X).middleMap (hE.projectivePresentation Y) f
 
-/-- The middle map lifts `f` along the loop deflations. -/
+/-- The middle map lifts {lean}`f` along the loop deflations. -/
 @[reassoc (attr := simp)]
 theorem loopMiddleMap_comp_loopDeflation {X Y : C} (f : X ⟶ Y) :
     hE.loopMiddleMap f ≫ hE.loopDeflation Y = hE.loopDeflation X ≫ f :=
@@ -115,8 +120,8 @@ theorem loopMap_comp_loopInflation {X Y : C} (f : X ⟶ Y) :
     hE.loopMap f ≫ hE.loopInflation Y = hE.loopInflation X ≫ hE.loopMiddleMap f :=
   (hE.projectivePresentation X).kernelMap_comp_i (hE.projectivePresentation Y) f
 
-/-- Any compatible maps between the chosen loop presentations inducing `f` give the same
-morphism as `loopMap f` in the projective stable quotient. -/
+/-- Any compatible maps between the chosen loop presentations inducing {lean}`f` give the same
+morphism as {lean}`hE.loopMap f` in the projective stable quotient. -/
 theorem projectiveStableFunctor_map_loopMap_eq {X Y : C} (f : X ⟶ Y)
     (a : hE.loopProjective X ⟶ hE.loopProjective Y)
     (g : hE.loopObj X ⟶ hE.loopObj Y)
@@ -197,9 +202,9 @@ theorem stableLoop_map_projectiveStableFunctor_map {X Y : C} (f : X ⟶ Y) :
       ((conj_eqToHom_iff_heq _ _ (hE.loopToStable_obj X) (hE.loopToStable_obj Y)).1
         (hE.loopToStable_map f))
 
-/-- The stable loop object of `X` is the kernel term of any relative projective presentation of
-`X`: the chosen presentation is compared with `P` by
-`ProjectivePresentation.projectiveStableIso`. -/
+/-- The stable loop object of {lean}`X` is the kernel term of any relative projective presentation
+of {lean}`X`: the chosen presentation is compared with {lean}`P` by
+{name}`ProjectivePresentation.projectiveStableIso`. -/
 noncomputable def stableLoopObjIso {X : C} (P : E.ProjectivePresentation X) :
     hE.stableLoop.obj (E.projectiveStableFunctor.obj X) ≅ E.projectiveStableFunctor.obj P.K :=
   eqToIso (hE.stableLoop_obj_projectiveStableFunctor_obj X) ≪≫
@@ -223,9 +228,9 @@ theorem stableLoopObjIso_inv {X : C} (P : E.ProjectivePresentation X) :
         eqToHom (hE.stableLoop_obj_projectiveStableFunctor_obj X).symm := by
   simp [stableLoopObjIso]
 
-/-- The identifications `stableLoopObjIso` are natural: for presentations `P` of `X` and `Q` of
-`Y`, the stable loop functor acts on `f : X ⟶ Y` by the map `P.kernelMap Q f` induced between
-their kernel terms. -/
+/-- The identifications {name}`stableLoopObjIso` are natural: for presentations {lean}`P` of
+{lean}`X` and {lean}`Q` of {lean}`Y`, the stable loop functor acts on $`f : X \longrightarrow Y` by
+the map {lean}`P.kernelMap Q f` induced between their kernel terms. -/
 @[reassoc]
 theorem stableLoop_map_comp_stableLoopObjIso_hom {X Y : C} (P : E.ProjectivePresentation X)
     (Q : E.ProjectivePresentation Y) (f : X ⟶ Y) :

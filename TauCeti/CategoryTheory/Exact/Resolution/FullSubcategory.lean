@@ -8,11 +8,13 @@ module
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.Exact.Resolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting finite resolutions to a full subcategory
 
-If every object admitting a finite `P`-resolution lies in an extension-closed additive full
-subcategory `Q`, a given resolution restricts to `Q`. Its alternating fold is unchanged when
+If every object admitting a finite $`P`-resolution lies in an extension-closed additive full
+subcategory $`Q`, a given resolution restricts to $`Q`. Its alternating fold is unchanged when
 terms are evaluated by their underlying objects. This supplies the restriction needed for the
 graded Cartan resolution theorem, without requiring categorical projectivity.
 -/
@@ -33,7 +35,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 namespace FiniteResolution
 
 /-- Restrict a finite resolution to an induced full subcategory containing every object of finite
-`P`-dimension. -/
+{lean}`P`-dimension. -/
 def restrict : ∀ {X : C} (_r : E.FiniteResolution P X) (hX : Q X),
     (E.fullSubcategory Q hQ).FiniteResolution (P.inverseImage Q.ι) ⟨X, hX⟩
   | X, .base hP, hX => .base ((P.prop_inverseImage_iff Q.ι ⟨X, hX⟩).2 hP)
@@ -92,8 +94,8 @@ theorem foldAlternating_restrict {B : Type*} [AddGroup B] (f : ∀ Z : C, P Z �
 end FiniteResolution
 
 include hPQ in
-/-- Passing to an induced full subcategory containing every object of finite `P`-dimension does
-not change the existence of finite `P`-resolutions. -/
+/-- Passing to an induced full subcategory containing every object of finite {lean}`P`-dimension
+does not change the existence of finite {lean}`P`-resolutions. -/
 theorem admitsFiniteResolution_fullSubcategory_iff (X : Q.FullSubcategory) :
     (E.fullSubcategory Q hQ).admitsFiniteResolution (P.inverseImage Q.ι) X ↔
       E.admitsFiniteResolution P (Q.ι.obj X) := by

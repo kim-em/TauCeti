@@ -7,20 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Profunctor.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.UnitPure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double category of profunctors is not unit-pure
 
-In `TauCeti.ProfDbl` the cells between loose identities with frames `F` and `G` are the natural
-transformations `G ⟶ F` (`TauCeti.ProfDbl.unitBoundaryCellEquiv`). A unit-pure double category
-has at most one cell between loose identities with given frames, but the identity profunctor on
-the one-object category of `Multiplicative ℕ` has several globular endomorphisms
-(`TauCeti.ProfDbl.not_subsingleton_globular_id_singleObj_multiplicative_nat`). Hence `ProfDbl` is
-not unit-pure: its loose-unit functor is not full (`TauCeti.ProfDbl.not_full_unit`).
+In {name}`TauCeti.ProfDbl` the cells between loose identities with frames $`F` and $`G` are the
+natural transformations $`G \longrightarrow F` ({name}`TauCeti.ProfDbl.unitBoundaryCellEquiv`). A
+unit-pure double category has at most one cell between loose identities with given frames, but the
+identity profunctor on the one-object category of {lean}`Multiplicative ℕ` has several globular
+endomorphisms ({name}`TauCeti.ProfDbl.not_subsingleton_globular_id_singleObj_multiplicative_nat`).
+Hence {forward_lean (ns := TauCeti.ProfDbl)}`ProfDbl` is not unit-pure: its loose-unit functor is
+not full ({forward}`TauCeti.ProfDbl.not_full_unit`).
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*, PhD thesis,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_, PhD thesis,
   Dalhousie University, 2018 ([arXiv:1809.06940](https://arxiv.org/abs/1809.06940)),
   Example 4.3.10.
 -/

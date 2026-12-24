@@ -8,23 +8,29 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.TwoCategory
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Adjunction
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singleton-path adjunctions in implicit 2-categories
 
 A horizontal singleton-path adjunction in a strict double category with free horizontal paths
-packages source and target objects, generating left and right arrows, and a bicategorical
-adjunction between their singleton paths in `HorizontalBicategory`.
+packages source and target objects, generating left and right arrows, and a bicategorical adjunction
+between their singleton paths in
+{forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalSingletonAdjunction)}`HorizontalBicategory`.
 
-Generator-preserving strict 2-functors (`ImplicitTwoFunctor`) map horizontal singleton-path
-adjunctions functorially, conjugating the unit and counit by the singleton-preservation
-equalities. When a horizontal representation is present, horizontal singleton-path adjunctions
-correspond bijectively to specified adjunctions in the represented generator bicategory.
+Generator-preserving strict 2-functors
+({forward_lean (ns := TauCeti.StrictDoubleCategory.HorizontalSingletonAdjunction)}`ImplicitTwoFunctor`)
+map horizontal singleton-path adjunctions functorially, conjugating the unit and counit by the
+singleton-preservation equalities. When a horizontal representation is present, horizontal
+singleton-path adjunctions correspond bijectively to specified adjunctions in the represented
+generator bicategory.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1, 3.1, and Proposition 2.7.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1, 3.1, and Proposition 2.7.
 -/
 
 public section
@@ -44,7 +50,7 @@ variable {O : Type u} {H : Quiver.{h} O} {V : Category.{v} O}
   {D : StrictDoubleCategory.{s} O (pathCategory O H) V}
 
 /-- A specified adjunction between singleton paths in the horizontal strict path 2-category
-of `D`. Its external fields expose the underlying objects and generating arrows. -/
+of {lean}`D`. Its external fields expose the underlying objects and generating arrows. -/
 structure HorizontalSingletonAdjunction
     (D : StrictDoubleCategory.{s} O (pathCategory O H) V) where
   /-- The source object of the left adjoint. -/
@@ -94,8 +100,9 @@ theorem ext_unit_counit {A₁ A₂ : HorizontalSingletonAdjunction D}
   exact ext rfl rfl HEq.rfl HEq.rfl
     ((Adjunction.heq_iff_unit_counit rfl rfl HEq.rfl HEq.rfl adj₁ adj₂).2 ⟨hunit, hcounit⟩)
 
-/-- Package a horizontal singleton-path adjunction as an arrow in `Bicategory.Adj`.
-The body is exposed so `toAdjHom.l` and `toAdjHom.r` compute in the type of `toAdjHom_adj`. -/
+/-- Package a horizontal singleton-path adjunction as an arrow in {name}`Bicategory.Adj`. The body
+is exposed so {lean}`A.toAdjHom.l` and {lean}`A.toAdjHom.r` compute in the type of
+{forward}`toAdjHom_adj`. -/
 @[expose]
 def toAdjHom (A : HorizontalSingletonAdjunction D) :
     @Adj.Hom D.HorizontalBicategory _ ⟨A.src⟩ ⟨A.dst⟩ :=
@@ -123,7 +130,7 @@ variable {O : Type u} {H : Quiver.{h} O} {V : Category.{v} O}
   {D : StrictDoubleCategory.{s} O (pathCategory O H) V} (R : D.HorizontalRepresentation)
 
 /-- Under a horizontal representation, specified adjunctions between generating arrows
-correspond bijectively to horizontal singleton-path adjunctions in `D`. The body is exposed
+correspond bijectively to horizontal singleton-path adjunctions in {lean}`D`. The body is exposed
 so the endpoint objects and generating arrows compute in dependent adjunction types. -/
 @[expose]
 def singletonAdjunctionBundleEquiv :
@@ -245,14 +252,15 @@ theorem mapSingletonAdjunction_adj_counit (K : ImplicitTwoFunctor D₁ D₂)
         (K.toStrictPseudofunctor.mapAdjunction A.adj).counit :=
   Adjunction.ofEq_counit _ _ _
 
-/-- The transported adjunction is heterogeneously equal to `K.toStrictPseudofunctor.mapAdjunction`.
+/-- The transported adjunction is heterogeneously equal to
+{lean}`K.toStrictPseudofunctor.mapAdjunction`.
 -/
 theorem mapSingletonAdjunction_adj_heq (K : ImplicitTwoFunctor D₁ D₂)
     (A : HorizontalSingletonAdjunction D₁) :
     HEq (K.mapSingletonAdjunction A).adj (K.toStrictPseudofunctor.mapAdjunction A.adj) :=
   Adjunction.ofEq_heq _ _ _
 
-/-- The transported unit is heterogeneously equal to `K.map₂ A.adj.unit`. -/
+/-- The transported unit is heterogeneously equal to {lean}`K.map₂ A.adj.unit`. -/
 theorem mapSingletonAdjunction_adj_unit_heq (K : ImplicitTwoFunctor D₁ D₂)
     (A : HorizontalSingletonAdjunction D₁) :
     HEq (K.mapSingletonAdjunction A).adj.unit (K.map₂ A.adj.unit) :=
@@ -260,7 +268,7 @@ theorem mapSingletonAdjunction_adj_unit_heq (K : ImplicitTwoFunctor D₁ D₂)
     ((comp_eqToHom_heq _ _).trans
       (K.toStrictPseudofunctor.mapAdjunction_unit_heq A.adj))
 
-/-- The transported counit is heterogeneously equal to `K.map₂ A.adj.counit`. -/
+/-- The transported counit is heterogeneously equal to {lean}`K.map₂ A.adj.counit`. -/
 theorem mapSingletonAdjunction_adj_counit_heq (K : ImplicitTwoFunctor D₁ D₂)
     (A : HorizontalSingletonAdjunction D₁) :
     HEq (K.mapSingletonAdjunction A).adj.counit (K.map₂ A.adj.counit) :=

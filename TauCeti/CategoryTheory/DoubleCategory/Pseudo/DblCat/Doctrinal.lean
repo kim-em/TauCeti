@@ -8,27 +8,35 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.Doctrinal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.Pseudo
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Doctrinal adjunction in `DblCat`
+# Doctrinal adjunction in {forward_lean (ns := TauCeti.DblCat)}`DblCat`
 
-This module characterizes adjunctions in the strict `2`-category `DblCat` of pseudo double
-categories, pseudo double functors, and tight transformations:
+This module characterizes adjunctions in the strict $`2`-category
+{forward_lean (ns := TauCeti.DblCat)}`DblCat` of pseudo double categories, pseudo double functors,
+and tight transformations:
 
-* `TauCeti.DblCat.oplaxLaxAdjunctionEquiv`: adjunctions `F ⊣ G` in `DblCat` are equivalent to
-  oplax–lax adjunctions `OplaxLaxAdjunction F.toOplax G.toLax` (Grandis–Paré [GP04, §4.1]).
-* `TauCeti.DblCat.adjunctionOfLaxRightAdjoint`, `TauCeti.DblCat.exists_adjunction_iff_isIso_mates`,
-  and `TauCeti.DblCat.exists_adjunction_ofLooseArrow_iff_isIso_mates`: doctrinal adjunction in
-  `DblCat`, building on the colax–lax doctrinal adjunction construction in
-  `TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.Doctrinal` ([GP04, §3.3(a)] and the
-  dual of [GP04, Theorem 3.6]) to upgrade a prelax left adjoint of `G : E ⟶ D` to a `DblCat`
-  adjunction precisely when both inverse-mate comparison natural transformations are isomorphisms
-  (Grandis–Paré [GP04, §4.1 and Theorem 4.3]).
+* {forward}`TauCeti.DblCat.oplaxLaxAdjunctionEquiv`: adjunctions $`F \dashv G` in
+  {forward_lean (ns := TauCeti.DblCat)}`DblCat` are equivalent to oplax–lax adjunctions
+  {forward_lean (ns := TauCeti.DblCat)}`OplaxLaxAdjunction (PseudoDoubleFunctor.toOplax F)
+  (PseudoDoubleFunctor.toLax G)` (Grandis–Paré \[GP04, §4.1\]).
+* {forward}`TauCeti.DblCat.adjunctionOfLaxRightAdjoint`,
+  {forward}`TauCeti.DblCat.exists_adjunction_iff_isIso_mates`, and
+  {forward}`TauCeti.DblCat.exists_adjunction_ofLooseArrow_iff_isIso_mates`: doctrinal adjunction in
+  {forward_lean (ns := TauCeti.DblCat)}`DblCat`, building on the colax–lax doctrinal adjunction
+  construction in {module}`TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.Doctrinal`
+  (\[GP04, §3.3(a)\] and the dual of \[GP04, Theorem 3.6\]) to upgrade a prelax left adjoint of
+  $`G : E \longrightarrow D` to a {forward_lean (ns := TauCeti.DblCat)}`DblCat` adjunction precisely
+  when both inverse-mate comparison natural transformations are isomorphisms (Grandis–Paré \[GP04,
+  §4.1 and Theorem 4.3\]).
 
 ## References
 
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §3.3(a), Theorem 3.6, §4.1, and
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §3.3(a), Theorem 3.6, §4.1, and
   Theorem 4.3.
 -/
 
@@ -44,7 +52,8 @@ variable {D E : DblCat.{u, v, w, x}}
 
 section OplaxLax
 
-/-- An oplax–lax adjunction between pseudo double functors induces an adjunction in `DblCat`. -/
+/-- An oplax–lax adjunction between pseudo double functors induces an adjunction in {name}`DblCat`.
+-/
 def adjunctionOfOplaxLax {F : D ⟶ E} {G : E ⟶ D}
     (adj : OplaxLaxAdjunction F.toOplax G.toLax) : Bicategory.Adjunction F G :=
   adjunctionOfLooseArrow adj.pseudoUnit adj.pseudoCounit adj.adj₁
@@ -87,8 +96,8 @@ open TauCeti
 
 variable {D E : DblCat.{u, v, w, x}}
 
-/-- Unpack an adjunction in `DblCat` into an oplax–lax adjunction between the underlying pseudo
-double functors. -/
+/-- Unpack an adjunction in {name}`DblCat` into an oplax–lax adjunction between the underlying
+pseudo double functors. -/
 def toOplaxLax {F : D ⟶ E} {G : E ⟶ D} (adj : Bicategory.Adjunction F G) :
     OplaxLaxAdjunction F.toOplax G.toLax :=
   let padj : PrelaxAdjunction F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor :=
@@ -145,7 +154,7 @@ variable {D E : DblCat.{u, v, w, x}}
 
 section Doctrinal
 
-/-- Adjunctions in `DblCat` are equivalent to oplax–lax adjunctions between the underlying
+/-- Adjunctions in {name}`DblCat` are equivalent to oplax–lax adjunctions between the underlying
 pseudo double functors. -/
 def oplaxLaxAdjunctionEquiv (F : D ⟶ E) (G : E ⟶ D) :
     OplaxLaxAdjunction F.toOplax G.toLax ≃ Bicategory.Adjunction F G where
@@ -171,9 +180,10 @@ theorem oplaxLaxAdjunctionEquiv_symm_apply {F : D ⟶ E} {G : E ⟶ D}
     (oplaxLaxAdjunctionEquiv F G).symm adj = adj.toOplaxLax :=
   (rfl)
 
-/-- Doctrinal adjunction in `DblCat`: when both inverse-mate comparison natural transformations
-are invertible, a prelax left adjoint of `G : E ⟶ D` upgrades to a pseudo double functor
-`PseudoDoubleFunctor.ofLaxRightAdjoint G.toLax adj` left adjoint to `G` in `DblCat`. -/
+/-- Doctrinal adjunction in {name}`DblCat`: when both inverse-mate comparison natural
+transformations are invertible, a prelax left adjoint of $`G : E \longrightarrow D` upgrades to a
+pseudo double functor {name}`PseudoDoubleFunctor.ofLaxRightAdjoint` applied to {lean}`G.toLax` and
+{lean}`adj` left adjoint to {lean}`G` in {name}`DblCat`. -/
 noncomputable def adjunctionOfLaxRightAdjoint {F : PrelaxDoubleFunctor D E} (G : E ⟶ D)
     (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [hUnit : IsIso ((mateEquiv adj.adj₀ adj.adj₁).symm G.toLax.mapUnitNatTrans)]
@@ -213,8 +223,8 @@ private theorem adjunctionOfLaxRightAdjoint_proj_heq {F : PrelaxDoubleFunctor D 
     (heq_of_eq (congrArg g
       (OplaxLaxAdjunction.ofLaxRightAdjoint_toPrelaxAdjunction G.toLax adj')))
 
-/-- The tight adjunction underlying `adjunctionOfLaxRightAdjoint G adj` is `adj.adj₀`, up to
-heterogeneous equality across the cast of the left adjoint. -/
+/-- The tight adjunction underlying {lean}`adjunctionOfLaxRightAdjoint G adj` is {lean}`adj.adj₀`,
+up to heterogeneous equality across the cast of the left adjoint. -/
 theorem toTight_adjunctionOfLaxRightAdjoint {F : PrelaxDoubleFunctor D E} (G : E ⟶ D)
     (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [IsIso ((mateEquiv adj.adj₀ adj.adj₁).symm G.toLax.mapUnitNatTrans)]
@@ -224,8 +234,8 @@ theorem toTight_adjunctionOfLaxRightAdjoint {F : PrelaxDoubleFunctor D E} (G : E
     (β := fun F' => F'.toFunctor ⊣ G.toFunctor)
     (fun A => A.toTight) (fun A => A.adj₀) (fun A => toTight_adjunctionOfOplaxLax A)
 
-/-- The loose-arrow adjunction underlying `adjunctionOfLaxRightAdjoint G adj` is `adj.adj₁`, up to
-heterogeneous equality across the cast of the left adjoint. -/
+/-- The loose-arrow adjunction underlying {lean}`adjunctionOfLaxRightAdjoint G adj` is
+{lean}`adj.adj₁`, up to heterogeneous equality across the cast of the left adjoint. -/
 theorem toLooseArrow_adjunctionOfLaxRightAdjoint {F : PrelaxDoubleFunctor D E} (G : E ⟶ D)
     (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [IsIso ((mateEquiv adj.adj₀ adj.adj₁).symm G.toLax.mapUnitNatTrans)]
@@ -235,7 +245,7 @@ theorem toLooseArrow_adjunctionOfLaxRightAdjoint {F : PrelaxDoubleFunctor D E} (
     (β := fun F' => F'.mapLooseArrow ⊣ G.toPrelaxDoubleFunctor.mapLooseArrow)
     (fun A => A.toLooseArrow) (fun A => A.adj₁) (fun A => toLooseArrow_adjunctionOfOplaxLax A)
 
-/-- The prelax unit underlying `adjunctionOfLaxRightAdjoint G adj` is `adj.unit`, up to
+/-- The prelax unit underlying {lean}`adjunctionOfLaxRightAdjoint G adj` is {lean}`adj.unit`, up to
 heterogeneous equality across the cast of the left adjoint. -/
 theorem adjunctionOfLaxRightAdjoint_unit_toPrelaxTightTrans {F : PrelaxDoubleFunctor D E}
     (G : E ⟶ D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
@@ -248,8 +258,8 @@ theorem adjunctionOfLaxRightAdjoint_unit_toPrelaxTightTrans {F : PrelaxDoubleFun
     (fun A => (congrArg (·.toPrelaxTightTrans) (adjunctionOfOplaxLax_unit A)).trans
       (OplaxLaxAdjunction.pseudoUnit_toPrelaxTightTrans A))
 
-/-- The prelax counit underlying `adjunctionOfLaxRightAdjoint G adj` is `adj.counit`, up to
-heterogeneous equality across the cast of the left adjoint. -/
+/-- The prelax counit underlying {lean}`adjunctionOfLaxRightAdjoint G adj` is {lean}`adj.counit`, up
+to heterogeneous equality across the cast of the left adjoint. -/
 theorem adjunctionOfLaxRightAdjoint_counit_toPrelaxTightTrans {F : PrelaxDoubleFunctor D E}
     (G : E ⟶ D) (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor)
     [IsIso ((mateEquiv adj.adj₀ adj.adj₁).symm G.toLax.mapUnitNatTrans)]
@@ -261,9 +271,9 @@ theorem adjunctionOfLaxRightAdjoint_counit_toPrelaxTightTrans {F : PrelaxDoubleF
     (fun A => (congrArg (·.toPrelaxTightTrans) (adjunctionOfOplaxLax_counit A)).trans
       (OplaxLaxAdjunction.pseudoCounit_toPrelaxTightTrans A))
 
-/-- A prelax adjunction `adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor` upgrades to a `DblCat`
-adjunction with right adjoint `G` iff both inverse-mate comparison transformations are
-isomorphisms. -/
+/-- A prelax adjunction {lean}`adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor` upgrades to a
+{name}`DblCat` adjunction with right adjoint {lean}`G` iff both inverse-mate comparison
+transformations are isomorphisms. -/
 theorem exists_adjunction_iff_isIso_mates {F : PrelaxDoubleFunctor D E} (G : E ⟶ D)
     (adj : PrelaxAdjunction F G.toPrelaxDoubleFunctor) :
     (∃ (Fp : D ⟶ E) (A : Bicategory.Adjunction Fp G),
@@ -288,10 +298,12 @@ theorem exists_adjunction_iff_isIso_mates {F : PrelaxDoubleFunctor D E} (G : E �
       toTight_adjunctionOfLaxRightAdjoint G adj,
       toLooseArrow_adjunctionOfLaxRightAdjoint G adj⟩
 
-/-- Raw-functor form of doctrinal adjunction in `DblCat`: given functors `F₀ : D ⥤ E` and
-`F₁ : LooseArrow D ⥤ LooseArrow E` commuting strictly with `src` and `tgt`, left adjoint to
-`G.toFunctor` and `G.mapLooseArrow` with compatible units, they lift to a `DblCat` adjunction
-with right adjoint `G` iff both inverse-mate comparison transformations are isomorphisms. -/
+/-- Raw-functor form of doctrinal adjunction in {name}`DblCat`: given functors {lean}`F₀ : D ⥤ E`
+and {lean}`F₁ : LooseArrow D ⥤ LooseArrow E` commuting strictly with
+{name}`PseudoDoubleCategory.src` and {name}`PseudoDoubleCategory.tgt`, left adjoint to
+{lean}`G.toFunctor` and {lean}`G.mapLooseArrow` with compatible units, they lift to a {name}`DblCat`
+adjunction with right adjoint {lean}`G` iff both inverse-mate comparison transformations are
+isomorphisms. -/
 theorem exists_adjunction_ofLooseArrow_iff_isIso_mates (G : E ⟶ D) (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u, v, w, x} D ⥤ LooseArrow.{u, v, w, x} E)
     (hsrc : F₁ ⋙ PseudoDoubleCategory.src E = PseudoDoubleCategory.src D ⋙ F₀)

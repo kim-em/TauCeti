@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Exact.Resolving
 public import TauCeti.CategoryTheory.ObjectProperty.Resolving.Basic
 
+set_option doc.verso true
+
 /-!
 # Resolving subcategories of the canonical abelian exact structure
 
@@ -16,9 +18,9 @@ structure if every ambient object admits a finite resolution by objects satisfyi
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, §3, for resolving subcategories of modules.
-* C. A. Weibel, *The K-book*, Chapter II, §7, for the finite-resolution hypothesis in the
+* C. A. Weibel, _The K-book_, Chapter II, §7, for the finite-resolution hypothesis in the
   resolution theorem.
 -/
 

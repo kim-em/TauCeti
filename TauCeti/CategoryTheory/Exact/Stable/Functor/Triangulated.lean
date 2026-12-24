@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Shift
 public import TauCeti.CategoryTheory.Exact.Stable.Pretriangulated
 public import Mathlib.CategoryTheory.Triangulated.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact functors induce triangle functors on stable categories
@@ -19,10 +22,11 @@ followed by this comparison, is the connecting map of the image conflation. Cons
 image of a standard conflation triangle is isomorphic to the standard triangle of the image
 conflation, and every distinguished triangle is preserved.
 
-`StableConflationExact.stableFunctorIsTriangulated` supplies Mathlib's
-`Functor.IsTriangulated` structure for the previously constructed shift compatibility.
-As for the stable shift and pretriangulated structure, the Frobenius hypotheses are explicit
-propositions: install the resulting structures with `letI`.
+{forward (full := TauCeti.StableConflationExact.stableFunctorIsTriangulated)}`StableConflationExact.stableFunctorIsTriangulated`
+supplies Mathlib's {name (full := CategoryTheory.Functor.IsTriangulated)}`Functor.IsTriangulated`
+structure for the previously constructed shift compatibility. As for the stable shift and
+pretriangulated structure, the Frobenius hypotheses are explicit propositions: install the resulting
+structures with {tactic}`letI`.
 
 ## References
 

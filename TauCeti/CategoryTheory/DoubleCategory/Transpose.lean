@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose of a strict double category
 
 Reflecting every cell in the diagonal through its top left corner exchanges the two edge
-directions of a double category: a cell with boundary `(p, q, l, r)` becomes a cell with boundary
-`(l, r, p, q)`, horizontal pasting becomes vertical pasting, and the two identity-cell
+directions of a double category: a cell with boundary $`(p, q, l, r)` becomes a cell with boundary
+$`(l, r, p, q)`, horizontal pasting becomes vertical pasting, and the two identity-cell
 assignments are exchanged.
 
-```text
+```
        p                        l
   a ──────→ b              a ──────→ c
   │         │              │         │
@@ -32,9 +35,9 @@ horizontal globular cells of its transpose.
 
 ## Main declarations
 
-* `TauCeti.DoubleCategoryStruct.transpose`: the transposed cells, identities and pastings.
-* `TauCeti.StrictDoubleCategory.transpose`: the transpose of a strict double category.
-* `TauCeti.StrictDoubleCategory.transpose_transpose`: transposition is an involution.
+* {forward}`TauCeti.DoubleCategoryStruct.transpose`: the transposed cells, identities and pastings.
+* {forward}`TauCeti.StrictDoubleCategory.transpose`: the transpose of a strict double category.
+* {forward}`TauCeti.StrictDoubleCategory.transpose_transpose`: transposition is an involution.
 -/
 
 @[expose] public section
@@ -50,8 +53,9 @@ variable {O : Type u} {H : Category.{h} O} {V : Category.{v} O}
 namespace DoubleCategoryStruct
 
 /-- The transpose of the data of a double category: its horizontal and vertical edges are the
-vertical and horizontal edges of `D`, a cell with boundary `(p, q, l, r)` is a cell of `D` with
-boundary `(l, r, p, q)`, and the two identity cells and the two pastings are exchanged. -/
+vertical and horizontal edges of {lean}`D`, a cell with boundary $`(p, q, l, r)` is a cell of
+{lean}`D` with boundary $`(l, r, p, q)`, and the two identity cells and the two pastings are
+exchanged. -/
 def transpose (D : DoubleCategoryStruct.{s} O H V) : DoubleCategoryStruct.{s} O V H where
   Cell p q l r := D.Cell l r p q
   hId f := D.vId f
@@ -88,7 +92,7 @@ theorem transpose_vComp {a b c d e f : O} {p : Edge V a b} {q : Edge V c d} {r :
     D.transpose.vComp α β = D.hComp (m := q) α β :=
   rfl
 
-/-- Transporting a cell of the transpose transports the same cell of `D`, with the boundary
+/-- Transporting a cell of the transpose transports the same cell of {lean}`D`, with the boundary
 equalities permuted accordingly. -/
 @[simp]
 theorem transpose_cast {a b c d : O} {p p' : Edge V a b} {q q' : Edge V c d}
@@ -110,10 +114,10 @@ namespace StrictDoubleCategory
 
 open DoubleCategoryStruct
 
-/-- The transpose of a strict double category `D`: the double category with horizontal edges the
-vertical edges of `D`, vertical edges the horizontal edges of `D`, and a cell with boundary
-`(p, q, l, r)` for each cell of `D` with boundary `(l, r, p, q)`. Horizontal pasting in the
-transpose is vertical pasting in `D` and conversely. -/
+/-- The transpose of a strict double category {lean}`D`: the double category with horizontal edges
+the vertical edges of {lean}`D`, vertical edges the horizontal edges of {lean}`D`, and a cell with
+boundary $`(p, q, l, r)` for each cell of {lean}`D` with boundary $`(l, r, p, q)`. Horizontal
+pasting in the transpose is vertical pasting in {lean}`D` and conversely. -/
 def transpose (D : StrictDoubleCategory.{s} O H V) : StrictDoubleCategory.{s} O V H where
   toDoubleCategoryStruct := D.toDoubleCategoryStruct.transpose
   hId_hComp α := by rw [transpose_cast]; exact D.vId_vComp α

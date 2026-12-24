@@ -7,34 +7,40 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Opposite.Suspension
 public import TauCeti.CategoryTheory.Exact.Stable.Autoequivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connecting maps in opposite stable categories
 
-For a conflation `X ⟶ Y ⟶ Z` in a Frobenius exact category, its opposite has a connecting
-map `op X ⟶ Σ(op Z)`. The opposite stable comparison identifies this suspension with
-`op (ΩZ)`. Unopposing the resulting arrow gives a map `ΩZ ⟶ X` in the original stable
-category. It is computed by lifting the projective presentation of `Z` to the conflation.
+For a conflation $`X \longrightarrow Y \longrightarrow Z` in a Frobenius exact category, its
+opposite has a connecting map $`op X \longrightarrow \Sigma(op Z)`. The opposite stable comparison
+identifies this suspension with $`\operatorname{op}(\Omega Z)`. Unopposing the resulting arrow gives
+a map $`\Omega Z \longrightarrow X` in the original stable category. It is computed by lifting the
+projective presentation of $`Z` to the conflation.
 
-This map is the transpose of the original connecting map `Z ⟶ ΣX`: applying suspension
-gives the original connecting map after the canonical counit `ΣΩZ ⟶ Z`. The equation uses
-the chosen suspension-loop comparison and has no additional minus sign. It supplies the
-connecting-arrow compatibility needed to compare opposite stable triangles; a coherent
-comparison of integral shifts and a triangle-functor assertion are separate constructions.
+This map is the transpose of the original connecting map $`Z \longrightarrow \Sigma X`: applying
+suspension gives the original connecting map after the canonical counit
+$`\Sigma \Omega Z \longrightarrow Z`. The equation uses the chosen suspension-loop comparison and
+has no additional minus sign. It supplies the connecting-arrow compatibility needed to compare
+opposite stable triangles; a coherent comparison of integral shifts and a triangle-functor assertion
+are separate constructions.
 
 ## Main results
 
-* `stableConnectingMapOp_eq_of_lift`: computation from a projective lift and its kernel map.
-* `stableSuspension_map_stableConnectingMapOp`: compatibility with the original connecting map
-  through the suspension-loop counit.
+* {forward (full := TauCeti.ExactStructure.IsFrobenius.stableConnectingMapOp_eq_of_lift)}`stableConnectingMapOp_eq_of_lift`:
+  computation from a projective lift and its kernel map.
+* {forward (full := TauCeti.ExactStructure.IsFrobenius.stableSuspension_map_stableConnectingMapOp)}`stableSuspension_map_stableConnectingMapOp`:
+  compatibility with the original connecting map through the suspension-loop counit.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* `TauCeti.CategoryTheory.Exact.Stable.Connecting`: computation from an arbitrary injective
+* {module}`TauCeti.CategoryTheory.Exact.Stable.Connecting`: computation from an arbitrary injective
   presentation and naturality of connecting maps.
-* `TauCeti.CategoryTheory.Exact.Stable.Opposite.Suspension`: the canonical opposite
+* {module}`TauCeti.CategoryTheory.Exact.Stable.Opposite.Suspension`: the canonical opposite
   suspension-loop comparison.
 -/
 
@@ -50,8 +56,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C] {E : ExactStructure C} (hE : E.IsFrobenius)
   {S : ShortComplex C} (hS : E.Conflation S)
 
-/-- The connecting map of the opposite conflation, carried through the opposite stable
-comparison and its suspension-loop comparison, then unopposed to an arrow `ΩZ ⟶ X`. -/
+/-- The connecting map of the opposite conflation, carried through the opposite stable comparison
+and its suspension-loop comparison, then unopposed to an arrow $`\Omega Z \longrightarrow X`. -/
 noncomputable def stableConnectingMapOp :
     hE.enoughProjectives.stableLoop.obj (E.projectiveStableFunctor.obj S.X₃) ⟶
       E.projectiveStableFunctor.obj S.X₁ :=
@@ -124,9 +130,9 @@ theorem projectiveStableOpFunctor_map_connectingMap
     Category.id_comp, ← Functor.map_comp, eqToHom_trans, CategoryTheory.Functor.map_id,
     Category.comp_id]
 
-/-- A lift of the chosen projective presentation of `Z` to a conflation `X ⟶ Y ⟶ Z`
-computes the transpose of its opposite connecting map. The kernel map is independent of
-the chosen lift after passing to the stable category. -/
+/-- A lift of the chosen projective presentation of $`Z` to a conflation
+$`X \longrightarrow Y \longrightarrow Z` computes the transpose of its opposite connecting map. The
+kernel map is independent of the chosen lift after passing to the stable category. -/
 theorem stableConnectingMapOp_eq_of_lift
     (b : hE.enoughProjectives.loopProjective S.X₃ ⟶ S.X₂)
     (k : hE.enoughProjectives.loopObj S.X₃ ⟶ S.X₁)
@@ -163,9 +169,9 @@ theorem stableConnectingMapOp_eq_of_lift
   rw [← Functor.map_comp_assoc, ← hδ, Functor.map_comp_assoc]
   simp [E.projectiveStableOpFunctor_map, eqToHom_map, Category.assoc]
 
-/-- Suspending the transpose of the opposite connecting map gives the original connecting
-map after the canonical counit `ΣΩZ ⟶ Z`. This is the connecting-arrow equation for opposite
-stable triangles, expressed before introducing integral shifts. -/
+/-- Suspending the transpose of the opposite connecting map gives the original connecting map after
+the canonical counit $`\Sigma \Omega Z \longrightarrow Z`. This is the connecting-arrow equation for
+opposite stable triangles, expressed before introducing integral shifts. -/
 theorem stableSuspension_map_stableConnectingMapOp :
     hE.stableSuspension.map (hE.stableConnectingMapOp hS) =
       hE.stableLoopCompStableSuspensionIso.hom.app (E.projectiveStableFunctor.obj S.X₃) ≫

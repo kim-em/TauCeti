@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Simplex.Wh
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.MinusSimplex
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 
+set_option doc.verso true
+
 /-!
 # Left whiskering under negative simplex realization
 
@@ -22,10 +24,10 @@ The ordinal-sum factors are reversed because paths compose in diagrammatic order
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse cell reversal and positive simplex realization, Mathlib's opposite monoidal
 structure, and Robin Carlier's ordinal-sum tensor product.

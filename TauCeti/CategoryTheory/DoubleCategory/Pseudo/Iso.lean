@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.EqToHom
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Basic
 public import Mathlib.CategoryTheory.Bicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible cells and unit coherence in pseudo double categories
@@ -15,30 +18,40 @@ public import Mathlib.CategoryTheory.Bicategory.Basic
 This module develops invertible cells in a pseudo double category, inverse naturality of the
 coherence cells, and coherence properties derived from invertibility:
 
-* `TauCeti.CellIso` and `TauCeti.GlobularIso`: bundled invertible cells over tight isomorphisms
-  (and identity frames, respectively), with identity, inverse and composition operations,
-  `leftUnitorIso`, `rightUnitorIso`, and `associatorIso`.
-* `TauCeti.IsIsoCell` and `TauCeti.invCell`: unbundled invertibility predicate for cells over
-  tight `IsIso` frames, uniqueness of inverses (`TauCeti.eq_of_vcomp_eq_id`), and cancellation
-  laws for tight composition.
-* Inverse naturality of `leftUnitorInv`, `rightUnitorInv`, and `associatorInv`, and the
-  identification of `hcomp (unitCell f) (unitCell f)` with `unitCell f` under the unitors.
-* `TauCeti.LooseHom` and `TauCeti.LooseBicat`: the globular hom-categories and loose bicategory,
-  giving access to Mathlib's bicategorical coherence API. In particular,
-  `leftUnitor (looseId a) = rightUnitor (looseId a)` follows from that API.
+* {forward}`TauCeti.CellIso` and {forward}`TauCeti.GlobularIso`: bundled invertible cells over tight
+  isomorphisms (and identity frames, respectively), with identity, inverse and composition
+  operations, {forward (full := TauCeti.PseudoDoubleCategory.leftUnitorIso)}`leftUnitorIso`,
+  {forward (full := TauCeti.PseudoDoubleCategory.rightUnitorIso)}`rightUnitorIso`, and
+  {forward (full := TauCeti.PseudoDoubleCategory.associatorIso)}`associatorIso`.
+* {forward}`TauCeti.IsIsoCell` and {forward}`TauCeti.invCell`: unbundled invertibility predicate for
+  cells over tight {name (full := CategoryTheory.IsIso)}`IsIso` frames, uniqueness of inverses
+  ({forward}`TauCeti.eq_of_vcomp_eq_id`), and cancellation laws for tight composition.
+* Inverse naturality of
+  {name (full := TauCeti.PseudoDoubleCategoryStruct.leftUnitorInv)}`leftUnitorInv`,
+  {name (full := TauCeti.PseudoDoubleCategoryStruct.rightUnitorInv)}`rightUnitorInv`, and
+  {name (full := TauCeti.PseudoDoubleCategoryStruct.associatorInv)}`associatorInv`, and the
+  identification of $`\operatorname{hcomp}(\operatorname{unitCell}(f), \operatorname{unitCell}(f))`
+  with $`\operatorname{unitCell}(f)` under the unitors.
+* {name}`TauCeti.LooseHom` and {forward}`TauCeti.LooseBicat`: the globular hom-categories and loose
+  bicategory, giving access to Mathlib's bicategorical coherence API. In particular,
+  $`\operatorname{leftUnitor}(\operatorname{looseId}(a)) = \operatorname{rightUnitor}(\operatorname{looseId}(a))`
+  follows from that API.
 
-The globular algebra follows the names and conventions of `CategoryTheory.Bicategory` in
-`Mathlib.CategoryTheory.Bicategory.Basic`. Unit coherence uses its `unitors_equal` and
-`unitors_inv_equal` directly. The inverse pentagon and triangle identities are also supplied
-as cell-level lemmas; further identities such as `whiskerLeft_rightUnitor` and
-`leftUnitor_whiskerRight` are available through `LooseBicat D`.
+The globular algebra follows the names and conventions of {name}`CategoryTheory.Bicategory` in
+{module}`Mathlib.CategoryTheory.Bicategory.Basic`. Unit coherence uses its
+{name (full := CategoryTheory.Bicategory.unitors_equal)}`unitors_equal` and
+{name (full := CategoryTheory.Bicategory.unitors_inv_equal)}`unitors_inv_equal` directly. The
+inverse pentagon and triangle identities are also supplied as cell-level lemmas; further identities
+such as {name (full := CategoryTheory.Bicategory.whiskerLeft_rightUnitor)}`whiskerLeft_rightUnitor`
+and {name (full := CategoryTheory.Bicategory.leftUnitor_whiskerRight)}`leftUnitor_whiskerRight` are
+available through {forward_lean (ns := TauCeti.CellIso)}`LooseBicat D`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
 * G. M. Kelly, *On MacLane's conditions for coherence of natural associativities,
-  commutativities, etc.*, Journal of Algebra **1** (1964), 397–402.
+  commutativities, etc.*, Journal of Algebra *1* (1964), 397–402.
 -/
 
 public section
@@ -56,16 +69,18 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A bundled invertible cell over tight isomorphisms `e₁ : a ≅ c` and `e₂ : b ≅ d`. -/
+/-- A bundled invertible cell over tight isomorphisms $`e_1 : a \cong c` and $`e_2 : b \cong d`. -/
 @[ext]
 structure CellIso {a b c d : D} (m : Loose a b) (n : Loose c d) (e₁ : a ≅ c) (e₂ : b ≅ d) where
   /-- The forward cell. -/
   hom : Cell m n e₁.hom e₂.hom
   /-- The inverse cell. -/
   inv : Cell n m e₁.inv e₂.inv
-  /-- Tight composition of `hom` and `inv` is the identity cell on `m`. -/
+  /-- Tight composition of {name (full := TauCeti.CellIso.hom)}`hom` and {name}`inv` is the identity
+  cell on {lean}`m`. -/
   hom_inv_id : vcomp hom inv e₁.hom_inv_id e₂.hom_inv_id = cellId m
-  /-- Tight composition of `inv` and `hom` is the identity cell on `n`. -/
+  /-- Tight composition of {name}`inv` and {name (full := TauCeti.CellIso.hom)}`hom` is the identity
+  cell on {lean}`n`. -/
   inv_hom_id : vcomp inv hom e₁.inv_hom_id e₂.inv_hom_id = cellId n
 
 attribute [simp] CellIso.hom_inv_id CellIso.inv_hom_id
@@ -98,8 +113,8 @@ theorem symm_symm {a b c d : D} {m : Loose a b} {n : Loose c d} {e₁ : a ≅ c}
 
 end CellIso
 
-/-- Predicate asserting that a cell `α : Cell m n f g` with invertible frames `f` and `g` admits
-a two-sided inverse for tight composition. -/
+/-- Predicate asserting that a cell {lean}`α : Cell m n f g` with invertible frames {lean}`f` and
+{lean}`g` admits a two-sided inverse for tight composition. -/
 class IsIsoCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     [IsIso f] [IsIso g] (α : Cell m n f g) : Prop where
   /-- Existence of a two-sided inverse cell. -/
@@ -107,7 +122,7 @@ class IsIsoCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g :
     vcomp α β (IsIso.hom_inv_id f) (IsIso.hom_inv_id g) = cellId m ∧
       vcomp β α (IsIso.inv_hom_id f) (IsIso.inv_hom_id g) = cellId n
 
-/-- The inverse of a cell satisfying `IsIsoCell`. -/
+/-- The inverse of a cell satisfying {name}`IsIsoCell`. -/
 noncomputable def invCell {a b c d : D} {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
     [IsIso f] [IsIso g] (α : Cell m n f g) [IsIsoCell α] : Cell n m (inv f) (inv g) :=
   Classical.choose (IsIsoCell.out (α := α))
@@ -132,7 +147,7 @@ instance CellIso.isIsoCell {a b c d : D} {m : Loose a b} {n : Loose c d}
       (IsIso.inv_eq_of_hom_inv_id e₂.hom_inv_id).symm,
     by simp, by simp⟩⟩
 
-/-- Bundle a cell satisfying `IsIsoCell` into a `CellIso`. -/
+/-- Bundle a cell satisfying {name}`IsIsoCell` into a {name}`CellIso`. -/
 noncomputable def IsIsoCell.toCellIso {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} [IsIso f] [IsIso g] (α : Cell m n f g) [IsIsoCell α] :
     CellIso m n (asIso f) (asIso g) where
@@ -151,7 +166,7 @@ theorem IsIsoCell.toCellIso_inv {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} [IsIso f] [IsIso g] (α : Cell m n f g) [IsIsoCell α] :
     (IsIsoCell.toCellIso α).inv = invCell α := (rfl)
 
-/-- Bundle a globular cell satisfying `IsIsoCell` into a `GlobularIso`. -/
+/-- Bundle a globular cell satisfying {name}`IsIsoCell` into a {name}`GlobularIso`. -/
 noncomputable def IsIsoCell.toGlobularIso {a b : D} {m n : Loose a b} (α : Globular m n)
     [IsIsoCell α] : GlobularIso m n where
   hom := α
@@ -207,7 +222,7 @@ theorem eq_of_vcomp_eq_id {a b c d : D} {m : Loose a b} {n : Loose c d}
     _ = vcomp (cellId n) β₂ (Category.id_comp f') (Category.id_comp g') := by rw [h₁]
     _ = β₂ := PseudoDoubleCategory.id_vcomp β₂
 
-/-- Uniqueness of the right inverse of a cell satisfying `IsIsoCell`. -/
+/-- Uniqueness of the right inverse of a cell satisfying {name}`IsIsoCell`. -/
 theorem invCell_eq_of_vcomp_eq_id {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} [IsIso f] [IsIso g] (α : Cell m n f g) [IsIsoCell α]
     (β : Cell n m (inv f) (inv g))
@@ -216,7 +231,7 @@ theorem invCell_eq_of_vcomp_eq_id {a b c d : D} {m : Loose a b} {n : Loose c d}
   eq_of_vcomp_eq_id (IsIso.hom_inv_id f) (IsIso.hom_inv_id g)
     (IsIso.inv_hom_id f) (IsIso.inv_hom_id g) α (invCell α) β (invCell_vcomp α) h
 
-/-- Uniqueness of the left inverse of a cell satisfying `IsIsoCell`. -/
+/-- Uniqueness of the left inverse of a cell satisfying {name}`IsIsoCell`. -/
 theorem invCell_eq_of_vcomp_eq_id_left {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} [IsIso f] [IsIso g] (α : Cell m n f g) [IsIsoCell α]
     (β : Cell n m (inv f) (inv g))
@@ -227,7 +242,7 @@ theorem invCell_eq_of_vcomp_eq_id_left {a b c d : D} {m : Loose a b} {n : Loose 
 
 namespace CellIso
 
-/-- Two `CellIso`s with the same forward cell are equal. -/
+/-- Two {name}`CellIso`s with the same forward cell are equal. -/
 theorem ext_hom {a b c d : D} {m : Loose a b} {n : Loose c d} {e₁ : a ≅ c} {e₂ : b ≅ d}
     {α β : CellIso m n e₁ e₂} (h : α.hom = β.hom) : α = β := by
   ext
@@ -235,7 +250,7 @@ theorem ext_hom {a b c d : D} {m : Loose a b} {n : Loose c d} {e₁ : a ≅ c} {
   · exact eq_of_vcomp_eq_id e₁.hom_inv_id e₂.hom_inv_id e₁.inv_hom_id e₂.inv_hom_id
       α.hom α.inv β.inv α.inv_hom_id (h ▸ β.hom_inv_id)
 
-/-- Two `CellIso`s with the same inverse cell are equal. -/
+/-- Two {name}`CellIso`s with the same inverse cell are equal. -/
 theorem ext_inv {a b c d : D} {m : Loose a b} {n : Loose c d} {e₁ : a ≅ c} {e₂ : b ≅ d}
     {α β : CellIso m n e₁ e₂} (h : α.inv = β.inv) : α = β := by
   have hs : α.symm = β.symm := ext_hom h
@@ -639,7 +654,7 @@ theorem invCell_naturality {a b c d a' b' c' d' : D}
 
 namespace PseudoDoubleCategory
 
-/-- Naturality of `leftUnitorInv` against an arbitrary cell. -/
+/-- Naturality of {name}`leftUnitorInv` against an arbitrary cell. -/
 theorem leftUnitorInv_naturality {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : Cell m n f g) :
     vcomp α (leftUnitorInv n) (Category.comp_id f) (Category.comp_id g) =
@@ -647,7 +662,7 @@ theorem leftUnitorInv_naturality {a b c d : D} {m : Loose a b} {n : Loose c d}
   GlobularIso.inv_naturality (leftUnitorIso m) (leftUnitorIso n) _ _
     (PseudoDoubleCategory.leftUnitor_naturality α)
 
-/-- Naturality of `rightUnitorInv` against an arbitrary cell. -/
+/-- Naturality of {name}`rightUnitorInv` against an arbitrary cell. -/
 theorem rightUnitorInv_naturality {a b c d : D} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : Cell m n f g) :
     vcomp α (rightUnitorInv n) (Category.comp_id f) (Category.comp_id g) =
@@ -656,7 +671,7 @@ theorem rightUnitorInv_naturality {a b c d : D} {m : Loose a b} {n : Loose c d}
   GlobularIso.inv_naturality (rightUnitorIso m) (rightUnitorIso n) _ _
     (PseudoDoubleCategory.rightUnitor_naturality α)
 
-/-- Naturality of `associatorInv` against arbitrary cells. -/
+/-- Naturality of {name}`associatorInv` against arbitrary cells. -/
 @[simp]
 theorem associatorInv_naturality {a b c d a' b' c' d' : D}
     {m : Loose a b} {m' : Loose b c} {m'' : Loose c d}
@@ -759,8 +774,8 @@ theorem rightUnitorInv_vcomp_hcomp_unitCell_vcomp_rightUnitor {a b c d : D}
     ← PseudoDoubleCategory.vcomp_assoc (f₁₂ := 𝟙 a) (g₁₂ := 𝟙 b)]
   simp
 
-/-- Loose self-composition of `unitCell f` corresponds to `unitCell f` under the left unitor of
-`looseId`. -/
+/-- Loose self-composition of {lean}`unitCell f` corresponds to {lean}`unitCell f` under the left
+unitor of {name}`looseId`. -/
 theorem hcomp_unitCell_self {a c : D} (f : a ⟶ c) :
     hcomp (unitCell f) (unitCell f) =
       vcomp (vcomp (leftUnitor (looseId a)) (unitCell f) (Category.id_comp f) (Category.id_comp f))
@@ -899,7 +914,7 @@ instance Globular.isIso {a b : D} {m n : LooseHom a b} (α : m ⟶ n) [IsIsoCell
   (IsIsoCell.toGlobularIso α).toIso.isIso_hom
 
 /-- An invertible morphism of a globular hom-category is an invertible cell.
-This is explicit to avoid a typeclass cycle with `Globular.isIso`. -/
+This is explicit to avoid a typeclass cycle with {name}`Globular.isIso`. -/
 theorem Globular.isIsoCell_of_isIso {a b : D} {m n : LooseHom a b} (α : m ⟶ n) [IsIso α] :
     IsIsoCell α :=
   (asIso α).toGlobularIso.isIsoCell
@@ -911,7 +926,7 @@ theorem Globular.isIsoCell_iff_isIso {a b : D} {m n : LooseHom a b} (α : m ⟶ 
   ⟨fun _ ↦ inferInstance, fun _ ↦ Globular.isIsoCell_of_isIso α⟩
 
 /-- The objects of a pseudo double category, with loose arrows as 1-morphisms and globular
-cells as 2-morphisms. The wrapper keeps the tight category structure on `D` separate. -/
+cells as 2-morphisms. The wrapper keeps the tight category structure on {lean}`D` separate. -/
 structure LooseBicat (D : Type u) where
   /-- The underlying object of the double category. -/
   obj : D
@@ -1016,27 +1031,27 @@ theorem id_def (a : LooseBicat D) : (𝟙 a : a ⟶ a) = looseId a.obj := (rfl)
 theorem comp_def {a b c : LooseBicat D} (m : a ⟶ b) (n : b ⟶ c) :
     m ≫ n = m ⊙ n := (rfl)
 
-/-- Identity 2-morphism in `LooseBicat D` is the identity cell.
-Unlike `LooseHom.id_def`, this matches the bicategory hom-category instance without unfolding it. -/
+/-- Identity 2-morphism in {lean}`LooseBicat D` is the identity cell. Unlike
+{name}`LooseHom.id_def`, this matches the bicategory hom-category instance without unfolding it. -/
 @[simp]
 theorem hom_id_def {a b : LooseBicat D} (m : a ⟶ b) :
     𝟙 m = cellId m :=
   Globular.id_def m
 
-/-- Vertical composition of 2-morphisms in `LooseBicat D` is tight composition of cells.
-`LooseHom.comp_def` does not match this instance in `simp`; this bridge avoids unfolding the
-bicategory hom-category instance or the unexposed `Globular.comp`. -/
+/-- Vertical composition of 2-morphisms in {lean}`LooseBicat D` is tight composition of cells.
+{name}`LooseHom.comp_def` does not match this instance in {tactic}`simp`; this bridge avoids
+unfolding the bicategory hom-category instance or the unexposed {name}`Globular.comp`. -/
 @[simp]
 theorem hom_comp_def {a b : LooseBicat D} {m n p : a ⟶ b} (α : m ⟶ n) (β : n ⟶ p) :
     α ≫ β = vcomp α β (Category.id_comp _) (Category.id_comp _) :=
   Globular.comp_def α β
 
-/-- Identity 2-morphism in `LooseBicat D` as `Globular.id`; not `@[simp]`, since
-`hom_id_def` rewrites the same term to `cellId`. -/
+/-- Identity 2-morphism in {lean}`LooseBicat D` as {name}`Globular.id`; not {attr}`@[simp]`, since
+{name}`hom_id_def` rewrites the same term to {name}`cellId`. -/
 theorem id₂_def {a b : LooseBicat D} (m : a ⟶ b) : (𝟙 m : m ⟶ m) = Globular.id m := (rfl)
 
-/-- Vertical composition of 2-morphisms in `LooseBicat D` as `Globular.comp`; not `@[simp]`,
-since `hom_comp_def` rewrites the same term to `vcomp`. -/
+/-- Vertical composition of 2-morphisms in {lean}`LooseBicat D` as {name}`Globular.comp`; not
+{attr}`@[simp]`, since {name}`hom_comp_def` rewrites the same term to {name}`vcomp`. -/
 theorem comp₂_def {a b : LooseBicat D} {m n p : a ⟶ b} (α : m ⟶ n) (β : n ⟶ p) :
     α ≫ β = Globular.comp α β := (rfl)
 
@@ -1155,14 +1170,14 @@ theorem associator_vcomp_leftUnitor {a b c : D} (m : Loose a b) (n : Loose b c) 
     LooseBicat.whiskerRight_def, Globular.whiskerRight_def] at hb
   exact hb
 
-/-- The left and right unitors on the loose identity arrow `looseId a` are equal. -/
+/-- The left and right unitors on the loose identity arrow {lean}`looseId a` are equal. -/
 @[simp]
 theorem leftUnitor_looseId_eq_rightUnitor_looseId (a : D) :
     leftUnitor (looseId a) = rightUnitor (looseId a) := by
   simpa only [LooseBicat.leftUnitor_hom, LooseBicat.rightUnitor_hom, CategoryStruct.id] using
     Bicategory.unitors_equal (a := (⟨a⟩ : LooseBicat D))
 
-/-- The inverse left and right unitors on the loose identity arrow `looseId a` are equal. -/
+/-- The inverse left and right unitors on the loose identity arrow {lean}`looseId a` are equal. -/
 @[simp]
 theorem leftUnitorInv_looseId_eq_rightUnitorInv_looseId (a : D) :
     leftUnitorInv (looseId a) = rightUnitorInv (looseId a) := by

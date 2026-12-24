@@ -16,25 +16,38 @@ import Mathlib.CategoryTheory.Abelian.FunctorCategory
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact left Kan extension along the projection from a category of elements
 
-For a set-valued functor `X : C ⥤ Type w`, let `π := Functor.Elements.π X : X.Elements ⥤ C` be the
-projection from its category of elements. Restriction of abelian-group-valued functors along `π`
-admits an exact left adjoint `CategoryTheory.Functor.elementsLeftKan X`, sending
-`M : X.Elements ⥤ AddCommGrpCat.{w}` to the functor `c ↦ ⨁ x : X.obj c, M.obj (c, x)`.
+For a set-valued functor $`X : C \to \mathrm{Type}_w`, let $`\pi` :=
+{forward_lean (ns := CategoryTheory)}`(Functor.Elements.π X : X.Elements ⥤ C)` be the projection
+from its category of elements. Restriction of abelian-group-valued functors along $`\pi` admits an
+exact left adjoint {forward}`CategoryTheory.Functor.elementsLeftKan` applied to $`X`, sending
+$`M : \mathrm{Elements}(X) \to \mathrm{AddCommGrp}_w` to the
+functor $`c \mapsto \bigoplus_{x \in X(c)} M(c, x)`.
 
 We establish:
-* `CategoryTheory.Functor.elementsLeftKan`: the left Kan extension functor, together with its
-  summand inclusions `elementsLeftKan.ι`, universal property `elementsLeftKan.desc`, extensionality
-  `elementsLeftKan.hom_ext`, and objectwise direct-sum identification
-  `elementsLeftKan.objIsoDirectSum`.
-* `CategoryTheory.Functor.elementsLeftKanAdjunction`: the adjunction
-  `elementsLeftKan X ⊣ (whiskeringLeft _ _ _).obj (Elements.π X)`, together with `[simp]` formulas
-  for its unit and counit.
-* Exactness instances: `(elementsLeftKan X).Additive`,
-  `PreservesFiniteColimits (elementsLeftKan X)`, and `PreservesFiniteLimits (elementsLeftKan X)`.
+* {forward}`CategoryTheory.Functor.elementsLeftKan`: the left Kan extension functor, together with
+  its summand inclusions
+  {forward (full := CategoryTheory.Functor.elementsLeftKan.ι)}`elementsLeftKan.ι`, universal
+  property {forward (full := CategoryTheory.Functor.elementsLeftKan.desc)}`elementsLeftKan.desc`,
+  extensionality
+  {forward (full := CategoryTheory.Functor.elementsLeftKan.hom_ext)}`elementsLeftKan.hom_ext`, and
+  objectwise direct-sum identification
+  {forward (full := CategoryTheory.Functor.elementsLeftKan.objIsoDirectSum)}`elementsLeftKan.objIsoDirectSum`.
+* {forward}`CategoryTheory.Functor.elementsLeftKanAdjunction`: the adjunction
+  $`\operatorname{elementsLeftKan}(X) \dashv ({-}) \circ \pi`, together with {attr}`simp`
+  formulas for its unit and counit.
+* Exactness instances: {name}`CategoryTheory.Functor.Additive` for
+  {forward}`CategoryTheory.Functor.elementsLeftKan` of $`X`,
+  {name}`CategoryTheory.Limits.PreservesFiniteColimits` for
+  {forward}`CategoryTheory.Functor.elementsLeftKan` of $`X`, and
+  {name}`CategoryTheory.Limits.PreservesFiniteLimits` for
+  {forward}`CategoryTheory.Functor.elementsLeftKan` of $`X`.
 -/
 
 public section
@@ -48,7 +61,8 @@ namespace CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] (X : C ⥤ Type w)
 
 open Classical in
-/-- Auxiliary morphism on direct sums induced by `f : c ⟶ c'` for `elementsLeftKan`. -/
+/-- Auxiliary morphism on direct sums induced by $`f : c \longrightarrow c'` for
+{forward}`elementsLeftKan`. -/
 private noncomputable def elementsLeftKanObjMap (M : X.Elements ⥤ AddCommGrpCat.{w}) {c c' : C}
     (f : c ⟶ c') :
     AddCommGrpCat.of (DirectSum (X.obj c) fun x : X.obj c ↦ M.obj (X.elementsMk c x)) ⟶
@@ -97,8 +111,8 @@ private lemma elementsLeftKanObjMap_comp (M : X.Elements ⥤ AddCommGrpCat.{w}) 
     (ConcreteCategory.congr_hom (M.map_comp u v) m)
 
 open Classical in
-/-- The exact left adjoint to restriction along `Functor.Elements.π X : X.Elements ⥤ C` on
-abelian-group-valued functors: it sends `M` to `c ↦ ⨁ x : X.obj c, M.obj (c, x)`. -/
+/-- The exact left adjoint to restriction along {lean}`Functor.Elements.π X : X.Elements ⥤ C` on
+abelian-group-valued functors: it sends $`M` to $`c \mapsto \bigoplus_{x \in X(c)} M(c, x)`. -/
 noncomputable def elementsLeftKan :
     (X.Elements ⥤ AddCommGrpCat.{w}) ⥤ (C ⥤ AddCommGrpCat.{w}) where
   obj M :=
@@ -125,22 +139,22 @@ noncomputable def elementsLeftKan :
     exact DirectSum.addHom_ext fun x m ↦ by simp [DirectSum.map_of]
 
 open Classical in
-/-- Inclusion of the `x`-th summand into `((elementsLeftKan X).obj M).obj c`. -/
+/-- Inclusion of the {lean}`x`-th summand into {lean}`((elementsLeftKan X).obj M).obj c`. -/
 noncomputable def elementsLeftKan.ι (M : X.Elements ⥤ AddCommGrpCat.{w}) (c : C) (x : X.obj c) :
     M.obj (X.elementsMk c x) ⟶ ((elementsLeftKan X).obj M).obj c :=
   AddCommGrpCat.ofHom (DirectSum.of (fun z : X.obj c ↦ M.obj (X.elementsMk c z)) x)
 
 open Classical in
-/-- Objectwise identification of `((elementsLeftKan X).obj M).obj c` with the direct sum over
-`X.obj c`. -/
+/-- Objectwise identification of {lean}`((elementsLeftKan X).obj M).obj c` with the direct sum over
+{lean}`X.obj c`. -/
 noncomputable def elementsLeftKan.objIsoDirectSum (M : X.Elements ⥤ AddCommGrpCat.{w}) (c : C) :
     ((elementsLeftKan X).obj M).obj c ≅
       AddCommGrpCat.of (DirectSum (X.obj c) fun x : X.obj c ↦ M.obj (X.elementsMk c x)) :=
   Iso.refl _
 
 open Classical in
-/-- Compatibility of `elementsLeftKan.objIsoDirectSum` with the summand inclusion
-`elementsLeftKan.ι`. -/
+/-- Compatibility of {name}`elementsLeftKan.objIsoDirectSum` with the summand inclusion
+{name}`elementsLeftKan.ι`. -/
 @[reassoc (attr := simp)]
 lemma elementsLeftKan.ι_comp_objIsoDirectSum_hom (M : X.Elements ⥤ AddCommGrpCat.{w}) (c : C)
     (x : X.obj c) :
@@ -148,7 +162,7 @@ lemma elementsLeftKan.ι_comp_objIsoDirectSum_hom (M : X.Elements ⥤ AddCommGrp
       AddCommGrpCat.ofHom (DirectSum.of (fun z : X.obj c ↦ M.obj (X.elementsMk c z)) x) :=
   Category.comp_id _
 
-/-- Extensionality for morphisms out of `((elementsLeftKan X).obj M).obj c`. -/
+/-- Extensionality for morphisms out of {lean}`((elementsLeftKan X).obj M).obj c`. -/
 lemma elementsLeftKan.hom_ext {M : X.Elements ⥤ AddCommGrpCat.{w}} {A : AddCommGrpCat.{w}} {c : C}
     {f g : ((elementsLeftKan X).obj M).obj c ⟶ A}
     (h : ∀ x : X.obj c, elementsLeftKan.ι X M c x ≫ f = elementsLeftKan.ι X M c x ≫ g) :
@@ -160,7 +174,8 @@ lemma elementsLeftKan.hom_ext {M : X.Elements ⥤ AddCommGrpCat.{w}} {A : AddCom
   exact ConcreteCategory.congr_hom (h x) m
 
 open Classical in
-/-- Action of `((elementsLeftKan X).obj M).map f` on the summand inclusion `elementsLeftKan.ι`. -/
+/-- Action of {lean}`((elementsLeftKan X).obj M).map f` on the summand inclusion
+{name}`elementsLeftKan.ι`. -/
 @[reassoc]
 lemma elementsLeftKan.ι_comp_map (M : X.Elements ⥤ AddCommGrpCat.{w}) {c c' : C}
     (f : c ⟶ c') (x : X.obj c) (y : X.obj c') (h : X.map f x = y) :
@@ -173,7 +188,7 @@ lemma elementsLeftKan.ι_comp_map (M : X.Elements ⥤ AddCommGrpCat.{w}) {c c' :
     DirectSum.toAddMonoid_of]
 
 open Classical in
-/-- Action of `((elementsLeftKan X).obj M).map f` on `elementsLeftKan.ι X M c x`. -/
+/-- Action of {lean}`((elementsLeftKan X).obj M).map f` on {lean}`elementsLeftKan.ι X M c x`. -/
 @[reassoc (attr := simp)]
 lemma elementsLeftKan.ι_comp_map_apply (M : X.Elements ⥤ AddCommGrpCat.{w}) {c c' : C}
     (f : c ⟶ c') (x : X.obj c) :
@@ -183,7 +198,8 @@ lemma elementsLeftKan.ι_comp_map_apply (M : X.Elements ⥤ AddCommGrpCat.{w}) {
   elementsLeftKan.ι_comp_map X M f x (X.map f x) rfl
 
 open Classical in
-/-- Action of `((elementsLeftKan X).map α).app c` on the summand inclusion `elementsLeftKan.ι`. -/
+/-- Action of {lean}`((elementsLeftKan X).map α).app c` on the summand inclusion
+{name}`elementsLeftKan.ι`. -/
 @[reassoc (attr := simp)]
 lemma elementsLeftKan.ι_comp_map_app {M N : X.Elements ⥤ AddCommGrpCat.{w}} (α : M ⟶ N)
     (c : C) (x : X.obj c) :
@@ -195,8 +211,8 @@ lemma elementsLeftKan.ι_comp_map_app {M N : X.Elements ⥤ AddCommGrpCat.{w}} (
     DirectSum.map_of]
 
 open Classical in
-/-- Universal morphism out of `((elementsLeftKan X).obj M).obj c` given by a family of morphisms on
-summands. -/
+/-- Universal morphism out of {lean}`((elementsLeftKan X).obj M).obj c` given by a family of
+morphisms on summands. -/
 noncomputable def elementsLeftKan.desc {M : X.Elements ⥤ AddCommGrpCat.{w}} {A : AddCommGrpCat.{w}}
     {c : C} (φ : ∀ x : X.obj c, M.obj (X.elementsMk c x) ⟶ A) :
     ((elementsLeftKan X).obj M).obj c ⟶ A :=
@@ -211,7 +227,7 @@ lemma elementsLeftKan.ι_comp_desc {M : X.Elements ⥤ AddCommGrpCat.{w}} {A : A
   simp only [elementsLeftKan, elementsLeftKan.ι, elementsLeftKan.desc, AddCommGrpCat.hom_comp,
     AddCommGrpCat.hom_ofHom, AddMonoidHom.comp_apply, DirectSum.toAddMonoid_of]
 
-/-- `elementsLeftKan X` is left adjoint to restriction along `Functor.Elements.π X`. -/
+/-- {lean}`elementsLeftKan X` is left adjoint to restriction along {lean}`Functor.Elements.π X`. -/
 noncomputable def elementsLeftKanAdjunction :
     elementsLeftKan X ⊣ (whiskeringLeft X.Elements C AddCommGrpCat.{w}).obj (Elements.π X) :=
   Adjunction.mkOfHomEquiv
@@ -234,16 +250,16 @@ noncomputable def elementsLeftKanAdjunction :
         NatTrans.ext (funext fun c ↦ elementsLeftKan.hom_ext X fun x ↦ by simp)
       homEquiv_naturality_right α γ := NatTrans.ext (funext fun a ↦ by simp) }
 
-/-- The component of the unit of `elementsLeftKanAdjunction X` at `a : X.Elements` is the summand
-inclusion `elementsLeftKan.ι`. -/
+/-- The component of the unit of {lean}`elementsLeftKanAdjunction X` at {lean}`a : X.Elements` is
+the summand inclusion {name}`elementsLeftKan.ι`. -/
 @[simp]
 lemma elementsLeftKanAdjunction_unit_app_app (M : X.Elements ⥤ AddCommGrpCat.{w})
     (a : X.Elements) :
     ((elementsLeftKanAdjunction X).unit.app M).app a = elementsLeftKan.ι X M a.obj a.val := by
   simp [elementsLeftKanAdjunction, Adjunction.mkOfHomEquiv_unit_app]
 
-/-- The component of the counit of `elementsLeftKanAdjunction X` at `c : C` is the descent of the
-identity morphisms on all fibers over `c`. -/
+/-- The component of the counit of {lean}`elementsLeftKanAdjunction X` at $`c : C` is the descent of
+the identity morphisms on all fibers over {lean}`c`. -/
 @[simp]
 lemma elementsLeftKanAdjunction_counit_app_app (G : C ⥤ AddCommGrpCat.{w}) (c : C) :
     ((elementsLeftKanAdjunction X).counit.app G).app c =

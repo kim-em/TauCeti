@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Gl
 import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal
 import TauCeti.CategoryTheory.EqToHom
 
+set_option doc.verso true
+
 /-!
 # Mixed-to-positive horizontal composition as endpoint gluing
 
@@ -18,20 +20,21 @@ is glued at its greatest vertex to the least vertex of the bottom-preserving ord
 first factor. The comparison is an equality of the full two-variable functors, together with
 its left-whiskering and pasting formulas with explicit boundary transports.
 
-For the base case of prepending the generating left adjoint `f`, left whiskering by `f`
-reduces directly to the top-preserving ordinal map via `plusOrdinal_map_whiskerLeft_f`.
-General mixed left whiskering then follows from right ordinal sum on top-preserving ordinals
-via `wideSubcategoryInclusion_preservesTop_comp_tensorRight_eq_gluing`.
+For the base case of prepending the generating left adjoint $`f`, left whiskering by $`f` reduces
+directly to the top-preserving ordinal map via
+{name (full := TauCeti.WalkingAdjunction.plusOrdinal_map_whiskerLeft_f)}`plusOrdinal_map_whiskerLeft_f`.
+General mixed left whiskering then follows from right ordinal sum on top-preserving ordinals via
+{name (full := AugmentedSimplexCategory.wideSubcategoryInclusion_preservesTop_comp_tensorRight_eq_gluing)}`wideSubcategoryInclusion_preservesTop_comp_tensorRight_eq_gluing`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-This module uses Mathlib's ordinal sum on `AugmentedSimplexCategory` via endpoint gluing and its
-right action.
+This module uses Mathlib's ordinal sum on {name}`AugmentedSimplexCategory` via endpoint gluing and
+its right action.
 -/
 
 public section

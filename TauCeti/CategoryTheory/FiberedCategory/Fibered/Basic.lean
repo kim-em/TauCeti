@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibered categories
 
-Supplements to Mathlib's `Functor.IsFibered` API, providing the bidirectional characterization
-of fibered functors in terms of the existence of strongly cartesian lifts.
+Supplements to Mathlib's {name (full := CategoryTheory.Functor.IsFibered)}`Functor.IsFibered` API,
+providing the bidirectional characterization of fibered functors in terms of the existence of
+strongly cartesian lifts.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.IsFibered.iff_exists_isStronglyCartesian`: a functor `p : 𝒳 ⥤ 𝒮` is
-  fibered iff every morphism into the image of an object admits a strongly cartesian lift.
+* {forward}`CategoryTheory.Functor.IsFibered.iff_exists_isStronglyCartesian`: a functor
+  {forward_lean}`∀ {𝒳 𝒮 : Type} [CategoryTheory.Category 𝒳] [CategoryTheory.Category 𝒮] (p : CategoryTheory.Functor 𝒳 𝒮), p = p`
+  is fibered iff every morphism into the image of an object admits a strongly cartesian lift.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203), Exposé VI
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203), Exposé VI
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace CategoryTheory.Functor
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
-/-- A functor `p : 𝒳 ⥤ 𝒮` is fibered iff every morphism into the image of an object admits a
+/-- A functor {lean}`p : 𝒳 ⥤ 𝒮` is fibered iff every morphism into the image of an object admits a
 strongly cartesian lift. -/
 lemma IsFibered.iff_exists_isStronglyCartesian (p : 𝒳 ⥤ 𝒮) :
     p.IsFibered ↔

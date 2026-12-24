@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Discrete.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors of globular double presentations
@@ -16,18 +19,18 @@ presentations. It sends horizontal arrows and globular cells by its original map
 vertical arrows are empty paths and are mapped to empty paths. The resulting strict
 double functor preserves identities and composition of strict 2-functors.
 
-This supplies functoriality of the double presentation, including for strict
-2-categories whose 1-cells are free paths. No vertical representation is required.
-Conversely, for any strict double category `D`, `TauCeti.StrictDoubleCategory.ofGlobularDouble`
-canonically embeds the globular double presentation of `D.HorizontalBicategory` into `D`,
-naturally in strict double functors.
+This supplies functoriality of the double presentation, including for strict 2-categories whose
+1-cells are free paths. No vertical representation is required. Conversely, for any strict double
+category $`D`, {forward}`TauCeti.StrictDoubleCategory.ofGlobularDouble` canonically embeds the
+globular double presentation of the horizontal bicategory $`\operatorname{HorizontalBicategory}(D)`
+into $`D`, naturally in strict double functors.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 * T. M. Fiore, S. Paoli, and D. A. Pronk, *Model structures on the category of small double
-  categories*, Algebraic & Geometric Topology **8** (2008), 1855–1959; Proposition 2.5.
+  categories*, Algebraic & Geometric Topology *8* (2008), 1855–1959; Proposition 2.5.
 -/
 
 public section
@@ -231,7 +234,7 @@ private theorem ofGlobularDouble_vComp_cell {a b : D.HorizontalBicategory}
         (Category.id_comp (self := V) (edgeId V b.obj)) := by
   rw [GlobularDouble.cellEquiv_vComp, HorizontalGlobular.comp_cell]
 
-/-- Include the globular double presentation of `D.HorizontalBicategory` into `D` by
+/-- Include the globular double presentation of {lean}`D.HorizontalBicategory` into {lean}`D` by
 forgetting the globular wrapper on objects, horizontal edges, and cells, and sending empty
 vertical paths to vertical identity edges. -/
 @[expose]
@@ -323,7 +326,7 @@ variable {O₁ : Type u₁} {H₁ : Category.{h₁} O₁} {V₁ : Category.{v₁
   {D₁ : StrictDoubleCategory.{s₁} O₁ H₁ V₁}
   {D₂ : StrictDoubleCategory.{s₂} O₂ H₂ V₂}
 
-/-- The canonical inclusion `ofGlobularDouble` is natural in all strict double functors. -/
+/-- The canonical inclusion {name}`ofGlobularDouble` is natural in all strict double functors. -/
 theorem ofGlobularDouble_naturality (F : StrictDoubleFunctor D₁ D₂) :
     F.mapHorizontalBicategory.globularDoubleFunctor.comp D₂.ofGlobularDouble =
       D₁.ofGlobularDouble.comp F := by
@@ -354,8 +357,8 @@ open scoped Bicategory
 
 variable (B : Type u) [Bicategory.{w, v} B] [Bicategory.Strict B]
 
-/-- For the globular double presentation of a strict bicategory `B`, `ofGlobularDouble`
-agrees with the double functor induced by `evaluation B`. -/
+/-- For the globular double presentation of a strict bicategory {lean}`B`, {name}`ofGlobularDouble`
+agrees with the double functor induced by {lean}`evaluation B`. -/
 @[simp]
 theorem ofGlobularDouble_doubleCategory :
     (doubleCategory B).ofGlobularDouble = (evaluation B).globularDoubleFunctor := by

@@ -9,43 +9,50 @@ public import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 public import TauCeti.CategoryTheory.FiberedCategory.Cleavage
 public import TauCeti.CategoryTheory.FiberedCategory.Fibered.InGroupoids
 
+set_option doc.verso true
+
 /-!
 # Cartesian functors and their action on fibres
 
-A functor `F : 𝒳 ⥤ᵇ 𝒴` of categories over `𝒮` (Mathlib's `BasedFunctor`) is *cartesian* if it
-sends cartesian morphisms, in the sense of Mathlib's `Functor.IsCartesian`, to cartesian morphisms
-(SGA 1, Exposé VI, Definition 5.2). When `𝒳` and `𝒴` are fibred, cartesian and strongly cartesian
-morphisms agree, and these are the morphisms of fibred categories of Vistoli, Definition 3.6 and
-of Stacks, Section 02XJ. Natural transformations over the identity
-of `𝒮` are Mathlib's `BasedNatTrans`.
+A functor $`F \colon \mathcal{X} \to \mathcal{Y}` of categories over $`\mathcal{S}` (Mathlib's
+{name}`CategoryTheory.BasedFunctor`) is _cartesian_ if it sends cartesian morphisms, in the sense
+of Mathlib's {name}`CategoryTheory.Functor.IsCartesian`, to cartesian morphisms (SGA 1, Exposé VI,
+Definition 5.2). When $`\mathcal{X}` and $`\mathcal{Y}` are fibred, cartesian and strongly
+cartesian morphisms agree, and these are the morphisms of fibred categories of Vistoli, Definition
+3.6 and of Stacks, Section 02XJ. Natural transformations over the identity of $`\mathcal{S}` are
+Mathlib's {name}`CategoryTheory.BasedNatTrans`.
 
-A based functor restricts to functors between the fibres. When `F` is cartesian, these
-restrictions commute with the pullback functors of cleavages of `𝒳` and `𝒴` up to isomorphisms
-compatible with the identity and composition isomorphisms of the cleavages, and a natural
-transformation over the identity of `𝒮` restricts to natural transformations between the fibre
-functors compatible with these isomorphisms.
+A based functor restricts to functors between the fibres. When $`F` is cartesian, these
+restrictions commute with the pullback functors of cleavages of $`\mathcal{X}` and $`\mathcal{Y}`
+up to isomorphisms compatible with the identity and composition isomorphisms of the cleavages, and
+a natural transformation over the identity of $`\mathcal{S}` restricts to natural transformations
+between the fibre functors compatible with these isomorphisms.
 
 ## Main declarations
 
-* `CategoryTheory.BasedFunctor.IsCartesian`: the based functor `F` preserves cartesian morphisms.
-* `CategoryTheory.BasedFunctor.isCartesian_of_isFiberedInGroupoids`: every based functor into a
-  category fibred in groupoids is cartesian.
-* `CategoryTheory.BasedFunctor.IsCartesian.of_cleavage`: it suffices to check this on the chosen
-  lifts of a cleavage of the source.
-* `CategoryTheory.BasedFunctor.fiberFunctor`: the functor `Fiber 𝒳.p S ⥤ Fiber 𝒴.p S` induced by
-  `F`.
-* `CategoryTheory.BasedFunctor.fiberFunctorPullbackIso`: for cartesian `F`, the isomorphism
-  `F.fiberFunctor S ⋙ L'.pullback f ≅ L.pullback f ⋙ F.fiberFunctor R`, with its compatibility
-  with `Cleavage.pullbackId` and `Cleavage.pullbackComp'`.
-* `CategoryTheory.BasedNatTrans.fiberNatTrans`: the natural transformation between fibre functors
-  induced by a natural transformation over the identity of `𝒮`, and its compatibility with
-  `fiberFunctorPullbackIso`.
+* {forward}`CategoryTheory.BasedFunctor.IsCartesian`: the based functor $`F` preserves cartesian
+  morphisms.
+* {forward}`CategoryTheory.BasedFunctor.isCartesian_of_isFiberedInGroupoids`: every based functor
+  into a category fibred in groupoids is cartesian.
+* {forward}`CategoryTheory.BasedFunctor.IsCartesian.of_cleavage`: it suffices to check this on the
+  chosen lifts of a cleavage of the source.
+* {forward}`CategoryTheory.BasedFunctor.fiberFunctor`: the functor
+  $`F_S \colon \operatorname{Fiber}(p_{\mathcal{X}}, S) \to \operatorname{Fiber}(p_{\mathcal{Y}}, S)`
+  induced by $`F`.
+* {forward}`CategoryTheory.BasedFunctor.fiberFunctorPullbackIso`: for cartesian $`F` and cleavages
+  $`L` of $`\mathcal{X}` and $`L'` of $`\mathcal{Y}`, the isomorphism
+  $`L'.\operatorname{pullback}(f) \circ F_S \cong F_R \circ L.\operatorname{pullback}(f)`, with its
+  compatibility with {name}`CategoryTheory.Functor.Cleavage.pullbackId` and
+  {name}`CategoryTheory.Functor.Cleavage.pullbackComp'`.
+* {forward}`CategoryTheory.BasedNatTrans.fiberNatTrans`: the natural transformation between fibre
+  functors induced by a natural transformation over the identity of $`\mathcal{S}`, and its
+  compatibility with {forward}`CategoryTheory.BasedFunctor.fiberFunctorPullbackIso`.
 
 ## References
 
 * [Stacks Project, Section 02XJ](https://stacks.math.columbia.edu/tag/02XJ)
-* [A. Vistoli, *Notes on Grothendieck topologies, fibered categories and descent
-  theory*][vistoli2004]
+* {cite "vistoli2004"}[A. Vistoli, _Notes on Grothendieck topologies, fibered categories and
+  descent theory_]
 -/
 
 public section
@@ -61,8 +68,8 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : BasedCategory.{v₂, 
 
 namespace BasedFunctor
 
-/-- A based functor is *cartesian* if it sends cartesian morphisms to cartesian morphisms
-(SGA 1, Exposé VI, Definition 5.2). For fibred `𝒳` and `𝒴` this is Vistoli, Definition 3.6,
+/-- A based functor is _cartesian_ if it sends cartesian morphisms to cartesian morphisms (SGA 1,
+Exposé VI, Definition 5.2). For fibred {lean}`𝒳` and {lean}`𝒴` this is Vistoli, Definition 3.6,
 since cartesian morphisms are then strongly cartesian. -/
 class IsCartesian (F : 𝒳 ⥤ᵇ 𝒴) : Prop where
   isCartesian_map {R S : 𝒮} {a b : 𝒳.obj} (f : R ⟶ S) (φ : a ⟶ b) [𝒳.p.IsCartesian f φ] :
@@ -107,8 +114,8 @@ lemma IsCartesian.of_cleavage (F : 𝒳 ⥤ᵇ 𝒴) (L : 𝒳.p.Cleavage)
     rw [he]
     infer_instance
 
-/-- The functor between the fibres over `S` induced by a based functor, as the special case of
-`Functor.Fiber.mapSquare` over `𝟭 𝒮`. -/
+/-- The functor between the fibres over {lean}`S` induced by a based functor, as the special case of
+{name}`Functor.Fiber.mapSquare` over $`𝟭 \mathcal{S}`. -/
 abbrev fiberFunctor (F : 𝒳 ⥤ᵇ 𝒴) (S : 𝒮) : Fiber 𝒳.p S ⥤ Fiber 𝒴.p S :=
   Fiber.mapSquare (f := 𝟭 𝒮) F.w S
 
@@ -127,8 +134,8 @@ section pullback
 
 variable [F.IsCartesian] (L : 𝒳.p.Cleavage) (L' : 𝒴.p.Cleavage)
 
-/-- The image under `F` of the chosen lift `L.hom f a`, as a morphism between the underlying
-objects of the values of the fibre functors of `F`. -/
+/-- The image under {lean}`F` of the chosen lift {lean}`L.hom f a`, as a morphism between the
+underlying objects of the values of the fibre functors of {lean}`F`. -/
 def mapCleavageHom {R S : 𝒮} (f : R ⟶ S) (a : Fiber 𝒳.p S) :
     fiberInclusion.obj ((F.fiberFunctor R).obj (L.obj f a)) ⟶
       fiberInclusion.obj ((F.fiberFunctor S).obj a) :=
@@ -276,8 +283,8 @@ open BasedFunctor
 
 variable {F G : 𝒳 ⥤ᵇ 𝒴}
 
-/-- The natural transformation between the functors on the fibres over `S` induced by a natural
-transformation over the identity of `𝒮`. -/
+/-- The natural transformation between the functors on the fibres over {lean}`S` induced by a
+natural transformation over the identity of {lean}`𝒮`. -/
 def fiberNatTrans (α : F ⟶ G) (S : 𝒮) : F.fiberFunctor S ⟶ G.fiberFunctor S where
   app a := ⟨α.toNatTrans.app a.val, α.isHomLift a.property⟩
   naturality _ _ φ := Fiber.hom_ext (α.toNatTrans.naturality (fiberInclusion.map φ))
@@ -303,9 +310,9 @@ lemma fiberInclusion_map_fiberNatTrans_app (α : F ⟶ G) (S : 𝒮) (a : Fiber 
     fiberInclusion.map ((fiberNatTrans α S).app a) = α.toNatTrans.app (fiberInclusion.obj a) :=
   (rfl)
 
-/-- The fibre transformations of a natural transformation over the identity of `𝒮` between
+/-- The fibre transformations of a natural transformation over the identity of {lean}`𝒮` between
 cartesian functors are compatible with the comparison isomorphisms
-`BasedFunctor.fiberFunctorPullbackIso`. -/
+{name}`BasedFunctor.fiberFunctorPullbackIso`. -/
 @[reassoc]
 lemma map_fiberNatTrans_app_fiberFunctorPullbackIso_hom_app [F.IsCartesian] [G.IsCartesian]
     (α : F ⟶ G) (L : 𝒳.p.Cleavage) (L' : 𝒴.p.Cleavage) {R S : 𝒮} (f : R ⟶ S)

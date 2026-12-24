@@ -7,30 +7,38 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Triangulated
 public import TauCeti.CategoryTheory.Exact.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius full subcategories and their stable inclusions
 
-An extension-closed full subcategory of a Frobenius exact category inherits a Frobenius
-exact structure if it contains the ambient projective-injectives and is closed under kernels
-and cokernels of conflations with projective-injective middle term. These are sufficient
-closure conditions, recorded by `ExactStructure.IsFrobeniusSubcategory`; extension closure
-alone does not guarantee enough projectives or injectives.
+An extension-closed full subcategory of a Frobenius exact category inherits a Frobenius exact
+structure if it contains the ambient projective-injectives and is closed under kernels and cokernels
+of conflations with projective-injective middle term. These are sufficient closure conditions,
+recorded by
+{forward (full := TauCeti.ExactStructure.IsFrobeniusSubcategory)}`ExactStructure.IsFrobeniusSubcategory`;
+extension closure alone does not guarantee enough projectives or injectives.
 
 For the induced structure, relative projectivity and injectivity agree with their ambient
-counterparts. The stable inclusion is fully faithful: every ambient projectively trivial
-morphism between subcategory objects already factors through a projective of the subcategory.
-It is a triangle functor by `StableConflationExact.stableFunctorIsTriangulated`, applied to
-`IsFrobeniusSubcategory.stableConflationExact_ι` and `.isFrobenius`.
-The shift comparisons and triangulated structures are the existing Happel constructions;
-they are installed locally as in that theorem.
+counterparts. The stable inclusion is fully faithful: every ambient projectively trivial morphism
+between subcategory objects already factors through a projective of the subcategory. It is a
+triangle functor by
+{name (full := TauCeti.StableConflationExact.stableFunctorIsTriangulated)}`StableConflationExact.stableFunctorIsTriangulated`,
+applied to
+{forward (full := TauCeti.ExactStructure.IsFrobeniusSubcategory.stableConflationExact_ι)}`IsFrobeniusSubcategory.stableConflationExact_ι`
+and
+{forward (full := TauCeti.ExactStructure.IsFrobeniusSubcategory.isFrobenius)}`IsFrobeniusSubcategory.isFrobenius`.
+The shift comparisons and triangulated structures are the existing Happel constructions; they are
+installed locally as in that theorem.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
-  <https://arxiv.org/abs/0811.1480>, Sections 11–13.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
+  {url}`https://arxiv.org/abs/0811.1480`, Sections 11–13.
 -/
 
 public section
@@ -48,9 +56,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 inherit its Frobenius structure and embed fully faithfully on stable categories.
 
 The kernel and cokernel conditions apply to all conflations with projective-injective middle
-term. In particular, the ambient projective and injective presentations remain inside `P`.
+term. In particular, the ambient projective and injective presentations remain inside {lean}`P`.
 Containing all ambient projective-injectives also ensures that ambient stable factorizations
-between objects of `P` can be carried out within the subcategory. -/
+between objects of {lean}`P` can be carried out within the subcategory. -/
 structure IsFrobeniusSubcategory (E : ExactStructure C) (P : ObjectProperty C) : Prop where
   /-- Extensions of objects of the subcategory remain in it. -/
   extensionClosed : E.IsExtensionClosed P
@@ -159,8 +167,8 @@ theorem isFrobenius : (E.fullSubcategory P hP.extensionClosed).IsFrobenius where
     exact hE.projective_iff_injective X.obj
 
 /-- The full-subcategory inclusion preserves conflations and projective-injectives, so its
-stable functor is a triangle functor by `StableConflationExact.stableFunctorIsTriangulated`
-with the Frobenius structures `hP.isFrobenius hE` and `hE`. -/
+stable functor is a triangle functor by {name}`StableConflationExact.stableFunctorIsTriangulated`
+with the Frobenius structures {lean}`hP.isFrobenius hE` and {lean}`hE`. -/
 theorem stableConflationExact_ι :
     StableConflationExact (E.fullSubcategory P hP.extensionClosed) E P.ι where
   isConflationExact := E.isConflationExact_ι hP.extensionClosed

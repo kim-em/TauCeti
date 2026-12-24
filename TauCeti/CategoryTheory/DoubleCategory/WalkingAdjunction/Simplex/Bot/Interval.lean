@@ -9,27 +9,32 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Simplex.Bo
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.MinusSimplex.Ordinal
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Interval.Bot
 
+set_option doc.verso true
+
 /-!
 # Realization of interval gluing into bottom-preserving walking-adjunction cells
 
-Realizing horizontal composition of a positive-to-negative cell and a negative endomorphism
-cell into `hom(+,-)` of the Schanuel–Street walking adjunction intertwines both
-`EndpointGluing.intervalBot` and the dualized opposite left ordinal sum
-`TopPreserving.ordinalSum.op` with horizontal composition in reversed factor order.
+Realizing horizontal composition of a positive-to-negative cell and a negative endomorphism cell
+into $`\hom(+,-)` of the Schanuel–Street walking adjunction intertwines both
+{name (full := TauCeti.SimplexCategory.EndpointGluing.intervalBot)}`EndpointGluing.intervalBot` and
+the dualized opposite left ordinal sum
+{forward}`TauCeti.SimplexCategory.TopPreserving.ordinalSum.op` with horizontal composition in
+reversed factor order.
 
 The comparisons hold on the full two-variable composition functors, objects, arbitrary pairs of
 morphisms, and both one-variable whiskering specializations, covering empty negative endopaths
-as well as the one-vertex ordinals `[0]`.
+as well as the one-vertex ordinals $`[0]`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-Reuse Robin Carlier's ordinal sum in Mathlib, Fernando Chu's `IsoCat` cancellation API in Mathlib,
-and Tau Ceti's endpoint gluing, cut duality, and finite-order top/bottom duality.
+Reuse Robin Carlier's ordinal sum in Mathlib, Fernando Chu's
+{name (full := CategoryTheory.IsoCat)}`IsoCat` cancellation API in Mathlib, and Tau Ceti's endpoint
+gluing, cut duality, and finite-order top/bottom duality.
 -/
 
 public noncomputable section
@@ -43,7 +48,8 @@ open scoped CategoryTheory.Prod
 /-! ### Negative-on-right composition via interval gluing -/
 
 /-- Realization carries bottom-interval gluing to the full horizontal composition functor
-`hom(+,-) × hom(-,-) → hom(+,-)`, reversing its factors and converting intervals via `uncut`. -/
+$`\hom(+,-) \times \hom(-,-) \to \hom(+,-)`, reversing its factors and converting intervals via
+{name}`uncut`. -/
 theorem intervalBot_comp_botSimplex :
     EndpointGluing.intervalBot ⋙ botSimplex =
       ((uncut ⋙ minusSimplex).prod botSimplex) ⋙
@@ -122,8 +128,8 @@ theorem intervalBot_const_right_comp_botSimplex (X : BotPreserving) :
 
 /-! ### Negative-on-right composition via opposite top-preserving ordinal action -/
 
-/-- Realization carries the dualized opposite top-preserving ordinal action to the full
-horizontal composition functor `hom(+,-) × hom(-,-) → hom(+,-)`, reversing its factors. -/
+/-- Realization carries the dualized opposite top-preserving ordinal action to the full horizontal
+composition functor $`\hom(+,-) \times \hom(-,-) \to \hom(+,-)`, reversing its factors. -/
 theorem topPreservingOrdinalSum_op_comp_topPreservingOpToBotPreserving_comp_botSimplex :
     (((𝟭 AugmentedSimplexCategoryᵒᵖ).prod botPreservingToTopPreservingOp) ⋙
       (prodOpEquiv AugmentedSimplexCategory TopPreserving).inverse ⋙

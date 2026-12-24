@@ -7,14 +7,18 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loose arrows of the tight opposite
 
-Reversing the tight direction of a pseudo double category reverses the category of loose
-arrows. The strict category isomorphism `TauCeti.LooseArrow.tightOpIso` identifies
-`LooseArrow Dᵒᵖ` with `(LooseArrow D)ᵒᵖ`. Its functors commute with source, target, and loose
-units, and with the source–target functor through Mathlib's `prodOpEquiv`.
+Reversing the tight direction of a pseudo double category reverses the category of loose arrows. The
+strict category isomorphism {forward}`TauCeti.LooseArrow.tightOpIso` identifies
+$`\operatorname{LooseArrow}(D^{\mathrm{op}})` with $`\operatorname{LooseArrow}(D)^{\mathrm{op}}`.
+Its functors commute with source, target, and loose units, and with the source–target functor
+through Mathlib's {name}`CategoryTheory.prodOpEquiv`.
 
 These comparisons connect the tight-opposite construction with ordinary categorical duality:
 cartesian lifting problems for the tight opposite can be read as cocartesian lifting problems
@@ -22,8 +26,8 @@ for the original source–target functor.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §§2 and 4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §§2 and 4.
 -/
 
 public section
@@ -118,7 +122,8 @@ theorem tightOpOfOp_comp_src :
 theorem tightOpOfOp_comp_tgt :
     tightOpOfOp D ⋙ PseudoDoubleCategory.tgt Dᵒᵖ = (PseudoDoubleCategory.tgt D).op := rfl
 
-/-- Source–target compatibility identifies the two opposite base categories by `prodOpEquiv`. -/
+/-- Source–target compatibility identifies the two opposite base categories by {name}`prodOpEquiv`.
+-/
 @[simp]
 theorem tightOpToOp_comp_srcTgt :
     tightOpToOp D ⋙ (PseudoDoubleCategory.srcTgt D).op ⋙ (prodOpEquiv D D).functor =

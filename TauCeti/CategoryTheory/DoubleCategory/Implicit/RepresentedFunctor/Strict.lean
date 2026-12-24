@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Bicategory
 
+set_option doc.verso true
+
 /-!
 # Strictness under represented double isomorphisms
 
@@ -23,8 +25,8 @@ of propositions rather than instances, to avoid loops in typeclass search.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Definition 3.12 and
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Definition 3.12 and
   Corollary 3.14.
 -/
 

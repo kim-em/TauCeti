@@ -13,13 +13,18 @@ set_option doc.verso true
 /-!
 # Preservation of companions and conjoints by normal oplax double functors
 
-A normal oplax double functor `F : OplaxDoubleFunctor D E` (`[F.IsNormal]`) carries a companion
-`C : Companion f` of a tight arrow $`f : a \longrightarrow b` to a companion `F.mapCompanion C` of
-`F.map f`, whose unit and counit are obtained by composing `F.mapCell C.unit` and
-`F.mapCell C.counit` with `(F.mapUnitIso a).inv` and `F.mapUnit b`. Dually, $`F` carries a conjoint
-`C : Conjoint f` to a conjoint `F.mapConjoint C` of `F.map f`. Moreover, `F.mapComp` on a pair of
-companions (or conjoints) coincides with the canonical `uniqueUpToIso` comparison and is therefore
-invertible.
+A normal oplax double functor $`F` : {name}`TauCeti.OplaxDoubleFunctor` $`D` $`E` (an instance of
+{name}`TauCeti.OplaxDoubleFunctor.IsNormal` for $`F`) carries a companion $`C` :
+{name}`TauCeti.Companion` $`f` of a tight arrow $`f : a \longrightarrow b` to a companion
+$`\operatorname{mapCompanion}_F(C)` of $`F(f)`, whose unit and counit are obtained by composing the
+image under $`F` of {name}`TauCeti.Companion.unit` of $`C` and the image under $`F` of
+{name}`TauCeti.Companion.counit` of $`C` with the inverse of
+{name}`TauCeti.OplaxDoubleFunctor.mapUnitIso` of $`F` at $`a` and
+{name}`TauCeti.OplaxDoubleFunctor.mapUnit` of $`F` at $`b`. Dually, $`F` carries a conjoint $`C` :
+{name}`TauCeti.Conjoint` $`f` to a conjoint $`\operatorname{mapConjoint}_F(C)` of $`F(f)`. Moreover,
+{name}`TauCeti.OplaxDoubleFunctor.mapComp` of $`F` on a pair of companions (or conjoints) coincides
+with the canonical {name}`TauCeti.Companion.uniqueUpToIso` (or
+{name}`TauCeti.Conjoint.uniqueUpToIso`) comparison and is therefore invertible.
 
 ## References
 

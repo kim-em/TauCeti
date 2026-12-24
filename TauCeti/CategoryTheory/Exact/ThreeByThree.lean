@@ -7,65 +7,80 @@ module
 
 public import TauCeti.Algebra.Homology.ShortComplex.Basic
 public import TauCeti.CategoryTheory.Exact.Bicartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `3 × 3` lemma for exact categories
+# The $`3 \times 3` lemma for exact categories
 
-A commutative `3 × 3` diagram in an additive category is recorded as a short complex of short
-complexes `D : ShortComplex (ShortComplex C)`. Its three objects `D.X₁`, `D.X₂`, `D.X₃` are the
-top, middle and bottom rows, and its two morphisms `D.f`, `D.g` are maps of rows; the three
-columns are `D.map ShortComplex.π₁`, `D.map ShortComplex.π₂` and `D.map ShortComplex.π₃`.
-Every row and every column therefore has zero composite.
+A commutative $`3 \times 3` diagram in an additive category is recorded as a short complex of short
+complexes $`D : \operatorname{ShortComplex}(\operatorname{ShortComplex}(C))`. Its three objects
+{name}`CategoryTheory.ShortComplex.X₁` of $`D`, {name}`CategoryTheory.ShortComplex.X₂` of $`D`,
+{name}`CategoryTheory.ShortComplex.X₃` of $`D` are the top, middle and bottom rows, and its two
+morphisms {name}`CategoryTheory.ShortComplex.f` of $`D`, {name}`CategoryTheory.ShortComplex.g` of
+$`D` are maps of rows; the three columns are {name}`CategoryTheory.ShortComplex.map` of $`D` along
+{name}`CategoryTheory.ShortComplex.π₁`, {name}`CategoryTheory.ShortComplex.map` of $`D` along
+{name}`CategoryTheory.ShortComplex.π₂` and {name}`CategoryTheory.ShortComplex.map` of $`D` along
+{name}`CategoryTheory.ShortComplex.π₃`. Every row and every column therefore has zero composite.
 
-This file proves the `3 × 3` lemma for the conflations of an exact structure `E`, intrinsically,
-using only Quillen's axioms and no ambient abelian category. Suppose that all three columns are
-conflations.
+This file proves the $`3 \times 3` lemma for the conflations of an exact structure $`E`,
+intrinsically, using only Quillen's axioms and no ambient abelian category. Suppose that all three
+columns are conflations.
 
 * If the middle row is a conflation, then the top row is a conflation exactly when the bottom
   row is.
 * If the top and bottom rows are conflations, then so is the middle row.
 
-The second statement needs the middle row to have zero composite; in the formalization this is
-part of the data of the short complex `D.X₂`. Applied to the transposed diagram, it shows that if
-all three rows and the two outer columns are conflations, then so is the middle column.
+The second statement needs the middle row to have zero composite; in the formalization this is part
+of the data of the short complex {name}`CategoryTheory.ShortComplex.X₂` of $`D`. Applied to the
+transposed diagram, it shows that if all three rows and the two outer columns are conflations, then
+so is the middle column.
 
 ## Implementation notes
 
-Both statements are reduced to the cokernel `Q` of the composite inflation from the top left
-corner to the centre of the diagram, using the Noether conflations through `Q` with `Q` prescribed
-in advance (`TauCeti.ExactStructure.exists_conflation_of_conflation_comp`). The bottom row is
-then obtained by exchanging two quotients of `Q`, and the middle row as a base change of the bottom
+Both statements are reduced to the cokernel $`Q` of the composite inflation from the top left
+corner to the centre of the diagram, using the Noether conflations through $`Q` with $`Q` prescribed
+in advance ({name}`TauCeti.ExactStructure.exists_conflation_of_conflation_comp`). The bottom row is
+then obtained by exchanging two quotients of $`Q`, and the middle row as a base change of the bottom
 row along a bicartesian square, followed by the converse of the Noether conflation. The statement
 for the top row follows from the one for the bottom row in the opposite exact category.
 
-The proofs read the columns of a `3 × 3` diagram through two families of `rfl` lemmas. The
-column `D.map ShortComplex.πᵢ` is the short complex `ShortComplex.mk D.f.τᵢ D.g.τᵢ _`
-(`CategoryTheory.ShortComplex.map_π₁_eq` and its siblings). In the opposite diagram
-`ShortComplex.mk (ShortComplex.opMap D.g) (ShortComplex.opMap D.f)`, the rows are `D.X₃.op`,
-`D.X₂.op`, `D.X₁.op`, and its `i`-th column is `(D.map ShortComplex.π₄₋ᵢ).op`
-(`CategoryTheory.ShortComplex.opMap_map_π₁` and its siblings).
+The proofs read the columns of a $`3 \times 3` diagram through two families of {name}`rfl` lemmas.
+The column obtained by {name}`CategoryTheory.ShortComplex.map` of $`D` along $`\pi_i` is the short
+complex built by {name}`CategoryTheory.ShortComplex.mk` from the $`i`-th components
+$`\tau_i(f)` and $`\tau_i(g)` of the maps of $`D` ({name}`CategoryTheory.ShortComplex.map_π₁_eq` and
+its siblings). In the opposite diagram {name}`CategoryTheory.ShortComplex.mk` applied to
+{name}`CategoryTheory.ShortComplex.opMap` of {name}`CategoryTheory.ShortComplex.g` and of
+{name}`CategoryTheory.ShortComplex.f` of $`D`, the rows are {name}`CategoryTheory.ShortComplex.op`
+of {name}`CategoryTheory.ShortComplex.X₃` of $`D`, {name}`CategoryTheory.ShortComplex.op` of
+{name}`CategoryTheory.ShortComplex.X₂` of $`D`, {name}`CategoryTheory.ShortComplex.op` of
+{name}`CategoryTheory.ShortComplex.X₁` of $`D`, and its $`i`-th column is the opposite
+({name}`CategoryTheory.ShortComplex.op`) of {name}`CategoryTheory.ShortComplex.map` of $`D` along
+$`\pi_{4-i}` ({name}`CategoryTheory.ShortComplex.opMap_map_π₁` and its siblings).
 
 ## Main results
 
-* `TauCeti.ExactStructure.conflation_of_conflation_comp`: a map whose composite with an
+* {forward}`TauCeti.ExactStructure.conflation_of_conflation_comp`: a map whose composite with an
   inflation is an inflation, with induced map on cokernels an inflation, is itself an inflation
   with the expected cokernel.
-* `TauCeti.ExactStructure.exists_conflation_comp_of_conflation`: exchanging the quotients of an
-  object by two admissible subobjects, `(Q/A')/A ≅ (Q/A)/A'`.
-* `TauCeti.ExactStructure.conflation_X₃_of_conflation_X₁` and
-  `TauCeti.ExactStructure.conflation_X₁_of_conflation_X₃`: either outer row of a `3 × 3` diagram
-  with conflation columns and middle row forces the other one.
-* `TauCeti.ExactStructure.conflation_X₁_iff_conflation_X₃`: the two previous statements together.
-* `TauCeti.ExactStructure.conflation_X₂_of_conflation_X₁_of_conflation_X₃`: conflation columns
-  and outer rows force the middle row to be a conflation.
-* `TauCeti.ExactStructure.conflation_map_π₂_of_conflation_map_π₁_of_conflation_map_π₃`:
+* {forward}`TauCeti.ExactStructure.exists_conflation_comp_of_conflation`: exchanging the quotients
+  of an object by two admissible subobjects, $`(Q/A')/A \cong (Q/A)/A'`.
+* {forward}`TauCeti.ExactStructure.conflation_X₃_of_conflation_X₁` and
+  {forward}`TauCeti.ExactStructure.conflation_X₁_of_conflation_X₃`: either outer row of a
+  $`3 \times 3` diagram with conflation columns and middle row forces the other one.
+* {forward}`TauCeti.ExactStructure.conflation_X₁_iff_conflation_X₃`: the two previous statements
+  together.
+* {forward}`TauCeti.ExactStructure.conflation_X₂_of_conflation_X₁_of_conflation_X₃`: conflation
+  columns and outer rows force the middle row to be a conflation.
+* {forward}`TauCeti.ExactStructure.conflation_map_π₂_of_conflation_map_π₁_of_conflation_map_π₃`:
   conflation rows and outer columns force the middle column to be a conflation.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>. Corollary 3.6 is the `3 × 3` lemma. As there, the proofs
-  rest on the Noether isomorphism (Lemma 3.5) and on bicartesian squares (Proposition 2.12).
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`. Corollary 3.6 is the $`3 \times 3` lemma. As there, the
+  proofs rest on the Noether isomorphism (Lemma 3.5) and on bicartesian squares (Proposition 2.12).
 -/
 
 public section
@@ -82,10 +97,11 @@ namespace ExactStructure
 
 variable [HasZeroObject C] [HasBinaryBiproducts C] (E : ExactStructure C)
 
-/-- **The converse of the Noether conflation.** Let `X ⟶ Y ⟶ Z` be a conflation with maps `i`,
-`p`, let `j : Y ⟶ W` be such that `i ≫ j` is an inflation with cokernel `c : W ⟶ Q`, and let
-`α : Z ⟶ Q` be the induced map on cokernels. If `α` is an inflation with cokernel `β : Q ⟶ V`,
-then `j` is an inflation with cokernel `c ≫ β`. -/
+/-- *The converse of the Noether conflation.* Let $`X \longrightarrow Y \longrightarrow Z` be a
+conflation with maps {lean}`i`, {lean}`p`, let $`j : Y \longrightarrow W` be such that $`i \gg j` is
+an inflation with cokernel $`c : W \longrightarrow Q`, and let $`\alpha : Z \longrightarrow Q` be
+the induced map on cokernels. If {lean}`α` is an inflation with cokernel
+$`\beta : Q \longrightarrow V`, then {lean}`j` is an inflation with cokernel $`c \gg \beta`. -/
 theorem conflation_of_conflation_comp {X Y Z W Q V : C} {i : X ⟶ Y} {p : Y ⟶ Z}
     {hip : i ≫ p = 0} (h₁ : E.Conflation (ShortComplex.mk i p hip)) {j : Y ⟶ W} {c : W ⟶ Q}
     {hc : (i ≫ j) ≫ c = 0} (h₂ : E.Conflation (ShortComplex.mk (i ≫ j) c hc)) {α : Z ⟶ Q}
@@ -114,10 +130,12 @@ theorem conflation_of_conflation_comp {X Y Z W Q V : C} {i : X ⟶ Y} {p : Y ⟶
   exact E.conflation_of_iso (S := ShortComplex.mk k (c ≫ β) hk)
     (ShortComplex.isoMk (asIso m).symm (Iso.refl _) (Iso.refl _) (by simp [← hm]) (by simp)) hK
 
-/-- **Exchanging two quotients.** Let `A ⟶ Q ⟶ U` and `A' ⟶ Q ⟶ B` be conflations, with maps
-`a`, `b` and `a'`, `b'`, and suppose that the composite `a' ≫ b : A' ⟶ U` is an inflation with
-cokernel `p : U ⟶ V`. Then `a ≫ b' : A ⟶ B` is an inflation, and its cokernel is `V`, through a map
-`q : B ⟶ V` with `b' ≫ q = b ≫ p`. In the classical notation, `(Q/A')/A ≅ (Q/A)/A'`. -/
+/-- *Exchanging two quotients.* Let $`A \longrightarrow Q \longrightarrow U` and
+$`A' \longrightarrow Q \longrightarrow B` be conflations, with maps {lean}`a`, {lean}`b` and
+{lean}`a'`, {lean}`b'`, and suppose that the composite $`a' \gg b : A' \longrightarrow U` is an
+inflation with cokernel $`p : U \longrightarrow V`. Then $`a \gg b' : A \longrightarrow B` is an
+inflation, and its cokernel is {lean}`V`, through a map $`q : B \longrightarrow V` with
+$`b' \gg q = b \gg p`. In the classical notation, $`(Q/A')/A \cong (Q/A)/A'`. -/
 theorem exists_conflation_comp_of_conflation {A A' B U V Q : C} {a : A ⟶ Q} {b : Q ⟶ U}
     {hab : a ≫ b = 0} (h₁ : E.Conflation (ShortComplex.mk a b hab)) {a' : A' ⟶ Q} {b' : Q ⟶ B}
     {hab' : a' ≫ b' = 0} (h₂ : E.Conflation (ShortComplex.mk a' b' hab')) {p : U ⟶ V}
@@ -159,11 +177,12 @@ theorem exists_conflation_comp_of_conflation {A A' B U V Q : C} {a : A ⟶ Q} {b
 
 variable {E}
 
-/-- The common setup of the `3 × 3` lemma. In a `3 × 3` diagram whose middle column and top row
-are conflations, let `c : B ⟶ Q` be a cokernel of the composite inflation from the top left corner
-to the centre, through either of its two factorisations. Then the Noether conflation
-`C' ⟶ Q ⟶ B''` exists, and the map `β₁ : Q ⟶ C` induced by the middle row is compatible with the
-right column and the bottom row. -/
+/-- The common setup of the $`3 \times 3` lemma. In a $`3 \times 3` diagram whose middle column and
+top row are conflations, let $`c : B \longrightarrow Q` be a cokernel of the composite inflation
+from the top left corner to the centre, through either of its two factorisations. Then the Noether
+conflation $`C' \longrightarrow Q \longrightarrow B''` exists, and the map
+$`\beta_1 : Q \longrightarrow C` induced by the middle row is compatible with the right column and
+the bottom row. -/
 private theorem exists_threeByThree_cokernel {D : ShortComplex (ShortComplex C)}
     (h₂ : E.Conflation (D.map ShortComplex.π₂)) (hX₁ : E.Conflation D.X₁) :
     ∃ (Q : C) (c : D.X₂.X₂ ⟶ Q) (hc : (D.f.τ₁ ≫ D.X₂.f) ≫ c = 0)
@@ -192,8 +211,8 @@ private theorem exists_threeByThree_cokernel {D : ShortComplex (ShortComplex C)}
   · rw [← cancel_epi c]
     simp [reassoc_of% hβ₂, reassoc_of% hβ₁, D.g.comm₂₃]
 
-/-- **The `3 × 3` lemma, top to bottom.** In a `3 × 3` diagram whose three columns and middle
-row are conflations, if the top row is a conflation then so is the bottom row. -/
+/-- *The $`3 \times 3` lemma, top to bottom.* In a $`3 \times 3` diagram whose three columns and
+middle row are conflations, if the top row is a conflation then so is the bottom row. -/
 theorem conflation_X₃_of_conflation_X₁ {D : ShortComplex (ShortComplex C)}
     (h₁ : E.Conflation (D.map ShortComplex.π₁)) (h₂ : E.Conflation (D.map ShortComplex.π₂))
     (h₃ : E.Conflation (D.map ShortComplex.π₃)) (hX₁ : E.Conflation D.X₁)
@@ -220,8 +239,8 @@ theorem conflation_X₃_of_conflation_X₁ {D : ShortComplex (ShortComplex C)}
   obtain ⟨q, hq₀, hT, hq⟩ := E.exists_conflation_comp_of_conflation hI hII h₃'
   exact E.conflation_mk_of_eq hT e₂ (by rw [← cancel_epi β₂, hq, e₃])
 
-/-- **The `3 × 3` lemma, bottom to top.** In a `3 × 3` diagram whose three columns and middle
-row are conflations, if the bottom row is a conflation then so is the top row. -/
+/-- *The $`3 \times 3` lemma, bottom to top.* In a $`3 \times 3` diagram whose three columns and
+middle row are conflations, if the bottom row is a conflation then so is the top row. -/
 theorem conflation_X₁_of_conflation_X₃ {D : ShortComplex (ShortComplex C)}
     (h₁ : E.Conflation (D.map ShortComplex.π₁)) (h₂ : E.Conflation (D.map ShortComplex.π₂))
     (h₃ : E.Conflation (D.map ShortComplex.π₃)) (hX₃ : E.Conflation D.X₃)
@@ -242,8 +261,8 @@ theorem conflation_X₁_of_conflation_X₃ {D : ShortComplex (ShortComplex C)}
   exact (E.op_conflation_op_iff D.X₁).1 <| conflation_X₃_of_conflation_X₁ h₁' h₂' h₃'
     ((E.op_conflation_op_iff _).2 hX₃) ((E.op_conflation_op_iff _).2 hX₂)
 
-/-- **The `3 × 3` lemma for the outer rows.** In a `3 × 3` diagram whose three columns and middle
-row are conflations, the top row is a conflation exactly when the bottom row is. -/
+/-- *The $`3 \times 3` lemma for the outer rows.* In a $`3 \times 3` diagram whose three columns and
+middle row are conflations, the top row is a conflation exactly when the bottom row is. -/
 theorem conflation_X₁_iff_conflation_X₃ {D : ShortComplex (ShortComplex C)}
     (h₁ : E.Conflation (D.map ShortComplex.π₁)) (h₂ : E.Conflation (D.map ShortComplex.π₂))
     (h₃ : E.Conflation (D.map ShortComplex.π₃)) (hX₂ : E.Conflation D.X₂) :
@@ -251,9 +270,9 @@ theorem conflation_X₁_iff_conflation_X₃ {D : ShortComplex (ShortComplex C)}
   ⟨fun hX₁ => conflation_X₃_of_conflation_X₁ h₁ h₂ h₃ hX₁ hX₂,
     fun hX₃ => conflation_X₁_of_conflation_X₃ h₁ h₂ h₃ hX₃ hX₂⟩
 
-/-- **The `3 × 3` lemma for the middle row.** In a `3 × 3` diagram whose three columns and outer
-rows are conflations, the middle row is a conflation. The middle row has zero composite because
-it is a short complex; this hypothesis does not follow from commutativity of the diagram. -/
+/-- *The $`3 \times 3` lemma for the middle row.* In a $`3 \times 3` diagram whose three columns and
+outer rows are conflations, the middle row is a conflation. The middle row has zero composite
+because it is a short complex; this hypothesis does not follow from commutativity of the diagram. -/
 theorem conflation_X₂_of_conflation_X₁_of_conflation_X₃ {D : ShortComplex (ShortComplex C)}
     (h₁ : E.Conflation (D.map ShortComplex.π₁)) (h₂ : E.Conflation (D.map ShortComplex.π₂))
     (h₃ : E.Conflation (D.map ShortComplex.π₃)) (hX₁ : E.Conflation D.X₁)
@@ -289,9 +308,9 @@ theorem conflation_X₂_of_conflation_X₁_of_conflation_X₃ {D : ShortComplex 
   subst hα₁'
   exact E.conflation_mk_of_eq (E.conflation_of_conflation_comp h₁ hQ hB hα₁.symm) rfl hβ₁
 
-/-- **The `3 × 3` lemma for the middle column.** In a `3 × 3` diagram whose three rows and outer
-columns are conflations, the middle column is a conflation. This is the middle-row statement for
-the transposed diagram. -/
+/-- *The $`3 \times 3` lemma for the middle column.* In a $`3 \times 3` diagram whose three rows and
+outer columns are conflations, the middle column is a conflation. This is the middle-row statement
+for the transposed diagram. -/
 theorem conflation_map_π₂_of_conflation_map_π₁_of_conflation_map_π₃
     {D : ShortComplex (ShortComplex C)} (hX₁ : E.Conflation D.X₁) (hX₂ : E.Conflation D.X₂)
     (hX₃ : E.Conflation D.X₃) (h₁ : E.Conflation (D.map ShortComplex.π₁))

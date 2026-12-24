@@ -9,36 +9,41 @@ public import TauCeti.Algebra.Homology.ShortComplex.Splice
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Exact.Resolution.Unbounded.Basic
 public import TauCeti.CategoryTheory.Exact.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete resolutions
 
 A complete resolution in an exact category is a bi-infinite sequence of conflations
-`Zⁿ ↪ Xⁿ ↠ Zⁿ⁺¹`, indexed by `n : ℤ`, whose middle terms are projective-injective. Splicing the
-conflations gives a cochain complex with differential `Xⁿ ↠ Zⁿ⁺¹ ↪ Xⁿ⁺¹`; it is acyclic in the
-sense of the exact structure, and its object of cycles in degree zero is `Z⁰`.
+$`Z^n \hookrightarrow X^n \twoheadrightarrow Z^{n+1}`, indexed by $`n : \mathbb{Z}`, whose middle
+terms are projective-injective. Splicing the conflations gives a cochain complex with differential
+$`X^n \twoheadrightarrow Z^{n+1} \hookrightarrow X^{n+1}`; it is acyclic in the sense of the exact
+structure, and its object of cycles in degree zero is $`Z^0`.
 
 In a Frobenius exact category every object has a complete resolution. Its conflations are
 injective presentations in nonnegative degrees and projective presentations in negative degrees.
 The interface retains the conflations, so an exact functor can transport the sequence before its
 maps are spliced. Uniqueness up to homotopy is the comparison theorem in
-`TauCeti.CategoryTheory.Exact.Resolution.Complete.Comparison`.
+{module -checked}`TauCeti.CategoryTheory.Exact.Resolution.Complete.Comparison`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.CompleteResolution`: a complete resolution, as the data of its
+* {forward}`TauCeti.ExactStructure.CompleteResolution`: a complete resolution, as the data of its
   conflations.
-* `TauCeti.ExactStructure.CompleteResolution.complex`: the spliced cochain complex, acyclic by
-  `TauCeti.ExactStructure.CompleteResolution.acyclicData`.
-* `TauCeti.ExactStructure.CompleteResolution.cyclesMap`: the morphism of the objects of cycles in
-  degree zero induced by a map of the spliced complexes.
-* `TauCeti.ExactStructure.IsFrobenius.completeResolution`: a complete resolution of an object of
-  a Frobenius exact category, with `TauCeti.ExactStructure.IsFrobenius.completeResolutionIso`.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.complex`: the spliced cochain complex, acyclic
+  by {forward}`TauCeti.ExactStructure.CompleteResolution.acyclicData`.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.cyclesMap`: the morphism of the objects of
+  cycles in degree zero induced by a map of the spliced complexes.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.completeResolution`: a complete resolution of an
+  object of a Frobenius exact category, with
+  {forward}`TauCeti.ExactStructure.IsFrobenius.completeResolutionIso`.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* Theo Bühler, *Exact categories*, Sections 11–13.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* Theo Bühler, _Exact categories_, Sections 11–13.
 -/
 
 public section
@@ -54,21 +59,22 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
 variable (E : ExactStructure C)
 
-/-- A **complete resolution** in an exact category: a bi-infinite sequence of conflations
-`Zⁿ ↪ Xⁿ ↠ Zⁿ⁺¹` whose middle terms are both relatively projective and relatively injective.
-The spliced complex is `TauCeti.ExactStructure.CompleteResolution.complex`; it is a complete
-resolution of the object of cycles `Z 0`. -/
+/-- A *complete resolution* in an exact category: a bi-infinite sequence of conflations
+$`Z^n \hookrightarrow X^n \twoheadrightarrow Z^{n+1}` whose middle terms are both relatively
+projective and relatively injective. The spliced complex is
+{forward}`TauCeti.ExactStructure.CompleteResolution.complex`; it is a complete resolution of the
+object of cycles {forward}`TauCeti.ExactStructure.CompleteResolution.Z` in degree $`0`. -/
 structure CompleteResolution where
-  /-- The object of cycles `Zⁿ` in degree `n`. -/
+  /-- The object of cycles $`Z^n` in degree $`n`. -/
   Z : ℤ → C
-  /-- The term `Xⁿ` of the complex in degree `n`. -/
+  /-- The term $`X^n` of the complex in degree $`n`. -/
   X : ℤ → C
-  /-- The inflation `Zⁿ ↪ Xⁿ`. -/
+  /-- The inflation $`Z^n \hookrightarrow X^n`. -/
   ι (n : ℤ) : Z n ⟶ X n
-  /-- The deflation `Xⁿ ↠ Zⁿ⁺¹`. -/
+  /-- The deflation $`X^n \twoheadrightarrow Z^{n+1}`. -/
   π (n : ℤ) : X n ⟶ Z (n + 1)
   ι_π (n : ℤ) : ι n ≫ π n = 0
-  /-- The sequences `Zⁿ ↪ Xⁿ ↠ Zⁿ⁺¹` are conflations. -/
+  /-- The sequences $`Z^n \hookrightarrow X^n \twoheadrightarrow Z^{n+1}` are conflations. -/
   conflation (n : ℤ) : E.Conflation (ShortComplex.mk (ι n) (π n) (ι_π n))
   /-- The terms are projective-injective. -/
   projectiveInjective (n : ℤ) : E.projectiveInjective (X n)
@@ -93,12 +99,14 @@ instance (n : ℤ) : Mono (r.ι n) := (E.isKernelCokernelPair _ (r.conflation n)
 
 instance (n : ℤ) : Epi (r.π n) := (E.isKernelCokernelPair _ (r.conflation n)).epi_g
 
-/-- The differential `Xⁿ ↠ Zⁿ⁺¹ ↪ Xⁿ⁺¹` of the spliced complex. -/
+/-- The differential $`X^n \twoheadrightarrow Z^{n+1} \hookrightarrow X^{n+1}` of the spliced
+complex. -/
 noncomputable def d (n : ℤ) : r.X n ⟶ r.X (n + 1) := r.π n ≫ r.ι (n + 1)
 
 theorem d_def (n : ℤ) : r.d n = r.π n ≫ r.ι (n + 1) := (rfl)
 
-/-- The differential out of degree `-1`, whose target index `Int.negSucc 0 + 1` reduces to `0`. -/
+/-- The differential out of degree $`-1`, whose target index {lean}`Int.negSucc 0 + 1` reduces to
+$`0`. -/
 theorem d_negSucc_zero : r.d (Int.negSucc 0) = r.π (Int.negSucc 0) ≫ r.ι 0 := (rfl)
 
 @[reassoc (attr := simp)]
@@ -110,26 +118,28 @@ theorem d_π (n : ℤ) : r.d n ≫ r.π (n + 1) = 0 := by simp [d_def]
 @[reassoc (attr := simp)]
 theorem d_d (n : ℤ) : r.d n ≫ r.d (n + 1) = 0 := by simp [d_def]
 
-/-- The `n`-th conflation `Zⁿ ↪ Xⁿ ↠ Zⁿ⁺¹` of a complete resolution, as a short complex. -/
+/-- The {lean}`n`-th conflation $`Z^n \hookrightarrow X^n \twoheadrightarrow Z^{n+1}` of a complete
+resolution, as a short complex. -/
 abbrev shortComplex (n : ℤ) : ShortComplex C := ShortComplex.mk (r.ι n) (r.π n) (r.ι_π n)
 
 /-- The cochain complex spliced from the conflations of a complete resolution, through
-`CochainComplex.splice`: consecutive conflations share their end terms `Zⁿ⁺¹`, so the connecting
-isomorphisms are identities. -/
+{name}`CochainComplex.splice`: consecutive conflations share their end terms $`Z^{n+1}`, so the
+connecting isomorphisms are identities. -/
 noncomputable abbrev complex : CochainComplex C ℤ :=
   CochainComplex.splice r.shortComplex fun _ ↦ Iso.refl _
 
-/-- The differential of the complex in consecutive degrees, in the form `rw` can use. It is not a
-simp lemma: `simp` already reduces its left-hand side through `CochainComplex.of_d`. -/
+/-- The differential of the complex in consecutive degrees, in the form {tactic}`rw` can use. It is
+not a simp lemma: {tactic}`simp` already reduces its left-hand side through
+{name}`CochainComplex.of_d`. -/
 theorem complex_d (n : ℤ) : r.complex.d n (n + 1) = r.d n := by
   rw [CochainComplex.splice_d, Iso.refl_hom, Category.id_comp, d_def]
 
-/-- The differential of the complex out of degree `-1`, whose target index is not syntactically
-of the form `n + 1`. -/
+/-- The differential of the complex out of degree $`-1`, whose target index is not syntactically
+of the form $`n + 1`. -/
 theorem complex_d_negSucc_zero : r.complex.d (Int.negSucc 0) 0 = r.d (Int.negSucc 0) :=
   r.complex_d _
 
-/-- The spliced complex of a complete resolution is acyclic, with objects of cycles `Zⁿ`. -/
+/-- The spliced complex of a complete resolution is acyclic, with objects of cycles $`Z^n`. -/
 @[expose, simps]
 def acyclicData : E.AcyclicData r.complex where
   Z := r.Z
@@ -146,7 +156,7 @@ theorem f_comp_d {r' : E.CompleteResolution} (φ : r.complex ⟶ r'.complex) (n 
   rw [← complex_d, ← complex_d]
   exact φ.comm n (n + 1)
 
-/-- The `n`-th conflation as an injective presentation of the cycles `Zⁿ`. -/
+/-- The {lean}`n`-th conflation as an injective presentation of the cycles $`Z^n`. -/
 abbrev injectivePresentation (n : ℤ) : E.InjectivePresentation (r.Z n) where
   I := r.X n
   K := r.Z (n + 1)
@@ -156,7 +166,7 @@ abbrev injectivePresentation (n : ℤ) : E.InjectivePresentation (r.Z n) where
   conflation := r.conflation n
   isInjective := r.isInjective_X n
 
-/-- The `n`-th conflation as a projective presentation of the cycles `Zⁿ⁺¹`. -/
+/-- The {lean}`n`-th conflation as a projective presentation of the cycles $`Z^{n+1}`. -/
 abbrev projectivePresentation (n : ℤ) : E.ProjectivePresentation (r.Z (n + 1)) where
   K := r.Z n
   P := r.X n
@@ -166,7 +176,8 @@ abbrev projectivePresentation (n : ℤ) : E.ProjectivePresentation (r.Z (n + 1))
   conflation := r.conflation n
   isProjective := r.isProjective_X n
 
-/-- The morphism into the cycles `Zⁿ` induced by a morphism into `Xⁿ` killed by `Xⁿ ↠ Zⁿ⁺¹`. -/
+/-- The morphism into the cycles $`Z^n` induced by a morphism into $`X^n` killed by
+$`X^n \twoheadrightarrow Z^{n+1}`. -/
 noncomputable def liftZ {A : C} (n : ℤ) (k : A ⟶ r.X n) (hk : k ≫ r.π n = 0) : A ⟶ r.Z n :=
   (E.isKernelCokernelPair _ (r.conflation n)).lift k hk
 
@@ -175,7 +186,8 @@ theorem liftZ_ι {A : C} (n : ℤ) (k : A ⟶ r.X n) (hk : k ≫ r.π n = 0) :
     r.liftZ n k hk ≫ r.ι n = k :=
   (E.isKernelCokernelPair _ (r.conflation n)).lift_f k hk
 
-/-- The morphism out of the cycles `Zⁿ⁺¹` induced by a morphism out of `Xⁿ` killing `Zⁿ ↪ Xⁿ`. -/
+/-- The morphism out of the cycles $`Z^{n+1}` induced by a morphism out of $`X^n` killing
+$`Z^n \hookrightarrow X^n`. -/
 noncomputable def descZ {A : C} (n : ℤ) (k : r.X n ⟶ A) (hk : r.ι n ≫ k = 0) : r.Z (n + 1) ⟶ A :=
   (E.isKernelCokernelPair _ (r.conflation n)).desc k hk
 
@@ -188,8 +200,9 @@ section CyclesMap
 
 variable {r} {r' r'' : E.CompleteResolution}
 
-/-- The morphism of the objects of cycles in degree zero induced by a map of the spliced
-complexes: the restriction of the degree-zero component to `Z⁰ ↪ X⁰`, which lands in `Z'⁰`. -/
+/-- The morphism of the objects of cycles in degree zero induced by a map of the spliced complexes:
+the restriction of the degree-zero component to $`Z^0 \hookrightarrow X^0`, which lands in $`Z'^0`.
+-/
 noncomputable def cyclesMap (φ : r.complex ⟶ r'.complex) : r.Z 0 ⟶ r'.Z 0 :=
   r'.liftZ 0 (r.ι 0 ≫ φ.f 0) (by
     rw [← cancel_mono (r'.ι (0 + 1))]
@@ -265,7 +278,7 @@ private theorem isProjective_conflationSequence (X : C) (n : ℤ) :
 /-- A complete resolution of an object of a Frobenius exact category, spliced from injective
 presentations in nonnegative degrees and projective presentations in negative degrees. Its object
 of cycles in degree zero is the given object, by
-`TauCeti.ExactStructure.IsFrobenius.completeResolutionIso`. -/
+{forward}`TauCeti.ExactStructure.IsFrobenius.completeResolutionIso`. -/
 noncomputable def completeResolution (X : C) : E.CompleteResolution where
   Z n := (conflationSequence hE X n).X₁
   X n := (conflationSequence hE X n).X₂
@@ -280,8 +293,8 @@ noncomputable def completeResolution (X : C) : E.CompleteResolution where
     ⟨isProjective_conflationSequence hE X n,
       (hE.injective_iff_projective _).mpr (isProjective_conflationSequence hE X n)⟩
 
-/-- The object of cycles in degree zero of `TauCeti.ExactStructure.IsFrobenius.completeResolution`
-is the given object. -/
+/-- The object of cycles in degree zero of
+{name}`TauCeti.ExactStructure.IsFrobenius.completeResolution` is the given object. -/
 noncomputable def completeResolutionIso (X : C) : (hE.completeResolution X).Z 0 ≅ X :=
   Iso.refl X
 

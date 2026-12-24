@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Basic
 public import Mathlib.CategoryTheory.IsoCat
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 
+set_option doc.verso true
+
 /-!
 # Cell reversal in the walking adjunction
 
@@ -20,8 +22,8 @@ other. Free paths retain their order: only composition of 2-cells is reversed.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 -/
 
 public section
@@ -47,7 +49,7 @@ def swapQuiver : Obj ⥤q Obj where
     | .f => .g
     | .g => .f
 
-/-- Exchange `f` and `g` in a free path, without reversing their order.
+/-- Exchange {name}`f` and {name}`g` in a free path, without reversing their order.
 The generator and path maps compute so the exchanged unit and counit have their
 literal singleton-path boundaries. -/
 @[expose]

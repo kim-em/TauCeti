@@ -10,37 +10,46 @@ public import Mathlib.CategoryTheory.Bicategory.Span.Basic
 public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.IsoCat
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pseudo double category of cospans
 
-Given a category `C` with pushouts, `TauCeti.CospanDbl C` is the pseudo double category whose
-tight category is `C` (wrapped as a one-field structure so the loose bicategory remains separate),
-whose loose arrows from `a` to `b` are cospans `a ⟶ s ⟵ b` (`TauCeti.CospanDbl.Cospan`), and whose
-cells with frames `(f, g)` are morphisms between apexes commuting with the two legs
-(`TauCeti.CospanDbl.Cell`). Loose composition is given by pushout of the middle legs.
+Given a category $`C` with pushouts, {forward_lean}`TauCeti.CospanDbl C` is the pseudo double
+category whose tight category is $`C` (wrapped as a one-field structure so the loose bicategory
+remains separate), whose loose arrows from $`a` to $`b` are cospans
+$`a \longrightarrow s \longleftarrow b` ({forward}`TauCeti.CospanDbl.Cospan`), and whose cells with
+frames $`(f, g)` are morphisms between apexes commuting with the two legs
+({forward}`TauCeti.CospanDbl.Cell`). Loose composition is given by pushout of the middle legs.
 
 ## Main declarations
 
-* `TauCeti.CospanDbl`: the tight object wrapper around `C`, with its category instance and
-  strict equivalence `TauCeti.CospanDbl.categoryEquivalence : CospanDbl C ≌ C`.
-* `TauCeti.CospanDbl.Cospan`: a cospan `a ⟶ apex ⟵ b` in `C`, with identity `Cospan.id` and
-  pushout composition `Cospan.comp`.
-* `TauCeti.CospanDbl.Cell`: framed morphisms of cospans over tight arrows `(f, g)`.
-* `TauCeti.CospanDbl.instPseudoDoubleCategory`: the `PseudoDoubleCategory` instance on
-  `CospanDbl C` when `[HasPushouts C]`.
-* `TauCeti.CospanDbl.isIsoCell_iff`: a cell over invertible tight frames is invertible iff its
-  underlying apex morphism is an isomorphism.
-* `TauCeti.CospanDbl.looseHomEquivSpanOp`: equivalence between each globular hom-category
-  `LooseHom a b` and `(Span ⊤ ⊤ (Opposite.op a.obj) (Opposite.op b.obj))ᵒᵖ`.
+* {forward}`TauCeti.CospanDbl`: the tight object wrapper around $`C`, with its category instance and
+  strict equivalence {forward}`TauCeti.CospanDbl.categoryEquivalence` :
+  {forward_lean (ns := TauCeti)}`CospanDbl C ≌ C`.
+* {forward}`TauCeti.CospanDbl.Cospan`: a cospan $`a \longrightarrow \mathrm{apex} \longleftarrow b`
+  in $`C`, with identity {forward (full := TauCeti.CospanDbl.Cospan.id)}`Cospan.id` and pushout
+  composition {forward (full := TauCeti.CospanDbl.Cospan.comp)}`Cospan.comp`.
+* {forward}`TauCeti.CospanDbl.Cell`: framed morphisms of cospans over tight arrows $`(f, g)`.
+* {forward}`TauCeti.CospanDbl.instPseudoDoubleCategory`: the
+  {forward_lean (ns := TauCeti.CospanDbl.Cell)}`PseudoDoubleCategory` instance on
+  {forward_lean (ns := TauCeti.CospanDbl.Cell)}`CospanDbl C` when
+  {name}`CategoryTheory.Limits.HasPushouts` holds for $`C`.
+* {forward}`TauCeti.CospanDbl.isIsoCell_iff`: a cell over invertible tight frames is invertible iff
+  its underlying apex morphism is an isomorphism.
+* {forward}`TauCeti.CospanDbl.looseHomEquivSpanOp`: equivalence between each globular hom-category
+  $`\operatorname{LooseHom}(a, b)` and
+  $`(\operatorname{Span}(\top, \top, \operatorname{op}(a), \operatorname{op}(b)))^{\mathrm{op}}`.
 
 ## References
 
-* S. Niefield, *Span, cospan, and other double categories*, Theory and Applications of
-  Categories **26** (2012), no. 26, 729–742 ([arXiv:1201.3789](https://arxiv.org/abs/1201.3789)),
+* S. Niefield, _Span, cospan, and other double categories_, Theory and Applications of
+  Categories *26* (2012), no. 26, 729–742 ([arXiv:1201.3789](https://arxiv.org/abs/1201.3789)),
   Example 2.7 and §3.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   §§2, 4.
 -/
 
@@ -53,13 +62,13 @@ namespace TauCeti
 open CategoryTheory Limits PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-- Object wrapper for the pseudo double category of cospans in `C`, keeping the tight category
-structure separate from `LooseBicat (CospanDbl C)`. -/
+/-- Object wrapper for the pseudo double category of cospans in {lean}`C`, keeping the tight
+category structure separate from {lean}`LooseBicat (CospanDbl C)`. -/
 @[ext]
 structure CospanDbl (C : Type u) : Type u where
-  /-- Constructor from an object of `C`. -/
+  /-- Constructor from an object of {lean}`C`. -/
   mk ::
-  /-- The underlying object of `C`. -/
+  /-- The underlying object of {lean}`C`. -/
   obj : C
 
 namespace CospanDbl
@@ -68,7 +77,7 @@ section Category
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The tight category of `CospanDbl C`, induced from `C` by `CospanDbl.obj`. -/
+/-- The tight category of {lean}`CospanDbl C`, induced from {lean}`C` by {name}`CospanDbl.obj`. -/
 instance instCategory : Category.{v} (CospanDbl C) :=
   inferInstanceAs (Category (InducedCategory C CospanDbl.obj))
 
@@ -79,8 +88,8 @@ theorem hom_id (a : CospanDbl C) : (𝟙 a : a ⟶ a).hom = 𝟙 a.obj := (rfl)
 theorem hom_comp {a b c : CospanDbl C} (f : a ⟶ b) (g : b ⟶ c) :
     (f ≫ g).hom = f.hom ≫ g.hom := (rfl)
 
-/-- The inclusion functor `C ⥤ CospanDbl C` on tight categories. The body is exposed so its
-object map determines the types in `ofObjFunctor_map`. -/
+/-- The inclusion functor {lean}`C ⥤ CospanDbl C` on tight categories. The body is exposed so its
+object map determines the types in {forward}`ofObjFunctor_map`. -/
 @[expose]
 def ofObjFunctor : C ⥤ CospanDbl C where
   obj a := mk a
@@ -93,7 +102,8 @@ theorem ofObjFunctor_obj (a : C) : (ofObjFunctor (C := C)).obj a = mk a := (rfl)
 theorem ofObjFunctor_map {a b : C} (f : a ⟶ b) :
     (ofObjFunctor (C := C)).map f = InducedCategory.homMk f := (rfl)
 
-/-- The tight category of `CospanDbl C` is equivalent (and strictly isomorphic) to `C`. -/
+/-- The tight category of {lean}`CospanDbl C` is equivalent (and strictly isomorphic) to {lean}`C`.
+-/
 def categoryEquivalence : CospanDbl C ≌ C :=
   IsoCat.toEquivalence
     { functor := inducedFunctor CospanDbl.obj
@@ -124,7 +134,8 @@ section Cospan
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A cospan `a ⟶ apex ⟵ b` in `C`, forming a loose arrow from `a` to `b`. -/
+/-- A cospan $`a \longrightarrow \mathrm{apex} \longleftarrow b` in {lean}`C`, forming a loose arrow
+from {lean}`a` to {lean}`b`. -/
 structure Cospan (a b : C) : Type (max u v) where
   /-- The apex of the cospan. -/
   apex : C
@@ -135,8 +146,8 @@ structure Cospan (a b : C) : Type (max u v) where
 
 namespace Cospan
 
-/-- The identity cospan on an object `a`. Exposed and `implicit_reducible` so its apex and legs
-compute in cell boundary types at implicit transparency. -/
+/-- The identity cospan on an object {lean}`a`. Exposed and {attr}`implicit_reducible` so its apex
+and legs compute in cell boundary types at implicit transparency. -/
 @[expose, implicit_reducible]
 def id (a : C) : Cospan a a where
   apex := a
@@ -152,8 +163,9 @@ theorem id_left (a : C) : (Cospan.id a).left = 𝟙 a := (rfl)
 @[simp]
 theorem id_right (a : C) : (Cospan.id a).right = 𝟙 a := (rfl)
 
-/-- Loose composition of cospans via pushout of the inner legs. Exposed and `implicit_reducible`
-so its apex and legs compute in cell boundary types at implicit transparency. -/
+/-- Loose composition of cospans via pushout of the inner legs. Exposed and
+{attr}`implicit_reducible` so its apex and legs compute in cell boundary types at implicit
+transparency. -/
 @[expose, implicit_reducible]
 noncomputable def comp {a b c : C} (S₁ : Cospan a b) (S₂ : Cospan b c)
     [HasPushout S₁.right S₂.left] : Cospan a c where
@@ -178,8 +190,8 @@ theorem comp_right {a b c : C} (S₁ : Cospan a b) (S₂ : Cospan b c)
 
 end Cospan
 
-/-- A framed cospan cell from `S₁` to `S₂` with tight frames `f : a ⟶ c` and `g : b ⟶ d`:
-a morphism between apexes commuting with both legs. -/
+/-- A framed cospan cell from {lean}`S₁` to {lean}`S₂` with tight frames $`f : a \longrightarrow c`
+and $`g : b \longrightarrow d`: a morphism between apexes commuting with both legs. -/
 @[ext]
 structure Cell {a b c d : C} (S₁ : Cospan a b) (S₂ : Cospan c d) (f : a ⟶ c) (g : b ⟶ d) :
     Type v where
@@ -200,7 +212,7 @@ section PseudoDoubleCategory
 
 variable {C : Type u} [Category.{v} C] [HasPushouts C]
 
-/-- The pseudo double category operations on `CospanDbl C`. -/
+/-- The pseudo double category operations on {lean}`CospanDbl C`. -/
 noncomputable instance instPseudoDoubleCategoryStruct :
     PseudoDoubleCategoryStruct.{u, v, max u v, v} (CospanDbl C) where
   Loose a b := Cospan a.obj b.obj
@@ -251,7 +263,7 @@ noncomputable instance instPseudoDoubleCategoryStruct :
         (by simp [pushout.condition_assoc]),
       by simp, by simp⟩
 
-/-- Two cells in `CospanDbl C` are equal when their underlying apex morphisms agree. -/
+/-- Two cells in {lean}`CospanDbl C` are equal when their underlying apex morphisms agree. -/
 @[ext]
 theorem cell_ext {a b c d : CospanDbl C}
     {m : Loose a b} {n : Loose c d} {f : a ⟶ c} {g : b ⟶ d}
@@ -384,7 +396,7 @@ private theorem triangle_aux {a b c : CospanDbl C} (m : Loose a b) (n : Loose b 
 private theorem cellId_looseComp_hom {a b c : CospanDbl C} (m : Loose a b) (n : Loose b c) :
     (cellId (m ⊙ n)).hom = 𝟙 (pushout m.right n.left) := rfl
 
-/-- `CospanDbl C` is a pseudo double category whenever `C` has pushouts. -/
+/-- {lean}`CospanDbl C` is a pseudo double category whenever {lean}`C` has pushouts. -/
 noncomputable instance instPseudoDoubleCategory :
     PseudoDoubleCategory.{u, v, max u v, v} (CospanDbl C) where
   id_vcomp α := by ext; simp
@@ -436,14 +448,14 @@ noncomputable instance instPseudoDoubleCategory :
   pentagon m n p q := by ext; exact pentagon_aux m n p q
   triangle m n := by ext; exact triangle_aux m n
 
-/-- The identity morphism in `LooseHom a b` has identity apex morphism. -/
+/-- The identity morphism in {lean}`LooseHom a b` has identity apex morphism. -/
 -- Compute the apex map before simp expands the whole globular identity cell.
 @[simp↓]
 theorem globular_id_hom {a b : CospanDbl C} (m : LooseHom a b) :
     (𝟙 m : m ⟶ m).hom = 𝟙 m.apex := by
   simp [LooseHom.id_def]
 
-/-- Composition in `LooseHom a b` acts by composition of apex morphisms. -/
+/-- Composition in {lean}`LooseHom a b` acts by composition of apex morphisms. -/
 -- Compute the apex map before simp expands the whole globular composite cell.
 @[simp↓]
 theorem globular_comp_hom {a b : CospanDbl C} {m n p : LooseHom a b}
@@ -497,7 +509,8 @@ theorem isIsoCell_iff {a b c d : CospanDbl C} {m : Loose a b} {n : Loose c d}
   · intro _
     exact isIsoCell_of_isIso_hom α
 
-/-- A globular cell is an isomorphism in `LooseHom a b` iff its apex morphism is an isomorphism.
+/-- A globular cell is an isomorphism in {lean}`LooseHom a b` iff its apex morphism is an
+isomorphism.
 -/
 @[simp]
 theorem isIso_globular_iff {a b : CospanDbl C} {m n : LooseHom a b} (α : m ⟶ n) :
@@ -543,8 +556,10 @@ open Opposite
 
 variable {C : Type u} [Category.{v} C]
 
-/-- View a cospan `a ⟶ apex ⟵ b` in `C` as a span `op a ⟵ op apex ⟶ op b` in `Cᵒᵖ`.
-Exposed and `implicit_reducible` so its apex and legs compute in `looseHomToSpanOp`. -/
+/-- View a cospan $`a \longrightarrow \mathrm{apex} \longleftarrow b` in {lean}`C` as a span
+$`\operatorname{op}(a) \longleftarrow \operatorname{op}(\mathrm{apex}) \longrightarrow \operatorname{op}(b)`
+in $`C^{\mathrm{op}}`. Exposed and {attr}`implicit_reducible` so its apex and legs compute in
+{forward}`looseHomToSpanOp`. -/
 @[expose, implicit_reducible]
 def Cospan.toSpanOp {a b : C} (S : Cospan a b) : Span ⊤ ⊤ (op a) (op b) where
   apex := op S.apex
@@ -553,8 +568,11 @@ def Cospan.toSpanOp {a b : C} (S : Cospan a b) : Span ⊤ ⊤ (op a) (op b) wher
   wl := trivial
   wr := trivial
 
-/-- View a span `op a ⟵ apex ⟶ op b` in `Cᵒᵖ` as a cospan `a ⟶ unop apex ⟵ b` in `C`.
-Exposed and `implicit_reducible` so its apex and legs compute in `looseHomOfSpanOp`. -/
+/-- View a span
+$`\operatorname{op}(a) \longleftarrow \mathrm{apex} \longrightarrow \operatorname{op}(b)` in
+$`C^{\mathrm{op}}` as a cospan
+$`a \longrightarrow \operatorname{unop}(\mathrm{apex}) \longleftarrow b` in {lean}`C`. Exposed and
+{attr}`implicit_reducible` so its apex and legs compute in {forward}`looseHomOfSpanOp`. -/
 @[expose, implicit_reducible]
 def Cospan.ofSpanOp {a b : C} (S : Span ⊤ ⊤ (op a) (op b)) : Cospan a b where
   apex := S.apex.unop
@@ -582,7 +600,8 @@ theorem Cospan.ofSpanOp_left {a b : C} (S : Span ⊤ ⊤ (op a) (op b)) :
 theorem Cospan.ofSpanOp_right {a b : C} (S : Span ⊤ ⊤ (op a) (op b)) :
     (Cospan.ofSpanOp S).right = S.r.unop := (rfl)
 
-/-- Cospans in `C` from `a` to `b` are equivalent to spans in `Cᵒᵖ` from `op a` to `op b`. -/
+/-- Cospans in {lean}`C` from {lean}`a` to {lean}`b` are equivalent to spans in $`C^{\mathrm{op}}`
+from {lean}`op a` to {lean}`op b`. -/
 def cospanEquivSpanOp (a b : C) : Cospan a b ≃ Span ⊤ ⊤ (op a) (op b) where
   toFun := Cospan.toSpanOp
   invFun := Cospan.ofSpanOp
@@ -601,9 +620,9 @@ section HomCategory
 
 variable [HasPushouts C]
 
-/-- The functor from `LooseHom a b` in `CospanDbl C` to
-`(Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ`. The body is exposed so its object and morphism maps
-compute in `IsoCat.toEquivalence`. -/
+/-- The functor from {lean}`LooseHom a b` in {lean}`CospanDbl C` to
+{lean}`(Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ`. The body is exposed so its object and morphism maps
+compute in {name}`IsoCat.toEquivalence`. -/
 @[expose]
 def looseHomToSpanOp (a b : CospanDbl C) :
     LooseHom a b ⥤ (Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ where
@@ -615,9 +634,9 @@ def looseHomToSpanOp (a b : CospanDbl C) :
   map_id _ := Quiver.Hom.unop_inj (Span.hom_ext (by dsimp [Cospan.toSpanOp]; simp))
   map_comp _ _ := Quiver.Hom.unop_inj (Span.hom_ext (by simp))
 
-/-- The inverse functor from `(Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ` to `LooseHom a b` in
-`CospanDbl C`. The body is exposed so its object and morphism maps compute in
-`IsoCat.toEquivalence`. -/
+/-- The inverse functor from {lean}`(Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ` to {lean}`LooseHom a b` in
+{lean}`CospanDbl C`. The body is exposed so its object and morphism maps compute in
+{name}`IsoCat.toEquivalence`. -/
 @[expose]
 def looseHomOfSpanOp (a b : CospanDbl C) :
     (Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ ⥤ LooseHom a b where
@@ -650,8 +669,9 @@ theorem looseHomOfSpanOp_map {a b : CospanDbl C}
     {S₁ S₂ : (Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ} (φ : S₁ ⟶ S₂) :
     ((looseHomOfSpanOp a b).map φ).hom = φ.unop.hom.unop := (rfl)
 
-/-- Each globular hom-category `LooseHom a b` in `CospanDbl C` is equivalent (indeed isomorphic)
-to the opposite of the category of spans in `Cᵒᵖ` between `op a.obj` and `op b.obj`. -/
+/-- Each globular hom-category {lean}`LooseHom a b` in {lean}`CospanDbl C` is equivalent (indeed
+isomorphic) to the opposite of the category of spans in $`C^{\mathrm{op}}` between {lean}`op a.obj`
+and {lean}`op b.obj`. -/
 noncomputable def looseHomEquivSpanOp (a b : CospanDbl C) :
     LooseHom a b ≌ (Span ⊤ ⊤ (op a.obj) (op b.obj))ᵒᵖ :=
   IsoCat.toEquivalence

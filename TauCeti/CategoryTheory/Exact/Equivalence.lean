@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Exact.Functor
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting exact structures along equivalences
@@ -17,38 +20,39 @@ the target is distinguished precisely when its image under the inverse equivalen
 distinguished. This file verifies all six exact-category axioms for that transported class and
 shows that both functors of the equivalence preserve and reflect conflations.
 
-It also introduces exact equivalences between two given exact structures, the isomorphisms of
-exact categories: equivalences whose functor and inverse both preserve conflations, which is the
-data that `TauCeti.ExactK0.mapEquiv` uses to identify exact Grothendieck groups.
+It also introduces exact equivalences between two given exact structures, the isomorphisms of exact
+categories: equivalences whose functor and inverse both preserve conflations, which is the data that
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Exact")}`TauCeti.ExactK0.mapEquiv` uses to
+identify exact Grothendieck groups.
 
 ## Main definitions and results
 
-* `TauCeti.ExactStructure.transport`: the exact structure transported along an additive
+* {forward}`TauCeti.ExactStructure.transport`: the exact structure transported along an additive
   equivalence.
-* `TauCeti.ExactStructure.transport_conflation_iff`,
-  `TauCeti.ExactStructure.transport_isInflation_iff` and
-  `TauCeti.ExactStructure.transport_isDeflation_iff`: the defining characterizations of its
+* {forward}`TauCeti.ExactStructure.transport_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.transport_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.transport_isDeflation_iff`: the defining characterizations of its
   conflations, inflations and deflations.
-* `TauCeti.ExactStructure.isConflationExact_functor_transport` and
-  `TauCeti.ExactStructure.reflectsConflations_functor_transport`: the forward equivalence
+* {forward}`TauCeti.ExactStructure.isConflationExact_functor_transport` and
+  {forward}`TauCeti.ExactStructure.reflectsConflations_functor_transport`: the forward equivalence
   preserves and reflects conflations.
-* `TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations`: for an equivalence
-  between two *given* exact structures, conflation-exactness of the inverse is the same
+* {forward}`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations`: for an
+  equivalence between two _given_ exact structures, conflation-exactness of the inverse is the same
   condition as reflection of conflations by the forward functor.
-* `TauCeti.ExactEquiv`: an exact equivalence, namely an equivalence of additive categories
+* {forward}`TauCeti.ExactEquiv`: an exact equivalence, namely an equivalence of additive categories
   whose functor and whose inverse are both conflation-exact, with its identity
-  (`TauCeti.ExactEquiv.refl`), inverse (`TauCeti.ExactEquiv.symm`), composite
-  (`TauCeti.ExactEquiv.trans`) and opposite (`TauCeti.ExactEquiv.op`).
-* `TauCeti.ExactEquiv.ofReflectsConflations` and `TauCeti.ExactEquiv.exists_equiv_eq_iff`: an
-  additive equivalence is exact as soon as its functor is conflation-exact and reflects
-  conflations.
-* `TauCeti.ExactStructure.transportExactEquiv`: an additive equivalence is an exact equivalence
-  onto the transported exact structure.
+  ({forward}`TauCeti.ExactEquiv.refl`), inverse ({forward}`TauCeti.ExactEquiv.symm`), composite
+  ({forward}`TauCeti.ExactEquiv.trans`) and opposite ({forward}`TauCeti.ExactEquiv.op`).
+* {forward}`TauCeti.ExactEquiv.ofReflectsConflations` and
+  {forward}`TauCeti.ExactEquiv.exists_equiv_eq_iff`: an additive equivalence is exact as soon as its
+  functor is conflation-exact and reflects conflations.
+* {forward}`TauCeti.ExactStructure.transportExactEquiv`: an additive equivalence is an exact
+  equivalence onto the transported exact structure.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 5.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 5.
 -/
 
 public section
@@ -356,14 +360,14 @@ variable [Category.{v₁} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiprodu
 variable [Category.{v₂} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]
 variable [Category.{v₃} K] [Preadditive K] [HasZeroObject K] [HasBinaryBiproducts K]
 
-/-- An **exact equivalence** between exact categories: an equivalence of the underlying additive
+/-- An *exact equivalence* between exact categories: an equivalence of the underlying additive
 categories whose functor and whose inverse are both conflation-exact.
 
 Conflation-exactness of the inverse is not implied by that of the functor: an equivalence can
 carry the source conflations into a strictly larger class of target conflations. By
-`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations` it is the same
+{name}`TauCeti.ExactStructure.isConflationExact_inverse_iff_reflectsConflations` it is the same
 condition as reflection of conflations by the functor, which is how
-`TauCeti.ExactEquiv.ofReflectsConflations` builds exact equivalences. -/
+{forward}`TauCeti.ExactEquiv.ofReflectsConflations` builds exact equivalences. -/
 structure ExactEquiv (E : ExactStructure C) (E' : ExactStructure D) where
   /-- The underlying equivalence of the additive categories. -/
   equiv : C ≌ D
@@ -408,7 +412,7 @@ def ofReflectsConflations (e : C ≌ D) [e.functor.Additive]
   isConflationExact := hF
   inverse_isConflationExact := ExactStructure.isConflationExact_inverse_of_reflectsConflations e hR
 
-/-- The equivalence underlying `TauCeti.ExactEquiv.ofReflectsConflations`. -/
+/-- The equivalence underlying {name}`TauCeti.ExactEquiv.ofReflectsConflations`. -/
 @[simp]
 theorem ofReflectsConflations_equiv (e : C ≌ D) [e.functor.Additive]
     (hF : E.IsConflationExact E' e.functor) (hR : E.ReflectsConflations E' e.functor) :
@@ -482,9 +486,10 @@ theorem trans_equiv (h : ExactEquiv E E') (h' : ExactEquiv E' E'') :
     (h.trans h').equiv = h.equiv.trans h'.equiv :=
   (rfl)
 
-/-- **Conjugating by exact equivalences.** If `e : E ≃ E₁` and `f : E' ≃ E₁'` are exact
-equivalences and `F` is conflation-exact from `E` to `E'`, then the conjugate functor
-`e.equiv.inverse ⋙ F ⋙ f.equiv.functor` is conflation-exact from `E₁` to `E₁'`. -/
+/-- *Conjugating by exact equivalences.* If $`e : E \simeq E_1` and $`f : E' \simeq E_1'` are exact
+equivalences and {lean}`F` is conflation-exact from {lean}`E` to {lean}`E'`, then the conjugate
+functor {lean}`e.equiv.inverse ⋙ F ⋙ f.equiv.functor` is conflation-exact from {lean}`E₁` to
+{lean}`E₁'`. -/
 theorem isConflationExact_conj {C₁ : Type*} {D₁ : Type*} [Category C₁] [Preadditive C₁]
     [HasZeroObject C₁] [HasBinaryBiproducts C₁] [Category D₁] [Preadditive D₁] [HasZeroObject D₁]
     [HasBinaryBiproducts D₁] {E₁ : ExactStructure C₁} {E₁' : ExactStructure D₁} {F : C ⥤ D}
@@ -516,7 +521,7 @@ noncomputable def transportExactEquiv (E : ExactStructure C) (e : C ≌ D) [e.fu
   isConflationExact := isConflationExact_functor_transport E e
   inverse_isConflationExact := isConflationExact_inverse_transport E e
 
-/-- The equivalence underlying `TauCeti.ExactStructure.transportExactEquiv`. -/
+/-- The equivalence underlying {name}`TauCeti.ExactStructure.transportExactEquiv`. -/
 @[simp]
 theorem transportExactEquiv_equiv (E : ExactStructure C) (e : C ≌ D) [e.functor.Additive] :
     (E.transportExactEquiv e).equiv = e :=

@@ -7,21 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Simplex
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fullness of the simplex realization
 
-Every cell between endopaths at `plus` is the realization of an augmented simplex map.
-Whiskered units and counits are the cofaces and codegeneracies of the resolution;
-the hom-category generation theorem then gives fullness. This supplies surjectivity on
-morphisms for the comparison with finite ordinals.
+Every cell between endopaths at {forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` is the
+realization of an augmented simplex map. Whiskered units and counits are the cofaces and
+codegeneracies of the resolution; the hom-category generation theorem then gives fullness. This
+supplies surjectivity on morphisms for the comparison with finite ordinals.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -30,7 +33,7 @@ namespace TauCeti.WalkingAdjunction
 
 open CategoryTheory Bicategory Opposite Simplicial
 
-/-- A resolution coface inserts the unit between the indicated powers of `f,g`,
+/-- A resolution coface inserts the unit between the indicated powers of $`f,g`,
 up to the equalities of its free path boundaries. -/
 theorem resolutionFace_heq_unit (n m : ℕ) :
     ((plusComonad.resolutionFace (n + m) ⟨m, by omega⟩).app (op (𝟙 plus))).unop ≍
@@ -71,7 +74,7 @@ theorem resolutionFace_heq_unit (n m : ℕ) :
       simp only [eqToHom_comp_heq_iff, comp_eqToHom_heq_iff]
       rfl
 
-/-- A resolution codegeneracy applies the counit between the indicated powers of `f,g`,
+/-- A resolution codegeneracy applies the counit between the indicated powers of $`f,g`,
 up to the equalities of its free path boundaries. -/
 theorem resolutionDegeneracy_heq_counit (n m : ℕ) :
     ((plusComonad.resolutionDegeneracy (n + m) ⟨m, by omega⟩).app (op (𝟙 plus))).unop ≍
@@ -214,7 +217,7 @@ private theorem eq_top [W.IsMultiplicative] : W = ⊤ := by
     exact counit_mem W hW n m
 
 omit hW in
-/-- Every cell between endopaths at `plus` is the realization of an augmented simplex map. -/
+/-- Every cell between endopaths at {name}`plus` is the realization of an augmented simplex map. -/
 instance : plusSimplex.Full where
   map_surjective {X Y} α := by
     let e : AugmentedSimplexCategory ≃ (plus ⟶ plus) :=

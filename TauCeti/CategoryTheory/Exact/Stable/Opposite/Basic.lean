@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Opposite
 
+set_option doc.verso true
+
 /-!
 # Opposite stable categories
 
@@ -16,11 +18,11 @@ opposite exact category is additively equivalent to the opposite projective stab
 In particular this applies to every Frobenius exact category. The comparison sends an opposite
 object to the opposite of its stable class, and does the same on morphisms.
 
-Projectives in the opposite are injectives in the original category. Equality of projectives
-and injectives identifies the two ideals that must be killed. The quotient comparison then
-comes from `MorphismIdeal.opQuotientFunctor`, rather than a second construction of
-opposite ideal quotients. Enough projectives or injectives are not needed for this additive
-comparison.
+Projectives in the opposite are injectives in the original category. Equality of projectives and
+injectives identifies the two ideals that must be killed. The quotient comparison then comes from
+{name (full := TauCeti.MorphismIdeal.opQuotientFunctor)}`MorphismIdeal.opQuotientFunctor`, rather
+than a second construction of opposite ideal quotients. Enough projectives or injectives are not
+needed for this additive comparison.
 
 This file constructs the equivalence and its compatibility with the quotient functors.
 It does not assert compatibility with the shifts or distinguished triangles.
@@ -111,8 +113,9 @@ noncomputable instance : (E.projectiveStableOpFunctor hPI).IsEquivalence := by
 
 /-- When relative projectives and injectives coincide, the projective stable category of the
 opposite is additively equivalent to the opposite projective stable category. No choice of
-suspension presentations enters this comparison. For a Frobenius structure, take
-`hPI := hE.projective_iff_injective`. -/
+suspension presentations enters this comparison. For a Frobenius structure, take {lean}`hPI` to be
+{name}`TauCeti.ExactStructure.IsFrobenius.projective_iff_injective` applied to the Frobenius
+hypothesis hE. -/
 noncomputable def projectiveStableOpEquivalence :
     E.op.ProjectiveStableCategory ≌ E.ProjectiveStableCategoryᵒᵖ :=
   (E.projectiveStableOpFunctor hPI).asEquivalence

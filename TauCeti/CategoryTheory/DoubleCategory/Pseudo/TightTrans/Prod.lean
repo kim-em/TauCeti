@@ -8,24 +8,30 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Prod
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Pseudo
 public import Mathlib.CategoryTheory.IsoCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight transformations into products and hom-category universal property
 
-Given pseudo double categories `D` and `E`, tight transformations into `D × E` are constructed
-componentwise (`PrelaxTightTrans.prod'` and `PseudoDoubleFunctor.prodTrans`). Pairing of pseudo
-double functors and tight transformations satisfies the projection, uniqueness, and left-whiskering
-laws, yielding an isomorphism of categories
-`PseudoDoubleFunctor.prodHomIso : IsoCat (PseudoDoubleFunctor K (D × E))`
-`  (PseudoDoubleFunctor K D × PseudoDoubleFunctor K E)`.
+Given pseudo double categories $`D` and $`E`, tight transformations into $`D \times E` are
+constructed componentwise
+({forward (full := TauCeti.PrelaxTightTrans.prod')}`PrelaxTightTrans.prod'` and
+{forward (full := TauCeti.PseudoDoubleFunctor.prodTrans)}`PseudoDoubleFunctor.prodTrans`). Pairing
+of pseudo double functors and tight transformations satisfies the projection, uniqueness, and
+left-whiskering laws, yielding an isomorphism of categories
+{forward}`TauCeti.PseudoDoubleFunctor.prodHomIso` :
+{forward_lean (ns := TauCeti)}`IsoCat (PseudoDoubleFunctor K (D × E))`
+$`(\operatorname{PseudoDoubleFunctor}(K, D) \times \operatorname{PseudoDoubleFunctor}(K, E))`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738; [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738; [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2),
   Definition 6.15 and Proposition 6.17 (arXiv numbering).
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
 -/
 
 public section
@@ -179,8 +185,9 @@ theorem prodTrans_whiskerRight_fst_snd
     whiskerRight_toPrelaxTightTrans]
   exact PrelaxTightTrans.eqToHom_comp_comp_eqToHom _ _ (fun _ ↦ HEq.rfl) (fun _ ↦ HEq.rfl)
 
-/-- Two tight transformations into `D × E` agree if their right whisker composites with `fst` and
-`snd` agree. -/
+/-- Two tight transformations into $`D \times E` agree if their right whisker composites with
+{name (full := TauCeti.StrictPseudoDoubleFunctor.fst)}`fst` and
+{name (full := TauCeti.StrictPseudoDoubleFunctor.snd)}`snd` agree. -/
 theorem prodTrans_ext {H₁ H₂ : PseudoDoubleFunctor K (D × E)} {ρ₁ ρ₂ : H₁ ⟶ H₂}
     (h₁ : whiskerRight ρ₁ (StrictPseudoDoubleFunctor.fst D E).toPseudoDoubleFunctor =
       whiskerRight ρ₂ (StrictPseudoDoubleFunctor.fst D E).toPseudoDoubleFunctor)
@@ -229,8 +236,8 @@ variable (K : Type u₃) [Category.{v₃} K] [PseudoDoubleCategory.{u₃, v₃, 
   (D : Type u₁) [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
   (E : Type u₂) [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
 
-/-- The functor projecting a pseudo double functor `K ⥤ D × E` and tight transformations to its
-pair of components in `D` and `E`. -/
+/-- The functor projecting a pseudo double functor {lean}`K ⥤ D × E` and tight transformations to
+its pair of components in {lean}`D` and {lean}`E`. -/
 -- Exposed so `obj` and `map` reduce in downstream simp lemmas and hom-category statements.
 @[expose] def prodHomFunctor :
     PseudoDoubleFunctor K (D × E) ⥤ PseudoDoubleFunctor K D × PseudoDoubleFunctor K E where
@@ -257,8 +264,8 @@ theorem prodHomFunctor_map {H₁ H₂ : PseudoDoubleFunctor K (D × E)} (ρ : H�
         whiskerRight ρ (StrictPseudoDoubleFunctor.snd D E).toPseudoDoubleFunctor) :=
   (rfl)
 
-/-- The functor pairing a pair of pseudo double functors `(F, G)` and tight transformations into
-`D × E`. -/
+/-- The functor pairing a pair of pseudo double functors $`(F, G)` and tight transformations into
+$`D \times E`. -/
 -- Exposed so `obj` and `map` reduce in downstream simp lemmas and hom-category statements.
 @[expose] def prodHomInverse :
     PseudoDoubleFunctor K D × PseudoDoubleFunctor K E ⥤ PseudoDoubleFunctor K (D × E) where
@@ -276,8 +283,8 @@ theorem prodHomInverse_map {p q : PseudoDoubleFunctor K D × PseudoDoubleFunctor
     (α : p ⟶ q) :
     (prodHomInverse K D E).map α = prodTrans α.1 α.2 := (rfl)
 
-/-- The binary product universal property of `D × E` as an isomorphism of hom-categories of pseudo
-double functors and tight transformations. -/
+/-- The binary product universal property of $`D \times E` as an isomorphism of hom-categories of
+pseudo double functors and tight transformations. -/
 -- Exposed so `functor` and `inverse` reduce in `DblCat.prodHomIso`.
 @[expose] def prodHomIso :
     IsoCat (PseudoDoubleFunctor K (D × E)) (PseudoDoubleFunctor K D × PseudoDoubleFunctor K E) where

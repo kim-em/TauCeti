@@ -14,30 +14,41 @@ public import TauCeti.CategoryTheory.Category.Cat
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 import TauCeti.CategoryTheory.Bicategory.Adj.Basic
 import TauCeti.CategoryTheory.Bicategory.Adjunction.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal extension of the walking adjunction
 
-A specified adjunction in a strict bicategory determines a strict 2-functor out
-of the presented walking adjunction. Its action on paths is the free-category
-extension, and its action on cells interprets the unit, counit and pastings.
-For ordinary adjunctions converted to `Cat` by Mathlib's `Adjunction.toCat` (Joël Riou),
-the components of the interpreted unit and counit are the chosen ordinary unit and counit.
+A specified adjunction in a strict bicategory determines a strict 2-functor out of the presented
+walking adjunction. Its action on paths is the free-category extension, and its action on cells
+interprets the unit, counit and pastings. For ordinary adjunctions converted to
+{forward_lean (ns := CategoryTheory.Bicategory.Adjunction)}`Cat` by Mathlib's
+{name (full := CategoryTheory.Adjunction.toCat)}`Adjunction.toCat` (Joël Riou), the components of
+the interpreted unit and counit are the chosen ordinary unit and counit.
 
-This universal property packages into a bijective correspondence `adjunctionEquiv` between
-specified adjunctions in a strict 2-category `B` and strict 2-functors out of
-`WalkingAdjunction`, compatible with postcomposition (`walkingExtension_comp`,
-`adjunctionEquiv_comp`, `adjunctionEquiv_symm_comp`). A strict 2-functor out of
-`WalkingAdjunction` is therefore determined by its images of the two objects, two generating
-arrows, unit, and counit (`ext_walkingAdjunction_unit_counit`).
+This universal property packages into a bijective correspondence
+{forward (full := TauCeti.WalkingAdjunction.adjunctionEquiv)}`adjunctionEquiv` between specified
+adjunctions in a strict 2-category $`B` and strict 2-functors out of
+{forward_lean (ns := TauCeti.WalkingAdjunction.Raw)}`WalkingAdjunction`, compatible with
+postcomposition
+({forward (full := CategoryTheory.Bicategory.Adjunction.walkingExtension_comp)}`walkingExtension_comp`,
+{forward (full := TauCeti.WalkingAdjunction.adjunctionEquiv_comp)}`adjunctionEquiv_comp`,
+{forward (full := TauCeti.WalkingAdjunction.adjunctionEquiv_symm_comp)}`adjunctionEquiv_symm_comp`).
+A strict 2-functor out of {forward_lean (ns := TauCeti.WalkingAdjunction.Raw)}`WalkingAdjunction` is
+therefore determined by its images of the two objects, two generating arrows, unit, and counit
+({forward (full := CategoryTheory.StrictPseudofunctor.ext_walkingAdjunction_unit_counit)}`ext_walkingAdjunction_unit_counit`).
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * The interpretation and quotient descent follow Yuma Mizuno's Mathlib
-  `FreeBicategory.liftHom₂` and `FreeBicategory.lift`, with strict path boundaries
-  and the generating unit and counit.
+  {name (scope := "Mathlib.CategoryTheory.Bicategory.Free")}`CategoryTheory.FreeBicategory.liftHom₂`
+  and
+  {name (scope := "Mathlib.CategoryTheory.Bicategory.Free")}`CategoryTheory.FreeBicategory.lift`,
+  with strict path boundaries and the generating unit and counit.
 -/
 
 public section
@@ -369,7 +380,7 @@ theorem _root_.CategoryTheory.Bicategory.Adjunction.onWalkingPaths_counit
         A.counit :=
   A.ofEq_counit (pathFunctor_map_f F G).symm (pathFunctor_map_g F G).symm
 
-/-- The universal strict 2-functor taking the generating adjunction to `A`. -/
+/-- The universal strict 2-functor taking the generating adjunction to {lean}`A`. -/
 @[expose]
 def _root_.CategoryTheory.Bicategory.Adjunction.walkingExtension
     (A : F ⊣ G) : StrictPseudofunctor WalkingAdjunction B :=
@@ -520,8 +531,8 @@ theorem _root_.CategoryTheory.Bicategory.Adjunction.walkingExtension_comp
       A.walkingExtension_mapAdjunction_heq).trans
       (K.mapAdjunction A).walkingExtension_mapAdjunction_heq.symm
 
-/-- Specified adjunctions in a strict 2-category `B` correspond bijectively to strict
-2-functors out of the walking adjunction into `B`. -/
+/-- Specified adjunctions in a strict 2-category {lean}`B` correspond bijectively to strict
+2-functors out of the walking adjunction into {lean}`B`. -/
 def adjunctionEquiv (B : Type u) [Bicategory.{w, v} B] [Bicategory.Strict B] :
     (Σ a b : B, Adj.Hom a b) ≃ StrictPseudofunctor WalkingAdjunction B where
   toFun d := d.2.2.adj.walkingExtension
@@ -545,7 +556,7 @@ theorem adjunctionEquiv_symm_apply (H : StrictPseudofunctor WalkingAdjunction B)
     (adjunctionEquiv B).symm H =
       ⟨H.obj plus, H.obj minus, Adj.Hom.mk (H.mapAdjunction adjunction)⟩ := (rfl)
 
-/-- Under `adjunctionEquiv`, the generating adjunction corresponds to the identity strict
+/-- Under {name}`adjunctionEquiv`, the generating adjunction corresponds to the identity strict
 2-functor on the walking adjunction. -/
 theorem adjunctionEquiv_id :
     adjunctionEquiv WalkingAdjunction ⟨plus, minus, Adj.Hom.mk adjunction⟩ =
@@ -553,7 +564,7 @@ theorem adjunctionEquiv_id :
   walkingExtension_adjunction
 
 /-- Postcomposing the universal extension with a strict 2-functor agrees with applying
-`adjunctionEquiv` to the mapped specified adjunction. -/
+{name}`adjunctionEquiv` to the mapped specified adjunction. -/
 theorem adjunctionEquiv_comp {C : Type u'} [Bicategory.{w', v'} C] [Bicategory.Strict C]
     (d : Σ a b : B, Adj.Hom a b) (K : StrictPseudofunctor B C) :
     (adjunctionEquiv B d).comp K =
@@ -561,7 +572,7 @@ theorem adjunctionEquiv_comp {C : Type u'} [Bicategory.{w', v'} C] [Bicategory.S
   d.2.2.adj.walkingExtension_comp K
 
 /-- Postcomposition with a strict 2-functor transports the extracted specified adjunction
-by `K.mapAdjunction`. -/
+by {lean}`K.mapAdjunction`. -/
 theorem adjunctionEquiv_symm_comp {C : Type u'} [Bicategory.{w', v'} C] [Bicategory.Strict C]
     (H : StrictPseudofunctor WalkingAdjunction B) (K : StrictPseudofunctor B C) :
     (adjunctionEquiv C).symm (H.comp K) =

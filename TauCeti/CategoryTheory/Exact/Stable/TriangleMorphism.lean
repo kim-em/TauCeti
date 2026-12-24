@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulation
 
+set_option doc.verso true
+
 /-!
 # Completing morphisms of stable triangles
 

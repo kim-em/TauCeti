@@ -10,64 +10,80 @@ public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Basic
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Injective.Basic
 import TauCeti.CategoryTheory.Exact.HomologicalComplex.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison theorem for complete resolutions
 
-Complete resolutions, `TauCeti.ExactStructure.CompleteResolution`, are bi-infinite sequences of
-conflations `Zⁿ ↪ Xⁿ ↠ Zⁿ⁺¹` with projective-injective middle terms, spliced into a cochain
-complex. This file proves that they are unique up to homotopy.
+Complete resolutions, {name}`TauCeti.ExactStructure.CompleteResolution`, are bi-infinite sequences
+of conflations $`Z^n \hookrightarrow X^n \twoheadrightarrow Z^{n+1}` with projective-injective
+middle terms, spliced into a cochain complex. This file proves that they are unique up to homotopy.
 
-Let `r` and `r'` be complete resolutions and `f : r.Z 0 ⟶ r'.Z 0`. Then `f` lifts to a map of
-complexes `lift f`. In negative degrees the lift is built downwards, lifting along the deflations
-of `r'` out of the projective terms of `r`; in nonnegative degrees it is built upwards, extending
-across the inflations of `r` into the injective terms of `r'`.
+Let $`r` and $`r'` be complete resolutions and $`f` a morphism
+{forward_lean (ns := TauCeti.ExactStructure)}`r.Z 0 ⟶ r'.Z 0`. Then $`f` lifts to a map of complexes
+{forward (full := TauCeti.ExactStructure.CompleteResolution.lift)}`lift` applied to $`f`. In
+negative degrees the lift is built downwards, lifting along the deflations of $`r'` out of the
+projective terms of $`r`; in nonnegative degrees it is built upwards, extending across the
+inflations of $`r` into the injective terms of $`r'`.
 
-A map of complexes lifting `f` is null-homotopic exactly when `f` factors through a
-projective-injective object. When `E` is Frobenius, the projective-injective objects are the
-relative projectives, so this says that `f` vanishes in `E.ProjectiveStableCategory`. In
-particular two lifts of the same morphism are homotopic, and two complete resolutions with
-isomorphic objects of cycles in degree zero are homotopy equivalent. In a Frobenius exact
-category every object has a complete resolution, so complete resolutions are unique up to
-homotopy equivalence.
+A map of complexes lifting $`f` is null-homotopic exactly when $`f` factors through a
+projective-injective object. When $`E` is Frobenius, the projective-injective objects are the
+relative projectives, so this says that $`f` vanishes in
+{name}`TauCeti.ExactStructure.ProjectiveStableCategory` of $`E`. In particular two lifts of the same
+morphism are homotopic, and two complete resolutions with isomorphic objects of cycles in degree
+zero are homotopy equivalent. In a Frobenius exact category every object has a complete resolution,
+so complete resolutions are unique up to homotopy equivalence.
 
 No Frobenius hypothesis is needed for the comparison theorem itself: the projectivity and
 injectivity of the terms of the two resolutions are all it uses.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.CompleteResolution.lift`: the map of complexes lifting a morphism of the
-  objects of cycles in degree zero.
-* `TauCeti.ExactStructure.CompleteResolution.liftHomotopyZero`: a map of complexes lifting a
-  morphism that factors through a projective-injective object is null-homotopic.
-* `TauCeti.ExactStructure.CompleteResolution.liftHomotopy`: two lifts of the same morphism are
-  homotopic.
-* `TauCeti.ExactStructure.CompleteResolution.homotopyEquiv`: complete resolutions with isomorphic
-  objects of cycles in degree zero are homotopy equivalent.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.lift`: the map of complexes lifting a morphism
+  of the objects of cycles in degree zero.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.liftHomotopyZero`: a map of complexes lifting
+  a morphism that factors through a projective-injective object is null-homotopic.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.liftHomotopy`: two lifts of the same morphism
+  are homotopic.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.homotopyEquiv`: complete resolutions with
+  isomorphic objects of cycles in degree zero are homotopy equivalent.
 
 ## Main results
 
-* `TauCeti.ExactStructure.CompleteResolution.ι_lift_f_zero`: the lift induces `f` on the objects of
-  cycles in degree zero.
-* `TauCeti.ExactStructure.CompleteResolution.nonempty_homotopy_zero_iff`: a map of complexes lifting
-  `f` is null-homotopic if and only if `f` factors through a projective-injective object.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.ι_lift_f_zero`: the lift induces $`f` on the
+  objects of cycles in degree zero.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.nonempty_homotopy_zero_iff`: a map of
+  complexes lifting $`f` is null-homotopic if and only if $`f` factors through a
+  projective-injective object.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4, for
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4, for
   complete resolutions and their uniqueness up to homotopy.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Section 12, for
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Section 12, for
   the comparison theorem for projective resolutions in an exact category.
-* `Mathlib/CategoryTheory/Abelian/Projective/Resolution.lean`, whose `lift`, `liftHomotopyZero`,
-  `liftHomotopy`, `liftIdHomotopy`, `liftCompHomotopy` and `homotopyEquiv` API for projective
-  resolutions in abelian categories is followed here, including the derivation of
-  `liftHomotopy` from `liftHomotopyZero` through `Homotopy.equivSubZero`, and the construction of
-  the lift and of the null-homotopy from a base case and a repeated step.
-* `Mathlib/CategoryTheory/Abelian/Injective/Resolution.lean`, the dual comparison theory for
-  injective resolutions, which the upward half of the construction follows.
-* `TauCeti/CategoryTheory/Exact/Resolution/Comparison.lean`, the comparison theorem for finite
-  projective resolutions in an exact category (`TauCeti.ExactStructure.FiniteResolution.lift`,
-  `liftHomotopy`, `homotopyEquiv`), of which this is the bi-infinite analogue.
+* {module -checked}`Mathlib.CategoryTheory.Abelian.Projective.Resolution`, whose
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.lift)}`lift`,
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftHomotopyZero)}`liftHomotopyZero`,
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftHomotopy)}`liftHomotopy`,
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftIdHomotopy)}`liftIdHomotopy`,
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftCompHomotopy)}`liftCompHomotopy`
+  and {forward (full := TauCeti.ExactStructure.CompleteResolution.homotopyEquiv)}`homotopyEquiv` API
+  for projective resolutions in abelian categories is followed here, including the derivation of
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftHomotopy)}`liftHomotopy` from
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftHomotopyZero)}`liftHomotopyZero`
+  through {name}`Homotopy.equivSubZero`, and the construction of the lift and of the null-homotopy
+  from a base case and a repeated step.
+* {module -checked}`Mathlib.CategoryTheory.Abelian.Injective.Resolution`, the dual comparison theory
+  for injective resolutions, which the upward half of the construction follows.
+* {module -checked}`TauCeti.CategoryTheory.Exact.Resolution.Comparison`, the comparison theorem for
+  finite projective resolutions in an exact category
+  ({name (scope := "TauCeti.CategoryTheory.Exact.Resolution.Comparison")}`TauCeti.ExactStructure.FiniteResolution.lift`,
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.liftHomotopy)}`liftHomotopy`,
+  {forward (full := TauCeti.ExactStructure.CompleteResolution.homotopyEquiv)}`homotopyEquiv`), of
+  which this is the bi-infinite analogue.
 -/
 
 public section
@@ -91,21 +107,25 @@ section Lift
 /-! ### The lift
 
 The lift is assembled from the comparison maps of presentations. Each conflation
-`Zⁿ ↪ Xⁿ ↠ Zⁿ⁺¹` is an injective presentation of `Zⁿ` and a projective presentation of `Zⁿ⁺¹`.
-Upwards, a map `Zⁿ ⟶ Z'ⁿ` extends to the injective middle terms and induces a map `Zⁿ⁺¹ ⟶ Z'ⁿ⁺¹`
-on cokernels (`InjectivePresentation.middleMap` and `cokernelMap`). Downwards, a map
-`Zⁿ⁺¹ ⟶ Z'ⁿ⁺¹` lifts to the projective middle terms and induces a map `Zⁿ ⟶ Z'ⁿ` on kernels
-(`ProjectivePresentation.middleMap` and `kernelMap`). -/
+$`Z^n \hookrightarrow X^n \twoheadrightarrow Z^{n+1}` is an injective presentation of $`Z^n` and a
+projective presentation of $`Z^{n+1}`. Upwards, a map $`Z^n \longrightarrow Z'^n` extends to the
+injective middle terms and induces a map $`Z^{n+1} \longrightarrow Z'^{n+1}` on cokernels
+({name}`InjectivePresentation.middleMap` and
+{name (full := TauCeti.ExactStructure.InjectivePresentation.cokernelMap)}`cokernelMap`). Downwards,
+a map $`Z^{n+1} \longrightarrow Z'^{n+1}` lifts to the projective middle terms and induces a map
+$`Z^n \longrightarrow Z'^n` on kernels ({name}`ProjectivePresentation.middleMap` and
+{name (full := TauCeti.ExactStructure.ProjectivePresentation.kernelMap)}`kernelMap`). -/
 
 variable (r r')
 
-/-- The components on cycles of the lift in nonnegative degrees, by upward steps from `f`. -/
+/-- The components on cycles of the lift in nonnegative degrees, by upward steps from {lean}`f`. -/
 private noncomputable def liftPos (f : r.Z 0 ⟶ r'.Z 0) : ∀ k : ℕ, r.Z k ⟶ r'.Z k
   | 0 => f
   | k + 1 => (r.injectivePresentation k).cokernelMap (r'.injectivePresentation k) (liftPos f k)
 
-/-- The components on cycles of the lift in nonpositive degrees, by downward steps from `f`;
-`liftNeg f k` is the component in degree `Int.negSucc k + 1`. -/
+/-- The components on cycles of the lift in nonpositive degrees, by downward steps from {lean}`f`;
+{name}`liftNeg` applied to {lean}`f` and $`k` is the component in degree {lean}`Int.negSucc k + 1`.
+-/
 private noncomputable def liftNeg (f : r.Z 0 ⟶ r'.Z 0) :
     ∀ k : ℕ, r.Z (Int.negSucc k + 1) ⟶ r'.Z (Int.negSucc k + 1)
   | 0 => f
@@ -124,10 +144,11 @@ private noncomputable def liftX (f : r.Z 0 ⟶ r'.Z 0) : ∀ n : ℤ, r.X n ⟶ 
   | Int.negSucc k => (r.projectivePresentation (Int.negSucc k)).middleMap
       (r'.projectivePresentation (Int.negSucc k)) (liftNeg r r' f k)
 
-/-! The equations of these recursions at the constructors of `ℤ`, and at their successors. The
-index `Int.negSucc (k + 1) + 1` reduces to `Int.negSucc k`, and `Int.ofNat k + 1` to
-`Int.ofNat (k + 1)`; these lemmas record the resulting unfoldings once, so that the proofs below
-rewrite with them instead of relying on the reductions. -/
+/-! The equations of these recursions at the constructors of $`\mathbb{Z}`, and at their successors.
+The index {forward_lean}`Int.negSucc (k + 1) + 1` reduces to {forward_lean}`Int.negSucc k`, and
+{forward_lean}`Int.ofNat k + 1` to {forward_lean}`Int.ofNat (k + 1)`; these lemmas record the
+resulting unfoldings once, so that the proofs below rewrite with them instead of relying on the
+reductions. -/
 
 private theorem liftZ'_ofNat (f : r.Z 0 ⟶ r'.Z 0) (k : ℕ) :
     liftZ' r r' f (Int.ofNat k) = liftPos r r' f k := rfl
@@ -179,7 +200,7 @@ private theorem liftX_π (f : r.Z 0 ⟶ r'.Z 0) (n : ℤ) :
       rw [liftX_negSucc, liftZ'_negSucc_add_one]
       exact (r.projectivePresentation _).middleMap_comp_p _ _
 
-/-- **The comparison map.** The map of complexes lifting `f : r.Z 0 ⟶ r'.Z 0` between the
+/-- *The comparison map.* The map of complexes lifting {lean}`f : r.Z 0 ⟶ r'.Z 0` between the
 complexes of two complete resolutions. -/
 noncomputable def lift (f : r.Z 0 ⟶ r'.Z 0) : r.complex ⟶ r'.complex where
   f := liftX r r' f
@@ -187,12 +208,12 @@ noncomputable def lift (f : r.Z 0 ⟶ r'.Z 0) : r.complex ⟶ r'.complex where
     obtain rfl : i + 1 = j := hij
     rw [complex_d, complex_d, d_def, d_def, liftX_π_assoc, Category.assoc, ι_liftX]
 
-/-- The lift induces `f` on the objects of cycles in degree zero. -/
+/-- The lift induces {lean}`f` on the objects of cycles in degree zero. -/
 @[reassoc (attr := simp)]
 theorem ι_lift_f_zero (f : r.Z 0 ⟶ r'.Z 0) : r.ι 0 ≫ (lift r r' f).f 0 = f ≫ r'.ι 0 :=
   ι_liftX r r' f 0
 
-/-- The morphism of the objects of cycles induced by the lift of `f` is `f`. -/
+/-- The morphism of the objects of cycles induced by the lift of {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem cyclesMap_lift (f : r.Z 0 ⟶ r'.Z 0) : cyclesMap (lift r r' f) = f := by
   simp [← cancel_mono (r'.ι 0)]
@@ -203,27 +224,34 @@ section Homotopy
 
 /-! ### The null-homotopy
 
-Let `φ` lift `f = ι₀ ≫ c ≫ π₋₁`. The null-homotopy has component `c : X⁰ ⟶ X'⁻¹`, and its other
-components come from two steps, each stated for an arbitrary degree `n`.
+Let $`\varphi` lift $`f = \iota_0 \gg c \gg \pi_{-1}`. The null-homotopy has component
+$`c : X^0 \longrightarrow X'^{-1}`, and its other components come from two steps, each stated for an
+arbitrary degree $`n`.
 
-Upwards, a correction `χ : Xⁿ⁺¹ ⟶ X'ⁿ⁺¹` vanishing on `Zⁿ⁺¹`, and agreeing with `φⁿ⁺¹` after the
-differential, induces `Zⁿ⁺² ⟶ X'ⁿ⁺¹`. Its extension across `Zⁿ⁺² ↪ Xⁿ⁺²`, into the injective
-`X'ⁿ⁺¹`, is a component `h'` with `d ≫ h' = χ`. The next correction is `φⁿ⁺² - h' ≫ d`.
-This is the step `TauCeti.ExactStructure.AcyclicData.homotopyStep`, shared with maps from
-acyclic complexes to complexes of injectives, applied to `r.acyclicData`.
+Upwards, a correction $`\chi : X^{n+1} \longrightarrow X'^{n+1}` vanishing on $`Z^{n+1}`, and
+agreeing with $`\varphi^{n+1}` after the differential, induces $`Z^{n+2} \longrightarrow X'^{n+1}`.
+Its extension across $`Z^{n+2} \hookrightarrow X^{n+2}`, into the injective $`X'^{n+1}`, is a
+component $`h'` with $`d \gg h' = \chi`. The next correction is $`\varphi^{n+2} - h' \gg d`. This is
+the step {name}`TauCeti.ExactStructure.AcyclicData.homotopyStep`, shared with maps from acyclic
+complexes to complexes of injectives, applied to
+{name}`TauCeti.ExactStructure.CompleteResolution.acyclicData` of $`r`.
 
-Downwards, a correction `ω : Xⁿ⁺¹ ⟶ X'ⁿ⁺¹` vanishing after `X'ⁿ⁺¹ ↠ Z'ⁿ⁺²`, and agreeing with `φⁿ⁺¹`
-before the differential, corestricts to `Xⁿ⁺¹ ⟶ Z'ⁿ⁺¹`; its lift along `X'ⁿ ↠ Z'ⁿ⁺¹`, out of the
-projective `Xⁿ⁺¹`, is a component `h'` with `h' ≫ d = ω`. The next correction is `φⁿ - d ≫ h'`.
-This is the step `TauCeti.ExactStructure.AcyclicData.homotopyStepDown`, applied to
-`r'.acyclicData`.
+Downwards, a correction $`\omega : X^{n+1} \longrightarrow X'^{n+1}` vanishing after
+$`X'^{n+1} \twoheadrightarrow Z'^{n+2}`, and agreeing with $`\varphi^{n+1}` before the differential,
+corestricts to $`X^{n+1} \longrightarrow Z'^{n+1}`; its lift along
+$`X'^n \twoheadrightarrow Z'^{n+1}`, out of the projective $`X^{n+1}`, is a component $`h'` with
+$`h' \gg d = \omega`. The next correction is $`\varphi^n - d \gg h'`. This is the step
+{name}`TauCeti.ExactStructure.AcyclicData.homotopyStepDown`, applied to
+{name}`TauCeti.ExactStructure.CompleteResolution.acyclicData` of $`r'`.
 
-The corrections in degree zero and `-1` are `φ⁰ - c ≫ d` and `φ⁻¹ - d ≫ c`. -/
+The corrections in degree zero and $`-1` are $`\varphi^0 - c \gg d` and $`\varphi^{-1} - d \gg c`.
+-/
 
 variable (φ : r.complex ⟶ r'.complex)
 
-/-- The cancellation behind the downward step: if `d ≫ h' ≫ d = d ≫ φ` in degree `m`, then
-`φᵐ - d ≫ h'` vanishes after `X'ᵐ ↠ Z'ᵐ⁺¹`, since `Z'ᵐ⁺¹ ↪ X'ᵐ⁺¹` is a monomorphism. -/
+/-- The cancellation behind the downward step: if $`d \gg h' \gg d = d \gg \varphi` in degree
+{lean}`m`, then $`\varphi^m - d \gg h'` vanishes after $`X'^m \twoheadrightarrow Z'^{m+1}`, since
+$`Z'^{m+1} \hookrightarrow X'^{m+1}` is a monomorphism. -/
 private theorem sub_comp_π_eq_zero_of (m : ℤ) (h' : r.X (m + 1) ⟶ r'.X m)
     (H : r.d m ≫ h' ≫ r'.d m = r.d m ≫ φ.f (m + 1)) :
     (φ.f m - r.d m ≫ h') ≫ r'.π m = 0 := by
@@ -231,9 +259,9 @@ private theorem sub_comp_π_eq_zero_of (m : ℤ) (h' : r.X (m + 1) ⟶ r'.X m)
     f_comp_d, Category.assoc, H, sub_self]
 
 /-- The upward step of the null-homotopy: the shared step
-`TauCeti.ExactStructure.AcyclicData.homotopyStep` for the acyclicity data of `r` and the injective
-terms of `r'`, with the differentials of the spliced complexes written as those of the
-resolutions. -/
+{name}`TauCeti.ExactStructure.AcyclicData.homotopyStep` for the acyclicity data of {lean}`r` and the
+injective terms of {lean}`r'`, with the differentials of the spliced complexes written as those of
+the resolutions. -/
 private noncomputable def homUp (n : ℤ) (h : r.X (n + 1) ⟶ r'.X n)
     (hh : r.ι (n + 1) ≫ (φ.f (n + 1) - h ≫ r'.d n) = 0) :
     { h' : r.X (n + 1 + 1) ⟶ r'.X (n + 1) //
@@ -248,9 +276,9 @@ private noncomputable def homUp (n : ℤ) (h : r.X (n + 1) ⟶ r'.X n)
     exact r.acyclicData.i_comp_sub_homotopyStep_comp_d φ _ h hh'⟩
 
 /-- The downward step of the null-homotopy: the shared step
-`TauCeti.ExactStructure.AcyclicData.homotopyStepDown` for the acyclicity data of `r'` and the
-projective terms of `r`, with the differentials of the spliced complexes written as those of the
-resolutions. -/
+{name}`TauCeti.ExactStructure.AcyclicData.homotopyStepDown` for the acyclicity data of {lean}`r'`
+and the projective terms of {lean}`r`, with the differentials of the spliced complexes written as
+those of the resolutions. -/
 private noncomputable def homDown (n : ℤ) (h : r.X (n + 1 + 1) ⟶ r'.X (n + 1))
     (hh : (φ.f (n + 1) - r.d (n + 1) ≫ h) ≫ r'.π (n + 1) = 0) :
     { h' : r.X (n + 1) ⟶ r'.X n //
@@ -267,9 +295,10 @@ private noncomputable def homDown (n : ℤ) (h : r.X (n + 1 + 1) ⟶ r'.X (n + 1
 variable {f : r.Z 0 ⟶ r'.Z 0} (hφ : r.ι 0 ≫ φ.f 0 = f ≫ r'.ι 0)
   (c : r.X 0 ⟶ r'.X (Int.negSucc 0)) (hc : f = r.ι 0 ≫ c ≫ r'.π (Int.negSucc 0))
 
-/-! The two starting corrections, stated in degrees `0` and `-1`. They are the hypotheses of the
-first upward step in degree `n = -1` and of the first downward step in degree `n = -2`, whose
-indices `Int.negSucc 0 + 1` and `Int.negSucc 1 + 1` reduce to `0` and `Int.negSucc 0`. -/
+/-! The two starting corrections, stated in degrees $`0` and $`-1`. They are the hypotheses of the
+first upward step in degree $`n = -1` and of the first downward step in degree $`n = -2`, whose
+indices {lean}`Int.negSucc 0 + 1` and {lean}`Int.negSucc 1 + 1` reduce to $`0` and
+{lean}`Int.negSucc 0`. -/
 
 include hφ hc in
 private theorem ι_comp_sub_eq_zero :
@@ -278,9 +307,10 @@ private theorem ι_comp_sub_eq_zero :
   simp
 
 include hφ hc in
-/-- The start of the upward recursion: `ι_comp_sub_eq_zero` in the form taken by `homUp` in degree
-`-1`, whose differential `π₋₁ ≫ ι₀` is `r'.d (-1)`. The source of `c` is stated as degree `-1 + 1`,
-as in `homUp`, so that the difference is formed in a single morphism type. -/
+/-- The start of the upward recursion: {name}`ι_comp_sub_eq_zero` in the form taken by {name}`homUp`
+in degree $`-1`, whose differential $`\pi_{-1} \gg \iota_0` is {lean}`r'.d (-1)`. The source of
+{lean}`c` is stated as degree $`-1 + 1`, as in {name}`homUp`, so that the difference is formed in a
+single morphism type. -/
 private theorem ι_comp_sub_d_eq_zero :
     r.ι (Int.negSucc 0 + 1) ≫ (φ.f (Int.negSucc 0 + 1) -
       (show r.X (Int.negSucc 0 + 1) ⟶ r'.X (Int.negSucc 0) from c) ≫ r'.d (Int.negSucc 0)) = 0 := by
@@ -288,8 +318,8 @@ private theorem ι_comp_sub_d_eq_zero :
   exact ι_comp_sub_eq_zero φ hφ c hc
 
 include hφ hc in
-/-- The start of the downward recursion, from `ι_comp_sub_eq_zero` through
-`sub_comp_π_eq_zero_of` in degree `-1`. -/
+/-- The start of the downward recursion, from {name}`ι_comp_sub_eq_zero` through
+{name}`sub_comp_π_eq_zero_of` in degree $`-1`. -/
 private theorem sub_comp_π_eq_zero :
     (φ.f (Int.negSucc 0) - r.d (Int.negSucc 0) ≫ c) ≫ r'.π (Int.negSucc 0) = 0 := by
   have h := ι_comp_sub_eq_zero φ hφ c hc
@@ -298,8 +328,8 @@ private theorem sub_comp_π_eq_zero :
     rw [d_negSucc_zero, d_negSucc_zero, Category.assoc, Category.assoc, h]
   exact sub_comp_π_eq_zero_of φ (Int.negSucc 0) c H
 
-/-- The components `Xᵏ⁺¹ ⟶ X'ᵏ` of the null-homotopy in nonnegative degrees, by upward steps from
-the correction `φ⁰ - c ≫ d` in degree zero. -/
+/-- The components $`X^{k+1} \longrightarrow X'^k` of the null-homotopy in nonnegative degrees, by
+upward steps from the correction $`\varphi^0 - c \gg d` in degree zero. -/
 private noncomputable def homPos : ∀ k : ℕ,
     { h : r.X ((k : ℤ) + 1) ⟶ r'.X k //
       r.ι ((k : ℤ) + 1) ≫ (φ.f ((k : ℤ) + 1) - h ≫ r'.d k) = 0 }
@@ -310,8 +340,9 @@ private noncomputable def homPos : ∀ k : ℕ,
       let H := homUp φ k (homPos k).val (homPos k).property
       ⟨H.val, H.property.2⟩
 
-/-- The components `Xⁿ⁺¹ ⟶ X'ⁿ` of the null-homotopy in degrees `n = Int.negSucc (k + 1)`, by
-downward steps from the correction `φ⁻¹ - d ≫ c` in degree `-1`. -/
+/-- The components $`X^{n+1} \longrightarrow X'^n` of the null-homotopy in degrees
+{forward_lean}`n = Int.negSucc (k + 1)`, by downward steps from the correction
+$`\varphi^{-1} - d \gg c` in degree $`-1`. -/
 private noncomputable def homNeg : ∀ k : ℕ,
     { h : r.X (Int.negSucc (k + 1) + 1) ⟶ r'.X (Int.negSucc (k + 1)) //
       (φ.f (Int.negSucc (k + 1)) - r.d (Int.negSucc (k + 1)) ≫ h) ≫
@@ -323,14 +354,14 @@ private noncomputable def homNeg : ∀ k : ℕ,
       let H := homDown φ (Int.negSucc (k + 2)) (homNeg k).val (homNeg k).property
       ⟨H.val, H.property.2⟩
 
-/-- The components `Xⁿ⁺¹ ⟶ X'ⁿ` of the null-homotopy. -/
+/-- The components $`X^{n+1} \longrightarrow X'^n` of the null-homotopy. -/
 private noncomputable def homotopyHom : ∀ n : ℤ, r.X (n + 1) ⟶ r'.X n
   | Int.ofNat k => (homPos φ hφ c hc k).val
   | Int.negSucc 0 => c
   | Int.negSucc (k + 1) => (homNeg φ hφ c hc k).val
 
-/-! The equations of these recursions at the constructors of `ℤ` and at their successors, by
-`rfl`, as for the lift. -/
+/-! The equations of these recursions at the constructors of $`\mathbb{Z}` and at their successors,
+by {name}`rfl`, as for the lift. -/
 
 private theorem homPos_zero :
     (homPos φ hφ c hc 0).val =
@@ -372,10 +403,11 @@ private theorem homotopyHom_negSucc_one_add_one :
 private theorem homotopyHom_negSucc_add_two_add_one (k : ℕ) :
     homotopyHom φ hφ c hc (Int.negSucc (k + 2) + 1) = (homNeg φ hφ c hc k).val := rfl
 
-/-! The homotopy identities, one for each kind of degree: each is the equation `d ≫ h' = χ` or
-`h' ≫ d = ω` returned by the step that produced the component. After the equations above, the
-goal and that equation differ only in the indices `Int.ofNat k + 1` against `↑k + 1` and
-`Int.negSucc (k + 1) + 1` against `Int.negSucc k`, which `exact` identifies by reduction. -/
+/-! The homotopy identities, one for each kind of degree: each is the equation $`d \gg h' = \chi` or
+$`h' \gg d = \omega` returned by the step that produced the component. After the equations above,
+the goal and that equation differ only in the indices {forward_lean}`Int.ofNat k + 1` against
+{forward_lean}`↑k + 1` and {forward_lean}`Int.negSucc (k + 1) + 1` against
+{forward_lean}`Int.negSucc k`, which {tactic}`exact` identifies by reduction. -/
 
 private theorem comm_ofNat (k : ℕ) :
     φ.f (Int.ofNat k + 1) = r.d (Int.ofNat k + 1) ≫ homotopyHom φ hφ c hc (Int.ofNat k + 1) +
@@ -406,7 +438,7 @@ private theorem comm_negSucc_add_two (k : ℕ) :
   exact (homDown φ (Int.negSucc (k + 2)) (homNeg φ hφ c hc k).val
     (homNeg φ hφ c hc k).property).property.1.symm
 
-/-- The null-homotopy of a map of complexes lifting `f = ι₀ ≫ c ≫ π₋₁`. -/
+/-- The null-homotopy of a map of complexes lifting $`f = \iota_0 \gg c \gg \pi_{-1}`. -/
 private noncomputable def homotopyZeroOfEq : Homotopy φ 0 :=
   Homotopy.mkCochainComplexInt φ (homotopyHom φ hφ c hc) fun n => by
     rw [complex_d, complex_d]
@@ -419,8 +451,8 @@ private noncomputable def homotopyZeroOfEq : Homotopy φ 0 :=
 variable {φ}
 
 /-- A morphism of the objects of cycles in degree zero factoring through a projective-injective
-object factors as `ι₀ ≫ c ≫ π₋₁`, through the inflation `Z⁰ ↪ X⁰` and the deflation
-`X'⁻¹ ↠ Z'⁰`. -/
+object factors as $`\iota_0 \gg c \gg \pi_{-1}`, through the inflation $`Z^0 \hookrightarrow X^0`
+and the deflation $`X'^{-1} \twoheadrightarrow Z'^0`. -/
 private theorem exists_eq_ι_comp_comp_π (hf : E.projectiveInjective.FactorsThrough f) :
     ∃ c : r.X 0 ⟶ r'.X (Int.negSucc 0), f = r.ι 0 ≫ c ≫ r'.π (Int.negSucc 0) := by
   obtain ⟨Q, hQ, a, b, rfl⟩ := (ObjectProperty.factorsThrough_iff _ _).mp hf
@@ -428,7 +460,7 @@ private theorem exists_eq_ι_comp_comp_π (hf : E.projectiveInjective.FactorsThr
   exact ⟨hQ.2.factorThru (r.isInflation_ι 0) a ≫
       hQ.1.factorThru (r'.isDeflation_π (Int.negSucc 0)) b, by simp⟩
 
-/-- **The homotopy criterion.** A map of complexes lifting a morphism that factors through a
+/-- *The homotopy criterion.* A map of complexes lifting a morphism that factors through a
 projective-injective object is null-homotopic. -/
 noncomputable def liftHomotopyZero (φ : r.complex ⟶ r'.complex)
     (hφ : r.ι 0 ≫ φ.f 0 = f ≫ r'.ι 0) (hf : E.projectiveInjective.FactorsThrough f) :
@@ -436,8 +468,8 @@ noncomputable def liftHomotopyZero (φ : r.complex ⟶ r'.complex)
   homotopyZeroOfEq φ hφ (exists_eq_ι_comp_comp_π hf).choose
     (exists_eq_ι_comp_comp_π hf).choose_spec
 
-/-- Conversely, if a map of complexes lifting `f` is null-homotopic, then `f` factors through
-the projective-injective term `X⁰`. -/
+/-- Conversely, if a map of complexes lifting {lean}`f` is null-homotopic, then {lean}`f` factors
+through the projective-injective term $`X^0`. -/
 theorem factorsThrough_of_homotopy (hφ : r.ι 0 ≫ φ.f 0 = f ≫ r'.ι 0) (h : Homotopy φ 0) :
     E.projectiveInjective.FactorsThrough f := by
   have hcomm := h.comm 0
@@ -450,10 +482,10 @@ theorem factorsThrough_of_homotopy (hφ : r.ι 0 ≫ φ.f 0 = f ≫ r'.ι 0) (h 
   rw [this]
   exact ObjectProperty.factorsThrough_comp _ (r.projectiveInjective 0) (r.ι 0) _
 
-/-- A map of complexes lifting `f` is null-homotopic if and only if `f` factors through a
-projective-injective object. When `E` is Frobenius, this says that `f` vanishes in the stable
-category, by `TauCeti.ExactStructure.IsFrobenius.projectiveInjective_eq_isProjective` and
-`TauCeti.ExactStructure.projectiveStableFunctor_map_eq_zero_iff`. -/
+/-- A map of complexes lifting {lean}`f` is null-homotopic if and only if {lean}`f` factors through
+a projective-injective object. When {lean}`E` is Frobenius, this says that {lean}`f` vanishes in the
+stable category, by {name}`TauCeti.ExactStructure.IsFrobenius.projectiveInjective_eq_isProjective`
+and {name}`TauCeti.ExactStructure.projectiveStableFunctor_map_eq_zero_iff`. -/
 theorem nonempty_homotopy_zero_iff (hφ : r.ι 0 ≫ φ.f 0 = f ≫ r'.ι 0) :
     Nonempty (Homotopy φ 0) ↔ E.projectiveInjective.FactorsThrough f :=
   ⟨fun ⟨h⟩ => factorsThrough_of_homotopy hφ h, fun hf => ⟨liftHomotopyZero φ hφ hf⟩⟩
@@ -475,7 +507,7 @@ noncomputable def liftCompHomotopy (r'' : E.CompleteResolution) (f : r.Z 0 ⟶ r
     (g : r'.Z 0 ⟶ r''.Z 0) : Homotopy (lift r r'' (f ≫ g)) (lift r r' f ≫ lift r' r'' g) :=
   liftHomotopy (f ≫ g) _ _ (by simp) (by simp)
 
-/-- **Uniqueness of complete resolutions up to homotopy.** Complete resolutions whose objects of
+/-- *Uniqueness of complete resolutions up to homotopy.* Complete resolutions whose objects of
 cycles in degree zero are isomorphic have homotopy equivalent complexes. -/
 noncomputable def homotopyEquiv (e : r.Z 0 ≅ r'.Z 0) : HomotopyEquiv r.complex r'.complex where
   hom := lift r r' e.hom
@@ -483,25 +515,25 @@ noncomputable def homotopyEquiv (e : r.Z 0 ≅ r'.Z 0) : HomotopyEquiv r.complex
   homotopyHomInvId := liftHomotopy (𝟙 _) _ _ (by simp) (by simp)
   homotopyInvHomId := liftHomotopy (𝟙 _) _ _ (by simp) (by simp)
 
-/-- The homotopy equivalence induces `e.hom` on the objects of cycles in degree zero. -/
+/-- The homotopy equivalence induces {lean}`e.hom` on the objects of cycles in degree zero. -/
 @[reassoc (attr := simp)]
 theorem ι_homotopyEquiv_hom_f_zero (e : r.Z 0 ≅ r'.Z 0) :
     r.ι 0 ≫ (homotopyEquiv r r' e).hom.f 0 = e.hom ≫ r'.ι 0 :=
   ι_lift_f_zero r r' e.hom
 
-/-- The homotopy equivalence induces `e.inv` on the objects of cycles in degree zero. -/
+/-- The homotopy equivalence induces {lean}`e.inv` on the objects of cycles in degree zero. -/
 @[reassoc (attr := simp)]
 theorem ι_homotopyEquiv_inv_f_zero (e : r.Z 0 ≅ r'.Z 0) :
     r'.ι 0 ≫ (homotopyEquiv r r' e).inv.f 0 = e.inv ≫ r.ι 0 :=
   ι_lift_f_zero r' r e.inv
 
-/-- The morphism of cycles induced by the homotopy equivalence is `e.hom`. -/
+/-- The morphism of cycles induced by the homotopy equivalence is {lean}`e.hom`. -/
 @[simp]
 theorem cyclesMap_homotopyEquiv_hom (e : r.Z 0 ≅ r'.Z 0) :
     cyclesMap (homotopyEquiv r r' e).hom = e.hom := by
   simp [← cancel_mono (r'.ι 0)]
 
-/-- The morphism of cycles induced by the inverse homotopy equivalence is `e.inv`. -/
+/-- The morphism of cycles induced by the inverse homotopy equivalence is {lean}`e.inv`. -/
 @[simp]
 theorem cyclesMap_homotopyEquiv_inv (e : r.Z 0 ≅ r'.Z 0) :
     cyclesMap (homotopyEquiv r r' e).inv = e.inv := by

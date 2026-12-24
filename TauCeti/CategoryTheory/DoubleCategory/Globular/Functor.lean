@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Pasting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict double functors on globular cells
@@ -16,14 +19,16 @@ hom-categories. The image of a globular cell is its image square, transported al
 preservation of the identity edges. Thus arbitrary and invertible globular cells map to
 corresponding globular cells, and acting on any boundary of a square commutes with its image.
 
-These operations let comparison isomorphisms for path representations be mapped using
-ordinary functors and `Functor.mapIso`. They also transport globular pasting along
-`horizontalCompComparison` and `verticalCompComparison`, and cancel heterogeneously for
-strict double functors whose composite is the identity. Both directions are obtained from
-the horizontal construction by transposing strict double functors.
+These operations let comparison isomorphisms for path representations be mapped using ordinary
+functors and {name (full := CategoryTheory.Functor.mapIso)}`Functor.mapIso`. They also transport
+globular pasting along
+{forward (full := TauCeti.StrictDoubleFunctor.horizontalCompComparison)}`horizontalCompComparison`
+and {forward (full := TauCeti.StrictDoubleFunctor.verticalCompComparison)}`verticalCompComparison`,
+and cancel heterogeneously for strict double functors whose composite is the identity. Both
+directions are obtained from the horizontal construction by transposing strict double functors.
 
 The globular presentation follows A. D. Fairbanks and M. Shulman, *Doubly weak double
-categories*, Applied Categorical Structures **34** (2026), article 26, Definitions 3.1–3.3.
+categories*, Applied Categorical Structures *34* (2026), article 26, Definitions 3.1–3.3.
 -/
 
 public section
@@ -212,7 +217,7 @@ end BoundaryChange
 section PastingAndCancellation
 
 /-- Horizontal globular action transports pasting of horizontal globular cells along the
-natural comparison `horizontalCompComparison`. -/
+natural comparison {name}`horizontalCompComparison`. -/
 theorem horizontalGlobularFunctor_map_hCompHom (F : StrictDoubleFunctor D₁ D₂)
     {a b c : O₁} {p p' : Edge H₁ a b} {q q' : Edge H₁ b c}
     (σp : (⟨p⟩ : D₁.HorizontalGlobular a b) ⟶ ⟨p'⟩)
@@ -260,7 +265,7 @@ theorem horizontalGlobularFunctor_mapIso_hCompIso (F : StrictDoubleFunctor D₁ 
   exact h
 
 /-- Vertical globular action transports pasting of vertical globular cells along the
-natural comparison `verticalCompComparison`. -/
+natural comparison {name}`verticalCompComparison`. -/
 theorem verticalGlobularFunctor_map_hCompHom (F : StrictDoubleFunctor D₁ D₂)
     {a b c : O₁} {p p' : Edge V₁ a b} {q q' : Edge V₁ b c}
     (τp : (⟨p⟩ : D₁.VerticalGlobular a b) ⟶ ⟨p'⟩)

@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo double categories: data, axioms, frame transport, and globular cells
 
-A pseudo double category on a category `D` consists of:
-* objects and *tight* arrows forming the category `D`,
-* *loose* arrows (also called proarrows) `m : Loose a b` between objects `a b : D`, with loose
-  identities `looseId a` and loose composition `m ⊙ n`, associative and unital up to coherent
-  globular isomorphism, and
-* *cells* `Cell m n f g` with boundary `(top, bottom, left, right)`:
+A pseudo double category on a category $`D` consists of:
+* objects and _tight_ arrows forming the category $`D`,
+* _loose_ arrows (also called proarrows) $`m : \operatorname{Loose}(a, b)` between objects
+  $`a, b : D`, with loose identities $`\operatorname{looseId}(a)` and loose composition
+  $`m \odot n`, associative and unital up to coherent globular isomorphism, and
+* _cells_ $`\operatorname{Cell}(m, n, f, g)` with boundary
+  $`(\mathrm{top}, \mathrm{bottom}, \mathrm{left}, \mathrm{right})`:
 
-```text
+```
         m
    a ───/──→ b
    │         │
@@ -27,45 +31,55 @@ A pseudo double category on a category `D` consists of:
         n
 ```
 
-where `m : Loose a b` and `n : Loose c d` are loose arrows and `f : a ⟶ c` and `g : b ⟶ d` are
-tight frames. Cells compose strictly along loose arrows (*tight composition* `vcomp`) and weakly
-along tight arrows (*loose composition* `hcomp`).
+where $`m : \operatorname{Loose}(a, b)` and $`n : \operatorname{Loose}(c, d)` are loose arrows and
+$`f : a \longrightarrow c` and $`g : b \longrightarrow d` are tight frames. Cells compose strictly
+along loose arrows (_tight composition_
+{forward (full := TauCeti.PseudoDoubleCategoryStruct.vcomp)}`vcomp`) and weakly along tight arrows
+(_loose composition_ {forward (full := TauCeti.PseudoDoubleCategoryStruct.hcomp)}`hcomp`).
 
 Terminology varies across the literature: tight and loose correspond to Shulman's "vertical" and
 "horizontal", Grandis–Paré's "horizontal" and "vertical" (reversed), and Lambert's "arrow" and
 "proarrow".
 
-Tight composition of cells takes implicit composite frames determined by auto-parameter proofs
-of the two frame equalities (as in the proof arguments of Mathlib's `Pseudofunctor.mapComp'`),
-avoiding heterogeneous equality or `eqToHom` casts in the axioms.
+Tight composition of cells takes implicit composite frames determined by auto-parameter proofs of
+the two frame equalities (as in the proof arguments of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor")}`CategoryTheory.Pseudofunctor.mapComp'`),
+avoiding heterogeneous equality or {name}`CategoryTheory.eqToHom` casts in the axioms.
 
 ## Main declarations
 
-* `TauCeti.PseudoDoubleCategoryStruct`: the operations of a pseudo double category on a category
-  `D`, together with the scoped notation `m ⊙ n` for `looseComp m n`.
-* `TauCeti.PseudoDoubleCategory`: the axioms of a pseudo double category, including tight
-  unitality and associativity, functoriality of `unitCell` and `hcomp`, the interchange law,
+* {forward}`TauCeti.PseudoDoubleCategoryStruct`: the operations of a pseudo double category on a
+  category $`D`, together with the scoped notation $`m \odot n` for
+  $`\operatorname{looseComp}(m, n)`.
+* {forward}`TauCeti.PseudoDoubleCategory`: the axioms of a pseudo double category, including tight
+  unitality and associativity, functoriality of
+  {forward (full := TauCeti.PseudoDoubleCategoryStruct.unitCell)}`unitCell` and
+  {forward (full := TauCeti.PseudoDoubleCategoryStruct.hcomp)}`hcomp`, the interchange law,
   naturality of the unitors and associator against all cells, and the pentagon and triangle
   identities.
-* `TauCeti.PseudoDoubleCategoryStruct.Loose.cast`: transport of a loose arrow along equalities of
-  its endpoints.
-* `TauCeti.PseudoDoubleCategoryStruct.Cell.cast`: transport of a cell along equalities of its
-  two tight frames, with compatibility lemmas for `vcomp`, `hcomp`, and `unitCell`.
-  `TauCeti.PseudoDoubleCategoryStruct.Cell.castEndpoints` also transports endpoints.
-* `TauCeti.Globular`: globular cells (cells with identity tight frames), with identity, tight
-  composition, whiskering, interchange, naturality, pentagon, and triangle.
-* `TauCeti.LooseHom`: the category of loose arrows with fixed endpoints and globular cells,
-  together with endpoint transport (`LooseHom.castFunctor`) and equality-frame conversion
-  (`LooseHom.globularOfEqToHom`).
+* {forward}`TauCeti.PseudoDoubleCategoryStruct.Loose.cast`: transport of a loose arrow along
+  equalities of its endpoints.
+* {forward}`TauCeti.PseudoDoubleCategoryStruct.Cell.cast`: transport of a cell along equalities of
+  its two tight frames, with compatibility lemmas for
+  {forward (full := TauCeti.PseudoDoubleCategoryStruct.vcomp)}`vcomp`,
+  {forward (full := TauCeti.PseudoDoubleCategoryStruct.hcomp)}`hcomp`, and
+  {forward (full := TauCeti.PseudoDoubleCategoryStruct.unitCell)}`unitCell`.
+  {forward}`TauCeti.PseudoDoubleCategoryStruct.Cell.castEndpoints` also transports endpoints.
+* {forward}`TauCeti.Globular`: globular cells (cells with identity tight frames), with identity,
+  tight composition, whiskering, interchange, naturality, pentagon, and triangle.
+* {forward}`TauCeti.LooseHom`: the category of loose arrows with fixed endpoints and globular cells,
+  together with endpoint transport
+  ({forward (full := TauCeti.LooseHom.castFunctor)}`LooseHom.castFunctor`) and equality-frame
+  conversion ({forward (full := TauCeti.LooseHom.globularOfEqToHom)}`LooseHom.globularOfEqToHom`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
-  Definition 2.1. Note that the printed text of Definition 2.1 has `R(M ⊙ N) = RM`; the
-  correct equation is `R(M ⊙ N) = RN`.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+  Definition 2.1. Note that the printed text of Definition 2.1 has $`R(M \odot N) = RM`; the
+  correct equation is $`R(M \odot N) = RN`.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
 -/
 
 public section
@@ -77,14 +91,15 @@ namespace TauCeti
 open CategoryTheory
 
 /-- The operations of a pseudo double category whose tight arrows are the morphisms of the
-category `D`. The axioms are given by `TauCeti.PseudoDoubleCategory`. -/
+category {lean}`D`. The axioms are given by {forward}`TauCeti.PseudoDoubleCategory`. -/
 class PseudoDoubleCategoryStruct (D : Type u) [Category.{v} D] where
-  /-- Loose arrows (proarrows) between objects of `D`. -/
+  /-- Loose arrows (proarrows) between objects of {lean}`D`. -/
   Loose : D → D → Type w
-  /-- Cells with boundary `(top, bottom, left, right)`, where `top` and `bottom` are loose
-  arrows and `left` and `right` are the tight frames. -/
+  /-- Cells with boundary $`(\mathrm{top}, \mathrm{bottom}, \mathrm{left}, \mathrm{right})`, where
+  $`\mathrm{top}` and $`\mathrm{bottom}` are loose arrows and {tactic}`left` and {tactic}`right` are
+  the tight frames. -/
   Cell : ∀ {a b c d : D}, Loose a b → Loose c d → (a ⟶ c) → (b ⟶ d) → Type x
-  /-- The loose identity on an object `a`. -/
+  /-- The loose identity on an object {lean}`a`. -/
   looseId : ∀ a : D, Loose a a
   /-- Loose composition of loose arrows, in diagrammatic order. -/
   looseComp : ∀ {a b c : D}, Loose a b → Loose b c → Loose a c
@@ -97,7 +112,7 @@ class PseudoDoubleCategoryStruct (D : Type u) [Category.{v} D] where
     Cell m n f g → Cell n p f' g' →
     (hf : f ≫ f' = f'' := by cat_disch) → (hg : g ≫ g' = g'' := by cat_disch) →
     Cell m p f'' g''
-  /-- The unit cell of a tight arrow `f : a ⟶ c`. -/
+  /-- The unit cell of a tight arrow $`f : a \longrightarrow c`. -/
   unitCell : ∀ {a c : D} (f : a ⟶ c), Cell (looseId a) (looseId c) f f
   /-- Loose composition of cells along a common tight frame. -/
   hcomp : ∀ {a b c a' b' c' : D} {m : Loose a b} {m' : Loose b c}
@@ -126,8 +141,8 @@ end PseudoDoubleCategoryStruct
 
 open PseudoDoubleCategoryStruct
 
-/-- A pseudo double category whose tight arrows are the morphisms of the category `D`: the
-operations of `TauCeti.PseudoDoubleCategoryStruct` subject to the coherence and functoriality
+/-- A pseudo double category whose tight arrows are the morphisms of the category {lean}`D`: the
+operations of {name}`TauCeti.PseudoDoubleCategoryStruct` subject to the coherence and functoriality
 axioms of Shulman, Definition 2.1. -/
 class PseudoDoubleCategory (D : Type u) [Category.{v} D] extends
     PseudoDoubleCategoryStruct.{u, v, w, x} D where
@@ -548,7 +563,7 @@ theorem comp_def {a b : D} {m n p : Loose a b} (α : Globular m n) (β : Globula
     Globular.comp α β = vcomp α β (Category.id_comp _) (Category.id_comp _) := (rfl)
 
 /-- Vertically composing a frame-cast globular cell on the left with a globular cell transports
-the frame cast outside `Globular.comp`. -/
+the frame cast outside {name}`Globular.comp`. -/
 theorem vcomp_cast_left {a b : D} {m n p : Loose a b} {f f' : a ⟶ a} {g g' : b ⟶ b}
     (α : Globular m n) (β : Globular n p) (hf : 𝟙 a = f) (hg : 𝟙 b = g)
     (hf' : f ≫ 𝟙 a = f') (hg' : g ≫ 𝟙 b = g') :
@@ -562,7 +577,7 @@ theorem vcomp_cast_left {a b : D} {m n p : Loose a b} {f f' : a ⟶ a} {g g' : b
   rfl
 
 /-- Vertically composing a globular cell on the left with a frame-cast globular cell transports
-the frame cast outside `Globular.comp`. -/
+the frame cast outside {name}`Globular.comp`. -/
 theorem vcomp_cast_right {a b : D} {m n p : Loose a b} {f f' : a ⟶ a} {g g' : b ⟶ b}
     (α : Globular m n) (β : Globular n p) (hf : 𝟙 a = f) (hg : 𝟙 b = g)
     (hf' : 𝟙 a ≫ f = f') (hg' : 𝟙 b ≫ g = g') :
@@ -1009,7 +1024,7 @@ theorem hcomp_vcomp_cellId {a₁ a₂ a₃ b c : D}
   exact hi
 
 /-- Loose composition with a tight composite on the right factors as a tight composite of loose
-composites, with the second factor whiskered on the left by the identity cell on `n`. -/
+composites, with the second factor whiskered on the left by the identity cell on {lean}`n`. -/
 theorem hcomp_vcomp_right {a b c a' b' d' c' : D}
     {m : Loose a b} {n : Loose a' b'} {m' : Loose b c} {n₁' : Loose b' d'} {n' : Loose b' c'}
     {f : a ⟶ a'} {g : b ⟶ b'} {h₁ : c ⟶ d'} {h₂ : d' ⟶ c'} {h₃ : c ⟶ c'}
@@ -1021,7 +1036,8 @@ theorem hcomp_vcomp_right {a b c a' b' d' c' : D}
   rw [PseudoDoubleCategory.vcomp_id] at hi
   exact hi
 
-/-- Interchange two horizontal composites whose right factors are cast identity cells on `q`. -/
+/-- Interchange two horizontal composites whose right factors are cast identity cells on {lean}`q`.
+-/
 theorem vcomp_hcomp_cellId_cast_right
     {a₁ a₂ a₃ b c : D} {m₁ : Loose a₁ b} {m₂ : Loose a₂ b} {m₃ : Loose a₃ b} {q : Loose b c}
     {f₁ : a₁ ⟶ a₂} {f₂ : a₂ ⟶ a₃} {f₃ : a₁ ⟶ a₃}
@@ -1037,7 +1053,8 @@ theorem vcomp_hcomp_cellId_cast_right
   simp only [Cell.cast_rfl]
   exact (hcomp_vcomp_cellId hf α β).symm
 
-/-- Interchange two horizontal composites whose left factors are cast identity cells on `q`. -/
+/-- Interchange two horizontal composites whose left factors are cast identity cells on {lean}`q`.
+-/
 theorem vcomp_hcomp_cellId_cast_left
     {a b c₁ c₂ c₃ : D} {q : Loose a b} {m₁ : Loose b c₁} {m₂ : Loose b c₂} {m₃ : Loose b c₃}
     {f₁ f₂ f₃ : a ⟶ a} {g₁ g₂ : b ⟶ b}
@@ -1056,8 +1073,9 @@ theorem vcomp_hcomp_cellId_cast_left
   rw [vcomp_id] at hi
   exact hi.symm
 
-/-- Horizontal composition of `vcomp α u` on the left with `vcomp v β` on the right, for globular
-`α` and `β`, factors by whiskering `α` before `hcomp u v` and `β` after it. -/
+/-- Horizontal composition of {lean}`vcomp α u` on the left with {lean}`vcomp v β` on the right, for
+globular {lean}`α` and {lean}`β`, factors by whiskering {lean}`α` before {lean}`hcomp u v` and
+{lean}`β` after it. -/
 theorem hcomp_vcomp_globular_left_right
     {a b c a' b' c' : D} {m₀ m₁ : Loose a b} {n : Loose b c} {p : Loose a' b'}
     {m₂ m₃ : Loose b' c'} {f₁ f₁' : a ⟶ a'} {f₂ : b ⟶ b'} {f₃ f₃' : c ⟶ c'}
@@ -1086,8 +1104,9 @@ theorem hcomp_vcomp_globular_left_right
   symm
   rw [Globular.whiskerRight_def, Globular.whiskerLeft_def, ih1, ih2, id_vcomp, vcomp_id]
 
-/-- Horizontal composition of `vcomp v β` on the left with `vcomp α u` on the right, for globular
-`α` and `β`, factors by whiskering `α` before `hcomp v u` and `β` after it. -/
+/-- Horizontal composition of {lean}`vcomp v β` on the left with {lean}`vcomp α u` on the right, for
+globular {lean}`α` and {lean}`β`, factors by whiskering {lean}`α` before {lean}`hcomp v u` and
+{lean}`β` after it. -/
 theorem hcomp_vcomp_globular_right_left
     {a b c a' b' c' : D} {n : Loose a b} {m₀ m₁ : Loose b c} {m₂ m₃ : Loose a' b'}
     {p : Loose b' c'} {f₁ f₁' : a ⟶ a'} {f₂ : b ⟶ b'} {f₃ f₃' : c ⟶ c'}
@@ -1116,8 +1135,8 @@ theorem hcomp_vcomp_globular_right_left
   symm
   rw [Globular.whiskerLeft_def, Globular.whiskerRight_def, ih1, ih2, id_vcomp, vcomp_id]
 
-/-- An equality of globular composites yields the corresponding equality of `vcomp` composites with
-arbitrary identity-composite frame proofs. -/
+/-- An equality of globular composites yields the corresponding equality of {name}`vcomp` composites
+with arbitrary identity-composite frame proofs. -/
 theorem vcomp_eq_of_globular {a b : D} {m n₁ n₂ p : Loose a b}
     (α₁ : Globular m n₁) (β₁ : Globular n₁ p) (α₂ : Globular m n₂) (β₂ : Globular n₂ p)
     (h : Globular.comp α₁ β₁ = Globular.comp α₂ β₂)

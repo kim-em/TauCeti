@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Frobenius
 public import TauCeti.CategoryTheory.Products.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of exact categories
@@ -24,32 +27,35 @@ This also supplies the exact structure used to compare stable categories with th
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.prod`: the componentwise exact structure on a product category.
+* {forward}`TauCeti.ExactStructure.prod`: the componentwise exact structure on a product category.
 
 ## Main results
 
-* `TauCeti.isKernelCokernelPair_prod`: a short complex in a product whose two projections are
-  kernel–cokernel pairs is a kernel–cokernel pair.
-* `TauCeti.ExactStructure.prod_conflation_iff`: a short complex in the product is a conflation
-  exactly when both projected short complexes are conflations.
-* `TauCeti.ExactStructure.prod_isInflation_iff` and
-  `TauCeti.ExactStructure.prod_isDeflation_iff`: inflations and deflations are characterized
-  componentwise.
-* `TauCeti.ExactStructure.isConflationExact_fst_prod` and
-  `TauCeti.ExactStructure.isConflationExact_snd_prod`: the two projections preserve conflations.
-* `TauCeti.ExactStructure.isConflationExact_sectL_prod` and
-  `TauCeti.ExactStructure.isConflationExact_sectR_prod`: the zero-section functors preserve
+* {forward}`TauCeti.isKernelCokernelPair_prod`: a short complex in a product whose two projections
+  are kernel–cokernel pairs is a kernel–cokernel pair.
+* {forward}`TauCeti.ExactStructure.prod_conflation_iff`: a short complex in the product is a
+  conflation exactly when both projected short complexes are conflations.
+* {forward}`TauCeti.ExactStructure.prod_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.prod_isDeflation_iff`: inflations and deflations are
+  characterized componentwise.
+* {forward}`TauCeti.ExactStructure.isConflationExact_fst_prod` and
+  {forward}`TauCeti.ExactStructure.isConflationExact_snd_prod`: the two projections preserve
   conflations.
-* `TauCeti.ExactStructure.IsConflationExact.prod`: the product of two conflation-exact functors
-  is conflation-exact for the product structures.
-* `TauCeti.ExactStructure.prod_isProjective_iff` and `.prod_isInjective_iff`: relative
-  projectivity and injectivity are componentwise.
-* `TauCeti.ExactStructure.IsFrobenius.prod`: a product of Frobenius exact categories is Frobenius.
+* {forward}`TauCeti.ExactStructure.isConflationExact_sectL_prod` and
+  {forward}`TauCeti.ExactStructure.isConflationExact_sectR_prod`: the zero-section functors preserve
+  conflations.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.prod`: the product of two conflation-exact
+  functors is conflation-exact for the product structures.
+* {forward}`TauCeti.ExactStructure.prod_isProjective_iff` and
+  {forward}`TauCeti.ExactStructure.prod_isInjective_iff`: relative projectivity and injectivity are
+  componentwise.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.prod`: a product of Frobenius exact categories is
+  Frobenius.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Definition 2.1.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Definition 2.1.
 -/
 
 public section
@@ -179,7 +185,7 @@ private theorem prod_hasPullbacks : (prodConflationClass E E').deflations.HasPul
     · simpa [fst] using IsPullback.of_hasPullback f.1 g.1
     · simpa [snd] using IsPullback.of_hasPullback f.2 g.2
 
-/-- **The componentwise exact structure on a product category.** A short complex is a
+/-- *The componentwise exact structure on a product category.* A short complex is a
 conflation when each of its two projections is a conflation. -/
 noncomputable def prod : ExactStructure (C × D) where
   toConflationClass := prodConflationClass E E'

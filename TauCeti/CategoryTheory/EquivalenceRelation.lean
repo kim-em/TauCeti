@@ -6,38 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.EquivalenceRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal equivalence relations through their points
 
-A pair of parallel morphisms `p₁ p₂ : R ⟶ X` admitting a pullback of `p₂` and `p₁` is an internal
-equivalence relation (`CategoryTheory.IsEquivalenceRelation`) exactly when it is jointly monic
-and, for every object `T`, the relation on `T ⟶ X` relating `r ≫ p₁` to `r ≫ p₂` for `r : T ⟶ R`
-is an equivalence relation (Stacks, Definition 39.3.1 (022P), for schemes).
+A pair of parallel morphisms $`p_1 p_2 : R \longrightarrow X` admitting a pullback of $`p_2` and
+$`p_1` is an internal equivalence relation ({name}`CategoryTheory.IsEquivalenceRelation`) exactly
+when it is jointly monic and, for every object $`T`, the relation on $`T \longrightarrow X` relating
+$`r \gg p_1` to $`r \gg p_2` for $`r : T \longrightarrow R` is an equivalence relation (Stacks,
+Definition 39.3.1 (022P), for schemes).
 
 ## Main results
 
-* `TauCeti.CategoryTheory.Rel.ofPairHom p₁ p₂ T`: the relation on `T ⟶ X` given by `p₁` and `p₂`,
-  characterized by `TauCeti.CategoryTheory.Rel.ofPairHom_iff`.
-* `CategoryTheory.EquivalenceRelation.equivalence_ofPairHom`: an internal equivalence relation
-  induces an equivalence relation on `T ⟶ X` for every `T`.
-* `TauCeti.CategoryTheory.isEquivalenceRelation_iff`: if the pullback of `p₂` and `p₁` exists,
-  then `p₁, p₂` is an internal equivalence relation if and only if it is jointly monic and
-  `Rel.ofPairHom p₁ p₂ T` is an equivalence for every `T`.
-* `CategoryTheory.IsEquivalenceRelation.refl`, `.symm`, `.trans`: chosen reflexivity, symmetry
-  and transitivity morphisms of an internal equivalence relation, with their laws.
-* `CategoryTheory.IsEquivalenceRelation.swap`: exchanging the projections of an internal
+* {forward}`TauCeti.CategoryTheory.Rel.ofPairHom`: the relation on $`T \longrightarrow X` given by
+  $`p_1` and $`p_2`, characterized by {forward}`TauCeti.CategoryTheory.Rel.ofPairHom_iff`.
+* {forward}`CategoryTheory.EquivalenceRelation.equivalence_ofPairHom`: an internal equivalence
+  relation induces an equivalence relation on $`T \longrightarrow X` for every $`T`.
+* {forward}`TauCeti.CategoryTheory.isEquivalenceRelation_iff`: if the pullback of $`p_2` and $`p_1`
+  exists, then $`p_1, p_2` is an internal equivalence relation if and only if it is jointly monic
+  and the relation {forward (full := TauCeti.CategoryTheory.Rel.ofPairHom)}`Rel.ofPairHom` of
+  $`p_1, p_2` on $`T \longrightarrow X` is an equivalence for every $`T`.
+* {forward}`CategoryTheory.IsEquivalenceRelation.refl`,
+  {forward}`CategoryTheory.IsEquivalenceRelation.symm`,
+  {forward}`CategoryTheory.IsEquivalenceRelation.trans`: chosen reflexivity, symmetry and
+  transitivity morphisms of an internal equivalence relation, with their laws.
+* {forward}`CategoryTheory.IsEquivalenceRelation.swap`: exchanging the projections of an internal
   equivalence relation gives an internal equivalence relation.
-* `CategoryTheory.IsKernelPair.isEquivalenceRelation`: a kernel pair is an internal equivalence
-  relation, and `CategoryTheory.IsEquivalenceRelation.id`: so is the diagonal.
-* `TauCeti.CategoryTheory.restrictRel f p₁ p₂`: the restriction `R ×_{X × X} (Y × Y)` of a pair
-  `p₁ p₂ : R ⟶ X` along `f : Y ⟶ X`, with projections `restrictRel.fst` and `restrictRel.snd`.
-  It relates `a` to `b` exactly when `p₁, p₂` relates `f a` to `f b`
-  (`TauCeti.CategoryTheory.restrictRel.ofPairHom_iff`).
-* `CategoryTheory.IsEquivalenceRelation.restrictRel`: the restriction of an internal equivalence
-  relation is an internal equivalence relation (Stacks, Lemma 39.3.2 (02V8), for schemes), and
-  `CategoryTheory.IsKernelPair.restrictRel`: restricting the kernel pair of `φ` along `f` gives
-  the kernel pair of `f ≫ φ`.
+* {forward}`CategoryTheory.IsKernelPair.isEquivalenceRelation`: a kernel pair is an internal
+  equivalence relation, and {forward}`CategoryTheory.IsEquivalenceRelation.id`: so is the diagonal.
+* {forward}`TauCeti.CategoryTheory.restrictRel`: the restriction
+  $`R \times_{X \times X} (Y \times Y)` of a pair $`p_1 p_2 : R \longrightarrow X` along
+  $`f : Y \longrightarrow X`, with projections
+  {forward (full := TauCeti.CategoryTheory.restrictRel.fst)}`restrictRel.fst` and
+  {forward (full := TauCeti.CategoryTheory.restrictRel.snd)}`restrictRel.snd`. It relates $`a` to
+  $`b` exactly when $`p_1, p_2` relates $`f(a)` to $`f(b)`
+  ({forward}`TauCeti.CategoryTheory.restrictRel.ofPairHom_iff`).
+* {forward}`CategoryTheory.IsEquivalenceRelation.restrictRel`: the restriction of an internal
+  equivalence relation is an internal equivalence relation (Stacks, Lemma 39.3.2 (02V8), for
+  schemes), and {forward}`CategoryTheory.IsKernelPair.restrictRel`: restricting the kernel pair of
+  $`\varphi` along $`f` gives the kernel pair of $`f \gg \varphi`.
 
 ## References
 
@@ -54,15 +64,16 @@ open _root_.CategoryTheory Limits
 
 variable {C : Type*} [Category* C] {R X : C}
 
-/-- The relation on morphisms `T ⟶ X` given by a pair `p₁ p₂ : R ⟶ X`: `a` is related to `b` when
-`a = r ≫ p₁` and `b = r ≫ p₂` for some `r : T ⟶ R`. -/
+/-- The relation on morphisms $`T \longrightarrow X` given by a pair
+$`p_1 p_2 : R \longrightarrow X`: {lean}`a` is related to {lean}`b` when $`a = r \gg p_1` and
+$`b = r \gg p_2` for some $`r : T \longrightarrow R`. -/
 def Rel.ofPairHom (p₁ p₂ : R ⟶ X) (T : C) (a b : T ⟶ X) : Prop :=
   ∃ r : T ⟶ R, r ≫ p₁ = a ∧ r ≫ p₂ = b
 
 variable {p₁ p₂ : R ⟶ X}
 
-/-- `a` and `b` are related by `Rel.ofPairHom p₁ p₂ T` when `a = r ≫ p₁` and `b = r ≫ p₂` for some
-`r : T ⟶ R`. -/
+/-- {lean}`a` and {lean}`b` are related by {lean}`Rel.ofPairHom p₁ p₂ T` when $`a = r \gg p_1` and
+$`b = r \gg p_2` for some $`r : T \longrightarrow R`. -/
 theorem Rel.ofPairHom_iff {T : C} {a b : T ⟶ X} :
     Rel.ofPairHom p₁ p₂ T a b ↔ ∃ r : T ⟶ R, r ≫ p₁ = a ∧ r ≫ p₂ = b := (Iff.rfl)
 
@@ -74,8 +85,8 @@ open Limits TauCeti.CategoryTheory
 
 variable {C : Type*} [Category* C] {R X : C} {p₁ p₂ : R ⟶ X}
 
-/-- The relation on morphisms `T ⟶ X` given by an internal equivalence relation is an equivalence
-relation. -/
+/-- The relation on morphisms $`T \longrightarrow X` given by an internal equivalence relation is an
+equivalence relation. -/
 theorem EquivalenceRelation.equivalence_ofPairHom (e : EquivalenceRelation p₁ p₂) (T : C) :
     _root_.Equivalence (Rel.ofPairHom p₁ p₂ T) where
   refl a := ⟨a ≫ e.r, by simp [e.reflexivity₁], by simp [e.reflexivity₂]⟩
@@ -92,9 +103,9 @@ open _root_.CategoryTheory Limits
 
 variable {C : Type*} [Category* C] {R X : C} {p₁ p₂ : R ⟶ X}
 
-/-- A pair of parallel morphisms `p₁ p₂ : R ⟶ X` with a pullback of `p₂` and `p₁` is an internal
-equivalence relation if and only if it is jointly monic and, for every `T`, the induced relation
-on `T ⟶ X` is an equivalence relation. -/
+/-- A pair of parallel morphisms $`p_1 p_2 : R \longrightarrow X` with a pullback of {lean}`p₂` and
+{lean}`p₁` is an internal equivalence relation if and only if it is jointly monic and, for every
+$`T`, the induced relation on $`T \longrightarrow X` is an equivalence relation. -/
 theorem isEquivalenceRelation_iff [HasPullback p₂ p₁] :
     IsEquivalenceRelation p₁ p₂ ↔
       JointlyMono₂ p₁ p₂ ∧ ∀ T : C, _root_.Equivalence (Rel.ofPairHom p₁ p₂ T) := by
@@ -141,13 +152,13 @@ exists. -/
 instance IsEquivalenceRelation.hasPullback [IsEquivalenceRelation p₁ p₂] : HasPullback p₁ p₂ :=
   hasPullback_symmetry p₂ p₁
 
-/-- The diagonal `𝟙 X, 𝟙 X` is an internal equivalence relation. -/
+/-- The diagonal {lean}`𝟙 X`, {lean}`𝟙 X` is an internal equivalence relation. -/
 instance IsEquivalenceRelation.id (X : C) : IsEquivalenceRelation (𝟙 X) (𝟙 X) :=
   (IsKernelPair.equivalenceRelation (𝟙 X) (𝟙 X) (𝟙 X) (PullbackCone.isLimitMkIdId (𝟙 X))
     (IsKernelPair.id_of_mono (𝟙 X))).isEquivalenceRelation
 
-/-- A kernel pair `p₁, p₂` of `f` admitting a pullback of `p₂` and `p₁` is an internal equivalence
-relation. -/
+/-- A kernel pair $`p_1, p_2` of {lean}`f` admitting a pullback of {lean}`p₂` and {lean}`p₁` is an
+internal equivalence relation. -/
 theorem IsKernelPair.isEquivalenceRelation {Y : C} {f : X ⟶ Y} (hk : IsKernelPair f p₁ p₂)
     [HasPullback p₂ p₁] : IsEquivalenceRelation p₁ p₂ :=
   (IsKernelPair.equivalenceRelation f p₁ p₂ (pullbackIsPullback p₂ p₁) hk).isEquivalenceRelation
@@ -159,8 +170,8 @@ private noncomputable def equivalenceRelation (h : IsEquivalenceRelation p₁ p�
     EquivalenceRelation p₁ p₂ :=
   h.nonempty_equivalenceRelation.some
 
-/-- The relation on morphisms `T ⟶ X` given by an internal equivalence relation is an equivalence
-relation. -/
+/-- The relation on morphisms $`T \longrightarrow X` given by an internal equivalence relation is an
+equivalence relation. -/
 theorem equivalence_ofPairHom (h : IsEquivalenceRelation p₁ p₂) (T : C) :
     _root_.Equivalence (Rel.ofPairHom p₁ p₂ T) :=
   h.equivalenceRelation.equivalence_ofPairHom T
@@ -188,8 +199,8 @@ theorem swap (h : IsEquivalenceRelation p₁ p₂) : IsEquivalenceRelation p₂ 
       transitivity₁ := e.transitivity₂
       transitivity₂ := e.transitivity₁ }⟩⟩
 
-/-- The chosen reflexivity morphism `X ⟶ R` of an internal equivalence relation, a section of both
-projections. -/
+/-- The chosen reflexivity morphism $`X \longrightarrow R` of an internal equivalence relation, a
+section of both projections. -/
 noncomputable def refl (h : IsEquivalenceRelation p₁ p₂) : X ⟶ R :=
   h.equivalenceRelation.r
 
@@ -201,8 +212,8 @@ theorem reflexivity₁ (h : IsEquivalenceRelation p₁ p₂) : h.refl ≫ p₁ =
 theorem reflexivity₂ (h : IsEquivalenceRelation p₁ p₂) : h.refl ≫ p₂ = 𝟙 X :=
   h.equivalenceRelation.reflexivity₂
 
-/-- The chosen symmetry morphism `R ⟶ R` of an internal equivalence relation, exchanging the
-projections. -/
+/-- The chosen symmetry morphism $`R \longrightarrow R` of an internal equivalence relation,
+exchanging the projections. -/
 noncomputable def symm (h : IsEquivalenceRelation p₁ p₂) : R ⟶ R :=
   h.equivalenceRelation.s
 
@@ -214,9 +225,9 @@ theorem symmetry₁ (h : IsEquivalenceRelation p₁ p₂) : h.symm ≫ p₁ = p�
 theorem symmetry₂ (h : IsEquivalenceRelation p₁ p₂) : h.symm ≫ p₂ = p₁ :=
   h.equivalenceRelation.symmetry₂
 
-/-- The chosen transitivity morphism `R ×_X R ⟶ R` of an internal equivalence relation, where the
-fibre product is formed over `p₂` on the first factor and `p₁` on the second: it relates `p₁` of
-the first point to `p₂` of the second. -/
+/-- The chosen transitivity morphism $`R \times_X R \longrightarrow R` of an internal equivalence
+relation, where the fibre product is formed over {lean}`p₂` on the first factor and {lean}`p₁` on
+the second: it relates {lean}`p₁` of the first point to {lean}`p₂` of the second. -/
 noncomputable def trans (h : IsEquivalenceRelation p₁ p₂) :
     pullback p₂ p₁ ⟶ R :=
   (h.equivalenceRelation.isLimit.conePointUniqueUpToIso (pullbackIsPullback p₂ p₁)).inv ≫
@@ -274,12 +285,12 @@ theorem lift_symm_id_trans (h : IsEquivalenceRelation p₁ p₂) :
     pullback.lift h.symm (𝟙 R) (by simp) ≫ h.trans = p₂ ≫ h.refl :=
   JointlyMono₂.right_cancellation (p₁ := p₁) (p₂ := p₂) _ _ (by simp) (by simp)
 
-/-- On the kernel pair `p₁, p₂` of `f`, the reflexivity morphism is the diagonal. -/
+/-- On the kernel pair $`p_1, p_2` of {lean}`f`, the reflexivity morphism is the diagonal. -/
 theorem refl_eq_lift (h : IsEquivalenceRelation p₁ p₂) {Y : C} {f : X ⟶ Y}
     (hk : IsKernelPair f p₁ p₂) : h.refl = hk.lift (𝟙 X) (𝟙 X) rfl :=
   hk.hom_ext (by simp) (by simp)
 
-/-- On the kernel pair `p₁, p₂` of `f`, the symmetry morphism exchanges the two factors. -/
+/-- On the kernel pair $`p_1, p_2` of {lean}`f`, the symmetry morphism exchanges the two factors. -/
 theorem symm_eq_lift (h : IsEquivalenceRelation p₁ p₂) {Y : C} {f : X ⟶ Y}
     (hk : IsKernelPair f p₁ p₂) : h.symm = hk.lift p₂ p₁ hk.w.symm :=
   hk.hom_ext (by simp) (by simp)
@@ -302,13 +313,14 @@ open _root_.CategoryTheory Limits
 
 variable {C : Type*} [Category* C] {R X Y : C}
 
-/-- The *restriction* of a pair `p₁ p₂ : R ⟶ X` along `f : Y ⟶ X`: the fibre product
-`R ×_{X × X} (Y × Y)` of `(p₁, p₂)` and `f × f`, formed as the iterated fibre product
-`(Y ×_{f, X, p₁} R) ×_{p₂, X, f} Y`. Its points are triples `(a, r, b)` of points `a, b` of `Y`
-and `r` of `R` with `f a = p₁ r` and `p₂ r = f b`; it relates `a` to `b` exactly when `R` relates
-`f a` to `f b` (`TauCeti.CategoryTheory.restrictRel.ofPairHom_iff`), and is an equivalence relation
-when `p₁, p₂` is one (`CategoryTheory.IsEquivalenceRelation.restrictRel`). This is the restriction,
-or pullback, of a relation (Stacks, Definition 39.3.3 (02V9), for schemes). -/
+/-- The _restriction_ of a pair $`p_1 p_2 : R \longrightarrow X` along $`f : Y \longrightarrow X`:
+the fibre product $`R \times_{X \times X} (Y \times Y)` of $`(p_1, p_2)` and $`f \times f`, formed
+as the iterated fibre product $`(Y \times_{f, X, p_1} R) \times_{p_2, X, f} Y`. Its points are
+triples $`(a, r, b)` of points $`a, b` of {lean}`Y` and $`r` of {lean}`R` with $`f a = p_1 r` and
+$`p_2 r = f b`; it relates $`a` to $`b` exactly when {lean}`R` relates $`f(a)` to $`f(b)`
+({forward}`TauCeti.CategoryTheory.restrictRel.ofPairHom_iff`), and is an equivalence relation when
+$`p_1, p_2` is one ({forward}`CategoryTheory.IsEquivalenceRelation.restrictRel`). This is the
+restriction, or pullback, of a relation (Stacks, Definition 39.3.3 (02V9), for schemes). -/
 noncomputable abbrev restrictRel (f : Y ⟶ X) (p₁ p₂ : R ⟶ X) [HasPullback f p₁]
     [HasPullback (pullback.snd f p₁ ≫ p₂) f] : C :=
   pullback (pullback.snd f p₁ ≫ p₂) f
@@ -317,15 +329,18 @@ namespace restrictRel
 
 variable (f : Y ⟶ X) (p₁ p₂ : R ⟶ X) [HasPullback f p₁] [HasPullback (pullback.snd f p₁ ≫ p₂) f]
 
-/-- The first projection `(a, r, b) ↦ a` of the restriction of `p₁, p₂` along `f`. -/
+/-- The first projection $`(a, r, b) \mapsto a` of the restriction of $`p_1, p_2` along {lean}`f`.
+-/
 noncomputable def fst : restrictRel f p₁ p₂ ⟶ Y :=
   pullback.fst (pullback.snd f p₁ ≫ p₂) f ≫ pullback.fst f p₁
 
-/-- The second projection `(a, r, b) ↦ b` of the restriction of `p₁, p₂` along `f`. -/
+/-- The second projection $`(a, r, b) \mapsto b` of the restriction of $`p_1, p_2` along {lean}`f`.
+-/
 noncomputable def snd : restrictRel f p₁ p₂ ⟶ Y :=
   pullback.snd (pullback.snd f p₁ ≫ p₂) f
 
-/-- The projection `(a, r, b) ↦ r` from the restriction of `p₁, p₂` along `f` to `R`. -/
+/-- The projection $`(a, r, b) \mapsto r` from the restriction of $`p_1, p_2` along {lean}`f` to
+{lean}`R`. -/
 noncomputable def proj : restrictRel f p₁ p₂ ⟶ R :=
   pullback.fst (pullback.snd f p₁ ≫ p₂) f ≫ pullback.snd f p₁
 
@@ -347,8 +362,8 @@ theorem proj_p₂ : proj f p₁ p₂ ≫ p₂ = snd f p₁ p₂ ≫ f := by
 
 variable {f p₁ p₂}
 
-/-- The point `(a, r, b)` of the restriction of `p₁, p₂` along `f`, for `f a = p₁ r` and
-`p₂ r = f b`. -/
+/-- The point $`(a, r, b)` of the restriction of $`p_1, p_2` along {lean}`f`, for $`f a = p_1 r` and
+$`p_2 r = f b`. -/
 noncomputable def lift {T : C} (a b : T ⟶ Y) (r : T ⟶ R) (h₁ : r ≫ p₁ = a ≫ f)
     (h₂ : r ≫ p₂ = b ≫ f) : T ⟶ restrictRel f p₁ p₂ :=
   pullback.lift (pullback.lift a r h₁.symm) b (by simpa using h₂)
@@ -368,8 +383,8 @@ theorem lift_proj {T : C} (a b : T ⟶ Y) (r : T ⟶ R) (h₁ : r ≫ p₁ = a �
     (h₂ : r ≫ p₂ = b ≫ f) : lift a b r h₁ h₂ ≫ proj f p₁ p₂ = r := by
   simp [lift, proj]
 
-/-- Morphisms into the restriction of `p₁, p₂` along `f` agree when their composites with `fst`,
-`snd` and `proj` agree. -/
+/-- Morphisms into the restriction of $`p_1, p_2` along {lean}`f` agree when their composites with
+{name}`fst`, {name}`snd` and {name}`proj` agree. -/
 @[ext high]
 theorem hom_ext {T : C} {g g' : T ⟶ restrictRel f p₁ p₂} (h₁ : g ≫ fst f p₁ p₂ = g' ≫ fst f p₁ p₂)
     (h₂ : g ≫ snd f p₁ p₂ = g' ≫ snd f p₁ p₂) (h : g ≫ proj f p₁ p₂ = g' ≫ proj f p₁ p₂) :
@@ -379,8 +394,8 @@ theorem hom_ext {T : C} {g g' : T ⟶ restrictRel f p₁ p₂} (h₁ : g ≫ fst
   · simpa [fst] using h₁
   · simpa [proj] using h
 
-/-- The restriction of `p₁, p₂` along `f` relates `a` to `b` exactly when `p₁, p₂` relates `f a` to
-`f b`. -/
+/-- The restriction of $`p_1, p_2` along {lean}`f` relates {lean}`a` to {lean}`b` exactly when
+$`p_1, p_2` relates $`f(a)` to $`f(b)`. -/
 theorem ofPairHom_iff {T : C} {a b : T ⟶ Y} :
     Rel.ofPairHom (fst f p₁ p₂) (snd f p₁ p₂) T a b ↔ Rel.ofPairHom p₁ p₂ T (a ≫ f) (b ≫ f) := by
   refine ⟨fun ⟨r, h₁, h₂⟩ ↦ ⟨r ≫ proj f p₁ p₂, by simp [← h₁], by simp [← h₂]⟩,
@@ -402,9 +417,9 @@ open Limits TauCeti.CategoryTheory
 
 variable {C : Type*} [Category* C] {R X Y : C}
 
-/-- The restriction of an internal equivalence relation `p₁, p₂ : R ⟶ X` along `f : Y ⟶ X`, the
-relation `R ×_{X × X} (Y × Y)` on `Y`, is an internal equivalence relation (Stacks, Lemma 39.3.2
-(02V8), for schemes). -/
+/-- The restriction of an internal equivalence relation $`p_1, p_2 : R \longrightarrow X` along
+$`f : Y \longrightarrow X`, the relation $`R \times_{X \times X} (Y \times Y)` on {lean}`Y`, is an
+internal equivalence relation (Stacks, Lemma 39.3.2 (02V8), for schemes). -/
 instance IsEquivalenceRelation.restrictRel (f : Y ⟶ X) (p₁ p₂ : R ⟶ X)
     [IsEquivalenceRelation p₁ p₂] [HasPullback f p₁] [HasPullback (pullback.snd f p₁ ≫ p₂) f]
     [HasPullback (restrictRel.snd f p₁ p₂) (restrictRel.fst f p₁ p₂)] :
@@ -416,7 +431,8 @@ instance IsEquivalenceRelation.restrictRel (f : Y ⟶ X) (p₁ p₂ : R ⟶ X)
     fun h h' ↦ restrictRel.ofPairHom_iff.2
       ((he T).trans (restrictRel.ofPairHom_iff.1 h) (restrictRel.ofPairHom_iff.1 h'))⟩
 
-/-- Restricting the kernel pair `p₁, p₂` of `φ` along `f` gives the kernel pair of `f ≫ φ`. -/
+/-- Restricting the kernel pair $`p_1, p_2` of {lean}`φ` along {lean}`f` gives the kernel pair of
+$`f \gg \varphi`. -/
 theorem IsKernelPair.restrictRel {Z : C} {φ : X ⟶ Z} {f : Y ⟶ X} {p₁ p₂ : R ⟶ X}
     [HasPullback f p₁] [HasPullback (pullback.snd f p₁ ≫ p₂) f] (hk : IsKernelPair φ p₁ p₂) :
     IsKernelPair (f ≫ φ) (restrictRel.fst f p₁ p₂) (restrictRel.snd f p₁ p₂) := by

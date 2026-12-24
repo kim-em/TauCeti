@@ -8,17 +8,23 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Rel.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition of the double category of relations
 
-Transposing a relation reverses its loose direction and exchanges the two frames of a cell.
-It therefore identifies the loose opposite of `RelDbl` with `RelDbl`, while preserving the
-tight category of types and functions. The strict double functors `fromLooseOp` and `toLooseOp`
-are mutually inverse, packaged as `looseOpIso`.
+Transposing a relation reverses its loose direction and exchanges the two frames of a cell. It
+therefore identifies the loose opposite of {forward_lean (ns := TauCeti.RelDbl)}`RelDbl` with
+{forward_lean (ns := TauCeti.RelDbl)}`RelDbl`, while preserving the tight category of types and
+functions. The strict double functors {forward (full := TauCeti.RelDbl.fromLooseOp)}`fromLooseOp`
+and {forward (full := TauCeti.RelDbl.toLooseOp)}`toLooseOp` are mutually inverse, packaged as
+{forward (full := TauCeti.RelDbl.looseOpIso)}`looseOpIso`.
 
-The construction uses `RelDbl.swapCellEquiv` on cells and the transposition laws for relational
-composition. Both tight functors just insert or remove the `LooseOp` object wrapper.
+The construction uses {name (full := TauCeti.RelDbl.swapCellEquiv)}`RelDbl.swapCellEquiv` on cells
+and the transposition laws for relational composition. Both tight functors just insert or remove the
+{forward_lean (ns := TauCeti.RelDbl)}`LooseOp` object wrapper.
 -/
 
 public section

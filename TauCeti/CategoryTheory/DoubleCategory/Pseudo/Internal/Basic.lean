@@ -7,31 +7,44 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 public import Mathlib.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal pseudo double categories
 
-A pseudo double category on a category `D₀` can be packaged internally as a category `D₁` of
-loose arrows and cells equipped with source and target functors `src, tgt : D₁ ⥤ D₀`, a loose
-unit functor `unit : D₀ ⥤ D₁`, a loose composition functor `comp : D₁ ×_{D₀} D₁ ⥤ D₁` on the
-strict fiber product `ComposablePair src tgt`, and natural isomorphisms `leftUnitor`,
-`rightUnitor`, and `associator` whose components project to identities in `D₀` and satisfy the
-pentagon and triangle identities (Shulman, Definition 2.1).
+A pseudo double category on a category $`D_0` can be packaged internally as a category $`D_1` of
+loose arrows and cells equipped with source and target functors
+$`\operatorname{src}, \operatorname{tgt} : D_1 \to D_0`, a loose unit functor
+$`\operatorname{unit} : D_0 \to D_1`, a loose composition functor
+$`\operatorname{comp} : D_1 \times_{D_0} D_1 \to D_1` on the strict fiber product
+$`\operatorname{ComposablePair}(\operatorname{src}, \operatorname{tgt})`, and natural isomorphisms
+{forward (full := TauCeti.InternalPseudoDoubleCategory.leftUnitor)}`leftUnitor`,
+{forward (full := TauCeti.InternalPseudoDoubleCategory.rightUnitor)}`rightUnitor`, and
+{forward (full := TauCeti.InternalPseudoDoubleCategory.associator)}`associator` whose components
+project to identities in $`D_0` and satisfy the pentagon and triangle identities (Shulman,
+Definition 2.1).
 
 ## Main declarations
 
-* `TauCeti.InternalPseudoDoubleCategory.ComposablePair` and
-  `TauCeti.InternalPseudoDoubleCategory.ComposableTriple`: the strict fiber-product categories of
-  composable pairs and triples of morphisms in `D₁` over `src` and `tgt`.
-* `TauCeti.InternalPseudoDoubleCategoryData` and `TauCeti.InternalPseudoDoubleCategory`: the
-  internal presentation of a pseudo double category on `(D₀, D₁)`.
-* Inverse globularity and `Functor.IsHomLift` lemmas for `leftUnitor`, `rightUnitor`, and
-  `associator`.
+* {forward}`TauCeti.InternalPseudoDoubleCategory.ComposablePair` and
+  {forward}`TauCeti.InternalPseudoDoubleCategory.ComposableTriple`: the strict fiber-product
+  categories of composable pairs and triples of morphisms in $`D_1` over
+  {forward (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src` and
+  {forward (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt`.
+* {forward}`TauCeti.InternalPseudoDoubleCategoryData` and
+  {forward}`TauCeti.InternalPseudoDoubleCategory`: the internal presentation of a pseudo double
+  category on $`(D_0, D_1)`.
+* Inverse globularity and {name (full := CategoryTheory.Functor.IsHomLift)}`Functor.IsHomLift`
+  lemmas for {forward (full := TauCeti.InternalPseudoDoubleCategory.leftUnitor)}`leftUnitor`,
+  {forward (full := TauCeti.InternalPseudoDoubleCategory.rightUnitor)}`rightUnitor`, and
+  {forward (full := TauCeti.InternalPseudoDoubleCategory.associator)}`associator`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 2.1.
 -/
 
@@ -52,35 +65,37 @@ section FiberProduct
 variable {D₀ : Type u} [Category.{v} D₀] {D₁ : Type w} [Category.{x} D₁]
 variable {src tgt : D₁ ⥤ D₀}
 
-/-- A composable pair of loose arrows in `D₁` matching on `tgt.obj fst = src.obj snd`. -/
+/-- A composable pair of loose arrows in {lean}`D₁` matching on
+$`\operatorname{tgt}(\mathrm{fst}) = \operatorname{src}(\mathrm{snd})`. -/
 @[ext]
 structure ComposablePair (src tgt : D₁ ⥤ D₀) where
-  /-- The first object of `D₁`. -/
+  /-- The first object of {lean}`D₁`. -/
   fst : D₁
-  /-- The second object of `D₁`. -/
+  /-- The second object of {lean}`D₁`. -/
   snd : D₁
-  /-- Matching condition on the middle object in `D₀`. -/
+  /-- Matching condition on the middle object in {lean}`D₀`. -/
   eq : tgt.obj fst = src.obj snd
 
-/-- A morphism of composable pairs in `D₁`, commuting with the middle object identification. -/
+/-- A morphism of composable pairs in {lean}`D₁`, commuting with the middle object identification.
+-/
 @[ext]
 structure ComposablePair.Hom (X Y : ComposablePair src tgt) where
   /-- The morphism on the first component. -/
   fst : X.fst ⟶ Y.fst
   /-- The morphism on the second component. -/
   snd : X.snd ⟶ Y.snd
-  /-- Compatibility of the middle frames in `D₀`. -/
+  /-- Compatibility of the middle frames in {lean}`D₀`. -/
   eq : tgt.map fst ≫ eqToHom Y.eq = eqToHom X.eq ≫ src.map snd := by cat_disch
 
 attribute [reassoc (attr := simp)] ComposablePair.Hom.eq
 
-/-- The strict fiber-product category `D₁ ×_{D₀} D₁` over `tgt` and `src`. -/
+/-- The strict fiber-product category $`D_1 \times_{D_0} D_1` over {lean}`tgt` and {lean}`src`. -/
 instance ComposablePair.category : Category.{x} (ComposablePair src tgt) where
   Hom X Y := ComposablePair.Hom X Y
   id X := ⟨𝟙 X.fst, 𝟙 X.snd, by simp⟩
   comp φ ψ := ⟨φ.fst ≫ ψ.fst, φ.snd ≫ ψ.snd, by simp⟩
 
-/-- Two morphisms in `ComposablePair src tgt` are equal when their components agree. -/
+/-- Two morphisms in {lean}`ComposablePair src tgt` are equal when their components agree. -/
 @[ext]
 theorem ComposablePair.hom_ext {X Y : ComposablePair src tgt} {φ ψ : X ⟶ Y}
     (hf : φ.fst = ψ.fst) (hs : φ.snd = ψ.snd) : φ = ψ :=
@@ -113,14 +128,14 @@ theorem ComposablePair.eqToHom_snd {P Q : ComposablePair src tgt} (h : P = Q) :
   subst h; rfl
 
 variable (src tgt) in
-/-- First projection from `ComposablePair src tgt` to `D₁`. -/
+/-- First projection from {lean}`ComposablePair src tgt` to {lean}`D₁`. -/
 @[expose]
 def ComposablePair.fstFunctor : ComposablePair src tgt ⥤ D₁ where
   obj X := X.fst
   map φ := φ.fst
 
 variable (src tgt) in
-/-- Second projection from `ComposablePair src tgt` to `D₁`. -/
+/-- Second projection from {lean}`ComposablePair src tgt` to {lean}`D₁`. -/
 @[expose]
 def ComposablePair.sndFunctor : ComposablePair src tgt ⥤ D₁ where
   obj X := X.snd
@@ -151,21 +166,25 @@ theorem ComposablePair.fstFunctor_comp_tgt_eq_sndFunctor_comp_src :
   simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] at h'
   exact h'
 
-/-- A composable triple of loose arrows in `D₁`. -/
+/-- A composable triple of loose arrows in {lean}`D₁`. -/
 @[ext]
 structure ComposableTriple (src tgt : D₁ ⥤ D₀) where
-  /-- The first object of `D₁`. -/
+  /-- The first object of {lean}`D₁`. -/
   fst : D₁
-  /-- The second object of `D₁`. -/
+  /-- The second object of {lean}`D₁`. -/
   snd : D₁
-  /-- The third object of `D₁`. -/
+  /-- The third object of {lean}`D₁`. -/
   thd : D₁
-  /-- Matching condition between `fst` and `snd`. -/
+  /-- Matching condition between
+  {name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.fst)}`fst` and
+  {name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.snd)}`snd`. -/
   eq₁₂ : tgt.obj fst = src.obj snd
-  /-- Matching condition between `snd` and `thd`. -/
+  /-- Matching condition between
+  {name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.snd)}`snd` and
+  {name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.thd)}`thd`. -/
   eq₂₃ : tgt.obj snd = src.obj thd
 
-/-- A morphism of composable triples in `D₁`. -/
+/-- A morphism of composable triples in {lean}`D₁`. -/
 @[ext]
 structure ComposableTriple.Hom (X Y : ComposableTriple src tgt) where
   /-- The morphism on the first component. -/
@@ -181,13 +200,14 @@ structure ComposableTriple.Hom (X Y : ComposableTriple src tgt) where
 
 attribute [reassoc (attr := simp)] ComposableTriple.Hom.eq₁₂ ComposableTriple.Hom.eq₂₃
 
-/-- The category of composable triples of loose arrows in `D₁`. -/
+/-- The category of composable triples of loose arrows in {lean}`D₁`. -/
 instance ComposableTriple.category : Category.{x} (ComposableTriple src tgt) where
   Hom X Y := ComposableTriple.Hom X Y
   id X := ⟨𝟙 X.fst, 𝟙 X.snd, 𝟙 X.thd, by simp, by simp⟩
   comp φ ψ := ⟨φ.fst ≫ ψ.fst, φ.snd ≫ ψ.snd, φ.thd ≫ ψ.thd, by simp, by simp⟩
 
-/-- Two morphisms in `ComposableTriple src tgt` are equal when their three components agree. -/
+/-- Two morphisms in {lean}`ComposableTriple src tgt` are equal when their three components agree.
+-/
 @[ext]
 theorem ComposableTriple.hom_ext {X Y : ComposableTriple src tgt} {φ ψ : X ⟶ Y}
     (hf : φ.fst = ψ.fst) (hs : φ.snd = ψ.snd) (ht : φ.thd = ψ.thd) : φ = ψ :=
@@ -217,19 +237,22 @@ theorem ComposableTriple.comp_snd {X Y Z : ComposableTriple src tgt} (φ : X ⟶
 theorem ComposableTriple.comp_thd {X Y Z : ComposableTriple src tgt} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
     (φ ≫ ψ).thd = φ.thd ≫ ψ.thd := (rfl)
 
-/-- Projection of equality transport onto the `fst` component. -/
+/-- Projection of equality transport onto the
+{name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.fst)}`fst` component. -/
 @[simp]
 theorem ComposableTriple.eqToHom_fst {P Q : ComposableTriple src tgt} (h : P = Q) :
     (eqToHom h).fst = eqToHom (congrArg ComposableTriple.fst h) := by
   subst h; rfl
 
-/-- Projection of equality transport onto the `snd` component. -/
+/-- Projection of equality transport onto the
+{name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.snd)}`snd` component. -/
 @[simp]
 theorem ComposableTriple.eqToHom_snd {P Q : ComposableTriple src tgt} (h : P = Q) :
     (eqToHom h).snd = eqToHom (congrArg ComposableTriple.snd h) := by
   subst h; rfl
 
-/-- Projection of equality transport onto the `thd` component. -/
+/-- Projection of equality transport onto the
+{name (full := TauCeti.InternalPseudoDoubleCategory.ComposableTriple.thd)}`thd` component. -/
 @[simp]
 theorem ComposableTriple.eqToHom_thd {P Q : ComposableTriple src tgt} (h : P = Q) :
     (eqToHom h).thd = eqToHom (congrArg ComposableTriple.thd h) := by
@@ -241,26 +264,32 @@ end InternalPseudoDoubleCategory
 
 /-! ### Internal pseudo double category data and axioms -/
 
-/-- The underlying category-and-functor data of an internal pseudo double category on `(D₀, D₁)`,
+/-- The underlying category-and-functor data of an internal pseudo double category on $`(D_0, D_1)`,
 before the coherence natural isomorphisms. -/
 structure InternalPseudoDoubleCategoryData (D₀ : Type u) [Category.{v} D₀]
     (D₁ : Type w) [Category.{x} D₁] where
-  /-- The source functor `D₁ ⥤ D₀`. -/
+  /-- The source functor {lean}`D₁ ⥤ D₀`. -/
   src : D₁ ⥤ D₀
-  /-- The target functor `D₁ ⥤ D₀`. -/
+  /-- The target functor {lean}`D₁ ⥤ D₀`. -/
   tgt : D₁ ⥤ D₀
-  /-- The loose unit functor `D₀ ⥤ D₁`. -/
+  /-- The loose unit functor {lean}`D₀ ⥤ D₁`. -/
   unit : D₀ ⥤ D₁
-  /-- The loose composition functor `ComposablePair src tgt ⥤ D₁`. -/
+  /-- The loose composition functor from
+  {name (full := TauCeti.InternalPseudoDoubleCategory.ComposablePair)}`ComposablePair` of
+  $`\operatorname{src}` and $`\operatorname{tgt}` to $`D_1`. -/
   comp : InternalPseudoDoubleCategory.ComposablePair src tgt ⥤ D₁
-  /-- The loose unit on `a` has source `a`: `unit ⋙ src = 𝟭 D₀`. -/
+  /-- The loose unit on $`a` has source $`a`:
+  $`\operatorname{src} \circ \operatorname{unit} = \mathrm{id}_{D_0}`. -/
   unit_comp_src : unit ⋙ src = 𝟭 D₀
-  /-- The loose unit on `a` has target `a`: `unit ⋙ tgt = 𝟭 D₀`. -/
+  /-- The loose unit on $`a` has target $`a`:
+  $`\operatorname{tgt} \circ \operatorname{unit} = \mathrm{id}_{D_0}`. -/
   unit_comp_tgt : unit ⋙ tgt = 𝟭 D₀
-  /-- Strict source equation for `comp`. -/
+  /-- Strict source equation for
+  {name (full := TauCeti.InternalPseudoDoubleCategoryData.comp)}`comp`. -/
   comp_comp_src :
     comp ⋙ src = InternalPseudoDoubleCategory.ComposablePair.fstFunctor src tgt ⋙ src
-  /-- Strict target equation for `comp`. -/
+  /-- Strict target equation for
+  {name (full := TauCeti.InternalPseudoDoubleCategoryData.comp)}`comp`. -/
   comp_comp_tgt :
     comp ⋙ tgt = InternalPseudoDoubleCategory.ComposablePair.sndFunctor src tgt ⋙ tgt
 
@@ -273,7 +302,7 @@ section
 variable {D₀ : Type u} [Category.{v} D₀] {D₁ : Type w} [Category.{x} D₁]
 variable (I : InternalPseudoDoubleCategoryData.{u, v, w, x} D₀ D₁)
 
-/-- The combined source–target functor `D₁ ⥤ D₀ × D₀`. -/
+/-- The combined source–target functor {lean}`D₁ ⥤ D₀ × D₀`. -/
 abbrev srcTgt : D₁ ⥤ D₀ × D₀ := I.src.prod' I.tgt
 
 theorem srcTgt_comp_fst : I.srcTgt ⋙ CategoryTheory.Prod.fst D₀ D₀ = I.src := rfl
@@ -326,7 +355,8 @@ theorem unit_comp_srcTgt : I.unit ⋙ I.srcTgt = Functor.diag D₀ := by
     fun a b f => ?_
   ext <;> simp [CategoryTheory.eqToHom_fst, CategoryTheory.eqToHom_snd]
 
-/-- The functor sending `m : D₁` to the composable pair `(unit (src m), m)`. -/
+/-- The functor sending $`m : D_1` to the composable pair
+$`(\operatorname{unit}(\operatorname{src}(m)), m)`. -/
 @[expose, reducible]
 def leftUnitorPair : D₁ ⥤ ComposablePair I.src I.tgt where
   obj m := ⟨I.unit.obj (I.src.obj m), m, I.tgt_unit_obj (I.src.obj m)⟩
@@ -334,7 +364,8 @@ def leftUnitorPair : D₁ ⥤ ComposablePair I.src I.tgt where
   map_id _ := ComposablePair.hom_ext (by simp) rfl
   map_comp _ _ := ComposablePair.hom_ext (by simp) rfl
 
-/-- The functor sending `m : D₁` to the composable pair `(m, unit (tgt m))`. -/
+/-- The functor sending $`m : D_1` to the composable pair
+$`(m, \operatorname{unit}(\operatorname{tgt}(m)))`. -/
 @[expose, reducible]
 def rightUnitorPair : D₁ ⥤ ComposablePair I.src I.tgt where
   obj m := ⟨m, I.unit.obj (I.tgt.obj m), (I.src_unit_obj (I.tgt.obj m)).symm⟩
@@ -342,7 +373,7 @@ def rightUnitorPair : D₁ ⥤ ComposablePair I.src I.tgt where
   map_id _ := ComposablePair.hom_ext rfl (by simp)
   map_comp _ _ := ComposablePair.hom_ext rfl (by simp)
 
-/-- The functor associating a composable triple `(m, n, p)` to `(m ⊙ n, p)`. -/
+/-- The functor associating a composable triple $`(m, n, p)` to $`(m \odot n, p)`. -/
 @[expose, reducible]
 def pairLeft : ComposableTriple I.src I.tgt ⥤ ComposablePair I.src I.tgt where
   obj X := ⟨I.comp.obj ⟨X.fst, X.snd, X.eq₁₂⟩, X.thd, (I.tgt_comp_obj _).trans X.eq₂₃⟩
@@ -354,7 +385,7 @@ def pairLeft : ComposableTriple I.src I.tgt ⥤ ComposablePair I.src I.tgt where
       (⟨ψ.fst, ψ.snd, ψ.eq₁₂⟩ : ComposablePair.Hom ⟨Y.fst, Y.snd, Y.eq₁₂⟩ ⟨Z.fst, Z.snd, Z.eq₁₂⟩))
     rfl
 
-/-- Frame compatibility in `D₀` for the morphism action of `pairRight`. -/
+/-- Frame compatibility in {lean}`D₀` for the morphism action of {forward}`pairRight`. -/
 theorem pairRight_map_eq {X Y : ComposableTriple I.src I.tgt} (φ : X ⟶ Y) :
     I.tgt.map φ.fst ≫
         eqToHom (Y.eq₁₂.trans (I.src_comp_obj ⟨Y.snd, Y.thd, Y.eq₂₃⟩).symm) =
@@ -366,7 +397,7 @@ theorem pairRight_map_eq {X Y : ComposableTriple I.src I.tgt} (φ : X ⟶ Y) :
   rw [hX, ← φ.eq₁₂]
   simp only [Category.assoc, eqToHom_trans]
 
-/-- The functor associating a composable triple `(m, n, p)` to `(m, n ⊙ p)`. -/
+/-- The functor associating a composable triple $`(m, n, p)` to $`(m, n \odot p)`. -/
 @[expose, reducible]
 def pairRight : ComposableTriple I.src I.tgt ⥤ ComposablePair I.src I.tgt where
   obj X := ⟨X.fst, I.comp.obj ⟨X.snd, X.thd, X.eq₂₃⟩,
@@ -445,16 +476,16 @@ theorem tgt_pairLeft_comp_eq_pairRight_comp_obj (X : ComposableTriple I.src I.tg
     I.tgt.obj ((I.pairLeft ⋙ I.comp).obj X) = I.tgt.obj ((I.pairRight ⋙ I.comp).obj X) := by
   simp
 
-/-- The composable triple `(X.fst, unit (tgt X.fst), X.snd)` with middle unit on the target of
-`X.fst`, used in stating the triangle identity. -/
+/-- The composable triple {lean}`(X.fst, I.unit.obj (I.tgt.obj X.fst), X.snd)` with middle unit on
+the target of {lean}`X.fst`, used in stating the triangle identity. -/
 @[expose, reducible]
 def leftUnitTriple (X : ComposablePair I.src I.tgt) : ComposableTriple I.src I.tgt :=
   ⟨X.fst, I.unit.obj (I.tgt.obj X.fst), X.snd,
     (I.src_unit_obj _).symm, (I.tgt_unit_obj _).trans X.eq⟩
 
-/-- The composable triple `(X.fst, unit (src X.snd), X.snd)` with middle unit on the source of
-`X.snd`; the triangle identity identifies it with `leftUnitTriple X` via
-`leftUnitTriple_eq_rightUnitTriple`. -/
+/-- The composable triple {lean}`(X.fst, I.unit.obj (I.src.obj X.snd), X.snd)` with middle unit on
+the source of {lean}`X.snd`; the triangle identity identifies it with {lean}`leftUnitTriple I X` via
+{forward}`leftUnitTriple_eq_rightUnitTriple`. -/
 @[expose, reducible]
 def rightUnitTriple (X : ComposablePair I.src I.tgt) : ComposableTriple I.src I.tgt :=
   ⟨X.fst, I.unit.obj (I.src.obj X.snd), X.snd,
@@ -469,8 +500,8 @@ end
 
 end InternalPseudoDoubleCategoryData
 
-/-- An internal pseudo double category on categories `D₀` and `D₁` (Shulman, Definition 2.1):
-source, target, unit, and loose composition functors satisfying strict boundary equations,
+/-- An internal pseudo double category on categories {lean}`D₀` and {lean}`D₁` (Shulman, Definition
+2.1): source, target, unit, and loose composition functors satisfying strict boundary equations,
 together with globular unitor and associator natural isomorphisms satisfying the pentagon and
 triangle identities. -/
 structure InternalPseudoDoubleCategory (D₀ : Type u) [Category.{v} D₀]
@@ -484,31 +515,38 @@ structure InternalPseudoDoubleCategory (D₀ : Type u) [Category.{v} D₀]
   associator :
     toInternalPseudoDoubleCategoryData.pairLeft ⋙ comp ≅
       toInternalPseudoDoubleCategoryData.pairRight ⋙ comp
-  /-- Components of `leftUnitor` project to identities under `src`. -/
+  /-- Components of {name (full := TauCeti.InternalPseudoDoubleCategory.leftUnitor)}`leftUnitor`
+  project to identities under {name (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src`. -/
   src_map_leftUnitor : ∀ m : D₁,
     src.map (leftUnitor.hom.app m) =
       eqToHom (toInternalPseudoDoubleCategoryData.src_leftUnitorPair_comp_obj m)
-  /-- Components of `leftUnitor` project to identities under `tgt`. -/
+  /-- Components of {name (full := TauCeti.InternalPseudoDoubleCategory.leftUnitor)}`leftUnitor`
+  project to identities under {name (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt`. -/
   tgt_map_leftUnitor : ∀ m : D₁,
     tgt.map (leftUnitor.hom.app m) =
       eqToHom (toInternalPseudoDoubleCategoryData.tgt_leftUnitorPair_comp_obj m)
-  /-- Components of `rightUnitor` project to identities under `src`. -/
+  /-- Components of {name (full := TauCeti.InternalPseudoDoubleCategory.rightUnitor)}`rightUnitor`
+  project to identities under {name (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src`. -/
   src_map_rightUnitor : ∀ m : D₁,
     src.map (rightUnitor.hom.app m) =
       eqToHom (toInternalPseudoDoubleCategoryData.src_rightUnitorPair_comp_obj m)
-  /-- Components of `rightUnitor` project to identities under `tgt`. -/
+  /-- Components of {name (full := TauCeti.InternalPseudoDoubleCategory.rightUnitor)}`rightUnitor`
+  project to identities under {name (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt`. -/
   tgt_map_rightUnitor : ∀ m : D₁,
     tgt.map (rightUnitor.hom.app m) =
       eqToHom (toInternalPseudoDoubleCategoryData.tgt_rightUnitorPair_comp_obj m)
-  /-- Components of `associator` project to identities under `src`. -/
+  /-- Components of {name (full := TauCeti.InternalPseudoDoubleCategory.associator)}`associator`
+  project to identities under {name (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src`. -/
   src_map_associator : ∀ X : InternalPseudoDoubleCategory.ComposableTriple src tgt,
     src.map (associator.hom.app X) =
       eqToHom (toInternalPseudoDoubleCategoryData.src_pairLeft_comp_eq_pairRight_comp_obj X)
-  /-- Components of `associator` project to identities under `tgt`. -/
+  /-- Components of {name (full := TauCeti.InternalPseudoDoubleCategory.associator)}`associator`
+  project to identities under {name (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt`. -/
   tgt_map_associator : ∀ X : InternalPseudoDoubleCategory.ComposableTriple src tgt,
     tgt.map (associator.hom.app X) =
       eqToHom (toInternalPseudoDoubleCategoryData.tgt_pairLeft_comp_eq_pairRight_comp_obj X)
-  /-- The pentagon identity for `associator`. -/
+  /-- The pentagon identity for
+  {name (full := TauCeti.InternalPseudoDoubleCategory.associator)}`associator`. -/
   pentagon : ∀ {m n p q : D₁}
     (h₁ : tgt.obj m = src.obj n) (h₂ : tgt.obj n = src.obj p) (h₃ : tgt.obj p = src.obj q),
     comp.map (⟨associator.hom.app ⟨m, n, p, h₁, h₂⟩, 𝟙 q,
@@ -538,7 +576,10 @@ structure InternalPseudoDoubleCategory (D₀ : Type u) [Category.{v} D₀]
         (toInternalPseudoDoubleCategoryData.tgt_comp_obj ⟨m, n, h₁⟩).trans h₂, h₃⟩ ≫
       associator.hom.app ⟨m, n, comp.obj ⟨p, q, h₃⟩, h₁,
         h₂.trans (toInternalPseudoDoubleCategoryData.src_comp_obj ⟨p, q, h₃⟩).symm⟩
-  /-- The triangle identity for `associator`, `leftUnitor`, and `rightUnitor`. -/
+  /-- The triangle identity for
+  {name (full := TauCeti.InternalPseudoDoubleCategory.associator)}`associator`,
+  {name (full := TauCeti.InternalPseudoDoubleCategory.leftUnitor)}`leftUnitor`, and
+  {name (full := TauCeti.InternalPseudoDoubleCategory.rightUnitor)}`rightUnitor`. -/
   triangle : ∀ (X : InternalPseudoDoubleCategory.ComposablePair src tgt),
     associator.hom.app (toInternalPseudoDoubleCategoryData.leftUnitTriple X) ≫
       eqToHom (congrArg (toInternalPseudoDoubleCategoryData.pairRight ⋙ comp).obj
@@ -561,42 +602,48 @@ section API
 variable {D₀ : Type u} [Category.{v} D₀] {D₁ : Type w} [Category.{x} D₁]
 variable (I : _root_.TauCeti.InternalPseudoDoubleCategory.{u, v, w, x} D₀ D₁)
 
-/-- The inverse leftUnitor component projects under `src` to equality transport. -/
+/-- The inverse leftUnitor component projects under
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src` to equality transport. -/
 theorem src_map_leftUnitor_inv (m : D₁) :
     I.src.map (I.leftUnitor.inv.app m) =
       eqToHom (I.src_leftUnitorPair_comp_obj m).symm :=
   Iso.inv_ext (f := I.src.mapIso (I.leftUnitor.app m))
     (by simp [I.src_map_leftUnitor])
 
-/-- The inverse leftUnitor component projects under `tgt` to equality transport. -/
+/-- The inverse leftUnitor component projects under
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt` to equality transport. -/
 theorem tgt_map_leftUnitor_inv (m : D₁) :
     I.tgt.map (I.leftUnitor.inv.app m) =
       eqToHom (I.tgt_leftUnitorPair_comp_obj m).symm :=
   Iso.inv_ext (f := I.tgt.mapIso (I.leftUnitor.app m))
     (by simp [I.tgt_map_leftUnitor])
 
-/-- The inverse rightUnitor component projects under `src` to equality transport. -/
+/-- The inverse rightUnitor component projects under
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src` to equality transport. -/
 theorem src_map_rightUnitor_inv (m : D₁) :
     I.src.map (I.rightUnitor.inv.app m) =
       eqToHom (I.src_rightUnitorPair_comp_obj m).symm :=
   Iso.inv_ext (f := I.src.mapIso (I.rightUnitor.app m))
     (by simp [I.src_map_rightUnitor])
 
-/-- The inverse rightUnitor component projects under `tgt` to equality transport. -/
+/-- The inverse rightUnitor component projects under
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt` to equality transport. -/
 theorem tgt_map_rightUnitor_inv (m : D₁) :
     I.tgt.map (I.rightUnitor.inv.app m) =
       eqToHom (I.tgt_rightUnitorPair_comp_obj m).symm :=
   Iso.inv_ext (f := I.tgt.mapIso (I.rightUnitor.app m))
     (by simp [I.tgt_map_rightUnitor])
 
-/-- The inverse associator component projects under `src` to equality transport. -/
+/-- The inverse associator component projects under
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.src)}`src` to equality transport. -/
 theorem src_map_associator_inv (X : ComposableTriple I.src I.tgt) :
     I.src.map (I.associator.inv.app X) =
       eqToHom (I.src_pairLeft_comp_eq_pairRight_comp_obj X).symm :=
   Iso.inv_ext (f := I.src.mapIso (I.associator.app X))
     (by simp [I.src_map_associator])
 
-/-- The inverse associator component projects under `tgt` to equality transport. -/
+/-- The inverse associator component projects under
+{name (full := TauCeti.InternalPseudoDoubleCategoryData.tgt)}`tgt` to equality transport. -/
 theorem tgt_map_associator_inv (X : ComposableTriple I.src I.tgt) :
     I.tgt.map (I.associator.inv.app X) =
       eqToHom (I.tgt_pairLeft_comp_eq_pairRight_comp_obj X).symm :=

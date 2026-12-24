@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Bicartesian
 import TauCeti.CategoryTheory.Preadditive.IsIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a pullback of a deflation with a pushout of an inflation
@@ -17,22 +20,22 @@ A --f--> B --g--> C
 |a       |b       |c
 A' -f'-> B' -g'-> C'
 ```
-whose left square is a pullback along a deflation `f'` and whose right square is a pushout along
-an inflation `g`, both squares are bicartesian, so the outer rectangle is a pullback. Its biproduct
-short complex `A ⟶ C ⊞ A' ⟶ C'` is a conflation: it is a kernel by the pullback property, and its
-deflation `(c, -(f' ≫ g'))` is the composite of `(𝟙, -f')` with the deflation `(c, g')` of the
-pushout square (Bühler, Corollary 3.6). This is the step that makes the mapping cone of a map of
-acyclic complexes acyclic.
+whose left square is a pullback along a deflation $`f'` and whose right square is a pushout along an
+inflation $`g`, both squares are bicartesian, so the outer rectangle is a pullback. Its biproduct
+short complex $`A \longrightarrow C \boxplus A' \longrightarrow C'` is a conflation: it is a kernel
+by the pullback property, and its deflation $`(c, -(f' \gg g'))` is the composite of $`(𝟙, -f')`
+with the deflation $`(c, g')` of the pushout square (Bühler, Corollary 3.6). This is the step that
+makes the mapping cone of a map of acyclic complexes acyclic.
 
 ## Main results
 
-* `TauCeti.ExactStructure.conflation_shortComplex'_of_isPullback_of_isPushout`: gluing a pullback
-  along a deflation with a pushout along an inflation.
+* {forward}`TauCeti.ExactStructure.conflation_shortComplex'_of_isPullback_of_isPushout`: gluing a
+  pullback along a deflation with a pushout along an inflation.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Corollary 3.6.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Corollary 3.6.
 -/
 
 public section
@@ -46,15 +49,16 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   (E : ExactStructure C)
 
-/-- **Gluing a pullback with a pushout** (Bühler, Corollary 3.6). In a commutative diagram
+/-- *Gluing a pullback with a pushout* (Bühler, Corollary 3.6). In a commutative diagram
 ```
 A --f--> B --g--> C
 |a       |b       |c
 A' -f'-> B' -g'-> C'
 ```
-whose left square is a pullback, with `f'` a deflation, and whose right square is a pushout,
-with `g` an inflation, the outer rectangle is a pullback and the short complex
-`A ⟶ C ⊞ A' ⟶ C'`, with maps `(f ≫ g, a)` and `(c, -(f' ≫ g'))`, is a conflation. -/
+whose left square is a pullback, with {lean}`f'` a deflation, and whose right square is a pushout,
+with {lean}`g` an inflation, the outer rectangle is a pullback and the short complex
+$`A \longrightarrow C \boxplus A' \longrightarrow C'`, with maps $`(f \gg g, a)` and
+$`(c, -(f' \gg g'))`, is a conflation. -/
 theorem conflation_shortComplex'_of_isPullback_of_isPushout {A B C' A' B' C'' : C}
     {f : A ⟶ B} {g : B ⟶ C'} {a : A ⟶ A'} {b : B ⟶ B'} {c : C' ⟶ C''} {f' : A' ⟶ B'}
     {g' : B' ⟶ C''} (hl : IsPullback f a b f') (hr : IsPushout g b c g')

@@ -10,12 +10,14 @@ public import TauCeti.CategoryTheory.DoubleCategory.Bicategory
 public import TauCeti.CategoryTheory.Bicategory.Co
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
+set_option doc.verso true
+
 /-!
 # The vertical bicategory of quintets
 
 The vertical globular bicategory of the quintet double category of a strict
-bicategory `B` is isomorphic to the 2-cell dual of `B`. A globular square from
-`f` to `g` evaluates to a 2-cell from `g` to `f`, after removing its horizontal
+bicategory $`B` is isomorphic to the 2-cell dual of $`B`. A globular square from
+$`f` to $`g` evaluates to a 2-cell from $`g` to $`f`, after removing its horizontal
 identity boundaries. Evaluation and insertion are strictly inverse strict
 2-functors, so this identification includes whiskering and coherence.
 
@@ -25,10 +27,10 @@ identifies vertical globular cells with reversed maps of left adjoints.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Example 3.10.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), 75–103: the 2-cell dual of a 2-category.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Example 3.10.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), 75–103: the 2-cell dual of a 2-category.
 -/
 
 public section

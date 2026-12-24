@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.MinusSimpl
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction.Gluing
 public import TauCeti.AlgebraicTopology.SimplexCategory.CutDuality
 
+set_option doc.verso true
+
 /-!
 # Negative paths act by gluing intervals
 
@@ -26,10 +28,10 @@ diagrammatic path composition and retains the existing cut convention.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the bottom-vertex adjunction, Robin Carlier's Mathlib ordinal sum, and
 the finite-ordinal cut duality.

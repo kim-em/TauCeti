@@ -7,15 +7,22 @@ module
 
 public import Mathlib.CategoryTheory.Equivalence
 import TauCeti.CategoryTheory.Iso.HEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality and heterogeneous compatibility for equivalences of categories
 
-This module provides an extensionality theorem `CategoryTheory.Equivalence.hext` for ordinary
-equivalences of categories `C ≌ D` whose forward and inverse functors are equal and whose unit
-and counit forward morphisms agree heterogeneously, together with heterogeneous compatibility
-lemmas for units and counits along strictly commuting functors (`map_unitIso_inv_heq`,
-`map_counitIso_inv_heq`, `map_counitIso_hom_heq_of_unit`, `map_unitIso_hom_heq_of_counit`).
+This module provides an extensionality theorem {forward}`CategoryTheory.Equivalence.hext` for
+ordinary equivalences of categories $`C \simeq D` whose forward and inverse functors are equal
+and whose
+unit and counit forward morphisms agree heterogeneously, together with heterogeneous compatibility
+lemmas for units and counits along strictly commuting functors
+({forward (full := CategoryTheory.Equivalence.map_unitIso_inv_heq)}`map_unitIso_inv_heq`,
+{forward (full := CategoryTheory.Equivalence.map_counitIso_inv_heq)}`map_counitIso_inv_heq`,
+{forward (full := CategoryTheory.Equivalence.map_counitIso_hom_heq_of_unit)}`map_counitIso_hom_heq_of_unit`,
+{forward (full := CategoryTheory.Equivalence.map_unitIso_hom_heq_of_counit)}`map_unitIso_hom_heq_of_counit`).
 -/
 
 public section
@@ -39,7 +46,7 @@ theorem hext {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂
   rfl
 
 /-- Compatibility of unit inverse morphisms across equivalences linked by strictly commuting
-functors `P` and `Q`, deduced from compatibility of the forward unit morphisms. -/
+functors {lean}`P` and {lean}`Q`, deduced from compatibility of the forward unit morphisms. -/
 theorem map_unitIso_inv_heq {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type u₃} {D₂ : Type u₄}
     [Category.{v₁} C₁] [Category.{v₂} D₁] [Category.{v₃} C₂] [Category.{v₄} D₂]
     (e₁ : C₁ ≌ D₁) (e₂ : C₂ ≌ D₂) (P : C₁ ⥤ C₂) (Q : D₁ ⥤ D₂)
@@ -56,7 +63,7 @@ theorem map_unitIso_inv_heq {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type u
     HEq.rfl (heq_of_eq hy) hunit
 
 /-- Compatibility of counit inverse morphisms across equivalences linked by strictly commuting
-functors `P` and `Q`, deduced from compatibility of the forward counit morphisms. -/
+functors {lean}`P` and {lean}`Q`, deduced from compatibility of the forward counit morphisms. -/
 theorem map_counitIso_inv_heq {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type u₃} {D₂ : Type u₄}
     [Category.{v₁} C₁] [Category.{v₂} D₁] [Category.{v₃} C₂] [Category.{v₄} D₂]
     (e₁ : C₁ ≌ D₁) (e₂ : C₂ ≌ D₂) (P : C₁ ⥤ C₂) (Q : D₁ ⥤ D₂)
@@ -73,7 +80,7 @@ theorem map_counitIso_inv_heq {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type
     (heq_of_eq hx) HEq.rfl hcounit
 
 /-- Compatibility of forward counit morphisms across equivalences linked by strictly commuting
-functors `P` and `Q`, deduced from compatibility of the forward unit morphisms. -/
+functors {lean}`P` and {lean}`Q`, deduced from compatibility of the forward unit morphisms. -/
 theorem map_counitIso_hom_heq_of_unit
     {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type u₃} {D₂ : Type u₄}
     [Category.{v₁} C₁] [Category.{v₂} D₁] [Category.{v₃} C₂] [Category.{v₄} D₂]
@@ -119,7 +126,7 @@ theorem map_counitIso_hom_heq_of_unit
   exact (conj_eqToHom_iff_heq' _ _ hdom rfl).mp (by dsimp only [εQ] at heq; rw [← heq]; simp)
 
 /-- Compatibility of forward unit morphisms across equivalences linked by strictly commuting
-functors `P` and `Q`, deduced from compatibility of the forward counit morphisms. -/
+functors {lean}`P` and {lean}`Q`, deduced from compatibility of the forward counit morphisms. -/
 theorem map_unitIso_hom_heq_of_counit
     {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type u₃} {D₂ : Type u₄}
     [Category.{v₁} C₁] [Category.{v₂} D₁] [Category.{v₃} C₂] [Category.{v₄} D₂]

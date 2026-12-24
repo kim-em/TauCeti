@@ -9,20 +9,27 @@ public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Comparison
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Extraction
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.RepresentedFunctor
 
+set_option doc.verso true
+
 /-!
 # Triangle coherence for expansion and extraction
 
-For the expansion of an ordinary strict double category `D`, the derived path reduction on
-`D.expand` evaluates to equality transport along path evaluation, so
-`D.expandRepresentation.expandExtractIso` acts simply by `D.expandSquareEquiv`. Consequently,
-composing it with the represented expansion of `D.extractExpandIso` gives the identity represented
-double isomorphism on `D.expandRepresentation`. In particular, both comparisons agree on cells with
-empty boundaries.
+For the expansion of an ordinary strict double category $`D`, the derived path reduction on
+{name}`TauCeti.StrictDoubleCategory.expand` of $`D` evaluates to equality transport along path
+evaluation, so
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso` of
+{name (full := TauCeti.StrictDoubleCategory.expandRepresentation)}`expandRepresentation` of $`D`
+acts simply by {name (full := TauCeti.StrictDoubleCategory.expandSquareEquiv)}`expandSquareEquiv` of
+$`D`. Consequently, composing it with the represented expansion of
+{name (full := TauCeti.StrictDoubleCategory.extractExpandIso)}`extractExpandIso` of $`D` gives the
+identity represented double isomorphism on
+{name (full := TauCeti.StrictDoubleCategory.expandRepresentation)}`expandRepresentation` of $`D`. In
+particular, both comparisons agree on cells with empty boundaries.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12, Proposition 3.13, and Corollary 3.14.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12, Proposition 3.13, and Corollary 3.14.
 -/
 
 public section
@@ -59,8 +66,8 @@ theorem expandRepresentation_reduceCellEquiv_apply {a b c d : O}
   erw [Cell.cast_cast, Cell.cast_cast, Cell.cast_cast]
   exact eq_of_heq (Cell.cast_heq_cast _ _ _ _ _ _ _ _ _)
 
-/-- On the expansion of `D`, the expansion-after-extraction comparison acts on arbitrary
-path cells by restoring singleton boundaries via `D.expandSquareEquiv`. -/
+/-- On the expansion of {lean}`D`, the expansion-after-extraction comparison acts on arbitrary
+path cells by restoring singleton boundaries via {lean}`D.expandSquareEquiv`. -/
 theorem expandRepresentation_expandExtractIso_hom_map {a b c d : O}
     {p : Edge (pathCategory O H.toQuiver) a b} {q : Edge (pathCategory O H.toQuiver) c d}
     {l : Edge (pathCategory O V.toQuiver) a c} {r : Edge (pathCategory O V.toQuiver) b d}
@@ -77,8 +84,9 @@ theorem expandRepresentation_expandExtractIso_hom_map {a b c d : O}
   erw [Cell.cast_cast]
   exact eq_of_heq (Cell.cast_heq_cast _ _ _ _ _ _ _ _ _)
 
-/-- On the expansion of `D`, the inverse of `expandExtractIso` acts by evaluating the four
-singleton square boundaries via `D.expandSquareEquiv`. -/
+/-- On the expansion of {lean}`D`, the inverse of
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+acts by evaluating the four singleton square boundaries via {lean}`D.expandSquareEquiv`. -/
 theorem expandRepresentation_expandExtractIso_inv_map {a b c d : O}
     {p : Edge (pathCategory O H.toQuiver) a b} {q : Edge (pathCategory O H.toQuiver) c d}
     {l : Edge (pathCategory O V.toQuiver) a c} {r : Edge (pathCategory O V.toQuiver) b d}
@@ -94,9 +102,10 @@ theorem expandRepresentation_expandExtractIso_inv_map {a b c d : O}
   erw [← ImplicitDoubleCategory.Representation.expandExtractIso_hom_map,
     D.expandRepresentation_expandExtractIso_hom_map, Equiv.symm_apply_apply]
 
-/-- Triangle coherence on the expansion side: applying `expandExtractIso` to `D.expand` and
-then the represented expansion of `extractExpandIso` recovers the identity represented double
-isomorphism on `D.expandRepresentation`. -/
+/-- Triangle coherence on the expansion side: applying
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso` to
+{lean}`D.expand` and then the represented expansion of {name}`extractExpandIso` recovers the
+identity represented double isomorphism on {lean}`D.expandRepresentation`. -/
 theorem expandExtractIso_trans_extractExpandIso_expandRepresented :
     D.expandRepresentation.expandExtractIso.trans D.extractExpandIso.expandRepresented =
       RepresentedImplicitDoubleIso.refl D.expandRepresentation := by
@@ -122,8 +131,10 @@ theorem expandExtractIso_trans_extractExpandIso_expandRepresented :
       D.extractExpandIso_hom_map, Equiv.apply_symm_apply]
     exact Cell.cast_heq (D := D.toDoubleCategoryStruct) _ _ _ _ α
 
-/-- `expandExtractIso` on `D.expandRepresentation` is the inverse of the represented expansion
-of `extractExpandIso`. -/
+/--
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+on {lean}`D.expandRepresentation` is the inverse of the represented expansion of
+{name}`extractExpandIso`. -/
 theorem expandExtractIso_eq_extractExpandIso_expandRepresented_symm :
     D.expandRepresentation.expandExtractIso = D.extractExpandIso.expandRepresented.symm := by
   have h := congrArg (fun e ↦ e.trans D.extractExpandIso.expandRepresented.symm)
@@ -132,8 +143,9 @@ theorem expandExtractIso_eq_extractExpandIso_expandRepresented_symm :
     RepresentedImplicitDoubleIso.self_trans_symm, RepresentedImplicitDoubleIso.trans_refl,
     RepresentedImplicitDoubleIso.refl_trans] using h
 
-/-- On a cell of `D.expand` with four empty path boundaries, applying `expandExtractIso` and
-then `extractExpandIso` recovers the original cell with no boundary casts. -/
+/-- On a cell of {lean}`D.expand` with four empty path boundaries, applying
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso`
+and then {name}`extractExpandIso` recovers the original cell with no boundary casts. -/
 theorem extractExpandIso_hom_map_expandExtractIso_hom_map_nil {a : O}
     (α : D.expand.Cell (@Quiver.Path.nil O H.toQuiver a) (@Quiver.Path.nil O H.toQuiver a)
       (@Quiver.Path.nil O V.toQuiver a) (@Quiver.Path.nil O V.toQuiver a)) :
@@ -142,8 +154,9 @@ theorem extractExpandIso_hom_map_expandExtractIso_hom_map_nil {a : O}
   erw [D.expandRepresentation_expandExtractIso_hom_map, D.extractExpandIso_hom_map,
     Equiv.apply_symm_apply]
 
-/-- On an identity-boundary cell of `D`, the inverse of `extractExpandIso` agrees with
-`expandExtractIso` on the four empty path boundaries, with no boundary casts. -/
+/-- On an identity-boundary cell of {lean}`D`, the inverse of {name}`extractExpandIso` agrees with
+{name (full := TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)}`expandExtractIso` on
+the four empty path boundaries, with no boundary casts. -/
 theorem extractExpandIso_inv_map_eq_expandExtractIso_hom_map_nil {a : O}
     (α : D.Cell (edgeId H a) (edgeId H a) (edgeId V a) (edgeId V a)) :
     D.extractExpandIso.inv.map α =

@@ -7,20 +7,23 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loose arrows of the loose opposite
 
-Reversing loose arrows preserves the category of loose arrows and cells, while exchanging
-its source and target functors. `TauCeti.LooseArrow.looseOpIso` gives this identification as
-a strict isomorphism of categories. Its compatibility with the source–target functor uses
-the swap of the two base factors, so lifting problems can be transported across loose duality.
-The loose-unit functors also agree under the identification.
+Reversing loose arrows preserves the category of loose arrows and cells, while exchanging its source
+and target functors. {forward}`TauCeti.LooseArrow.looseOpIso` gives this identification as a strict
+isomorphism of categories. Its compatibility with the source–target functor uses the swap of the two
+base factors, so lifting problems can be transported across loose duality. The loose-unit functors
+also agree under the identification.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §§2 and 4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §§2 and 4.
 -/
 
 public section

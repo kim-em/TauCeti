@@ -8,77 +8,90 @@ module
 public import TauCeti.CategoryTheory.Exact.YonedaExt.DualizingForm
 import TauCeti.CategoryTheory.Functor.LocalEnd
 import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander–Reiten duality for exact categories
 
-Let `E` be an exact structure on an `R`-linear category, `𝒫` and `ℐ` its ideals of projectively
-and injectively trivial morphisms, and `D = Hom_R(-, Q)` a duality preserving length as in
-`TauCeti/CategoryTheory/Exact/YonedaExt/LocalDuality.lean`. An **Auslander–Reiten duality** is an
-equivalence `τ : E/𝒫 ≌ E/ℐ` together with isomorphisms
-`Ext¹_E(Z, X) ≅ D ((E/ℐ)(X, τ Z))` natural in `X` and in `Z`.
+Let $`E` be an exact structure on an $`R`-linear category, $`\mathcal{P}` and $`\mathcal{I}` its
+ideals of projectively and injectively trivial morphisms, and $`D = \operatorname{Hom}_R(-, Q)` a
+duality preserving length as in {module}`TauCeti.CategoryTheory.Exact.YonedaExt.LocalDuality`. An
+*Auslander–Reiten duality* is an equivalence $`\tau : E/\mathcal{P} \simeq E/\mathcal{I}` together
+with isomorphisms $`\operatorname{Ext}^1_E(Z, X) \cong D ((E/\mathcal{I})(X, \tau Z))` natural in
+$`X` and in $`Z`.
 
-For a Krull–Schmidt category in which every `Ext¹` has finite length, this file shows that such a
-duality exists exactly when almost-split conflations end at every indecomposable non-projective
-object and start at every indecomposable non-injective object, and that the left-hand end of the
-almost-split conflation ending at `Z` is then `τ Z`. No enough projectives or injectives are
-assumed.
+For a Krull–Schmidt category in which every $`\operatorname{Ext}^1` has finite length, this file
+shows that such a duality exists exactly when almost-split conflations end at every indecomposable
+non-projective object and start at every indecomposable non-injective object, and that the left-hand
+end of the almost-split conflation ending at $`Z` is then $`\tau Z`. No enough projectives or
+injectives are assumed.
 
-The construction follows [INP, Prop. 3.7 and Thm. 3.6]. A dualizing form
-`φ_Z : Ext¹_E(Z, T_Z) → Q` at every object (`TauCeti.ExactStructure.exists_isDualizingForm`) makes
-`T_Z` represent `D Ext¹_E(Z, -)` on `E/ℐ`, so by the Yoneda lemma `Z ↦ T_Z` is a functor: `τ u` for
-`u : Z ⟶ Z'` is the unique morphism with `φ_{Z'}(τ(u)_* ζ) = φ_Z(u^* ζ)` ([INP, Lemma 3.10]). On
-morphisms `τ` is the composite of the two bijective pairings
-`(E/𝒫)(Z, Z') ≅ D Ext¹_E(Z', T_Z) ≅ (E/ℐ)(T_Z, T_{Z'})`, hence fully faithful. It is essentially
-surjective because the left-hand end `X` of an almost-split conflation ending at `Z` also
-represents `D Ext¹_E(Z, -)`, so that `T_Z ≅ X` in `E/ℐ`.
+The construction follows \[INP, Prop. 3.7 and Thm. 3.6\]. A dualizing form
+$`\varphi_Z : \operatorname{Ext}^1_E(Z, T_Z) \to Q` at every object
+({name}`TauCeti.ExactStructure.exists_isDualizingForm`) makes $`T_Z` represent
+$`D \operatorname{Ext}^1_E(Z, -)` on $`E/\mathcal{I}`, so by the Yoneda lemma $`Z \mapsto T_Z` is a
+functor: $`\tau u` for $`u : Z \longrightarrow Z'` is the unique morphism with
+$`\varphi_{Z'}(\tau(u)_* \zeta) = \varphi_Z(u^* \zeta)` (\[INP, Lemma 3.10\]). On morphisms $`\tau`
+is the composite of the two bijective pairings
+$`(E/\mathcal{P})(Z, Z') \cong D \operatorname{Ext}^1_E(Z', T_Z) \cong (E/\mathcal{I})(T_Z, T_{Z'})`,
+hence fully faithful. It is essentially surjective because the left-hand end $`X` of an almost-split
+conflation ending at $`Z` also represents $`D \operatorname{Ext}^1_E(Z, -)`, so that $`T_Z \cong X`
+in $`E/\mathcal{I}`.
 
-Conversely, given a duality, `τ Z` represents `D Ext¹_E(Z, -)` on `E/ℐ` with universal element
-`ξ ↦ (linearEquiv ξ)(𝟙)`, which is a dualizing form. For `Z` indecomposable and not projective,
-`τ Z` has a local endomorphism ring, so it is isomorphic in `E/ℐ` to an object with a local
-endomorphism ring, and the local theorem gives an almost-split conflation ending at `Z`; dually
-through `τ⁻¹`.
+Conversely, given a duality, $`\tau Z` represents $`D \operatorname{Ext}^1_E(Z, -)` on
+$`E/\mathcal{I}` with universal element $`\xi \mapsto \operatorname{linearEquiv}(\xi)(\mathbb{1})`,
+which is a dualizing form. For $`Z` indecomposable and not projective, $`\tau Z` has a local
+endomorphism ring, so it is isomorphic in $`E/\mathcal{I}` to an object with a local endomorphism
+ring, and the local theorem gives an almost-split conflation ending at $`Z`; dually through
+$`\tau^{-1}`.
 
-Two Auslander–Reiten dualities with the same coefficient module `Q` have canonically isomorphic
-translate functors when both costable pairings are bijective at every pair of objects.
-The comparison identifies their Ext pairings. In particular, the pairings are bijective by
-`AuslanderReitenDuality.bijective_costablePairing_form` when every Yoneda `Ext¹` has finite length
-over `R`, `Q` is injective, `R` is small in the universe of `Q`, and
-`Hom_R(R / 𝔪, Q)` has length one at every maximal ideal `𝔪`. This applies when comparing a
-translate from almost-split conflations with one defined using a transpose and a dual.
+Two Auslander–Reiten dualities with the same coefficient module $`Q` have canonically isomorphic
+translate functors when both costable pairings are bijective at every pair of objects. The
+comparison identifies their Ext pairings. In particular, the pairings are bijective by
+{forward (full := TauCeti.ExactStructure.AuslanderReitenDuality.bijective_costablePairing_form)}`AuslanderReitenDuality.bijective_costablePairing_form`
+when every Yoneda $`\operatorname{Ext}^1` has finite length over $`R`, $`Q` is injective, $`R` is
+small in the universe of $`Q`, and $`\operatorname{Hom}_R(R / \mathfrak{m}, Q)` has length one at
+every maximal ideal $`\mathfrak{m}`. This applies when comparing a translate from almost-split
+conflations with one defined using a transpose and a dual.
 
-The component at `Z` is the comparison of two representations of `D Ext¹(Z, -)` on the
-injectively stable category. Naturality uses compatibility of both pairings with pullback
-of extensions, as in the determination of the translate on morphisms in [INP, Lemma 3.10].
+The component at $`Z` is the comparison of two representations of $`D \operatorname{Ext}^1(Z, -)` on
+the injectively stable category. Naturality uses compatibility of both pairings with pullback of
+extensions, as in the determination of the translate on morphisms in \[INP, Lemma 3.10\].
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.AuslanderReitenDuality E R Q`: an Auslander–Reiten duality.
-* `TauCeti.ExactStructure.DualizingForms E R Q`: a choice of dualizing form at every object, and
-  `TauCeti.ExactStructure.DualizingForms.functor`, the translate `E/𝒫 ⥤ E/ℐ` it determines.
+* {forward}`TauCeti.ExactStructure.AuslanderReitenDuality` $`E` $`R` $`Q`: an Auslander–Reiten
+  duality.
+* {forward}`TauCeti.ExactStructure.DualizingForms` $`E` $`R` $`Q`: a choice of dualizing form at
+  every object, and {forward}`TauCeti.ExactStructure.DualizingForms.functor`, the translate
+  $`E/\mathcal{P} \to E/\mathcal{I}` it determines.
 
 ## Main results
 
-* `TauCeti.ExactStructure.DualizingForms.fullyFaithfulFunctor`: the translate is fully faithful.
-* `TauCeti.ExactStructure.nonempty_auslanderReitenDuality`: existence of almost-split
+* {forward}`TauCeti.ExactStructure.DualizingForms.fullyFaithfulFunctor`: the translate is fully
+  faithful.
+* {forward}`TauCeti.ExactStructure.nonempty_auslanderReitenDuality`: existence of almost-split
   conflations gives an Auslander–Reiten duality.
-* `TauCeti.ExactStructure.AuslanderReitenDuality.isDualizingForm_form`: the universal element of a
-  duality is a dualizing form.
-* `AuslanderReitenDuality.exists_isAlmostSplit_of_indecomposable_of_not_isProjective` and
-  `AuslanderReitenDuality.exists_isAlmostSplit_of_indecomposable_of_not_isInjective`, in
-  `TauCeti.ExactStructure`: the converse.
-* `TauCeti.ExactStructure.nonempty_auslanderReitenDuality_iff`: **the existence theorem**.
-* `TauCeti.ExactStructure.AuslanderReitenDuality.isoTranslateOfIsAlmostSplit`: the left-hand end of
-  the almost-split conflation ending at `Z` is `τ Z` in `E/ℐ`.
-* `TauCeti.ExactStructure.AuslanderReitenDuality.translateIso`: the canonical natural
+* {forward}`TauCeti.ExactStructure.AuslanderReitenDuality.isDualizingForm_form`: the universal
+  element of a duality is a dualizing form.
+* {forward (full := TauCeti.ExactStructure.AuslanderReitenDuality.exists_isAlmostSplit_of_indecomposable_of_not_isProjective)}`AuslanderReitenDuality.exists_isAlmostSplit_of_indecomposable_of_not_isProjective`
+  and
+  {forward (full := TauCeti.ExactStructure.AuslanderReitenDuality.exists_isAlmostSplit_of_indecomposable_of_not_isInjective)}`AuslanderReitenDuality.exists_isAlmostSplit_of_indecomposable_of_not_isInjective`,
+  in {name}`TauCeti.ExactStructure`: the converse.
+* {forward}`TauCeti.ExactStructure.nonempty_auslanderReitenDuality_iff`: *the existence theorem*.
+* {forward}`TauCeti.ExactStructure.AuslanderReitenDuality.isoTranslateOfIsAlmostSplit`: the
+  left-hand end of the almost-split conflation ending at $`Z` is $`\tau Z` in $`E/\mathcal{I}`.
+* {forward}`TauCeti.ExactStructure.AuslanderReitenDuality.translateIso`: the canonical natural
   isomorphism identifying the Ext pairings of two translates.
 
 ## References
 
-* O. Iyama, H. Nakaoka, Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka, Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   arXiv:1805.03776 (v3), Definition 3.4, Theorem 3.6, Proposition 3.7 and Lemma 3.10, over a field.
-* H. Enomoto, *Classifications of exact structures and Cohen–Macaulay-finite algebras*, Adv. Math.
-  **335** (2018), 838–877, arXiv:1705.02163, Theorem A.9, under enough projectives and injectives.
+* H. Enomoto, _Classifications of exact structures and Cohen–Macaulay-finite algebras_, Adv. Math.
+  *335* (2018), 838–877, arXiv:1705.02163, Theorem A.9, under enough projectives and injectives.
 -/
 
 public section
@@ -96,24 +109,25 @@ namespace ExactStructure
 variable (E : ExactStructure C) (R : Type*) [CommRing R] [Linear R C] (Q : Type w)
   [AddCommGroup Q] [Module R Q]
 
-/-- **An Auslander–Reiten duality** of an exact category: an equivalence
-`τ : E/𝒫 ⥤ E/ℐ` from the projectively stable to the injectively stable category, with
-isomorphisms `Ext¹_E(Z, X) ≅ D ((E/ℐ)(X, τ Z))` natural in `X` and in `Z`. -/
+/-- *An Auslander–Reiten duality* of an exact category: an equivalence
+$`\tau : E/\mathcal{P} \to E/\mathcal{I}` from the projectively stable to the injectively stable
+category, with isomorphisms $`\operatorname{Ext}^1_E(Z, X) \cong D ((E/\mathcal{I})(X, \tau Z))`
+natural in $`X` and in $`Z`. -/
 structure AuslanderReitenDuality where
-  /-- The translate `τ : E/𝒫 ⥤ E/ℐ`. -/
+  /-- The translate $`\tau : E/\mathcal{P} \to E/\mathcal{I}`. -/
   functor : E.projectivelyTrivialIdeal.Quotient ⥤ E.injectivelyTrivialIdeal.Quotient
   /-- The translate is an equivalence. -/
   isEquivalence : functor.IsEquivalence
-  /-- The duality `Ext¹_E(Z, X) ≅ D ((E/ℐ)(X, τ Z))`. -/
+  /-- The duality $`\operatorname{Ext}^1_E(Z, X) \cong D ((E/\mathcal{I})(X, \tau Z))`. -/
   linearEquiv (Z X : C) : E.Ext1 Z X ≃ₗ[R] ((E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
     functor.obj (E.projectivelyTrivialIdeal.quotientFunctor.obj Z)) →ₗ[R] Q)
-  /-- Naturality in `X`. -/
+  /-- Naturality in {lean}`X`. -/
   linearEquiv_pushout {Z X X' : C} (v : X ⟶ X') (ξ : E.Ext1 Z X)
     (a : E.injectivelyTrivialIdeal.quotientFunctor.obj X' ⟶
       functor.obj (E.projectivelyTrivialIdeal.quotientFunctor.obj Z)) :
     linearEquiv Z X' (ξ.pushout v) a =
       linearEquiv Z X ξ (E.injectivelyTrivialIdeal.quotientFunctor.map v ≫ a)
-  /-- Naturality in `Z`. -/
+  /-- Naturality in {lean}`Z`. -/
   linearEquiv_pullback {Z Z' X : C} (u : Z' ⟶ Z) (ξ : E.Ext1 Z X)
     (a : E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
       functor.obj (E.projectivelyTrivialIdeal.quotientFunctor.obj Z')) :
@@ -124,20 +138,22 @@ attribute [instance] AuslanderReitenDuality.isEquivalence
 attribute [simp] AuslanderReitenDuality.linearEquiv_pushout
   AuslanderReitenDuality.linearEquiv_pullback
 
-/-- A choice of a **dualizing form** `φ_Z : Ext¹_E(Z, T_Z) → Q` at every object `Z`. -/
+/-- A choice of a *dualizing form* $`\varphi_Z : \operatorname{Ext}^1_E(Z, T_Z) \to Q` at every
+object $`Z`. -/
 structure DualizingForms where
-  /-- The object `T_Z` representing `D Ext¹_E(Z, -)` on `E/ℐ`. -/
+  /-- The object $`T_Z` representing $`D \operatorname{Ext}^1_E(Z, -)` on $`E/\mathcal{I}`. -/
   obj : C → C
-  /-- The dualizing form `φ_Z`. -/
+  /-- The dualizing form $`\varphi_Z`. -/
   form (Z : C) : E.Ext1 Z (obj Z) →ₗ[R] Q
-  /-- The form `φ_Z` is dualizing. -/
+  /-- The form $`\varphi_Z` is dualizing. -/
   isDualizingForm (Z : C) : IsDualizingForm (form Z)
 
 namespace DualizingForms
 
 variable {E R Q} (D : E.DualizingForms R Q)
 
-/-- The isomorphism `(E/ℐ)(X, T_Z) ≅ D Ext¹_E(Z, X)` given by the form `φ_Z`. -/
+/-- The isomorphism $`(E/\mathcal{I})(X, T_Z) \cong D \operatorname{Ext}^1_E(Z, X)` given by the
+form $`\varphi_Z`. -/
 noncomputable def costableEquiv (Z X : C) :
     (E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
         E.injectivelyTrivialIdeal.quotientFunctor.obj (D.obj Z)) ≃ₗ[R] (E.Ext1 Z X →ₗ[R] Q) :=
@@ -163,8 +179,8 @@ theorem costableEquiv_symm_costablePairing (Z X : C)
     (D.costableEquiv Z X).symm (costablePairing (D.form Z) X x) = x :=
   (D.costableEquiv Z X).symm_apply_apply x
 
-/-- The translate on morphisms: `τ u : T_Z ⟶ T_{Z'}` is the morphism corresponding to the linear
-form `ζ ↦ φ_Z(u^* ζ)` on `Ext¹_E(Z', T_Z)`. -/
+/-- The translate on morphisms: $`\tau u : T_Z \longrightarrow T_{Z'}` is the morphism corresponding
+to the linear form $`\zeta \mapsto \varphi_Z(u^* \zeta)` on $`\operatorname{Ext}^1_E(Z', T_Z)`. -/
 noncomputable def translateMap {Z Z' : C} (u : Z ⟶ Z') :
     E.injectivelyTrivialIdeal.quotientFunctor.obj (D.obj Z) ⟶
       E.injectivelyTrivialIdeal.quotientFunctor.obj (D.obj Z') :=
@@ -177,15 +193,16 @@ theorem costablePairing_translateMap {Z Z' : C} (u : Z ⟶ Z') :
       stablePairing (D.form Z) Z' (E.projectivelyTrivialIdeal.quotientFunctor.map u) :=
   D.costablePairing_costableEquiv_symm Z' (D.obj Z) _
 
-/-- **The defining property of the translate**: for a representative `b` of `τ u`,
-`φ_{Z'}(b_* ζ) = φ_Z(u^* ζ)` for every `ζ ∈ Ext¹_E(Z', T_Z)`. -/
+/-- *The defining property of the translate*: for a representative {lean}`b` of $`\tau u`,
+$`\varphi_{Z'}(b_* \zeta) = \varphi_Z(u^* \zeta)` for every
+$`\zeta \in \operatorname{Ext}^1_E(Z', T_Z)`. -/
 theorem form_pushout {Z Z' : C} (u : Z ⟶ Z') {b : D.obj Z ⟶ D.obj Z'}
     (hb : E.injectivelyTrivialIdeal.quotientFunctor.map b = D.translateMap u)
     (ζ : E.Ext1 Z' (D.obj Z)) : D.form Z' (ζ.pushout b) = D.form Z (ζ.pullback u) := by
   have := congrArg (fun f ↦ f ζ) (D.costablePairing_translateMap u)
   simpa [← hb] using this
 
-/-- The translate as a functor `C ⥤ E/ℐ`. -/
+/-- The translate as a functor $`C \to E/\mathcal{I}`. -/
 @[expose] noncomputable def translate : C ⥤ E.injectivelyTrivialIdeal.Quotient where
   obj Z := E.injectivelyTrivialIdeal.quotientFunctor.obj (D.obj Z)
   map u := D.translateMap u
@@ -262,7 +279,8 @@ theorem projectivelyTrivialIdeal_le_kerIdeal_translate :
     E.projectivelyTrivialIdeal ≤ D.translate.kerIdeal := fun _ _ _ hu ↦
   (Functor.mem_kerIdeal_hom _).mpr (D.translateMap_eq_zero hu)
 
-/-- **The Auslander–Reiten translate** `τ : E/𝒫 ⥤ E/ℐ` determined by dualizing forms. -/
+/-- *The Auslander–Reiten translate* $`\tau : E/\mathcal{P} \to E/\mathcal{I}` determined by
+dualizing forms. -/
 @[expose] noncomputable def functor :
     E.projectivelyTrivialIdeal.Quotient ⥤ E.injectivelyTrivialIdeal.Quotient :=
   E.projectivelyTrivialIdeal.lift D.translate D.projectivelyTrivialIdeal_le_kerIdeal_translate
@@ -293,7 +311,8 @@ instance : D.functor.Linear R :=
     D.projectivelyTrivialIdeal_le_kerIdeal_translate).Linear R)
 
 /-- On morphisms, the translate is the composite of the two bijective pairings
-`(E/𝒫)(Z, Z') ≅ D Ext¹_E(Z', T_Z) ≅ (E/ℐ)(T_Z, T_{Z'})`. -/
+$`(E/\mathcal{P})(Z, Z') \cong D \operatorname{Ext}^1_E(Z', T_Z) \cong (E/\mathcal{I})(T_Z, T_{Z'})`.
+-/
 theorem functor_map_eq {Z Z' : C}
     (x : E.projectivelyTrivialIdeal.quotientFunctor.obj Z ⟶
       E.projectivelyTrivialIdeal.quotientFunctor.obj Z') :
@@ -320,7 +339,7 @@ instance : D.functor.Full where
     exact ⟨x, (D.functor_map_eq x).trans
       (by rw [hx]; exact (D.costableEquiv Z' (D.obj Z)).symm_apply_apply y)⟩
 
-/-- **The translate is fully faithful.** -/
+/-- *The translate is fully faithful.* -/
 noncomputable def fullyFaithfulFunctor : D.functor.FullyFaithful :=
   .ofFullyFaithful _
 
@@ -329,8 +348,9 @@ section Duality
 variable [Module.Injective R Q] [Small.{w} R]
   (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1)
 
-/-- **The duality** `Ext¹_E(Z, X) ≅ D ((E/ℐ)(X, τ Z))` when `Ext¹_E(Z, X)` has finite length: the
-flip of the costable pairing of the form `φ_Z`. -/
+/-- *The duality* $`\operatorname{Ext}^1_E(Z, X) \cong D ((E/\mathcal{I})(X, \tau Z))` when
+$`\operatorname{Ext}^1_E(Z, X)` has finite length: the flip of the costable pairing of the form
+$`\varphi_Z`. -/
 noncomputable def linearEquiv {Z X : C} (hZX : IsFiniteLength R (E.Ext1 Z X)) :
     E.Ext1 Z X ≃ₗ[R] ((E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
       E.injectivelyTrivialIdeal.quotientFunctor.obj (D.obj Z)) →ₗ[R] Q) :=
@@ -349,7 +369,7 @@ theorem linearEquiv_apply {Z X : C} (hZX : IsFiniteLength R (E.Ext1 Z X)) (ξ : 
     D.linearEquiv hQ hZX ξ a = costablePairing (D.form Z) X a ξ :=
   (rfl)
 
-/-- **Naturality of the duality in `X`**, under cobase change. -/
+/-- *Naturality of the duality in {lean}`X`*, under cobase change. -/
 theorem linearEquiv_pushout {Z X X' : C} (v : X ⟶ X') (hX : IsFiniteLength R (E.Ext1 Z X))
     (hX' : IsFiniteLength R (E.Ext1 Z X')) (ξ : E.Ext1 Z X)
     (a : E.injectivelyTrivialIdeal.quotientFunctor.obj X' ⟶
@@ -360,7 +380,7 @@ theorem linearEquiv_pushout {Z X X' : C} (v : X ⟶ X') (hX : IsFiniteLength R (
   rw [linearEquiv_apply, linearEquiv_apply, ← Functor.map_comp, costablePairing_map,
     costablePairing_map, Ext1.pushout_pushout]
 
-/-- **Naturality of the duality in `Z`**, under base change. -/
+/-- *Naturality of the duality in {lean}`Z`*, under base change. -/
 theorem linearEquiv_pullback {Z Z' X : C} (u : Z' ⟶ Z) (hZ : IsFiniteLength R (E.Ext1 Z X))
     (hZ' : IsFiniteLength R (E.Ext1 Z' X)) (ξ : E.Ext1 Z X)
     (a : E.injectivelyTrivialIdeal.quotientFunctor.obj X ⟶
@@ -372,9 +392,9 @@ theorem linearEquiv_pullback {Z Z' X : C} (u : Z' ⟶ Z) (hZ : IsFiniteLength R 
     costablePairing_map, ← Ext1.pushout_pushout, D.form_pushout u hb, Ext1.pushout_pullback]
 
 include hQ in
-/-- **The translate is essentially surjective** in a Krull–Schmidt category in which every `Ext¹`
-has finite length and almost-split conflations start at every indecomposable non-injective
-object. -/
+/-- *The translate is essentially surjective* in a Krull–Schmidt category in which every
+$`\operatorname{Ext}^1` has finite length and almost-split conflations start at every indecomposable
+non-injective object. -/
 theorem essSurj_functor [HasFiniteBiproducts C] [IsKrullSchmidt C]
     (hfin : ∀ Z X : C, IsFiniteLength R (E.Ext1 Z X))
     (hleft : ∀ X : C, Indecomposable X → ¬ E.isInjective X →
@@ -407,11 +427,12 @@ end Duality
 
 end DualizingForms
 
-/-- **Existence of almost-split conflations gives an Auslander–Reiten duality.** Let `E` be an
-exact structure on a Krull–Schmidt `R`-linear category with every `Ext¹` of finite length, in which
-an almost-split conflation ends at every indecomposable non-projective object and one starts at
-every indecomposable non-injective object. Then `E` has an Auslander–Reiten duality
-`τ : E/𝒫 ≌ E/ℐ`, `Ext¹_E(Z, X) ≅ D ((E/ℐ)(X, τ Z))`. -/
+/-- *Existence of almost-split conflations gives an Auslander–Reiten duality.* Let {lean}`E` be an
+exact structure on a Krull–Schmidt {lean}`R`-linear category with every $`\operatorname{Ext}^1` of
+finite length, in which an almost-split conflation ends at every indecomposable non-projective
+object and one starts at every indecomposable non-injective object. Then {lean}`E` has an
+Auslander–Reiten duality $`\tau : E/\mathcal{P} \simeq E/\mathcal{I}`,
+$`\operatorname{Ext}^1_E(Z, X) \cong D ((E/\mathcal{I})(X, \tau Z))`. -/
 theorem nonempty_auslanderReitenDuality [HasFiniteBiproducts C] [IsKrullSchmidt C]
     [Module.Injective R Q] [Small.{w} R]
     (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1)
@@ -438,11 +459,12 @@ variable {E R Q} (A : E.AuslanderReitenDuality R Q)
 
 instance : A.functor.Additive := Functor.additive_of_preserves_binary_products _
 
-/-- The translate `τ Z`, as an object of `C`. -/
+/-- The translate $`\tau Z`, as an object of {lean}`C`. -/
 abbrev translateObj (Z : C) : C :=
   (A.functor.obj (E.projectivelyTrivialIdeal.quotientFunctor.obj Z)).as
 
-/-- The universal element `ξ ↦ (linearEquiv ξ)(𝟙)` of `D Ext¹_E(Z, τ Z)`. -/
+/-- The universal element $`\xi \mapsto \operatorname{linearEquiv}(\xi)(\mathbb{1})` of
+$`D \operatorname{Ext}^1_E(Z, \tau Z)`. -/
 noncomputable def form (Z : C) : E.Ext1 Z (A.translateObj Z) →ₗ[R] Q :=
   LinearMap.applyₗ (𝟙 (A.functor.obj (E.projectivelyTrivialIdeal.quotientFunctor.obj Z))) ∘ₗ
     (A.linearEquiv Z (A.translateObj Z)).toLinearMap
@@ -479,8 +501,9 @@ variable [Module.Injective R Q] [Small.{w} R]
   (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1)
 include A hQ
 
-/-- **`τ Z` represents `D Ext¹_E(Z, -)` on `E/ℐ`**, with universal element `A.form Z`: the costable
-pairing of `A.form Z` at `X` is bijective when `Ext¹_E(Z, X)` has finite length. -/
+/-- *$`\tau Z` represents $`D \operatorname{Ext}^1_E(Z, -)` on $`E/\mathcal{I}`*, with universal
+element {lean}`A.form Z`: the costable pairing of {lean}`A.form Z` at {lean}`X` is bijective when
+$`\operatorname{Ext}^1_E(Z, X)` has finite length. -/
 theorem bijective_costablePairing_form {Z X : C} (hZX : IsFiniteLength R (E.Ext1 Z X)) :
     Function.Bijective (costablePairing (A.form Z) X) := by
   have hflip : (costablePairing (A.form Z) X) = (A.linearEquiv Z X).toLinearMap.flip :=
@@ -491,8 +514,9 @@ theorem bijective_costablePairing_form {Z X : C} (hZX : IsFiniteLength R (E.Ext1
       (nontrivial_linearMap_of_isMaximal hQ) (A.linearEquiv Z X).surjective)
     (A.linearEquiv Z X).injective hZX).2.1
 
-/-- **`Z` represents `D Ext¹_E(-, τ Z)` on `E/𝒫`**, with universal element `A.form Z`: the stable
-pairing of `A.form Z` at `B` is bijective when `Ext¹_E(B, τ Z)` has finite length. -/
+/-- *{lean}`Z` represents $`D \operatorname{Ext}^1_E(-, \tau Z)` on $`E/\mathcal{P}`*, with
+universal element {lean}`A.form Z`: the stable pairing of {lean}`A.form Z` at {lean}`B` is bijective
+when $`\operatorname{Ext}^1_E(B, \tau Z)` has finite length. -/
 theorem bijective_stablePairing_form {Z B : C}
     (hBZ : IsFiniteLength R (E.Ext1 B (A.translateObj Z))) :
     Function.Bijective (stablePairing (A.form Z) B) := by
@@ -504,15 +528,16 @@ theorem bijective_stablePairing_form {Z B : C}
   exact (A.bijective_costablePairing_form hQ hBZ).comp
     ((Functor.FullyFaithful.ofFullyFaithful A.functor).map_bijective _ _)
 
-/-- **The universal element of an Auslander–Reiten duality is dualizing**, when every `Ext¹` out
-of `Z` and into `τ Z` has finite length. -/
+/-- *The universal element of an Auslander–Reiten duality is dualizing*, when every
+$`\operatorname{Ext}^1` out of {lean}`Z` and into $`\tau Z` has finite length. -/
 theorem isDualizingForm_form {Z : C} (hZ : ∀ X, IsFiniteLength R (E.Ext1 Z X))
     (hτZ : ∀ B, IsFiniteLength R (E.Ext1 B (A.translateObj Z))) : IsDualizingForm (A.form Z) :=
   ⟨fun X ↦ A.bijective_costablePairing_form hQ (hZ X),
     fun B ↦ A.bijective_stablePairing_form hQ (hτZ B)⟩
 
-/-- **The translate is the left-hand end of the almost-split conflation**: if `T ⟶ Y ⟶ Z` is
-almost split and every `Ext¹_E(Z, X)` has finite length, then `T ≅ τ Z` in `E/ℐ`. -/
+/-- *The translate is the left-hand end of the almost-split conflation*: if
+$`T \longrightarrow Y \longrightarrow Z` is almost split and every $`\operatorname{Ext}^1_E(Z, X)`
+has finite length, then $`T \cong \tau Z` in $`E/\mathcal{I}`. -/
 noncomputable def isoTranslateOfIsAlmostSplit {Z T : C} (hZ : ∀ X, IsFiniteLength R (E.Ext1 Z X))
     (e : E.Extension Z T) (he : e.shortComplex.IsAlmostSplit) :
     E.injectivelyTrivialIdeal.quotientFunctor.obj T ≅
@@ -523,9 +548,10 @@ noncomputable def isoTranslateOfIsAlmostSplit {Z T : C} (hZ : ∀ X, IsFiniteLen
         (nontrivial_linearMap_of_isMaximal hQ) e he).choose_spec (hZ X)).1)
     fun X ↦ A.bijective_costablePairing_form hQ (hZ X)
 
-/-- Suppose `Q` gives a dual of length one for each simple `R`-module, and every `Ext¹_E(Z, Y)`
-has finite length. If `Z` and `X` have local endomorphism rings and `X` is noninjective, then an
-isomorphism `τ Z ≅ X` in `E/ℐ` gives an almost-split conflation with left end `X` and right end `Z`.
+/-- Suppose {lean}`Q` gives a dual of length one for each simple {lean}`R`-module, and every
+$`\operatorname{Ext}^1_E(Z, Y)` has finite length. If {lean}`Z` and {lean}`X` have local
+endomorphism rings and {lean}`X` is noninjective, then an isomorphism $`\tau Z \cong X` in
+$`E/\mathcal{I}` gives an almost-split conflation with left end {lean}`X` and right end {lean}`Z`.
 -/
 theorem exists_isAlmostSplit_of_iso_translateObj {Z X : C}
     [IsLocalRing (End Z)] [IsLocalRing (End X)] (hXi : ¬ E.isInjective X)
@@ -541,9 +567,9 @@ theorem exists_isAlmostSplit_of_iso_translateObj {Z X : C}
 
 variable [HasFiniteBiproducts C] [IsKrullSchmidt C]
 
-/-- **An Auslander–Reiten duality gives almost-split conflations ending at every indecomposable
-non-projective object `Z`** of a Krull–Schmidt category, when every `Ext¹_E(Z, X)` has finite
-length. -/
+/-- *An Auslander–Reiten duality gives almost-split conflations ending at every indecomposable
+non-projective object {lean}`Z`* of a Krull–Schmidt category, when every
+$`\operatorname{Ext}^1_E(Z, X)` has finite length. -/
 theorem exists_isAlmostSplit_of_indecomposable_of_not_isProjective {Z : C}
     (hZX : ∀ X, IsFiniteLength R (E.Ext1 Z X)) (hZ : Indecomposable Z)
     (hZp : ¬ E.isProjective Z) :
@@ -563,8 +589,9 @@ theorem exists_isAlmostSplit_of_indecomposable_of_not_isProjective {Z : C}
   rw [← E.isZero_injectivelyTrivialIdeal_quotientFunctor_obj_iff] at hTi
   exact not_isZero_of_nontrivial_end (hTi.of_iso i)
 
-/-- **An Auslander–Reiten duality gives almost-split conflations starting at every indecomposable
-non-injective object `X`** of a Krull–Schmidt category, when every `Ext¹` has finite length. -/
+/-- *An Auslander–Reiten duality gives almost-split conflations starting at every indecomposable
+non-injective object {lean}`X`* of a Krull–Schmidt category, when every $`\operatorname{Ext}^1` has
+finite length. -/
 theorem exists_isAlmostSplit_of_indecomposable_of_not_isInjective
     (hfin : ∀ Z X : C, IsFiniteLength R (E.Ext1 Z X)) {X : C} (hX : Indecomposable X)
     (hXi : ¬ E.isInjective X) :
@@ -631,7 +658,7 @@ private theorem translateIso_app (Z : E.projectivelyTrivialIdeal.Quotient) :
     (A.translateIso B hA hB).app Z = translateIsoApp A B hA hB Z.as :=
   NatIso.ofComponents.app _ _ _
 
-/-- The comparison component at `Z` pairs with the second duality's universal element to give
+/-- The comparison component at {lean}`Z` pairs with the second duality's universal element to give
 the first duality's universal element. -/
 @[simp]
 theorem costablePairing_translateIso_hom (Z : C) :
@@ -641,7 +668,7 @@ theorem costablePairing_translateIso_hom (Z : C) :
   rw [← Iso.app_hom, translateIso_app]
   exact costablePairing_translateIsoApp_hom A B hA hB Z
 
-/-- The inverse comparison component at `Z` pairs with the first duality's universal element
+/-- The inverse comparison component at {lean}`Z` pairs with the first duality's universal element
 to give the second duality's universal element. -/
 @[simp]
 theorem costablePairing_translateIso_inv (Z : C) :
@@ -716,11 +743,12 @@ end Comparison
 
 end AuslanderReitenDuality
 
-/-- **Existence of almost-split conflations is equivalent to an Auslander–Reiten duality.** For an
-exact structure on a Krull–Schmidt `R`-linear category with every `Ext¹` of finite length,
-almost-split conflations end at every indecomposable non-projective object and start at every
-indecomposable non-injective object exactly when there is an Auslander–Reiten duality
-`τ : E/𝒫 ≌ E/ℐ`, `Ext¹_E(Z, X) ≅ D ((E/ℐ)(X, τ Z))`. -/
+/-- *Existence of almost-split conflations is equivalent to an Auslander–Reiten duality.* For an
+exact structure on a Krull–Schmidt {lean}`R`-linear category with every $`\operatorname{Ext}^1` of
+finite length, almost-split conflations end at every indecomposable non-projective object and start
+at every indecomposable non-injective object exactly when there is an Auslander–Reiten duality
+$`\tau : E/\mathcal{P} \simeq E/\mathcal{I}`,
+$`\operatorname{Ext}^1_E(Z, X) \cong D ((E/\mathcal{I})(X, \tau Z))`. -/
 theorem nonempty_auslanderReitenDuality_iff [HasFiniteBiproducts C] [IsKrullSchmidt C]
     [Module.Injective R Q] [Small.{w} R]
     (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1)

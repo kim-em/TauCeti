@@ -10,36 +10,49 @@ public import TauCeti.CategoryTheory.DoubleCategory.Representation.Path.Comparis
 public import TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Postcomposition
 import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Singleton
 import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the represented generator-path biequivalence
 
-For a representation-preserving implicit double functor `F` between double categories equipped
-with horizontal representations `R₁` and `R₂`, the generator-path biequivalence `pathBiequivalence`
-commutes with `F`:
+For a representation-preserving implicit double functor $`F` between double categories equipped with
+horizontal representations $`R_1` and $`R_2`, the generator-path biequivalence
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+commutes with $`F`:
 * the two composite endopseudofunctors on generator and path bicategories commute with the induced
-  strict `2`-functors (`singletonPseudofunctor_comp_repPseudofunctor_naturality` and
-  `repPseudofunctor_comp_singletonPseudofunctor_naturality`),
-* the recursive comparison strong transformation `repComparisonStrongTrans` commutes with
-  whiskering along the induced strict `2`-functor on path bicategories
-  (`whiskerRight_repComparisonStrongTrans_heq_whiskerLeft`),
-* both the counit equivalence `pathBiequivalence.counitEquiv` and the unit equivalence
-  `pathBiequivalence.unitEquiv` commute heterogeneously with postcomposition and precomposition
-  along the induced strict `2`-functors (`pathBiequivalence_counitEquiv_naturality` and
-  `pathBiequivalence_unitEquiv_naturality`).
+  strict $`2`-functors
+  ({forward (full := TauCeti.ImplicitDoubleFunctor.PreservesHorizontalRepresentation.singletonPseudofunctor_comp_repPseudofunctor_naturality)}`singletonPseudofunctor_comp_repPseudofunctor_naturality`
+  and
+  {forward (full := TauCeti.ImplicitDoubleFunctor.PreservesHorizontalRepresentation.repPseudofunctor_comp_singletonPseudofunctor_naturality)}`repPseudofunctor_comp_singletonPseudofunctor_naturality`),
+* the recursive comparison strong transformation
+  {name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repComparisonStrongTrans)}`repComparisonStrongTrans`
+  commutes with whiskering along the induced strict $`2`-functor on path bicategories
+  ({forward (full := TauCeti.ImplicitDoubleFunctor.PreservesHorizontalRepresentation.whiskerRight_repComparisonStrongTrans_heq_whiskerLeft)}`whiskerRight_repComparisonStrongTrans_heq_whiskerLeft`),
+* both the counit equivalence of
+  {name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+  (its field $`\operatorname{counitEquiv}`) and the unit equivalence of
+  {name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+  (its field $`\operatorname{unitEquiv}`) commute heterogeneously with postcomposition and
+  precomposition along the induced strict $`2`-functors
+  ({forward (full := TauCeti.ImplicitDoubleFunctor.PreservesHorizontalRepresentation.pathBiequivalence_counitEquiv_naturality)}`pathBiequivalence_counitEquiv_naturality`
+  and
+  {forward (full := TauCeti.ImplicitDoubleFunctor.PreservesHorizontalRepresentation.pathBiequivalence_unitEquiv_naturality)}`pathBiequivalence_unitEquiv_naturality`).
 
 Neither generator bicategory is assumed strict, and only a horizontal representation is required;
-`RepresentedImplicitDoubleFunctor` stores horizontal and vertical representation-preservation
-proofs. Its derived corollaries are
-`horizontal_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft`,
-`horizontal_pathBiequivalence_unitEquiv_naturality`, and
-`horizontal_pathBiequivalence_counitEquiv_naturality`, together with their `vertical_` counterparts
-in the same namespace.
+{forward_lean (ns := TauCeti.ImplicitDoubleFunctor.PreservesHorizontalRepresentation)}`RepresentedImplicitDoubleFunctor`
+stores horizontal and vertical representation-preservation proofs. Its derived corollaries are
+{forward (full := TauCeti.RepresentedImplicitDoubleFunctor.horizontal_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft)}`horizontal_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft`,
+{forward (full := TauCeti.RepresentedImplicitDoubleFunctor.horizontal_pathBiequivalence_unitEquiv_naturality)}`horizontal_pathBiequivalence_unitEquiv_naturality`,
+and
+{forward (full := TauCeti.RepresentedImplicitDoubleFunctor.horizontal_pathBiequivalence_counitEquiv_naturality)}`horizontal_pathBiequivalence_counitEquiv_naturality`,
+together with their vertical counterparts in the same namespace.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.7, Definitions 3.1–3.3, and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.7, Definitions 3.1–3.3, and Remark 3.5.
 -/
 
 public section
@@ -63,7 +76,7 @@ variable {O₁ : Type u₁} {H₁ : Quiver.{h₁} O₁} {V₁ : Quiver.{v₁} O�
 
 include hF in
 /-- Singleton inclusion followed by recursive reduction commutes with the induced strict
-`2`-functor on generator bicategories, as an equality of pseudofunctors. -/
+$`2`-functor on generator bicategories, as an equality of pseudofunctors. -/
 theorem singletonPseudofunctor_comp_repPseudofunctor_naturality :
     (R₁.singletonPseudofunctor.comp R₁.repPseudofunctor).comp
         hF.generatorPseudofunctor.toPseudofunctor =
@@ -75,7 +88,7 @@ theorem singletonPseudofunctor_comp_repPseudofunctor_naturality :
 
 include hF in
 /-- Recursive reduction followed by singleton inclusion commutes with the induced strict
-`2`-functor on path bicategories, as an equality of pseudofunctors. -/
+$`2`-functor on path bicategories, as an equality of pseudofunctors. -/
 theorem repPseudofunctor_comp_singletonPseudofunctor_naturality :
     (R₁.repPseudofunctor.comp R₁.singletonPseudofunctor).comp
         F.toStrictDoubleFunctor.mapHorizontalBicategory.toPseudofunctor =
@@ -85,9 +98,9 @@ theorem repPseudofunctor_comp_singletonPseudofunctor_naturality :
     hF.repPseudofunctor_comp_of_comp_eq hF.singletonPseudofunctor_naturality.symm
 
 include hF in
-/-- Postcomposing the recursive comparison strong transformation `R₁.repComparisonStrongTrans`
-with the induced strict `2`-functor on path bicategories agrees heterogeneously with
-precomposing `R₂.repComparisonStrongTrans`. -/
+/-- Postcomposing the recursive comparison strong transformation {lean}`R₁.repComparisonStrongTrans`
+with the induced strict $`2`-functor on path bicategories agrees heterogeneously with
+precomposing {lean}`R₂.repComparisonStrongTrans`. -/
 theorem whiskerRight_repComparisonStrongTrans_heq_whiskerLeft :
     HEq (F.toStrictDoubleFunctor.mapHorizontalBicategory.toPseudofunctor.whiskerRight
           R₁.repComparisonStrongTrans)
@@ -113,9 +126,9 @@ theorem whiskerRight_repComparisonStrongTrans_heq_whiskerLeft :
   exact h₁.trans h₂
 
 include hF in
-/-- Postcomposing the counit strong transformation `R₁.pathBiequivalence.counitEquiv.hom`
-with the induced strict `2`-functor on path bicategories agrees heterogeneously with
-precomposing `R₂.pathBiequivalence.counitEquiv.hom`. -/
+/-- Postcomposing the counit strong transformation {lean}`R₁.pathBiequivalence.counitEquiv.hom`
+with the induced strict $`2`-functor on path bicategories agrees heterogeneously with
+precomposing {lean}`R₂.pathBiequivalence.counitEquiv.hom`. -/
 theorem whiskerRight_pathBiequivalence_counitEquiv_hom_heq_whiskerLeft :
     HEq (F.toStrictDoubleFunctor.mapHorizontalBicategory.toPseudofunctor.whiskerRight
           R₁.pathBiequivalence.counitEquiv.hom)
@@ -170,9 +183,9 @@ private theorem pathBiequivalence_counitEquiv_counit_as_app_heq (F : ImplicitDou
   exact M.toStrictlyUnitaryPseudofunctor.mapComp_inv_comp_map₂_rightUnitor_hom_comp_mapId_hom_heq a
 
 include hF in
-/-- Postcomposing the counit adjoint equivalence `R₁.pathBiequivalence.counitEquiv` with
-postcomposition along the induced strict `2`-functor on path bicategories agrees
-heterogeneously with precomposing `R₂.pathBiequivalence.counitEquiv`. -/
+/-- Postcomposing the counit adjoint equivalence {lean}`R₁.pathBiequivalence.counitEquiv` with
+postcomposition along the induced strict $`2`-functor on path bicategories agrees
+heterogeneously with precomposing {lean}`R₂.pathBiequivalence.counitEquiv`. -/
 theorem pathBiequivalence_counitEquiv_naturality :
     HEq ((F.toStrictDoubleFunctor.mapHorizontalBicategory.toPseudofunctor.postcomposition
           D₁.HorizontalBicategory).mapEquivalence R₁.pathBiequivalence.counitEquiv)
@@ -198,9 +211,9 @@ theorem pathBiequivalence_counitEquiv_naturality :
       (pathBiequivalence_counitEquiv_counit_as_app_heq F R₁ R₂)
 
 include hF in
-/-- Postcomposing the unit adjoint equivalence `R₁.pathBiequivalence.unitEquiv` with the induced
-strict `2`-functor on generator bicategories agrees heterogeneously with precomposing
-`R₂.pathBiequivalence.unitEquiv`. -/
+/-- Postcomposing the unit adjoint equivalence {lean}`R₁.pathBiequivalence.unitEquiv` with the
+induced strict $`2`-functor on generator bicategories agrees heterogeneously with precomposing
+{lean}`R₂.pathBiequivalence.unitEquiv`. -/
 theorem pathBiequivalence_unitEquiv_naturality :
     HEq ((hF.generatorPseudofunctor.toPseudofunctor.postcomposition
           R₁.GeneratorBicategory).mapEquivalence R₁.pathBiequivalence.unitEquiv)
@@ -227,8 +240,9 @@ variable {O₁ : Type u₁} {H₁ : Quiver.{h₁} O₁} {V₁ : Quiver.{v₁} O�
   {D₂ : ImplicitDoubleCategory.{s₂} O₂ H₂ V₂}
   {R₁ : D₁.Representation} {R₂ : D₂.Representation}
 
-/-- Horizontal recursive comparison `repComparisonStrongTrans` commutes with a represented
-implicit double functor. -/
+/-- Horizontal recursive comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repComparisonStrongTrans)}`repComparisonStrongTrans`
+commutes with a represented implicit double functor. -/
 theorem horizontal_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
     (F : RepresentedImplicitDoubleFunctor R₁ R₂) :
     HEq (F.toStrictDoubleFunctor.mapHorizontalBicategory.toPseudofunctor.whiskerRight
@@ -237,8 +251,9 @@ theorem horizontal_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
         R₂.horizontal.repComparisonStrongTrans) :=
   F.horizontal.whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
 
-/-- Horizontal unit adjoint equivalence `pathBiequivalence.unitEquiv` commutes with a
-represented implicit double functor. -/
+/-- Horizontal unit adjoint equivalence of
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+(its field $`\operatorname{unitEquiv}`) commutes with a represented implicit double functor. -/
 theorem horizontal_pathBiequivalence_unitEquiv_naturality
     (F : RepresentedImplicitDoubleFunctor R₁ R₂) :
     HEq ((F.horizontalGeneratorPseudofunctor.toPseudofunctor.postcomposition
@@ -249,8 +264,9 @@ theorem horizontal_pathBiequivalence_unitEquiv_naturality
         R₂.horizontal.pathBiequivalence.unitEquiv) :=
   F.horizontal.pathBiequivalence_unitEquiv_naturality
 
-/-- Horizontal counit adjoint equivalence `pathBiequivalence.counitEquiv` commutes with a
-represented implicit double functor. -/
+/-- Horizontal counit adjoint equivalence of
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+(its field $`\operatorname{counitEquiv}`) commutes with a represented implicit double functor. -/
 theorem horizontal_pathBiequivalence_counitEquiv_naturality
     (F : RepresentedImplicitDoubleFunctor R₁ R₂) :
     HEq ((F.toStrictDoubleFunctor.mapHorizontalBicategory.toPseudofunctor.postcomposition
@@ -259,8 +275,9 @@ theorem horizontal_pathBiequivalence_counitEquiv_naturality
         D₂.HorizontalBicategory).mapEquivalence R₂.horizontal.pathBiequivalence.counitEquiv) :=
   F.horizontal.pathBiequivalence_counitEquiv_naturality
 
-/-- Vertical recursive comparison `repComparisonStrongTrans` commutes with a represented
-implicit double functor. -/
+/-- Vertical recursive comparison
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repComparisonStrongTrans)}`repComparisonStrongTrans`
+commutes with a represented implicit double functor. -/
 theorem vertical_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
     (F : RepresentedImplicitDoubleFunctor R₁ R₂) :
     HEq (F.toStrictDoubleFunctor.transpose.mapHorizontalBicategory.toPseudofunctor.whiskerRight
@@ -270,8 +287,9 @@ theorem vertical_whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
   simpa only [ImplicitDoubleFunctor.transpose_toStrictDoubleFunctor] using
     F.vertical.whiskerRight_repComparisonStrongTrans_heq_whiskerLeft
 
-/-- Vertical unit adjoint equivalence `pathBiequivalence.unitEquiv` commutes with a
-represented implicit double functor. -/
+/-- Vertical unit adjoint equivalence of
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+(its field $`\operatorname{unitEquiv}`) commutes with a represented implicit double functor. -/
 theorem vertical_pathBiequivalence_unitEquiv_naturality
     (F : RepresentedImplicitDoubleFunctor R₁ R₂) :
     HEq ((F.verticalGeneratorPseudofunctor.toPseudofunctor.postcomposition
@@ -282,8 +300,9 @@ theorem vertical_pathBiequivalence_unitEquiv_naturality
         R₂.vertical.pathBiequivalence.unitEquiv) :=
   F.vertical.pathBiequivalence_unitEquiv_naturality
 
-/-- Vertical counit adjoint equivalence `pathBiequivalence.counitEquiv` commutes with a
-represented implicit double functor. -/
+/-- Vertical counit adjoint equivalence of
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.pathBiequivalence)}`pathBiequivalence`
+(its field $`\operatorname{counitEquiv}`) commutes with a represented implicit double functor. -/
 theorem vertical_pathBiequivalence_counitEquiv_naturality
     (F : RepresentedImplicitDoubleFunctor R₁ R₂) :
     HEq ((F.toStrictDoubleFunctor.transpose.mapHorizontalBicategory.toPseudofunctor.postcomposition

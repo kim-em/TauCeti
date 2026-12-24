@@ -9,45 +9,54 @@ public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.DescentDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of a presheaf which is representable after a base change
 
-Let `p : S' ⟶ S` be a morphism in a category with pullbacks and let `F` be a presheaf of types
-on `Over S`. Suppose that the restriction `(Over.map p).op ⋙ F` of `F` to `Over S'` is
-represented by an object `X` over `S'`, through `e : ((Over.map p).op ⋙ F).RepresentableBy X`.
+Let $`p : S' \longrightarrow S` be a morphism in a category with pullbacks and let $`F` be a
+presheaf of types on $`\operatorname{Over}(S)`. Suppose that the restriction
+{forward_lean (ns := CategoryTheory)}`(Over.map p).op ⋙ F` of $`F` to $`\operatorname{Over}(S')`
+is represented by an object $`X` over $`S'`, through
+{forward_lean (ns := CategoryTheory)}`(e : ((Over.map p).op ⋙ F).RepresentableBy X)`.
 
-Over an object `Z` of `Over S` with a lift `a : Z ⟶ S'` of its structure morphism, `e`
-identifies the sections of `F` over `Z` with the morphisms `(Z, a) ⟶ X` over `S'`
-(`CategoryTheory.Functor.RepresentableBy.sectionsEquiv`). Since `F(Z)` does not depend on the
-lift, two lifts `a`, `b` of `Z ⟶ S` give a bijection between the morphisms over `a` and those
-over `b`. Applied to the two lifts `s` and `π x` of a point `(s, x)` of `S' ×_S X`, this is a
-descent datum on `X` relative to `p`, in the action form of `TauCeti.DescentDatum`
-(`CategoryTheory.Functor.RepresentableBy.descentDatum`).
+Over an object $`Z` of $`\operatorname{Over}(S)` with a lift $`a : Z \longrightarrow S'` of its
+structure morphism, $`e` identifies the sections of $`F` over $`Z` with the morphisms
+$`(Z, a) \longrightarrow X` over $`S'`
+({forward}`CategoryTheory.Functor.RepresentableBy.sectionsEquiv`). Since $`F(Z)` does not depend on
+the lift, two lifts $`a`, $`b` of $`Z \longrightarrow S` give a bijection between the morphisms over
+$`a` and those over $`b`. Applied to the two lifts $`s` and $`\pi x` of a point $`(s, x)` of
+$`S' \times_S X`, this is a descent datum on $`X` relative to $`p`, in the action form of
+{name}`TauCeti.DescentDatum` ({forward}`CategoryTheory.Functor.RepresentableBy.descentDatum`).
 
-If this descent datum is effective, with model `X₀` over `S`, if `F` satisfies the sheaf
-condition for the base changes `T ×_S S' ⟶ T` of `p`, and if these base changes are effective
-epimorphisms, then `F` is represented by `X₀`
-(`CategoryTheory.Functor.RepresentableBy.descend`). Together with an effectivity theorem for
-descent data, such as effective descent of schemes affine over the cover, this shows that a sheaf
-which becomes representable after a covering base change is representable.
+If this descent datum is effective, with model $`X_0` over $`S`, if $`F` satisfies the sheaf
+condition for the base changes $`T \times_S S' \longrightarrow T` of $`p`, and if these base changes
+are effective epimorphisms, then $`F` is represented by $`X_0`
+({forward}`CategoryTheory.Functor.RepresentableBy.descend`). Together with an effectivity theorem
+for descent data, such as effective descent of schemes affine over the cover, this shows that a
+sheaf which becomes representable after a covering base change is representable.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.RepresentableBy.sectionsEquiv e a ha`: the sections of `F` over `Z`
-  as morphisms `(Z, a) ⟶ X` over `S'`, natural in `Z`
-  (`CategoryTheory.Functor.RepresentableBy.sectionsEquiv_map`).
-* `CategoryTheory.Functor.RepresentableBy.descentDatum e`: the descent datum on `X` induced by
-  `e`, characterized by `CategoryTheory.Functor.RepresentableBy.lift_act_descentDatum`.
-* `CategoryTheory.Functor.RepresentableBy.descend e hF f`: for a morphism of descent data
-  `f` from the canonical descent datum on `X₀ ×_S S'` to `e.descentDatum` which is an isomorphism
-  over `S'`, the representation of `F` by `X₀`. After base change to `S'` it is base change
-  followed by `f` (`CategoryTheory.Functor.RepresentableBy.sectionsEquiv_descend_homEquiv`).
+* {forward}`CategoryTheory.Functor.RepresentableBy.sectionsEquiv` applied to $`e`, $`a` and $`ha`:
+  the sections of $`F` over $`Z` as morphisms $`(Z, a) \longrightarrow X` over $`S'`, natural in
+  $`Z` ({forward}`CategoryTheory.Functor.RepresentableBy.sectionsEquiv_map`).
+* {forward}`CategoryTheory.Functor.RepresentableBy.descentDatum` applied to $`e`: the descent datum
+  on $`X` induced by $`e`, characterized by
+  {forward}`CategoryTheory.Functor.RepresentableBy.lift_act_descentDatum`.
+* {forward}`CategoryTheory.Functor.RepresentableBy.descend` applied to $`e`, $`hF` and $`f`: for a
+  morphism of descent data $`f` from the canonical descent datum on $`X_0 \times_S S'` to
+  {forward}`CategoryTheory.Functor.RepresentableBy.descentDatum` of $`e` which is an isomorphism
+  over $`S'`, the representation of $`F` by $`X_0`. After base change to $`S'` it is base change
+  followed by $`f`
+  ({forward}`CategoryTheory.Functor.RepresentableBy.sectionsEquiv_descend_homEquiv`).
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
-* J. S. Milne, *Étale cohomology*, Chapter III, Theorem 4.3, for the application to the
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
+* J. S. Milne, _Étale cohomology_, Chapter III, Theorem 4.3, for the application to the
   representability of torsors under affine group schemes.
 -/
 
@@ -66,17 +75,18 @@ section Sections
 
 variable (e : ((Over.map p).op ⋙ F).RepresentableBy X)
 
-/-- For an object `Z` over `S` and a lift `a : Z ⟶ S'` of its structure morphism through `p`,
-the representation `e` identifies the sections of `F` over `Z` with the morphisms `(Z, a) ⟶ X`
-over `S'`. -/
+/-- For an object {lean}`Z` over {lean}`S` and a lift $`a : Z \longrightarrow S'` of its structure
+morphism through {lean}`p`, the representation {lean}`e` identifies the sections of {lean}`F` over
+{lean}`Z` with the morphisms $`(Z, a) \longrightarrow X` over {lean}`S'`. -/
 noncomputable def sectionsEquiv {Z : Over S} (a : Z.left ⟶ S') (ha : a ≫ p = Z.hom) :
     F.obj (op Z) ≃ (Over.mk a ⟶ X) :=
   (F.mapIso (Over.mapMkIso a ha).op).toEquiv.trans e.homEquiv.symm
 
 variable {e}
 
-/-- The identification `sectionsEquiv` is natural: restricting a section along
-`g : Z' ⟶ Z` corresponds to precomposition with `g`, for the lift `g ≫ a` of `Z' ⟶ S`. -/
+/-- The identification {name}`sectionsEquiv` is natural: restricting a section along
+$`g : Z' \longrightarrow Z` corresponds to precomposition with {lean}`g`, for the lift $`g \gg a` of
+$`Z' \longrightarrow S`. -/
 theorem sectionsEquiv_map {Z Z' : Over S} (g : Z' ⟶ Z) (a : Z.left ⟶ S')
     (ha : a ≫ p = Z.hom) (ζ : F.obj (op Z)) :
     sectionsEquiv e (g.left ≫ a) (by simp [ha]) (F.map g.op ζ) =
@@ -92,20 +102,20 @@ theorem sectionsEquiv_map {Z Z' : Over S} (g : Z' ⟶ Z) (a : Z.left ⟶ S')
   -- `((Over.map p).op ⋙ F).map g.op` is `F.map ((Over.map p).map g).op` by definition.
   rfl
 
-/-- `sectionsEquiv` depends on the lift only through its value. -/
+/-- {name}`sectionsEquiv` depends on the lift only through its value. -/
 theorem sectionsEquiv_left_congr {Z : Over S} {a b : Z.left ⟶ S'} (hab : a = b)
     (ha : a ≫ p = Z.hom) (hb : b ≫ p = Z.hom) (ζ : F.obj (op Z)) :
     (sectionsEquiv e a ha ζ).left = (sectionsEquiv e b hb ζ).left := by
   subst hab
   rfl
 
-/-- Sections of `F` over `Z` are determined by the underlying morphisms of their images under
-`sectionsEquiv`. -/
+/-- Sections of {lean}`F` over {lean}`Z` are determined by the underlying morphisms of their images
+under {name}`sectionsEquiv`. -/
 theorem sectionsEquiv_left_injective {Z : Over S} (a : Z.left ⟶ S') (ha : a ≫ p = Z.hom) :
     Function.Injective fun ζ : F.obj (op Z) ↦ (sectionsEquiv e a ha ζ).left :=
   fun _ _ h ↦ (sectionsEquiv e a ha).injective (Over.OverMorphism.ext h)
 
-/-- The image of a section under `sectionsEquiv` lies over the lift. -/
+/-- The image of a section under {name}`sectionsEquiv` lies over the lift. -/
 @[reassoc]
 theorem sectionsEquiv_left_hom {Z : Over S} (a : Z.left ⟶ S') (ha : a ≫ p = Z.hom)
     (ζ : F.obj (op Z)) : (sectionsEquiv e a ha ζ).left ≫ X.hom = a := by
@@ -117,7 +127,7 @@ section Datum
 
 variable [HasPullbacks C] (e : ((Over.map p).op ⋙ F).RepresentableBy X)
 
-/-- The space `S' ×_S X` of the action, as an object over `S`. -/
+/-- The space $`S' \times_S X` of the action, as an object over {lean}`S`. -/
 private noncomputable abbrev actionSpace (p : S' ⟶ S) (X : Over S') : Over S :=
   Over.mk (pullback.fst p (X.hom ≫ p) ≫ p)
 
@@ -125,7 +135,8 @@ private lemma snd_hom_comp (X : Over S') :
     (pullback.snd p (X.hom ≫ p) ≫ X.hom) ≫ p = (actionSpace p X).hom := by
   simp [pullback.condition]
 
-/-- The section of `F` over `S' ×_S X` corresponding to the second projection to `X`. -/
+/-- The section of {lean}`F` over $`S' \times_S X` corresponding to the second projection to
+{lean}`X`. -/
 private noncomputable def actionSection : F.obj (op (actionSpace p X)) :=
   (sectionsEquiv e _ (snd_hom_comp X)).symm (Over.homMk (pullback.snd _ _))
 
@@ -133,11 +144,11 @@ private lemma sectionsEquiv_actionSection :
     (sectionsEquiv e _ (snd_hom_comp X) (actionSection e)).left = pullback.snd _ _ := by
   simp [actionSection]
 
-/-- The action `S' ×_S X ⟶ X` of the descent datum induced by `e`. -/
+/-- The action $`S' \times_S X \longrightarrow X` of the descent datum induced by {lean}`e`. -/
 private noncomputable def descentAct : pullback p (X.hom ≫ p) ⟶ X.left :=
   (sectionsEquiv e (pullback.fst p (X.hom ≫ p)) rfl (actionSection e)).left
 
-/-- The characteristic property of `descentAct`, before the descent datum is assembled. -/
+/-- The characteristic property of {name}`descentAct`, before the descent datum is assembled. -/
 private lemma lift_descentAct {Z : Over S} (a b : Z.left ⟶ S') (ha : a ≫ p = Z.hom)
     (hb : b ≫ p = Z.hom) (ζ : F.obj (op Z)) (y : Z.left ⟶ X.left)
     (hy : (sectionsEquiv e b hb ζ).left = y) (h : a ≫ p = y ≫ X.hom ≫ p) :
@@ -161,10 +172,10 @@ private lemma lift_descentAct {Z : Over S} (a b : Z.left ⟶ S') (ha : a ≫ p =
   rw [descentAct, ← hg, ← h₁, hζ]
   exact sectionsEquiv_left_congr ha' _ ha _
 
-/-- The descent datum on `X` relative to `p` induced by a representation `e` by `X` of the
-restriction of `F` to `Over S'`. A point
-`s` of `S'` sends `x` to the point of `X` over `s` corresponding to the same section of `F` as
-`x`; see `lift_act_descentDatum`. -/
+/-- The descent datum on {lean}`X` relative to {lean}`p` induced by a representation {lean}`e` by
+{lean}`X` of the restriction of {lean}`F` to {lean}`Over S'`. A point $`s` of {lean}`S'` sends $`x`
+to the point of {lean}`X` over $`s` corresponding to the same section of {lean}`F` as $`x`; see
+{forward}`lift_act_descentDatum`. -/
 noncomputable def descentDatum : DescentDatum p X where
   act := descentAct e
   act_hom := sectionsEquiv_left_hom _ _ _
@@ -196,9 +207,10 @@ noncomputable def descentDatum : DescentDatum p X where
     rw [lift_descentAct e _ _ rfl hb₁ ζ _ (h₁.trans (by rw [hg]; rfl)),
       lift_descentAct e _ _ rfl hb₂ ζ _ (h₂.trans (by rw [hg]))]
 
-/-- The characteristic property of the descent datum `descentDatum e`. For a section `ζ` of
-`F` over `Z` and two lifts `a`, `b` of `Z ⟶ S` to `S'`, the point `a` acts on the morphism
-`Z ⟶ X` over `b` corresponding to `ζ`, giving the morphism over `a` corresponding to `ζ`. -/
+/-- The characteristic property of the descent datum {lean}`descentDatum e`. For a section {lean}`ζ`
+of {lean}`F` over {lean}`Z` and two lifts {lean}`a`, {lean}`b` of $`Z \longrightarrow S` to
+{lean}`S'`, the point {lean}`a` acts on the morphism $`Z \longrightarrow X` over {lean}`b`
+corresponding to {lean}`ζ`, giving the morphism over {lean}`a` corresponding to {lean}`ζ`. -/
 theorem lift_act_descentDatum {Z : Over S} (a b : Z.left ⟶ S') (ha : a ≫ p = Z.hom)
     (hb : b ≫ p = Z.hom) (ζ : F.obj (op Z)) :
     pullback.lift a (sectionsEquiv e b hb ζ).left (by simp [ha, hb]) ≫
@@ -211,8 +223,8 @@ section Representable
 
 variable [HasPullbacks C] {e : ((Over.map p).op ⋙ F).RepresentableBy X} {X₀ : Over S}
 
-/-- The section of `F` over `X₀ ×_S S'` corresponding, under `e`, to the isomorphism
-`f : X₀ ×_S S' ⟶ X`. -/
+/-- The section of {lean}`F` over $`X_0 \times_S S'` corresponding, under {lean}`e`, to the
+isomorphism $`f : X_0 \times_S S' \longrightarrow X`. -/
 private noncomputable def baseChangeSection
     (f : (DescentDatum.baseChange p X₀).Hom e.descentDatum) :
     F.obj (op ((Over.map p).obj ((Over.pullback p).obj X₀))) :=
@@ -223,7 +235,8 @@ private lemma sectionsEquiv_baseChangeSection
     (sectionsEquiv e (pullback.snd X₀.hom p) rfl (baseChangeSection f)).left = f.hom.left := by
   simp [baseChangeSection]
 
-/-- The section `baseChangeSection f` is compatible with descent along `X₀ ×_S S' ⟶ X₀`. -/
+/-- The section {lean}`baseChangeSection f` is compatible with descent along
+$`X_0 \times_S S' \longrightarrow X_0`. -/
 private lemma baseChangeSection_compatible
     (f : (DescentDatum.baseChange p X₀).Hom e.descentDatum) {Z : Over S}
     (g₁ g₂ : Z ⟶ (Over.map p).obj ((Over.pullback p).obj X₀))
@@ -249,7 +262,7 @@ private lemma baseChangeSection_compatible
 variable (hF : ∀ T : Over S,
   Presieve.IsSheafFor F (.singleton ((Over.mapPullbackAdj p).counit.app T)))
 
-/-- The section of `F` over `X₀` descended from `baseChangeSection f`. -/
+/-- The section of {lean}`F` over {lean}`X₀` descended from {lean}`baseChangeSection f`. -/
 private noncomputable def descendedSection
     (f : (DescentDatum.baseChange p X₀).Hom e.descentDatum) :
     F.obj (op X₀) :=
@@ -263,8 +276,9 @@ private lemma map_descendedSection
   (Presieve.isSheafFor_singleton.1 (hF X₀) (baseChangeSection f)
     fun g₁ g₂ hg ↦ baseChangeSection_compatible f g₁ g₂ hg).exists.choose_spec
 
-/-- After base change to `S'`, the section `x^* (descendedSection f)` of `F` over `T`
-corresponds under `e` to the base change of `x` followed by `f`. -/
+/-- After base change to {lean}`S'`, the section $`x^*(\operatorname{descendedSection}(f))` of
+{lean}`F` over {lean}`T` corresponds under {lean}`e` to the base change of {lean}`x` followed by
+{lean}`f`. -/
 private lemma sectionsEquiv_map_descendedSection
     (f : (DescentDatum.baseChange p X₀).Hom e.descentDatum) {T : Over S} (x : T ⟶ X₀) :
     (sectionsEquiv e (pullback.snd T.hom p) rfl
@@ -286,9 +300,10 @@ private lemma sectionsEquiv_map_descendedSection
   exact (h3.trans h).trans (by rw [Over.map_map_left])
 
 omit hF in
-/-- The morphism `T ×_S S' ⟶ X` corresponding to a section `η` of `F` over `T`, followed by a
-morphism of descent data to a canonical descent datum and the projection to `X₀`, satisfies the
-descent condition along `T ×_S S' ⟶ T`. -/
+/-- The morphism $`T \times_S S' \longrightarrow X` corresponding to a section {lean}`η` of
+{lean}`F` over {lean}`T`, followed by a morphism of descent data to a canonical descent datum and
+the projection to {lean}`X₀`, satisfies the descent condition along
+$`T \times_S S' \longrightarrow T`. -/
 private lemma descent_condition (f : e.descentDatum.Hom (DescentDatum.baseChange p X₀))
     {T : Over S} (η : F.obj (op T)) {Z : C} (g₁ g₂ : Z ⟶ pullback T.hom p)
     (hg : g₁ ≫ pullback.fst T.hom p = g₂ ≫ pullback.fst T.hom p) :
@@ -367,12 +382,13 @@ private lemma surjective_map_descendedSection
   rw [this, Category.assoc, ← Over.comp_left, IsIso.inv_hom_id, Over.id_left, Category.comp_id]
 
 variable (e) in
-/-- **Representability by effective descent.** Let `F` be a presheaf on `Over S` satisfying the
-sheaf condition for the base changes `T ×_S S' ⟶ T` of `p`, which are effective epimorphisms.
-If the restriction of `F` to `Over S'` is represented by `X`, and the induced descent datum on
-`X` is effective, with a morphism `f` from the canonical descent datum on `X₀ ×_S S'` which is
-an isomorphism over `S'`, then `F` is represented by `X₀`. The representation is characterized
-by `sectionsEquiv_descend_homEquiv`. -/
+/-- *Representability by effective descent.* Let {lean}`F` be a presheaf on {lean}`Over S`
+satisfying the sheaf condition for the base changes $`T \times_S S' \longrightarrow T` of {lean}`p`,
+which are effective epimorphisms. If the restriction of {lean}`F` to {lean}`Over S'` is represented
+by {lean}`X`, and the induced descent datum on {lean}`X` is effective, with a morphism {lean}`f`
+from the canonical descent datum on $`X_0 \times_S S'` which is an isomorphism over {lean}`S'`, then
+{lean}`F` is represented by {lean}`X₀`. The representation is characterized by
+{forward}`sectionsEquiv_descend_homEquiv`. -/
 noncomputable def descend (f : (DescentDatum.baseChange p X₀).Hom e.descentDatum)
     [IsIso f.hom] : F.RepresentableBy X₀ where
   homEquiv {T} := Equiv.ofBijective (fun x : T ⟶ X₀ ↦ F.map x.op (descendedSection hF f))
@@ -381,9 +397,9 @@ noncomputable def descend (f : (DescentDatum.baseChange p X₀).Hom e.descentDat
   homEquiv_comp g x := Functor.map_comp_apply F x.op g.op _
 
 variable (e) in
-/-- After base change to `S'`, the representation `e.descend hF f` sends a morphism
-`x : T ⟶ X₀` to the section of `F` corresponding under `e` to the base change of `x` followed by
-`f`. -/
+/-- After base change to {lean}`S'`, the representation {lean}`e.descend hF f` sends a morphism
+$`x : T \longrightarrow X_0` to the section of {lean}`F` corresponding under {lean}`e` to the base
+change of {lean}`x` followed by {lean}`f`. -/
 theorem sectionsEquiv_descend_homEquiv
     (f : (DescentDatum.baseChange p X₀).Hom e.descentDatum) [IsIso f.hom] {T : Over S}
     (x : T ⟶ X₀) :

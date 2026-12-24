@@ -8,27 +8,34 @@ module
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Data.Set.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrows of the category of elements as pairs of an arrow and a point
 
-A functor `F : C ⥤ Type*` is an action of `C` on the family of fibers `F.obj x` over the objects
-of `C`, with total space `F.Elements` and anchor `Functor.Elements.obj : F.Elements → C`. Its
-category of elements `F.Elements` is the action category `C ⋉ F.Elements`, an action groupoid
-when `C` is a groupoid. An arrow of
-`F.Elements` from `z` is determined by its underlying arrow `g` of `C`, whose source is the
-object under `z`, and by `z`: its target is the translate `g • z = F.map g z`
-(`CategoryTheory.Functor.Elements.act`). So the total arrows of `F.Elements` are the fiber product
-of the total arrows of `C` and the total space, along the source and the anchor
-(`CategoryTheory.Functor.Elements.totalEquiv`). This is the algebraic description behind the
-topology of action categories of families in `TauCeti.Topology.CategoryTheory.Elements.Basic`.
+A functor $`F \colon C \to \mathrm{Type}` is an action of $`C` on the family of fibers $`F(x)` over
+the objects of $`C`, with total space {name}`CategoryTheory.Functor.Elements` of $`F` and anchor
+{name}`CategoryTheory.Functor.Elements.obj`, from the elements of $`F` to $`C`. Its category of
+elements {name}`CategoryTheory.Functor.Elements` of $`F` is the action category
+$`C \ltimes \operatorname{Elements}(F)`, an action groupoid when $`C` is a groupoid. An arrow of
+{name}`CategoryTheory.Functor.Elements` of $`F` from $`z` is determined by its underlying arrow
+$`g` of $`C`, whose source is the object under $`z`, and by $`z`: its target is the translate
+$`g \bullet z = F(g)(z)` ({forward}`CategoryTheory.Functor.Elements.act`). So the total arrows of
+{name}`CategoryTheory.Functor.Elements` of $`F` are the fiber product of the total arrows of $`C`
+and the total space, along the source and the anchor
+({forward}`CategoryTheory.Functor.Elements.totalEquiv`). This is the algebraic description behind
+the topology of action categories of families in
+{module -checked}`TauCeti.Topology.CategoryTheory.Elements.Basic`.
 
-An element `x : F.obj X` such that every element of `F` is the image of `x` under a unique arrow
-of `C` is initial in `F.Elements` (`CategoryTheory.Functor.Elements.isInitialOfExistsUnique`).
+An element $`x \in F(X)` such that every element of $`F` is the image of $`x` under a unique arrow
+of $`C` is initial in {name}`CategoryTheory.Functor.Elements` of $`F`
+({forward}`CategoryTheory.Functor.Elements.isInitialOfExistsUnique`).
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.3.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.3.
 -/
 
 public section
@@ -43,8 +50,8 @@ namespace Functor.Elements
 
 variable (F : C ⥤ Type*)
 
-/-- The translate of a point `z` of the total space by an arrow `g` of `C` with source over `z`:
-the action map `Γ₁ ×_{Γ₀} Z → Z` of the family. -/
+/-- The translate of a point $`z` of the total space by an arrow $`g` of {lean}`C` with source over
+$`z`: the action map $`\Gamma_1 \times_{\Gamma_0} Z \to Z` of the family. -/
 def act (q : (Quiver.Total.left : Quiver.Total C → C).Pullback (Functor.Elements.obj (F := F))) :
     F.Elements :=
   .mk (F.map (eqToHom q.property.symm ≫ q.val.1.hom) q.val.2.val)
@@ -55,13 +62,14 @@ theorem act_obj
     (q : (Quiver.Total.left : Quiver.Total C → C).Pullback (Functor.Elements.obj (F := F))) :
     (act F q).obj = q.val.1.right := (rfl)
 
-/-- The translate of a point `z` over `x` by an arrow `g : x ⟶ y` is `F.map g z`. -/
+/-- The translate of a point {lean}`z` over {lean}`x` by an arrow $`g : x \longrightarrow y` is
+{lean}`F.map g z`. -/
 @[simp]
 theorem act_mk {x y : C} (g : x ⟶ y) (z : F.obj x) :
     act F ⟨(⟨x, y, g⟩, .mk z), rfl⟩ = .mk (F.map g z) := by
   simp [act]
 
-/-- The total arrows of the category of elements are the pairs of an arrow of `C` and a point
+/-- The total arrows of the category of elements are the pairs of an arrow of {lean}`C` and a point
 of the total space lying over its source. -/
 def totalEquiv : Quiver.Total F.Elements ≃
     (Quiver.Total.left : Quiver.Total C → C).Pullback (Functor.Elements.obj (F := F)) where
@@ -84,18 +92,18 @@ def totalEquiv : Quiver.Total F.Elements ≃
     subst h
     exact Subtype.ext (Prod.ext (Quiver.Total.ext rfl rfl (heq_of_eq (Category.id_comp _))) rfl)
 
-/-- A total arrow corresponds to its underlying arrow of `C` and its source. -/
+/-- A total arrow corresponds to its underlying arrow of {lean}`C` and its source. -/
 @[simp]
 theorem totalEquiv_apply (a : Quiver.Total F.Elements) :
     totalEquiv F a = ⟨(⟨a.left.obj, a.right.obj, a.hom.hom⟩, a.left), rfl⟩ := (rfl)
 
-/-- The source of the total arrow corresponding to `(g, z)` is `z`. -/
+/-- The source of the total arrow corresponding to $`(g, z)` is $`z`. -/
 @[simp]
 theorem totalEquiv_symm_apply_left
     (q : (Quiver.Total.left : Quiver.Total C → C).Pullback (Functor.Elements.obj (F := F))) :
     ((totalEquiv F).symm q).left = q.val.2 := (rfl)
 
-/-- The target of the total arrow corresponding to `(g, z)` is the translate of `z` by `g`. -/
+/-- The target of the total arrow corresponding to $`(g, z)` is the translate of $`z` by $`g`. -/
 @[simp]
 theorem totalEquiv_symm_apply_right
     (q : (Quiver.Total.left : Quiver.Total C → C).Pullback (Functor.Elements.obj (F := F))) :
@@ -110,8 +118,8 @@ section Initial
 variable {F}
 
 open Limits in
-/-- An element `x : F.obj X` is initial in the category of elements of `F` when every element
-of `F` is the image of `x` under a unique morphism. -/
+/-- An element {lean}`x : F.obj X` is initial in the category of elements of {lean}`F` when every
+element of {lean}`F` is the image of {lean}`x` under a unique morphism. -/
 noncomputable def isInitialOfExistsUnique {X : C} (x : F.obj X)
     (h : ∀ (U : C) (s : F.obj U), ∃! g : X ⟶ U, F.map g x = s) :
     IsInitial (F.elementsMk X x) :=
@@ -169,8 +177,8 @@ universe w
 variable {D : Type*} [Category* D]
 variable {W : C ⥤ Type w} {V : D ⥤ Type w}
 
-/-- A natural transformation to a weight restricted along `F` induces a functor
-on the categories of elements over `F`. -/
+/-- A natural transformation to a weight restricted along {lean}`F` induces a functor
+on the categories of elements over {lean}`F`. -/
 def mapElementsAlong (F : C ⥤ D) (α : W ⟶ F ⋙ V) : W.Elements ⥤ V.Elements :=
   α.mapElements ⋙ Functor.Elements.precomp F V
 

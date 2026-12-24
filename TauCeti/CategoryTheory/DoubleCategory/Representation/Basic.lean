@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.Equivalence
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic
 
+set_option doc.verso true
+
 /-!
 # Composition of represented horizontal generators
 
@@ -30,8 +32,8 @@ to have the same universe.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
 -/
 
 public section
@@ -45,8 +47,8 @@ open CategoryTheory
 variable {O : Type u} {H : Quiver.{h} O} {V : Category.{v} O}
   (D : StrictDoubleCategory.{s} O (pathCategory O H) V)
 
-/-- Horizontal generators from `a` to `b`, with globular cells between their singleton paths
-as morphisms. This is Mathlib's induced category, so its inclusion is fully faithful. -/
+/-- Horizontal generators from {lean}`a` to {lean}`b`, with globular cells between their singleton
+paths as morphisms. This is Mathlib's induced category, so its inclusion is fully faithful. -/
 abbrev HorizontalGenerator (a b : O) :=
   InducedCategory (D.HorizontalGlobular a b)
     (fun f : @Quiver.Hom O H a b ↦ ⟨@Quiver.Hom.toPath O H a b f⟩)

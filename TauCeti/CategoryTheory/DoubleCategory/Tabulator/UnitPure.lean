@@ -7,26 +7,30 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.UnitPure
 public import TauCeti.CategoryTheory.DoubleCategory.Tabulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tabulators of loose identities in unit-pure double categories
 
-In a unit-pure pseudo double category `D` (one with `(PseudoDoubleCategory.unit D).Full`), each
-loose identity `looseId a` is tabulated by `a` itself with identity legs and the identity cell
-(`TauCeti.looseIdTabulator`): a cell `Cell (looseId h) (looseId a) f g` forces `f = g` and so
-factors through `a` along `f`. Hence every tabulator of a loose identity has equal legs
-(`TauCeti.Tabulator.left_eq_right_of_full_unit`), and both legs are isomorphisms.
+In a unit-pure pseudo double category $`D` (one with $`\operatorname{unit}(D)` full), each loose
+identity $`\operatorname{looseId}(a)` is tabulated by $`a` itself with identity legs and the
+identity cell ({forward}`TauCeti.looseIdTabulator`): a cell
+$`\operatorname{Cell}(\operatorname{looseId}(h), \operatorname{looseId}(a), f, g)` forces $`f = g`
+and so factors through $`a` along $`f`. Hence every tabulator of a loose identity has equal legs
+({forward}`TauCeti.Tabulator.left_eq_right_of_full_unit`), and both legs are isomorphisms.
 
 ## Main declarations
 
-* `TauCeti.looseIdTabulator`: the tabulator of a loose identity.
-* `TauCeti.Tabulator.left_eq_right_of_full_unit`,
-  `TauCeti.Tabulator.left_eq_uniqueUpToIso_looseIdTabulator_hom`: the legs of a tabulator of a
-  loose identity.
+* {forward}`TauCeti.looseIdTabulator`: the tabulator of a loose identity.
+* {forward}`TauCeti.Tabulator.left_eq_right_of_full_unit`,
+  {forward}`TauCeti.Tabulator.left_eq_uniqueUpToIso_looseIdTabulator_hom`: the legs of a tabulator
+  of a loose identity.
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*, PhD thesis,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_, PhD thesis,
   Dalhousie University, 2018 ([arXiv:1809.06940](https://arxiv.org/abs/1809.06940)),
   Definition 4.3.7 and Remark 4.3.8.
 -/
@@ -48,9 +52,10 @@ section Tabulator
 
 variable [(PseudoDoubleCategory.unit D).Full]
 
-/-- In a unit-pure pseudo double category the loose identity on `a` is tabulated by `a` itself,
-with both legs the identity and the identity cell as tabulating cell: a cell
-`Cell (looseId h) (looseId a) f g` forces `f = g` and factors through `a` along `f`. -/
+/-- In a unit-pure pseudo double category the loose identity on {lean}`a` is tabulated by {lean}`a`
+itself, with both legs the identity and the identity cell as tabulating cell: a cell
+{lean}`∀ (h : D) (f g : h ⟶ a), Cell (looseId h) (looseId a) f g = Cell (looseId h) (looseId a) f g`
+forces $`f = g` and factors through {lean}`a` along $`f`. -/
 -- Exposed so that the apex and the legs of `looseIdTabulator a` reduce to `a` and `𝟙 a`, which the
 -- statements of the `looseIdTabulator_cell` and `looseIdTabulator_lift` lemmas below require.
 @[expose]
@@ -88,7 +93,7 @@ theorem Tabulator.left_eq_right_of_full_unit {a : D} (T : Tabulator (looseId a))
   eq_of_cell_looseId T.cell
 
 /-- In a unit-pure pseudo double category, the left leg of a tabulator of a loose identity is the
-canonical isomorphism from its apex to the apex `a` of `looseIdTabulator a`. -/
+canonical isomorphism from its apex to the apex {lean}`a` of {lean}`looseIdTabulator a`. -/
 theorem Tabulator.left_eq_uniqueUpToIso_looseIdTabulator_hom {a : D} (T : Tabulator (looseId a)) :
     T.left = (T.uniqueUpToIso (looseIdTabulator a)).hom := by
   rw [Tabulator.uniqueUpToIso_hom, looseIdTabulator_lift]

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.Exact.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolving subcategories of exact categories
 
-Let `E` be an exact structure on an additive category `C`. An object property `P` is resolving
-for `E` when it contains a zero object, is closed under binary direct sums and extensions, is
-closed under kernels of deflations between `P`-objects, and every object of `C` admits a finite
-`P`-resolution.
+Let $`E` be an exact structure on an additive category $`C`. An object property $`P` is resolving
+for $`E` when it contains a zero object, is closed under binary direct sums and extensions, is
+closed under kernels of deflations between $`P`-objects, and every object of $`C` admits a finite
+$`P`-resolution.
 
-This file packages those hypotheses as `TauCeti.ExactStructure.IsResolving`. The full subcategory
-on a resolving property inherits the exact structure induced from `E`; its inclusion preserves
-and reflects conflations. These are the exact-category data used by the general resolution
+This file packages those hypotheses as {forward}`TauCeti.ExactStructure.IsResolving`. The full
+subcategory on a resolving property inherits the exact structure induced from $`E`; its inclusion
+preserves and reflects conflations. These are the exact-category data used by the general resolution
 theorem. Repleteness is derived from zero and binary-product closure rather than stored as a
 redundant field.
 
@@ -27,36 +30,37 @@ are resolving whenever every object admits a finite projective resolution. For t
 example, kernel closure follows because a conflation with projective quotient splits, making its
 kernel a retract of the projective middle term.
 
-Finally, the resolving hypotheses control `P`-dimension along conflations with a resolving term.
+Finally, the resolving hypotheses control $`P`-dimension along conflations with a resolving term.
 The proofs use only pullbacks of deflations and the Noether conflation of a composite deflation,
 never a splitting, and are what make the Euler class of a finite resolution well defined in
-`TauCeti/CategoryTheory/GrothendieckGroup/Resolving.lean`.
+{module -checked}`TauCeti.CategoryTheory.GrothendieckGroup.Resolving`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsResolving`: the resolving hypotheses for an object property.
-* `TauCeti.ExactStructure.resolvingSubcategory`: the induced exact structure on the full
+* {forward}`TauCeti.ExactStructure.IsResolving`: the resolving hypotheses for an object property.
+* {forward}`TauCeti.ExactStructure.resolvingSubcategory`: the induced exact structure on the full
   subcategory.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsResolving.prop_X₁`: closure under kernels of admissible deflations.
-* `TauCeti.ExactStructure.IsResolving.isConflationExact_ι` and
-  `TauCeti.ExactStructure.IsResolving.reflectsConflations_ι`: the inclusion preserves and
+* {forward}`TauCeti.ExactStructure.IsResolving.prop_X₁`: closure under kernels of admissible
+  deflations.
+* {forward}`TauCeti.ExactStructure.IsResolving.isConflationExact_ι` and
+  {forward}`TauCeti.ExactStructure.IsResolving.reflectsConflations_ι`: the inclusion preserves and
   reflects conflations.
-* `TauCeti.ExactStructure.isResolving_top`: the full category is resolving.
-* `TauCeti.ExactStructure.isResolving_isProjective`: finite projective resolutions make the
+* {forward}`TauCeti.ExactStructure.isResolving_top`: the full category is resolving.
+* {forward}`TauCeti.ExactStructure.isResolving_isProjective`: finite projective resolutions make the
   relatively projective objects a resolving subcategory.
-* `TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₂`:
-  **dimension shifting**. If `K ↪ Q ↠ X` is a conflation with `Q` resolving and `X` has
-  `P`-dimension at most `n + 1`, then `K` has `P`-dimension at most `n`.
-* `TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₂_length_le_of_prop_X₃` and
-  `TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₃`: extensions
-  of a resolving object, and kernels of deflations onto one, do not raise `P`-dimension.
+* {forward}`TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₂`:
+  *dimension shifting*. If $`K \hookrightarrow Q \twoheadrightarrow X` is a conflation with $`Q`
+  resolving and $`X` has $`P`-dimension at most $`n + 1`, then $`K` has $`P`-dimension at most $`n`.
+* {forward}`TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₂_length_le_of_prop_X₃` and
+  {forward}`TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₃`:
+  extensions of a resolving object, and kernels of deflations onto one, do not raise $`P`-dimension.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Section 7, especially Theorem II.7.6.
 -/
 
@@ -75,12 +79,12 @@ namespace ExactStructure
 
 variable (E : ExactStructure C) (P : ObjectProperty C)
 
-/-- An object property is **resolving** for an exact structure when it is additive and extension
+/-- An object property is *resolving* for an exact structure when it is additive and extension
 closed, is closed under kernels of deflations between its objects, and gives a finite resolution
 of every ambient object.
 
-The first two fields imply that `P` is closed under isomorphisms, so repleteness is exposed as a
-derived theorem rather than duplicated in the structure. -/
+The first two fields imply that {lean}`P` is closed under isomorphisms, so repleteness is exposed as
+a derived theorem rather than duplicated in the structure. -/
 class IsResolving : Prop extends P.ContainsZero, P.IsClosedUnderBinaryProducts where
   /-- Extensions of two resolving objects are resolving. -/
   isExtensionClosed : E.IsExtensionClosed P
@@ -89,10 +93,10 @@ class IsResolving : Prop extends P.ContainsZero, P.IsClosedUnderBinaryProducts w
   /-- Every object admits a finite resolution by resolving objects. -/
   finiteResolution (X : C) : E.admitsFiniteResolution P X
 
-/-- The exact structure on the full subcategory of resolving objects induced from the ambient
-exact structure. Its conflations are precisely the ambient conflations whose three terms satisfy
-`P`. It is by definition `TauCeti.ExactStructure.fullSubcategory`, so the Grothendieck-group
-API of induced structures applies to it unchanged. -/
+/-- The exact structure on the full subcategory of resolving objects induced from the ambient exact
+structure. Its conflations are precisely the ambient conflations whose three terms satisfy
+{lean}`P`. It is by definition {name}`TauCeti.ExactStructure.fullSubcategory`, so the
+Grothendieck-group API of induced structures applies to it unchanged. -/
 noncomputable abbrev resolvingSubcategory [E.IsResolving P] : ExactStructure P.FullSubcategory :=
   E.fullSubcategory P IsResolving.isExtensionClosed
 
@@ -134,10 +138,10 @@ section DimensionShifting
 
 variable {E P} [E.IsResolving P]
 
-/-- The two halves of the dimension-shifting induction: at level `n`, an extension of an object
-of `P` by an object of `P`-dimension at most `n` has `P`-dimension at most `n`, and a kernel of a
-deflation from an object of `P` onto an object of `P`-dimension at most `n + 1` has
-`P`-dimension at most `n`. -/
+/-- The two halves of the dimension-shifting induction: at level {lean}`n`, an extension of an
+object of {lean}`P` by an object of {lean}`P`-dimension at most {lean}`n` has {lean}`P`-dimension at
+most {lean}`n`, and a kernel of a deflation from an object of {lean}`P` onto an object of
+{lean}`P`-dimension at most $`n + 1` has {lean}`P`-dimension at most {lean}`n`. -/
 private theorem dimension_shift_aux (n : ℕ) :
     (∀ {S : ShortComplex C}, E.Conflation S → P S.X₃ →
       (∃ r : E.FiniteResolution P S.X₁, r.length ≤ n) →
@@ -196,17 +200,17 @@ private theorem dimension_shift_aux (n : ℕ) :
         exact ⟨.step hQ i a hia hc t, by simpa using ht⟩
       exact ⟨ext, kernel (n + 1) ext⟩
 
-/-- An extension of an object of `P` by an object of `P`-dimension at most `n` has
-`P`-dimension at most `n`. -/
+/-- An extension of an object of {lean}`P` by an object of {lean}`P`-dimension at most {lean}`n` has
+{lean}`P`-dimension at most {lean}`n`. -/
 theorem IsResolving.exists_finiteResolution_X₂_length_le_of_prop_X₃ {n : ℕ}
     {S : ShortComplex C} (hS : E.Conflation S) (h₃ : P S.X₃)
     (h₁ : ∃ r : E.FiniteResolution P S.X₁, r.length ≤ n) :
     ∃ r : E.FiniteResolution P S.X₂, r.length ≤ n :=
   (dimension_shift_aux n).1 hS h₃ h₁
 
-/-- **Dimension shifting.** If `K ↪ Q ↠ X` is a conflation with `Q` in the resolving
-subcategory and `X` has `P`-dimension at most `n + 1`, then `K` has `P`-dimension at most `n`,
-whichever first step `Q ↠ X` is chosen. -/
+/-- *Dimension shifting.* If $`K \hookrightarrow Q \twoheadrightarrow X` is a conflation with $`Q`
+in the resolving subcategory and $`X` has {lean}`P`-dimension at most $`n + 1`, then $`K` has
+{lean}`P`-dimension at most {lean}`n`, whichever first step $`Q \twoheadrightarrow X` is chosen. -/
 theorem IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₂ {n : ℕ}
     {S : ShortComplex C} (hS : E.Conflation S) (h₂ : P S.X₂)
     (h₃ : ∃ r : E.FiniteResolution P S.X₃, r.length ≤ n + 1) :

@@ -14,25 +14,28 @@ import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
 import TauCeti.CategoryTheory.Bicategory.Functor.Lax
 import TauCeti.CategoryTheory.Bicategory.Adjunction.FullyFaithful
 
+set_option doc.verso true
+
 /-!
 # Naturality of recursive path reduction
 
 For a representation-preserving implicit double functor, recursive path reduction
-(`repPseudofunctor`) commutes with the induced strict 2-functors on globular paths and
-represented generators as an equality of complete pseudofunctors, including identity and
-composition constraints. Neither generator bicategory is assumed strict, and only a
-horizontal representation is required.
+({name}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repPseudofunctor`) commutes with the
+induced strict 2-functors on globular paths and represented generators as an equality of complete
+pseudofunctors, including identity and composition constraints. Neither generator bicategory is
+assumed strict, and only a horizontal representation is required.
 
-Consequently, arbitrary-path adjunction transfer (`repAdjunctionEquiv`) commutes with mapping
-along the double functor in both directions, preserving full specified units and counits; in
+Consequently, arbitrary-path adjunction transfer
+({name}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repAdjunctionEquiv`) commutes with
+mapping along the double functor in both directions, preserving full specified units and counits; in
 the inverse direction, the target generator adjunction is any adjunction heterogeneously equal to
-the mapped source adjunction (transported along the equalities identifying the two reduced
-arrows). Applying the construction to the transposed functor gives the vertical statement.
+the mapped source adjunction (transported along the equalities identifying the two reduced arrows).
+Applying the construction to the transposed functor gives the vertical statement.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3, Proposition 2.7, and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3, Proposition 2.7, and Remark 3.5.
 -/
 
 public section
@@ -158,7 +161,7 @@ theorem repPseudofunctor_naturality :
 
 include hF in
 /-- Post-composing recursive path reduction with a pseudofunctor factoring through
-`hF.generatorPseudofunctor` commutes with mapping along the double functor, as an equality of
+{lean}`hF.generatorPseudofunctor` commutes with mapping along the double functor, as an equality of
 complete pseudofunctors. -/
 theorem repPseudofunctor_comp_of_comp_eq
     {C : Type u₃} [Bicategory.{w₃, v₃} C]

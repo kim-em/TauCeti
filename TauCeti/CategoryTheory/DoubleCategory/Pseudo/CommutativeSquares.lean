@@ -9,17 +9,21 @@ public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import TauCeti.CategoryTheory.DoubleCategory.CommutativeSquares
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Strict
 
+set_option doc.verso true
+
 /-!
 # The pseudo double category of commutative squares
 
-For the double category of commutative squares `TauCeti.CommSqDouble C` of a category `C`,
-every cell type is a subsingleton, `LooseBicat (CommSqDouble C)` is locally discrete, and mutually
-inverse strict pseudofunctors identify `LooseBicat (CommSqDouble C)` with `LocallyDiscrete C`.
+For the double category of commutative squares {forward_lean}`TauCeti.CommSqDouble C` of a
+category $`C`, every cell type is a subsingleton,
+{name}`TauCeti.LooseBicat` of {name}`TauCeti.CommSqDouble` of $`C` is
+locally discrete, and mutually inverse strict pseudofunctors identify {name}`TauCeti.LooseBicat` of
+{name}`TauCeti.CommSqDouble` of $`C` with {forward_lean (ns := CategoryTheory)}`LocallyDiscrete C`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti
 open CategoryTheory PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-- The strict pseudo double category of commutative squares in a category `C`. -/
+/-- The strict pseudo double category of commutative squares in a category {lean}`C`. -/
 abbrev CommSqDouble (C : Type u) [Category.{v} C] :=
   OfStrictDouble (StrictDoubleCategory.commutativeSquares C)
 
@@ -45,7 +49,8 @@ instance subsingletonCell {a b c d : CommSqDouble C}
     Subsingleton (Cell m n f g) :=
   inferInstanceAs (Subsingleton ((StrictDoubleCategory.commutativeSquares C).Cell m n f g))
 
-/-- A tight arrow in `CommSqDouble C` is an isomorphism iff it is an isomorphism in `C`. -/
+/-- A tight arrow in {lean}`CommSqDouble C` is an isomorphism iff it is an isomorphism in {lean}`C`.
+-/
 theorem isIso_iff {a b : CommSqDouble C} (f : a ⟶ b) :
     IsIso f ↔ IsIso (C := C) f :=
   ⟨fun ⟨⟨g, hu, hc⟩⟩ => ⟨⟨g, hu, hc⟩⟩, fun ⟨⟨g, hu, hc⟩⟩ => ⟨⟨g, hu, hc⟩⟩⟩
@@ -65,7 +70,8 @@ instance isLocallyDiscreteLooseBicat :
 
 variable (C)
 
-/-- The strict pseudofunctor identifying `LooseBicat (CommSqDouble C)` with `LocallyDiscrete C`. -/
+/-- The strict pseudofunctor identifying {lean}`LooseBicat (CommSqDouble C)` with
+{lean}`LocallyDiscrete C`. -/
 @[expose]
 def toLocallyDiscrete :
     StrictPseudofunctor (LooseBicat (CommSqDouble C)) (LocallyDiscrete C) :=
@@ -80,8 +86,8 @@ def toLocallyDiscrete :
     map₂_whisker_left _ _ _ _ := Subsingleton.elim _ _
     map₂_whisker_right _ _ := Subsingleton.elim _ _ }
 
-/-- The inverse strict pseudofunctor identifying `LocallyDiscrete C` with
-`LooseBicat (CommSqDouble C)`. -/
+/-- The inverse strict pseudofunctor identifying {lean}`LocallyDiscrete C` with
+{lean}`LooseBicat (CommSqDouble C)`. -/
 @[expose]
 noncomputable def ofLocallyDiscrete :
     StrictPseudofunctor (LocallyDiscrete C) (LooseBicat (CommSqDouble C)) :=
@@ -132,7 +138,7 @@ theorem ofLocallyDiscrete_map₂ {a b : LocallyDiscrete C} {m n : a ⟶ b} (α :
         ⟨by simp [Discrete.eq_of_hom α]⟩ :=
   (rfl)
 
-/-- The strict pseudofunctors to and from `LocallyDiscrete C` compose to the identity
+/-- The strict pseudofunctors to and from {lean}`LocallyDiscrete C` compose to the identity
 on the loose bicategory of commutative squares. -/
 @[simp]
 theorem toLocallyDiscrete_comp_ofLocallyDiscrete :
@@ -142,7 +148,7 @@ theorem toLocallyDiscrete_comp_ofLocallyDiscrete :
     simp only [StrictPseudofunctor.comp_map₂, StrictPseudofunctor.id_map₂]
     exact heq_of_eq (Subsingleton.elim _ _))
 
-/-- The strict pseudofunctors from and to `LocallyDiscrete C` compose to its identity. -/
+/-- The strict pseudofunctors from and to {lean}`LocallyDiscrete C` compose to its identity. -/
 @[simp]
 theorem ofLocallyDiscrete_comp_toLocallyDiscrete :
     (ofLocallyDiscrete C).comp (toLocallyDiscrete C) = StrictPseudofunctor.id _ :=

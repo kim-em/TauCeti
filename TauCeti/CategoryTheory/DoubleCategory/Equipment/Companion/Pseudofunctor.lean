@@ -7,34 +7,46 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
 public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudofunctors for companions and conjoints
 
 This file packages specified and chosen families of companions and conjoints in a
-`PseudoDoubleCategory` into pseudofunctors from `LocallyDiscrete D` (respectively
-`LocallyDiscrete Dᵒᵖ`) into `LooseBicat D`, using `LocallyDiscrete.mkPseudofunctor` and the
-canonical comparison theorems established in
-`TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp`.
+{forward_lean (ns := TauCeti.Companion)}`PseudoDoubleCategory` into pseudofunctors from
+{forward_lean (ns := CategoryTheory)}`LocallyDiscrete D` (respectively
+$`\operatorname{LocallyDiscrete}(D^{\mathrm{op}})`) into
+{forward_lean (ns := TauCeti.Companion)}`LooseBicat D`, using
+{name (full := CategoryTheory.LocallyDiscrete.mkPseudofunctor)}`LocallyDiscrete.mkPseudofunctor` and
+the canonical comparison theorems established in
+{module}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp`.
 
 ## Main declarations
 
-* `TauCeti.companionPseudofunctorOf`: the pseudofunctor `LocallyDiscrete D ⥤ᵖ LooseBicat D`
+* {forward}`TauCeti.companionPseudofunctorOf`: the pseudofunctor
+  $`\operatorname{LocallyDiscrete}(D) \Rightarrow_{\mathrm{p}} \operatorname{LooseBicat}(D)`
   associated to a specified family of companions.
-* `TauCeti.companionPseudofunctor`: the covariant pseudofunctor from `LocallyDiscrete D` to
-  `LooseBicat D` sending tight arrows to chosen companions under `[HasCompanions D]`.
-* `TauCeti.conjointPseudofunctorOf`: the pseudofunctor `LocallyDiscrete Dᵒᵖ ⥤ᵖ LooseBicat D`
+* {forward}`TauCeti.companionPseudofunctor`: the covariant pseudofunctor from
+  {forward_lean (ns := CategoryTheory)}`LocallyDiscrete D` to
+  {forward_lean (ns := TauCeti.Companion)}`LooseBicat D` sending tight arrows to chosen companions
+  under {name (full := TauCeti.HasCompanions)}`HasCompanions` on $`D`.
+* {forward}`TauCeti.conjointPseudofunctorOf`: the pseudofunctor
+  $`\operatorname{LocallyDiscrete}(D^{\mathrm{op}}) \Rightarrow_{\mathrm{p}} \operatorname{LooseBicat}(D)`
   associated to a specified family of conjoints.
-* `TauCeti.conjointPseudofunctor`: the contravariant pseudofunctor from `LocallyDiscrete Dᵒᵖ` to
-  `LooseBicat D` sending tight arrows to chosen conjoints under `[HasConjoints D]`.
+* {forward}`TauCeti.conjointPseudofunctor`: the contravariant pseudofunctor from
+  $`\operatorname{LocallyDiscrete}(D^{\mathrm{op}})` to
+  {forward_lean (ns := TauCeti.Companion)}`LooseBicat D` sending tight arrows to chosen conjoints
+  under {name (full := TauCeti.HasConjoints)}`HasConjoints` on $`D`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 4.16 (arXiv numbering). The proposition states pseudofunctoriality without proof;
   the coherence laws are verified here. Their precise associator and two unitor equations
-  follow `CategoryTheory.LocallyDiscrete.mkPseudofunctor` in Mathlib.
+  follow {name}`CategoryTheory.LocallyDiscrete.mkPseudofunctor` in Mathlib.
 -/
 
 public section
@@ -363,7 +375,8 @@ theorem companionPseudofunctor_map₂ [HasCompanions D]
         (congrArg (fun k => (Companion.choose k.as).loose)
           (LocallyDiscrete.eq_of_hom η)) := (rfl)
 
-/-- The pseudofunctor associated to specified conjoints, contravariant in tight arrows of `D`. -/
+/-- The pseudofunctor associated to specified conjoints, contravariant in tight arrows of {lean}`D`.
+-/
 -- Exposed because dependent map and map₂ endpoints must compute before projection rewrites.
 @[expose] def conjointPseudofunctorOf (C : ∀ {a b : D} (f : a ⟶ b), Conjoint f) :
     LocallyDiscrete Dᵒᵖ ⥤ᵖ LooseBicat D :=
@@ -395,8 +408,8 @@ theorem companionPseudofunctor_map₂ [HasCompanions D]
       exact Conjoint.compIso_id_comp_hom (C (𝟙 _)) (C f.unop)
         (C (f ≫ 𝟙 _).unop))
 
-/-- Contravariant in tight arrows of `D`, hence a pseudofunctor from
-`LocallyDiscrete Dᵒᵖ` to `LooseBicat D`, sending arrows to chosen conjoints. -/
+/-- Contravariant in tight arrows of {lean}`D`, hence a pseudofunctor from
+{lean}`LocallyDiscrete Dᵒᵖ` to {lean}`LooseBicat D`, sending arrows to chosen conjoints. -/
 -- Exposed so dependent component lemmas can be stated with the chosen loose endpoints.
 @[expose] noncomputable def conjointPseudofunctor [HasConjoints D] :
     LocallyDiscrete Dᵒᵖ ⥤ᵖ LooseBicat D :=

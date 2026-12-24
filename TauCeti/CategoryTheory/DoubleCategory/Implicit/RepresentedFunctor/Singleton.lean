@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.
 import TauCeti.CategoryTheory.Bicategory.Functor.Pseudofunctor
 import TauCeti.CategoryTheory.Iso.HEq
 
+set_option doc.verso true
+
 /-!
 # Naturality of singleton inclusion
 
@@ -20,8 +22,8 @@ same result applies after transposition or with an empty vertical generating qui
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3 and Remark 3.5.
 -/
 
 public section

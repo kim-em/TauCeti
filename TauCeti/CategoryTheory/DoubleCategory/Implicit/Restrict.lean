@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Quiver.Subquiver
 public import TauCeti.CategoryTheory.DoubleCategory.Comap
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Functor
 
+set_option doc.verso true
+
 /-!
 # Generator pullbacks and wide-subquiver restrictions of implicit double categories
 
@@ -17,18 +19,20 @@ generating quivers over a shared object map gives a new implicit double category
 cells on path boundaries are original cells on the mapped paths. Restricting both
 generating quivers to wide subquivers is the special case along the subtype inclusions.
 
-These restrictions supply non-representable examples: when a restricted hom-type is empty
-but its endpoints admit a path, apply
-`ImplicitDoubleCategory.not_horizontallyRepresentable_of_isEmpty_hom` from
-`Implicit/Basic.lean`. Emptiness can be obtained from `Set.isEmpty_coe_sort`.
+These restrictions supply non-representable examples: when a restricted hom-type is empty but its
+endpoints admit a path, apply
+{name (scope := "TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic")}`ImplicitDoubleCategory.not_horizontallyRepresentable_of_isEmpty_hom`
+from {module}`TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic`. Emptiness can be obtained from
+{name}`Set.isEmpty_coe_sort`.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 3.1–3.3.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 3.1–3.3.
 
-This module reuses Mathlib's `WideSubquiver` and `Cat.freeMap` together with
-`TauCeti.StrictDoubleCategory.comap`.
+This module reuses Mathlib's {name}`WideSubquiver` and
+{name (full := CategoryTheory.Cat.freeMap)}`Cat.freeMap` together with
+{name}`TauCeti.StrictDoubleCategory.comap`.
 -/
 
 public section
@@ -51,7 +55,7 @@ variable {O₁ : Type u₁} {H₁ : Quiver.{h₁} O₁} {V₁ : Quiver.{v₁} O�
   (vGen : ∀ {a b : O₁}, @Quiver.Hom O₁ V₁ a b → @Quiver.Hom O₂ V₂ (obj a) (obj b))
 
 /-- Pull back an implicit double category along maps of horizontal and vertical generating
-quivers over a common object map. Exposed so path-indexed cell types compute as cells of `D`
+quivers over a common object map. Exposed so path-indexed cell types compute as cells of {lean}`D`
 on the mapped paths. -/
 @[expose]
 def comapGenerators : ImplicitDoubleCategory.{s} O₁ H₁ V₁ :=
@@ -100,8 +104,8 @@ theorem comapGeneratorsProjection_map {a b c d : O₁}
     (α : (D.comapGenerators obj hGen vGen).Cell p q l r) :
     (D.comapGeneratorsProjection obj hGen vGen).map α = α := (rfl)
 
-/-- Cells on a fixed boundary in `comapGenerators` are in bijection with cells of `D` on the
-mapped path boundary. -/
+/-- Cells on a fixed boundary in {name}`comapGenerators` are in bijection with cells of {lean}`D` on
+the mapped path boundary. -/
 def comapGeneratorsCellEquiv {a b c d : O₁}
     (p : @Quiver.Path O₁ H₁ a b) (q : @Quiver.Path O₁ H₁ c d)
     (l : @Quiver.Path O₁ V₁ a c) (r : @Quiver.Path O₁ V₁ b d) :
@@ -156,7 +160,7 @@ theorem comapGeneratorsCellEquiv_symm_apply {a b c d : O₁}
   exact (D.comapGeneratorsCellEquiv_apply obj hGen vGen
     (p := p) (q := q) (l := l) (r := r) β).symm
 
-/-- Boundary transport in `comapGenerators` is transport along the mapped path equalities. -/
+/-- Boundary transport in {name}`comapGenerators` is transport along the mapped path equalities. -/
 @[simp]
 theorem comapGenerators_cast {a b c d : O₁}
     {p p' : @Quiver.Path O₁ H₁ a b} {q q' : @Quiver.Path O₁ H₁ c d}
@@ -204,13 +208,14 @@ abbrev restrict :
     (fun {a b} (f : { f : @Quiver.Hom O H a b // f ∈ H₀ a b }) ↦ f.val)
     (fun {a b} (f : { f : @Quiver.Hom O V a b // f ∈ V₀ a b }) ↦ f.val)
 
-/-- The canonical generator-preserving inclusion from a wide-subquiver restriction back to `D`. -/
+/-- The canonical generator-preserving inclusion from a wide-subquiver restriction back to
+{lean}`D`. -/
 abbrev restrictProjection : ImplicitDoubleFunctor (D.restrict H₀ V₀) D :=
   D.comapGeneratorsProjection (H₁ := Quiver.wideSubquiver H H₀) (V₁ := Quiver.wideSubquiver V V₀) id
     (fun {a b} (f : { f : @Quiver.Hom O H a b // f ∈ H₀ a b }) ↦ f.val)
     (fun {a b} (f : { f : @Quiver.Hom O V a b // f ∈ V₀ a b }) ↦ f.val)
 
-/-- Cells of a wide-subquiver restriction are cells of `D` on the coerced path boundaries. -/
+/-- Cells of a wide-subquiver restriction are cells of {lean}`D` on the coerced path boundaries. -/
 abbrev restrictCellEquiv {a b c d : O}
     (p : @Quiver.Path O (Quiver.wideSubquiver H H₀) a b)
     (q : @Quiver.Path O (Quiver.wideSubquiver H H₀) c d)

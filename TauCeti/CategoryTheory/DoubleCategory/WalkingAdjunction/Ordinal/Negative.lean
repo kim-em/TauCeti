@@ -9,12 +9,14 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Wh
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Duality
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 
+set_option doc.verso true
+
 /-!
 # Negative ordinal interpretation and right whiskering
 
 Exchanging the two generating arrows and reversing cells gives an interpretation
-of negative endopaths in the opposite augmented simplex category. The path `(gf)ⁿ`
-goes to the opposite ordinal with `n` elements, including the empty ordinal.
+of negative endopaths in the opposite augmented simplex category. The path $`(gf)^n`
+goes to the opposite ordinal with $`n` elements, including the empty ordinal.
 The generating counit becomes the opposite augmentation from the empty ordinal.
 
 Concatenation reverses the factors of ordinal sum. Right whiskering by a negative
@@ -25,10 +27,10 @@ in each ordinal and the order of the arrows in each path are unchanged.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the cell-reversal functor and the positive ordinal interpretation, together
 with Mathlib's monoidal structure on the opposite category and Robin Carlier's
@@ -56,8 +58,8 @@ theorem minusOrdinal_obj (p : minus ⟶ minus) :
 theorem minusOrdinal_map {p q : minus ⟶ minus} (α : p ⟶ q) :
     (minusOrdinal.map α).unop = plusOrdinal.map (dualCell α) := (rfl)
 
-/-- An alternating negative endopath with `n` pairs gives an opposite ordinal
-with `n` elements. -/
+/-- An alternating negative endopath with {lean}`n` pairs gives an opposite ordinal
+with {lean}`n` elements. -/
 @[simp]
 theorem minusOrdinal_obj_loopPow (n : ℕ) :
     minusOrdinal.obj ((g ≫ f).loopPow n) = op (ofCard n) := by
@@ -84,7 +86,7 @@ theorem minusOrdinal_obj_eq (p : minus ⟶ minus) :
     minusOrdinal.obj p = op (ofCard (p.length / 2)) := by
   rw [← card_minusOrdinal_obj p, _root_.AugmentedSimplexCategory.ofCard_card]
 
-/-- A negative endopath of length `2 * (k + 1)` represents the opposite ordinal `[k]`. -/
+/-- A negative endopath of length $`2 \cdot (k + 1)` represents the opposite ordinal $`[k]`. -/
 theorem minusOrdinal_obj_eq_of_length {p : minus ⟶ minus} {k : ℕ}
     (h : p.length = 2 * (k + 1)) :
     minusOrdinal.obj p = op (_root_.AugmentedSimplexCategory.inclusion.obj ⦋k⦌) := by

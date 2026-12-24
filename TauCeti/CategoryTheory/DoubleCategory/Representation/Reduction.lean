@@ -7,15 +7,17 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Path.Basic
 
+set_option doc.verso true
+
 /-!
 # Reducing the four boundaries of a cell
 
-A chosen representation replaces every path by a singleton through an invertible
-globular cell. Applying these comparisons on all four sides gives an equivalence
-between arbitrary path cells and squares on their represented generators. The
-inverse restores the original paths, including empty paths. Without strictness,
-reduction commutes with horizontal and vertical pasting up to changing the two
-composite boundaries along the concatenation comparisons `repCompIso`.
+A chosen representation replaces every path by a singleton through an invertible globular cell.
+Applying these comparisons on all four sides gives an equivalence between arbitrary path cells and
+squares on their represented generators. The inverse restores the original paths, including empty
+paths. Without strictness, reduction commutes with horizontal and vertical pasting up to changing
+the two composite boundaries along the concatenation comparisons
+{name}`TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso`.
 
 When a generator bicategory is strict, those boundary-change comparisons reduce to
 casts, so reduction respects pasting in its direction directly. These formulas
@@ -24,8 +26,8 @@ for use in expansion and extraction.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied
-  Categorical Structures **34** (2026), article 26; Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied
+  Categorical Structures *34* (2026), article 26; Proposition 3.13.
 -/
 
 public section
@@ -397,7 +399,8 @@ theorem reduceCellEquiv_symm_right_cons_cons {a b c d e g : O}
   rfl
 
 /-- Horizontal reduction commutes with horizontal pasting up to transporting the top and bottom
-concatenated boundaries along the generator-bicategory comparisons `repCompIso`. -/
+concatenated boundaries along the generator-bicategory comparisons
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`. -/
 theorem changeBottom_changeTop_repCompIso_reduceCellEquiv_hComp {a b c d e f : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H b c}
     {r : @Quiver.Path O H d e} {t : @Quiver.Path O H e f}
@@ -440,7 +443,8 @@ theorem reduceCellEquiv_hComp_eq_changeTop_changeBottom_repCompIso_symm {a b c d
     D.changeBottom_symm_changeBottom, D.changeTop_symm_changeTop]
 
 /-- Vertical reduction commutes with vertical pasting up to transporting the left and right
-concatenated boundaries along the generator-bicategory comparisons `repCompIso`. -/
+concatenated boundaries along the generator-bicategory comparisons
+{name (full := TauCeti.StrictDoubleCategory.HorizontalRepresentation.repCompIso)}`repCompIso`. -/
 theorem changeRight_changeLeft_repCompIso_reduceCellEquiv_vComp {a b c d e f : O}
     {p : @Quiver.Path O H a b} {q : @Quiver.Path O H c d} {r : @Quiver.Path O H e f}
     {l : @Quiver.Path O V a c} {m : @Quiver.Path O V b d}

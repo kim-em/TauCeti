@@ -8,26 +8,32 @@ module
 public import TauCeti.CategoryTheory.Equivalence.Classes
 public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Algebra.Group.Equiv.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of autoequivalence actions
 
-An equivalence `e : C ≌ D` transports a self-equivalence `F` of `C` to
-`e.symm.trans (F.trans e)`. On natural-isomorphism classes this is a group
-isomorphism, with functional composition as multiplication. Consequently any group
-action by autoequivalence classes transports along a supplied equivalence.
+An equivalence $`e : C \simeq D` transports a self-equivalence $`F` of $`C` to
+$`\operatorname{trans}(e^{-1}, \operatorname{trans}(F, e))`. On natural-isomorphism classes this is
+a group isomorphism, with functional composition as multiplication. Consequently any group action by
+autoequivalence classes transports along a supplied equivalence.
 
-`Equivalence.autoequivalenceClassCongr_eq_iff` characterizes this transport by natural
-intertwining isomorphisms of the representing functors.
+{forward (full := CategoryTheory.Equivalence.autoequivalenceClassCongr_eq_iff)}`Equivalence.autoequivalenceClassCongr_eq_iff`
+characterizes this transport by natural intertwining isomorphisms of the representing functors.
 
-The construction uses Mathlib's `Equivalence.congrLeft`, `Equivalence.congrRight`
-and `Equivalence.skeletonIsoCat.objEquiv` on endofunctors, then `Units.mapEquiv` on their
-invertible classes. It applies in particular to braid actions on equivalent
-homotopy or derived categories; no choice of a Morita equivalence is implicit.
+The construction uses Mathlib's
+{name (full := CategoryTheory.Equivalence.congrLeft)}`Equivalence.congrLeft`,
+{name (full := CategoryTheory.Equivalence.congrRight)}`Equivalence.congrRight` and the object
+equivalence of Mathlib's skeleton construction on endofunctors, then {name}`Units.mapEquiv` on their
+invertible classes. It applies in particular to braid actions on equivalent homotopy or derived
+categories; no choice of a Morita equivalence is implicit.
 
-For `ρ : H →* AutoequivalenceClass C`, the transported action is
-`e.autoequivalenceClassCongr.toMonoidHom.comp ρ`. Mathlib's
-`MulEquiv.monoidHomCongrRightEquiv` packages this as an equivalence on actions.
+For a monoid homomorphism $`\rho` from $`H` to {forward}`CategoryTheory.AutoequivalenceClass` $`C`,
+the transported action is the composite of $`\rho` with the monoid homomorphism underlying
+{forward}`CategoryTheory.Equivalence.autoequivalenceClassCongr` of $`e`. Mathlib's
+{name}`MulEquiv.monoidHomCongrRightEquiv` packages this as an equivalence on actions.
 -/
 
 public section

@@ -9,27 +9,35 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Iso
 public import Mathlib.CategoryTheory.Bicategory.Product
 public import Mathlib.CategoryTheory.IsoCat
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartesian products of pseudo double categories
 
-Given two pseudo double categories `D` and `E`, the product category `D × E` carries a pseudo
-double category structure whose loose arrows and cells are pairs of loose arrows and cells in `D`
-and `E`, with all operations and coherence cells computed componentwise.
+Given two pseudo double categories $`D` and $`E`, the product category $`D \times E` carries a
+pseudo double category structure whose loose arrows and cells are pairs of loose arrows and cells in
+$`D` and $`E`, with all operations and coherence cells computed componentwise.
 
 ## Main declarations
 
-* `TauCeti.instPseudoDoubleCategoryProd`: the product pseudo double category on `D × E`.
-* `TauCeti.PseudoDoubleCategory.Prod.looseHomEquiv`: equivalence identifying the globular
-  hom-category `LooseHom a b` in `D × E` with `LooseHom a.1 b.1 × LooseHom a.2 b.2`.
-* `TauCeti.PseudoDoubleCategory.Prod.looseBicatToProd` and
-  `TauCeti.PseudoDoubleCategory.Prod.looseBicatOfProd`: mutually inverse strict pseudofunctors
-  identifying `LooseBicat (D × E)` with Mathlib's product bicategory `LooseBicat D × LooseBicat E`.
+* {forward}`TauCeti.instPseudoDoubleCategoryProd`: the product pseudo double category on
+  $`D \times E`.
+* {forward}`TauCeti.PseudoDoubleCategory.Prod.looseHomEquiv`: equivalence identifying the globular
+  hom-category $`\operatorname{LooseHom}(a, b)` in $`D \times E` with
+  $`\operatorname{LooseHom}(a_1, b_1) \times \operatorname{LooseHom}(a_2, b_2)`.
+* {forward}`TauCeti.PseudoDoubleCategory.Prod.looseBicatToProd` and
+  {forward}`TauCeti.PseudoDoubleCategory.Prod.looseBicatOfProd`: mutually inverse strict
+  pseudofunctors identifying
+  {forward_lean (ns := TauCeti.PseudoDoubleCategory.Prod)}`LooseBicat (D × E)` with Mathlib's
+  product bicategory
+  {forward_lean (ns := TauCeti.PseudoDoubleCategory.Prod)}`LooseBicat D × LooseBicat E`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
 -/
 
 public section
@@ -46,7 +54,7 @@ section Struct
 variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategoryStruct.{u₁, v₁, w₁, x₁} D]
   {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategoryStruct.{u₂, v₂, w₂, x₂} E]
 
-/-- The componentwise pseudo double category operations on a product category `D × E`. -/
+/-- The componentwise pseudo double category operations on a product category $`D \times E`. -/
 instance instPseudoDoubleCategoryStructProd :
     PseudoDoubleCategoryStruct.{max u₁ u₂, max v₁ v₂, max w₁ w₂, max x₁ x₂} (D × E) where
   Loose a b := Loose a.1 b.1 × Loose a.2 b.2
@@ -243,7 +251,8 @@ theorem globular_whiskerRight_snd {a b c : D × E} {m m' : Loose a b} (α : Glob
     (Globular.whiskerRight α n).2 = Globular.whiskerRight α.2 n.2 := by
   simp [Globular.whiskerRight_def]
 
-/-- Invertible cells in `D × E` correspond to pairs of invertible cells in `D` and `E`. -/
+/-- Invertible cells in $`D \times E` correspond to pairs of invertible cells in {lean}`D` and
+{lean}`E`. -/
 def cellIsoEquiv {a b c d : D × E} {m : Loose a b} {n : Loose c d}
     {e₁ : a ≅ c} {e₂ : b ≅ d} :
     CellIso m n e₁ e₂ ≃
@@ -348,7 +357,7 @@ section Lawful
 variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
   {E : Type u₂} [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
 
-/-- The product `D × E` of two pseudo double categories is a pseudo double category. -/
+/-- The product $`D \times E` of two pseudo double categories is a pseudo double category. -/
 instance instPseudoDoubleCategoryProd :
     PseudoDoubleCategory.{max u₁ u₂, max v₁ v₂, max w₁ w₂, max x₁ x₂} (D × E) where
   id_vcomp α := Prod.ext (PseudoDoubleCategory.id_vcomp α.1) (PseudoDoubleCategory.id_vcomp α.2)
@@ -406,8 +415,8 @@ namespace PseudoDoubleCategory.Prod
 -- full `_root_.TauCeti...` names: this namespace merely groups product lemmas and is not meant
 -- for `Prod` dot notation, which the dot-notation namespace lint would otherwise assume.
 
-/-- The equality globular isomorphism between pairs of loose arrows in `D × E` has forward cell the
-pair of forward cells of the component equality globular isomorphisms. -/
+/-- The equality globular isomorphism between pairs of loose arrows in $`D \times E` has forward
+cell the pair of forward cells of the component equality globular isomorphisms. -/
 theorem eqToIso_prod_hom {a b : D × E} {m₁ n₁ : Loose a.1 b.1} {m₂ n₂ : Loose a.2 b.2}
     (h₁ : m₁ = n₁) (h₂ : m₂ = n₂) :
     (GlobularIso.eqToIso (a := a) (b := b) (m := (m₁, m₂)) (n := (n₁, n₂)) (Prod.ext h₁ h₂)).hom =
@@ -418,21 +427,21 @@ theorem eqToIso_prod_hom {a b : D × E} {m₁ n₁ : Loose a.1 b.1} {m₂ n₂ :
   rfl
 
 -- The object maps are exposed so the dependent morphism equations below typecheck.
-/-- First projection functor on globular hom-categories of `D × E`. -/
+/-- First projection functor on globular hom-categories of $`D \times E`. -/
 @[expose]
 def _root_.TauCeti.PseudoDoubleCategory.Prod.fstLooseHom
     (a b : D × E) : LooseHom a b ⥤ LooseHom a.1 b.1 where
   obj m := Prod.fst m
   map α := Prod.fst α
 
-/-- Second projection functor on globular hom-categories of `D × E`. -/
+/-- Second projection functor on globular hom-categories of $`D \times E`. -/
 @[expose]
 def _root_.TauCeti.PseudoDoubleCategory.Prod.sndLooseHom
     (a b : D × E) : LooseHom a b ⥤ LooseHom a.2 b.2 where
   obj m := Prod.snd m
   map α := Prod.snd α
 
-/-- Pairing functor into the globular hom-category of `D × E`. -/
+/-- Pairing functor into the globular hom-category of $`D \times E`. -/
 @[expose]
 def _root_.TauCeti.PseudoDoubleCategory.Prod.prodLooseHom
     (a b : D × E) : LooseHom a.1 b.1 × LooseHom a.2 b.2 ⥤ LooseHom a b where
@@ -470,7 +479,8 @@ theorem _root_.TauCeti.PseudoDoubleCategory.Prod.prodLooseHom_obj
 theorem prodLooseHom_map {a b : D × E} {m n : LooseHom a.1 b.1 × LooseHom a.2 b.2} (α : m ⟶ n) :
     (prodLooseHom a b).map α = (α.1, α.2) := (rfl)
 
-/-- Equivalence identifying `LooseHom a b` in `D × E` with `LooseHom a.1 b.1 × LooseHom a.2 b.2`.
+/-- Equivalence identifying {lean}`LooseHom a b` in $`D \times E` with
+{lean}`LooseHom a.1 b.1 × LooseHom a.2 b.2`.
 -/
 def _root_.TauCeti.PseudoDoubleCategory.Prod.looseHomEquiv
     (a b : D × E) : LooseHom a b ≌ LooseHom a.1 b.1 × LooseHom a.2 b.2 :=
@@ -489,8 +499,8 @@ theorem _root_.TauCeti.PseudoDoubleCategory.Prod.looseHomEquiv_inverse (a b : D 
     (looseHomEquiv a b).inverse = prodLooseHom a b := (rfl)
 
 -- The exposed object and 1-cell maps determine the types in the map and map₂ equations.
-/-- Strict pseudofunctor from `LooseBicat (D × E)` to Mathlib's product bicategory
-`LooseBicat D × LooseBicat E`. -/
+/-- Strict pseudofunctor from {lean}`LooseBicat (D × E)` to Mathlib's product bicategory
+{lean}`LooseBicat D × LooseBicat E`. -/
 @[expose]
 def looseBicatToProd :
     StrictPseudofunctor (LooseBicat (D × E)) (LooseBicat D × LooseBicat E) :=
@@ -520,8 +530,8 @@ def looseBicatToProd :
       map₂_right_unitor _ := CategoryTheory.Prod.hom_ext (by simp) (by simp)
       map₂_associator _ _ _ := CategoryTheory.Prod.hom_ext (by simp) (by simp) }
 
-/-- Strict pseudofunctor from Mathlib's product bicategory `LooseBicat D × LooseBicat E` to
-`LooseBicat (D × E)`. -/
+/-- Strict pseudofunctor from Mathlib's product bicategory {lean}`LooseBicat D × LooseBicat E` to
+{lean}`LooseBicat (D × E)`. -/
 @[expose]
 def looseBicatOfProd :
     StrictPseudofunctor (LooseBicat D × LooseBicat E) (LooseBicat (D × E)) :=

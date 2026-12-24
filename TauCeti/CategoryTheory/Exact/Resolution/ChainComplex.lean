@@ -7,78 +7,95 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Resolution.Basic
 public import Mathlib.Algebra.Homology.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain complex of a finite resolution
 
-A finite `P`-resolution of `X` in an exact category is a chain of conflations
+A finite $`P`-resolution of $`X` in an exact category is a chain of conflations
 
-```text
+```
 K₁ ↪ Q₀ ↠ X,   K₂ ↪ Q₁ ↠ K₁,   …,   Kₙ ↪ Qₙ₋₁ ↠ Kₙ₋₁
 ```
 
-ending at a syzygy `Kₙ` satisfying `P`. Splicing the conflations together gives the bounded
+ending at a syzygy $`K_n` satisfying $`P`. Splicing the conflations together gives the bounded
 chain complex
 
-```text
+```
 0 ⟶ Kₙ ⟶ Qₙ₋₁ ⟶ ⋯ ⟶ Q₁ ⟶ Q₀
 ```
 
-augmented by the deflation `Q₀ ↠ X`: the differential `Qₖ₊₁ ⟶ Qₖ` is the composite
-`Qₖ₊₁ ↠ Kₖ₊₁ ↪ Qₖ`, and the terms beyond `Kₙ` are zero. This file constructs that complex from the
-recursive data, so that the comparison theory of resolutions can be phrased with Mathlib's chain
-maps and chain homotopies.
+augmented by the deflation $`Q_0 \twoheadrightarrow X`: the differential
+$`Q_{k+1} \longrightarrow Q_k` is the composite
+$`Q_{k+1} \twoheadrightarrow K_{k+1} \hookrightarrow Q_k`, and the terms beyond $`K_n` are zero.
+This file constructs that complex from the recursive data, so that the comparison theory of
+resolutions can be phrased with Mathlib's chain maps and chain homotopies.
 
 The construction commutes with conflation-exact functors: the complex of the image of a
-resolution under such a functor `F` is the image under `F` of its complex. This is what makes the
+resolution under such a functor $`F` is the image under $`F` of its complex. This is what makes the
 comparison theory functorial, and in particular compatible with the grading shift of a graded
 exact category.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.FiniteResolution.term`: the `n`-th term `Qₙ` of the complex, with
-  `Kₙ` in degree `n` and zero beyond.
-* `TauCeti.ExactStructure.FiniteResolution.aug`: the augmentation `Q₀ ⟶ X`.
-* `TauCeti.ExactStructure.FiniteResolution.d`: the differential `Qₙ₊₁ ⟶ Qₙ`.
-* `TauCeti.ExactStructure.FiniteResolution.toChainComplex`: the `ℕ`-indexed chain complex of the
-  terms and differentials.
-* `TauCeti.ExactStructure.FiniteResolution.termMapIso` and
-  `TauCeti.ExactStructure.FiniteResolution.toChainComplexMapIso`: the terms and the complex of
-  the image of a resolution under a conflation-exact functor are the images of the terms and of
+* {forward}`TauCeti.ExactStructure.FiniteResolution.term`: the $`n`-th term $`Q_n` of the complex,
+  with $`K_n` in degree $`n` and zero beyond.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.aug`: the augmentation $`Q_0 \longrightarrow X`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.d`: the differential
+  $`Q_{n+1} \longrightarrow Q_n`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.toChainComplex`: the $`\mathbb{N}`-indexed chain
+  complex of the terms and differentials.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.termMapIso` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.toChainComplexMapIso`: the terms and the complex
+  of the image of a resolution under a conflation-exact functor are the images of the terms and of
   the complex.
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.d_comp_d` and
-  `TauCeti.ExactStructure.FiniteResolution.d_comp_aug`: the differentials square to zero and
-  the augmentation kills the first differential.
-* `TauCeti.ExactStructure.FiniteResolution.isDeflation_aug`: the augmentation is a deflation.
-* `TauCeti.ExactStructure.FiniteResolution.prop_term_of_le_length` and
-  `TauCeti.ExactStructure.FiniteResolution.isZero_term_of_length_lt`: the terms up to the length
-  satisfy `P`, and the terms beyond it are zero.
-* `TauCeti.ExactStructure.FiniteResolution.aug_map` and
-  `TauCeti.ExactStructure.FiniteResolution.d_map`: the augmentation and the differentials of an
-  image resolution are the images of the augmentation and the differentials.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.d_comp_d` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.d_comp_aug`: the differentials square to zero
+  and the augmentation kills the first differential.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isDeflation_aug`: the augmentation is a
+  deflation.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.prop_term_of_le_length` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.isZero_term_of_length_lt`: the terms up to the
+  length satisfy $`P`, and the terms beyond it are zero.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.aug_map` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.d_map`: the augmentation and the differentials
+  of an image resolution are the images of the augmentation and the differentials.
 
 ## Implementation notes
 
-`TauCeti.ExactStructure.FiniteResolution.term` is exposed, for the same reason as
-`TauCeti.ExactStructure.FiniteResolution.syzygy`: it is the type index of the augmentation, of the
-differential, and of every family of morphisms between the complexes of two resolutions, and the
-recursive constructions of those families only typecheck when `(step … r).term (n + 1)` reduces to
-`r.term n`. It is moreover reducible, so that `simp` and `rw` unify a morphism typed with
-`(step … r).term (n + 1)` against one typed with `r.term n`; without this every lemma mixing the
-two would need an explicit `rfl` step. The price is that the equation lemmas of `term` are not simp
-lemmas: `simp` indexes left-hand sides at reducible transparency, so `(base hX).term 0` is unfolded
-before it could be matched and the lemmas would never fire. They are stated for `rw` and term-mode
-use. The augmentation and the differential are sealed behind their equations. `toChainComplex` is
-an abbreviation, exactly as Mathlib's `ChainComplex.of` is, so that its terms are the terms of the
-resolution definitionally; `simp` therefore computes its differentials through
-`ChainComplex.of_d`, and `toChainComplex_d` is the `rw` form of that lemma.
+{forward}`TauCeti.ExactStructure.FiniteResolution.term` is exposed, for the same reason as
+{name}`TauCeti.ExactStructure.FiniteResolution.syzygy`: it is the type index of the augmentation, of
+the differential, and of every family of morphisms between the complexes of two resolutions, and the
+recursive constructions of those families only typecheck when
+{forward}`TauCeti.ExactStructure.FiniteResolution.term` at index $`n + 1` of the resolution
+{forward}`TauCeti.ExactStructure.FiniteResolution.step` … $`r` reduces to
+{forward}`TauCeti.ExactStructure.FiniteResolution.term` of $`r` at index $`n`. It is moreover
+reducible, so that {tactic}`simp` and {tactic}`rw` unify a morphism typed with
+{forward}`TauCeti.ExactStructure.FiniteResolution.term` at index $`n + 1` of the resolution
+{forward}`TauCeti.ExactStructure.FiniteResolution.step` … $`r` against one typed with
+{forward}`TauCeti.ExactStructure.FiniteResolution.term` of $`r` at index $`n`; without this every
+lemma mixing the two would need an explicit {name}`rfl` step. The price is that the equation lemmas
+of {forward (full := TauCeti.ExactStructure.FiniteResolution.term)}`term` are not simp lemmas:
+{tactic}`simp` indexes left-hand sides at reducible transparency, so
+{forward}`TauCeti.ExactStructure.FiniteResolution.term` at index $`0` of
+{forward}`TauCeti.ExactStructure.FiniteResolution.base` applied to hX is unfolded before it could be
+matched and the lemmas would never fire. They are stated for {tactic}`rw` and term-mode use. The
+augmentation and the differential are sealed behind their equations.
+{forward (full := TauCeti.ExactStructure.FiniteResolution.toChainComplex)}`toChainComplex` is an
+abbreviation, exactly as Mathlib's {name}`ChainComplex.of` is, so that its terms are the terms of
+the resolution definitionally; {tactic}`simp` therefore computes its differentials through
+{name}`ChainComplex.of_d`, and
+{forward (full := TauCeti.ExactStructure.FiniteResolution.toChainComplex_d)}`toChainComplex_d` is
+the {tactic}`rw` form of that lemma.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Section 12,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Section 12,
   for resolutions in a Quillen exact category as acyclic complexes.
 -/
 
@@ -98,8 +115,8 @@ variable {E : ExactStructure C} {P : ObjectProperty C}
 
 namespace FiniteResolution
 
-/-- The `n`-th term of the chain complex of a finite resolution: the resolving term `Qₙ` for
-`n` below the length, the last syzygy `Kₙ` in degree `n` equal to the length, and a zero object
+/-- The $`n`-th term of the chain complex of a finite resolution: the resolving term $`Q_n` for
+$`n` below the length, the last syzygy $`K_n` in degree $`n` equal to the length, and a zero object
 beyond. -/
 @[expose, reducible] noncomputable def term : ∀ {X : C}, FiniteResolution E P X → ℕ → C
   | X, .base _, 0 => X
@@ -121,7 +138,7 @@ theorem term_step_succ {K Q X : C} (hQ : P Q) (i : K ⟶ Q) (p : Q ⟶ X)
     (r : FiniteResolution E P K) (n : ℕ) :
     (step hQ i p zero hp r).term (n + 1) = r.term n := rfl
 
-/-- Every term of index at most the length satisfies `P`. -/
+/-- Every term of index at most the length satisfies {lean}`P`. -/
 theorem prop_term_of_le_length {X : C} (r : FiniteResolution E P X) {n : ℕ}
     (hn : n ≤ r.length) : P (r.term n) := by
   induction r generalizing n with
@@ -146,8 +163,8 @@ theorem isZero_term_of_length_lt {X : C} (r : FiniteResolution E P X) {n : ℕ}
       | zero => simp at hn
       | succ n => exact ih (by simpa using hn)
 
-/-- The augmentation of the complex of a resolution: the deflation `Q₀ ↠ X` of its first
-conflation, or the identity of `X` for the empty chain. -/
+/-- The augmentation of the complex of a resolution: the deflation $`Q_0 \twoheadrightarrow X` of
+its first conflation, or the identity of {lean}`X` for the empty chain. -/
 noncomputable def aug : ∀ {X : C} (r : FiniteResolution E P X), r.term 0 ⟶ X
   | _, .base _ => 𝟙 _
   | _, .step _ _ p _ _ _ => p
@@ -164,8 +181,9 @@ theorem isDeflation_aug {X : C} (r : FiniteResolution E P X) : E.IsDeflation r.a
   | base hX => exact E.isDeflation_id _
   | step hQ i p zero hp r => exact E.isDeflation_g hp
 
-/-- The differential `Qₙ₊₁ ⟶ Qₙ` of the complex of a resolution: the composite of the
-deflation `Qₙ₊₁ ↠ Kₙ₊₁` with the inflation `Kₙ₊₁ ↪ Qₙ`. -/
+/-- The differential $`Q_{n+1} \longrightarrow Q_n` of the complex of a resolution: the composite of
+the deflation $`Q_{n+1} \twoheadrightarrow K_{n+1}` with the inflation
+$`K_{n+1} \hookrightarrow Q_n`. -/
 noncomputable def d : ∀ {X : C} (r : FiniteResolution E P X) (n : ℕ), r.term (n + 1) ⟶ r.term n
   | _, .base _, _ => 0
   | _, .step _ i _ _ _ r, 0 => r.aug ≫ i
@@ -199,14 +217,14 @@ theorem d_comp_d {X : C} (r : FiniteResolution E P X) (n : ℕ) : r.d (n + 1) �
       | succ n => simpa using ih n
 
 /-- The chain complex of a finite resolution: the resolving terms with the spliced
-differentials, `Kₙ` in degree `n` equal to the length, and zero beyond. -/
+differentials, $`K_n` in degree $`n` equal to the length, and zero beyond. -/
 noncomputable abbrev toChainComplex {X : C} (r : FiniteResolution E P X) : ChainComplex C ℕ :=
   ChainComplex.of r.term r.d r.d_comp_d
 
-/-- The differential of the complex in consecutive degrees. Not a simp lemma, since `simp` proves
-it from `ChainComplex.of_d` through the abbreviation; it is the form `rw` can use, which does not
-see `ChainComplex.of.d` through the abbreviation, and unifies with offset degrees such as
-`r.toChainComplex.d (n + 2) (n + 1)`. -/
+/-- The differential of the complex in consecutive degrees. Not a simp lemma, since {tactic}`simp`
+proves it from {name}`ChainComplex.of_d` through the abbreviation; it is the form {tactic}`rw` can
+use, which does not see {name}`ChainComplex.of.d` through the abbreviation, and unifies with offset
+degrees such as {lean}`r.toChainComplex.d (n + 2) (n + 1)`. -/
 theorem toChainComplex_d {X : C} (r : FiniteResolution E P X) (n : ℕ) :
     r.toChainComplex.d (n + 1) n = r.d n :=
   ChainComplex.of_d _ _ n
@@ -217,8 +235,9 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasB
   {E' : ExactStructure D} {P' : ObjectProperty D} {F : C ⥤ D} [F.Additive]
   (hF : E.IsConflationExact E' F) (hPP' : P ≤ P'.inverseImage F)
 
-/-- The terms of the image of a resolution under a conflation-exact functor `F` are the images of
-its terms: the identity in degrees up to the length, and the isomorphism `0 ≅ F 0` beyond it. -/
+/-- The terms of the image of a resolution under a conflation-exact functor {lean}`F` are the images
+of its terms: the identity in degrees up to the length, and the isomorphism $`0 \cong F 0` beyond
+it. -/
 noncomputable def termMapIso : ∀ {X : C} (r : FiniteResolution E P X) (n : ℕ),
     (r.map hF hPP').term n ≅ F.obj (r.term n)
   | X, .base _, 0 => Iso.refl (F.obj X)
@@ -263,8 +282,8 @@ theorem d_map {X : C} (r : FiniteResolution E P X) (n : ℕ) :
       | zero => simp [termMapIso, aug_map]
       | succ n => simpa [termMapIso] using ih n
 
-/-- The complex of the image of a resolution under a conflation-exact functor `F` is the image
-of its complex under `F`. -/
+/-- The complex of the image of a resolution under a conflation-exact functor {lean}`F` is the image
+of its complex under {lean}`F`. -/
 noncomputable def toChainComplexMapIso {X : C} (r : FiniteResolution E P X) :
     (r.map hF hPP').toChainComplex ≅ (F.mapHomologicalComplex _).obj r.toChainComplex :=
   HomologicalComplex.Hom.isoOfComponents (termMapIso hF hPP' r) (by

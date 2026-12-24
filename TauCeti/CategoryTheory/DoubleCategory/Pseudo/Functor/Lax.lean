@@ -7,39 +7,51 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Prelax
 public import TauCeti.CategoryTheory.Bicategory.Functor.Lax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lax double functors
 
-A lax double functor `F : LaxDoubleFunctor D E` between pseudo double categories is a prelax
-double functor equipped with natural globular comparison cells
+A lax double functor $`F` of type {forward_lean (ns := TauCeti)}`LaxDoubleFunctor D E` between
+pseudo double categories is a prelax double functor equipped with natural globular comparison cells
 
-```text
+```
 mapUnit a : looseId (F.obj a) ⟶ F.mapLoose (looseId a)
 mapComp m n : F.mapLoose m ⊙ F.mapLoose n ⟶ F.mapLoose (m ⊙ n)
 ```
 
-satisfying the associativity and left/right unit coherence laws. A lax double functor is *normal*
-(`LaxDoubleFunctor.IsNormal`) when every `mapUnit a` is an invertible cell.
+satisfying the associativity and left/right unit coherence laws. A lax double functor is _normal_
+({forward (full := TauCeti.LaxDoubleFunctor.IsNormal)}`LaxDoubleFunctor.IsNormal`) when every
+$`\operatorname{mapUnit}(a)` is an invertible cell.
 
 ## Main declarations
 
-* `TauCeti.LaxDoubleFunctor`: lax double functors between pseudo double categories, their identity
-  and composition, normality (`LaxDoubleFunctor.IsNormal`), and the induced lax functor
-  `toLaxFunctor : LooseBicat D ⥤ᴸ LooseBicat E`.
-* `TauCeti.LaxDoubleFunctor.mapUnitNatTrans` and `TauCeti.LaxDoubleFunctor.mapCompNatTrans`:
-  comparison cells packaged as natural transformations indexed by the tight category `D` and by
-  `ComposablePair D` respectively (both valued in `LooseArrow E`), with invertibility
-  characterizations (`isIso_mapUnitNatTrans_iff`, `isIso_mapCompNatTrans_iff`) and `LooseArrow`
-  coherence equations (`mapUnit_left_hom`, `mapUnit_right_hom`, `mapComp_assoc_hom`).
+* {forward}`TauCeti.LaxDoubleFunctor`: lax double functors between pseudo double categories, their
+  identity and composition, normality
+  ({forward (full := TauCeti.LaxDoubleFunctor.IsNormal)}`LaxDoubleFunctor.IsNormal`), and the
+  induced lax functor {forward}`TauCeti.LaxDoubleFunctor.toLaxFunctor` of type
+  {forward_lean (ns := TauCeti)}`LooseBicat D ⥤ᴸ LooseBicat E`.
+* {forward}`TauCeti.LaxDoubleFunctor.mapUnitNatTrans` and
+  {forward}`TauCeti.LaxDoubleFunctor.mapCompNatTrans`: comparison cells packaged as natural
+  transformations indexed by the tight category $`D` and by
+  {name (full := TauCeti.LooseArrow.ComposablePair)}`ComposablePair` of $`D` respectively (both
+  valued in {name}`TauCeti.LooseArrow` of $`E`), with invertibility characterizations
+  ({forward (full := TauCeti.LaxDoubleFunctor.isIso_mapUnitNatTrans_iff)}`isIso_mapUnitNatTrans_iff`,
+  {forward (full := TauCeti.LaxDoubleFunctor.isIso_mapCompNatTrans_iff)}`isIso_mapCompNatTrans_iff`)
+  and {forward_lean (ns := TauCeti.LaxDoubleFunctor.IsNormal)}`LooseArrow` coherence equations
+  ({forward (full := TauCeti.LaxDoubleFunctor.mapUnit_left_hom)}`mapUnit_left_hom`,
+  {forward (full := TauCeti.LaxDoubleFunctor.mapUnit_right_hom)}`mapUnit_right_hom`,
+  {forward (full := TauCeti.LaxDoubleFunctor.mapComp_assoc_hom)}`mapComp_assoc_hom`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 6.1 and Remark 6.21.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §§1, 7.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §§1, 7.
 -/
 
 public section
@@ -54,9 +66,11 @@ open scoped PseudoDoubleCategoryStruct Bicategory
 /-! ### Lax double functors -/
 
 /-- A lax double functor between pseudo double categories: a prelax double functor equipped with
-natural globular comparison cells `mapUnit : looseId (obj a) ⟶ mapLoose (looseId a)` and
-`mapComp : mapLoose m ⊙ mapLoose n ⟶ mapLoose (m ⊙ n)` satisfying the associativity and unit
-coherence laws. -/
+natural globular comparison cells {forward}`TauCeti.LaxDoubleFunctor.mapUnit`
+$`: \operatorname{looseId}(\operatorname{obj}(a)) \longrightarrow \operatorname{mapLoose}(\operatorname{looseId}(a))`
+and {forward}`TauCeti.LaxDoubleFunctor.mapComp`
+$`: \operatorname{mapLoose}(m) \odot \operatorname{mapLoose}(n) \longrightarrow \operatorname{mapLoose}(m \odot n)`
+satisfying the associativity and unit coherence laws. -/
 structure LaxDoubleFunctor
     (D : Type u₁) [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, w₁, x₁} D]
     (E : Type u₂) [Category.{v₂} E] [PseudoDoubleCategory.{u₂, v₂, w₂, x₂} E]
@@ -66,29 +80,33 @@ structure LaxDoubleFunctor
   /-- Comparison cell for loose composition. -/
   mapComp : ∀ {a b c : D} (m : Loose a b) (n : Loose b c),
     Globular (mapLoose m ⊙ mapLoose n) (mapLoose (m ⊙ n))
-  /-- Naturality of `mapUnit` against unit cells of tight arrows. -/
+  /-- Naturality of {name (full := TauCeti.LaxDoubleFunctor.mapUnit)}`mapUnit` against unit cells of
+  tight arrows. -/
   mapUnit_naturality : ∀ {a c : D} (f : a ⟶ c),
     vcomp (unitCell (map f)) (mapUnit c) (Category.comp_id _) (Category.comp_id _) =
       vcomp (mapUnit a) (mapCell (unitCell f)) (Category.id_comp _) (Category.id_comp _)
-  /-- Naturality of `mapComp` against arbitrary cells. -/
+  /-- Naturality of {name (full := TauCeti.LaxDoubleFunctor.mapComp)}`mapComp` against arbitrary
+  cells. -/
   mapComp_naturality : ∀ {a b c a' b' c' : D} {m : Loose a b} {m' : Loose b c}
     {n : Loose a' b'} {n' : Loose b' c'} {f : a ⟶ a'} {g : b ⟶ b'} {h : c ⟶ c'}
     (α : Cell m n f g) (β : Cell m' n' g h),
     vcomp (hcomp (mapCell α) (mapCell β)) (mapComp n n')
         (Category.comp_id _) (Category.comp_id _) =
       vcomp (mapComp m m') (mapCell (hcomp α β)) (Category.id_comp _) (Category.id_comp _)
-  /-- Associativity coherence for `mapComp`. -/
+  /-- Associativity coherence for {name (full := TauCeti.LaxDoubleFunctor.mapComp)}`mapComp`. -/
   mapComp_assoc : ∀ {a b c d : D} (m : Loose a b) (n : Loose b c) (p : Loose c d),
     Globular.comp (Globular.whiskerRight (mapComp m n) (mapLoose p))
         (Globular.comp (mapComp (m ⊙ n) p) (toPrelaxDoubleFunctor.mapGlobular (associator m n p))) =
       Globular.comp (associator (mapLoose m) (mapLoose n) (mapLoose p))
         (Globular.comp (Globular.whiskerLeft (mapLoose m) (mapComp n p)) (mapComp m (n ⊙ p)))
-  /-- Left unit coherence for `mapUnit` and `mapComp`. -/
+  /-- Left unit coherence for {name (full := TauCeti.LaxDoubleFunctor.mapUnit)}`mapUnit` and
+  {name (full := TauCeti.LaxDoubleFunctor.mapComp)}`mapComp`. -/
   mapUnit_left : ∀ {a b : D} (m : Loose a b),
     Globular.comp (Globular.whiskerRight (mapUnit a) (mapLoose m))
         (Globular.comp (mapComp (looseId a) m) (toPrelaxDoubleFunctor.mapGlobular (leftUnitor m))) =
       leftUnitor (mapLoose m)
-  /-- Right unit coherence for `mapUnit` and `mapComp`. -/
+  /-- Right unit coherence for {name (full := TauCeti.LaxDoubleFunctor.mapUnit)}`mapUnit` and
+  {name (full := TauCeti.LaxDoubleFunctor.mapComp)}`mapComp`. -/
   mapUnit_right : ∀ {a b : D} (m : Loose a b),
     Globular.comp (Globular.whiskerLeft (mapLoose m) (mapUnit b))
         (Globular.comp (mapComp m (looseId b))
@@ -134,7 +152,8 @@ theorem mapComp_naturality_globular (F : LaxDoubleFunctor D E) {a b c : D}
     PseudoDoubleCategory.vcomp_cast_left, F.mapCell_globular (hcomp α β),
     PseudoDoubleCategory.vcomp_cast_right, ← Globular.comp_def] using h
 
-/-- Naturality of `mapComp` in its left argument, against right whiskering of globular cells. -/
+/-- Naturality of {name}`mapComp` in its left argument, against right whiskering of globular cells.
+-/
 theorem mapComp_naturality_globular_left (F : LaxDoubleFunctor D E) {a b c : D}
     {m m' : Loose a b} (α : Globular m m') (n : Loose b c) :
     Globular.comp (Globular.whiskerRight (F.mapGlobular α) (F.mapLoose n)) (F.mapComp m' n) =
@@ -142,7 +161,8 @@ theorem mapComp_naturality_globular_left (F : LaxDoubleFunctor D E) {a b c : D}
   simpa only [Globular.whiskerRight_def, PrelaxDoubleFunctor.mapGlobular_cellId] using
     F.mapComp_naturality_globular α (cellId n)
 
-/-- Naturality of `mapComp` in its right argument, against left whiskering of globular cells. -/
+/-- Naturality of {name}`mapComp` in its right argument, against left whiskering of globular cells.
+-/
 theorem mapComp_naturality_globular_right (F : LaxDoubleFunctor D E) {a b c : D}
     (m : Loose a b) {n n' : Loose b c} (β : Globular n n') :
     Globular.comp (Globular.whiskerLeft (F.mapLoose m) (F.mapGlobular β)) (F.mapComp m n') =
@@ -179,8 +199,8 @@ theorem mapUnit_right_inv (F : LaxDoubleFunctor D E) {a b : D}
     ← Globular.comp_def, Globular.comp_assoc] using F.mapUnit_right m
 
 /-- Left unitor coherence: composing the lax unit and composition comparisons with the mapped
-left unitor gives `leftUnitor (F.mapLoose n)`, cast to the frames
-`F.map (𝟙 c)` and `F.map (𝟙 d)`. -/
+left unitor gives {lean}`leftUnitor (F.mapLoose n)`, cast to the frames
+{lean}`F.map (𝟙 c)` and {lean}`F.map (𝟙 d)`. -/
 theorem mapUnit_left_cell (F : LaxDoubleFunctor D E) {c d : D} (n : Loose c d) :
     vcomp (Globular.whiskerRight (F.mapUnit c) (F.mapLoose n))
       (vcomp (F.mapComp (looseId c) n) (F.mapCell (leftUnitor n))
@@ -190,8 +210,8 @@ theorem mapUnit_left_cell (F : LaxDoubleFunctor D E) {c d : D} (n : Loose c d) :
   rw [F.mapCell_globular, Globular.vcomp_cast_right, Globular.vcomp_cast_right, F.mapUnit_left]
 
 /-- Right unitor coherence: composing the lax unit and composition comparisons with the mapped
-right unitor gives `rightUnitor (F.mapLoose m)`, cast to the frames
-`F.map (𝟙 a)` and `F.map (𝟙 d)`. -/
+right unitor gives {lean}`rightUnitor (F.mapLoose m)`, cast to the frames
+{lean}`F.map (𝟙 a)` and {lean}`F.map (𝟙 d)`. -/
 theorem mapUnit_right_cell (F : LaxDoubleFunctor D E) {a d : D} (m : Loose a d) :
     vcomp (Globular.whiskerLeft (F.mapLoose m) (F.mapUnit d))
       (vcomp (F.mapComp m (looseId d)) (F.mapCell (rightUnitor m))
@@ -455,7 +475,8 @@ theorem comp_assoc (F : LaxDoubleFunctor D E) (G : LaxDoubleFunctor E K)
     dsimp only [comp]
     exact (congrArg _ h1).trans (h3.symm.trans (congrArg _ h2))
 
-/-- A lax double functor is normal when its unit comparison cells `mapUnit a` are invertible. -/
+/-- A lax double functor is normal when its unit comparison cells $`\operatorname{mapUnit}(a)` are
+invertible. -/
 class IsNormal (F : LaxDoubleFunctor D E) : Prop where
   /-- Every unit comparison cell is invertible. -/
   isIsoCell_mapUnit : ∀ a : D, IsIsoCell (F.mapUnit a)
@@ -497,8 +518,8 @@ theorem mapUnitIso_inv_naturality (F : LaxDoubleFunctor D E) [F.IsNormal] {a c :
         (Category.id_comp _) (Category.id_comp _) :=
   GlobularIso.inv_naturality (F.mapUnitIso a) (F.mapUnitIso c) _ _ (by simp)
 
-/-- Pasting `F.mapCell (unitCell f)` between `F.mapUnit a` and `(F.mapUnitIso b).inv` recovers
-`unitCell (F.map f)`. -/
+/-- Pasting {lean}`F.mapCell (unitCell f)` between {lean}`F.mapUnit a` and
+{lean}`(F.mapUnitIso b).inv` recovers {lean}`unitCell (F.map f)`. -/
 theorem mapUnit_vcomp_mapCell_unitCell_vcomp_mapUnitIso_inv
     (F : LaxDoubleFunctor D E) [F.IsNormal] {a b : D} (f : a ⟶ b)
     {f₁₂ g₁₂ : F.obj a ⟶ F.obj b}
@@ -515,7 +536,7 @@ theorem mapUnit_vcomp_mapCell_unitCell_vcomp_mapUnitIso_inv
     ← F.mapUnitIso_hom b, (F.mapUnitIso b).hom_inv_id, vcomp_id]
 
 /-- Right-unit coherence for a normal lax double functor, canceling the unit comparison on the
-right via `(F.mapUnitIso b).inv`. -/
+right via {lean}`(F.mapUnitIso b).inv`. -/
 theorem whiskerLeft_mapUnitIso_inv_comp_rightUnitor
     (F : LaxDoubleFunctor D E) [F.IsNormal] {a b : D} (m : Loose a b) :
     Globular.comp (Globular.whiskerLeft (F.mapLoose m) (F.mapUnitIso b).inv)
@@ -527,7 +548,7 @@ theorem whiskerLeft_mapUnitIso_inv_comp_rightUnitor
     ← Globular.comp_def] using (F.mapUnit_right m).symm
 
 /-- Left-unit coherence for a normal lax double functor, canceling the unit comparison on the
-left via `(F.mapUnitIso a).inv`. -/
+left via {lean}`(F.mapUnitIso a).inv`. -/
 theorem whiskerRight_mapUnitIso_inv_comp_leftUnitor
     (F : LaxDoubleFunctor D E) [F.IsNormal] {a b : D} (m : Loose a b) :
     Globular.comp (Globular.whiskerRight (F.mapUnitIso a).inv (F.mapLoose m))
@@ -538,8 +559,8 @@ theorem whiskerRight_mapUnitIso_inv_comp_leftUnitor
   simpa only [CellIso.hcomp_hom, mapUnitIso_hom, CellIso.refl_hom, ← Globular.whiskerRight_def,
     ← Globular.comp_def] using (F.mapUnit_left m).symm
 
-/-- Pull `F.mapComp m n` past `hcomp α (cellId n)` and `leftUnitor n`, absorbing
-`(F.mapUnitIso b).inv` into `F.mapCell α`. -/
+/-- Pull {lean}`F.mapComp m n` past {lean}`hcomp α (cellId n)` and {lean}`leftUnitor n`, absorbing
+{lean}`(F.mapUnitIso b).inv` into {lean}`F.mapCell α`. -/
 theorem mapComp_vcomp_mapCell_hcomp_cellId_vcomp_leftUnitor
     (F : LaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {m : Loose a b} {n : Loose b c} {f : a ⟶ b}
@@ -568,8 +589,8 @@ theorem mapComp_vcomp_mapCell_hcomp_cellId_vcomp_leftUnitor
   rw [hi, PseudoDoubleCategory.vcomp_cast_left, Cell.eq_cast_iff_heq]
   exact PseudoDoubleCategory.vcomp_heq_vcomp _ _ _ _ _ _
 
-/-- Pull `F.mapComp n m` past `hcomp (cellId n) α` and `rightUnitor n`, absorbing
-`(F.mapUnitIso b).inv` into `F.mapCell α`. -/
+/-- Pull {lean}`F.mapComp n m` past {lean}`hcomp (cellId n) α` and {lean}`rightUnitor n`, absorbing
+{lean}`(F.mapUnitIso b).inv` into {lean}`F.mapCell α`. -/
 theorem mapComp_vcomp_mapCell_hcomp_cellId_vcomp_rightUnitor
     (F : LaxDoubleFunctor D E) [F.IsNormal]
     {a b c : D} {n : Loose c b} {m : Loose b a} {f : a ⟶ b}
@@ -604,8 +625,8 @@ need dsimp only to put dependent endpoint types into a common form before identi
 can fire. For example, ((hcompFunctor K).obj ((F.comp G).mapComposablePair.obj X)).src reduces
 to (F.comp G).obj X.left; simplifying only the displayed morphisms does not align these types. -/
 
-/-- The unit comparison `F.mapUnit` packaged as a natural transformation
-`F.toFunctor ⋙ unit E ⟶ unit D ⋙ F.mapLooseArrow`. -/
+/-- The unit comparison {lean}`F.mapUnit` packaged as a natural transformation
+{lean}`F.toFunctor ⋙ unit E ⟶ unit D ⋙ F.mapLooseArrow`. -/
 def mapUnitNatTrans (F : LaxDoubleFunctor D E) :
     F.toFunctor ⋙ PseudoDoubleCategory.unit E ⟶
       PseudoDoubleCategory.unit D ⋙ F.mapLooseArrow where
@@ -655,8 +676,8 @@ theorem comp_mapUnitNatTrans (F : LaxDoubleFunctor D E) (G : LaxDoubleFunctor E 
       exact (heq_of_eq (G.toPrelaxDoubleFunctor.mapCell_globular _)).trans (Cell.cast_heq _ _ _))
     (Category.id_comp _) (Category.id_comp _)).symm
 
-/-- The composition comparison `F.mapComp` packaged as a natural transformation
-`F.mapComposablePair ⋙ hcompFunctor E ⟶ hcompFunctor D ⋙ F.mapLooseArrow`. -/
+/-- The composition comparison {lean}`F.mapComp` packaged as a natural transformation
+{lean}`F.mapComposablePair ⋙ hcompFunctor E ⟶ hcompFunctor D ⋙ F.mapLooseArrow`. -/
 def mapCompNatTrans (F : LaxDoubleFunctor D E) :
     F.mapComposablePair ⋙ PseudoDoubleCategory.hcompFunctor E ⟶
       PseudoDoubleCategory.hcompFunctor D ⋙ F.mapLooseArrow where
@@ -722,16 +743,16 @@ theorem isIso_mapCompNatTrans_app_iff (F : LaxDoubleFunctor D E)
   rw [mapCompNatTrans_app]
   exact LooseArrow.isIso_mk_id_id_iff _
 
-/-- The unit comparison natural transformation `F.mapUnitNatTrans` is an isomorphism iff `F` is
-normal (`F.IsNormal`). -/
+/-- The unit comparison natural transformation {lean}`F.mapUnitNatTrans` is an isomorphism iff
+{lean}`F` is normal ({lean}`F.IsNormal`). -/
 theorem isIso_mapUnitNatTrans_iff (F : LaxDoubleFunctor D E) :
     IsIso F.mapUnitNatTrans ↔ F.IsNormal := by
   rw [NatTrans.isIso_iff_isIso_app]
   simp only [isIso_mapUnitNatTrans_app_iff]
   exact ⟨fun h => ⟨h⟩, fun h => h.isIsoCell_mapUnit⟩
 
-/-- The composition comparison natural transformation `F.mapCompNatTrans` is an isomorphism iff
-every composition comparison cell `F.mapComp m n` is invertible. -/
+/-- The composition comparison natural transformation {lean}`F.mapCompNatTrans` is an isomorphism
+iff every composition comparison cell {lean}`F.mapComp` applied to $`m` and $`n` is invertible. -/
 theorem isIso_mapCompNatTrans_iff (F : LaxDoubleFunctor D E) :
     IsIso F.mapCompNatTrans ↔
       ∀ {a b c : D} (m : Loose a b) (n : Loose b c), IsIsoCell (F.mapComp m n) := by
@@ -739,8 +760,8 @@ theorem isIso_mapCompNatTrans_iff (F : LaxDoubleFunctor D E) :
   simp only [isIso_mapCompNatTrans_app_iff]
   exact ⟨fun h {a b c} m n => h ⟨a, b, c, m, n⟩, fun h X => h X.fstLoose X.sndLoose⟩
 
-/-- The left unit coherence law of a lax double functor `F` expressed in `LooseArrow E` via
-`F.mapCompNatTrans` and `F.mapUnit`. -/
+/-- The left unit coherence law of a lax double functor {lean}`F` expressed in {lean}`LooseArrow E`
+via {lean}`F.mapCompNatTrans` and {lean}`F.mapUnit`. -/
 theorem mapUnit_left_hom (F : LaxDoubleFunctor D E) (X : LooseArrow.{u₁, v₁, w₁, x₁} D) :
     (hcompFunctor E).map (⟨𝟙 _, 𝟙 _, 𝟙 _, F.mapUnit X.src, cellId (F.mapLoose X.loose)⟩ :
         (leftUnitorPair E).obj (F.mapLooseArrow.obj X) ⟶
@@ -772,8 +793,8 @@ theorem mapUnit_left_hom (F : LaxDoubleFunctor D E) (X : LooseArrow.{u₁, v₁,
   rw [leftUnitorNatIso_hom_app]
   rfl
 
-/-- The right unit coherence law of a lax double functor `F` expressed in `LooseArrow E` via
-`F.mapCompNatTrans` and `F.mapUnit`. -/
+/-- The right unit coherence law of a lax double functor {lean}`F` expressed in {lean}`LooseArrow E`
+via {lean}`F.mapCompNatTrans` and {lean}`F.mapUnit`. -/
 theorem mapUnit_right_hom (F : LaxDoubleFunctor D E) (X : LooseArrow.{u₁, v₁, w₁, x₁} D) :
     (hcompFunctor E).map (⟨𝟙 _, 𝟙 _, 𝟙 _, cellId (F.mapLoose X.loose), F.mapUnit X.tgt⟩ :
         (rightUnitorPair E).obj (F.mapLooseArrow.obj X) ⟶
@@ -845,8 +866,8 @@ private theorem mapComp_assoc_hom_right (F : LaxDoubleFunctor D E)
     (by rw [PrelaxDoubleFunctor.mapLooseArrow_map, associatorNatIso_hom_app]; exact F.map_id T.obj₀)
     (by rw [PrelaxDoubleFunctor.mapLooseArrow_map, associatorNatIso_hom_app]; exact F.map_id T.obj₃)
 
-/-- The associativity coherence law of a lax double functor `F` expressed in `LooseArrow E` via
-`F.mapCompNatTrans`. -/
+/-- The associativity coherence law of a lax double functor {lean}`F` expressed in
+{lean}`LooseArrow E` via {lean}`F.mapCompNatTrans`. -/
 theorem mapComp_assoc_hom (F : LaxDoubleFunctor D E)
     (T : LooseArrow.ComposableTriple.{u₁, v₁, w₁, x₁} D) :
     (associatorNatIso E).hom.app (F.mapComposableTriple.obj T) ≫

@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Functor.Currying
 public import TauCeti.CategoryTheory.DoubleCategory.Bicategory
 public import TauCeti.CategoryTheory.PathCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # The globular double category of a strict bicategory
 
@@ -23,8 +25,8 @@ require a chosen vertical identity generator.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 -/
 
 public section
@@ -39,7 +41,7 @@ open scoped Bicategory
 namespace GlobularDouble
 
 /-- Mathlib's empty quiver, explicitly supplied on the original objects. The type annotation
-keeps the two edge structures separate without unfolding the `Quiver.Empty` object synonym. -/
+keeps the two edge structures separate without unfolding the {name}`Quiver.Empty` object synonym. -/
 abbrev emptyQuiver (B : Type u) : Quiver.{u} B := Quiver.emptyQuiver B
 
 variable (B : Type u) [Bicategory.{w, v} B]

@@ -7,34 +7,51 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import Mathlib.CategoryTheory.Bicategory.Functor.Prelax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prelax double functors
 
-A prelax double functor `F : PrelaxDoubleFunctor D E` between pseudo double categories consists
-of a functor on the underlying tight categories together with maps on loose arrows and cells
-preserving tight identities and tight composition of cells.
+A prelax double functor $`F` (a {forward}`TauCeti.PrelaxDoubleFunctor` from $`D` to $`E`) between
+pseudo double categories consists of a functor on the underlying tight categories together with maps
+on loose arrows and cells preserving tight identities and tight composition of cells.
 
 ## Main declarations
 
-* `TauCeti.PrelaxDoubleFunctor`: tight-functorial maps of pseudo double categories, with induced
-  functors on loose-arrow categories (`mapLooseArrow`), composable pairs (`mapComposablePair`),
-  composable triples (`mapComposableTriple`), and globular hom-categories (`mapHomFunctor`),
-  preservation of invertible cells (`mapCellIso`, `mapGlobularIso`, `isIsoCell_mapCell`), and the
-  induced prelax functor `toPrelaxFunctor : PrelaxFunctor (LooseBicat D) (LooseBicat E)`.
-* `TauCeti.PrelaxDoubleFunctor.ofLooseArrow`: reconstruction of a prelax double functor from a
-  tight functor and a loose-arrow functor commuting strictly with `src` and `tgt`, with
-  `ofLooseArrow_mapCell_heq`, `ofLooseArrow_mapLooseArrow`, and `ofLooseArrow_self`.
-* `TauCeti.PrelaxDoubleFunctor.id` and `TauCeti.PrelaxDoubleFunctor.comp`: identity and
-  composition of prelax double functors with associativity and unitality.
+* {forward}`TauCeti.PrelaxDoubleFunctor`: tight-functorial maps of pseudo double categories, with
+  induced functors on loose-arrow categories
+  ({forward (full := TauCeti.PrelaxDoubleFunctor.mapLooseArrow)}`mapLooseArrow`), composable pairs
+  ({forward (full := TauCeti.PrelaxDoubleFunctor.mapComposablePair)}`mapComposablePair`), composable
+  triples
+  ({forward (full := TauCeti.PrelaxDoubleFunctor.mapComposableTriple)}`mapComposableTriple`), and
+  globular hom-categories
+  ({forward (full := TauCeti.PrelaxDoubleFunctor.mapHomFunctor)}`mapHomFunctor`), preservation of
+  invertible cells ({forward (full := TauCeti.PrelaxDoubleFunctor.mapCellIso)}`mapCellIso`,
+  {forward (full := TauCeti.PrelaxDoubleFunctor.mapGlobularIso)}`mapGlobularIso`,
+  {forward (full := TauCeti.PrelaxDoubleFunctor.isIsoCell_mapCell)}`isIsoCell_mapCell`), and the
+  induced prelax functor
+  {forward (full := TauCeti.PrelaxDoubleFunctor.toPrelaxFunctor)}`toPrelaxFunctor`, a
+  {name}`CategoryTheory.PrelaxFunctor` from {name}`TauCeti.LooseBicat` of $`D` to
+  {name}`TauCeti.LooseBicat` of $`E`.
+* {forward}`TauCeti.PrelaxDoubleFunctor.ofLooseArrow`: reconstruction of a prelax double functor
+  from a tight functor and a loose-arrow functor commuting strictly with
+  {name (full := TauCeti.PseudoDoubleCategory.src)}`src` and
+  {name (full := TauCeti.PseudoDoubleCategory.tgt)}`tgt`, with
+  {forward (full := TauCeti.PrelaxDoubleFunctor.ofLooseArrow_mapCell_heq)}`ofLooseArrow_mapCell_heq`,
+  {forward (full := TauCeti.PrelaxDoubleFunctor.ofLooseArrow_mapLooseArrow)}`ofLooseArrow_mapLooseArrow`,
+  and {forward (full := TauCeti.PrelaxDoubleFunctor.ofLooseArrow_self)}`ofLooseArrow_self`.
+* {forward}`TauCeti.PrelaxDoubleFunctor.id` and {forward}`TauCeti.PrelaxDoubleFunctor.comp`:
+  identity and composition of prelax double functors with associativity and unitality.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 6.1.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §§1, 7.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §§1, 7.
 -/
 
 public section
@@ -116,7 +133,8 @@ theorem cast_mapCell_vcomp {a b c d e e' : D} {m : Loose a b} {n : Loose c d} {p
         (by rw [← F.map_comp, hf, hf₀]) (by rw [← F.map_comp, hg, hg₀]) := by
   simp
 
-/-- Action of a prelax double functor on globular cells, transporting frames along `map_id`. -/
+/-- Action of a prelax double functor on globular cells, transporting frames along
+{name (full := CategoryTheory.Functor.map_id)}`map_id`. -/
 def mapGlobular {a b : D} {m n : Loose a b} (α : Globular m n) :
     Globular (F.mapLoose m) (F.mapLoose n) :=
   (F.mapCell α).cast (F.map_id a) (F.map_id b)
@@ -177,7 +195,7 @@ theorem mapGlobular_vcomp_mapCell_vcomp_mapGlobular {a b : D} {m n p q : Loose a
     ← F.cast_mapCell_vcomp _ _ (Category.comp_id _) (Category.comp_id _) (F.map_id _) (F.map_id _),
     ← mapGlobular_def]
 
-/-- The induced functor on the categories of loose arrows `LooseArrow D ⥤ LooseArrow E`. -/
+/-- The induced functor on the categories of loose arrows {lean}`LooseArrow D ⥤ LooseArrow E`. -/
 -- Exposed so `obj` reduces in `mapLooseArrow_comp_src`, `mapLooseArrow_comp_tgt`, and the
 -- component types of `PrelaxTightTrans.toLooseArrowNatTrans`.
 @[expose] def mapLooseArrow :
@@ -196,27 +214,29 @@ theorem mapLooseArrow_obj (X : LooseArrow.{u₁, v₁, w₁, x₁} D) :
 theorem mapLooseArrow_map {X Y : LooseArrow.{u₁, v₁, w₁, x₁} D} (φ : X ⟶ Y) :
     F.mapLooseArrow.map φ = ⟨F.map φ.left, F.map φ.right, F.mapCell φ.cell⟩ := (rfl)
 
-/-- The loose-arrow functor `F.mapLooseArrow` forms a strict commuting square with the source
-projections `PseudoDoubleCategory.src` and the underlying tight functor `F.toFunctor`. -/
+/-- The loose-arrow functor {lean}`F.mapLooseArrow` forms a strict commuting square with the source
+projections {name}`PseudoDoubleCategory.src` and the underlying tight functor {lean}`F.toFunctor`.
+-/
 theorem mapLooseArrow_comp_src :
     F.mapLooseArrow ⋙ PseudoDoubleCategory.src E = PseudoDoubleCategory.src D ⋙ F.toFunctor :=
   rfl
 
-/-- The loose-arrow functor `F.mapLooseArrow` forms a strict commuting square with the target
-projections `PseudoDoubleCategory.tgt` and the underlying tight functor `F.toFunctor`. -/
+/-- The loose-arrow functor {lean}`F.mapLooseArrow` forms a strict commuting square with the target
+projections {name}`PseudoDoubleCategory.tgt` and the underlying tight functor {lean}`F.toFunctor`.
+-/
 theorem mapLooseArrow_comp_tgt :
     F.mapLooseArrow ⋙ PseudoDoubleCategory.tgt E = PseudoDoubleCategory.tgt D ⋙ F.toFunctor :=
   rfl
 
-/-- The loose-arrow functor `F.mapLooseArrow` commutes strictly with the paired source–target
-projections `PseudoDoubleCategory.srcTgt` and the product tight functor
-`F.toFunctor.prod F.toFunctor`. -/
+/-- The loose-arrow functor {lean}`F.mapLooseArrow` commutes strictly with the paired source–target
+projections {name}`PseudoDoubleCategory.srcTgt` and the product tight functor
+{lean}`F.toFunctor.prod F.toFunctor`. -/
 theorem mapLooseArrow_comp_srcTgt :
     F.mapLooseArrow ⋙ PseudoDoubleCategory.srcTgt E =
       PseudoDoubleCategory.srcTgt D ⋙ F.toFunctor.prod F.toFunctor :=
   rfl
 
-/-- The functor on globular hom-categories `LooseHom a b ⥤ LooseHom (F.obj a) (F.obj b)`
+/-- The functor on globular hom-categories {lean}`LooseHom a b ⥤ LooseHom (F.obj a) (F.obj b)`
 induced by a prelax double functor. -/
 -- The body is exposed so `(F.mapHomFunctor a b).obj m` reduces to `F.mapLoose m` in types.
 @[expose] def mapHomFunctor (a b : D) : LooseHom a b ⥤ LooseHom (F.obj a) (F.obj b) where
@@ -419,7 +439,7 @@ theorem comp_mapLooseArrow (F : PrelaxDoubleFunctor D E) (G : PrelaxDoubleFuncto
   rfl
 
 /-- The induced functor on composable pairs of loose arrows
-`LooseArrow.ComposablePair D ⥤ LooseArrow.ComposablePair E`. -/
+{lean}`LooseArrow.ComposablePair D ⥤ LooseArrow.ComposablePair E`. -/
 @[expose] def mapComposablePair (F : PrelaxDoubleFunctor D E) :
     LooseArrow.ComposablePair.{u₁, v₁, w₁, x₁} D ⥤
       LooseArrow.ComposablePair.{u₂, v₂, w₂, x₂} E where
@@ -467,7 +487,7 @@ theorem mapComposablePair_comp_snd (F : PrelaxDoubleFunctor D E) :
   rfl
 
 /-- The induced functor on composable triples of loose arrows
-`LooseArrow.ComposableTriple D ⥤ LooseArrow.ComposableTriple E`. -/
+{lean}`LooseArrow.ComposableTriple D ⥤ LooseArrow.ComposableTriple E`. -/
 @[expose] def mapComposableTriple (F : PrelaxDoubleFunctor D E) :
     LooseArrow.ComposableTriple.{u₁, v₁, w₁, x₁} D ⥤
       LooseArrow.ComposableTriple.{u₂, v₂, w₂, x₂} E where
@@ -507,8 +527,9 @@ theorem comp_mapComposableTriple (F : PrelaxDoubleFunctor D E) (G : PrelaxDouble
     (F.comp G).mapComposableTriple = F.mapComposableTriple ⋙ G.mapComposableTriple :=
   rfl
 
-/-- The loose arrow `F₁.obj ⟨x, y, k⟩` equals the loose arrow from `F₀.obj x` to `F₀.obj y`
-whose loose part is that of `F₁.obj ⟨x, y, k⟩` transported along `hsrc` and `htgt`. -/
+/-- The loose arrow {lean}`F₁.obj ⟨x, y, k⟩` equals the loose arrow from {lean}`F₀.obj x` to
+{lean}`F₀.obj y` whose loose part is that of {lean}`F₁.obj ⟨x, y, k⟩` transported along {lean}`hsrc`
+and {lean}`htgt`. -/
 private theorem looseArrow_obj_eq_mk_cast (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u₁, v₁, w₁, x₁} D ⥤ LooseArrow.{u₂, v₂, w₂, x₂} E)
     (hsrc : F₁ ⋙ PseudoDoubleCategory.src E = PseudoDoubleCategory.src D ⋙ F₀)
@@ -606,8 +627,8 @@ private theorem ofLooseArrow_mapCell_vcomp (F₀ : D ⥤ E)
     (ofLooseArrow_mapCell_left F₀ F₁ hsrc htgt β) (ofLooseArrow_mapCell_right F₀ F₁ hsrc htgt β)
     (Cell.cast_heq _ _ _).symm (F₀.map_comp f f').symm (F₀.map_comp g g').symm
 
-/-- Reconstruct a prelax double functor from a tight functor `F₀` and a loose-arrow functor `F₁`
-commuting strictly with `src` and `tgt`. -/
+/-- Reconstruct a prelax double functor from a tight functor {lean}`F₀` and a loose-arrow functor
+{lean}`F₁` commuting strictly with {name}`src` and {name}`tgt`. -/
 -- Exposed so `toFunctor`, `obj`, `map`, and `mapLoose` reduce definitionally in downstream types.
 @[expose] def ofLooseArrow (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u₁, v₁, w₁, x₁} D ⥤ LooseArrow.{u₂, v₂, w₂, x₂} E)
@@ -645,8 +666,8 @@ theorem ofLooseArrow_mapLoose (F₀ : D ⥤ E)
         (Functor.congr_obj hsrc ⟨a, b, m⟩) (Functor.congr_obj htgt ⟨a, b, m⟩) :=
   (rfl)
 
-/-- The cell action of `ofLooseArrow F₀ F₁ hsrc htgt` on `α` is heterogeneously equal to the
-underlying cell of `F₁.map ⟨f, g, α⟩`. -/
+/-- The cell action of {lean}`ofLooseArrow F₀ F₁ hsrc htgt` on {lean}`α` is heterogeneously equal to
+the underlying cell of {lean}`F₁.map (⟨f, g, α⟩ : (⟨a, b, m⟩ : LooseArrow D) ⟶ ⟨c, d, n⟩)`. -/
 theorem ofLooseArrow_mapCell_heq (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u₁, v₁, w₁, x₁} D ⥤ LooseArrow.{u₂, v₂, w₂, x₂} E)
     (hsrc : F₁ ⋙ PseudoDoubleCategory.src E = PseudoDoubleCategory.src D ⋙ F₀)
@@ -661,8 +682,8 @@ theorem ofLooseArrow_mapCell_heq (F₀ : D ⥤ E)
     (looseArrow_obj_eq_mk_cast F₀ F₁ hsrc htgt n).symm ?_
   exact (eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _)
 
-/-- The induced loose-arrow functor of `ofLooseArrow F₀ F₁ hsrc htgt` recovers the input
-loose-arrow functor `F₁`. -/
+/-- The induced loose-arrow functor of {lean}`ofLooseArrow F₀ F₁ hsrc htgt` recovers the input
+loose-arrow functor {lean}`F₁`. -/
 @[simp]
 theorem ofLooseArrow_mapLooseArrow (F₀ : D ⥤ E)
     (F₁ : LooseArrow.{u₁, v₁, w₁, x₁} D ⥤ LooseArrow.{u₂, v₂, w₂, x₂} E)
@@ -679,8 +700,9 @@ theorem ofLooseArrow_mapLooseArrow (F₀ : D ⥤ E)
     (Functor.hcongr_hom htgt φ).symm
     (ofLooseArrow_mapCell_heq F₀ F₁ hsrc htgt φ.cell)
 
-/-- Reconstructing a prelax double functor `F` from its tight functor `F.toFunctor` and
-loose-arrow functor `F.mapLooseArrow` recovers the original prelax double functor `F`. -/
+/-- Reconstructing a prelax double functor {lean}`F` from its tight functor {lean}`F.toFunctor` and
+loose-arrow functor {lean}`F.mapLooseArrow` recovers the original prelax double functor {lean}`F`.
+-/
 @[simp]
 theorem ofLooseArrow_self (F : PrelaxDoubleFunctor D E) :
     ofLooseArrow F.toFunctor F.mapLooseArrow F.mapLooseArrow_comp_src F.mapLooseArrow_comp_tgt =

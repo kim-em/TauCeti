@@ -7,18 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Grothendieck
 public import TauCeti.CategoryTheory.FiberedCategory.Fibered.InGroupoids
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grothendieck construction of a pseudofunctor with groupoid fibers
 
-The Grothendieck construction `∫ᶜ F` of a pseudofunctor `F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat` whose
-fiber categories are groupoids is fibred in groupoids over `𝒮`: its fibers are equivalent to the
-categories `F.obj ⟨op S⟩` by Mathlib's `Fiber.inducedFunctor (comp_const F S)`.
+The Grothendieck construction $`\int^{\mathsf{c}} F` of a pseudofunctor
+$`F \colon \operatorname{LocallyDiscrete}(\mathcal{S}^{\mathrm{op}}) \to \mathbf{Cat}` whose fiber
+categories are groupoids is fibred in groupoids over $`\mathcal{S}`: its fibers are equivalent to
+the categories $`F(\operatorname{op}(S))` by Mathlib's
+{name (full := CategoryTheory.Functor.Fiber.inducedFunctor)}`Fiber.inducedFunctor` applied to
+{name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.comp_const)}`comp_const` for $`F` and
+$`S`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.CoGrothendieck.isFiberedInGroupoids_forget`: the Grothendieck
-  construction of a pseudofunctor with groupoid fibers is fibred in groupoids.
+* {forward}`CategoryTheory.Pseudofunctor.CoGrothendieck.isFiberedInGroupoids_forget`: the
+  Grothendieck construction of a pseudofunctor with groupoid fibers is fibred in groupoids.
 -/
 
 @[expose] public section
@@ -33,9 +40,12 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 
 namespace Pseudofunctor.CoGrothendieck
 
-/-- The Grothendieck construction of a pseudofunctor whose fiber categories are groupoids is
-fibred in groupoids. The fiber of the projection over `S` is identified with `F.obj ⟨op S⟩` by
-Mathlib's equivalence `Fiber.inducedFunctor (comp_const F S)`. -/
+/-- The Grothendieck construction of a pseudofunctor whose fiber categories are groupoids is fibred
+in groupoids. The fiber of the projection over $`S` is identified with $`F(\operatorname{op}(S))` by
+Mathlib's equivalence
+{name (full := CategoryTheory.Functor.Fiber.inducedFunctor)}`Fiber.inducedFunctor` applied to
+{name (full := CategoryTheory.Pseudofunctor.CoGrothendieck.comp_const)}`comp_const` for $`F` and
+$`S`. -/
 instance isFiberedInGroupoids_forget {F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
     [∀ S : 𝒮, IsGroupoid (F.obj ⟨op S⟩)] : (forget F).IsFiberedInGroupoids :=
   have (S : 𝒮) : IsGroupoid (Fiber (forget F) S) :=

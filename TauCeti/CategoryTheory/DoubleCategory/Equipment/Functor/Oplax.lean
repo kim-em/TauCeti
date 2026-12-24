@@ -7,35 +7,44 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of opcartesian cells under oplax double functors
 
 Every oplax double functor between equipments sends opcartesian cells to opcartesian cells, without
 requiring normality, and induces canonical extension comparisons and a morphism of opfibrations
-`mapLooseArrow`.
+{name}`TauCeti.PrelaxDoubleFunctor.mapLooseArrow`.
 
 ## Main declarations
 
-* `TauCeti.OplaxDoubleFunctor.isOpcartesianCell_mapCell_of_conjoint_of_companion` and
-  `TauCeti.OplaxDoubleFunctor.isOpcartesianCell_mapCell`: an oplax double functor sends
+* {forward}`TauCeti.OplaxDoubleFunctor.isOpcartesianCell_mapCell_of_conjoint_of_companion` and
+  {forward}`TauCeti.OplaxDoubleFunctor.isOpcartesianCell_mapCell`: an oplax double functor sends
   opcartesian cells to opcartesian cells.
-* `TauCeti.OplaxDoubleFunctor.mapExtension`: image of an extension under an oplax double functor
-  between equipments.
-* `TauCeti.OplaxDoubleFunctor.isStronglyCocartesian_mapLooseArrow_map` and
-  `TauCeti.OplaxDoubleFunctor.isStronglyCartesian_mapLooseArrow_op_map`: the induced functor on
-  loose-arrow categories preserves strongly cocartesian morphisms for `srcTgt` (equivalently
-  strongly cartesian morphisms for `(srcTgt).op`).
-* `TauCeti.OplaxDoubleFunctor.extendIso`: canonical natural globular isomorphism comparing
-  `F.mapLoose (IsEquipment.extend f m g)` with `IsEquipment.extend (F.map f) (F.mapLoose m)
-  (F.map g)`, together with compatibility with tight composition (`extendIso_comp`), loose
-  composition (`extendIso_looseComp`), and identity/composition of oplax double functors
-  (`id_extendIso`, `comp_extendIso_hom`).
+* {forward}`TauCeti.OplaxDoubleFunctor.mapExtension`: image of an extension under an oplax double
+  functor between equipments.
+* {forward}`TauCeti.OplaxDoubleFunctor.isStronglyCocartesian_mapLooseArrow_map` and
+  {forward}`TauCeti.OplaxDoubleFunctor.isStronglyCartesian_mapLooseArrow_op_map`: the induced
+  functor on loose-arrow categories preserves strongly cocartesian morphisms for
+  {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` (equivalently strongly cartesian
+  morphisms for the opposite {name}`CategoryTheory.Functor.op` of
+  {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt`).
+* {forward}`TauCeti.OplaxDoubleFunctor.extendIso`: canonical natural globular isomorphism comparing
+  $`\operatorname{mapLoose}_F(\operatorname{extend}(f, m, g))` with
+  $`\operatorname{extend}(F(f), \operatorname{mapLoose}_F(m), F(g))`, together with compatibility
+  with tight composition
+  ({forward (full := TauCeti.OplaxDoubleFunctor.extendIso_comp)}`extendIso_comp`), loose composition
+  ({forward (full := TauCeti.OplaxDoubleFunctor.extendIso_looseComp)}`extendIso_looseComp`), and
+  identity/composition of oplax double functors
+  ({forward (full := TauCeti.OplaxDoubleFunctor.id_extendIso)}`id_extendIso`,
+  {forward (full := TauCeti.OplaxDoubleFunctor.comp_extendIso_hom)}`comp_extendIso_hom`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 6.8 (Proposition 6.4 in the published version).
 -/
 
@@ -380,8 +389,9 @@ instance isOpcartesianCell_mapCell [IsEquipment D] [IsEquipment E] (F : OplaxDou
     (Conjoint.choose f) (Companion.choose g)
     (Conjoint.choose (F.map f)) (Companion.choose (F.map g)) α
 
-/-- Image of an extension under an oplax double functor between equipments. Exposed so `loose` and
-`cell` retain their definitional types. -/
+/-- Image of an extension under an oplax double functor between equipments. Exposed so
+{name (full := TauCeti.Extension.loose)}`loose` and {name (full := TauCeti.Extension.cell)}`cell`
+retain their definitional types. -/
 @[expose]
 noncomputable def mapExtension [IsEquipment D] [IsEquipment E] (F : OplaxDoubleFunctor D E)
     {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d} (Ext : Extension f m g) :
@@ -398,8 +408,8 @@ theorem mapExtension_cell [IsEquipment D] [IsEquipment E] (F : OplaxDoubleFuncto
     {a b c d : D} {f : a ⟶ c} {m : Loose a b} {g : b ⟶ d} (Ext : Extension f m g) :
     (F.mapExtension Ext).cell = F.mapCell Ext.cell := (rfl)
 
-/-- An oplax double functor between equipments sends strongly cocartesian morphisms for `srcTgt D`
-to strongly cocartesian morphisms for `srcTgt E`. -/
+/-- An oplax double functor between equipments sends strongly cocartesian morphisms for
+{lean}`srcTgt D` to strongly cocartesian morphisms for {lean}`srcTgt E`. -/
 instance isStronglyCocartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
     (F : OplaxDoubleFunctor D E) {R S : D × D} {X Y : LooseArrow.{u₁, v₁, w₁, x₁} D}
     (u : R ⟶ S) (φ : X ⟶ Y) [h : (PseudoDoubleCategory.srcTgt D).IsStronglyCocartesian u φ] :
@@ -415,7 +425,7 @@ instance isStronglyCocartesian_mapLooseArrow_map [IsEquipment D] [IsEquipment E]
   exact IsOpcartesianCell.isStronglyCocartesian (F.mapCell α)
 
 /-- An oplax double functor between equipments sends strongly cartesian morphisms for
-`(srcTgt D).op` to strongly cartesian morphisms for `(srcTgt E).op`. -/
+{lean}`(srcTgt D).op` to strongly cartesian morphisms for {lean}`(srcTgt E).op`. -/
 instance isStronglyCartesian_mapLooseArrow_op_map [IsEquipment D] [IsEquipment E]
     (F : OplaxDoubleFunctor D E) {R S : (D × D)ᵒᵖ} {X Y : (LooseArrow.{u₁, v₁, w₁, x₁} D)ᵒᵖ}
     (u : R ⟶ S) (φ : X ⟶ Y) [h : (PseudoDoubleCategory.srcTgt D).op.IsStronglyCartesian u φ] :
@@ -437,8 +447,8 @@ variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, 
   {K : Type u₃} [Category.{v₃} K] [PseudoDoubleCategory.{u₃, v₃, w₃, x₃} K]
   [IsEquipment D] [IsEquipment E] [IsEquipment K]
 
-/-- Canonical globular isomorphism comparing `F.mapLoose (IsEquipment.extend f m g)` with
-`IsEquipment.extend (F.map f) (F.mapLoose m) (F.map g)`. -/
+/-- Canonical globular isomorphism comparing {lean}`F.mapLoose (IsEquipment.extend f m g)` with
+{lean}`IsEquipment.extend (F.map f) (F.mapLoose m) (F.map g)`. -/
 noncomputable def extendIso (F : OplaxDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     GlobularIso (F.mapLoose (IsEquipment.extend f m g))
@@ -496,7 +506,7 @@ private theorem mapCell_extendCell_vcomp_extendIso_eqToIso_left (F : OplaxDouble
     mapCell_vcomp_extendIso_hom]
   exact IsEquipment.extendCell_vcomp_eqToIso_extend_hom he rfl (F.mapLoose n)
 
-/-- Naturality of `extendIso` with respect to globular cells. -/
+/-- Naturality of {name}`extendIso` with respect to globular cells. -/
 theorem extendIso_naturality (F : OplaxDoubleFunctor D E) {a b c d : D}
     (f : a ⟶ c) (g : b ⟶ d) {m m' : Loose a b} (α : Globular m m') :
     Globular.comp (F.mapGlobular (IsEquipment.extendMap f g α)) (F.extendIso f m' g).hom =
@@ -518,7 +528,8 @@ theorem extendIso_naturality (F : OplaxDoubleFunctor D E) {a b c d : D}
     rw [PseudoDoubleCategory.vcomp_assoc_globular_middle,
       mapCell_vcomp_extendIso_hom, IsEquipment.extendCell_vcomp_extendMap]
 
-/-- Compatibility of `extendIso` with `IsEquipment.extendCompIso` for composable frames. -/
+/-- Compatibility of {name}`extendIso` with {name}`IsEquipment.extendCompIso` for composable frames.
+-/
 theorem extendIso_comp (F : OplaxDoubleFunctor D E) {a c e b d e' : D}
     (f : a ⟶ c) (h : c ⟶ e) (m : Loose a b) (g : b ⟶ d) (k : d ⟶ e') :
     Globular.comp (F.mapGlobular (IsEquipment.extendCompIso f h m g k).hom)
@@ -561,7 +572,8 @@ theorem extendIso_comp (F : OplaxDoubleFunctor D E) {a c e b d e' : D}
     mapCell_vcomp_extendIso_hom]
   simpa only [Globular.comp_def] using hr.symm
 
-/-- Compatibility of `extendIso` with `IsEquipment.extendLooseCompIso` and `F.mapComp`. -/
+/-- Compatibility of {name}`extendIso` with {name}`IsEquipment.extendLooseCompIso` and
+{lean}`F.mapComp`. -/
 theorem extendIso_looseComp (F : OplaxDoubleFunctor D E) {a b c d e : D}
     (f : a ⟶ c) (m : Loose a e) (n : Loose e b) (g : b ⟶ d) :
     Globular.comp (F.mapGlobular (IsEquipment.extendLooseCompIso f m n g).hom)

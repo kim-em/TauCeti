@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Bicategory
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.OfBicategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Implicit 2-categories and their generator-preserving functors
 
@@ -24,8 +26,8 @@ the empty-vertical presentations, retaining the action on every genuine 2-cell.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definitions 2.1 and 3.1.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definitions 2.1 and 3.1.
 -/
 
 public section
@@ -38,7 +40,7 @@ open CategoryTheory StrictDoubleCategory DoubleCategoryStruct
 open scoped Bicategory
 
 /-- The empty-vertical double presentation of an implicit 2-category. Its associated
-`HorizontalBicategory` has free paths as 1-cells and globular cells as 2-cells. -/
+{name}`HorizontalBicategory` has free paths as 1-cells and globular cells as 2-cells. -/
 abbrev ImplicitTwoCategory (O : Type u₁) (H : Quiver.{h₁} O) :=
   ImplicitDoubleCategory.{s₁} O H (GlobularDouble.emptyQuiver O)
 
@@ -314,7 +316,7 @@ theorem comp_assoc {O₄ : Type u₄} {H₄ : Quiver.{h₄} O₄} {D₄ : Implic
   simp only [doubleFunctorEquiv, Equiv.coe_fn_mk, comp_toDoubleFunctor,
     ImplicitDoubleFunctor.comp_assoc]
 
-/-- The horizontal strict 2-functor induced by `toDoubleFunctor` is the original strict
+/-- The horizontal strict 2-functor induced by {name}`toDoubleFunctor` is the original strict
 2-functor. -/
 @[simp]
 theorem toDoubleFunctor_mapHorizontalBicategory (F : ImplicitTwoFunctor D₁ D₂) :

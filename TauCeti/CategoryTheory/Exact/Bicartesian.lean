@@ -13,6 +13,9 @@ public import TauCeti.CategoryTheory.Exact.Split
 public import Mathlib.Algebra.Homology.CommSq
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.BicartesianSq
 public import Mathlib.Tactic.TFAE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bicartesian squares in exact categories
@@ -26,7 +29,7 @@ identity on the cokernels are all equivalent.
 
 The proof uses the standard biproduct criterion for a commutative square.  For a square
 
-```text
+```
 W --f--> X
 |        |
 g        h
@@ -34,50 +37,50 @@ v        v
 Y --i--> Z,
 ```
 
-Mathlib identifies the pushout property with `Z` being the cokernel in the sequence
+Mathlib identifies the pushout property with $`Z` being the cokernel in the sequence
 
-```text
+```
 W --(f,-g)--> X ⊞ Y --(h,i)--> Z.
 ```
 
-When `f` is an inflation, `(f,-g)` is an inflation as well: it factors as the split graph
-inclusion `(1,-g)` followed by `f ⊞ 1`.  Its distinguished cokernel is uniquely isomorphic to
+When $`f` is an inflation, $`(f,-g)` is an inflation as well: it factors as the split graph
+inclusion $`(1,-g)` followed by $`f \oplus 1`.  Its distinguished cokernel is uniquely isomorphic to
 the pushout cokernel, so the displayed sequence is a conflation.  Its kernel property is exactly
 the pullback property.  The statement for deflations follows by passing to the opposite exact
 category.
 
-Conversely, a morphism of conflations `φ : S ⟶ T` which is invertible on the cokernels has a
-pushout as its left square; dually, one which is invertible on the kernels has a pullback as its
-right square.  Since a pushout of an isomorphism is an isomorphism, this yields the short five
-lemma for conflations: a morphism of conflations invertible on the kernels and the cokernels is
-invertible in the middle.
+Conversely, a morphism of conflations $`\varphi : S \longrightarrow T` which is invertible on the
+cokernels has a pushout as its left square; dually, one which is invertible on the kernels has a
+pullback as its right square. Since a pushout of an isomorphism is an isomorphism, this yields the
+short five lemma for conflations: a morphism of conflations invertible on the kernels and the
+cokernels is invertible in the middle.
 
 ## Main results
 
-* `TauCeti.ExactStructure.conflation_shortComplex_of_isPushout_of_isInflation` packages a
+* {forward}`TauCeti.ExactStructure.conflation_shortComplex_of_isPushout_of_isInflation` packages a
   pushout of an inflation as its associated conflation.
-* `TauCeti.ExactStructure.isPullback_of_isPushout_of_isInflation` proves that such a pushout is
-  also a pullback.
-* `TauCeti.ExactStructure.isPushout_of_isPullback_of_isDeflation` is the dual statement.
-* `TauCeti.ExactStructure.bicartesianSq_of_isPushout_of_isInflation` and
-  `TauCeti.ExactStructure.bicartesianSq_of_isPullback_of_isDeflation` bundle the conclusions as
-  `CategoryTheory.BicartesianSq`.
-* `TauCeti.ExactStructure.conflation_shortComplex_iff_isPushout` and
-  `TauCeti.ExactStructure.conflation_shortComplex'_iff_isPullback`: the biproduct criterion as an
-  equivalence along an inflation, respectively a deflation.
-* `TauCeti.ExactStructure.isPushout_of_conflation_of_isIso₃` and
-  `TauCeti.ExactStructure.isPullback_of_conflation_of_isIso₁`: a morphism of conflations which
-  is invertible on the cokernels has a pushout as its left square, and one which is invertible on
-  the kernels has a pullback as its right square.
-* `TauCeti.ExactStructure.isIso₂_of_conflation_of_isIso₁₃`: the short five lemma.
-* `TauCeti.ExactStructure.tfae_isPushout_of_isInflation` and
-  `TauCeti.ExactStructure.tfae_isPullback_of_isDeflation`: the bicartesian characterization of
-  pushouts along inflations and of pullbacks along deflations.
+* {forward}`TauCeti.ExactStructure.isPullback_of_isPushout_of_isInflation` proves that such a
+  pushout is also a pullback.
+* {forward}`TauCeti.ExactStructure.isPushout_of_isPullback_of_isDeflation` is the dual statement.
+* {forward}`TauCeti.ExactStructure.bicartesianSq_of_isPushout_of_isInflation` and
+  {forward}`TauCeti.ExactStructure.bicartesianSq_of_isPullback_of_isDeflation` bundle the
+  conclusions as {name}`CategoryTheory.BicartesianSq`.
+* {forward}`TauCeti.ExactStructure.conflation_shortComplex_iff_isPushout` and
+  {forward}`TauCeti.ExactStructure.conflation_shortComplex'_iff_isPullback`: the biproduct criterion
+  as an equivalence along an inflation, respectively a deflation.
+* {forward}`TauCeti.ExactStructure.isPushout_of_conflation_of_isIso₃` and
+  {forward}`TauCeti.ExactStructure.isPullback_of_conflation_of_isIso₁`: a morphism of conflations
+  which is invertible on the cokernels has a pushout as its left square, and one which is invertible
+  on the kernels has a pullback as its right square.
+* {forward}`TauCeti.ExactStructure.isIso₂_of_conflation_of_isIso₁₃`: the short five lemma.
+* {forward}`TauCeti.ExactStructure.tfae_isPushout_of_isInflation` and
+  {forward}`TauCeti.ExactStructure.tfae_isPullback_of_isDeflation`: the bicartesian characterization
+  of pushouts along inflations and of pullbacks along deflations.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Proposition 2.12 and Corollary 3.2.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Proposition 2.12 and Corollary 3.2.
 -/
 
 public section
@@ -94,8 +97,8 @@ namespace ConflationClass
 
 variable [HasBinaryBiproducts C]
 
-/-- A commutative square whose biproduct short complex `W ⟶ X ⊞ Y ⟶ Z` is a conflation is a
-pushout square: the second map of a conflation is a cokernel of the first. -/
+/-- A commutative square whose biproduct short complex $`W \to X \oplus Y \to Z` is a conflation is
+a pushout square: the second map of a conflation is a cokernel of the first. -/
 theorem isPushout_of_conflation_shortComplex (E : ConflationClass C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (sq : CommSq f g h i) (hS : E.Conflation sq.shortComplex) :
@@ -103,9 +106,9 @@ theorem isPushout_of_conflation_shortComplex (E : ConflationClass C)
   IsPushout.of_isColimit' sq
     (sq.isColimitEquivIsColimitCokernelCofork.symm (E.isKernelCokernelPair _ hS).gIsCokernel)
 
-/-- A commutative square whose biproduct short complex `W ⟶ X ⊞ Y ⟶ Z`, with maps `(f,g)` and
-`(h,-i)`, is a conflation is a pullback square: the first map of a conflation is a kernel of the
-second. -/
+/-- A commutative square whose biproduct short complex $`W \to X \oplus Y \to Z`, with maps
+$`(f,g)` and $`(h,-i)`, is a conflation is a pullback square: the first map of a conflation is a
+kernel of the second. -/
 theorem isPullback_of_conflation_shortComplex' (E : ConflationClass C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (sq : CommSq f g h i) (hS : E.Conflation sq.shortComplex') :
@@ -119,7 +122,7 @@ namespace ExactStructure
 
 variable [HasZeroObject C] [HasBinaryBiproducts C]
 
-/-- The elementary triangular automorphism sending the graph of `-g` to the first biproduct
+/-- The elementary triangular automorphism sending the graph of $`-g` to the first biproduct
 inclusion. -/
 private noncomputable def graphIso {W Y : C} (g : W ⟶ Y) : W ⊞ Y ≅ W ⊞ Y where
   hom := biprod.desc (biprod.inl + g ≫ biprod.inr) biprod.inr
@@ -133,14 +136,14 @@ private noncomputable def graphIso {W Y : C} (g : W ⟶ Y) : W ⊞ Y ≅ W ⊞ Y
     · apply biprod.hom_ext <;> simp
     · apply biprod.hom_ext <;> simp
 
-/-- The graph map `(1, -g) : W ⟶ W ⊞ Y` is an inflation in every exact structure. -/
+/-- The graph map {lean}`(1, -g) : W ⟶ W ⊞ Y` is an inflation in every exact structure. -/
 private theorem isInflation_graph (E : ExactStructure C) {W Y : C} (g : W ⟶ Y) :
     E.IsInflation (biprod.lift (𝟙 W) (-g)) := by
   apply E.isInflation_of_split_isInflation
   rw [split_isInflation_iff]
   exact ⟨Y, graphIso g, by simp [graphIso]⟩
 
-/-- For a commutative square whose top map is an inflation, the first map `(f,-g)` of the
+/-- For a commutative square whose top map is an inflation, the first map $`(f,-g)` of the
 associated biproduct short complex is again an inflation. -/
 private theorem isInflation_shortComplex_f (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
@@ -158,7 +161,7 @@ private theorem isInflation_shortComplex_f (E : ExactStructure C)
 /-- The biproduct short complex associated to a pushout square of an inflation is a
 conflation.
 
-Its maps are `(f,-g) : W ⟶ X ⊞ Y` and `(h,i) : X ⊞ Y ⟶ Z`.  This is the
+Its maps are {lean}`(f,-g) : W ⟶ X ⊞ Y` and {lean}`(h,i) : X ⊞ Y ⟶ Z`.  This is the
 kernel--cokernel sequence underlying the bicartesian-square criterion. -/
 theorem conflation_shortComplex_of_isPushout_of_isInflation (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
@@ -182,7 +185,7 @@ theorem conflation_shortComplex_of_isPushout_of_isInflation (E : ExactStructure 
       (by dsimp [T]; rw [Category.id_comp, Category.comp_id])
       (by dsimp [T]; rw [Category.id_comp]; exact he.symm)) hT'
 
-/-- **A pushout square of an inflation in an exact category is a pullback square.** -/
+/-- *A pushout square of an inflation in an exact category is a pullback square.* -/
 theorem isPullback_of_isPushout_of_isInflation (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (hf : E.IsInflation f) (hsq : IsPushout f g h i) :
@@ -203,7 +206,7 @@ theorem bicartesianSq_of_isPushout_of_isInflation (E : ExactStructure C)
   BicartesianSq.of_isPullback_isPushout
     (E.isPullback_of_isPushout_of_isInflation hf hsq) hsq
 
-/-- **A pullback square of a deflation in an exact category is a pushout square.** -/
+/-- *A pullback square of a deflation in an exact category is a pushout square.* -/
 theorem isPushout_of_isPullback_of_isDeflation (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (hh : E.IsDeflation h) (hsq : IsPullback f g h i) :
@@ -224,8 +227,8 @@ theorem bicartesianSq_of_isPullback_of_isDeflation (E : ExactStructure C)
 
 /-! ### The bicartesian characterization -/
 
-/-- The biproduct short complex `W ⟶ X ⊞ Y ⟶ Z`, with maps `(f,g)` and `(h,-i)`, of a pullback
-square of a deflation `h` is a conflation. -/
+/-- The biproduct short complex $`W \to X \oplus Y \to Z`, with maps $`(f,g)` and $`(h,-i)`, of a
+pullback square of a deflation {lean}`h` is a conflation. -/
 theorem conflation_shortComplex'_of_isPullback_of_isDeflation (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (hh : E.IsDeflation h) (hsq : IsPullback f g h i) :
@@ -240,8 +243,8 @@ theorem conflation_shortComplex'_of_isPullback_of_isDeflation (E : ExactStructur
       (E.isDeflation_of_split_isDeflation (split_isDeflation_biprod_desc_id_left (-i)))
   exact E.conflation_of_isLimit_of_isDeflation hsq.isLimitKernelFork hg
 
-/-- For a commutative square whose top map `f` is an inflation, the biproduct short complex
-`W ⟶ X ⊞ Y ⟶ Z` is a conflation exactly when the square is a pushout. -/
+/-- For a commutative square whose top map {lean}`f` is an inflation, the biproduct short complex
+$`W \to X \oplus Y \to Z` is a conflation exactly when the square is a pushout. -/
 theorem conflation_shortComplex_iff_isPushout (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (sq : CommSq f g h i) (hf : E.IsInflation f) :
@@ -249,9 +252,9 @@ theorem conflation_shortComplex_iff_isPushout (E : ExactStructure C)
   ⟨E.isPushout_of_conflation_shortComplex sq,
     E.conflation_shortComplex_of_isPushout_of_isInflation hf⟩
 
-/-- For a commutative square whose right map `h` is a deflation, the biproduct short complex
-`W ⟶ X ⊞ Y ⟶ Z`, with maps `(f,g)` and `(h,-i)`, is a conflation exactly when the square is a
-pullback. -/
+/-- For a commutative square whose right map {lean}`h` is a deflation, the biproduct short complex
+$`W \to X \oplus Y \to Z`, with maps $`(f,g)` and $`(h,-i)`, is a conflation exactly when the square
+is a pullback. -/
 theorem conflation_shortComplex'_iff_isPullback (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (sq : CommSq f g h i) (hh : E.IsDeflation h) :
@@ -259,9 +262,10 @@ theorem conflation_shortComplex'_iff_isPullback (E : ExactStructure C)
   ⟨E.isPullback_of_conflation_shortComplex' sq,
     E.conflation_shortComplex'_of_isPullback_of_isDeflation hh⟩
 
-/-- **A morphism of conflations which is invertible on the cokernels has a pushout as its left
-square.** If `φ : S ⟶ T` is a morphism of conflations with `φ.τ₃` an isomorphism, then the
-square formed by `S.f`, `φ.τ₁`, `φ.τ₂` and `T.f` is a pushout. -/
+/-- *A morphism of conflations which is invertible on the cokernels has a pushout as its left
+square.* If $`\varphi : S \longrightarrow T` is a morphism of conflations with {lean}`φ.τ₃` an
+isomorphism, then the square formed by {lean}`S.f`, {lean}`φ.τ₁`, {lean}`φ.τ₂` and {lean}`T.f` is a
+pushout. -/
 theorem isPushout_of_conflation_of_isIso₃ (E : ExactStructure C) {S T : ShortComplex C}
     (φ : S ⟶ T) (hS : E.Conflation S) (hT : E.Conflation T) [IsIso φ.τ₃] :
     IsPushout S.f φ.τ₁ φ.τ₂ T.f := by
@@ -319,9 +323,10 @@ theorem isPushout_of_conflation_of_isIso₃ (E : ExactStructure C) {S T : ShortC
     have hp₂ : p₂ = δ ≫ T.f + p₁ ≫ φ.τ₂ := by rw [hδ]; abel
     rw [hp₂, Preadditive.add_comp, Category.assoc, Category.assoc, hm₁, hm₂, add_comm]
 
-/-- **A morphism of conflations which is invertible on the kernels has a pullback as its right
-square.** If `φ : S ⟶ T` is a morphism of conflations with `φ.τ₁` an isomorphism, then the
-square formed by `φ.τ₂`, `S.g`, `T.g` and `φ.τ₃` is a pullback. -/
+/-- *A morphism of conflations which is invertible on the kernels has a pullback as its right
+square.* If $`\varphi : S \longrightarrow T` is a morphism of conflations with {lean}`φ.τ₁` an
+isomorphism, then the square formed by {lean}`φ.τ₂`, {lean}`S.g`, {lean}`T.g` and {lean}`φ.τ₃` is a
+pullback. -/
 theorem isPullback_of_conflation_of_isIso₁ (E : ExactStructure C) {S T : ShortComplex C}
     (φ : S ⟶ T) (hS : E.Conflation S) (hT : E.Conflation T) [IsIso φ.τ₁] :
     IsPullback φ.τ₂ S.g T.g φ.τ₃ := by
@@ -331,21 +336,21 @@ theorem isPullback_of_conflation_of_isIso₁ (E : ExactStructure C) {S T : Short
   exact (E.op.isPushout_of_conflation_of_isIso₃ (ShortComplex.opMap φ)
     ((E.op_conflation_op_iff T).2 hT) ((E.op_conflation_op_iff S).2 hS)).unop.flip
 
-/-- **The short five lemma in an exact category.** A morphism of conflations which is invertible
+/-- *The short five lemma in an exact category.* A morphism of conflations which is invertible
 on the kernels and on the cokernels is invertible on the middle terms. -/
 theorem isIso₂_of_conflation_of_isIso₁₃ (E : ExactStructure C) {S T : ShortComplex C}
     (φ : S ⟶ T) (hS : E.Conflation S) (hT : E.Conflation T) [IsIso φ.τ₁] [IsIso φ.τ₃] :
     IsIso φ.τ₂ :=
   (E.isPushout_of_conflation_of_isIso₃ φ hS hT).isIso_inl_of_isIso
 
-/-- **The bicartesian characterization of pushouts along an inflation.** For a commutative square
-whose top map `f` is an inflation, the following are equivalent:
+/-- *The bicartesian characterization of pushouts along an inflation.* For a commutative square
+whose top map {lean}`f` is an inflation, the following are equivalent:
 1. the square is a pushout;
-2. the biproduct short complex `W ⟶ X ⊞ Y ⟶ Z` is a conflation;
+2. the biproduct short complex $`W \to X \oplus Y \to Z` is a conflation;
 3. the square is bicartesian;
-4. the bottom map `i` is an inflation with a cokernel `q`, and `f` has the cokernel `h ≫ q`; that
-   is, the square is the left half of a morphism of conflations which is the identity on the
-   cokernels. -/
+4. the bottom map {lean}`i` is an inflation with a cokernel $`q`, and {lean}`f` has the cokernel
+   $`h \gg q`; that is, the square is the left half of a morphism of conflations which is the
+   identity on the cokernels. -/
 theorem tfae_isPushout_of_isInflation (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (sq : CommSq f g h i) (hf : E.IsInflation f) :
@@ -366,14 +371,15 @@ theorem tfae_isPushout_of_isInflation (E : ExactStructure C)
       { τ₁ := g, τ₂ := h, τ₃ := 𝟙 V, comm₁₂ := sq.w.symm, comm₂₃ := by simp [hhq] } hS hT
   tfae_finish
 
-/-- **The bicartesian characterization of pullbacks along a deflation.** For a commutative square
-whose right map `h` is a deflation, the following are equivalent:
+/-- *The bicartesian characterization of pullbacks along a deflation.* For a commutative square
+whose right map {lean}`h` is a deflation, the following are equivalent:
 1. the square is a pullback;
-2. the biproduct short complex `W ⟶ X ⊞ Y ⟶ Z`, with maps `(f,g)` and `(h,-i)`, is a conflation;
+2. the biproduct short complex $`W \to X \oplus Y \to Z`, with maps $`(f,g)` and $`(h,-i)`, is a
+   conflation;
 3. the square is bicartesian;
-4. the left map `g` is a deflation with a kernel `k`, and `h` has the kernel `k ≫ f`; that is,
-   the square is the right half of a morphism of conflations which is the identity on the
-   kernels. -/
+4. the left map {lean}`g` is a deflation with a kernel $`k`, and {lean}`h` has the kernel
+   $`k \gg f`; that is, the square is the right half of a morphism of conflations which is the
+   identity on the kernels. -/
 theorem tfae_isPullback_of_isDeflation (E : ExactStructure C)
     {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
     (sq : CommSq f g h i) (hh : E.IsDeflation h) :

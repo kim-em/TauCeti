@@ -8,35 +8,44 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Calculus.Adjunction
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunction Interrelations and the Framed Mate Correspondence
 
 This module relates the four sliding bijections constructed in
-`TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic` via the companion–conjoint
-adjunctions `Companion.adjunction` in `LooseBicat D`, verifies the `unitCell` adjunction unit and
-counit checks, and develops the framed mate correspondence `TauCeti.framedMateEquiv`:
+{module}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Basic` via the companion–conjoint
+adjunctions {name (full := TauCeti.Companion.adjunction)}`Companion.adjunction` in
+{forward_lean (ns := TauCeti)}`LooseBicat D`, verifies the
+{name (full := TauCeti.PseudoDoubleCategoryStruct.unitCell)}`unitCell` adjunction unit and counit
+checks, and develops the framed mate correspondence {forward}`TauCeti.framedMateEquiv`:
 
 ```
 Cell m n f g  ≃  Globular (n' ⊙ F'.loose) (G'.loose ⊙ m')
 ```
 
-Here `F' : Conjoint f` and `G' : Conjoint g` are chosen conjoints of the tight sides, and
-`m'` and `n'` are chosen right adjoints with adjunctions `adjM : m ⊣ m'` and `adjN : n ⊣ n'`
-in `LooseBicat D`. The bijection is obtained by composing `slideConjointEquiv F' G'` with
-`Bicategory.mateEquiv adjN adjM`. We also
-establish its specialization to `Bicategory.conjugateEquiv` on identity tight boundaries with the
-canonical `Conjoint.id` choices, frame
-congruence, `cast` invariance, and comparison with `slideCompanionEquiv`.
+Here $`F' : \operatorname{Conjoint}(f)` and $`G' : \operatorname{Conjoint}(g)` are chosen conjoints
+of the tight sides, and $`m'` and $`n'` are chosen right adjoints with adjunctions
+$`\mathrm{adjM} : m \dashv m'` and $`\mathrm{adjN} : n \dashv n'` in
+{forward_lean (ns := TauCeti)}`LooseBicat D`. The bijection is obtained by composing
+$`\operatorname{slideConjointEquiv}(F', G')` with
+{name (full := CategoryTheory.Bicategory.mateEquiv)}`Bicategory.mateEquiv` applied to
+$`\mathrm{adjN}` and $`\mathrm{adjM}`. We also establish its specialization to
+{name (full := CategoryTheory.Bicategory.conjugateEquiv)}`Bicategory.conjugateEquiv` on identity
+tight boundaries with the canonical {name (full := TauCeti.Conjoint.id)}`Conjoint.id` choices, frame
+congruence, {name}`cast` invariance, and comparison with
+{name (full := TauCeti.slideCompanionEquiv)}`slideCompanionEquiv`.
 
 The companion and conjoint pasting laws in
-`TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Pasting` supply the sliding step in
-pasting formulas for this framed mate correspondence.
+{module -checked}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Pasting` supply the
+sliding step in pasting formulas for this framed mate correspondence.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Proposition 5.5 and Appendix C.
 -/
 
@@ -57,8 +66,9 @@ variable {D : Type u} [Category.{v, u} D] [PseudoDoubleCategory D]
 
 section Interrelations
 
-/-- Sliding with companion on the left and conjoint on the right is `homEquiv₂` of sliding with
-two companions under `G.adjunction G'`. -/
+/-- Sliding with companion on the left and conjoint on the right is
+{name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₂)}`homEquiv₂` of sliding with two
+companions under {lean}`G.adjunction G'`. -/
 theorem slideRestrictionEquiv_eq_homEquiv₂ {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (G : Companion g) (G' : Conjoint g)
     (α : Cell m n f g) :
@@ -74,8 +84,9 @@ theorem slideRestrictionEquiv_eq_homEquiv₂ {a b c d : D} {f : a ⟶ c} {g : b 
   exact (slideCompanionEquiv_symm_apply F G _).symm.trans
     ((slideCompanionEquiv F G).symm_apply_apply α)
 
-/-- Sliding with conjoint on the left and companion on the right is `homEquiv₁` of sliding with
-two companions under `F.adjunction F'`, precomposed with the associator. -/
+/-- Sliding with conjoint on the left and companion on the right is
+{name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₁)}`homEquiv₁` of sliding with two
+companions under {lean}`F.adjunction F'`, precomposed with the associator. -/
 theorem slideExtensionEquiv_eq_associator_comp_homEquiv₁ {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d} (F : Companion f) (F' : Conjoint f) (G : Companion g)
     (α : Cell m n f g) :
@@ -102,8 +113,9 @@ theorem slideExtensionEquiv_eq_associator_comp_homEquiv₁ {a b c d : D} {f : a 
   exact (slideCompanionEquiv_symm_apply F G _).symm.trans
     ((slideCompanionEquiv F G).symm_apply_apply α)
 
-/-- Sliding with two conjoints is `homEquiv₁` of `slideRestrictionEquiv` composed with the
-associator. -/
+/-- Sliding with two conjoints is
+{name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₁)}`homEquiv₁` of
+{name}`slideRestrictionEquiv` composed with the associator. -/
 theorem slideConjointEquiv_eq_homEquiv₁_slideRestrictionEquiv_comp_associator {a b c d : D}
     {f : a ⟶ c} {g : b ⟶ d} {m : Loose a b} {n : Loose c d}
     (F : Companion f) (F' : Conjoint f) (G' : Conjoint g) (α : Cell m n f g) :
@@ -128,7 +140,7 @@ theorem slideConjointEquiv_eq_homEquiv₁_slideRestrictionEquiv_comp_associator 
   rw [← Restriction.ofCompanionConjoint_cell, slideRestrictionEquiv_vcomp_ofCompanionConjoint_cell]
 
 /-- Sliding with two conjoints is the mate of sliding with two companions under the
-companion–conjoint adjunctions in `LooseBicat D`. -/
+companion–conjoint adjunctions in {lean}`LooseBicat D`. -/
 theorem slideConjointEquiv_eq_mateEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {n : Loose c d}
     (F : Companion f) (F' : Conjoint f) (G : Companion g) (G' : Conjoint g)
@@ -139,7 +151,9 @@ theorem slideConjointEquiv_eq_mateEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d
     slideRestrictionEquiv_eq_homEquiv₂ F G G' α, Bicategory.mateEquiv_apply]
   simp only [LooseBicat.hom_comp_def, LooseBicat.associator_hom, Globular.comp_def]
 
-/-- Sliding with two conjoints is `homEquiv₂` of `slideExtensionEquiv` under `G.adjunction G'`. -/
+/-- Sliding with two conjoints is
+{name (full := CategoryTheory.Bicategory.Adjunction.homEquiv₂)}`homEquiv₂` of
+{name}`slideExtensionEquiv` under {lean}`G.adjunction G'`. -/
 theorem slideConjointEquiv_eq_homEquiv₂_slideExtensionEquiv {a b c d : D}
     {f : a ⟶ c} {g : b ⟶ d} {m : Loose a b} {n : Loose c d}
     (F' : Conjoint f) (G : Companion g) (G' : Conjoint g) (α : Cell m n f g) :
@@ -164,8 +178,8 @@ end Interrelations
 
 /-! ### Unit cell adjunction checks -/
 
-/-- Under `slideRestrictionEquiv F F'`, `unitCell f` corresponds to the unit of `F.adjunction F'`
-up to right unitor whiskering. -/
+/-- Under {lean}`slideRestrictionEquiv F F'`, {lean}`unitCell f` corresponds to the unit of
+{lean}`F.adjunction F'` up to right unitor whiskering. -/
 @[simp]
 theorem slideRestrictionEquiv_unitCell {a c : D} {f : a ⟶ c} (F : Companion f) (F' : Conjoint f) :
     slideRestrictionEquiv F F' (unitCell f) =
@@ -188,8 +202,8 @@ theorem slideRestrictionEquiv_unitCell {a c : D} {f : a ⟶ c} (F : Companion f)
     a', c', f', g', η] at hbicat ⊢
   exact hbicat
 
-/-- Under `slideExtensionEquiv F' F`, `unitCell f` corresponds to the counit of `F.adjunction F'`
-up to right unitor whiskering. -/
+/-- Under {lean}`slideExtensionEquiv F' F`, {lean}`unitCell f` corresponds to the counit of
+{lean}`F.adjunction F'` up to right unitor whiskering. -/
 @[simp]
 theorem slideExtensionEquiv_unitCell {a c : D} {f : a ⟶ c} (F : Companion f) (F' : Conjoint f) :
     slideExtensionEquiv F' F (unitCell f) =
@@ -208,11 +222,11 @@ theorem slideExtensionEquiv_unitCell {a c : D} {f : a ⟶ c} (F : Companion f) (
 
 section FramedMate
 
-/-- The framed mate correspondence between cells `Cell m n f g` and globular cells
-`Globular (n' ⊙ F'.loose) (G'.loose ⊙ m')` obtained from conjoint sliding followed by
-the mate bijection in `LooseBicat D`. Here `F'` and `G'` are chosen conjoints of `f` and `g`,
-and `m'` and `n'` are chosen right adjoints of `m` and `n`, with the specified adjunctions
-`adjM` and `adjN`. -/
+/-- The framed mate correspondence between cells {lean}`Cell m n f g` and globular cells
+{lean}`Globular (n' ⊙ F'.loose) (G'.loose ⊙ m')` obtained from conjoint sliding followed by the mate
+bijection in {lean}`LooseBicat D`. Here {lean}`F'` and {lean}`G'` are chosen conjoints of {lean}`f`
+and {lean}`g`, and {lean}`m'` and {lean}`n'` are chosen right adjoints of {lean}`m` and {lean}`n`,
+with the specified adjunctions {lean}`adjM` and {lean}`adjN`. -/
 def framedMateEquiv {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {m' : Loose b a} {n : Loose c d} {n' : Loose d c}
     (F' : Conjoint f) (G' : Conjoint g)
@@ -239,9 +253,9 @@ theorem framedMateEquiv_symm_apply {a b c d : D} {f : a ⟶ c} {g : b ⟶ d}
     (framedMateEquiv F' G' adjM adjN).symm β =
       (slideConjointEquiv F' G').symm ((Bicategory.mateEquiv adjN adjM).symm β) := (rfl)
 
-/-- On identity tight boundaries with the canonical `Conjoint.id` choices, the framed mate
-correspondence specializes to `Bicategory.conjugateEquiv` up to unitors. For other conjoint
-choices, use `framedMateEquiv_congr`. -/
+/-- On identity tight boundaries with the canonical {name}`Conjoint.id` choices, the framed mate
+correspondence specializes to {name}`Bicategory.conjugateEquiv` up to unitors. For other conjoint
+choices, use {forward}`framedMateEquiv_congr`. -/
 theorem framedMateEquiv_id_globular {a b : D}
     {m : Loose a b} {m' : Loose b a} {n : Loose a b} {n' : Loose b a}
     (adjM : Bicategory.Adjunction (B := LooseBicat D) (a := ⟨a⟩) (b := ⟨b⟩) m m')
@@ -321,7 +335,7 @@ theorem framedMateEquiv_cast {a b c d : D} {f f' : a ⟶ c} {g g' : b ⟶ d}
   rfl
 
 /-- When both companions and conjoints are present, the framed mate equals the conjugate
-of `slideCompanionEquiv` under the composite companion–conjoint and loose adjunctions. -/
+of {name}`slideCompanionEquiv` under the composite companion–conjoint and loose adjunctions. -/
 theorem framedMateEquiv_eq_conjugateEquiv_slideCompanionEquiv {a b c d : D}
     {f : a ⟶ c} {g : b ⟶ d}
     {m : Loose a b} {m' : Loose b a} {n : Loose c d} {n' : Loose d c}

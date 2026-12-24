@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence
 public import TauCeti.CategoryTheory.Exact.Functor
 import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of conflations
 
-For a fixed conflation class `E`, a conflation is not merely a proposition about a short complex:
+For a fixed conflation class $`E`, a conflation is not merely a proposition about a short complex:
 conflations and commutative diagrams between them form a category. This file realizes that
-category as the full subcategory of `ShortComplex C` on the distinguished kernel--cokernel pairs.
-Consequently, a morphism of conflations is exactly a ladder of two commuting squares with three
-vertical maps, and an isomorphism of conflations is exactly such a ladder whose vertical maps are
-isomorphisms.
+category as the full subcategory of {name (full := CategoryTheory.ShortComplex)}`ShortComplex` $`C`
+on the distinguished kernel--cokernel pairs. Consequently, a morphism of conflations is exactly a
+ladder of two commuting squares with three vertical maps, and an isomorphism of conflations is
+exactly such a ladder whose vertical maps are isomorphisms.
 
 The construction deliberately reuses Mathlib's category of short complexes. In particular,
 composition, identities, the preadditive structure, component functors, and the componentwise
 criterion for isomorphisms are inherited rather than duplicated.
 
-A short complex `F₁ ⟶ F₂ ⟶ F₃` of functors which is a conflation at every object is a functor to
-the category of conflations, and every functor to conflations arises in this way.
+A short complex $`F_1 \longrightarrow F_2 \longrightarrow F_3` of functors which is a conflation at
+every object is a functor to the category of conflations, and every functor to conflations arises in
+this way.
 
 Conflation-exact functors induce functors between conflation categories. Naturally isomorphic
 conflation-exact functors induce naturally isomorphic functors, and passage to the opposite
@@ -32,29 +36,34 @@ conflation class gives the expected equivalence on conflations.
 
 ## Main definitions and results
 
-* `TauCeti.ConflationClass.ConflationCategory`: the full subcategory of distinguished short
+* {forward}`TauCeti.ConflationClass.ConflationCategory`: the full subcategory of distinguished short
   complexes.
-* `TauCeti.ConflationClass.ConflationCategory.homMk` and `.isoMk`: constructors for maps and
+* {forward}`TauCeti.ConflationClass.ConflationCategory.homMk` and
+  {forward}`TauCeti.ConflationClass.ConflationCategory.isoMk`: constructors for maps and
   isomorphisms of conflations from their three components.
-* `TauCeti.ConflationClass.ConflationCategory.isIso_iff`: a map of conflations is an isomorphism
-  exactly when all three components are isomorphisms.
-* `TauCeti.ConflationClass.ConflationCategory.lift`: the functor to conflations given by a short
-  complex of functors which is a conflation at every object, with `lift_comp_π₁` and its siblings
-  recovering the three functors and `lift_eta` showing that every functor to conflations is one.
-* `TauCeti.ConflationClass.ConflationCategory.map`: the functor induced by a functor preserving
-  conflations, with `TauCeti.ExactStructure.ConflationCategory.map` as its exact-structure
-  specialization.
-* `TauCeti.ConflationClass.ConflationCategory.mapIdIso` and `.mapCompIso`: identity and composition
+* {forward}`TauCeti.ConflationClass.ConflationCategory.isIso_iff`: a map of conflations is an
+  isomorphism exactly when all three components are isomorphisms.
+* {forward}`TauCeti.ConflationClass.ConflationCategory.lift`: the functor to conflations given by a
+  short complex of functors which is a conflation at every object, with
+  {forward (full := TauCeti.ConflationClass.ConflationCategory.lift_comp_π₁)}`lift_comp_π₁` and its
+  siblings recovering the three functors and
+  {forward (full := TauCeti.ConflationClass.ConflationCategory.lift_eta)}`lift_eta` showing that
+  every functor to conflations is one.
+* {forward}`TauCeti.ConflationClass.ConflationCategory.map`: the functor induced by a functor
+  preserving conflations, with {forward}`TauCeti.ExactStructure.ConflationCategory.map` as its
+  exact-structure specialization.
+* {forward}`TauCeti.ConflationClass.ConflationCategory.mapIdIso` and
+  {forward}`TauCeti.ConflationClass.ConflationCategory.mapCompIso`: identity and composition
   coherence for the induced functor.
-* `TauCeti.ConflationClass.ConflationCategory.mapNatIso`: natural-isomorphism invariance of the
-  induced functor.
-* `TauCeti.ConflationClass.ConflationCategory.opEquivalence`: the equivalence
-  `E.ConflationCategoryᵒᵖ ≌ E.op.ConflationCategory`.
+* {forward}`TauCeti.ConflationClass.ConflationCategory.mapNatIso`: natural-isomorphism invariance of
+  the induced functor.
+* {forward}`TauCeti.ConflationClass.ConflationCategory.opEquivalence`: the equivalence between the
+  opposite of the conflation category of $`E` and the conflation category of $`E^{\mathrm{op}}`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Sections 2 and 5.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Sections 2 and 5.
 -/
 
 public section
@@ -69,7 +78,7 @@ namespace ConflationClass
 
 variable {C : Type u₁} [Category.{v₁} C] [Preadditive C]
 
-/-- The category of conflations of a conflation class `E`. Its objects are distinguished short
+/-- The category of conflations of a conflation class {lean}`E`. Its objects are distinguished short
 complexes, and its morphisms are arbitrary morphisms of the underlying short complexes. -/
 abbrev ConflationCategory (E : ConflationClass C) :=
   ObjectProperty.FullSubcategory (fun S : ShortComplex C ↦ E.Conflation S)
@@ -103,7 +112,7 @@ abbrev π₁Toπ₂ (E : ConflationClass C) : π₁ E ⟶ π₂ E :=
 abbrev π₂Toπ₃ (E : ConflationClass C) : π₂ E ⟶ π₃ E :=
   Functor.whiskerLeft (ι E) ShortComplex.π₂Toπ₃
 
-/-- The composite of the natural transformations `π₁Toπ₂ E` and `π₂Toπ₃ E` between the
+/-- The composite of the natural transformations {lean}`π₁Toπ₂ E` and {lean}`π₂Toπ₃ E` between the
 component functors is zero. -/
 @[reassoc (attr := simp)]
 theorem π₁Toπ₂_comp_π₂Toπ₃ (E : ConflationClass C) : π₁Toπ₂ E ≫ π₂Toπ₃ E = 0 := by
@@ -213,8 +222,8 @@ def opEquivalence (E : ConflationClass C) :
   (ObjectProperty.opEquivalence E.Conflation).symm.trans
     ((ShortComplex.opEquiv C).congrFullSubcategory E.op_conflation_inverseImage)
 
-/-- The underlying short complex of the opposite of a conflation is `S.unop.obj.op`: its arrows
-are `S.unop.obj.g.op` and `S.unop.obj.f.op`, so its outer terms are exchanged. -/
+/-- The underlying short complex of the opposite of a conflation is {lean}`S.unop.obj.op`: its
+arrows are {lean}`S.unop.obj.g.op` and {lean}`S.unop.obj.f.op`, so its outer terms are exchanged. -/
 @[simp]
 theorem opEquivalence_functor_obj_obj (E : ConflationClass C)
     (S : E.ConflationCategoryᵒᵖ) :
@@ -254,13 +263,14 @@ theorem opEquivalence_inverse_obj_unop_obj_X₃ (E : ConflationClass C)
     (S : E.op.ConflationCategory) :
     ((opEquivalence E).inverse.obj S).unop.obj.X₃ = Opposite.unop S.obj.X₁ := (rfl)
 
-/-- On morphisms, taking opposites applies `ShortComplex.opMap`, which reverses direction and sends
-`τ₁` to `τ₃.op`. -/
+/-- On morphisms, taking opposites applies {name}`ShortComplex.opMap`, which reverses direction and
+sends $`\tau_1` to $`\tau_3^{\mathrm{op}}`. -/
 theorem opEquivalence_functor_map_hom_heq (E : ConflationClass C)
     {S T : E.ConflationCategoryᵒᵖ} (a : S ⟶ T) :
     HEq ((opEquivalence E).functor.map a).hom (ShortComplex.opMap a.unop.hom) := HEq.rfl
 
-/-- On the first component, taking opposites reverses direction and sends `τ₁` to `τ₃.op`. -/
+/-- On the first component, taking opposites reverses direction and sends $`\tau_1` to
+$`\tau_3^{\mathrm{op}}`. -/
 @[simp]
 theorem opEquivalence_functor_map_hom_τ₁ (E : ConflationClass C)
     {S T : E.ConflationCategoryᵒᵖ} (a : S ⟶ T) :
@@ -270,7 +280,7 @@ theorem opEquivalence_functor_map_hom_τ₁ (E : ConflationClass C)
   (conj_eqToHom_iff_heq _ _ (opEquivalence_functor_obj_obj_X₁ E S)
     (opEquivalence_functor_obj_obj_X₁ E T)).2 HEq.rfl
 
-/-- On the middle component, taking opposites sends `τ₂` to `τ₂.op`. -/
+/-- On the middle component, taking opposites sends $`\tau_2` to $`\tau_2^{\mathrm{op}}`. -/
 @[simp]
 theorem opEquivalence_functor_map_hom_τ₂ (E : ConflationClass C)
     {S T : E.ConflationCategoryᵒᵖ} (a : S ⟶ T) :
@@ -280,7 +290,8 @@ theorem opEquivalence_functor_map_hom_τ₂ (E : ConflationClass C)
   (conj_eqToHom_iff_heq _ _ (opEquivalence_functor_obj_obj_X₂ E S)
     (opEquivalence_functor_obj_obj_X₂ E T)).2 HEq.rfl
 
-/-- On the third component, taking opposites reverses direction and sends `τ₃` to `τ₁.op`. -/
+/-- On the third component, taking opposites reverses direction and sends $`\tau_3` to
+$`\tau_1^{\mathrm{op}}`. -/
 @[simp]
 theorem opEquivalence_functor_map_hom_τ₃ (E : ConflationClass C)
     {S T : E.ConflationCategoryᵒᵖ} (a : S ⟶ T) :
@@ -290,13 +301,14 @@ theorem opEquivalence_functor_map_hom_τ₃ (E : ConflationClass C)
   (conj_eqToHom_iff_heq _ _ (opEquivalence_functor_obj_obj_X₃ E S)
     (opEquivalence_functor_obj_obj_X₃ E T)).2 HEq.rfl
 
-/-- On morphisms, unopposing applies `ShortComplex.unopMap`, which reverses direction and sends
-`τ₁` to `τ₃.unop`. -/
+/-- On morphisms, unopposing applies {name}`ShortComplex.unopMap`, which reverses direction and
+sends $`\tau_1` to $`\operatorname{unop}(\tau_3)`. -/
 theorem opEquivalence_inverse_map_unop_hom_heq (E : ConflationClass C)
     {S T : E.op.ConflationCategory} (a : S ⟶ T) :
     HEq ((opEquivalence E).inverse.map a).unop.hom (ShortComplex.unopMap a.hom) := HEq.rfl
 
-/-- On the first component, unopposing reverses direction and sends `τ₁` to `τ₃.unop`. -/
+/-- On the first component, unopposing reverses direction and sends $`\tau_1` to
+$`\operatorname{unop}(\tau_3)`. -/
 @[simp]
 theorem opEquivalence_inverse_map_unop_hom_τ₁ (E : ConflationClass C)
     {S T : E.op.ConflationCategory} (a : S ⟶ T) :
@@ -306,7 +318,7 @@ theorem opEquivalence_inverse_map_unop_hom_τ₁ (E : ConflationClass C)
   (conj_eqToHom_iff_heq _ _ (opEquivalence_inverse_obj_unop_obj_X₁ E T)
     (opEquivalence_inverse_obj_unop_obj_X₁ E S)).2 HEq.rfl
 
-/-- On the middle component, unopposing sends `τ₂` to `τ₂.unop`. -/
+/-- On the middle component, unopposing sends $`\tau_2` to $`\operatorname{unop}(\tau_2)`. -/
 @[simp]
 theorem opEquivalence_inverse_map_unop_hom_τ₂ (E : ConflationClass C)
     {S T : E.op.ConflationCategory} (a : S ⟶ T) :
@@ -316,7 +328,8 @@ theorem opEquivalence_inverse_map_unop_hom_τ₂ (E : ConflationClass C)
   (conj_eqToHom_iff_heq _ _ (opEquivalence_inverse_obj_unop_obj_X₂ E T)
     (opEquivalence_inverse_obj_unop_obj_X₂ E S)).2 HEq.rfl
 
-/-- On the third component, unopposing reverses direction and sends `τ₃` to `τ₁.unop`. -/
+/-- On the third component, unopposing reverses direction and sends $`\tau_3` to
+$`\operatorname{unop}(\tau_1)`. -/
 @[simp]
 theorem opEquivalence_inverse_map_unop_hom_τ₃ (E : ConflationClass C)
     {S T : E.op.ConflationCategory} (a : S ⟶ T) :
@@ -409,7 +422,7 @@ def mapCompιIso (F : Functor C D) [F.PreservesZeroMorphisms]
     map F hF ⋙ ι E' ≅ ι E ⋙ F.mapShortComplex :=
   ObjectProperty.liftCompιIso _ _ _
 
-/-- The forward component of `mapCompιIso` is the equality transport from the lifted object to
+/-- The forward component of {name}`mapCompιIso` is the equality transport from the lifted object to
 its componentwise image. -/
 @[simp]
 theorem mapCompιIso_hom_app (F : Functor C D) [F.PreservesZeroMorphisms]
@@ -418,7 +431,7 @@ theorem mapCompιIso_hom_app (F : Functor C D) [F.PreservesZeroMorphisms]
       eqToHom (map_obj_obj F hF S) := by
   rfl
 
-/-- The inverse component of `mapCompιIso` is the reverse equality transport. -/
+/-- The inverse component of {name}`mapCompιIso` is the reverse equality transport. -/
 @[simp]
 theorem mapCompιIso_inv_app (F : Functor C D) [F.PreservesZeroMorphisms]
     (hF : ∀ {S : ShortComplex C}, E.Conflation S → E'.Conflation (S.map F))
@@ -436,14 +449,15 @@ theorem map_id_obj_obj (S : E.ConflationCategory) :
     ((map (E := E) (E' := E) (Functor.id C) (fun hS ↦ hS)).obj S).obj = S.obj := by
   rfl
 
-/-- The forward component of `mapIdIso` is the equality transport to the original short complex. -/
+/-- The forward component of {name}`mapIdIso` is the equality transport to the original short
+complex. -/
 @[simp]
 theorem mapIdIso_hom_app_hom (S : E.ConflationCategory) :
     ((mapIdIso (E := E)).hom.app S).hom =
       eqToHom (map_id_obj_obj S) := by
   rfl
 
-/-- The inverse component of `mapIdIso` is the reverse equality transport. -/
+/-- The inverse component of {name}`mapIdIso` is the reverse equality transport. -/
 @[simp]
 theorem mapIdIso_inv_app_hom (S : E.ConflationCategory) :
     ((mapIdIso (E := E)).inv.app S).hom =
@@ -469,7 +483,7 @@ theorem map_comp_obj_obj {K : Type*} [Category* K] [Preadditive K]
       ((map F hF ⋙ map H hH).obj S).obj := by
   rfl
 
-/-- The forward component of `mapCompIso` is the equality transport between the two mapped
+/-- The forward component of {name}`mapCompIso` is the equality transport between the two mapped
 short complexes. -/
 @[simp]
 theorem mapCompIso_hom_app_hom {K : Type*} [Category* K] [Preadditive K]
@@ -481,7 +495,7 @@ theorem mapCompIso_hom_app_hom {K : Type*} [Category* K] [Preadditive K]
       eqToHom (map_comp_obj_obj F H hF hH S) := by
   rfl
 
-/-- The inverse component of `mapCompIso` is the reverse equality transport. -/
+/-- The inverse component of {name}`mapCompIso` is the reverse equality transport. -/
 @[simp]
 theorem mapCompIso_inv_app_hom {K : Type*} [Category* K] [Preadditive K]
     {E'' : ConflationClass K} (F : Functor C D) (H : Functor D K)
@@ -504,8 +518,9 @@ def mapNatIso (F G : Functor C D) [F.PreservesZeroMorphisms] [G.PreservesZeroMor
     apply ShortComplex.hom_ext
     all_goals exact e.hom.naturality _)
 
-/-- The `τ₁` component of `(mapNatIso F G hF hG e).hom` at `S` is `e.hom` at `S.obj.X₁`,
-transported along the identifications `map_obj_obj_X₁` for `F` and `G`. -/
+/-- The $`\tau_1` component of {lean}`(mapNatIso F G hF hG e).hom` at {lean}`S` is {lean}`e.hom` at
+{lean}`S.obj.X₁`, transported along the identifications {name}`map_obj_obj_X₁` for {lean}`F` and
+{lean}`G`. -/
 @[simp]
 theorem mapNatIso_hom_app_hom_τ₁ (F G : Functor C D)
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
@@ -517,8 +532,9 @@ theorem mapNatIso_hom_app_hom_τ₁ (F G : Functor C D)
         eqToHom (map_obj_obj_X₁ G hG S).symm :=
   (conj_eqToHom_iff_heq _ _ (map_obj_obj_X₁ F hF S) (map_obj_obj_X₁ G hG S)).2 HEq.rfl
 
-/-- The `τ₂` component of `(mapNatIso F G hF hG e).hom` at `S` is `e.hom` at `S.obj.X₂`,
-transported along the identifications `map_obj_obj_X₂` for `F` and `G`. -/
+/-- The $`\tau_2` component of {lean}`(mapNatIso F G hF hG e).hom` at {lean}`S` is {lean}`e.hom` at
+{lean}`S.obj.X₂`, transported along the identifications {name}`map_obj_obj_X₂` for {lean}`F` and
+{lean}`G`. -/
 @[simp]
 theorem mapNatIso_hom_app_hom_τ₂ (F G : Functor C D)
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
@@ -530,8 +546,9 @@ theorem mapNatIso_hom_app_hom_τ₂ (F G : Functor C D)
         eqToHom (map_obj_obj_X₂ G hG S).symm :=
   (conj_eqToHom_iff_heq _ _ (map_obj_obj_X₂ F hF S) (map_obj_obj_X₂ G hG S)).2 HEq.rfl
 
-/-- The `τ₃` component of `(mapNatIso F G hF hG e).hom` at `S` is `e.hom` at `S.obj.X₃`,
-transported along the identifications `map_obj_obj_X₃` for `F` and `G`. -/
+/-- The $`\tau_3` component of {lean}`(mapNatIso F G hF hG e).hom` at {lean}`S` is {lean}`e.hom` at
+{lean}`S.obj.X₃`, transported along the identifications {name}`map_obj_obj_X₃` for {lean}`F` and
+{lean}`G`. -/
 @[simp]
 theorem mapNatIso_hom_app_hom_τ₃ (F G : Functor C D)
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
@@ -543,8 +560,9 @@ theorem mapNatIso_hom_app_hom_τ₃ (F G : Functor C D)
         eqToHom (map_obj_obj_X₃ G hG S).symm :=
   (conj_eqToHom_iff_heq _ _ (map_obj_obj_X₃ F hF S) (map_obj_obj_X₃ G hG S)).2 HEq.rfl
 
-/-- The `τ₁` component of `(mapNatIso F G hF hG e).inv` at `S` is `e.inv` at `S.obj.X₁`,
-transported along the identifications `map_obj_obj_X₁` for `G` and `F`. -/
+/-- The $`\tau_1` component of {lean}`(mapNatIso F G hF hG e).inv` at {lean}`S` is {lean}`e.inv` at
+{lean}`S.obj.X₁`, transported along the identifications {name}`map_obj_obj_X₁` for {lean}`G` and
+{lean}`F`. -/
 @[simp]
 theorem mapNatIso_inv_app_hom_τ₁ (F G : Functor C D)
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
@@ -556,8 +574,9 @@ theorem mapNatIso_inv_app_hom_τ₁ (F G : Functor C D)
         eqToHom (map_obj_obj_X₁ F hF S).symm :=
   (conj_eqToHom_iff_heq _ _ (map_obj_obj_X₁ G hG S) (map_obj_obj_X₁ F hF S)).2 HEq.rfl
 
-/-- The `τ₂` component of `(mapNatIso F G hF hG e).inv` at `S` is `e.inv` at `S.obj.X₂`,
-transported along the identifications `map_obj_obj_X₂` for `G` and `F`. -/
+/-- The $`\tau_2` component of {lean}`(mapNatIso F G hF hG e).inv` at {lean}`S` is {lean}`e.inv` at
+{lean}`S.obj.X₂`, transported along the identifications {name}`map_obj_obj_X₂` for {lean}`G` and
+{lean}`F`. -/
 @[simp]
 theorem mapNatIso_inv_app_hom_τ₂ (F G : Functor C D)
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
@@ -569,8 +588,9 @@ theorem mapNatIso_inv_app_hom_τ₂ (F G : Functor C D)
         eqToHom (map_obj_obj_X₂ F hF S).symm :=
   (conj_eqToHom_iff_heq _ _ (map_obj_obj_X₂ G hG S) (map_obj_obj_X₂ F hF S)).2 HEq.rfl
 
-/-- The `τ₃` component of `(mapNatIso F G hF hG e).inv` at `S` is `e.inv` at `S.obj.X₃`,
-transported along the identifications `map_obj_obj_X₃` for `G` and `F`. -/
+/-- The $`\tau_3` component of {lean}`(mapNatIso F G hF hG e).inv` at {lean}`S` is {lean}`e.inv` at
+{lean}`S.obj.X₃`, transported along the identifications {name}`map_obj_obj_X₃` for {lean}`G` and
+{lean}`F`. -/
 @[simp]
 theorem mapNatIso_inv_app_hom_τ₃ (F G : Functor C D)
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
@@ -588,9 +608,10 @@ section Lift
 
 variable {B : Type*} [Category* B]
 
-/-- A short complex `F₁ ⟶ F₂ ⟶ F₃` of functors which is a conflation at every object, as a
-functor to the category of conflations. Its composites with `π₁`, `π₂` and `π₃` are `F₁`, `F₂`
-and `F₃` (`lift_comp_π₁` and its siblings). -/
+/-- A short complex $`F_1 \longrightarrow F_2 \longrightarrow F_3` of functors which is a conflation
+at every object, as a functor to the category of conflations. Its composites with {name}`π₁`,
+{name}`π₂` and {name}`π₃` are $`F_1`, $`F_2` and $`F_3` ({forward}`lift_comp_π₁` and its siblings).
+-/
 @[expose] def lift (S : ShortComplex (B ⥤ C))
     (hS : ∀ X, E.Conflation (S.map ((evaluation B C).obj X))) : B ⥤ E.ConflationCategory :=
   ObjectProperty.lift _ ((ShortComplex.functorEquivalence B C).functor.obj S) hS

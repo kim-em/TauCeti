@@ -7,15 +7,18 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.CategoryTheory.Exact.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact structures with a biexact tensor product
 
-An exact structure `E` on a monoidal additive category `C` is *monoidal* when the tensor product is
-biexact: for every object `X`, tensoring on the left with `X` and tensoring on the right with `X`
-carry `E`-conflations to `E`-conflations. This is the hypothesis under which the tensor product
-descends to a multiplication on the exact Grothendieck group, as split short exact sequences
-always do on split `K₀`.
+An exact structure $`E` on a monoidal additive category $`C` is _monoidal_ when the tensor product
+is biexact: for every object $`X`, tensoring on the left with $`X` and tensoring on the right with
+$`X` carry $`E`-conflations to $`E`-conflations. This is the hypothesis under which the tensor
+product descends to a multiplication on the exact Grothendieck group, as split short exact sequences
+always do on split $`K_0`.
 
 The motivating instance is the canonical exact structure on the abelian category of
 finite-dimensional representations of a monoid over a field: the tensor product over a field is
@@ -23,11 +26,11 @@ exact in each variable, while short exact sequences of representations need not 
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsMonoidal`: the tensor product of `C` is biexact for `E`.
+* {forward}`TauCeti.ExactStructure.IsMonoidal`: the tensor product of $`C` is biexact for $`E`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69, Section 5, for
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69, Section 5, for
   exact functors between exact categories.
 -/
 
@@ -44,7 +47,7 @@ namespace ExactStructure
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   [MonoidalCategory C] [MonoidalPreadditive C]
 
-/-- An exact structure on a monoidal additive category is **monoidal** when its tensor product is
+/-- An exact structure on a monoidal additive category is *monoidal* when its tensor product is
 biexact: tensoring on either side with a fixed object is a conflation-exact functor. -/
 class IsMonoidal (E : ExactStructure C) : Prop where
   /-- Tensoring on the left with a fixed object carries conflations to conflations. -/

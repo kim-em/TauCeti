@@ -7,28 +7,37 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double functors into products and the diagonal
 
-Given pseudo double categories `D` and `E`, the product `D × E` admits strict projection double
-functors `StrictPseudoDoubleFunctor.fst` and `StrictPseudoDoubleFunctor.snd`, and pairing
-operations `PrelaxDoubleFunctor.prod'`, `PseudoDoubleFunctor.prod'`, and
-`StrictPseudoDoubleFunctor.prod'` into `D × E`. Pairing satisfies the projection, uniqueness,
-and precomposition laws, yielding the diagonal `StrictPseudoDoubleFunctor.diag` as
-`(id D).prod' (id D)`.
+Given pseudo double categories $`D` and $`E`, the product $`D \times E` admits strict projection
+double functors
+{forward (full := TauCeti.StrictPseudoDoubleFunctor.fst)}`StrictPseudoDoubleFunctor.fst` and
+{forward (full := TauCeti.StrictPseudoDoubleFunctor.snd)}`StrictPseudoDoubleFunctor.snd`, and
+pairing operations {forward (full := TauCeti.PrelaxDoubleFunctor.prod')}`PrelaxDoubleFunctor.prod'`,
+{forward (full := TauCeti.PseudoDoubleFunctor.prod')}`PseudoDoubleFunctor.prod'`, and
+{forward (full := TauCeti.StrictPseudoDoubleFunctor.prod')}`StrictPseudoDoubleFunctor.prod'` into
+$`D \times E`. Pairing satisfies the projection, uniqueness, and precomposition laws, yielding the
+diagonal {forward (full := TauCeti.StrictPseudoDoubleFunctor.diag)}`StrictPseudoDoubleFunctor.diag`
+as $`\langle \operatorname{id}_D, \operatorname{id}_D \rangle`, the pairing of
+$`\operatorname{id}(D)` with itself.
 
-Whenever the two projections `fst D D` and `snd D D` coincide, the diagonal is a strict
-isomorphism of pseudo double categories (`StrictPseudoDoubleFunctor.diagIsoOfFstEqSnd`), with
-inverse `fst`.
+Whenever the two projections $`\operatorname{fst}(D, D)` and $`\operatorname{snd}(D, D)` coincide,
+the diagonal is a strict isomorphism of pseudo double categories
+({forward (full := TauCeti.StrictPseudoDoubleFunctor.diagIsoOfFstEqSnd)}`StrictPseudoDoubleFunctor.diagIsoOfFstEqSnd`),
+with inverse {forward (full := TauCeti.StrictPseudoDoubleFunctor.fst)}`fst`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §2 and Proposition 6.8
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §2 and Proposition 6.8
   ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Proposition 6.17).
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
 -/
 
 public section
@@ -115,7 +124,7 @@ end PrelaxDoubleFunctor
 namespace StrictPseudoDoubleFunctor
 
 variable (D E) in
-/-- First projection strict pseudo double functor from `D × E`. -/
+/-- First projection strict pseudo double functor from $`D \times E`. -/
 -- Exposed so `obj`, `map`, `mapLoose`, and `mapCell` reduce in dependent types.
 @[expose] def fst : StrictPseudoDoubleFunctor (D × E) D where
   toFunctor := CategoryTheory.Prod.fst D E
@@ -140,7 +149,7 @@ variable (D E) in
   mapComp_eq_eqToIso _ _ := (GlobularIso.eqToIso_rfl _).symm
 
 variable (D E) in
-/-- Second projection strict pseudo double functor from `D × E`. -/
+/-- Second projection strict pseudo double functor from $`D \times E`. -/
 -- Exposed so `obj`, `map`, `mapLoose`, and `mapCell` reduce in dependent types.
 @[expose] def snd : StrictPseudoDoubleFunctor (D × E) E where
   toFunctor := CategoryTheory.Prod.snd D E
@@ -334,8 +343,8 @@ theorem prod'_mapComp_inv (F : PseudoDoubleFunctor K D) (G : PseudoDoubleFunctor
     {a b c : K} (m : Loose a b) (n : Loose b c) :
     ((F.prod' G).mapComp m n).inv = ((F.mapComp m n).inv, (G.mapComp m n).inv) := (rfl)
 
-/-- The forward unit comparison of a composite with `fst` is the
-first component. -/
+/-- The forward unit comparison of a composite with
+{name (full := TauCeti.StrictPseudoDoubleFunctor.fst)}`fst` is the first component. -/
 @[simp↓]
 theorem comp_fst_mapUnit_hom (H : PseudoDoubleFunctor K (D × E))
     (a : K) :
@@ -346,8 +355,8 @@ theorem comp_fst_mapUnit_hom (H : PseudoDoubleFunctor K (D × E))
     StrictPseudoDoubleFunctor.fst_mapGlobular]
   exact PseudoDoubleCategory.id_vcomp _
 
-/-- The forward composition comparison of a composite with `fst` is the
-first component. -/
+/-- The forward composition comparison of a composite with
+{name (full := TauCeti.StrictPseudoDoubleFunctor.fst)}`fst` is the first component. -/
 @[simp↓]
 theorem comp_fst_mapComp_hom (H : PseudoDoubleFunctor K (D × E))
     {a b c : K} (m : Loose a b) (n : Loose b c) :
@@ -358,8 +367,8 @@ theorem comp_fst_mapComp_hom (H : PseudoDoubleFunctor K (D × E))
     StrictPseudoDoubleFunctor.fst_mapGlobular]
   exact PseudoDoubleCategory.id_vcomp _
 
-/-- The forward unit comparison of a composite with `snd` is the
-second component. -/
+/-- The forward unit comparison of a composite with
+{name (full := TauCeti.StrictPseudoDoubleFunctor.snd)}`snd` is the second component. -/
 @[simp↓]
 theorem comp_snd_mapUnit_hom (H : PseudoDoubleFunctor K (D × E))
     (a : K) :
@@ -370,8 +379,8 @@ theorem comp_snd_mapUnit_hom (H : PseudoDoubleFunctor K (D × E))
     StrictPseudoDoubleFunctor.snd_mapGlobular]
   exact PseudoDoubleCategory.id_vcomp _
 
-/-- The forward composition comparison of a composite with `snd` is the
-second component. -/
+/-- The forward composition comparison of a composite with
+{name (full := TauCeti.StrictPseudoDoubleFunctor.snd)}`snd` is the second component. -/
 @[simp↓]
 theorem comp_snd_mapComp_hom (H : PseudoDoubleFunctor K (D × E))
     {a b c : K} (m : Loose a b) (n : Loose b c) :
@@ -414,8 +423,9 @@ theorem prod'_comp_fst_snd (H : PseudoDoubleFunctor K (D × E)) :
     rw [prod'_mapComp_hom]
     exact Prod.ext (comp_fst_mapComp_hom H m n) (comp_snd_mapComp_hom H m n)
 
-/-- Two pseudo double functors into `D × E` agree if their composites with `fst` and `snd`
-agree. -/
+/-- Two pseudo double functors into $`D \times E` agree if their composites with
+{name (full := TauCeti.StrictPseudoDoubleFunctor.fst)}`fst` and
+{name (full := TauCeti.StrictPseudoDoubleFunctor.snd)}`snd` agree. -/
 theorem prod_ext {H₁ H₂ : PseudoDoubleFunctor K (D × E)}
     (h₁ : H₁.comp (StrictPseudoDoubleFunctor.fst D E).toPseudoDoubleFunctor =
       H₂.comp (StrictPseudoDoubleFunctor.fst D E).toPseudoDoubleFunctor)
@@ -499,8 +509,8 @@ theorem comp_prod' (H : StrictPseudoDoubleFunctor L K) (F : StrictPseudoDoubleFu
     H.comp (F.prod' G) = (H.comp F).prod' (H.comp G) :=
   ext_toPseudo (by simp)
 
-/-- Two strict pseudo double functors into `D × E` agree if their composites with `fst` and `snd`
-agree. -/
+/-- Two strict pseudo double functors into $`D \times E` agree if their composites with {name}`fst`
+and {name}`snd` agree. -/
 theorem prod_ext {H₁ H₂ : StrictPseudoDoubleFunctor K (D × E)}
     (h₁ : H₁.comp (fst D E) = H₂.comp (fst D E))
     (h₂ : H₁.comp (snd D E) = H₂.comp (snd D E)) :
@@ -510,7 +520,7 @@ theorem prod_ext {H₁ H₂ : StrictPseudoDoubleFunctor K (D × E)}
     (by simpa using congrArg toPseudoDoubleFunctor h₂))
 
 variable (D) in
-/-- The diagonal strict pseudo double functor `D ⥤ D × D`. -/
+/-- The diagonal strict pseudo double functor {lean}`D ⥤ D × D`. -/
 -- Exposed so `obj`, `map`, `mapLoose`, and `mapCell` reduce in dependent types.
 @[expose] def diag : StrictPseudoDoubleFunctor D (D × D) where
   toFunctor := Functor.diag D
@@ -586,8 +596,9 @@ theorem PseudoDoubleFunctor.comp_diag (F : PseudoDoubleFunctor K D) :
 
 namespace StrictPseudoDoubleFunctor
 
-/-- If the two projections `fst D D` and `snd D D` coincide (for example when `D` is terminal),
-the diagonal `D ⥤ D × D` is a strict pseudo double isomorphism with inverse `fst`. -/
+/-- If the two projections {lean}`fst D D` and {lean}`snd D D` coincide (for example when {lean}`D`
+is terminal), the diagonal {lean}`D ⥤ D × D` is a strict pseudo double isomorphism with inverse
+{name}`fst`. -/
 -- Exposed so `hom` and `inv` reduce definitionally in equivalence and adjunction types.
 @[expose] def diagIsoOfFstEqSnd (h : fst D D = snd D D) :
     PseudoDoubleIso D (D × D) where

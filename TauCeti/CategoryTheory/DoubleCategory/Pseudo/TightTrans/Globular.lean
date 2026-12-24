@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Prelax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Globular components of tight transformations
 
-A tight transformation whose tight components are identities induces natural transformations
-between the functors on globular hom-categories (`PrelaxTightTrans.toHomNatTrans`).
+A tight transformation whose tight components are identities induces natural transformations between
+the functors on globular hom-categories
+({forward (full := TauCeti.PrelaxTightTrans.toHomNatTrans)}`PrelaxTightTrans.toHomNatTrans`).
 Mathematically, these are the components of an icon between the induced functors on loose
-bicategories; compatibility with loose composition and units is not established here. Equality
-of the object maps is supplied explicitly, and the target hom-category is transported back to
-the source endpoints via `LooseHom.castFunctor`. The construction already works for prelax
-double functors, and therefore applies to lax, oplax and pseudo double functors.
+bicategories; compatibility with loose composition and units is not established here. Equality of
+the object maps is supplied explicitly, and the target hom-category is transported back to the
+source endpoints via {name (full := TauCeti.LooseHom.castFunctor)}`LooseHom.castFunctor`. The
+construction already works for prelax double functors, and therefore applies to lax, oplax and
+pseudo double functors.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, Remark 6.21 (arXiv numbering).
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, Remark 6.21 (arXiv numbering).
 -/
 
 public section
@@ -37,7 +42,7 @@ variable {D : Type u₁} [Category.{v₁} D] [PseudoDoubleCategory.{u₁, v₁, 
   {F G : PrelaxDoubleFunctor D E}
 
 /-- The natural transformation on globular hom-categories induced by a tight transformation
-with identity tight components. Equal object maps are identified using `h`. -/
+with identity tight components. Equal object maps are identified using {lean}`h`. -/
 def toHomNatTrans (τ : PrelaxTightTrans F G) (h : ∀ a, F.obj a = G.obj a)
     (hτ : ∀ a, τ.app a = eqToHom (h a)) (a b : D) :
     F.mapHomFunctor a b ⟶

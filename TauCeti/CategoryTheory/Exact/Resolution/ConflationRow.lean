@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Projective
 
+set_option doc.verso true
+
 /-!
 # A projective horseshoe step
 
@@ -14,7 +16,7 @@ Package a conflation between two fixed outer objects and the projective horsesho
 such rows. Both complete and unbounded resolutions iterate this construction; the step itself
 requires only the two outer conflations and projectivity of the right resolving term.
 
-See Bühler, *Exact categories*, Section 12, and Weibel, *An Introduction to Homological Algebra*,
+See Bühler, _Exact categories_, Section 12, and Weibel, _An Introduction to Homological Algebra_,
 Lemma 2.2.8.
 -/
 

@@ -9,30 +9,35 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal
 public import TauCeti.CategoryTheory.Bicategory.Functor.Cat
 import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bottom-preserving ordinal maps from mixed walking-adjunction cells
 
-Evaluate the finite-ordinal interpretation of a path from `plus` to `minus` at
-the empty ordinal. The result lies in the category of bottom-preserving simplex
-maps. The path `(fg)ⁿf` gives `[n]`, and this is a bijection on objects.
+Evaluate the finite-ordinal interpretation of a path from
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` at the empty ordinal. The result lies in the
+category of bottom-preserving simplex maps. The path $`(fg)^nf` gives $`[n]`, and this is a
+bijection on objects.
 
-The functor `botOrdinal` supplies the cells-to-ordinals direction of the mixed
-hom-category comparison. Appending `f` to a positive endopath corresponds to
-adjoining a bottom vertex; appending `g` to a mixed path forgets bottom
-preservation. The corresponding cell formulas describe these two whiskerings, and whiskering
-the counit by a mixed path gives the counit of the bottom-vertex adjunction. Adjunction
-transposition agrees with transposition of the interpreted ordinal maps.
+The functor {forward (full := TauCeti.WalkingAdjunction.botOrdinal)}`botOrdinal` supplies the
+cells-to-ordinals direction of the mixed hom-category comparison. Appending $`f` to a positive
+endopath corresponds to adjoining a bottom vertex; appending $`g` to a mixed path forgets bottom
+preservation. The corresponding cell formulas describe these two whiskerings, and whiskering the
+counit by a mixed path gives the counit of the bottom-vertex adjunction. Adjunction transposition
+agrees with transposition of the interpreted ordinal maps.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the finite-ordinal interpretation of the specified generating adjunction,
-including Mathlib's conversion of ordinary adjunctions to `Cat` by Joël Riou.
+including Mathlib's conversion of ordinary adjunctions to {name}`CategoryTheory.Cat` by Joël Riou.
 -/
 
 public noncomputable section
@@ -77,7 +82,7 @@ theorem plusOrdinal_obj_comp_g (p : plus ⟶ minus) :
   -- Cat's object formulas need the concrete categories behind the named endpoints.
   erw [Cat.Hom.comp_obj, ordinalInterpretation_map_g, botOrdinal_obj]
 
-/-- The path with `n` alternating pairs followed by `f` gives the ordinal `[n]`. -/
+/-- The path with {lean}`n` alternating pairs followed by {name}`f` gives the ordinal $`[n]`. -/
 @[simp]
 theorem botOrdinal_obj_loopPow_comp_f (n : ℕ) :
     botOrdinal.obj ((f ≫ g).loopPow n ≫ f) = BotPreserving.mk n := by
@@ -105,7 +110,7 @@ theorem botOrdinal_obj_eq (p : plus ⟶ minus) :
   conv_lhs => rw [← hp]
   exact botOrdinal_obj_loopPow_comp_f _
 
-/-- A path from plus to minus of length `2 * n + 1` represents the bottom ordinal `[n]`. -/
+/-- A path from plus to minus of length $`2 \cdot n + 1` represents the bottom ordinal $`[n]`. -/
 theorem botOrdinal_obj_eq_of_length {p : plus ⟶ minus} {n : ℕ}
     (h : p.length = 2 * n + 1) : botOrdinal.obj p = BotPreserving.mk n := by
   rw [botOrdinal_obj_eq, h]
@@ -117,7 +122,7 @@ theorem botOrdinal_obj_loopPow_comp_f_obj (X : BotPreserving) :
     botOrdinal.obj ((f ≫ g).loopPow X.obj.len ≫ f) = X := by
   rw [botOrdinal_obj_loopPow_comp_f]
 
-/-- Mixed paths correspond bijectively to the nonempty ordinals, including `[0]`. -/
+/-- Mixed paths correspond bijectively to the nonempty ordinals, including $`[0]`. -/
 theorem botOrdinal_obj_bijective : Function.Bijective botOrdinal.obj := by
   constructor
   · intro p q h
@@ -136,12 +141,12 @@ theorem loopPow_comp_f_botOrdinal_obj (p : plus ⟶ minus) :
   apply botOrdinal_obj_bijective.injective
   exact botOrdinal_obj_loopPow_comp_f_obj _
 
-/-- Every path from plus to minus starts with `f` followed by negative loops. -/
+/-- Every path from plus to minus starts with {name}`f` followed by negative loops. -/
 theorem eq_f_comp_gf_loopPow (p : plus ⟶ minus) :
     p = f ≫ (g ≫ f).loopPow (botOrdinal.obj p).obj.len := by
   rw [f_comp_gf_loopPow, loopPow_comp_f_botOrdinal_obj]
 
-/-- Whiskering a positive cell by `f` freely adjoins a bottom vertex to its ordinal map. -/
+/-- Whiskering a positive cell by {name}`f` freely adjoins a bottom vertex to its ordinal map. -/
 theorem botOrdinal_map_whiskerRight_f {p q : plus ⟶ plus} (α : p ⟶ q) :
     botOrdinal.map (α ▷ f) = eqToHom (botOrdinal_obj_comp_f p) ≫
       adjoinBot.map (plusOrdinal.map α) ≫ eqToHom (botOrdinal_obj_comp_f q).symm := by
@@ -151,7 +156,7 @@ theorem botOrdinal_map_whiskerRight_f {p q : plus ⟶ plus} (α : p ⟶ q) :
   exact ordinalInterpretation.map₂_whiskerRight_app_heq α f adjoinBot
     (congrArg Cat.Hom.toFunctor ordinalInterpretation_map_f) .star
 
-/-- Whiskering a mixed cell by `g` forgets bottom preservation of its ordinal map. -/
+/-- Whiskering a mixed cell by {name}`g` forgets bottom preservation of its ordinal map. -/
 theorem plusOrdinal_map_whiskerRight_g {p q : plus ⟶ minus} (α : p ⟶ q) :
     plusOrdinal.map (α ▷ g) = eqToHom (plusOrdinal_obj_comp_g p) ≫
       forgetBot.map (botOrdinal.map α) ≫ eqToHom (plusOrdinal_obj_comp_g q).symm := by
@@ -161,7 +166,7 @@ theorem plusOrdinal_map_whiskerRight_g {p q : plus ⟶ minus} (α : p ⟶ q) :
   exact ordinalInterpretation.map₂_whiskerRight_app_heq α g forgetBot
     (congrArg Cat.Hom.toFunctor ordinalInterpretation_map_g) .star
 
-/-- Appending the comonad `g ≫ f` forgets bottom preservation and adjoins a new bottom
+/-- Appending the comonad $`g \gg f` forgets bottom preservation and adjoins a new bottom
 vertex. -/
 theorem botOrdinal_obj_comp_g_comp_f (q : plus ⟶ minus) :
     botOrdinal.obj (q ≫ g ≫ f) = adjoinBot.obj (forgetBot.obj (botOrdinal.obj q)) := by
@@ -204,7 +209,7 @@ theorem plusOrdinal_map_homEquiv₂ {p : plus ⟶ plus} {q : plus ⟶ minus}
     heq_comp_eqToHom_iff]
   rfl
 
-/-- Appending `g` and interpreting the resulting positive cell agrees with
+/-- Appending {name}`g` and interpreting the resulting positive cell agrees with
 interpreting the mixed cell and forgetting bottom preservation, on full functors. -/
 theorem postcomp_g_comp_plusOrdinal :
     postcomp plus g ⋙ plusOrdinal = botOrdinal ⋙ forgetBot := by
@@ -212,7 +217,7 @@ theorem postcomp_g_comp_plusOrdinal :
   intro p q α
   exact plusOrdinal_map_whiskerRight_g α
 
-/-- The unit whiskered by `f` inserts a vertex above the bottom vertex. -/
+/-- The unit whiskered by {name}`f` inserts a vertex above the bottom vertex. -/
 @[simp]
 theorem botOrdinal_map_unit_whiskerRight :
     botOrdinal.map (unit ▷ f) = BotPreserving.δ (0 : Fin 1) := by
@@ -224,7 +229,7 @@ theorem botOrdinal_map_unit_whiskerRight :
   exact (BotPreserving.hom_toOrderHom_zero _).trans
     (BotPreserving.hom_toOrderHom_zero _).symm
 
-/-- Whiskering the counit by `f` collapses the two vertices to the bottom vertex. -/
+/-- Whiskering the counit by {name}`f` collapses the two vertices to the bottom vertex. -/
 @[simp]
 theorem botOrdinal_map_whiskerLeft_counit :
     botOrdinal.map (f ◁ counit) = BotPreserving.σ (0 : Fin 1) := by
@@ -234,13 +239,15 @@ theorem botOrdinal_map_whiskerLeft_counit :
   change (_ : Fin 1) = _
   exact Subsingleton.elim _ _
 
-/-- Under `botOrdinal`, `unit ▷ f` is the map `[0] ⟶ [1]` sending `0` to `0`. -/
+/-- Under {name}`botOrdinal`, {lean}`unit ▷ f` is the map $`[0] \longrightarrow [1]` sending $`0` to
+$`0`. -/
 theorem botOrdinal_map_unit_whiskerRight_apply :
     (botOrdinal.map (unit ▷ f)).hom.toOrderHom (0 : Fin 1) = (0 : Fin 2) := by
   rw [botOrdinal_map_unit_whiskerRight]
   exact BotPreserving.hom_toOrderHom_zero _
 
-/-- Composing the interpreted `unit ▷ f` with `f ◁ counit` gives the identity on `[0]`. -/
+/-- Composing the interpreted {lean}`unit ▷ f` with {lean}`f ◁ counit` gives the identity on $`[0]`.
+-/
 theorem botOrdinal_map_unit_whiskerRight_comp_whiskerLeft_counit :
     botOrdinal.map (unit ▷ f) ≫ eqToHom (by rw [Strict.assoc]) ≫
         botOrdinal.map (f ◁ counit) =
@@ -274,7 +281,7 @@ private theorem botOrdinal_map_whiskerRight_heq
   have hmap := plusOrdinal.map_heq (by rw [Strict.assoc, hr]) (by rw [Strict.assoc, hr]) hassoc
   exact hg.symm.trans (hmap.trans hplus)
 
-/-- The source boundary of a doubly whiskered unit under `botOrdinal`. -/
+/-- The source boundary of a doubly whiskered unit under {name}`botOrdinal`. -/
 theorem botOrdinal_obj_unit_whiskered_src (a b : ℕ) :
     botOrdinal.obj (((f ≫ g).loopPow a ≫ 𝟙 plus) ≫ ((f ≫ g).loopPow b ≫ f)) =
       BotPreserving.mk (a + b) := by
@@ -282,7 +289,7 @@ theorem botOrdinal_obj_unit_whiskered_src (a b : ℕ) :
   simp only [length_comp, length_id, length_f, length_fg_loopPow]
   omega
 
-/-- The target boundary of a doubly whiskered unit under `botOrdinal`. -/
+/-- The target boundary of a doubly whiskered unit under {name}`botOrdinal`. -/
 theorem botOrdinal_obj_unit_whiskered_tgt (a b : ℕ) :
     botOrdinal.obj (((f ≫ g).loopPow a ≫ (f ≫ g)) ≫ ((f ≫ g).loopPow b ≫ f)) =
       BotPreserving.mk (a + b + 1) := by
@@ -290,7 +297,7 @@ theorem botOrdinal_obj_unit_whiskered_tgt (a b : ℕ) :
   simp only [length_comp, length_f, length_g, length_fg_loopPow]
   omega
 
-/-- The source boundary of a doubly whiskered counit under `botOrdinal`. -/
+/-- The source boundary of a doubly whiskered counit under {name}`botOrdinal`. -/
 theorem botOrdinal_obj_counit_whiskered_src (a b : ℕ) :
     botOrdinal.obj ((((f ≫ g).loopPow a ≫ f) ≫ (g ≫ f)) ≫ (g ≫ f).loopPow b) =
       BotPreserving.mk (a + b + 1) := by
@@ -298,7 +305,7 @@ theorem botOrdinal_obj_counit_whiskered_src (a b : ℕ) :
   simp only [length_comp, length_f, length_g, length_fg_loopPow, length_gf_loopPow]
   omega
 
-/-- The target boundary of a doubly whiskered counit under `botOrdinal`. -/
+/-- The target boundary of a doubly whiskered counit under {name}`botOrdinal`. -/
 theorem botOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
     botOrdinal.obj ((((f ≫ g).loopPow a ≫ f) ≫ 𝟙 minus) ≫ (g ≫ f).loopPow b) =
       BotPreserving.mk (a + b) := by
@@ -306,7 +313,7 @@ theorem botOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
   simp only [length_comp, length_id, length_f, length_fg_loopPow, length_gf_loopPow]
   omega
 
-/-- Any doubly whiskered generating unit into `plus ⟶ minus` acts under `botOrdinal`
+/-- Any doubly whiskered generating unit into {lean}`plus ⟶ minus` acts under {name}`botOrdinal`
 as the corresponding bottom-preserving coface map. -/
 theorem botOrdinal_map_unit_whiskered (a b : ℕ) :
     botOrdinal.map (((f ≫ g).loopPow a ◁ unit) ▷ ((f ≫ g).loopPow b ≫ f)) ≍
@@ -318,7 +325,7 @@ theorem botOrdinal_map_unit_whiskered (a b : ℕ) :
   · refine (plusOrdinal_map_unit_whiskered (n := a) (m := b + 1) (k := a + b) (by omega)).trans ?_
     exact heq_of_eq (by rw [forgetBot_map_δ, Fin.succ_mk])
 
-/-- Any doubly whiskered generating counit into `plus ⟶ minus` acts under `botOrdinal`
+/-- Any doubly whiskered generating counit into {lean}`plus ⟶ minus` acts under {name}`botOrdinal`
 as the corresponding bottom-preserving codegeneracy map. -/
 theorem botOrdinal_map_counit_whiskered (a b : ℕ) :
     botOrdinal.map ((((f ≫ g).loopPow a ≫ f) ◁ counit) ▷ (g ≫ f).loopPow b) ≍

@@ -13,28 +13,34 @@ public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Facto
 public import TauCeti.CategoryTheory.Functor.EpiMono
 public import TauCeti.CategoryTheory.Limits.Shapes.Images
 public import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal-form factorization in the walking adjunction
 
-Every 2-cell in any of the four hom-categories of `TauCeti.WalkingAdjunction` admits a unique
+Every 2-cell in any of the four hom-categories of {name}`TauCeti.WalkingAdjunction` admits a unique
 epi-mono factorization, in which the epimorphism is a composite of doubly whiskered counits and the
-monomorphism is a composite of doubly whiskered units (the Schanuel–Street normal form).
-Conversely, every composite of doubly whiskered units is a monomorphism and every composite of
-doubly whiskered counits is an epimorphism; in particular, `unit` is not an epimorphism and
-`counit` is not a monomorphism.
+monomorphism is a composite of doubly whiskered units (the Schanuel–Street normal form). Conversely,
+every composite of doubly whiskered units is a monomorphism and every composite of doubly whiskered
+counits is an epimorphism; in particular, {forward_lean (ns := TauCeti.WalkingAdjunction)}`unit` is
+not an epimorphism and {forward_lean (ns := TauCeti.WalkingAdjunction)}`counit` is not a
+monomorphism.
 
 The proofs transport skeletality, strong epi-mono factorizations, and induction principles across
-the four simplex isomorphisms `plusSimplexIso`, `botSimplexIso`, `topSimplexIso`, and
-`intervalSimplexIso`, using the whiskered unit and counit actions on the four concrete ordinal
-interpretations.
+the four simplex isomorphisms {forward_lean (ns := TauCeti.WalkingAdjunction)}`plusSimplexIso`,
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`botSimplexIso`,
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`topSimplexIso`, and
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`intervalSimplexIso`, using the whiskered unit and
+counit actions on the four concrete ordinal interpretations.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section
@@ -410,7 +416,7 @@ theorem epi_iff_mem_counitGenerator_multiplicativeClosure
       (MorphismProperty.epimorphisms (a ⟶ b))).mpr
       (fun _ _ _ hg ↦ epi_of_counitGenerator hg) _ h
 
-/-- **Normal-form existence**: every 2-cell in the walking adjunction factors as a composite of
+/-- *Normal-form existence*: every 2-cell in the walking adjunction factors as a composite of
 doubly whiskered counits followed by a composite of doubly whiskered units. -/
 theorem exists_normalForm {a b : WalkingAdjunction} {p q : a ⟶ b} (α : p ⟶ q) :
     ∃ (r : a ⟶ b) (e : p ⟶ r) (m : r ⟶ q),
@@ -430,7 +436,7 @@ theorem epi_mono_factorization_unique {a b : WalkingAdjunction} {p q r₁ r₂ :
   Limits.epi_mono_factorization_unique_of_skeletal (skeletal a b)
     (fun g _ ↦ eq_id_of_isIso g) e₁ m₁ fac₁ e₂ m₂ fac₂
 
-/-- **Normal-form uniqueness**: any two normal-form factorizations of a 2-cell in the walking
+/-- *Normal-form uniqueness*: any two normal-form factorizations of a 2-cell in the walking
 adjunction into a composite of counits followed by a composite of units are equal. -/
 theorem normalForm_unique {a b : WalkingAdjunction} {p q r₁ r₂ : a ⟶ b} {α : p ⟶ q}
     (e₁ : p ⟶ r₁) (m₁ : r₁ ⟶ q)

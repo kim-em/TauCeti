@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic
 
+set_option doc.verso true
+
 /-!
 # Pasting squares with represented boundaries
 
@@ -23,8 +25,8 @@ induced bicategories; they are not asserted here.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Proposition 3.13.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Proposition 3.13.
 -/
 
 public section
@@ -38,8 +40,8 @@ open CategoryTheory StrictDoubleCategory
 variable {O : Type u} {H : Quiver.{h} O} {V : Quiver.{v} O}
   (D : ImplicitDoubleCategory.{s} O H V)
 
-/-- A square has singleton paths on all four boundaries, with horizontal generators `p,q`
-and vertical generators `l,r`. No representation choice is needed to specify its cells. -/
+/-- A square has singleton paths on all four boundaries, with horizontal generators $`p,q`
+and vertical generators $`l,r`. No representation choice is needed to specify its cells. -/
 abbrev Square {a b c d : O} (p : @Quiver.Hom O H a b) (q : @Quiver.Hom O H c d)
     (l : @Quiver.Hom O V a c) (r : @Quiver.Hom O V b d) :=
   D.Cell (@Quiver.Hom.toPath O H _ _ p) (@Quiver.Hom.toPath O H _ _ q)

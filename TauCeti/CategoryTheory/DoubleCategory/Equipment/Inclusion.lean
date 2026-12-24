@@ -10,46 +10,51 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjuncti
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Postcomp.FullyFaithful
 import TauCeti.CategoryTheory.DoubleCategory.Equipment.Restriction.Opposite
 import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels, cokernels, inclusions, and covers in an equipment
 
-In a pseudo double category equipped with companions and conjoints, a tight arrow `f : a ⟶ b`
-has:
-* a **kernel** `f_! ⊙ f^*` witnessing the restriction of `U_b` along `(f, f)`, and
-* a **cokernel** `f^* ⊙ f_!` witnessing the extension of `U_a` along `(f, f)`.
+In a pseudo double category equipped with companions and conjoints, a tight arrow
+$`f : a \longrightarrow b` has:
+* a *kernel* $`f_! \odot f^*` witnessing the restriction of $`U_b` along $`(f, f)`, and
+* a *cokernel* $`f^* \odot f_!` witnessing the extension of $`U_a` along $`(f, f)`.
 
-A tight arrow `f : a ⟶ b` is an **inclusion** (`IsInclusion f`) when its unit cell `U_f` is
-cartesian, and a **cover** (`IsCover f`) when `U_f` is opcartesian. When `f` admits a companion
-and a conjoint, `IsInclusion f` is equivalent both to invertibility of the companion–conjoint
-adjunction unit `U_a ⇒ f_! ⊙ f^*` and to full faithfulness of postcomposition by `f_!` in
-`LooseBicat D`; dually, `IsCover f` is equivalent to invertibility of the adjunction counit
-`f^* ⊙ f_! ⇒ U_b`.
+A tight arrow $`f : a \longrightarrow b` is an *inclusion* ({forward}`TauCeti.IsInclusion` of $`f`)
+when its unit cell $`U_f` is cartesian, and a *cover* ({forward}`TauCeti.IsCover` of $`f`) when
+$`U_f` is opcartesian. When $`f` admits a companion and a conjoint, {forward}`TauCeti.IsInclusion`
+of $`f` is equivalent both to invertibility of the companion–conjoint adjunction unit
+$`U_a \Rightarrow f_! \odot f^*` and to full faithfulness of postcomposition by $`f_!` in
+{forward_lean (ns := TauCeti.IsEquipment)}`LooseBicat D`; dually, {forward}`TauCeti.IsCover` of $`f`
+is equivalent to invertibility of the adjunction counit $`f^* \odot f_! \Rightarrow U_b`.
 
 ## Main definitions and results
 
-* `TauCeti.IsInclusion`, `TauCeti.IsCover`: cartesian and opcartesian unit-cell predicates,
-  isomorphisms and identities as inclusions and covers, closure under composition, left/right
-  cancellation, and tight/loose opposite dualities.
-* `TauCeti.Restriction.kernelCell`, `TauCeti.Restriction.kernel`: choice-free kernel `f_! ⊙ f^*`
-  of a companion–conjoint pair for `f`.
-* `TauCeti.Extension.cokernelCell`, `TauCeti.Extension.cokernel`: choice-free cokernel
-  `f^* ⊙ f_!` of a companion–conjoint pair for `f`.
-* `TauCeti.isInclusion_iff_isIso_adjunction_unit`,
-  `TauCeti.isInclusion_iff_fullyFaithful_postcomp`,
-  `TauCeti.isCover_iff_isIso_adjunction_counit`.
-* `TauCeti.IsEquipment.kernel`, `TauCeti.IsEquipment.cokernel` and their comparisons with
-  `restrict` / `extend`.
+* {forward}`TauCeti.IsInclusion`, {forward}`TauCeti.IsCover`: cartesian and opcartesian unit-cell
+  predicates, isomorphisms and identities as inclusions and covers, closure under composition,
+  left/right cancellation, and tight/loose opposite dualities.
+* {forward}`TauCeti.Restriction.kernelCell`, {forward}`TauCeti.Restriction.kernel`: choice-free
+  kernel $`f_! \odot f^*` of a companion–conjoint pair for $`f`.
+* {forward}`TauCeti.Extension.cokernelCell`, {forward}`TauCeti.Extension.cokernel`: choice-free
+  cokernel $`f^* \odot f_!` of a companion–conjoint pair for $`f`.
+* {forward}`TauCeti.isInclusion_iff_isIso_adjunction_unit`,
+  {forward}`TauCeti.isInclusion_iff_fullyFaithful_postcomp`,
+  {forward}`TauCeti.isCover_iff_isIso_adjunction_counit`.
+* {forward}`TauCeti.IsEquipment.kernel`, {forward}`TauCeti.IsEquipment.cokernel` and their
+  comparisons with {name (full := TauCeti.IsEquipment.restrict)}`restrict` /
+  {name (full := TauCeti.IsEquipment.extend)}`extend`.
 
 ## References
 
-* K. Hoshino and H. Nasu, *Double categories of relations relative to factorisation systems*,
-  Applied Categorical Structures **33** (2025), no. 2
+* K. Hoshino and H. Nasu, _Double categories of relations relative to factorisation systems_,
+  Applied Categorical Structures *33* (2025), no. 2
   ([arXiv:2310.19428v3](https://arxiv.org/abs/2310.19428v3)), Definition 3.1.3 (arXiv numbering).
-* M. Lambert, *Double categories of relations*, Theory and Applications of Categories **38** (2022),
+* M. Lambert, _Double categories of relations_, Theory and Applications of Categories *38* (2022),
   no. 33, 1249–1283 ([arXiv:2107.07621v2](https://arxiv.org/abs/2107.07621v2)), Definition 2.4.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
   §4 (arXiv numbering).
 -/
 
@@ -69,13 +74,13 @@ section Struct
 
 variable [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- A tight arrow `f` is an **inclusion** if its unit cell `U_f` is cartesian (Hoshino–Nasu,
+/-- A tight arrow {lean}`f` is an *inclusion* if its unit cell $`U_f` is cartesian (Hoshino–Nasu,
 Definition 3.1.3; Lambert, Definition 2.4). -/
 class IsInclusion {a b : D} (f : a ⟶ b) : Prop where
   /-- The unit cell of an inclusion is cartesian. -/
   isCartesianCell_unitCell : IsCartesianCell (unitCell f)
 
-/-- A tight arrow `f` is a **cover** if its unit cell `U_f` is opcartesian (Hoshino–Nasu,
+/-- A tight arrow {lean}`f` is a *cover* if its unit cell $`U_f` is opcartesian (Hoshino–Nasu,
 Definition 3.1.3; Lambert, Definition 2.4). -/
 class IsCover {a b : D} (f : a ⟶ b) : Prop where
   /-- The unit cell of a cover is opcartesian. -/
@@ -153,7 +158,8 @@ instance isCover_comp {a b c : D} (f : a ⟶ b) (g : b ⟶ c)
     rw [← PseudoDoubleCategory.unitCell_comp f g rfl]
     exact inferInstance
 
-/-- Left factor cancellation for inclusions: if `f ≫ g` and `g` are inclusions, so is `f`. -/
+/-- Left factor cancellation for inclusions: if $`f \gg g` and {lean}`g` are inclusions, so is
+{lean}`f`. -/
 theorem IsInclusion.of_isInclusion_comp_right {a b c : D} (f : a ⟶ b) (g : b ⟶ c)
     [IsInclusion (f ≫ g)] [IsInclusion g] : IsInclusion f where
   isCartesianCell_unitCell := by
@@ -162,7 +168,8 @@ theorem IsInclusion.of_isInclusion_comp_right {a b c : D} (f : a ⟶ b) (g : b �
       exact inferInstance
     exact IsCartesianCell.of_vcomp (unitCell f) (unitCell g) rfl rfl
 
-/-- Right factor cancellation for covers: if `f ≫ g` and `f` are covers, so is `g`. -/
+/-- Right factor cancellation for covers: if $`f \gg g` and {lean}`f` are covers, so is {lean}`g`.
+-/
 theorem IsCover.of_isCover_comp_left {a b c : D} (f : a ⟶ b) (g : b ⟶ c)
     [IsCover (f ≫ g)] [IsCover f] : IsCover g where
   isOpcartesianCell_unitCell := by
@@ -179,13 +186,14 @@ section KernelsAndCokernels
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- The kernel cell `f_! ⊙ f^* ⇒ U_b` over `(f, f)` built from a companion and conjoint of `f`. -/
+/-- The kernel cell $`f_! \odot f^* \Rightarrow U_b` over $`(f, f)` built from a companion and
+conjoint of {lean}`f`. -/
 def Restriction.kernelCell {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Cell (F.loose ⊙ G.loose) (looseId b) f f :=
   vcomp (hcomp F.counit G.counit) (rightUnitor (looseId b)) (Category.comp_id f)
     (Category.comp_id f)
 
-/-- Defining formula for `Restriction.kernelCell`. -/
+/-- Defining formula for {name}`Restriction.kernelCell`. -/
 theorem Restriction.kernelCell_def {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Restriction.kernelCell F G =
       vcomp (hcomp F.counit G.counit) (rightUnitor (looseId b)) (Category.comp_id f)
@@ -232,9 +240,10 @@ instance Restriction.isCartesianCell_kernelCell {a b : D} {f : a ⟶ b}
   rw [hcomp_rightUnitor_vcomp_kernelCell]
   exact (Restriction.ofCompanionConjoint F (looseId b) G).isCartesianCell
 
-/-- Choice-free restriction packaging `f_! ⊙ f^*` as the kernel of `f` via `F` and `G`
-(Hoshino–Nasu, Definition 3.1.3; Lambert, Definition 2.4). Exposed so `loose` and `cell` types
-reduce definitionally. -/
+/-- Choice-free restriction packaging $`f_! \odot f^*` as the kernel of {lean}`f` via {lean}`F` and
+{lean}`G` (Hoshino–Nasu, Definition 3.1.3; Lambert, Definition 2.4). Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 noncomputable def Restriction.kernel {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Restriction f (looseId b) f :=
@@ -248,8 +257,8 @@ theorem Restriction.kernel_loose {a b : D} {f : a ⟶ b} (F : Companion f) (G : 
 theorem Restriction.kernel_cell {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     (Restriction.kernel F G).cell = Restriction.kernelCell F G := (rfl)
 
-/-- Vertically composing the companion–conjoint adjunction unit with `Restriction.kernelCell`
-recovers the unit cell `U_f`. -/
+/-- Vertically composing the companion–conjoint adjunction unit with {name}`Restriction.kernelCell`
+recovers the unit cell $`U_f`. -/
 theorem Companion.adjunction_unit_vcomp_kernelCell {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
     vcomp (F.adjunction G).unit (Restriction.kernelCell F G)
@@ -267,8 +276,9 @@ theorem Companion.adjunction_unit_vcomp_kernelCell {a b : D} {f : a ⟶ b}
       (hcomp (unitCell f) (unitCell f)) (rightUnitor (looseId b)) (f₁₂ := f) (g₁₂ := f)]
   exact PseudoDoubleCategory.rightUnitorInv_vcomp_hcomp_unitCell_vcomp_rightUnitor (unitCell f)
 
-/-- A tight arrow `f` with a companion and conjoint is an inclusion iff the adjunction unit
-`U_a ⇒ f_! ⊙ f^*` is invertible (Hoshino–Nasu, Definition 3.1.3; Lambert, Definition 2.4). -/
+/-- A tight arrow {lean}`f` with a companion and conjoint is an inclusion iff the adjunction unit
+$`U_a \Rightarrow f_! \odot f^*` is invertible (Hoshino–Nasu, Definition 3.1.3; Lambert, Definition
+2.4). -/
 theorem isInclusion_iff_isIso_adjunction_unit {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
     IsInclusion f ↔ IsIso (F.adjunction G).unit := by
@@ -288,8 +298,8 @@ theorem isInclusion_iff_isIso_adjunction_unit {a b : D} {f : a ⟶ b}
     exact isCartesianCell_vcomp_of_eq (F.adjunction G).unit (Restriction.kernelCell F G)
       (Category.id_comp f) (Category.id_comp f)
 
-/-- A tight arrow `f` with a companion and conjoint is an inclusion iff postcomposition with `f_!`
-is fully faithful on every hom-category of `LooseBicat D`. -/
+/-- A tight arrow {lean}`f` with a companion and conjoint is an inclusion iff postcomposition with
+$`f_!` is fully faithful on every hom-category of {lean}`LooseBicat D`. -/
 theorem isInclusion_iff_fullyFaithful_postcomp {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
     IsInclusion f ↔
@@ -298,13 +308,14 @@ theorem isInclusion_iff_fullyFaithful_postcomp {a b : D} {f : a ⟶ b}
   (isInclusion_iff_isIso_adjunction_unit F G).trans
     (F.adjunction G).isIso_unit_iff_fullyFaithful_postcomp
 
-/-- The cokernel cell `U_a ⇒ f^* ⊙ f_!` over `(f, f)` built from a companion and conjoint of `f`. -/
+/-- The cokernel cell $`U_a \Rightarrow f^* \odot f_!` over $`(f, f)` built from a companion and
+conjoint of {lean}`f`. -/
 def Extension.cokernelCell {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Cell (looseId a) (G.loose ⊙ F.loose) f f :=
   vcomp (rightUnitorInv (looseId a)) (hcomp G.unit F.unit) (Category.id_comp f)
     (Category.id_comp f)
 
-/-- Defining formula for `Extension.cokernelCell`. -/
+/-- Defining formula for {name}`Extension.cokernelCell`. -/
 theorem Extension.cokernelCell_def {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Extension.cokernelCell F G =
       vcomp (rightUnitorInv (looseId a)) (hcomp G.unit F.unit) (Category.id_comp f)
@@ -327,9 +338,10 @@ instance Extension.isOpcartesianCell_cokernelCell {a b : D} {f : a ⟶ b}
   rw [← tightOp_kernelCell_unop F G]
   exact (isCartesianCell_tightOp_iff _).mp (Restriction.isCartesianCell_kernelCell _ _)
 
-/-- Choice-free extension packaging `f^* ⊙ f_!` as the cokernel of `f` via `F` and `G`
-(Hoshino–Nasu, Definition 3.1.3; Lambert, Definition 2.4). Exposed so `loose` and `cell` types
-reduce definitionally. -/
+/-- Choice-free extension packaging $`f^* \odot f_!` as the cokernel of {lean}`f` via {lean}`F` and
+{lean}`G` (Hoshino–Nasu, Definition 3.1.3; Lambert, Definition 2.4). Exposed so
+{name (full := TauCeti.Restriction.loose)}`loose` and
+{name (full := TauCeti.Restriction.cell)}`cell` types reduce definitionally. -/
 @[expose]
 noncomputable def Extension.cokernel {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     Extension f (looseId a) f :=
@@ -343,8 +355,8 @@ theorem Extension.cokernel_loose {a b : D} {f : a ⟶ b} (F : Companion f) (G : 
 theorem Extension.cokernel_cell {a b : D} {f : a ⟶ b} (F : Companion f) (G : Conjoint f) :
     (Extension.cokernel F G).cell = Extension.cokernelCell F G := (rfl)
 
-/-- Vertically composing `Extension.cokernelCell` with the companion–conjoint adjunction counit
-recovers the unit cell `U_f`. -/
+/-- Vertically composing {name}`Extension.cokernelCell` with the companion–conjoint adjunction
+counit recovers the unit cell $`U_f`. -/
 theorem Companion.cokernelCell_vcomp_adjunction_counit {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
     vcomp (Extension.cokernelCell F G) (F.adjunction G).counit
@@ -358,8 +370,9 @@ theorem Companion.cokernelCell_vcomp_adjunction_counit {a b : D} {f : a ⟶ b}
     Companion.adjunction_tightOp, TightOp.mapAdjunction_co_unit] at hop
   exact hop
 
-/-- A tight arrow `f` with a companion and conjoint is a cover iff the adjunction counit
-`f^* ⊙ f_! ⇒ U_b` is invertible (Hoshino–Nasu, Definition 3.1.3; Lambert, Definition 2.4). -/
+/-- A tight arrow {lean}`f` with a companion and conjoint is a cover iff the adjunction counit
+$`f^* \odot f_! \Rightarrow U_b` is invertible (Hoshino–Nasu, Definition 3.1.3; Lambert, Definition
+2.4). -/
 theorem isCover_iff_isIso_adjunction_counit {a b : D} {f : a ⟶ b}
     (F : Companion f) (G : Conjoint f) :
     IsCover f ↔ IsIso (F.adjunction G).counit := by
@@ -385,22 +398,22 @@ namespace IsEquipment
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D] [IsEquipment D]
 
-/-- The chosen kernel `f_! ⊙ f^*` of `f : a ⟶ b` in an equipment. Exposed so cells into and out
-of `kernel` have their concrete composite endpoints. -/
+/-- The chosen kernel $`f_! \odot f^*` of $`f : a \longrightarrow b` in an equipment. Exposed so
+cells into and out of {name}`kernel` have their concrete composite endpoints. -/
 @[expose]
 noncomputable def kernel {a b : D} (f : a ⟶ b) : Loose a a :=
   (Companion.choose f).loose ⊙ (Conjoint.choose f).loose
 
-/-- Defining formula for `IsEquipment.kernel`. -/
+/-- Defining formula for {name}`IsEquipment.kernel`. -/
 theorem kernel_def {a b : D} (f : a ⟶ b) :
     kernel f = (Companion.choose f).loose ⊙ (Conjoint.choose f).loose := (rfl)
 
-/-- The cartesian cell witnessing `IsEquipment.kernel f` as a restriction of `U_b` along
-`(f, f)`. -/
+/-- The cartesian cell witnessing {lean}`IsEquipment.kernel f` as a restriction of $`U_b` along
+$`(f, f)`. -/
 noncomputable def kernelCell {a b : D} (f : a ⟶ b) : Cell (kernel f) (looseId b) f f :=
   Restriction.kernelCell (Companion.choose f) (Conjoint.choose f)
 
-/-- Defining formula for `IsEquipment.kernelCell`. -/
+/-- Defining formula for {name}`IsEquipment.kernelCell`. -/
 theorem kernelCell_def {a b : D} (f : a ⟶ b) :
     kernelCell f = Restriction.kernelCell (Companion.choose f) (Conjoint.choose f) := (rfl)
 
@@ -408,7 +421,8 @@ instance isCartesianCell_kernelCell {a b : D} (f : a ⟶ b) :
     IsCartesianCell (kernelCell f) :=
   Restriction.isCartesianCell_kernelCell (Companion.choose f) (Conjoint.choose f)
 
-/-- Canonical globular isomorphism `kernel f ≅ restrict f (looseId b) f`. -/
+/-- Canonical globular isomorphism
+$`\operatorname{kernel}(f) \cong \operatorname{restrict}(f, \operatorname{looseId}(b), f)`. -/
 noncomputable def kernelIsoRestrict {a b : D} (f : a ⟶ b) :
     GlobularIso (kernel f) (restrict f (looseId b) f) :=
   (Restriction.kernel (Companion.choose f) (Conjoint.choose f)).uniqueUpToIso
@@ -434,22 +448,22 @@ theorem kernelIsoRestrict_inv_vcomp_kernelCell {a b : D} (f : a ⟶ b) :
     (Restriction.kernel (Companion.choose f) (Conjoint.choose f))
     (Restriction.ofCompanionConjoint (Companion.choose f) (looseId b) (Conjoint.choose f))
 
-/-- The chosen cokernel `f^* ⊙ f_!` of `f : a ⟶ b` in an equipment. Exposed so cells into and out
-of `cokernel` have their concrete composite endpoints. -/
+/-- The chosen cokernel $`f^* \odot f_!` of $`f : a \longrightarrow b` in an equipment. Exposed so
+cells into and out of {name}`cokernel` have their concrete composite endpoints. -/
 @[expose]
 noncomputable def cokernel {a b : D} (f : a ⟶ b) : Loose b b :=
   (Conjoint.choose f).loose ⊙ (Companion.choose f).loose
 
-/-- Defining formula for `IsEquipment.cokernel`. -/
+/-- Defining formula for {name}`IsEquipment.cokernel`. -/
 theorem cokernel_def {a b : D} (f : a ⟶ b) :
     cokernel f = (Conjoint.choose f).loose ⊙ (Companion.choose f).loose := (rfl)
 
-/-- The opcartesian cell witnessing `IsEquipment.cokernel f` as an extension of `U_a` along
-`(f, f)`. -/
+/-- The opcartesian cell witnessing {lean}`IsEquipment.cokernel f` as an extension of $`U_a` along
+$`(f, f)`. -/
 noncomputable def cokernelCell {a b : D} (f : a ⟶ b) : Cell (looseId a) (cokernel f) f f :=
   Extension.cokernelCell (Companion.choose f) (Conjoint.choose f)
 
-/-- Defining formula for `IsEquipment.cokernelCell`. -/
+/-- Defining formula for {name}`IsEquipment.cokernelCell`. -/
 theorem cokernelCell_def {a b : D} (f : a ⟶ b) :
     cokernelCell f = Extension.cokernelCell (Companion.choose f) (Conjoint.choose f) := (rfl)
 
@@ -457,7 +471,8 @@ instance isOpcartesianCell_cokernelCell {a b : D} (f : a ⟶ b) :
     IsOpcartesianCell (cokernelCell f) :=
   Extension.isOpcartesianCell_cokernelCell (Companion.choose f) (Conjoint.choose f)
 
-/-- Canonical globular isomorphism `cokernel f ≅ extend f (looseId a) f`. -/
+/-- Canonical globular isomorphism
+$`\operatorname{cokernel}(f) \cong \operatorname{extend}(f, \operatorname{looseId}(a), f)`. -/
 noncomputable def cokernelIsoExtend {a b : D} (f : a ⟶ b) :
     GlobularIso (cokernel f) (extend f (looseId a) f) :=
   (Extension.cokernel (Companion.choose f) (Conjoint.choose f)).uniqueUpToIso
@@ -483,20 +498,20 @@ theorem extendCell_vcomp_cokernelIsoExtend_inv {a b : D} (f : a ⟶ b) :
     (Extension.cokernel (Companion.choose f) (Conjoint.choose f))
     (Extension.ofConjointCompanion (Conjoint.choose f) (looseId a) (Companion.choose f))
 
-/-- In an equipment, `f` is an inclusion iff the chosen companion–conjoint adjunction unit is
+/-- In an equipment, {lean}`f` is an inclusion iff the chosen companion–conjoint adjunction unit is
 invertible. -/
 theorem isInclusion_iff_isIso_adjunction_unit {a b : D} (f : a ⟶ b) :
     IsInclusion f ↔ IsIso ((Companion.choose f).adjunction (Conjoint.choose f)).unit :=
   TauCeti.isInclusion_iff_isIso_adjunction_unit (Companion.choose f) (Conjoint.choose f)
 
-/-- In an equipment, `f` is a cover iff the chosen companion–conjoint adjunction counit is
+/-- In an equipment, {lean}`f` is a cover iff the chosen companion–conjoint adjunction counit is
 invertible. -/
 theorem isCover_iff_isIso_adjunction_counit {a b : D} (f : a ⟶ b) :
     IsCover f ↔ IsIso ((Companion.choose f).adjunction (Conjoint.choose f)).counit :=
   TauCeti.isCover_iff_isIso_adjunction_counit (Companion.choose f) (Conjoint.choose f)
 
-/-- In an equipment, `f` is an inclusion iff postcomposition with its chosen companion is fully
-faithful on every hom-category of `LooseBicat D`. -/
+/-- In an equipment, {lean}`f` is an inclusion iff postcomposition with its chosen companion is
+fully faithful on every hom-category of {lean}`LooseBicat D`. -/
 theorem isInclusion_iff_fullyFaithful_postcomp {a b : D} (f : a ⟶ b) :
     IsInclusion f ↔
       ∀ c : LooseBicat D, Nonempty (Bicategory.postcomp c

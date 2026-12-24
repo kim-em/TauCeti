@@ -10,26 +10,37 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.UnitPure
 public import TauCeti.CategoryTheory.Bicategory.Span.Framed
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import Mathlib.CategoryTheory.IsoCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pseudo double category of spans: basic structure
 
-Given a category `C` with pullbacks, this file constructs the pseudo double category
-`TauCeti.SpanDbl C` and compares its loose bicategory with Mathlib's `SpanBicat C ⊤ ⊤`:
-* `TauCeti.SpanDbl`: one-field object wrapper around `C`, with its tight category induced
-  from `C` by Mathlib's `InducedCategory`, together with `isoCat` and `equiv`;
-* `TauCeti.SpanDbl.instPseudoDoubleCategory`: the lawful pseudo double category whose loose arrows
-  are spans (`CategoryTheory.Span ⊤ ⊤ a.of b.of`) and whose cells are `FramedHom`;
-* `TauCeti.SpanDbl.toSpanBicatStrict` and `TauCeti.SpanDbl.ofSpanBicatStrict`: strict
-  pseudofunctors identifying `LooseBicat (SpanDbl C)` with `SpanBicat C ⊤ ⊤`, bijective on
-  objects (`toSpanBicat_obj_bijective`) and inducing strict category isomorphisms on every
-  hom-category (`toSpanBicatMapIsoCat`, `isIso_globular_iff_isIso_hom`);
-* `TauCeti.SpanDbl.full_unit`: `SpanDbl C` is unit-pure, i.e. its unit functor is full.
+Given a category $`C` with pullbacks, this file constructs the pseudo double category
+{forward_lean}`TauCeti.SpanDbl C` and compares its loose bicategory with Mathlib's span bicategory
+{name (full := CategoryTheory.Span.SpanBicat)}`SpanBicat` of $`C` with both leg conditions $`\top`:
+* {forward}`TauCeti.SpanDbl`: one-field object wrapper around $`C`, with its tight category induced
+  from $`C` by Mathlib's {name}`CategoryTheory.InducedCategory`, together with
+  {forward (full := TauCeti.SpanDbl.isoCat)}`isoCat` and
+  {forward (full := TauCeti.SpanDbl.equiv)}`equiv`;
+* {forward}`TauCeti.SpanDbl.instPseudoDoubleCategory`: the lawful pseudo double category whose loose
+  arrows are spans ({name}`CategoryTheory.Span` with both leg conditions $`\top`) and whose cells
+  are {name}`CategoryTheory.Span.FramedHom`;
+* {forward}`TauCeti.SpanDbl.toSpanBicatStrict` and {forward}`TauCeti.SpanDbl.ofSpanBicatStrict`:
+  strict pseudofunctors identifying {forward_lean (ns := TauCeti.SpanDbl)}`LooseBicat (SpanDbl C)`
+  with this span bicategory, bijective on objects
+  ({forward (full := TauCeti.SpanDbl.toSpanBicat_obj_bijective)}`toSpanBicat_obj_bijective`) and
+  inducing strict category isomorphisms on every hom-category
+  ({forward (full := TauCeti.SpanDbl.toSpanBicatMapIsoCat)}`toSpanBicatMapIsoCat`,
+  {forward (full := TauCeti.SpanDbl.isIso_globular_iff_isIso_hom)}`isIso_globular_iff_isIso_hom`);
+* {forward}`TauCeti.SpanDbl.full_unit`: {forward_lean (ns := TauCeti.SpanDbl)}`SpanDbl C` is
+  unit-pure, i.e. its unit functor is full.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2)),
   Examples 2.4, 4.15.
 -/
 
@@ -43,10 +54,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Span
 open PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-- Wrapper around a category `C` carrying the pseudo double category of spans in `C`. -/
+/-- Wrapper around a category {lean}`C` carrying the pseudo double category of spans in {lean}`C`.
+-/
 @[ext]
 structure SpanDbl (C : Type u) where
-  /-- The underlying object of `C`. -/
+  /-- The underlying object of {lean}`C`. -/
   of : C
 
 namespace SpanDbl
@@ -62,7 +74,7 @@ instance instCategory : Category.{v} (SpanDbl C) :=
 
 -- The object map must reduce in the type of ofCat_map.
 variable (C) in
-/-- The wrapping functor `C ⥤ SpanDbl C`. -/
+/-- The wrapping functor {lean}`C ⥤ SpanDbl C`. -/
 @[expose]
 def ofCat : C ⥤ SpanDbl C where
   obj := SpanDbl.mk
@@ -75,7 +87,7 @@ theorem ofCat_obj (a : C) : (ofCat C).obj a = ⟨a⟩ := (rfl)
 theorem ofCat_map {a b : C} (f : a ⟶ b) : (ofCat C).map f = InducedCategory.homMk f := (rfl)
 
 variable (C) in
-/-- The tight category `SpanDbl C` is strictly isomorphic to `C`. -/
+/-- The tight category {lean}`SpanDbl C` is strictly isomorphic to {lean}`C`. -/
 def isoCat : IsoCat (SpanDbl C) C where
   functor := inducedFunctor (SpanDbl.of (C := C))
   inverse := ofCat C
@@ -89,7 +101,7 @@ theorem isoCat_functor : (isoCat C).functor = inducedFunctor (SpanDbl.of (C := C
 theorem isoCat_inverse : (isoCat C).inverse = ofCat C := (rfl)
 
 variable (C) in
-/-- The tight category `SpanDbl C` is equivalent to `C`. -/
+/-- The tight category {lean}`SpanDbl C` is equivalent to {lean}`C`. -/
 def equiv : SpanDbl C ≌ C :=
   (isoCat C).toEquivalence
 
@@ -102,7 +114,8 @@ theorem equiv_inverse : (equiv C).inverse = ofCat C := (rfl)
 instance isIso_hom_of_isIso {a b : SpanDbl C} (f : a ⟶ b) [IsIso f] : IsIso f.hom :=
   (inducedFunctor (SpanDbl.of (C := C))).map_isIso f
 
-/-- A tight morphism in `SpanDbl C` is an isomorphism iff its underlying morphism in `C` is. -/
+/-- A tight morphism in {lean}`SpanDbl C` is an isomorphism iff its underlying morphism in {lean}`C`
+is. -/
 theorem isIso_iff {a b : SpanDbl C} (f : a ⟶ b) : IsIso f ↔ IsIso f.hom :=
   (isIso_iff_of_reflects_iso f (equiv C).functor).symm
 
@@ -113,7 +126,8 @@ theorem isIso_of_isIso_hom {a b : SpanDbl C} (f : a ⟶ b) [IsIso f.hom] : IsIso
 theorem inv_hom {a b : SpanDbl C} (f : a ⟶ b) [IsIso f] : (inv f).hom = inv f.hom :=
   (inducedFunctor (SpanDbl.of (C := C))).map_inv f
 
-/-- A tight morphism in `SpanDbl C` is a monomorphism iff its underlying morphism in `C` is. -/
+/-- A tight morphism in {lean}`SpanDbl C` is a monomorphism iff its underlying morphism in {lean}`C`
+is. -/
 theorem mono_iff {a b : SpanDbl C} (f : a ⟶ b) : Mono f ↔ Mono f.hom :=
   ((equiv C).functor.mono_map_iff_mono f).symm
 
@@ -342,8 +356,8 @@ theorem globular_whiskerRight_hom_πᵣ {a b c : SpanDbl C} {m m' : Loose a b}
       SpanBicat.πᵣ (X := ⟨a.of⟩) (Y := ⟨b.of⟩) (Z := ⟨c.of⟩) m n := by
   simp [Globular.whiskerRight_def]
 
-/-- A cell over invertible frames in `SpanDbl C` is invertible iff its underlying apex morphism in
-`C` is an isomorphism. -/
+/-- A cell over invertible frames in {lean}`SpanDbl C` is invertible iff its underlying apex
+morphism in {lean}`C` is an isomorphism. -/
 theorem isIsoCell_iff_isIso_hom {a b c d : SpanDbl C} {m : Loose a b} {n : Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} [IsIso f] [IsIso g] (α : Cell m n f g) :
     IsIsoCell α ↔ IsIso (FramedHom.hom α) := by
@@ -366,9 +380,12 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 
 section UnitPure
 
-/-- `SpanDbl C` is unit-pure: its unit functor is full. A cell `Cell (looseId a) (looseId b) f g`
-is a morphism `h : a.of ⟶ b.of` with `h = f.hom` and `h = g.hom`, so its frames agree and it is
-the unit cell of `f`. -/
+/-- {lean}`SpanDbl C` is unit-pure: its unit functor is full. A cell
+{lean}`fun {a b : SpanDbl C} (f g : a ⟶ b) => Cell (looseId a) (looseId b) f g` is a morphism
+{lean}`fun {a b : SpanDbl C} (h : a.of ⟶ b.of) => h` with
+{lean}`fun {a b : SpanDbl C} (f : a ⟶ b) (h : a.of ⟶ b.of) => h = f.hom` and
+{lean}`fun {a b : SpanDbl C} (g : a ⟶ b) (h : a.of ⟶ b.of) => h = g.hom`, so its frames agree and it
+is the unit cell of $`f`. -/
 instance full_unit : (PseudoDoubleCategory.unit (SpanDbl C)).Full := by
   -- The loose identity `looseId a` is the span `Span.id a.of`, whose apex is `a.of` and whose
   -- legs are `𝟙 a.of`; the type ascriptions unfold it.
@@ -384,7 +401,7 @@ instance full_unit : (PseudoDoubleCategory.unit (SpanDbl C)).Full := by
 
 end UnitPure
 
-/-! ### Comparison with `SpanBicat C ⊤ ⊤` -/
+/-! ### Comparison with {lean}`SpanBicat C ⊤ ⊤` -/
 
 section SpanBicatComparison
 
@@ -425,7 +442,8 @@ theorem looseBicat_whiskerRight_hom_eq {x y z : LooseBicat (SpanDbl C)} {p₁ p�
 
 variable (C)
 
-/-- Strict pseudofunctor from `LooseBicat (SpanDbl C)` to Mathlib's `SpanBicat C ⊤ ⊤`. -/
+/-- Strict pseudofunctor from {lean}`LooseBicat (SpanDbl C)` to Mathlib's {lean}`SpanBicat C ⊤ ⊤`.
+-/
 @[expose]
 noncomputable def toSpanBicatStrict :
     StrictPseudofunctor (LooseBicat (SpanDbl C)) (SpanBicat C ⊤ ⊤) where
@@ -493,13 +511,14 @@ noncomputable def toSpanBicatStrict :
       -- globularEquiv without changing its apex map.
       exact Eq.trans (by rfl) (congrArg (_ ≫ ·) hw.symm)
 
-/-- Pseudofunctor from `LooseBicat (SpanDbl C)` to Mathlib's `SpanBicat C ⊤ ⊤`. -/
+/-- Pseudofunctor from {lean}`LooseBicat (SpanDbl C)` to Mathlib's {lean}`SpanBicat C ⊤ ⊤`. -/
 @[expose]
 noncomputable def toSpanBicat :
     Pseudofunctor (LooseBicat (SpanDbl C)) (SpanBicat C ⊤ ⊤) :=
   (toSpanBicatStrict C).toPseudofunctor
 
-/-- Strict pseudofunctor from Mathlib's `SpanBicat C ⊤ ⊤` to `LooseBicat (SpanDbl C)`. -/
+/-- Strict pseudofunctor from Mathlib's {lean}`SpanBicat C ⊤ ⊤` to {lean}`LooseBicat (SpanDbl C)`.
+-/
 @[expose]
 noncomputable def ofSpanBicatStrict :
     StrictPseudofunctor (SpanBicat C ⊤ ⊤) (LooseBicat (SpanDbl C)) where
@@ -558,7 +577,7 @@ noncomputable def ofSpanBicatStrict :
       -- The remaining apex map is definitionally the same SpanBicat associator.
       exact (congrArg _ (Category.comp_id _)).symm.trans rfl
 
-/-- Pseudofunctor from Mathlib's `SpanBicat C ⊤ ⊤` to `LooseBicat (SpanDbl C)`. -/
+/-- Pseudofunctor from Mathlib's {lean}`SpanBicat C ⊤ ⊤` to {lean}`LooseBicat (SpanDbl C)`. -/
 @[expose]
 noncomputable def ofSpanBicat :
     Pseudofunctor (SpanBicat C ⊤ ⊤) (LooseBicat (SpanDbl C)) :=
@@ -648,13 +667,13 @@ theorem ofSpanBicat_mapComp {a b c : SpanBicat C ⊤ ⊤} (m : a ⟶ b) (n : b �
     (ofSpanBicat C).mapComp m n = Iso.refl _ := (rfl)
 
 variable (C) in
-/-- `toSpanBicat C` is bijective on objects. -/
+/-- {lean}`toSpanBicat C` is bijective on objects. -/
 theorem toSpanBicat_obj_bijective : Function.Bijective (toSpanBicat C).obj :=
   ⟨fun _ _ h => congrArg (fun x : SpanBicat C ⊤ ⊤ => (⟨⟨x.of⟩⟩ : LooseBicat (SpanDbl C))) h,
     fun x => ⟨⟨⟨x.of⟩⟩, rfl⟩⟩
 
-/-- On each hom-category, `toSpanBicat C` induces a strict isomorphism of categories onto the
-corresponding hom-category of `SpanBicat C ⊤ ⊤`. -/
+/-- On each hom-category, {lean}`toSpanBicat C` induces a strict isomorphism of categories onto the
+corresponding hom-category of {lean}`SpanBicat C ⊤ ⊤`. -/
 noncomputable def toSpanBicatMapIsoCat (a b : LooseBicat (SpanDbl C)) :
     IsoCat (a ⟶ b) ((toSpanBicat C).obj a ⟶ (toSpanBicat C).obj b) where
   functor := (toSpanBicat C).mapFunctor a b
@@ -675,8 +694,8 @@ instance toSpanBicat_mapFunctor_isIso (a b : LooseBicat (SpanDbl C)) :
     ((toSpanBicat C).mapFunctor a b).IsIso :=
   toSpanBicatMapIsoCat_functor a b ▸ (toSpanBicatMapIsoCat a b).isIso_functor
 
-/-- A globular cell in `LooseBicat (SpanDbl C)` is an isomorphism iff its underlying apex morphism
-is an isomorphism in `C`. -/
+/-- A globular cell in {lean}`LooseBicat (SpanDbl C)` is an isomorphism iff its underlying apex
+morphism is an isomorphism in {lean}`C`. -/
 theorem isIso_globular_iff_isIso_hom {a b : LooseBicat (SpanDbl C)} {m n : a ⟶ b} (α : m ⟶ n) :
     IsIso α ↔ IsIso (FramedHom.hom α) := by
   constructor

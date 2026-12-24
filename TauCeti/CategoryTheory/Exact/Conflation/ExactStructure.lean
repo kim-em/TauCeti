@@ -11,84 +11,95 @@ public import TauCeti.CategoryTheory.Exact.Product
 public import TauCeti.CategoryTheory.Exact.ShortComplex
 import TauCeti.CategoryTheory.Exact.ThreeByThree
 import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact category of conflations
 
-For an exact structure `E` on an additive category `C`, the category `E.ConflationCategory` of
-conflations carries the componentwise exact structure `E.conflationCategory`. A short complex of
-conflations is a `3 × 3` diagram whose rows are conflations; it is a conflation of
-`E.conflationCategory` exactly when each of its three columns is a conflation of `E`. Quillen's
-additivity theorem is a statement about this exact category.
+For an exact structure $`E` on an additive category $`C`, the category
+{name (full := TauCeti.ExactStructure.ConflationCategory)}`ConflationCategory` of conflations of
+$`E` carries the componentwise exact structure {forward}`TauCeti.ExactStructure.conflationCategory`
+of $`E`. A short complex of conflations is a $`3 \times 3` diagram whose rows are conflations; it
+is a conflation of {forward (full := TauCeti.ExactStructure.conflationCategory)}`conflationCategory`
+exactly when each of its three columns is a conflation of $`E`. Quillen's additivity theorem is a
+statement about this exact category.
 
-The category of conflations is the full subcategory of `ShortComplex C` on the conflations of
-`E`. For the componentwise exact structure `E.shortComplex` on short complexes, this subcategory
-is closed under extensions by the `3 × 3` lemma for the middle row, so it inherits an exact
-structure. The `3 × 3` lemmas for the outer rows show that a morphism of conflations is an
-inflation, or a deflation, exactly when its three components are.
+The category of conflations is the full subcategory of $`\operatorname{ShortComplex}(C)` on the
+conflations of $`E`. For the componentwise exact structure
+{name}`TauCeti.ExactStructure.shortComplex` of $`E` on short complexes, this subcategory is closed
+under extensions by the $`3 \times 3` lemma for the middle row, so it inherits an exact structure.
+The $`3 \times 3` lemmas for the outer rows show that a morphism of conflations is an inflation, or
+a deflation, exactly when its three components are.
 
-The subobject, total object and quotient functors `π₁`, `π₂`, `π₃` from conflations to `C` (often
-written `s`, `t`, `q`) are exact. Conversely, by the `3 × 3` lemma for the middle column, a
-functor to the category of conflations is exact as soon as its subobject and quotient components
-are. A short complex `F₁ ⟶ F₂ ⟶ F₃` of functors which is a conflation at every object defines a
-functor to conflations with components `F₁`, `F₂`, `F₃`, which is therefore exact when `F₁` and
-`F₃` are. The split-sequence functor `(X, Z) ↦ (X ⟶ X ⊞ Z ⟶ Z)` is exact, is a section of
-`(π₁, π₃)`, and its total object is the biproduct of `X` and `Z`. Unless every object of `C` is
-zero, the category of conflations is not balanced, so it is not abelian.
+The subobject, total object and quotient functors $`\pi_1`, $`\pi_2`, $`\pi_3` from conflations to
+$`C` (often written $`s`, $`t`, $`q`) are exact. Conversely, by the $`3 \times 3` lemma for the
+middle column, a functor to the category of conflations is exact as soon as its subobject and
+quotient components are. A short complex $`F_1 \longrightarrow F_2 \longrightarrow F_3` of functors
+which is a conflation at every object defines a functor to conflations with components $`F_1`,
+$`F_2`, $`F_3`, which is therefore exact when $`F_1` and $`F_3` are. The split-sequence functor
+$`(X, Z) \mapsto (X \longrightarrow X \boxplus Z \longrightarrow Z)` is exact, is a section of
+$`(\pi_1, \pi_3)`, and its total object is the biproduct of $`X` and $`Z`. Unless every object of
+$`C` is zero, the category of conflations is not balanced, so it is not abelian.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.conflationCategory`: the exact structure on the category of
+* {forward}`TauCeti.ExactStructure.conflationCategory`: the exact structure on the category of
   conflations.
-* `TauCeti.ExactStructure.ConflationCategory.idZero` and
-  `TauCeti.ExactStructure.ConflationCategory.zeroId`: the split conflations `X ⟶ X ⟶ 0` and
-  `0 ⟶ Z ⟶ Z`.
-* `TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctor`: the split-sequence
-  functor `C × C ⥤ E.ConflationCategory`.
+* {forward}`TauCeti.ExactStructure.ConflationCategory.idZero` and
+  {forward}`TauCeti.ExactStructure.ConflationCategory.zeroId`: the split conflations
+  $`X \longrightarrow X \longrightarrow 0` and $`0 \longrightarrow Z \longrightarrow Z`.
+* {forward}`TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctor`: the split-sequence
+  functor from $`C \times C` to {name}`TauCeti.ExactStructure.ConflationCategory` of $`E`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.isExtensionClosed_conflation`: the conflations of `E` form an
+* {forward}`TauCeti.ExactStructure.isExtensionClosed_conflation`: the conflations of $`E` form an
   extension-closed property of short complexes.
-* `TauCeti.ExactStructure.conflationCategory_conflation_iff`,
-  `TauCeti.ExactStructure.conflationCategory_isInflation_iff` and
-  `TauCeti.ExactStructure.conflationCategory_isDeflation_iff`: conflations, inflations and
+* {forward}`TauCeti.ExactStructure.conflationCategory_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.conflationCategory_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.conflationCategory_isDeflation_iff`: conflations, inflations and
   deflations of conflations are detected componentwise.
-* `TauCeti.ExactStructure.isConflationExact_π₁_conflationCategory` and its two siblings: the
-  subobject, total object and quotient functors are exact.
-* `TauCeti.ExactStructure.ConflationCategory.conflation_idZero_zeroId`: a conflation
-  `X ⟶ Y ⟶ Z` is an extension of `0 ⟶ Z ⟶ Z` by `X ⟶ X ⟶ 0` in the exact category of
-  conflations.
-* `TauCeti.ExactStructure.isConflationExact_ι_conflationCategory` and
-  `TauCeti.ExactStructure.reflectsConflations_ι_conflationCategory`: the inclusion into short
-  complexes preserves and reflects conflations.
-* `TauCeti.ExactStructure.isConflationExact_conflationCategory_iff`: a functor to conflations is
-  exact exactly when its subobject and quotient components are, with
-  `TauCeti.ExactStructure.ConflationCategory.isConflationExact_lift` for the functor
-  `TauCeti.ConflationClass.ConflationCategory.lift` given by a short complex of functors.
-* `TauCeti.ExactStructure.ConflationCategory.isConflationExact_biprodShortComplexFunctor`,
-  `TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctor_comp_prod'` and
-  `TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctorCompπ₂Iso`: the
-  split-sequence functor is exact, is a section of `(π₁, π₃)`, and composed with `π₂` it is the
-  biproduct of the two projections `C × C ⥤ C`.
-* `TauCeti.ExactStructure.not_balanced_conflationCategory` and
-  `TauCeti.ExactStructure.isEmpty_abelian_conflationCategory`: if `C` has a nonzero object, the
-  category of conflations is not balanced, and carries no abelian structure.
+* {forward}`TauCeti.ExactStructure.isConflationExact_π₁_conflationCategory` and its two siblings:
+  the subobject, total object and quotient functors are exact.
+* {forward}`TauCeti.ExactStructure.ConflationCategory.conflation_idZero_zeroId`: a conflation
+  $`X \longrightarrow Y \longrightarrow Z` is an extension of
+  $`0 \longrightarrow Z \longrightarrow Z` by $`X \longrightarrow X \longrightarrow 0` in the exact
+  category of conflations.
+* {forward}`TauCeti.ExactStructure.isConflationExact_ι_conflationCategory` and
+  {forward}`TauCeti.ExactStructure.reflectsConflations_ι_conflationCategory`: the inclusion into
+  short complexes preserves and reflects conflations.
+* {forward}`TauCeti.ExactStructure.isConflationExact_conflationCategory_iff`: a functor to
+  conflations is exact exactly when its subobject and quotient components are, with
+  {forward}`TauCeti.ExactStructure.ConflationCategory.isConflationExact_lift` for the functor
+  {name}`TauCeti.ConflationClass.ConflationCategory.lift` given by a short complex of functors.
+* {forward}`TauCeti.ExactStructure.ConflationCategory.isConflationExact_biprodShortComplexFunctor`,
+  {forward}`TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctor_comp_prod'` and
+  {forward}`TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctorCompπ₂Iso`: the
+  split-sequence functor is exact, is a section of $`(\pi_1, \pi_3)`, and composed with $`\pi_2` it
+  is the biproduct of the two projections $`C \times C \to C`.
+* {forward}`TauCeti.ExactStructure.not_balanced_conflationCategory` and
+  {forward}`TauCeti.ExactStructure.isEmpty_abelian_conflationCategory`: if $`C` has a nonzero
+  object, the category of conflations is not balanced, and carries no abelian structure.
 
 ## Implementation notes
 
-`biprodShortComplexFunctor` is `@[expose]`d, like `TauCeti.ConflationClass.ConflationCategory.lift`,
-so that the conflation it assigns to an object is definitionally the expected short complex.
-Without that, the components of its values on morphisms could not be stated with the expected
-types. For the same reason the split conflations `idZero` and `zeroId` are abbreviations, like
-`TauCeti.biprodShortComplex`.
+{forward (full := TauCeti.ExactStructure.ConflationCategory.biprodShortComplexFunctor)}`biprodShortComplexFunctor`
+is {attr}`@[expose]`d, like {name}`TauCeti.ConflationClass.ConflationCategory.lift`, so that the
+conflation it assigns to an object is definitionally the expected short complex. Without that, the
+components of its values on morphisms could not be stated with the expected types. For the same
+reason the split conflations
+{forward (full := TauCeti.ExactStructure.ConflationCategory.idZero)}`idZero` and
+{forward (full := TauCeti.ExactStructure.ConflationCategory.zeroId)}`zeroId` are abbreviations, like
+{name}`TauCeti.biprodShortComplex`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Corollary 3.6 (the `3 × 3` lemma), Exercise 3.9 (Heller)
-  and Remark 3.10.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Corollary 3.6 (the $`3 \times 3` lemma), Exercise 3.9
+  (Heller) and Remark 3.10.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Section 9.3 (extension categories), and Chapter V, Example 1.1.1.
 -/
 
@@ -106,18 +117,18 @@ namespace ExactStructure
 
 variable [HasZeroObject C] [HasBinaryBiproducts C] (E : ExactStructure C)
 
-/-- **The `3 × 3` lemma as extension closure.** For the componentwise exact structure on short
-complexes, the conflations of `E` are closed under extensions: in a `3 × 3` diagram with
+/-- *The $`3 \times 3` lemma as extension closure.* For the componentwise exact structure on short
+complexes, the conflations of {lean}`E` are closed under extensions: in a $`3 \times 3` diagram with
 conflation columns and outer rows, the middle row is a conflation. -/
 theorem isExtensionClosed_conflation : E.shortComplex.IsExtensionClosed E.Conflation where
   prop_X₂ hD h₁ h₃ := by
     obtain ⟨c₁, c₂, c₃⟩ := (E.shortComplex_conflation_iff _).1 hD
     exact E.conflation_X₂_of_conflation_X₁_of_conflation_X₃ c₁ c₂ c₃ h₁ h₃
 
-/-- **The exact category of conflations.** The category of conflations of `E`, as an
-extension-closed full subcategory of `ShortComplex C` with the componentwise exact structure. A
-short complex of conflations is a conflation when each of its three sequences of components is a
-conflation of `E` (`TauCeti.ExactStructure.conflationCategory_conflation_iff`). -/
+/-- *The exact category of conflations.* The category of conflations of {lean}`E`, as an
+extension-closed full subcategory of {lean}`ShortComplex C` with the componentwise exact structure.
+A short complex of conflations is a conflation when each of its three sequences of components is a
+conflation of {lean}`E` ({forward}`TauCeti.ExactStructure.conflationCategory_conflation_iff`). -/
 noncomputable def conflationCategory : ExactStructure E.ConflationCategory :=
   E.shortComplex.fullSubcategory E.Conflation E.isExtensionClosed_conflation
 
@@ -131,7 +142,7 @@ theorem conflationCategory_def :
 variable {E}
 
 /-- A short complex of conflations is a conflation of the exact category of conflations exactly
-when its three sequences of components are conflations of `E`. -/
+when its three sequences of components are conflations of {lean}`E`. -/
 @[simp]
 theorem conflationCategory_conflation_iff (D : ShortComplex E.ConflationCategory) :
     E.conflationCategory.Conflation D ↔ E.Conflation (D.map (π₁ E.toConflationClass)) ∧
@@ -140,7 +151,7 @@ theorem conflationCategory_conflation_iff (D : ShortComplex E.ConflationCategory
   (fullSubcategory_conflation_iff _ D).trans (E.shortComplex_conflation_iff _)
 
 /-- A morphism of conflations is an inflation of the exact category of conflations exactly when
-its three components are inflations of `E`. -/
+its three components are inflations of {lean}`E`. -/
 @[simp]
 theorem conflationCategory_isInflation_iff {S T : E.ConflationCategory} (φ : S ⟶ T) :
     E.conflationCategory.IsInflation φ ↔
@@ -160,7 +171,7 @@ theorem conflationCategory_isInflation_iff {S T : E.ConflationCategory} (φ : S 
       (fullSubcategory_conflation_iff _ _).2 hD⟩
 
 /-- A morphism of conflations is a deflation of the exact category of conflations exactly when
-its three components are deflations of `E`. -/
+its three components are deflations of {lean}`E`. -/
 @[simp]
 theorem conflationCategory_isDeflation_iff {S T : E.ConflationCategory} (φ : S ⟶ T) :
     E.conflationCategory.IsDeflation φ ↔
@@ -209,9 +220,9 @@ theorem reflectsConflations_ι_conflationCategory :
 variable {E} {B : Type u'} [Category.{v'} B] [Preadditive B] [HasZeroObject B]
   [HasBinaryBiproducts B] {E' : ExactStructure B}
 
-/-- **Exact functors to conflations.** A functor to the category of conflations is exact exactly
+/-- *Exact functors to conflations.* A functor to the category of conflations is exact exactly
 when its subobject and quotient components are exact. Its total object component is then exact
-too, by `TauCeti.ExactStructure.isConflationExact_π₂_conflationCategory`. -/
+too, by {name}`TauCeti.ExactStructure.isConflationExact_π₂_conflationCategory`. -/
 theorem isConflationExact_conflationCategory_iff (F : B ⥤ E.ConflationCategory) [F.Additive] :
     E'.IsConflationExact E.conflationCategory F ↔
       E'.IsConflationExact E (F ⋙ π₁ E.toConflationClass) ∧
@@ -230,9 +241,9 @@ theorem isConflationExact_conflationCategory_iff (F : B ⥤ E.ConflationCategory
 
 namespace ConflationCategory
 
-/-- **Conflations of exact functors.** A short complex `F₁ ⟶ F₂ ⟶ F₃` of additive functors which
-is a conflation at every object lifts to an exact functor to the category of conflations as soon
-as `F₁` and `F₃` are exact. -/
+/-- *Conflations of exact functors.* A short complex $`F_1 \longrightarrow F_2 \longrightarrow F_3`
+of additive functors which is a conflation at every object lifts to an exact functor to the category
+of conflations as soon as $`F_1` and $`F_3` are exact. -/
 theorem isConflationExact_lift (S : ShortComplex (B ⥤ C))
     (hS : ∀ X, E.Conflation (S.map ((evaluation B C).obj X))) [S.X₁.Additive] [S.X₂.Additive]
     [S.X₃.Additive] (h₁ : E'.IsConflationExact E S.X₁) (h₃ : E'.IsConflationExact E S.X₃) :
@@ -247,17 +258,20 @@ section Split
 
 open ZeroObject
 
-/-- The conflation `X ⟶ X ⟶ 0`, as an object of the category of conflations. -/
+/-- The conflation $`X \longrightarrow X \longrightarrow 0`, as an object of the category of
+conflations. -/
 noncomputable abbrev idZero (X : C) : E.ConflationCategory :=
   ⟨.mk (𝟙 X) (0 : X ⟶ 0) (by simp), E.conflation_id_zero X⟩
 
-/-- The conflation `0 ⟶ Z ⟶ Z`, as an object of the category of conflations. -/
+/-- The conflation $`0 \longrightarrow Z \longrightarrow Z`, as an object of the category of
+conflations. -/
 noncomputable abbrev zeroId (Z : C) : E.ConflationCategory :=
   ⟨.mk (0 : 0 ⟶ Z) (𝟙 Z) (by simp), E.conflation_zero_id Z⟩
 
-/-- **A conflation is an extension of its outer terms.** In the exact category of conflations, a
-conflation `X ⟶ Y ⟶ Z` is an extension of the conflation `0 ⟶ Z ⟶ Z` by the conflation
-`X ⟶ X ⟶ 0`. -/
+/-- *A conflation is an extension of its outer terms.* In the exact category of conflations, a
+conflation $`X \longrightarrow Y \longrightarrow Z` is an extension of the conflation
+$`0 \longrightarrow Z \longrightarrow Z` by the conflation $`X \longrightarrow X \longrightarrow 0`.
+-/
 theorem conflation_idZero_zeroId (S : E.ConflationCategory) :
     E.conflationCategory.Conflation
       (ShortComplex.mk (homMk (𝟙 _) S.obj.f 0 : idZero E S.obj.X₁ ⟶ S)
@@ -269,9 +283,10 @@ theorem conflation_idZero_zeroId (S : E.ConflationCategory) :
 
 end Split
 
-/-- The split-sequence functor `(X, Z) ↦ (X ⟶ X ⊞ Z ⟶ Z)` from pairs of objects to conflations,
-the lift of the split short complex `fst ⟶ fst ⊞ snd ⟶ snd` of functors `C × C ⥤ C` whose middle
-term is the pointwise biproduct. -/
+/-- The split-sequence functor $`(X, Z) \mapsto (X \longrightarrow X \boxplus Z \longrightarrow Z)`
+from pairs of objects to conflations, the lift of the split short complex
+$`\operatorname{fst} \longrightarrow \operatorname{fst} \boxplus \operatorname{snd} \longrightarrow \operatorname{snd}`
+of functors {lean}`C × C ⥤ C` whose middle term is the pointwise biproduct. -/
 @[expose] noncomputable def biprodShortComplexFunctor : C × C ⥤ E.ConflationCategory :=
   lift (.mk _ _ (pointwiseBinaryBicone (CategoryTheory.Prod.fst C C)
     (CategoryTheory.Prod.snd C C)).inl_snd) fun X ↦ E.conflation_biprodShortComplex X.1 X.2
@@ -315,8 +330,8 @@ theorem isConflationExact_biprodShortComplexFunctor :
   (isConflationExact_conflationCategory_iff _).2
     ⟨isConflationExact_fst_prod E E, isConflationExact_snd_prod E E⟩
 
-/-- The split-sequence functor is a section of the pair `(π₁, π₃)` of the subobject and quotient
-functors. -/
+/-- The split-sequence functor is a section of the pair $`(\pi_1, \pi_3)` of the subobject and
+quotient functors. -/
 theorem biprodShortComplexFunctor_comp_prod' :
     biprodShortComplexFunctor E ⋙ (π₁ E.toConflationClass).prod' (π₃ E.toConflationClass) =
       𝟭 (C × C) :=
@@ -324,7 +339,8 @@ theorem biprodShortComplexFunctor_comp_prod' :
 
 /-- The total object of the split sequence is the biproduct: the composite of the split-sequence
 functor with the total object functor, which is the pointwise biproduct of the two projections
-`C × C ⥤ C` (`lift_comp_π₂`), is isomorphic to their biproduct in the functor category. -/
+{lean}`C × C ⥤ C` ({name}`lift_comp_π₂`), is isomorphic to their biproduct in the functor category.
+-/
 noncomputable def biprodShortComplexFunctorCompπ₂Iso :
     biprodShortComplexFunctor E ⋙ π₂ E.toConflationClass ≅
       CategoryTheory.Prod.fst C C ⊞ CategoryTheory.Prod.snd C C :=
@@ -353,9 +369,11 @@ open ZeroObject
 
 variable (E)
 
-/-- **The category of conflations is not balanced.** If `C` has a nonzero object `X`, the morphism
-`(0 ⟶ X ⟶ X) ⟶ (X ⟶ X ⟶ 0)` of conflations given by the identity of `X` in the middle is a
-monomorphism and an epimorphism, but not an isomorphism. -/
+/-- *The category of conflations is not balanced.* If {lean}`C` has a nonzero object {lean}`X`, the
+morphism
+$`(0 \longrightarrow X \longrightarrow X) \longrightarrow (X \longrightarrow X \longrightarrow 0)`
+of conflations given by the identity of {lean}`X` in the middle is a monomorphism and an
+epimorphism, but not an isomorphism. -/
 theorem not_balanced_conflationCategory {X : C} (hX : ¬ IsZero X) :
     ¬ Balanced E.ConflationCategory := by
   intro _
@@ -377,9 +395,9 @@ theorem not_balanced_conflationCategory {X : C} (hX : ¬ IsZero X) :
   have : IsIso φ := isIso_of_mono_of_epi φ
   exact hX ((isZero_zero C).of_iso (asIso φ.hom.τ₁).symm)
 
-/-- **The category of conflations is not abelian.** If `C` has a nonzero object, the category of
+/-- *The category of conflations is not abelian.* If {lean}`C` has a nonzero object, the category of
 conflations carries no abelian structure, since an abelian category is balanced. In particular the
-exact structure `E.conflationCategory` is not the exact structure of an abelian category. -/
+exact structure {lean}`E.conflationCategory` is not the exact structure of an abelian category. -/
 theorem isEmpty_abelian_conflationCategory {X : C} (hX : ¬ IsZero X) :
     IsEmpty (Abelian E.ConflationCategory) := by
   -- An abelian structure makes a category balanced, whatever the preadditive structure it carries.

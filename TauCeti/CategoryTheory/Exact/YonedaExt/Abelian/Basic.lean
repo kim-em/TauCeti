@@ -7,18 +7,23 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.YonedaExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yoneda extensions of the abelian exact structure
 
-In an abelian category, the conflations of the canonical exact structure are the short exact
-short complexes. A short exact short complex `S` therefore carries an extension of `S.X₃` by
-`S.X₁` for this exact structure, with underlying short complex `S`.
+In an abelian category, the conflations of the canonical exact structure are the short exact short
+complexes. A short exact short complex $`S` therefore carries an extension of the third object
+{name}`CategoryTheory.ShortComplex.X₃` of $`S` by the first object
+{name}`CategoryTheory.ShortComplex.X₁` of $`S` for this exact structure, with underlying short
+complex $`S`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.Extension.ofShortExact`: the extension carried by a short exact short
-  complex, a special case of `TauCeti.ExactStructure.Extension.ofConflation`.
+* {forward}`TauCeti.ExactStructure.Extension.ofShortExact`: the extension carried by a short exact
+  short complex, a special case of {name}`TauCeti.ExactStructure.Extension.ofConflation`.
 -/
 
 public section
@@ -34,13 +39,13 @@ noncomputable def Extension.ofShortExact (S : ShortComplex D) (hS : S.ShortExact
     (ExactStructure.abelian D).Extension S.X₃ S.X₁ :=
   Extension.ofConflation S ((abelian_conflation S).mpr hS)
 
-/-- The middle term of `Extension.ofShortExact S hS` is that of `S`. -/
+/-- The middle term of {lean}`Extension.ofShortExact S hS` is that of {lean}`S`. -/
 @[simp]
 theorem Extension.ofShortExact_obj (S : ShortComplex D) (hS : S.ShortExact) :
     (Extension.ofShortExact S hS).obj = S.X₂ :=
   Extension.ofConflation_obj S _
 
-/-- The short complex underlying `Extension.ofShortExact S hS` is `S`. -/
+/-- The short complex underlying {lean}`Extension.ofShortExact S hS` is {lean}`S`. -/
 @[simp]
 theorem Extension.ofShortExact_shortComplex (S : ShortComplex D) (hS : S.ShortExact) :
     (Extension.ofShortExact S hS).shortComplex = S :=

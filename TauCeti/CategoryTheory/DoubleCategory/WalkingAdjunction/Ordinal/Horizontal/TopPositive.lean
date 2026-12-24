@@ -9,15 +9,19 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal
 public import Mathlib.CategoryTheory.Functor.Currying
 import TauCeti.CategoryTheory.Monoidal.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal composition of mixed and positive walking-adjunction cells
 
-Horizontal composition of a mixed cell from `minus` to `plus` with a positive
-endomorphism cell is top-preserving ordinal sum in reversed factor order: the
-positive ordinal comes first, and the top-preserving ordinal comes second. The
-proof reduces to positive horizontal composition by prepending `f`, using the
-greatest-vertex-forgetting comparison from `TopOrdinal`.
+Horizontal composition of a mixed cell from {forward_lean (ns := TauCeti.WalkingAdjunction)}`minus`
+to {forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` with a positive endomorphism cell is
+top-preserving ordinal sum in reversed factor order: the positive ordinal comes first, and the
+top-preserving ordinal comes second. The proof reduces to positive horizontal composition by
+prepending $`f`, using the greatest-vertex-forgetting comparison from
+{module}`TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal`.
 
 This gives the equality of the full two-variable composition functor together
 with both whiskering specializations and explicit boundary transports. Positive
@@ -25,10 +29,10 @@ source and target paths may be empty.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal sum in Mathlib through its top-preserving
 restriction, together with Mathlib's uncurrying of bicategorical composition.
@@ -43,7 +47,7 @@ open TauCeti.AugmentedSimplexCategory TauCeti.SimplexCategory
 open _root_.AugmentedSimplexCategory _root_.SimplexCategory
 open scoped CategoryTheory.Prod
 
-/-- Concatenating a mixed path from `minus` to `plus` with a positive endopath
+/-- Concatenating a mixed path from {name}`minus` to {name}`plus` with a positive endopath
 gives their top-preserving ordinal sum, with the positive factor first. -/
 theorem topOrdinal_obj_comp_plus (p : minus ⟶ plus) (r : plus ⟶ plus) :
     topOrdinal.obj (p ≫ r) =
@@ -60,7 +64,7 @@ theorem topOrdinal_obj_comp_plus (p : minus ⟶ plus) (r : plus ⟶ plus) :
     _ = inclusion.obj (TopPreserving.ordinalSum.obj (plusOrdinal.obj r, topOrdinal.obj p)).obj :=
       (inclusion_obj_ordinalSumLeftObj _ _).symm
 
-/-- Horizontal pasting of a mixed cell from `minus` to `plus` with a positive
+/-- Horizontal pasting of a mixed cell from {name}`minus` to {name}`plus` with a positive
 endomorphism cell is top-preserving ordinal sum, with reversed factors. Positive
 source and target paths may be empty. -/
 theorem topOrdinal_map_whiskerRight_comp_whiskerLeft_plus
@@ -90,7 +94,7 @@ theorem topOrdinal_map_whiskerRight_comp_whiskerLeft_plus
   exact TauCeti.tensorHom_heq rfl rfl (plusOrdinal_obj_f_comp p) (plusOrdinal_obj_f_comp q)
     HEq.rfl (by simp only [eqToHom_comp_heq_iff, comp_eqToHom_heq_iff, heq_eq_eq])
 
-/-- Right whiskering a mixed cell from `minus` to `plus` by a positive endopath
+/-- Right whiskering a mixed cell from {name}`minus` to {name}`plus` by a positive endopath
 prepends the positive ordinal block to the top-preserving ordinal map. -/
 theorem topOrdinal_map_whiskerRight_plus {p q : minus ⟶ plus}
     (α : p ⟶ q) (r : plus ⟶ plus) :
@@ -101,7 +105,7 @@ theorem topOrdinal_map_whiskerRight_plus {p q : minus ⟶ plus}
   have h := topOrdinal_map_whiskerRight_comp_whiskerLeft_plus α (𝟙 r)
   simpa only [Bicategory.whiskerLeft_id, Category.comp_id, plusOrdinal.map_id] using h
 
-/-- Left whiskering a positive cell by a mixed path from `minus` to `plus`
+/-- Left whiskering a positive cell by a mixed path from {name}`minus` to {name}`plus`
 applies the positive ordinal map on the first block and fixes the second block. -/
 theorem topOrdinal_map_whiskerLeft_plus (r : minus ⟶ plus)
     {p q : plus ⟶ plus} (α : p ⟶ q) :
@@ -112,7 +116,7 @@ theorem topOrdinal_map_whiskerLeft_plus (r : minus ⟶ plus)
   have h := topOrdinal_map_whiskerRight_comp_whiskerLeft_plus (𝟙 r) α
   simpa only [Bicategory.id_whiskerRight, Category.id_comp, topOrdinal.map_id] using h
 
-/-- The two-variable horizontal composition functor `hom(-,+) × hom(+,+) → hom(-,+)`
+/-- The two-variable horizontal composition functor $`\hom(-,+) \times \hom(+,+) \to \hom(-,+)`
 is intertwined with top-preserving ordinal sum, with reversed factors. -/
 theorem uncurry_precomposing_comp_topOrdinal_plus :
     Functor.uncurry.obj (precomposing minus plus plus) ⋙ topOrdinal =
@@ -132,7 +136,7 @@ theorem postcomp_comp_topOrdinal_plus (r : plus ⟶ plus) :
   intro p q α
   exact topOrdinal_map_whiskerRight_plus α r
 
-/-- Precomposition by a mixed path from `minus` to `plus` is intertwined with
+/-- Precomposition by a mixed path from {name}`minus` to {name}`plus` is intertwined with
 top-preserving ordinal sum by its top-preserving ordinal on the right. -/
 theorem precomp_comp_topOrdinal_plus (r : minus ⟶ plus) :
     precomp plus r ⋙ topOrdinal =

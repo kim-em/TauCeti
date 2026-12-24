@@ -8,33 +8,36 @@ module
 public import TauCeti.CategoryTheory.Exact.Injective
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Basic
 public import TauCeti.CategoryTheory.Exact.Resolution.ConflationRow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The horseshoe lemma for complete resolutions
 
-Let `X₁ ↪ X₂ ↠ X₃` be a conflation and let `r₁` and `r₃` be complete resolutions of `X₁` and
-`X₃`. Then `X₂` has a complete resolution `r₂` with maps of spliced complexes
-`r₁ ⟶ r₂ ⟶ r₃` which split in every degree and restrict to the given conflation on the cycles in
-degree zero.
+Let $`X_1 \hookrightarrow X_2 \twoheadrightarrow X_3` be a conflation and let $`r_1` and $`r_3` be
+complete resolutions of $`X_1` and $`X_3`. Then $`X_2` has a complete resolution $`r_2` with maps of
+spliced complexes $`r_1 \longrightarrow r_2 \longrightarrow r_3` which split in every degree and
+restrict to the given conflation on the cycles in degree zero.
 
-The construction proceeds one degree at a time in both directions. In nonnegative degrees it
-applies the injective horseshoe lemma
-`TauCeti.ExactStructure.exists_conflation_of_conflation_of_injective`, in negative degrees the
-projective one `TauCeti.ExactStructure.exists_conflation_biprod_of_conflation_of_projective`.
-Each step produces a conflation of cycles `Z₁ⁿ ↪ Z₂ⁿ ↠ Z₃ⁿ` in the next degree and the conflation
-`Z₂ⁿ ↪ X₂ⁿ ↠ Z₂ⁿ⁺¹` linking two consecutive degrees, whose middle term splits as an extension of
-`X₃ⁿ` by `X₁ⁿ`.
+The construction proceeds one degree at a time in both directions. In nonnegative degrees it applies
+the injective horseshoe lemma
+{name}`TauCeti.ExactStructure.exists_conflation_of_conflation_of_injective`, in negative degrees the
+projective one {name}`TauCeti.ExactStructure.exists_conflation_biprod_of_conflation_of_projective`.
+Each step produces a conflation of cycles $`Z_1^n \hookrightarrow Z_2^n \twoheadrightarrow Z_3^n` in
+the next degree and the conflation $`Z_2^n \hookrightarrow X_2^n \twoheadrightarrow Z_2^{n+1}`
+linking two consecutive degrees, whose middle term splits as an extension of $`X_3^n` by $`X_1^n`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.CompleteResolution.Horseshoe`: a horseshoe of complete resolutions over
-  a conflation.
-* `TauCeti.ExactStructure.CompleteResolution.horseshoe`: its existence.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.Horseshoe`: a horseshoe of complete
+  resolutions over a conflation.
+* {forward}`TauCeti.ExactStructure.CompleteResolution.horseshoe`: its existence.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Lemma 2.2.8.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Lemma 2.2.8.
 -/
 
 public section
@@ -55,12 +58,12 @@ namespace CompleteResolution
 
 variable (r₁ r₃ : E.CompleteResolution)
 
-/-- The shared conflation row, specialized to cycles in degree `n`. -/
+/-- The shared conflation row, specialized to cycles in degree {lean}`n`. -/
 private abbrev Row (n : ℤ) := ConflationRow E (r₁.Z n) (r₃.Z n)
 
-/-- The step from a row in degree `n` to a row in degree `n + 1`: a conflation
-`Z₂ⁿ ↪ M ↠ Z₂ⁿ⁺¹` whose middle term splits as an extension of `X₃ⁿ` by `X₁ⁿ`, compatibly with
-the conflations of the complete resolutions. -/
+/-- The step from a row in degree {lean}`n` to a row in degree $`n + 1`: a conflation
+$`Z_2^n \hookrightarrow M \twoheadrightarrow Z_2^{n+1}` whose middle term splits as an extension of
+$`X_3^n` by $`X_1^n`, compatibly with the conflations of the complete resolutions. -/
 private structure Block (n : ℤ) (R : Row r₁ r₃ n) (R' : Row r₁ r₃ (n + 1)) where
   M : C
   left : r₁.X n ⟶ M
@@ -78,7 +81,7 @@ private structure Block (n : ℤ) (R : Row r₁ r₃ n) (R' : Row r₁ r₃ (n +
 
 variable {r₁ r₃}
 
-/-- A row in degree `n` extends to the next degree, by the injective horseshoe lemma. -/
+/-- A row in degree {lean}`n` extends to the next degree, by the injective horseshoe lemma. -/
 private theorem nonempty_forward {n : ℤ} (R : Row r₁ r₃ n) :
     Nonempty (Σ R' : Row r₁ r₃ (n + 1), Block r₁ r₃ n R R') := by
   obtain ⟨M, j, q, hjq, ⟨sp⟩, K, b, c, hbc, v, w, hvw, hb, hv, hvb, hbq, hjc, hcw⟩ :=
@@ -86,7 +89,7 @@ private theorem nonempty_forward {n : ℤ} (R : Row r₁ r₃ n) :
       (r₃.conflation n) (r₁.isInjective_X n)
   exact ⟨⟨⟨K, v, w, hvw, hv⟩, ⟨M, j, q, hjq, ⟨sp⟩, b, c, hbc, hb, hvb, hbq, hjc, hcw⟩⟩⟩
 
-/-- A row in degree `n + 1` extends to the previous degree, by the projective horseshoe lemma. -/
+/-- A row in degree $`n + 1` extends to the previous degree, by the projective horseshoe lemma. -/
 private theorem nonempty_backward {n : ℤ} (R' : Row r₁ r₃ (n + 1)) :
     Nonempty (Σ R : Row r₁ r₃ n, Block r₁ r₃ n R R') := by
   obtain ⟨R, b⟩ := (R'.nonempty_projectiveStep (r₁.conflation n)
@@ -103,7 +106,8 @@ variable (r₁ r₃) {X₂ : C} (f : r₁.Z 0 ⟶ X₂) (g : X₂ ⟶ r₃.Z 0) 
   | 0 => ⟨X₂, f, g, hfg, hS⟩
   | k + 1 => (nonempty_forward (posRow k)).some.1
 
-/-- The rows in degrees `-k`, for `k : ℕ`, as rows indexed by `Int.negSucc k + 1`. -/
+/-- The rows in degrees $`-k`, for $`k : \mathbb{N}`, as rows indexed by {lean}`Int.negSucc k + 1`.
+-/
 private noncomputable def rowAbove : (k : ℕ) → Row r₁ r₃ (Int.negSucc k + 1)
   | 0 => posRow r₁ r₃ f g hfg hS 0
   | k + 1 => (nonempty_backward (rowAbove k)).some.1
@@ -171,9 +175,10 @@ private noncomputable def middleπ : (middle r₁ r₃ f g hfg hS).complex ⟶ r
     exact h
 
 variable {r₁ r₃} in
-/-- A **horseshoe of complete resolutions** over a conflation `r₁.Z 0 ↪ X₂ ↠ r₃.Z 0`: a complete
-resolution of `X₂` with maps of spliced complexes from the first and to the third resolution,
-which split in every degree and restrict to the given conflation on the cycles in degree zero. -/
+/-- A *horseshoe of complete resolutions* over a conflation {lean}`r₁.Z 0` $`\hookrightarrow`
+{lean}`X₂` $`\twoheadrightarrow` {lean}`r₃.Z 0`: a complete resolution of {lean}`X₂` with maps of
+spliced complexes from the first and to the third resolution, which split in every degree and
+restrict to the given conflation on the cycles in degree zero. -/
 structure Horseshoe (f : r₁.Z 0 ⟶ X₂) (g : X₂ ⟶ r₃.Z 0) where
   /-- The complete resolution of the middle term. -/
   resolution : E.CompleteResolution
@@ -192,7 +197,7 @@ structure Horseshoe (f : r₁.Z 0 ⟶ X₂) (g : X₂ ⟶ r₃.Z 0) where
 
 attribute [reassoc (attr := simp)] Horseshoe.ι_π
 
-/-- **The horseshoe lemma for complete resolutions.** A conflation whose outer terms are the
+/-- *The horseshoe lemma for complete resolutions.* A conflation whose outer terms are the
 cycles in degree zero of two complete resolutions has a horseshoe of complete resolutions. -/
 noncomputable def horseshoe : Horseshoe f g where
   resolution := middle r₁ r₃ f g hfg hS
@@ -221,9 +226,9 @@ variable {r₁ r₃} {f g} (h : Horseshoe f g)
     (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting)
 
 /-- The connecting cocycle of a horseshoe in degree zero, restricted to the cycles of the third
-resolution and precomposed with `g`, is minus the map obtained by extending the inflation of the
-first resolution along `f` through the retraction `σ 0`. This compares the triangle of the
-degreewise split sequence with the connecting map of the conflation. -/
+resolution and precomposed with {lean}`g`, is minus the map obtained by extending the inflation of
+the first resolution along {lean}`f` through the retraction {lean}`σ 0`. This compares the triangle
+of the degreewise split sequence with the connecting map of the conflation. -/
 theorem g_comp_connecting :
     g ≫ r₃.ι 0 ≫ (σ 0).s ≫ h.resolution.d 0 ≫ (σ (0 + 1)).r =
       -(h.iso.inv ≫ h.resolution.ι 0 ≫ (σ 0).r ≫ r₁.d 0) := by

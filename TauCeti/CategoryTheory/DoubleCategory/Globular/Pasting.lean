@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Basic
 
+set_option doc.verso true
+
 /-!
 # Boundary changes and parallel pasting
 

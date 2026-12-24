@@ -12,30 +12,44 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import TauCeti.CategoryTheory.FiberedCategory.Opposite
 public import TauCeti.CategoryTheory.Profunctor.Adjunction
 import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Companions, conjoints, and fibrations in `ProfDbl`
+# Companions, conjoints, and fibrations in {forward_lean (ns := TauCeti.ProfDbl)}`ProfDbl`
 
-Under the orientation of `TauCeti.ProfDbl.{u}` (`Loose C D := Profunctor.{u} C D` with loose
-composition `P.comp Q`), every functor `F : C ⟶ D` admits:
+Under the orientation of {forward_lean}`TauCeti.ProfDbl.{u}`
+($`\operatorname{Loose}(C, D) := \operatorname{Profunctor}(C, D)` with loose composition
+$`\operatorname{comp}(P, Q)`), every functor $`F : C \longrightarrow D` admits:
 
-* a **companion** `(toFunctor F).toProfunctor : Loose C D`, with unit
-  `(toFunctor F).profunctorUnitMap` and counit `𝟙 (toFunctor F).toProfunctor`,
-* a **conjoint** `(toFunctor F).toProfunctorRev : Loose D C`, with unit
-  `(toFunctor F).profunctorUnitMap` and counit `𝟙 (toFunctor F).toProfunctorRev`,
-* a bicategorical adjunction `companion F ⊣ conjoint F` in `LooseBicat ProfDbl.{u}` whose unit is
-  an isomorphism iff `toFunctor F` is full and faithful.
+* a *companion*
+  $`\operatorname{toProfunctor}(\operatorname{toFunctor}(F)) : \operatorname{Loose}(C, D)`, with
+  unit {forward_lean (ns := TauCeti.ProfDbl)}`(toFunctor F).profunctorUnitMap` and counit
+  $`\mathbb{1}_{\operatorname{toProfunctor}(\operatorname{toFunctor}(F))}`,
+* a *conjoint*
+  $`\operatorname{toProfunctorRev}(\operatorname{toFunctor}(F)) : \operatorname{Loose}(D, C)`, with
+  unit {forward_lean (ns := TauCeti.ProfDbl)}`(toFunctor F).profunctorUnitMap` and counit
+  $`\mathbb{1}_{\operatorname{toProfunctorRev}(\operatorname{toFunctor}(F))}`,
+* a bicategorical adjunction $`\operatorname{companion}(F) \dashv \operatorname{conjoint}(F)` in
+  {forward_lean (ns := TauCeti.ProfDbl)}`LooseBicat ProfDbl.{u}` whose unit is an isomorphism iff
+  {forward_lean (ns := TauCeti.ProfDbl)}`toFunctor F` is full and faithful.
 
-Moreover, `PseudoDoubleCategory.srcTgt ProfDbl.{u}` from `LooseArrow ProfDbl.{u}` to
-`ProfDbl.{u} × ProfDbl.{u}` is both a fibration (`Functor.IsFibered (srcTgt ProfDbl.{u})`) and an
-opfibration (`Functor.IsFibered (srcTgt ProfDbl.{u}).op`), with cartesian restriction given by
-`Q.whiskerLeft₂ (toFunctor F) (toFunctor G)` and cocartesian extension given by
-`(conjoint F ⊙ P) ⊙ companion G`.
+Moreover, {forward_lean (ns := TauCeti.ProfDbl)}`PseudoDoubleCategory.srcTgt ProfDbl.{u}` from
+{forward_lean (ns := TauCeti.ProfDbl)}`LooseArrow ProfDbl.{u}` to
+{forward_lean (ns := TauCeti.ProfDbl)}`ProfDbl.{u} × ProfDbl.{u}` is both a fibration
+({forward_lean (ns := TauCeti.ProfDbl)}`CategoryTheory.Functor.IsFibered (PseudoDoubleCategory.srcTgt ProfDbl.{u})`)
+and an opfibration
+({forward_lean (ns := TauCeti.ProfDbl)}`CategoryTheory.Functor.IsFibered (PseudoDoubleCategory.srcTgt ProfDbl.{u}).op`),
+with cartesian restriction given by
+$`\operatorname{whiskerLeft_2}(Q, \operatorname{toFunctor}(F), \operatorname{toFunctor}(G))` and
+cocartesian extension given by
+$`(\operatorname{conjoint}(F) \odot P) \odot \operatorname{companion}(G)`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Example 4.15.
 -/
 
@@ -54,15 +68,15 @@ open scoped PseudoDoubleCategoryStruct
 
 section CompanionsConjoints
 
-/-- The companion loose arrow of a functor `F : C ⟶ D` in `ProfDbl.{u}`:
-`(toFunctor F).toProfunctor`. -/
+/-- The companion loose arrow of a functor $`F : C \longrightarrow D` in {lean}`ProfDbl.{u}`:
+{lean}`(toFunctor F).toProfunctor`. -/
 -- Exposed so companion cells compute as natural transformations.
 @[expose]
 def companion {C D : ProfDbl.{u}} (F : C ⟶ D) : Loose C D :=
   (toFunctor F).toProfunctor
 
-/-- The conjoint loose arrow of a functor `F : C ⟶ D` in `ProfDbl.{u}`:
-`(toFunctor F).toProfunctorRev`. -/
+/-- The conjoint loose arrow of a functor $`F : C \longrightarrow D` in {lean}`ProfDbl.{u}`:
+{lean}`(toFunctor F).toProfunctorRev`. -/
 -- Exposed so conjoint cells compute as natural transformations.
 @[expose]
 def conjoint {C D : ProfDbl.{u}} (F : C ⟶ D) : Loose D C :=
@@ -76,25 +90,25 @@ theorem companion_id (C : ProfDbl.{u}) : companion (𝟙 C) = looseId C :=
 theorem conjoint_id (C : ProfDbl.{u}) : conjoint (𝟙 C) = looseId C :=
   Functor.toProfunctorRev_id C
 
-/-- The unit cell exhibiting `companion F` as a companion of `F`. -/
+/-- The unit cell exhibiting {lean}`companion F` as a companion of {lean}`F`. -/
 def companionUnit {C D : ProfDbl.{u}} (F : C ⟶ D) :
     Cell (looseId C) (companion F) (𝟙 C) F :=
   (toFunctor F).profunctorUnitMap
 
-/-- The natural transformation underlying `companionUnit F`. -/
+/-- The natural transformation underlying {lean}`companionUnit F`. -/
 theorem companionUnit_eq {C D : ProfDbl.{u}} (F : C ⟶ D) :
     companionUnit F = (toFunctor F).profunctorUnitMap := (rfl)
 
-/-- The counit cell exhibiting `companion F` as a companion of `F`. -/
+/-- The counit cell exhibiting {lean}`companion F` as a companion of {lean}`F`. -/
 def companionCounit {C D : ProfDbl.{u}} (F : C ⟶ D) :
     Cell (companion F) (looseId D) F (𝟙 D) :=
   𝟙 (toFunctor F).toProfunctor
 
-/-- The natural transformation underlying `companionCounit F`. -/
+/-- The natural transformation underlying {lean}`companionCounit F`. -/
 theorem companionCounit_eq {C D : ProfDbl.{u}} (F : C ⟶ D) :
     companionCounit F = 𝟙 (toFunctor F).toProfunctor := (rfl)
 
-/-- The companion unit pasted above its counit is the unit cell of `F`. -/
+/-- The companion unit pasted above its counit is the unit cell of {lean}`F`. -/
 theorem companionUnit_vcomp_counit {C D : ProfDbl.{u}} (F : C ⟶ D) :
     vcomp (companionUnit F) (companionCounit F) (Category.id_comp F) (Category.comp_id F) =
       unitCell F :=
@@ -113,25 +127,25 @@ theorem companionUnit_hcomp_counit {C D : ProfDbl.{u}} (F : C ⟶ D) :
   exact Profunctor.framedVComp_iso_sandwich _ _ _
     (Functor.framedHComp_profunctorUnitMap_id_toProfunctor_comp (toFunctor F))
 
-/-- The unit cell exhibiting `conjoint F` as a conjoint of `F`. -/
+/-- The unit cell exhibiting {lean}`conjoint F` as a conjoint of {lean}`F`. -/
 def conjointUnit {C D : ProfDbl.{u}} (F : C ⟶ D) :
     Cell (looseId C) (conjoint F) F (𝟙 C) :=
   (toFunctor F).profunctorUnitMap
 
-/-- The natural transformation underlying `conjointUnit F`. -/
+/-- The natural transformation underlying {lean}`conjointUnit F`. -/
 theorem conjointUnit_eq {C D : ProfDbl.{u}} (F : C ⟶ D) :
     conjointUnit F = (toFunctor F).profunctorUnitMap := (rfl)
 
-/-- The counit cell exhibiting `conjoint F` as a conjoint of `F`. -/
+/-- The counit cell exhibiting {lean}`conjoint F` as a conjoint of {lean}`F`. -/
 def conjointCounit {C D : ProfDbl.{u}} (F : C ⟶ D) :
     Cell (conjoint F) (looseId D) (𝟙 D) F :=
   𝟙 (toFunctor F).toProfunctorRev
 
-/-- The natural transformation underlying `conjointCounit F`. -/
+/-- The natural transformation underlying {lean}`conjointCounit F`. -/
 theorem conjointCounit_eq {C D : ProfDbl.{u}} (F : C ⟶ D) :
     conjointCounit F = 𝟙 (toFunctor F).toProfunctorRev := (rfl)
 
-/-- The conjoint unit pasted above its counit is the unit cell of `F`. -/
+/-- The conjoint unit pasted above its counit is the unit cell of {lean}`F`. -/
 theorem conjointUnit_vcomp_counit {C D : ProfDbl.{u}} (F : C ⟶ D) :
     vcomp (conjointUnit F) (conjointCounit F) (Category.comp_id F) (Category.id_comp F) =
       unitCell F :=
@@ -152,7 +166,7 @@ theorem conjointCounit_hcomp_unit {C D : ProfDbl.{u}} (F : C ⟶ D) :
 
 end CompanionsConjoints
 
-/-! ### Companion–conjoint adjunction in `LooseBicat ProfDbl` -/
+/-! ### Companion–conjoint adjunction in {lean}`LooseBicat ProfDbl` -/
 
 section CompanionAdjunction
 
@@ -170,14 +184,14 @@ private def conjointData {C D : ProfDbl.{u}} (F : C ⟶ D) : Conjoint F where
   unit_vcomp_counit := conjointUnit_vcomp_counit F
   rightUnitorInv_vcomp_hcomp_counit_unit_vcomp_leftUnitor := conjointCounit_hcomp_unit F
 
-/-- For any functor `F : C ⟶ D`, `companion F` is left adjoint to `conjoint F` in
-`LooseBicat ProfDbl.{u}`. -/
+/-- For any functor $`F : C \longrightarrow D`, {lean}`companion F` is left adjoint to
+{lean}`conjoint F` in {lean}`LooseBicat ProfDbl.{u}`. -/
 def companionAdjunction {C D : ProfDbl.{u}} (F : C ⟶ D) :
     @Bicategory.Adjunction (LooseBicat ProfDbl.{u}) _ ⟨C⟩ ⟨D⟩ (companion F) (conjoint F) :=
   (companionData F).adjunction (conjointData F)
 
-/-- The unit of `companionAdjunction F` is the loose composite of `companionUnit F` and
-`conjointUnit F`, precomposed with the inverse left unitor of `looseId C`. -/
+/-- The unit of {lean}`companionAdjunction F` is the loose composite of {lean}`companionUnit F` and
+{lean}`conjointUnit F`, precomposed with the inverse left unitor of {lean}`looseId C`. -/
 theorem companionAdjunction_unit_eq_hcomp {C D : ProfDbl.{u}} (F : C ⟶ D) :
     (companionAdjunction F).unit =
       vcomp (leftUnitorInv (looseId C)) (hcomp (companionUnit F) (conjointUnit F))
@@ -186,8 +200,8 @@ theorem companionAdjunction_unit_eq_hcomp {C D : ProfDbl.{u}} (F : C ⟶ D) :
     PseudoDoubleCategory.leftUnitorInv_looseId_eq_rightUnitorInv_looseId]
   rfl
 
-/-- The counit of `companionAdjunction F` is the loose composite of `conjointCounit F` and
-`companionCounit F`, postcomposed with the left unitor of `looseId D`. -/
+/-- The counit of {lean}`companionAdjunction F` is the loose composite of {lean}`conjointCounit F`
+and {lean}`companionCounit F`, postcomposed with the left unitor of {lean}`looseId D`. -/
 theorem companionAdjunction_counit_eq_hcomp {C D : ProfDbl.{u}} (F : C ⟶ D) :
     (companionAdjunction F).counit =
       vcomp (hcomp (conjointCounit F) (companionCounit F)) (leftUnitor (looseId D))
@@ -234,8 +248,8 @@ theorem companionAdjunction_counit_eq_globularOfNatTrans {C D : ProfDbl.{u}} (F 
     NatTrans.comp_app_app_apply, Profunctor.whiskerLeft₂IdIso_hom_app_app_apply,
     NatTrans.comp_app_app_apply, Profunctor.whiskerLeft₂Map_app_app]
 
-/-- The unit of `companion F ⊣ conjoint F` is an isomorphism iff `toFunctor F` is full and
-faithful. -/
+/-- The unit of $`\operatorname{companion}(F) \dashv \operatorname{conjoint}(F)` is an isomorphism
+iff {lean}`toFunctor F` is full and faithful. -/
 theorem isIso_companionAdjunction_unit_iff {C D : ProfDbl.{u}} (F : C ⟶ D) :
     IsIso (companionAdjunction F).unit ↔ (toFunctor F).Full ∧ (toFunctor F).Faithful := by
   rw [companionAdjunction_unit_eq_globularOfNatTrans]
@@ -243,8 +257,8 @@ theorem isIso_companionAdjunction_unit_iff {C D : ProfDbl.{u}} (F : C ⟶ D) :
   erw [isIso_globularOfNatTrans_iff]
   exact Functor.isIso_toProfunctorAdjunction_unit_iff (toFunctor F)
 
-/-- The unit of `companion F ⊣ conjoint F` is an isomorphism iff `toFunctor F` admits a
-`Functor.FullyFaithful` witness. -/
+/-- The unit of $`\operatorname{companion}(F) \dashv \operatorname{conjoint}(F)` is an isomorphism
+iff {lean}`toFunctor F` admits a {name}`Functor.FullyFaithful` witness. -/
 theorem isIso_companionAdjunction_unit_iff_nonempty_fullyFaithful {C D : ProfDbl.{u}}
     (F : C ⟶ D) :
     IsIso (companionAdjunction F).unit ↔ Nonempty (toFunctor F).FullyFaithful := by
@@ -259,14 +273,15 @@ end CompanionAdjunction
 
 section Restriction
 
-/-- Restriction of a profunctor `Q : Loose C' D'` along functors `(F, G)`. -/
+/-- Restriction of a profunctor {lean}`Q : Loose C' D'` along functors $`(F, G)`. -/
 -- Exposed so restriction cells compute as natural transformations.
 @[expose]
 def restrict {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (Q : Profunctor.{u} C' D') (G : D ⟶ D') :
     Profunctor.{u} C D :=
   Q.whiskerLeft₂ (toFunctor F) (toFunctor G)
 
-/-- Restriction along `(F, G)` is globularly isomorphic to `(companion F ⊙ Q) ⊙ conjoint G`. -/
+/-- Restriction along $`(F, G)` is globularly isomorphic to {lean}`(companion F ⊙ Q) ⊙ conjoint G`.
+-/
 def restrictIso {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (Q : Profunctor.{u} C' D') (G : D ⟶ D') :
     Iso (C := LooseHom C D) ((companion F ⊙ Q) ⊙ conjoint G) (restrict F Q G) :=
   (ofProfCat.{u}.mapFunctor (ProfCat.of C) (ProfCat.of D)).mapIso
@@ -286,7 +301,7 @@ theorem restrictIso_inv {C D C' D' : ProfDbl.{u}} (F : C ⟶ C')
       globularOfNatTrans
         ((toFunctor F).toProfunctorCompCompToProfunctorRevIso Q (toFunctor G)).inv := (rfl)
 
-/-- The canonical cartesian cell from `restrict F Q G` to `Q` with frames `(F, G)`. -/
+/-- The canonical cartesian cell from {lean}`restrict F Q G` to {lean}`Q` with frames $`(F, G)`. -/
 def restrictCell {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (Q : Loose C' D') (G : D ⟶ D') :
     Cell (restrict F Q G) Q F G :=
   𝟙 _
@@ -295,7 +310,8 @@ def restrictCell {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (Q : Loose C' D') (G :
 theorem restrictCell_eq {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (Q : Loose C' D')
     (G : D ⟶ D') : restrictCell F Q G = 𝟙 (restrict F Q G) := (rfl)
 
-/-- Cartesian factorization of a cell `θ : Cell P Q F' G'` through `restrictCell F Q G`. -/
+/-- Cartesian factorization of a cell {lean}`θ : Cell P Q F' G'` through {lean}`restrictCell F Q G`.
+-/
 def restrictLift {C D C' D' A B : ProfDbl.{u}} (F : C ⟶ C') (Q : Profunctor.{u} C' D')
     (G : D ⟶ D') {P : Profunctor.{u} A B} {H : A ⟶ C} {K : B ⟶ D} {F' : A ⟶ C'} {G' : B ⟶ D'}
     (hF : H ≫ F = F') (hG : K ≫ G = G') (θ : Cell P Q F' G') :
@@ -304,7 +320,7 @@ def restrictLift {C D C' D' A B : ProfDbl.{u}} (F : C ⟶ C') (Q : Profunctor.{u
   θ' ≫ eqToHom (by subst hF hG; rfl) ≫
     (Q.whiskerLeft₂CompIso (toFunctor H) (toFunctor K) (toFunctor F) (toFunctor G)).inv
 
-/-- The cartesian lift pasted above `restrictCell F Q G` recovers `θ`. -/
+/-- The cartesian lift pasted above {lean}`restrictCell F Q G` recovers {lean}`θ`. -/
 theorem restrictLift_vcomp_restrictCell {C D C' D' A B : ProfDbl.{u}}
     (F : C ⟶ C') (Q : Profunctor.{u} C' D') (G : D ⟶ D')
     {P : Profunctor.{u} A B} {H : A ⟶ C} {K : B ⟶ D} {F' : A ⟶ C'} {G' : B ⟶ D'}
@@ -319,7 +335,8 @@ theorem restrictLift_vcomp_restrictCell {C D C' D' A B : ProfDbl.{u}}
     Profunctor.whiskerLeft₂CompIso_inv_app_app_apply]
   rfl
 
-/-- Any cell pasted above `restrictCell F Q G` to yield `θ` equals `restrictLift F Q G`. -/
+/-- Any cell pasted above {lean}`restrictCell F Q G` to yield {lean}`θ` equals
+{lean}`restrictLift F Q G`. -/
 theorem restrictLift_unique {C D C' D' A B : ProfDbl.{u}}
     (F : C ⟶ C') (Q : Profunctor.{u} C' D') (G : D ⟶ D')
     {P : Profunctor.{u} A B} {H : A ⟶ C} {K : B ⟶ D} {F' : A ⟶ C'} {G' : B ⟶ D'}
@@ -337,12 +354,13 @@ theorem restrictLift_unique {C D C' D' A B : ProfDbl.{u}}
     Profunctor.framedVComp_app_app_apply]
   rfl
 
-/-- The morphism in `LooseArrow ProfDbl.{u}` representing `restrictCell F Q G`. -/
+/-- The morphism in {lean}`LooseArrow ProfDbl.{u}` representing {lean}`restrictCell F Q G`. -/
 def restrictHom {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (Q : Loose C' D') (G : D ⟶ D') :
     (⟨C, D, restrict F Q G⟩ : LooseArrow ProfDbl.{u}) ⟶ ⟨C', D', Q⟩ :=
   ⟨F, G, restrictCell F Q G⟩
 
-/-- `restrictHom F Q G` is strongly cartesian for `srcTgt ProfDbl.{u}` over `(F, G)`. -/
+/-- {lean}`restrictHom F Q G` is strongly cartesian for
+{lean}`PseudoDoubleCategory.srcTgt ProfDbl.{u}` over $`(F, G)`. -/
 theorem isStronglyCartesian_restrictHom {C D C' D' : ProfDbl.{u}}
     (F : C ⟶ C') (Q : Loose C' D') (G : D ⟶ D') :
     (PseudoDoubleCategory.srcTgt ProfDbl.{u}).IsStronglyCartesian
@@ -375,7 +393,7 @@ theorem isStronglyCartesian_restrictHom {C D C' D' : ProfDbl.{u}}
     exact LooseArrow.Hom.ext' rfl rfl (heq_of_eq
       (restrictLift_unique F Q G hF.symm hG.symm φ.cell ψ hcell))
 
-/-- `PseudoDoubleCategory.srcTgt ProfDbl.{u}` is a fibration. -/
+/-- {lean}`PseudoDoubleCategory.srcTgt ProfDbl.{u}` is a fibration. -/
 instance isFibered_srcTgt : (PseudoDoubleCategory.srcTgt ProfDbl.{u}).IsFibered :=
   Functor.IsFibered.of_exists_isStronglyCartesian fun X ⟨C, D⟩ f =>
     ⟨⟨C, D, restrict f.1 X.loose f.2⟩, restrictHom f.1 X.loose f.2,
@@ -387,15 +405,16 @@ end Restriction
 
 section Extension
 
-/-- Extension of a profunctor `P : Loose C D` along functors `(F, G)`:
-`(conjoint F ⊙ P) ⊙ companion G`. -/
+/-- Extension of a profunctor {lean}`P : Loose C D` along functors $`(F, G)`:
+{lean}`(conjoint F ⊙ P) ⊙ companion G`. -/
 -- Exposed so extension cells compute through the companion/conjoint adjunctions.
 @[expose]
 def extend {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D') :
     Profunctor.{u} C' D' :=
   ((conjoint F).comp P).comp (companion G)
 
-/-- Bijection between natural transformations `(extend F P G ⟶ S)` and cells `Cell P S F G`. -/
+/-- Bijection between natural transformations {lean}`(extend F P G ⟶ S)` and cells
+{lean}`Cell P S F G`. -/
 def extendCellEquiv {C D C' D' : ProfDbl.{u}}
     (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D') (S : Profunctor.{u} C' D') :
     (extend F P G ⟶ S) ≃ Cell P S F G :=
@@ -518,8 +537,8 @@ private theorem extendCellEquiv_comp_aux {C D C' D' : ProfDbl.{u}}
       rw [hswap]
       simp only [Category.assoc, Functor.toProfunctorCompCompToProfunctorRevIso_hom_naturality]
 
-/-- `extendCellEquiv` is natural with respect to postcomposition by natural transformations
-`ψ : S ⟶ T`. -/
+/-- {name}`extendCellEquiv` is natural with respect to postcomposition by natural transformations
+$`\psi : S \longrightarrow T`. -/
 theorem extendCellEquiv_naturality {C D C' D' : ProfDbl.{u}}
     (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D') {S T : Profunctor.{u} C' D'}
     (φ : extend F P G ⟶ S) (ψ : S ⟶ T) :
@@ -528,7 +547,7 @@ theorem extendCellEquiv_naturality {C D C' D' : ProfDbl.{u}}
   rw [extendCellEquiv_apply, extendCellEquiv_apply]
   exact extendCellEquiv_comp_aux F P G φ ψ
 
-/-- The canonical opcartesian cell from `P` to `extend F P G` with frames `(F, G)`. -/
+/-- The canonical opcartesian cell from {lean}`P` to {lean}`extend F P G` with frames $`(F, G)`. -/
 def extendCell {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D') :
     Cell P (extend F P G) F G :=
   extendCellEquiv F P G (extend F P G) (𝟙 _)
@@ -542,7 +561,8 @@ theorem extendCell_comp_whiskerLeft₂Map {C D C' D' : ProfDbl.{u}}
       extendCellEquiv F P G S φ := by
   simpa [extendCell] using (extendCellEquiv_naturality F P G (𝟙 _) φ).symm
 
-/-- Opcartesian factorization of a cell `θ : Cell P R F' G'` through `extendCell F P G`. -/
+/-- Opcartesian factorization of a cell {lean}`θ : Cell P R F' G'` through {lean}`extendCell F P G`.
+-/
 def extendDesc {C D C' D' E₁ E₂ : ProfDbl.{u}}
     (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D')
     {R : Profunctor.{u} E₁ E₂} {H : C' ⟶ E₁} {K : D' ⟶ E₂} {F' : C ⟶ E₁} {G' : D ⟶ E₂}
@@ -571,7 +591,7 @@ private lemma vcomp_extend_eq {C D C' D' E₁ E₂ : ProfDbl.{u}}
     Profunctor.whiskerLeft₂CompIso_hom_app_app_apply]
   rfl
 
-/-- `extendCell F P G` pasted above `extendDesc F P G` recovers `θ`. -/
+/-- {lean}`extendCell F P G` pasted above {lean}`extendDesc F P G` recovers {lean}`θ`. -/
 theorem extendCell_vcomp_extendDesc {C D C' D' E₁ E₂ : ProfDbl.{u}}
     (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D')
     {R : Profunctor.{u} E₁ E₂} {H : C' ⟶ E₁} {K : D' ⟶ E₂} {F' : C ⟶ E₁} {G' : D ⟶ E₂}
@@ -585,7 +605,8 @@ theorem extendCell_vcomp_extendDesc {C D C' D' E₁ E₂ : ProfDbl.{u}}
   -- default transparency identifies the restricted extension with its profunctor expression.
   erw [eqToHom_refl, Category.id_comp, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- Any cell pasted below `extendCell F P G` to yield `θ` equals `extendDesc F P G`. -/
+/-- Any cell pasted below {lean}`extendCell F P G` to yield {lean}`θ` equals
+{lean}`extendDesc F P G`. -/
 theorem extendDesc_unique {C D C' D' E₁ E₂ : ProfDbl.{u}}
     (F : C ⟶ C') (P : Profunctor.{u} C D) (G : D ⟶ D')
     {R : Profunctor.{u} E₁ E₂} {H : C' ⟶ E₁} {K : D' ⟶ E₂} {F' : C ⟶ E₁} {G' : D ⟶ E₂}
@@ -601,12 +622,13 @@ theorem extendDesc_unique {C D C' D' E₁ E₂ : ProfDbl.{u}}
   erw [eqToHom_refl, Category.id_comp, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [Equiv.symm_apply_apply]
 
-/-- The morphism in `LooseArrow ProfDbl.{u}` representing `extendCell F P G`. -/
+/-- The morphism in {lean}`LooseArrow ProfDbl.{u}` representing {lean}`extendCell F P G`. -/
 def extendHom {C D C' D' : ProfDbl.{u}} (F : C ⟶ C') (P : Loose C D) (G : D ⟶ D') :
     (⟨C, D, P⟩ : LooseArrow ProfDbl.{u}) ⟶ ⟨C', D', extend F P G⟩ :=
   ⟨F, G, extendCell F P G⟩
 
-/-- `extendHom F P G` is strongly cocartesian for `srcTgt ProfDbl.{u}` over `(F, G)`. -/
+/-- {lean}`extendHom F P G` is strongly cocartesian for
+{lean}`PseudoDoubleCategory.srcTgt ProfDbl.{u}` over $`(F, G)`. -/
 theorem isStronglyCocartesian_extendHom {C D C' D' : ProfDbl.{u}}
     (F : C ⟶ C') (P : Loose C D) (G : D ⟶ D') :
     (PseudoDoubleCategory.srcTgt ProfDbl.{u}).IsStronglyCocartesian
@@ -639,8 +661,8 @@ theorem isStronglyCocartesian_extendHom {C D C' D' : ProfDbl.{u}}
     exact LooseArrow.Hom.ext' rfl rfl (heq_of_eq
       (extendDesc_unique F P G hF.symm hG.symm φ.cell ψ hcell))
 
-/-- `(PseudoDoubleCategory.srcTgt ProfDbl.{u}).op` is a fibration (i.e. `srcTgt ProfDbl.{u}` is
-an opfibration). -/
+/-- {lean}`(PseudoDoubleCategory.srcTgt ProfDbl.{u}).op` is a fibration (i.e.
+{lean}`PseudoDoubleCategory.srcTgt ProfDbl.{u}` is an opfibration). -/
 instance isFibered_srcTgt_op : (PseudoDoubleCategory.srcTgt ProfDbl.{u}).op.IsFibered :=
   (Functor.IsFibered.op_iff_exists_isStronglyCocartesian _).mpr fun X ⟨C', D'⟩ f =>
     ⟨⟨C', D', extend f.1 X.loose f.2⟩, extendHom f.1 X.loose f.2,

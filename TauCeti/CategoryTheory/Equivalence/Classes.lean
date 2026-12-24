@@ -9,30 +9,34 @@ public import Mathlib.CategoryTheory.Monoidal.End
 public import Mathlib.CategoryTheory.Monoidal.Skeleton
 public import Mathlib.Algebra.Group.Units.Basic
 public import Mathlib.Algebra.Group.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of autoequivalence classes
 
 The units of the monoid of natural isomorphism classes of endofunctors form a
 group. Its opposite uses functional composition as multiplication: the product
-of the classes of `F` and `G` is the class of `G ⋙ F`. Every self-equivalence
+of the classes of $`F` and $`G` is the class of $`G \ggg F`. Every self-equivalence
 defines an element, with its inverse functor representing the inverse element.
 
-A group homomorphism into this group is an action by autoequivalences up to
-natural isomorphism; the Artin-group actions on homotopy and derived categories
-take values here. For underlying skeleton calculations, activate
-`endofunctorMonoidalCategory` locally, as in Mathlib.
+A group homomorphism into this group is an action by autoequivalences up to natural isomorphism; the
+Artin-group actions on homotopy and derived categories take values here. For underlying skeleton
+calculations, activate
+{forward_lean (ns := CategoryTheory.Equivalence)}`endofunctorMonoidalCategory` locally, as in
+Mathlib.
 
 ## Main definitions
 
-* `TauCeti.AutoequivalenceClass`: the group of natural isomorphism classes of
+* {forward}`TauCeti.AutoequivalenceClass`: the group of natural isomorphism classes of
   autoequivalences.
-* `CategoryTheory.Equivalence.toAutoequivalenceClass`: the class of a self-equivalence.
+* {forward}`CategoryTheory.Equivalence.toAutoequivalenceClass`: the class of a self-equivalence.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.toAutoequivalenceClass_eq_iff`: two self-equivalences have the
-  same class exactly when their functors are naturally isomorphic.
+* {forward}`CategoryTheory.Equivalence.toAutoequivalenceClass_eq_iff`: two self-equivalences have
+  the same class exactly when their functors are naturally isomorphic.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Extraction.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Square
 
+set_option doc.verso true
+
 /-!
 # Extraction of represented double functors
 
@@ -22,11 +24,12 @@ it also extracts represented double isomorphisms, with strict two-sided inverse 
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Proposition 3.13.
-* Geb's [strict double category formalization](https://github.com/anoma/geb/blob/main/geb-lean/GebLean/Utilities/DoubleCategory.lean)
-  uses an internal-category-in-`Cat` presentation; extraction here uses the existing
-  boundary-indexed presentation.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Proposition 3.13.
+* Geb's [strict double category
+  formalization](https://github.com/anoma/geb/blob/main/geb-lean/GebLean/Utilities/DoubleCategory.lean)
+  uses an internal-category-in-{name (full := CategoryTheory.Cat)}`Cat` presentation; extraction
+  here uses the existing boundary-indexed presentation.
 -/
 
 public section

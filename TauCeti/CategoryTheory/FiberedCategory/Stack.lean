@@ -7,38 +7,55 @@ module
 
 public import TauCeti.CategoryTheory.FiberedCategory.Pseudofunctor
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent, prestacks and stacks for fibred categories
 
-Let `p : 𝒳 ⥤ 𝒮` be a fibred functor. A cleavage `L` of `p` gives the pseudofunctor
-`L.pseudofunctor : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat` of fibres and pullback functors, and descent data
-for `p` along a family `f i : X i ⟶ S` are Mathlib's `Pseudofunctor.DescentData` of
-`L.pseudofunctor`: objects `ξ i` of the fibres over `X i` with gluing morphisms between their
-pullbacks to any `Y` mapping to two of the `X i` over `S`
-([Stacks, Tag 02ZC](https://stacks.math.columbia.edu/tag/02ZC)). When the relevant fibre products
-exist, Mathlib's `Pseudofunctor.DescentData'.descentDataEquivalence` identifies them with the
-description by isomorphisms `pr₀^* ξ i ⟶ pr₁^* ξ j` on overlaps satisfying the cocycle condition.
+Let $`p \colon \mathcal{X} \to \mathcal{S}` be a fibred functor. A cleavage $`L` of $`p` gives the
+pseudofunctor
+{name (full := CategoryTheory.Functor.Cleavage.pseudofunctor)}`Cleavage.pseudofunctor`
+of $`L` of fibres and pullback functors, a pseudofunctor
+$`\operatorname{LocallyDiscrete}(\mathcal{S}^{\mathrm{op}}) \to \mathbf{Cat}`, and
+descent data for $`p` along a family $`f i : X i \longrightarrow S` are Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData)}`Pseudofunctor.DescentData` of
+{name (full := CategoryTheory.Functor.Cleavage.pseudofunctor)}`Cleavage.pseudofunctor` $`L`:
+objects $`\xi i` of the fibres over $`X(i)` with gluing morphisms between their
+pullbacks to any $`Y` mapping to two of the $`X(i)` over $`S` ([Stacks, Tag
+02ZC](https://stacks.math.columbia.edu/tag/02ZC)). When the relevant fibre products exist, Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime")}`CategoryTheory.Pseudofunctor.DescentData'.descentDataEquivalence`
+identifies them with the description by isomorphisms
+$`\operatorname{pr}_0^*(\xi(i)) \longrightarrow \operatorname{pr}_1^*(\xi(j))` on overlaps
+satisfying the cocycle condition.
 
 These descent data do not depend on the cleavage: the comparison strong transformation
-`Cleavage.pseudofunctorStrongTrans` between the pseudofunctors of two cleavages has identity
-components, so it induces an equivalence of descent categories
-(`Functor.Cleavage.isEquivalence_mapDescentData_pseudofunctorStrongTrans`), compatible with the
-functors from the fibre over `S`. Hence the prestack and stack conditions do not depend on the
-cleavage either (`Functor.Cleavage.isPrestack_pseudofunctor_iff`,
-`Functor.Cleavage.isStack_pseudofunctor_iff`), and this defines prestacks and stacks among fibred
-categories (`Functor.IsPrestack`, `Functor.IsStack`;
-[Stacks, Tag 026F](https://stacks.math.columbia.edu/tag/026F)). By Mathlib's definitions, `p` is
-a prestack (resp. stack) for `J` when, for every covering sieve, the functor from a fibre to the
-descent category of the sieve is fully faithful (resp. an equivalence).
+{name (full := CategoryTheory.Functor.Cleavage.pseudofunctorStrongTrans)}`Cleavage.pseudofunctorStrongTrans`
+between the pseudofunctors of two cleavages has identity components, so it induces an equivalence of
+descent categories
+({forward (full := CategoryTheory.Functor.Cleavage.isEquivalence_mapDescentData_pseudofunctorStrongTrans)}`Functor.Cleavage.isEquivalence_mapDescentData_pseudofunctorStrongTrans`),
+compatible with the functors from the fibre over $`S`. Hence the prestack and stack conditions do
+not depend on the cleavage either
+({forward (full := CategoryTheory.Functor.Cleavage.isPrestack_pseudofunctor_iff)}`Functor.Cleavage.isPrestack_pseudofunctor_iff`,
+{forward (full := CategoryTheory.Functor.Cleavage.isStack_pseudofunctor_iff)}`Functor.Cleavage.isStack_pseudofunctor_iff`),
+and this defines prestacks and stacks among fibred categories
+({forward (full := CategoryTheory.Functor.IsPrestack)}`Functor.IsPrestack`,
+{forward (full := CategoryTheory.Functor.IsStack)}`Functor.IsStack`; [Stacks, Tag
+026F](https://stacks.math.columbia.edu/tag/026F)). By Mathlib's definitions, $`p` is a prestack
+(resp. stack) for $`J` when, for every covering sieve, the functor from a fibre to the descent
+category of the sieve is fully faithful (resp. an equivalence).
 
 A cartesian functor between fibred categories whose functors on fibres are equivalences preserves
 and reflects these conditions
-(`BasedFunctor.isPrestack_iff_of_isEquivalence_fiberFunctor`,
-`BasedFunctor.isStack_iff_of_isEquivalence_fiberFunctor`).
+({forward (full := CategoryTheory.BasedFunctor.isPrestack_iff_of_isEquivalence_fiberFunctor)}`BasedFunctor.isPrestack_iff_of_isEquivalence_fiberFunctor`,
+{forward (full := CategoryTheory.BasedFunctor.isStack_iff_of_isEquivalence_fiberFunctor)}`BasedFunctor.isStack_iff_of_isEquivalence_fiberFunctor`).
 
-The descent data, prestacks and stacks are Mathlib's `Pseudofunctor.DescentData`,
-`Pseudofunctor.IsPrestack` and `Pseudofunctor.IsStack`, by Joël Riou and Christian Merten.
+The descent data, prestacks and stacks are Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData)}`Pseudofunctor.DescentData`,
+{name (full := CategoryTheory.Pseudofunctor.IsPrestack)}`Pseudofunctor.IsPrestack` and
+{name (full := CategoryTheory.Pseudofunctor.IsStack)}`Pseudofunctor.IsStack`, by Joël Riou and
+Christian Merten.
 
 ## References
 
@@ -80,27 +97,27 @@ end Cleavage
 
 variable (J : GrothendieckTopology 𝒮)
 
-/-- A fibred functor `p` is a prestack for `J` if the pseudofunctor of one (equivalently, any,
-by `Cleavage.isPrestack_iff`) cleavage of `p` is a prestack: morphisms descend along
-`J`-coverings. -/
+/-- A fibred functor {lean}`p` is a prestack for {lean}`J` if the pseudofunctor of one
+(equivalently, any, by {forward}`Cleavage.isPrestack_iff`) cleavage of {lean}`p` is a prestack:
+morphisms descend along {lean}`J`-coverings. -/
 class IsPrestack : Prop where
   isPrestack_pseudofunctor : (IsPreFibered.cleavage p).pseudofunctor.IsPrestack J
 
-/-- A fibred functor `p` is a stack for `J` if the pseudofunctor of one (equivalently, any, by
-`Cleavage.isStack_iff`) cleavage of `p` is a stack: morphisms and objects descend along
-`J`-coverings. -/
+/-- A fibred functor {lean}`p` is a stack for {lean}`J` if the pseudofunctor of one (equivalently,
+any, by {forward}`Cleavage.isStack_iff`) cleavage of {lean}`p` is a stack: morphisms and objects
+descend along {lean}`J`-coverings. -/
 class IsStack : Prop where
   isStack_pseudofunctor : (IsPreFibered.cleavage p).pseudofunctor.IsStack J
 
 variable {p J}
 
-/-- `p` is a prestack iff the pseudofunctor of a given cleavage is. -/
+/-- {lean}`p` is a prestack iff the pseudofunctor of a given cleavage is. -/
 lemma Cleavage.isPrestack_iff (L : p.Cleavage) :
     p.IsPrestack J ↔ L.pseudofunctor.IsPrestack J :=
   ⟨fun h ↦ (isPrestack_pseudofunctor_iff _ L J).1 h.isPrestack_pseudofunctor,
     fun h ↦ ⟨(isPrestack_pseudofunctor_iff _ L J).2 h⟩⟩
 
-/-- `p` is a stack iff the pseudofunctor of a given cleavage is. -/
+/-- {lean}`p` is a stack iff the pseudofunctor of a given cleavage is. -/
 lemma Cleavage.isStack_iff (L : p.Cleavage) :
     p.IsStack J ↔ L.pseudofunctor.IsStack J :=
   ⟨fun h ↦ (isStack_pseudofunctor_iff _ L J).1 h.isStack_pseudofunctor,

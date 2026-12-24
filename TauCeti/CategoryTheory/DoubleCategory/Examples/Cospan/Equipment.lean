@@ -14,32 +14,46 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Mono
 public import Mathlib.CategoryTheory.Limits.Types.Coproducts
 public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Adjunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Companions, conjoints, restrictions, and extensions in cospans
 
-For a category `C` with pushouts, `TauCeti.CospanDbl C` has all companions and conjoints, and
-its source–target functor `srcTgt (CospanDbl C)` is both a fibration and an opfibration:
+For a category $`C` with pushouts, {forward_lean}`TauCeti.CospanDbl C` has all companions and
+conjoints, and its source–target functor
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+$`\operatorname{CospanDbl}(C)` is both a fibration and an opfibration:
 
-* The **companion** of `f : a ⟶ b` is the cospan `a —f→ b ←𝟙— b`, and its **conjoint** is
-  `b —𝟙→ b ←f— a`, with `companion f.hom ⊣ conjoint f.hom` in `LooseBicat (CospanDbl C)`.
-* The **restriction** of `S : Loose c d` along `(f, g)` is obtained by precomposing its legs
-  with `f` and `g`, yielding strongly cartesian cells and
-  `Functor.IsFibered (srcTgt (CospanDbl C))`.
-* The **extension** of `S : Loose a b` along `(f, g)` is the pushout `f^* ⊙ S ⊙ g_!`, yielding
-  strongly cocartesian cells and `Functor.IsFibered (srcTgt (CospanDbl C)).op`.
+* The *companion* of $`f : a \longrightarrow b` is the cospan
+  $`a \xrightarrow{f} b \xleftarrow{\mathbb{1}} b`, and its *conjoint* is
+  $`b \xrightarrow{\mathbb{1}} b \xleftarrow{f} a`, with
+  $`\operatorname{companion}(f) \dashv \operatorname{conjoint}(f)` in
+  {forward_lean (ns := TauCeti.CospanDbl)}`LooseBicat (CospanDbl C)`.
+* The *restriction* of $`S : \operatorname{Loose}(c, d)` along $`(f, g)` is obtained by precomposing
+  its legs with $`f` and $`g`, yielding strongly cartesian cells and
+  {name (full := CategoryTheory.Functor.IsFibered)}`Functor.IsFibered` for
+  {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+  $`\operatorname{CospanDbl}(C)`.
+* The *extension* of $`S : \operatorname{Loose}(a, b)` along $`(f, g)` is the pushout
+  $`f^* \odot S \odot g_!`, yielding strongly cocartesian cells and
+  {name (full := CategoryTheory.Functor.IsFibered)}`Functor.IsFibered` for the opposite of
+  {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+  $`\operatorname{CospanDbl}(C)`.
 * In any category with binary coproducts and pushouts, the loose composite of coproduct cospans
-  `a ⟶ a ⨿ b ⟵ b` and `b ⟶ b ⨿ c ⟵ c` has apex isomorphic to `a ⨿ (b ⨿ c)`, and in
-  `CospanDbl (Type u)` the composite of `X → X ⊕ Y ← Y` and `Y → Y ⊕ Z ← Z` has apex isomorphic
-  to `X ⊕ Y ⊕ Z`.
+  $`a \to a \amalg b \leftarrow b` and $`b \to b \amalg c \leftarrow c` has apex isomorphic to
+  $`a \amalg (b \amalg c)`, and in {forward_lean (ns := TauCeti.CospanDbl)}`CospanDbl (Type u)` the
+  composite of $`X \to X \oplus Y \leftarrow Y` and $`Y \to Y \oplus Z \leftarrow Z` has apex
+  isomorphic to $`X \oplus Y \oplus Z`.
 
 ## References
 
-* S. Niefield, *Span, cospan, and other double categories*, Theory and Applications of
-  Categories **26** (2012), no. 26, 729–742 ([arXiv:1201.3789](https://arxiv.org/abs/1201.3789)),
+* S. Niefield, _Span, cospan, and other double categories_, Theory and Applications of
+  Categories *26* (2012), no. 26, 729–742 ([arXiv:1201.3789](https://arxiv.org/abs/1201.3789)),
   Example 2.7 and §3.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   §4.
 -/
 
@@ -58,8 +72,9 @@ section CompanionsConjoints
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The companion cospan `a —f→ b ←𝟙— b` of a morphism `f : a ⟶ b`. Exposed and
-`implicit_reducible` so its apex and legs compute in cell boundaries. -/
+/-- The companion cospan $`a \xrightarrow{f} b \xleftarrow{\mathbb{1}} b` of a morphism
+$`f : a \longrightarrow b`. Exposed and {attr}`implicit_reducible` so its apex and legs compute in
+cell boundaries. -/
 @[expose, implicit_reducible]
 def companion {a b : C} (f : a ⟶ b) : Cospan a b where
   apex := b
@@ -75,8 +90,9 @@ theorem companion_left {a b : C} (f : a ⟶ b) : (companion f).left = f := (rfl)
 @[simp]
 theorem companion_right {a b : C} (f : a ⟶ b) : (companion f).right = 𝟙 b := (rfl)
 
-/-- The conjoint cospan `b —𝟙→ b ←f— a` of a morphism `f : a ⟶ b`. Exposed and
-`implicit_reducible` so its apex and legs compute in cell boundaries. -/
+/-- The conjoint cospan $`b \xrightarrow{\mathbb{1}} b \xleftarrow{f} a` of a morphism
+$`f : a \longrightarrow b`. Exposed and {attr}`implicit_reducible` so its apex and legs compute in
+cell boundaries. -/
 @[expose, implicit_reducible]
 def conjoint {a b : C} (f : a ⟶ b) : Cospan b a where
   apex := b
@@ -94,7 +110,8 @@ theorem conjoint_right {a b : C} (f : a ⟶ b) : (conjoint f).right = f := (rfl)
 
 variable [HasPushouts C]
 
-/-- The unit cell `Cell (looseId a) (companion f.hom) (𝟙 a) f` of the companion of `f`. -/
+/-- The unit cell {lean}`PseudoDoubleCategoryStruct.Cell (looseId a) (companion f.hom) (𝟙 a) f` of
+the companion of {lean}`f`. -/
 def companionUnit {a b : CospanDbl C} (f : a ⟶ b) :
     PseudoDoubleCategoryStruct.Cell (looseId a) (companion f.hom) (𝟙 a) f where
   hom := f.hom
@@ -105,7 +122,8 @@ def companionUnit {a b : CospanDbl C} (f : a ⟶ b) :
 theorem companionUnit_hom {a b : CospanDbl C} (f : a ⟶ b) :
     (companionUnit f).hom = f.hom := (rfl)
 
-/-- The counit cell `Cell (companion f.hom) (looseId b) f (𝟙 b)` of the companion of `f`. -/
+/-- The counit cell {lean}`PseudoDoubleCategoryStruct.Cell (companion f.hom) (looseId b) f (𝟙 b)` of
+the companion of {lean}`f`. -/
 def companionCounit {a b : CospanDbl C} (f : a ⟶ b) :
     PseudoDoubleCategoryStruct.Cell (companion f.hom) (looseId b) f (𝟙 b) where
   hom := 𝟙 b.obj
@@ -116,7 +134,7 @@ def companionCounit {a b : CospanDbl C} (f : a ⟶ b) :
 theorem companionCounit_hom {a b : CospanDbl C} (f : a ⟶ b) :
     (companionCounit f).hom = 𝟙 b.obj := (rfl)
 
-/-- Tight composition of the companion unit and counit is the unit cell of `f`. -/
+/-- Tight composition of the companion unit and counit is the unit cell of {lean}`f`. -/
 @[simp]
 theorem companionUnit_vcomp_counit {a b : CospanDbl C} (f : a ⟶ b) :
     vcomp (companionUnit f) (companionCounit f) (Category.id_comp f) (Category.comp_id f) =
@@ -126,7 +144,7 @@ theorem companionUnit_vcomp_counit {a b : CospanDbl C} (f : a ⟶ b) :
   simp
 
 /-- Loose composition of the companion unit and counit, conjugated by unitors, is the identity
-cell on `companion f.hom`. -/
+cell on {lean}`companion f.hom`. -/
 @[simp]
 theorem companionUnit_hcomp_counit {a b : CospanDbl C} (f : a ⟶ b) :
     vcomp
@@ -140,7 +158,8 @@ theorem companionUnit_hcomp_counit {a b : CospanDbl C} (f : a ⟶ b) :
   dsimp [companion]
   simp
 
-/-- The unit cell `Cell (looseId a) (conjoint f.hom) f (𝟙 a)` of the conjoint of `f`. -/
+/-- The unit cell {lean}`PseudoDoubleCategoryStruct.Cell (looseId a) (conjoint f.hom) f (𝟙 a)` of
+the conjoint of {lean}`f`. -/
 def conjointUnit {a b : CospanDbl C} (f : a ⟶ b) :
     PseudoDoubleCategoryStruct.Cell (looseId a) (conjoint f.hom) f (𝟙 a) where
   hom := f.hom
@@ -151,7 +170,8 @@ def conjointUnit {a b : CospanDbl C} (f : a ⟶ b) :
 theorem conjointUnit_hom {a b : CospanDbl C} (f : a ⟶ b) :
     (conjointUnit f).hom = f.hom := (rfl)
 
-/-- The counit cell `Cell (conjoint f.hom) (looseId b) (𝟙 b) f` of the conjoint of `f`. -/
+/-- The counit cell {lean}`PseudoDoubleCategoryStruct.Cell (conjoint f.hom) (looseId b) (𝟙 b) f` of
+the conjoint of {lean}`f`. -/
 def conjointCounit {a b : CospanDbl C} (f : a ⟶ b) :
     PseudoDoubleCategoryStruct.Cell (conjoint f.hom) (looseId b) (𝟙 b) f where
   hom := 𝟙 b.obj
@@ -162,7 +182,7 @@ def conjointCounit {a b : CospanDbl C} (f : a ⟶ b) :
 theorem conjointCounit_hom {a b : CospanDbl C} (f : a ⟶ b) :
     (conjointCounit f).hom = 𝟙 b.obj := (rfl)
 
-/-- Tight composition of the conjoint unit and counit is the unit cell of `f`. -/
+/-- Tight composition of the conjoint unit and counit is the unit cell of {lean}`f`. -/
 @[simp]
 theorem conjointUnit_vcomp_counit {a b : CospanDbl C} (f : a ⟶ b) :
     vcomp (conjointUnit f) (conjointCounit f) (Category.comp_id f) (Category.id_comp f) =
@@ -172,7 +192,7 @@ theorem conjointUnit_vcomp_counit {a b : CospanDbl C} (f : a ⟶ b) :
   simp
 
 /-- Loose composition of the conjoint counit and unit, conjugated by unitors, is the identity
-cell on `conjoint f.hom`. -/
+cell on {lean}`conjoint f.hom`. -/
 @[simp]
 theorem conjointCounit_hcomp_unit {a b : CospanDbl C} (f : a ⟶ b) :
     vcomp
@@ -200,7 +220,8 @@ private noncomputable def conjointData {a b : CospanDbl C} (f : a ⟶ b) : Conjo
   unit_vcomp_counit := conjointUnit_vcomp_counit f
   rightUnitorInv_vcomp_hcomp_counit_unit_vcomp_leftUnitor := conjointCounit_hcomp_unit f
 
-/-- The companion `f_!` is left adjoint to the conjoint `f^*` in `LooseBicat (CospanDbl C)`. -/
+/-- The companion $`f_!` is left adjoint to the conjoint $`f^*` in {lean}`LooseBicat (CospanDbl C)`.
+-/
 noncomputable def companionAdjunction {a b : CospanDbl C} (f : a ⟶ b) :
     Bicategory.Adjunction (B := LooseBicat (CospanDbl C)) (a := ⟨a⟩) (b := ⟨b⟩)
       (companion f.hom) (conjoint f.hom) :=
@@ -228,8 +249,8 @@ section Restriction
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The restriction of a cospan `S` along `(f, g)`, obtained by precomposing both legs.
-Exposed and `implicit_reducible` so its apex and legs compute in cell boundaries. -/
+/-- The restriction of a cospan {lean}`S` along $`(f, g)`, obtained by precomposing both legs.
+Exposed and {attr}`implicit_reducible` so its apex and legs compute in cell boundaries. -/
 @[expose, implicit_reducible]
 def restrict {a b c d : C} (f : a ⟶ c) (S : Cospan c d) (g : b ⟶ d) : Cospan a b where
   apex := S.apex
@@ -250,7 +271,7 @@ theorem restrict_right {a b c d : C} (f : a ⟶ c) (S : Cospan c d) (g : b ⟶ d
 
 variable [HasPushouts C]
 
-/-- The cartesian cell from `restrict f.hom S g.hom` to `S` over frames `(f, g)`. -/
+/-- The cartesian cell from {lean}`restrict f.hom S g.hom` to {lean}`S` over frames $`(f, g)`. -/
 def restrictCell {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     PseudoDoubleCategoryStruct.Cell (restrict f.hom S g.hom) S f g where
   hom := 𝟙 S.apex
@@ -261,7 +282,7 @@ def restrictCell {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b �
 theorem restrictCell_hom {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     (restrictCell f S g).hom = 𝟙 S.apex := (rfl)
 
-/-- Factorization of a cell `θ` into `S` through `restrictCell f S g`. -/
+/-- Factorization of a cell {lean}`θ` into {lean}`S` through {lean}`restrictCell f S g`. -/
 def restrictLift {a b c d a' b' : CospanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d)
     {P : Loose a' b'} {h : a' ⟶ a} {k : b' ⟶ b} {f' : a' ⟶ c} {g' : b' ⟶ d}
     (hf : h ≫ f = f') (hg : k ≫ g = g') (θ : PseudoDoubleCategoryStruct.Cell P S f' g') :
@@ -303,9 +324,10 @@ theorem restrictLift_unique {a b c d a' b' : CospanDbl C} (f : a ⟶ c) (S : Loo
   dsimp [restrict] at hc
   simpa using hc
 
-/-- The morphism in `LooseArrow (CospanDbl C)` exhibiting `restrict f.hom S g.hom` as a
-cartesian restriction of `S` along `(f, g)`. Exposed so its frames and cell compute in
-`IsHomLift` and `IsStronglyCartesian` proofs. -/
+/-- The morphism in {lean}`LooseArrow (CospanDbl C)` exhibiting {lean}`restrict f.hom S g.hom` as a
+cartesian restriction of {lean}`S` along $`(f, g)`. Exposed so its frames and cell compute in
+{name (full := CategoryTheory.Functor.IsHomLift)}`IsHomLift` and
+{name (full := CategoryTheory.Functor.IsStronglyCartesian)}`IsStronglyCartesian` proofs. -/
 @[expose, implicit_reducible]
 def restrictHom {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     (⟨a, b, restrict f.hom S g.hom⟩ : LooseArrow (CospanDbl C)) ⟶ ⟨c, d, S⟩ :=
@@ -323,14 +345,18 @@ theorem restrictHom_right {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose c d) 
 theorem restrictHom_cell {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     (restrictHom f S g).cell = restrictCell f S g := (rfl)
 
-/-- Every `restrictHom f S g` lifts `(f, g)` along `srcTgt (CospanDbl C)`. -/
+/-- Every {lean}`restrictHom f S g` lifts $`(f, g)` along
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+$`\operatorname{CospanDbl}(C)`. -/
 instance isHomLift_restrictHom {a b c d : CospanDbl C}
     (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     (PseudoDoubleCategory.srcTgt (CospanDbl C)).IsHomLift
       (CategoryTheory.Prod.mkHom f g) (restrictHom f S g) :=
   (LooseArrow.isHomLift_srcTgt_iff f g (restrictHom f S g)).mpr ⟨rfl, rfl⟩
 
-/-- Every `restrictHom f S g` is strongly cartesian for `srcTgt (CospanDbl C)`. -/
+/-- Every {lean}`restrictHom f S g` is strongly cartesian for
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+$`\operatorname{CospanDbl}(C)`. -/
 instance isStronglyCartesian_restrictHom {a b c d : CospanDbl C}
     (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     (PseudoDoubleCategory.srcTgt (CospanDbl C)).IsStronglyCartesian
@@ -359,7 +385,8 @@ instance isStronglyCartesian_restrictHom {a b c d : CospanDbl C}
       exact restrictLift_unique f S g rfl rfl (φ'.cell.cast hfg.1 hfg.2)
         (ψ.cell.cast hhk.1 hhk.2) (by apply cell_ext; simpa [cast_hom] using hc)
 
-/-- The source–target functor `srcTgt (CospanDbl C)` is a fibration. -/
+/-- The source–target functor {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied
+to $`\operatorname{CospanDbl}(C)` is a fibration. -/
 instance isFibered_srcTgt : (PseudoDoubleCategory.srcTgt (CospanDbl C)).IsFibered :=
   Functor.IsFibered.of_exists_isStronglyCartesian fun X R f => by
     rcases X with ⟨c, d, S⟩
@@ -405,8 +432,8 @@ private noncomputable def restrictCompanionConjointInv {a b c d : CospanDbl C}
   left_hom := by dsimp [restrict]; simp
   right_hom := by dsimp [restrict]; simp
 
-/-- Precomposition restriction `restrict f.hom S g.hom` is canonically globular-isomorphic to
-`(companion f.hom ⊙ S) ⊙ conjoint g.hom`. -/
+/-- Precomposition restriction {lean}`restrict f.hom S g.hom` is canonically globular-isomorphic to
+{lean}`(companion f.hom ⊙ S) ⊙ conjoint g.hom`. -/
 noncomputable def restrictIsoCompanionConjoint {a b c d : CospanDbl C}
     (f : a ⟶ c) (S : Loose c d) (g : b ⟶ d) :
     GlobularIso (a := a) (b := b) (restrict f.hom S g.hom)
@@ -460,9 +487,9 @@ section Extension
 
 variable {C : Type u} [Category.{v} C] [HasPushouts C]
 
-/-- The extension of a cospan `S : Cospan a b` along `(f, g)`, given by the iterated pushout
-`(conjoint f).comp S |>.comp (companion g)`. Exposed and `implicit_reducible` so its apex and
-legs compute in cell boundaries. -/
+/-- The extension of a cospan {lean}`S : Cospan a b` along $`(f, g)`, given by the iterated pushout
+{lean}`(conjoint f).comp S |>.comp (companion g)`. Exposed and {attr}`implicit_reducible` so its
+apex and legs compute in cell boundaries. -/
 @[expose, implicit_reducible]
 noncomputable def extend {a b c d : C} (f : a ⟶ c) (S : Cospan a b) (g : b ⟶ d) : Cospan c d :=
   ((conjoint f).comp S).comp (companion g)
@@ -489,7 +516,7 @@ private theorem extend_right_inl {a b c d : C} (f : a ⟶ c) (S : Cospan a b) (g
   rw [← Category.assoc, ← Cospan.comp_right, pushout.condition]
   rfl
 
-/-- The opcartesian cell from `S` to `extend f.hom S g.hom` over frames `(f, g)`. -/
+/-- The opcartesian cell from {lean}`S` to {lean}`extend f.hom S g.hom` over frames $`(f, g)`. -/
 noncomputable def extendCell {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     PseudoDoubleCategoryStruct.Cell S (extend f.hom S g.hom) f g where
   hom := pushout.inr (conjoint f.hom).right S.left ≫
@@ -509,7 +536,7 @@ theorem extendCell_hom {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose a b) (g 
         pushout.inl ((conjoint f.hom).comp S).right (companion g.hom).left :=
   (rfl)
 
-/-- Factorization of a cell `θ` out of `S` through `extendCell f S g`. -/
+/-- Factorization of a cell {lean}`θ` out of {lean}`S` through {lean}`extendCell f S g`. -/
 noncomputable def extendDesc {a b c d c' d' : CospanDbl C}
     (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d)
     {T : Loose c' d'} {h : c ⟶ c'} {k : d ⟶ d'} {f' : a ⟶ c'} {g' : b ⟶ d'}
@@ -583,9 +610,10 @@ theorem extendDesc_unique {a b c d c' d' : CospanDbl C}
       simpa only [vcomp_hom, extendCell_hom, Category.assoc, inr_inl_extendDesc_hom] using hc
   · simpa only [inr_extendDesc_hom, extend_right] using φ.right_hom
 
-/-- The morphism in `LooseArrow (CospanDbl C)` exhibiting `extend f.hom S g.hom` as an
-opcartesian extension of `S` along `(f, g)`. Exposed so its frames and cell compute in
-`IsHomLift` and `IsStronglyCocartesian` proofs. -/
+/-- The morphism in {lean}`LooseArrow (CospanDbl C)` exhibiting {lean}`extend f.hom S g.hom` as an
+opcartesian extension of {lean}`S` along $`(f, g)`. Exposed so its frames and cell compute in
+{name (full := CategoryTheory.Functor.IsHomLift)}`IsHomLift` and
+{name (full := CategoryTheory.Functor.IsStronglyCocartesian)}`IsStronglyCocartesian` proofs. -/
 @[expose, implicit_reducible]
 noncomputable def extendHom {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     (⟨a, b, S⟩ : LooseArrow (CospanDbl C)) ⟶ ⟨c, d, extend f.hom S g.hom⟩ :=
@@ -603,14 +631,18 @@ theorem extendHom_right {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose a b) (g
 theorem extendHom_cell {a b c d : CospanDbl C} (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     (extendHom f S g).cell = extendCell f S g := (rfl)
 
-/-- Every `extendHom f S g` lifts `(f, g)` along `srcTgt (CospanDbl C)`. -/
+/-- Every {lean}`extendHom f S g` lifts $`(f, g)` along
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+$`\operatorname{CospanDbl}(C)`. -/
 instance isHomLift_extendHom {a b c d : CospanDbl C}
     (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     (PseudoDoubleCategory.srcTgt (CospanDbl C)).IsHomLift
       (CategoryTheory.Prod.mkHom f g) (extendHom f S g) :=
   (LooseArrow.isHomLift_srcTgt_iff f g (extendHom f S g)).mpr ⟨rfl, rfl⟩
 
-/-- Every `extendHom f S g` is strongly cocartesian for `srcTgt (CospanDbl C)`. -/
+/-- Every {lean}`extendHom f S g` is strongly cocartesian for
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+$`\operatorname{CospanDbl}(C)`. -/
 instance isStronglyCocartesian_extendHom {a b c d : CospanDbl C}
     (f : a ⟶ c) (S : Loose a b) (g : b ⟶ d) :
     (PseudoDoubleCategory.srcTgt (CospanDbl C)).IsStronglyCocartesian
@@ -637,7 +669,9 @@ instance isStronglyCocartesian_extendHom {a b c d : CospanDbl C}
       exact extendDesc_unique f S g rfl rfl (φ'.cell.cast hfg.1 hfg.2)
         (ψ.cell.cast hhk.1 hhk.2) (by apply cell_ext; simpa [cast_hom] using hc)
 
-/-- The opposite of `srcTgt (CospanDbl C)` is a fibration (`srcTgt` is an opfibration). -/
+/-- The opposite of {name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` applied to
+$`\operatorname{CospanDbl}(C)` is a fibration
+({name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`srcTgt` is an opfibration). -/
 instance isFibered_srcTgt_op : (PseudoDoubleCategory.srcTgt (CospanDbl C)).op.IsFibered :=
   (Functor.IsFibered.op_iff_exists_isStronglyCocartesian _).mpr fun X S f => by
     rcases X with ⟨a, b, m⟩
@@ -648,7 +682,7 @@ instance isFibered_srcTgt_op : (PseudoDoubleCategory.srcTgt (CospanDbl C)).op.Is
 
 end Extension
 
-/-! ### Coproduct cospans and composition in `Type u` -/
+/-! ### Coproduct cospans and composition in {lean}`Type u` -/
 
 section Coproduct
 
@@ -656,8 +690,9 @@ section General
 
 variable {C : Type u} [Category.{v} C] [HasBinaryCoproducts C]
 
-/-- The binary coproduct cospan `a —coprod.inl→ a ⨿ b ←coprod.inr— b`. Exposed and
-`implicit_reducible` so its apex and legs compute in cell boundaries. -/
+/-- The binary coproduct cospan $`a \to a \amalg b \leftarrow b`, with legs {name}`coprod.inl` and
+{name}`coprod.inr`. Exposed and {attr}`implicit_reducible` so its apex and legs compute in cell
+boundaries. -/
 @[expose, implicit_reducible]
 noncomputable def coprodCospan (a b : C) : Cospan a b where
   apex := a ⨿ b
@@ -676,7 +711,7 @@ theorem coprodCospan_right (a b : C) : (coprodCospan a b).right = coprod.inr := 
 variable [HasPushouts C]
 
 /-- The apex of the composite of two binary coproduct cospans is canonically isomorphic to the
-iterated binary coproduct `a ⨿ (b ⨿ c)`. -/
+iterated binary coproduct {lean}`a ⨿ (b ⨿ c)`. -/
 noncomputable def coprodCospanCompApexIso (a b c : C) :
     (Cospan.comp (coprodCospan a b) (coprodCospan b c)).apex ≅ a ⨿ (b ⨿ c) where
   hom := pushout.desc
@@ -724,9 +759,9 @@ theorem inr_coprodCospanCompApexIso_inv (a b c : C) :
       pushout.inr (coprodCospan a b).right (coprodCospan b c).left := by
   simp [coprodCospanCompApexIso]
 
-/-- In `CospanDbl C`, the loose composite of `coprodCospan a.obj b.obj` and
-`coprodCospan b.obj c.obj` is globular-isomorphic to the coproduct cospan with apex
-`a.obj ⨿ (b.obj ⨿ c.obj)`. -/
+/-- In {lean}`CospanDbl C`, the loose composite of {lean}`coprodCospan a.obj b.obj` and
+{lean}`coprodCospan b.obj c.obj` is globular-isomorphic to the coproduct cospan with apex
+{lean}`a.obj ⨿ (b.obj ⨿ c.obj)`. -/
 noncomputable def coprodCospanCompIso (a b c : CospanDbl C) :
     GlobularIso (a := a) (b := c)
       (looseComp (a := a) (b := b) (c := c) (coprodCospan a.obj b.obj) (coprodCospan b.obj c.obj))
@@ -749,8 +784,9 @@ end General
 
 section Types
 
-/-- The sum cospan `X —Sum.inl→ X ⊕ Y ←Sum.inr— Y` in `Type u`. Exposed and
-`implicit_reducible` so its apex and legs compute in cell boundaries. -/
+/-- The sum cospan $`X \to X \oplus Y \leftarrow Y` in {lean}`Type u`, with legs {name}`Sum.inl`
+and {name}`Sum.inr`. Exposed and {attr}`implicit_reducible` so its apex and legs compute in cell
+boundaries. -/
 @[expose, implicit_reducible]
 def sumCospan (X Y : Type u) : Cospan X Y where
   apex := X ⊕ Y
@@ -766,7 +802,8 @@ theorem sumCospan_left (X Y : Type u) : (sumCospan X Y).left = TypeCat.ofHom Sum
 @[simp]
 theorem sumCospan_right (X Y : Type u) : (sumCospan X Y).right = TypeCat.ofHom Sum.inr := (rfl)
 
-/-- In `CospanDbl (Type u)`, `sumCospan X Y` is globular-isomorphic to `coprodCospan X Y`. -/
+/-- In {lean}`CospanDbl (Type u)`, {lean}`sumCospan X Y` is globular-isomorphic to
+{lean}`coprodCospan X Y`. -/
 noncomputable def sumCospanIsoCoprodCospan (X Y : Type u) :
     GlobularIso (D := CospanDbl (Type u)) (a := ⟨X⟩) (b := ⟨Y⟩)
       (sumCospan X Y) (coprodCospan X Y) where
@@ -797,8 +834,8 @@ theorem sumCospanIsoCoprodCospan_hom_hom (X Y : Type u) :
 theorem sumCospanIsoCoprodCospan_inv_hom (X Y : Type u) :
     (sumCospanIsoCoprodCospan X Y).inv.hom = (Types.binaryCoproductIso X Y).hom := (rfl)
 
-/-- In `CospanDbl (Type u)`, the loose composite of `X → X ⊕ Y ← Y` and `Y → Y ⊕ Z ← Z` has
-apex isomorphic to `X ⊕ Y ⊕ Z`. -/
+/-- In {lean}`CospanDbl (Type u)`, the loose composite of $`X \to X \oplus Y \leftarrow Y` and
+$`Y \to Y \oplus Z \leftarrow Z` has apex isomorphic to $`X \oplus Y \oplus Z`. -/
 noncomputable def sumCospanCompApexIso (X Y Z : Type u) :
     (Cospan.comp (sumCospan X Y) (sumCospan Y Z)).apex ≅ X ⊕ Y ⊕ Z :=
   have hcomp :
@@ -836,7 +873,8 @@ theorem inr_sumCospanCompApexIso_hom (X Y Z : Type u) :
         (sumCospanCompApexIso X Y Z).hom = TypeCat.ofHom Sum.inr := by
   simp [sumCospanCompApexIso, CellIso.hcomp_hom, hcomp_hom]
 
-/-- Type equivalence witnessing `(sumCospan X Y ⊙ sumCospan Y Z).apex ≃ X ⊕ Y ⊕ Z`. -/
+/-- Type equivalence witnessing
+{lean}`(Cospan.comp (sumCospan X Y) (sumCospan Y Z)).apex ≃ X ⊕ Y ⊕ Z`. -/
 noncomputable def sumCospanCompApexEquiv (X Y Z : Type u) :
     (Cospan.comp (sumCospan X Y) (sumCospan Y Z)).apex ≃ X ⊕ Y ⊕ Z :=
   (sumCospanCompApexIso X Y Z).toEquiv

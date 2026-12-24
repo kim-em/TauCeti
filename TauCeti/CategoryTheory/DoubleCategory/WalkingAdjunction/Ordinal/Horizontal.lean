@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Wh
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
 public import Mathlib.CategoryTheory.Functor.Currying
 
+set_option doc.verso true
+
 /-!
 # Horizontal composition of positive walking-adjunction cells
 
@@ -19,10 +21,10 @@ whiskering, this determines the interpretation of arbitrary horizontal pasting.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal-sum inclusions and their joint extensionality in Mathlib.
 -/

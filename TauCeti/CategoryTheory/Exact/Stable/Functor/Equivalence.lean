@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangle equivalences of Frobenius stable categories
@@ -15,10 +18,12 @@ An additive equivalence preserving conflations in both directions preserves
 projective-injectives between Frobenius exact categories. Its induced stable equivalence
 is a triangle equivalence for Happel's triangulations.
 
-Both directions of the induced equivalence commute with integral shifts, as do its unit
-and counit. The identification of its forward functor with the descended exact functor
-respects shifts. The theorem `stableEquivalenceIsTriangulated` expresses the triangle
-equivalence through Mathlib's `Equivalence.IsTriangulated` interface.
+Both directions of the induced equivalence commute with integral shifts, as do its unit and counit.
+The identification of its forward functor with the descended exact functor respects shifts. The
+theorem
+{forward (full := TauCeti.StableConflationExact.stableEquivalenceIsTriangulated)}`stableEquivalenceIsTriangulated`
+expresses the triangle equivalence through Mathlib's
+{name (full := CategoryTheory.Equivalence.IsTriangulated)}`Equivalence.IsTriangulated` interface.
 
 ## References
 
@@ -87,7 +92,8 @@ noncomputable def stableEquivalenceInverseCommShift :
   letI := stableEquivalenceFunctorCommShift hF hG hE hE'
   exact (stableEquivalence e hF hG hE hE').commShiftInverse ℤ
 
-/-- The inverse stable equivalence's shift comparison agrees with `Equivalence.commShiftInverse`. -/
+/-- The inverse stable equivalence's shift comparison agrees with
+{name}`Equivalence.commShiftInverse`. -/
 theorem stableEquivalenceInverse_commShiftIso (n : ℤ) :
     letI := hE.stableHasShift; letI := hE'.stableHasShift
     letI := stableEquivalenceFunctorCommShift hF hG hE hE'

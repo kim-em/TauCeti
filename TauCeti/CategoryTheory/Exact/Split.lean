@@ -8,66 +8,76 @@ module
 public import TauCeti.CategoryTheory.Exact.Opposite
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split exact structure on an additive category
 
-Every additive category `C` carries a Quillen exact structure `ExactStructure.split C` whose
-conflations are the short complexes admitting a splitting, that is, the short complexes
-isomorphic to `X ⟶ X ⊞ Z ⟶ Z`.
+Every additive category $`C` carries a Quillen exact structure
+{forward}`TauCeti.ExactStructure.split` for $`C` whose conflations are the short complexes admitting
+a splitting, that is, the short complexes isomorphic to
+$`X \longrightarrow X \boxplus Z \longrightarrow Z`.
 
-In this exact structure a morphism `i : X ⟶ Y` is an inflation exactly when it is the inclusion
-of a biproduct summand: there are an object `Z` and an isomorphism `e : Y ≅ X ⊞ Z` with
-`i ≫ e.hom = biprod.inl`. Being a split monomorphism is *not* enough, because the complementary
-summand need not exist; the two notions agree as soon as the relevant idempotent splits.
+In this exact structure a morphism $`i : X \longrightarrow Y` is an inflation exactly when it is the
+inclusion of a biproduct summand: there are an object $`Z` and an isomorphism
+$`e : Y \cong X \boxplus Z` with $`i` followed by the forward morphism of $`e` equal to
+{name}`CategoryTheory.Limits.biprod.inl`. Being a split monomorphism is _not_ enough, because the
+complementary summand need not exist; the two notions agree as soon as the relevant idempotent
+splits.
 
-The split structure is the smallest exact structure on `C`: the last section proves that a short
-complex with a splitting is a conflation for *every* exact structure `E` on `C`. This is Bühler's
-Lemma 2.7, and it is what makes the comparison out of split `K₀` available for an arbitrary exact
+The split structure is the smallest exact structure on $`C`: the last section proves that a short
+complex with a splitting is a conflation for _every_ exact structure $`E` on $`C`. This is Bühler's
+Lemma 2.7, and it is what makes the comparison out of split $`K_0` available for an arbitrary exact
 structure.
 
 ## Main definitions
 
-* `TauCeti.biprodShortComplex X Z`: the short complex `X ⟶ X ⊞ Z ⟶ Z`.
-* `TauCeti.ConflationClass.split`: the class of short complexes admitting a splitting.
-* `TauCeti.ExactStructure.split`: the split exact structure on an additive category.
+* {forward}`TauCeti.biprodShortComplex` $`X` $`Z`: the short complex
+  $`X \longrightarrow X \boxplus Z \longrightarrow Z`.
+* {forward}`TauCeti.ConflationClass.split`: the class of short complexes admitting a splitting.
+* {forward}`TauCeti.ExactStructure.split`: the split exact structure on an additive category.
 
 ## Main results
 
-* `TauCeti.ConflationClass.split_isInflation_iff` and
-  `TauCeti.ConflationClass.split_isDeflation_iff`: the split inflations are the biproduct
+* {forward}`TauCeti.ConflationClass.split_isInflation_iff` and
+  {forward}`TauCeti.ConflationClass.split_isDeflation_iff`: the split inflations are the biproduct
   inclusions and the split deflations are the biproduct projections.
-* `TauCeti.ConflationClass.exists_isPushout_of_split_isInflation` and
-  `TauCeti.ConflationClass.exists_isPullback_of_split_isDeflation`: the E2/E2op squares, computed
-  explicitly in the biproduct decomposition.
-* `TauCeti.ExactStructure.conflation_of_splitting`: a split short complex is a conflation of
-  every exact structure, so `ExactStructure.split C` is the smallest one.
-* `TauCeti.ExactStructure.eq_split_iff`: an exact structure is the split one exactly when all of
-  its conflations split.
-* `TauCeti.ExactStructure.conflation_zero_id` and
-  `TauCeti.ExactStructure.conflation_id_zero`: the two trivial conflations, split by the identity,
-  are conflations of every exact structure.
-* `TauCeti.ExactStructure.isDeflation_zero` and `TauCeti.ExactStructure.isInflation_zero`:
-  morphisms to and from the zero object are deflations and inflations respectively.
-* `TauCeti.ExactStructure.split_isInflation_iff` and
-  `TauCeti.ExactStructure.split_isDeflation_iff`: the characteristic API of
-  `TauCeti.ExactStructure.split`.
-* `TauCeti.ExactStructure.op_split`: the opposite of the split structure is split, by
-  `TauCeti.ExactStructure.op_conflation` and Mathlib's short-complex splitting duality.
-* `TauCeti.ExactStructure.split_isInflation_iff_isDeflation_unop`: split inflations of `Cᵒᵖ`
-  are the opposites of split deflations of `C`.
-* `TauCeti.ExactStructure.split_isInflation_biprod_lift_id_left` and
-  `TauCeti.ExactStructure.split_isDeflation_biprod_desc_id_left`, with their `_right` variants:
-  the graph `biprod.lift (𝟙 X) g` of a morphism is a split inflation, and dually
-  `biprod.desc (𝟙 X) g` is a split deflation.
+* {forward}`TauCeti.ConflationClass.exists_isPushout_of_split_isInflation` and
+  {forward}`TauCeti.ConflationClass.exists_isPullback_of_split_isDeflation`: the E2/E2op squares,
+  computed explicitly in the biproduct decomposition.
+* {forward}`TauCeti.ExactStructure.conflation_of_splitting`: a split short complex is a conflation
+  of every exact structure, so {forward}`TauCeti.ExactStructure.split` for $`C` is the smallest one.
+* {forward}`TauCeti.ExactStructure.eq_split_iff`: an exact structure is the split one exactly when
+  all of its conflations split.
+* {forward}`TauCeti.ExactStructure.conflation_zero_id` and
+  {forward}`TauCeti.ExactStructure.conflation_id_zero`: the two trivial conflations, split by the
+  identity, are conflations of every exact structure.
+* {forward}`TauCeti.ExactStructure.isDeflation_zero` and
+  {forward}`TauCeti.ExactStructure.isInflation_zero`: morphisms to and from the zero object are
+  deflations and inflations respectively.
+* {forward}`TauCeti.ExactStructure.split_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.split_isDeflation_iff`: the characteristic API of
+  {forward}`TauCeti.ExactStructure.split`.
+* {forward}`TauCeti.ExactStructure.op_split`: the opposite of the split structure is split, by
+  {name}`TauCeti.ExactStructure.op_conflation` and Mathlib's short-complex splitting duality.
+* {forward}`TauCeti.ExactStructure.split_isInflation_iff_isDeflation_unop`: split inflations of
+  $`C^{\mathrm{op}}` are the opposites of split deflations of $`C`.
+* {forward}`TauCeti.ExactStructure.split_isInflation_biprod_lift_id_left` and
+  {forward}`TauCeti.ExactStructure.split_isDeflation_biprod_desc_id_left`, with their variants
+  {forward}`TauCeti.ExactStructure.split_isInflation_biprod_lift_id_right` and
+  {forward}`TauCeti.ExactStructure.split_isDeflation_biprod_desc_id_right`: the graph
+  $`\operatorname{biprod.lift}(\mathbb{1}_X, g)` of a morphism is a split inflation, and dually
+  $`\operatorname{biprod.desc}(\mathbb{1}_X, g)` is a split deflation.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
-  <https://arxiv.org/abs/0811.1480>. Section 13.1 constructs the split exact structure, and
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
+  {url}`https://arxiv.org/abs/0811.1480`. Section 13.1 constructs the split exact structure, and
   Lemma 2.7 shows that split short complexes are conflations of any exact structure.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Section 5, where split `K₀` is presented through the split exact structure.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Section 5, where split $`K_0` is presented through the split exact structure.
 -/
 
 public section
@@ -84,14 +94,15 @@ section BiprodShortComplex
 
 variable (X Z : C) [HasBinaryBiproduct X Z]
 
-/-- The biproduct short complex `X ⟶ X ⊞ Z ⟶ Z`. Up to isomorphism these are exactly the
-conflations of the split exact structure. -/
+/-- The biproduct short complex $`X \longrightarrow X \boxplus Z \longrightarrow Z`. Up to
+isomorphism these are exactly the conflations of the split exact structure. -/
 noncomputable abbrev biprodShortComplex : ShortComplex C :=
   ShortComplex.mk (biprod.inl : X ⟶ X ⊞ Z) biprod.snd (by simp)
 
 variable {X Z}
 
-/-- A splitting of `S` identifies `S` with the biproduct short complex on its outer terms. -/
+/-- A splitting of {lean}`S` identifies {lean}`S` with the biproduct short complex on its outer
+terms. -/
 noncomputable def isoBiprodShortComplex {S : ShortComplex C} (s : S.Splitting)
     [HasBinaryBiproduct S.X₁ S.X₃] : S ≅ biprodShortComplex S.X₁ S.X₃ :=
   ShortComplex.isoMk (Iso.refl _) s.isoBinaryBiproduct (Iso.refl _)
@@ -115,12 +126,14 @@ theorem split_conflation_iff (S : ShortComplex C) :
     (split C).Conflation S ↔ Nonempty S.Splitting :=
   Iff.rfl
 
-/-- The biproduct short complex `X ⟶ X ⊞ Z ⟶ Z` is a split conflation. -/
+/-- The biproduct short complex $`X \longrightarrow X \boxplus Z \longrightarrow Z` is a split
+conflation. -/
 theorem split_conflation_biprodShortComplex (X Z : C) [HasBinaryBiproduct X Z] :
     (split C).Conflation (biprodShortComplex X Z) :=
   ⟨ShortComplex.Splitting.ofHasBinaryBiproduct X Z⟩
 
-/-- The short complex `Z ⟶ X ⊞ Z ⟶ X` on the other biproduct summand is a split conflation. -/
+/-- The short complex $`Z \longrightarrow X \boxplus Z \longrightarrow X` on the other biproduct
+summand is a split conflation. -/
 theorem split_conflation_biprod_inr_fst (X Z : C) [HasBinaryBiproduct X Z] :
     (split C).Conflation
       (ShortComplex.mk (biprod.inr : Z ⟶ X ⊞ Z) (biprod.fst : X ⊞ Z ⟶ X) (by simp)) :=
@@ -169,8 +182,8 @@ theorem isSplitEpi_of_split_isDeflation {Y Z : C} {p : Y ⟶ Z}
 
 variable [HasBinaryBiproducts C]
 
-/-- **The split inflations are the biproduct inclusions.** A split monomorphism whose
-complementary idempotent does not split is *not* an inflation of the split exact structure. -/
+/-- *The split inflations are the biproduct inclusions.* A split monomorphism whose
+complementary idempotent does not split is _not_ an inflation of the split exact structure. -/
 theorem split_isInflation_iff {X Y : C} (i : X ⟶ Y) :
     (split C).IsInflation i ↔ ∃ (Z : C) (e : Y ≅ X ⊞ Z), i ≫ e.hom = biprod.inl := by
   rw [isInflation_iff]
@@ -188,7 +201,7 @@ theorem split_isInflation_iff {X Y : C} (i : X ⟶ Y) :
     exact (ShortComplex.Splitting.ofHasBinaryBiproduct X Z).ofIso
       (ShortComplex.isoMk (Iso.refl _) e.symm (Iso.refl _) (by simpa using hi.symm) (by simp))
 
-/-- **The split deflations are the biproduct projections.** -/
+/-- *The split deflations are the biproduct projections.* -/
 theorem split_isDeflation_iff {Y Z : C} (p : Y ⟶ Z) :
     (split C).IsDeflation p ↔ ∃ (X : C) (e : Y ≅ X ⊞ Z), e.inv ≫ p = biprod.snd := by
   rw [isDeflation_iff]
@@ -204,8 +217,8 @@ theorem split_isDeflation_iff {Y Z : C} (p : Y ⟶ Z) :
     exact (ShortComplex.Splitting.ofHasBinaryBiproduct X Z).ofIso
       (ShortComplex.isoMk (Iso.refl _) e.symm (Iso.refl _) (by simp) (by simpa using he))
 
-/-- **E1 for the split exact structure**: a composite of split inflations is a split inflation.
-The cokernel of `i ≫ j` is the biproduct of the two cokernels. -/
+/-- *E1 for the split exact structure*: a composite of split inflations is a split inflation.
+The cokernel of $`i \gg j` is the biproduct of the two cokernels. -/
 theorem split_isInflation_comp {X Y W : C} {i : X ⟶ Y} {j : Y ⟶ W}
     (hi : (split C).IsInflation i) (hj : (split C).IsInflation j) :
     (split C).IsInflation (i ≫ j) := by
@@ -235,8 +248,8 @@ theorem split_isInflation_comp {X Y W : C} {i : X ⟶ Y} {j : Y ⟶ W}
         rw [← add_assoc, ← Preadditive.comp_add, key]
         exact hid₂ }
 
-/-- **E1op for the split exact structure**: a composite of split deflations is a split
-deflation. The kernel of `p ≫ q` is the biproduct of the two kernels. -/
+/-- *E1op for the split exact structure*: a composite of split deflations is a split
+deflation. The kernel of $`p \gg q` is the biproduct of the two kernels. -/
 theorem split_isDeflation_comp {X Y Z : C} {p : X ⟶ Y} {q : Y ⟶ Z}
     (hp : (split C).IsDeflation p) (hq : (split C).IsDeflation q) :
     (split C).IsDeflation (p ≫ q) := by
@@ -265,9 +278,10 @@ theorem split_isDeflation_comp {X Y Z : C} {p : X ⟶ Y} {q : Y ⟶ Z}
         rw [add_assoc, ← Preadditive.comp_add, key]
         exact hid₁ }
 
-/-- **E2 for the split exact structure**: the pushout of a split inflation `i : A ⟶ B` along an
-arbitrary `g : A ⟶ A'` exists and its cobase change is again a split inflation. Concretely, if
-`B ≅ A ⊞ Z` identifies `i` with `biprod.inl`, then the pushout is `A' ⊞ Z`. -/
+/-- *E2 for the split exact structure*: the pushout of a split inflation $`i : A \longrightarrow B`
+along an arbitrary $`g : A \longrightarrow A'` exists and its cobase change is again a split
+inflation. Concretely, if $`B \cong A \boxplus Z` identifies {lean}`i` with {name}`biprod.inl`, then
+the pushout is $`A' \boxplus Z`. -/
 theorem exists_isPushout_of_split_isInflation {A B A' : C} {i : A ⟶ B}
     (hi : (split C).IsInflation i) (g : A ⟶ A') :
     ∃ (T : C) (inl : B ⟶ T) (inr : A' ⟶ T),
@@ -281,9 +295,10 @@ theorem exists_isPushout_of_split_isInflation {A B A' : C} {i : A ⟶ B}
   exact hbase.of_iso (Iso.refl A) e.symm (Iso.refl A') (Iso.refl _) (by simpa using hi')
     (by simp) (by simp) (by simp)
 
-/-- **E2op for the split exact structure**: the pullback of a split deflation `p : Y ⟶ Z` along
-an arbitrary `f : A ⟶ Z` exists and its base change is again a split deflation. Concretely, if
-`Y ≅ X ⊞ Z` identifies `p` with `biprod.snd`, then the pullback is `X ⊞ A`. -/
+/-- *E2op for the split exact structure*: the pullback of a split deflation
+$`p : Y \longrightarrow Z` along an arbitrary $`f : A \longrightarrow Z` exists and its base change
+is again a split deflation. Concretely, if $`Y \cong X \boxplus Z` identifies {lean}`p` with
+{name}`biprod.snd`, then the pullback is $`X \boxplus A`. -/
 theorem exists_isPullback_of_split_isDeflation {Y Z A : C} {p : Y ⟶ Z}
     (hp : (split C).IsDeflation p) (f : A ⟶ Z) :
     ∃ (T : C) (fst : T ⟶ A) (snd : T ⟶ Y),
@@ -301,12 +316,12 @@ theorem exists_isPullback_of_split_isDeflation {Y Z A : C} {p : Y ⟶ Z}
 end ConflationClass
 
 variable (C) in
-/-- The **split exact structure** on an additive category: its conflations are the short
+/-- The *split exact structure* on an additive category: its conflations are the short
 complexes admitting a splitting.
 
 Its conflations are only the split short complexes, whereas those of the canonical exact
 structure of an abelian category are all the short exact ones; see
-`TauCeti.ExactStructure.conflation_of_splitting` for the general comparison. -/
+{forward}`TauCeti.ExactStructure.conflation_of_splitting` for the general comparison. -/
 noncomputable def ExactStructure.split [HasZeroObject C] [HasBinaryBiproducts C] :
     ExactStructure C where
   toConflationClass := ConflationClass.split C
@@ -347,7 +362,7 @@ theorem split_conflation (S : ShortComplex C) :
   ConflationClass.split_conflation_iff S
 
 variable (C) in
-/-- The opposite of the split exact structure is split (Bühler, *Exact categories*, §13.1). -/
+/-- The opposite of the split exact structure is split (Bühler, _Exact categories_, §13.1). -/
 @[simp]
 theorem op_split : (split C).op = split Cᵒᵖ := by
   apply ExactStructure.ext
@@ -355,13 +370,13 @@ theorem op_split : (split C).op = split Cᵒᵖ := by
   rw [op_conflation, split_conflation, split_conflation]
   exact ⟨fun ⟨s⟩ ↦ ⟨s.op.ofIso S.unopOp⟩, fun ⟨s⟩ ↦ ⟨s.unop⟩⟩
 
-/-- **The inflations of the split exact structure are the biproduct inclusions.** -/
+/-- *The inflations of the split exact structure are the biproduct inclusions.* -/
 @[simp]
 theorem split_isInflation_iff {X Y : C} (i : X ⟶ Y) :
     (ExactStructure.split C).IsInflation i ↔ ∃ (Z : C) (e : Y ≅ X ⊞ Z), i ≫ e.hom = biprod.inl :=
   ConflationClass.split_isInflation_iff i
 
-/-- **The deflations of the split exact structure are the biproduct projections.** -/
+/-- *The deflations of the split exact structure are the biproduct projections.* -/
 @[simp]
 theorem split_isDeflation_iff {Y Z : C} (p : Y ⟶ Z) :
     (ExactStructure.split C).IsDeflation p ↔ ∃ (X : C) (e : Y ≅ X ⊞ Z), e.inv ≫ p = biprod.snd :=
@@ -377,8 +392,8 @@ theorem isSplitEpi_of_split_isDeflation {Y Z : C} {p : Y ⟶ Z}
     (hp : (ExactStructure.split C).IsDeflation p) : IsSplitEpi p :=
   ConflationClass.isSplitEpi_of_split_isDeflation hp
 
-/-- The graph `biprod.lift (𝟙 X) g : X ⟶ X ⊞ Z` of a morphism `g : X ⟶ Z` is a split inflation:
-the shear `(x, z) ↦ (x, z - g x)` carries it to `biprod.inl`. -/
+/-- The graph {lean}`biprod.lift (𝟙 X) g : X ⟶ X ⊞ Z` of a morphism $`g : X \longrightarrow Z` is a
+split inflation: the shear $`(x, z) \mapsto (x, z - g x)` carries it to {name}`biprod.inl`. -/
 theorem split_isInflation_biprod_lift_id_left {X Z : C} (g : X ⟶ Z) :
     (ExactStructure.split C).IsInflation (biprod.lift (𝟙 X) g) :=
   (split_isInflation_iff _).2 ⟨Z,
@@ -387,8 +402,8 @@ theorem split_isInflation_biprod_lift_id_left {X Z : C} (g : X ⟶ Z) :
       hom_inv_id := by ext <;> simp
       inv_hom_id := by ext <;> simp }, by ext <;> simp⟩
 
-/-- The graph `biprod.lift g (𝟙 X) : X ⟶ Z ⊞ X` of a morphism `g : X ⟶ Z` is a split
-inflation. -/
+/-- The graph {lean}`biprod.lift g (𝟙 X) : X ⟶ Z ⊞ X` of a morphism $`g : X \longrightarrow Z` is a
+split inflation. -/
 theorem split_isInflation_biprod_lift_id_right {X Z : C} (g : X ⟶ Z) :
     (ExactStructure.split C).IsInflation (biprod.lift g (𝟙 X)) :=
   (split_isInflation_iff _).2 ⟨Z,
@@ -397,8 +412,8 @@ theorem split_isInflation_biprod_lift_id_right {X Z : C} (g : X ⟶ Z) :
       hom_inv_id := by ext <;> simp
       inv_hom_id := by ext <;> simp }, by ext <;> simp⟩
 
-/-- The map `biprod.desc (𝟙 X) g : X ⊞ Z ⟶ X` is a split deflation: the shear
-`(x, z) ↦ (x + g z, z)` carries it to the projection onto `X`. -/
+/-- The map {lean}`biprod.desc (𝟙 X) g : X ⊞ Z ⟶ X` is a split deflation: the shear
+$`(x, z) \mapsto (x + g z, z)` carries it to the projection onto {lean}`X`. -/
 theorem split_isDeflation_biprod_desc_id_left {X Z : C} (g : Z ⟶ X) :
     (ExactStructure.split C).IsDeflation (biprod.desc (𝟙 X) g) :=
   (split_isDeflation_iff _).2 ⟨Z,
@@ -407,7 +422,7 @@ theorem split_isDeflation_biprod_desc_id_left {X Z : C} (g : Z ⟶ X) :
       hom_inv_id := by ext <;> simp
       inv_hom_id := by ext <;> simp }, by ext <;> simp⟩
 
-/-- The map `biprod.desc g (𝟙 X) : Z ⊞ X ⟶ X` is a split deflation. -/
+/-- The map {lean}`biprod.desc g (𝟙 X) : Z ⊞ X ⟶ X` is a split deflation. -/
 theorem split_isDeflation_biprod_desc_id_right {X Z : C} (g : Z ⟶ X) :
     (ExactStructure.split C).IsDeflation (biprod.desc g (𝟙 X)) :=
   (split_isDeflation_iff _).2 ⟨Z,
@@ -416,23 +431,25 @@ theorem split_isDeflation_biprod_desc_id_right {X Z : C} (g : Z ⟶ X) :
       hom_inv_id := by ext <;> simp
       inv_hom_id := by ext <;> simp }, by ext <;> simp⟩
 
-/-- The graph `biprod.lift g (𝟙 X) : X ⟶ Z ⊞ X` of a morphism `g : X ⟶ Z` and the map
-`biprod.desc (𝟙 Z) (-g) : Z ⊞ X ⟶ Z` form a split conflation `X ⟶ Z ⊞ X ⟶ Z`. -/
+/-- The graph {lean}`biprod.lift g (𝟙 X) : X ⟶ Z ⊞ X` of a morphism $`g : X \longrightarrow Z` and
+the map {lean}`biprod.desc (𝟙 Z) (-g) : Z ⊞ X ⟶ Z` form a split conflation
+$`X \longrightarrow Z \boxplus X \longrightarrow Z`. -/
 theorem split_conflation_biprod_lift_id_right {X Z : C} (g : X ⟶ Z) :
     (ExactStructure.split C).Conflation
       (ShortComplex.mk (biprod.lift g (𝟙 X)) (biprod.desc (𝟙 Z) (-g)) (by simp)) :=
   (split_conflation _).2 ⟨{ r := biprod.snd, s := biprod.inl }⟩
 
-/-- The graph `biprod.lift (𝟙 X) g : X ⟶ X ⊞ Z` of a morphism `g : X ⟶ Z` and the map
-`biprod.desc g (-𝟙 Z) : X ⊞ Z ⟶ Z` form a split conflation `X ⟶ X ⊞ Z ⟶ Z`. -/
+/-- The graph {lean}`biprod.lift (𝟙 X) g : X ⟶ X ⊞ Z` of a morphism $`g : X \longrightarrow Z` and
+the map {lean}`biprod.desc g (-𝟙 Z) : X ⊞ Z ⟶ Z` form a split conflation
+$`X \longrightarrow X \boxplus Z \longrightarrow Z`. -/
 theorem split_conflation_biprod_lift_id_left {X Z : C} (g : X ⟶ Z) :
     (ExactStructure.split C).Conflation
       (ShortComplex.mk (biprod.lift (𝟙 X) g) (biprod.desc g (-𝟙 Z)) (by simp)) :=
   (split_conflation _).2 ⟨{ r := biprod.fst, s := -biprod.inr }⟩
 
-/-- A morphism of `Cᵒᵖ` is a split inflation exactly when its unopposite is a split deflation
-of `C`: splittings of short complexes correspond under `ShortComplex.Splitting.op` and
-`ShortComplex.Splitting.unop`. -/
+/-- A morphism of $`C^{\mathrm{op}}` is a split inflation exactly when its unopposite is a split
+deflation of {lean}`C`: splittings of short complexes correspond under
+{name}`ShortComplex.Splitting.op` and {name}`ShortComplex.Splitting.unop`. -/
 theorem split_isInflation_iff_isDeflation_unop {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     (ExactStructure.split Cᵒᵖ).IsInflation f ↔ (ExactStructure.split C).IsDeflation f.unop := by
   constructor
@@ -445,10 +462,11 @@ theorem split_isInflation_iff_isDeflation_unop {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     obtain ⟨s⟩ := (split_conflation _).1 hS
     exact (ExactStructure.split Cᵒᵖ).isInflation_f ((split_conflation _).2 ⟨s.op⟩)
 
-/-- In every exact structure the biproduct short complex `X ⟶ X ⊞ Z ⟶ Z` is a conflation.
+/-- In every exact structure the biproduct short complex
+$`X \longrightarrow X \boxplus Z \longrightarrow Z` is a conflation.
 
 No exact structure can therefore omit a biproduct decomposition. This is the key step of
-Bühler's Lemma 2.7, from which `TauCeti.ExactStructure.conflation_of_splitting` — the
+Bühler's Lemma 2.7, from which {forward}`TauCeti.ExactStructure.conflation_of_splitting` — the
 minimality of the split exact structure — follows by closure under isomorphisms. -/
 @[simp]
 theorem conflation_biprodShortComplex (E : ExactStructure C) (X Z : C) :
@@ -472,19 +490,19 @@ theorem conflation_biprodShortComplex (E : ExactStructure C) (X Z : C) :
     IsKernelCokernelPair.of_hasBinaryBiproduct X Z
   exact E.conflation_of_isKernelCokernelPair_of_isInflation hpair' hinl
 
-/-- **A short complex with a splitting is a conflation of every exact structure.**
-Equivalently, the split exact structure is the smallest exact structure on `C`. -/
+/-- *A short complex with a splitting is a conflation of every exact structure.*
+Equivalently, the split exact structure is the smallest exact structure on {lean}`C`. -/
 theorem conflation_of_splitting (E : ExactStructure C) {S : ShortComplex C} (s : S.Splitting) :
     E.Conflation S :=
   E.toConflationClass.conflation_of_iso (isoBiprodShortComplex s).symm
     (E.conflation_biprodShortComplex S.X₁ S.X₃)
 
-/-- The trivial conflation `0 ↪ X ↠ X`, split by the identity. -/
+/-- The trivial conflation $`0 \hookrightarrow X \twoheadrightarrow X`, split by the identity. -/
 theorem conflation_zero_id (E : ExactStructure C) (X : C) :
     E.Conflation (ShortComplex.mk (0 : (0 : C) ⟶ X) (𝟙 X) (by simp)) :=
   E.conflation_of_splitting { r := 0, s := 𝟙 X, f_r := (isZero_zero C).eq_of_src _ _ }
 
-/-- The trivial conflation `X → X → 0`, dual to `conflation_zero_id`. -/
+/-- The trivial conflation $`X \to X \to 0`, dual to {name}`conflation_zero_id`. -/
 theorem conflation_id_zero (E : ExactStructure C) (X : C) :
     E.Conflation (ShortComplex.mk (𝟙 X) (0 : X ⟶ (0 : C)) (by simp)) :=
   E.conflation_of_splitting { r := 𝟙 X, s := 0 }
@@ -502,8 +520,8 @@ theorem conflation_of_split_conflation (E : ExactStructure C) {S : ShortComplex 
     (hS : (ExactStructure.split C).Conflation S) : E.Conflation S :=
   E.conflation_of_splitting ((split_conflation S).mp hS).some
 
-/-- **An exact structure is the split one exactly when all of its conflations split.** One
-inclusion holds for every exact structure, by `conflation_of_split_conflation`. -/
+/-- *An exact structure is the split one exactly when all of its conflations split.* One
+inclusion holds for every exact structure, by {name}`conflation_of_split_conflation`. -/
 theorem eq_split_iff (E : ExactStructure C) :
     E = ExactStructure.split C ↔ ∀ {S : ShortComplex C}, E.Conflation S → Nonempty S.Splitting :=
   ⟨fun h S hS ↦ (split_conflation S).mp (h ▸ hS), fun h ↦ ext _ _ fun S ↦

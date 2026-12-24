@@ -9,53 +9,60 @@ public import Mathlib.Algebra.Homology.Opposite
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 public import TauCeti.CategoryTheory.Exact.Frobenius
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexes with the componentwise split exact structure are Frobenius
 
-Let `C` be an additive category and `c` a complex shape. The componentwise split exact structure
-`(ExactStructure.split C).homologicalComplex c` on `HomologicalComplex C c` has as conflations the
-short complexes of complexes which split in every degree, not necessarily compatibly with the
-differentials. This file proves that it is a Frobenius exact structure whose projective and
-injective objects are exactly the contractible complexes, those `K` with a homotopy
-`Homotopy (𝟙 K) 0`, as soon as every index of `c` is both the source and the target of a
-relation. This holds for cochain and chain complexes indexed by `ℤ` and for the `n`-periodic
-complexes indexed by `ComplexShape.up (ZMod n)`.
+Let $`C` be an additive category and $`c` a complex shape. The componentwise split exact structure
+on {name}`HomologicalComplex` with objects in $`C` and shape $`c`, obtained by applying
+{name}`TauCeti.ExactStructure.homologicalComplex` to {name}`TauCeti.ExactStructure.split` of $`C`,
+has as conflations the short complexes of complexes which split in every degree, not necessarily
+compatibly with the differentials. This file proves that it is a Frobenius exact structure whose
+projective and injective objects are exactly the contractible complexes, those $`K` with a homotopy
+({name}`Homotopy`) from $`\mathrm{id}_K` to $`0`, as soon as every index of $`c` is both the source
+and the target of a relation. This holds for cochain and chain complexes indexed by $`\mathbb{Z}`
+and for the $`n`-periodic complexes indexed by {forward_lean}`ComplexShape.up (ZMod n)`.
 
-These results are what the stable-category machinery needs to apply to complexes. The
-projective stable category `((split C).homologicalComplex c).ProjectiveStableCategory` kills the
-morphisms factoring through a contractible complex, which are the null-homotopic ones, so it is a
-model of the homotopy category of complexes of shape `c`. Being Frobenius, it is triangulated by
-Happel's theorem `TauCeti.ExactStructure.IsFrobenius.stableIsTriangulated`. In particular this
-covers the homotopy categories of `ℤ`-indexed and of `n`-periodic complexes. The comparison with
-Mathlib's `HomotopyCategory C c` is not part of this file.
+These results are what the stable-category machinery needs to apply to complexes. The projective
+stable category
+{name (scope := "TauCeti.CategoryTheory.Exact.Stable.Basic")}`TauCeti.ExactStructure.ProjectiveStableCategory`
+of this exact structure kills the morphisms factoring through a contractible complex, which are
+the null-homotopic ones, so it is a model of the homotopy category of complexes of shape $`c`.
+Being Frobenius, it is triangulated by Happel's theorem
+{name (scope := "TauCeti.CategoryTheory.Exact.Stable.Triangulated")}`TauCeti.ExactStructure.IsFrobenius.stableIsTriangulated`.
+In particular this covers the homotopy categories of $`\mathbb{Z}`-indexed and of $`n`-periodic
+complexes. The comparison with Mathlib's {name}`HomotopyCategory` of $`C` for the shape $`c` is not
+part of this file.
 
-The hypotheses on the shape are needed: for `ℕ`-indexed chain complexes, a nonzero object
-placed in degree `0` is relatively projective but not relatively injective.
+The hypotheses on the shape are needed: for $`\mathbb{N}`-indexed chain complexes, a nonzero object
+placed in degree $`0` is relatively projective but not relatively injective.
 
 ## Main results
 
-* `TauCeti.ExactStructure.homologicalComplex_split_isInjective_iff` and
-  `TauCeti.ExactStructure.homologicalComplex_split_isProjective_iff`: the relatively injective
-  and relatively projective complexes are the contractible ones.
-* `TauCeti.ExactStructure.homologicalComplex_split_isFrobenius`: the componentwise split exact
-  structure on complexes is Frobenius.
-* `TauCeti.ExactStructure.homologicalComplex_split_up'_isFrobenius` and
-  `TauCeti.ExactStructure.homologicalComplex_split_down'_isFrobenius`: the special cases of the
-  shapes `ComplexShape.up' a` and `ComplexShape.down' a` over an additive group. These include
-  `ComplexShape.up ℤ`, `ComplexShape.down ℤ` and the periodic shapes
-  `ComplexShape.up (ZMod n)`.
+* {forward}`TauCeti.ExactStructure.homologicalComplex_split_isInjective_iff` and
+  {forward}`TauCeti.ExactStructure.homologicalComplex_split_isProjective_iff`: the relatively
+  injective and relatively projective complexes are the contractible ones.
+* {forward}`TauCeti.ExactStructure.homologicalComplex_split_isFrobenius`: the componentwise split
+  exact structure on complexes is Frobenius.
+* {forward}`TauCeti.ExactStructure.homologicalComplex_split_up'_isFrobenius` and
+  {forward}`TauCeti.ExactStructure.homologicalComplex_split_down'_isFrobenius`: the special cases of
+  the shapes {name}`ComplexShape.up'` of $`a` and {name}`ComplexShape.down'` of $`a` over an
+  additive group. These include {lean}`ComplexShape.up ℤ`, {lean}`ComplexShape.down ℤ` and the
+  periodic shapes {forward_lean}`ComplexShape.up (ZMod n)`.
 
 ## References
 
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379–417, Section 1, where the category of complexes with the componentwise split
   exact structure is shown to be Frobenius with the contractible complexes as its
   projective-injective objects.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 3.
-* Torkil Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters
-  **25** (2018), 199–236, Section 3, for the periodic case.
+* Torkil Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters
+  *25* (2018), 199–236, Section 3, for the periodic case.
 -/
 
 public section
@@ -104,8 +111,9 @@ theorem homologicalComplex_split_isProjective_of_homotopy {K : HomologicalComple
   rw [← Homotopy.nullHomotopicMap_comp, ← h.sub_eq_nullHomotopicMap, sub_zero, Category.id_comp]
 
 /-- The inclusion of a complex into the mapping cone of a morphism is a componentwise split
-inflation: in degree `i` it is the inclusion of the summand `G.X i` of
-`F.X j ⊞ G.X i` for `c.Rel i j`, and an isomorphism when `i` is the source of no relation. -/
+inflation: in degree $`i` it is the inclusion of the summand {lean}`fun i => G.X i` of
+{lean}`fun i j => F.X j ⊞ G.X i` for {lean}`fun i j => c.Rel i j`, and an isomorphism when $`i` is
+the source of no relation. -/
 theorem homologicalComplex_split_isInflation_inr [DecidableRel c.Rel]
     {F G : HomologicalComplex C c} (φ : F ⟶ G) :
     ((split C).homologicalComplex c).IsInflation (homotopyCofiber.inr φ) := by
@@ -127,9 +135,10 @@ theorem homologicalComplex_split_enoughInjectives (hc : ∀ j, ∃ i, c.Rel i j)
   exact ⟨⟨_, Z, _, p, zero, hS, homologicalComplex_split_isInjective_of_homotopy
     (homotopyCofiber.homotopyToZeroOfId K hc)⟩⟩
 
-/-- For every complex `K` there is a contractible complex with a componentwise split deflation
-onto `K`. It is the unopposite of the mapping cone of the identity of `K.op` in `Cᵒᵖ`, whose
-existence needs every index of `c` to be the source of a relation. -/
+/-- For every complex {lean}`K` there is a contractible complex with a componentwise split deflation
+onto {lean}`K`. It is the unopposite of the mapping cone of the identity of {lean}`K.op` in
+$`C^{\mathrm{op}}`, whose existence needs every index of {lean}`c` to be the source of a relation.
+-/
 private theorem exists_homologicalComplex_split_isDeflation (hc : ∀ i, ∃ j, c.Rel i j)
     (K : HomologicalComplex C c) :
     ∃ (P : HomologicalComplex C c) (p : P ⟶ K),
@@ -166,7 +175,7 @@ theorem homologicalComplex_split_enoughProjectives (hc : ∀ i, ∃ j, c.Rel i j
   obtain ⟨Z, i, zero, hS⟩ := (ConflationClass.isDeflation_iff _ _).1 hp
   exact ⟨⟨Z, _, i, p, zero, hS, homologicalComplex_split_isProjective_of_homotopy h⟩⟩
 
-/-- **The relatively injective complexes are the contractible ones.** For the componentwise
+/-- *The relatively injective complexes are the contractible ones.* For the componentwise
 split exact structure, and when every index of the shape is the target of a relation, a
 complex is relatively injective exactly when its identity is null-homotopic. -/
 theorem homologicalComplex_split_isInjective_iff (hc : ∀ j, ∃ i, c.Rel i j)
@@ -178,7 +187,7 @@ theorem homologicalComplex_split_isInjective_iff (hc : ∀ j, ∃ i, c.Rel i j)
   obtain ⟨r, hr⟩ := isInjective_iff.1 hK (homologicalComplex_split_isInflation_inr (𝟙 K)) (𝟙 K)
   exact ⟨.ofRetract ⟨_, r, hr⟩ (homotopyCofiber.homotopyToZeroOfId K hc)⟩
 
-/-- **The relatively projective complexes are the contractible ones.** For the componentwise
+/-- *The relatively projective complexes are the contractible ones.* For the componentwise
 split exact structure, and when every index of the shape is the source of a relation, a
 complex is relatively projective exactly when its identity is null-homotopic. -/
 theorem homologicalComplex_split_isProjective_iff (hc : ∀ i, ∃ j, c.Rel i j)
@@ -190,10 +199,10 @@ theorem homologicalComplex_split_isProjective_iff (hc : ∀ i, ∃ j, c.Rel i j)
   obtain ⟨s, hs⟩ := isProjective_iff.1 hK hp (𝟙 K)
   exact ⟨.ofRetract ⟨s, p, hs⟩ h⟩
 
-/-- **Complexes form a Frobenius exact category.** If every index of the complex shape `c` is
+/-- *Complexes form a Frobenius exact category.* If every index of the complex shape {lean}`c` is
 both the source and the target of a relation, the componentwise split exact structure on
-`HomologicalComplex C c` is Frobenius, and its projective-injective objects are the contractible
-complexes (`homologicalComplex_split_isProjective_iff`). -/
+{lean}`HomologicalComplex C c` is Frobenius, and its projective-injective objects are the
+contractible complexes ({name}`homologicalComplex_split_isProjective_iff`). -/
 theorem homologicalComplex_split_isFrobenius (hc : ∀ j, ∃ i, c.Rel i j)
     (hc' : ∀ i, ∃ j, c.Rel i j) : ((split C).homologicalComplex c).IsFrobenius where
   enoughProjectives := homologicalComplex_split_enoughProjectives hc'
@@ -201,16 +210,17 @@ theorem homologicalComplex_split_isFrobenius (hc : ∀ j, ∃ i, c.Rel i j)
   projective_iff_injective K := by
     rw [homologicalComplex_split_isProjective_iff hc', homologicalComplex_split_isInjective_iff hc]
 
-/-- Complexes of shape `ComplexShape.up' a` over an additive group, such as cochain complexes
-indexed by `ℤ` and periodic complexes indexed by `ZMod n`, form a Frobenius exact category for
-the componentwise split exact structure. -/
+/-- Complexes of shape {lean}`ComplexShape.up' a` over an additive group, such as cochain complexes
+indexed by $`\mathbb{Z}` and periodic complexes indexed by {forward_lean}`ZMod n`, form a Frobenius
+exact category for the componentwise split exact structure. -/
 theorem homologicalComplex_split_up'_isFrobenius {α : Type*} [AddGroup α] (a : α) :
     ((split C).homologicalComplex (ComplexShape.up' a)).IsFrobenius :=
   homologicalComplex_split_isFrobenius (fun j => ⟨j - a, sub_add_cancel j a⟩)
     (fun i => ⟨i + a, rfl⟩)
 
-/-- Complexes of shape `ComplexShape.down' a` over an additive group, such as chain complexes
-indexed by `ℤ`, form a Frobenius exact category for the componentwise split exact structure. -/
+/-- Complexes of shape {lean}`ComplexShape.down' a` over an additive group, such as chain complexes
+indexed by $`\mathbb{Z}`, form a Frobenius exact category for the componentwise split exact
+structure. -/
 theorem homologicalComplex_split_down'_isFrobenius {α : Type*} [AddGroup α] (a : α) :
     ((split C).homologicalComplex (ComplexShape.down' a)).IsFrobenius :=
   homologicalComplex_split_isFrobenius (fun j => ⟨j + a, rfl⟩)

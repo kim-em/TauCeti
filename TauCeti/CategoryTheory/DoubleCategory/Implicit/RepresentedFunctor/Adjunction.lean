@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Singleton
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Naturality of the adjunction transfer comparisons
 
@@ -21,11 +23,12 @@ to implicit 2-categories with empty vertical generating quiver.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Proposition 2.7.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Proposition 2.7.
 
-Reuse Mathlib's bicategory `Bicategory.Adj` by Joël Riou and Tau Ceti's
-pseudofunctor action `Pseudofunctor.mapAdj`.
+Reuse Mathlib's bicategory {name (full := CategoryTheory.Bicategory.Adj)}`Bicategory.Adj` by Joël
+Riou and Tau Ceti's pseudofunctor action
+{name (full := CategoryTheory.Pseudofunctor.mapAdj)}`Pseudofunctor.mapAdj`.
 -/
 
 public section

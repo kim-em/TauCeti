@@ -7,28 +7,35 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Rel.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Tabulator.Strong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tabulators in the double category of relations
 
-In `TauCeti.RelDbl` the tabulator of a relation `R : X.obj → Y.obj → Prop` is the type
-`{p : X.obj × Y.obj // R p.1 p.2}` of related pairs, with the two projections as legs
-(`TauCeti.RelDbl.subtypeTabulator`). A cell from the loose unit on `Z` to `R` with frames `f` and
-`g` says that `R (f z) (g z)` for every `z`, and it factors through the tabulator by
-`z ↦ ⟨(f z, g z), _⟩`. Consequently `RelDbl` has tabulators, and its loose-unit functor
-`PseudoDoubleCategory.unit RelDbl : RelDbl ⥤ LooseArrow RelDbl` has a right adjoint, whose value at
-a loose arrow is isomorphic to the type of related pairs (`TauCeti.RelDbl.tabObjIso`).
+In {name}`TauCeti.RelDbl` the tabulator of a relation
+$`R : \operatorname{obj}(X) \to \operatorname{obj}(Y) \to \operatorname{Prop}` is the type
+$`\{p : \operatorname{obj}(X) \times \operatorname{obj}(Y) \mid R(p_1, p_2)\}` of related pairs,
+with the two projections as legs ({forward}`TauCeti.RelDbl.subtypeTabulator`). A cell from the loose
+unit on $`Z` to $`R` with frames $`f` and $`g` says that $`R(f(z), g(z))` for every $`z`, and it
+factors through the tabulator by $`z \mapsto \langle (f(z), g(z)), \_ \rangle`. Consequently
+{forward_lean (ns := TauCeti.RelDbl)}`RelDbl` has tabulators, and its loose-unit functor
+{lean}`TauCeti.PseudoDoubleCategory.unit TauCeti.RelDbl`, a functor from {name}`TauCeti.RelDbl` to
+{lean}`TauCeti.LooseArrow TauCeti.RelDbl`, has a right adjoint, whose value at a loose arrow is
+isomorphic to the type of related pairs ({forward}`TauCeti.RelDbl.tabObjIso`).
 
-These tabulators are strong (`TauCeti.RelDbl.isStrong_subtypeTabulator`): a cell out of `R` with
-frames `h` and `k` is the same as a cell out of the loose unit on the type of related pairs whose
-frames are the two projections followed by `h` and `k`, since both say that `R x y` implies the
-target relation at `(h x, k y)`. Hence `RelDbl` has strong tabulators.
+These tabulators are strong ({forward}`TauCeti.RelDbl.isStrong_subtypeTabulator`): a cell out of
+$`R` with frames $`h` and $`k` is the same as a cell out of the loose unit on the type of related
+pairs whose frames are the two projections followed by $`h` and $`k`, since both say that $`R(x, y)`
+implies the target relation at $`(h(x), k(y))`. Hence {forward_lean (ns := TauCeti.RelDbl)}`RelDbl`
+has strong tabulators.
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*, PhD thesis,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_, PhD thesis,
   Dalhousie University, 2018 ([arXiv:1809.06940](https://arxiv.org/abs/1809.06940)), §5.1.
-* M. Lambert, *Double categories of relations*, Theory and Applications of Categories **38**
+* M. Lambert, _Double categories of relations_, Theory and Applications of Categories *38*
   (2022), no. 33, 1249–1283 ([arXiv:2107.07621](https://arxiv.org/abs/2107.07621)), §4.
 -/
 
@@ -43,8 +50,8 @@ open scoped PseudoDoubleCategoryStruct
 
 namespace RelDbl
 
-/-- The tabulator of a relation `R` in `RelDbl`: the type of pairs related by `R`, with the two
-projections as legs. -/
+/-- The tabulator of a relation {lean}`R` in {name}`RelDbl`: the type of pairs related by {lean}`R`,
+with the two projections as legs. -/
 -- Exposed so that the apex and the legs of `subtypeTabulator R` reduce to the type of related
 -- pairs and its projections, which the statements of the `subtypeTabulator_*` lemmas and of
 -- `tabObjIso` below require.
@@ -94,9 +101,9 @@ instance isStrong_subtypeTabulator {X Y : RelDbl.{u}} (R : Loose X Y) :
 instance : HasStrongTabulators RelDbl.{u} :=
   ⟨fun R => ⟨subtypeTabulator R, inferInstance⟩⟩
 
-/-- The apex of the chosen tabulator of a loose arrow `X` of `RelDbl` is isomorphic to the type of
-pairs related by `X.loose`, by the canonical isomorphism between the chosen tabulator and
-`TauCeti.RelDbl.subtypeTabulator`. -/
+/-- The apex of the chosen tabulator of a loose arrow {lean}`X` of {name}`RelDbl` is isomorphic to
+the type of pairs related by {lean}`X.loose`, by the canonical isomorphism between the chosen
+tabulator and {name}`TauCeti.RelDbl.subtypeTabulator`. -/
 noncomputable def tabObjIso (X : LooseArrow RelDbl.{u}) :
     (tab RelDbl).obj X ≅ of {p : X.src.obj × X.tgt.obj // X.loose p.1 p.2} :=
   Tabulator.uniqueUpToIso (tabulator X.loose) (subtypeTabulator X.loose)

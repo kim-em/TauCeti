@@ -10,29 +10,36 @@ public import Mathlib.CategoryTheory.Subfunctor.Image
 public import TauCeti.CategoryTheory.Elements.Fiber
 public import TauCeti.CategoryTheory.Subfunctor.Basic
 
+set_option doc.verso true
+
 /-!
 # The tautological section on a category of elements
 
-For a set-valued functor `X : C ⥤ Type w` with projection
-`π := Functor.Elements.π X : X.Elements ⥤ C`, the tautological section
-`CategoryTheory.Functor.tautologicalSection X : const pt ⟶ π ⋙ X` sends the unique point over
-`(c, x) : X.Elements` to `x : X.obj c`.
+For a set-valued functor $`X \colon C \to \mathrm{Type}\,w` with projection
+$`\pi \colon \operatorname{Elements}(X) \to C` (the functor
+{name}`CategoryTheory.Functor.Elements.π`), the tautological section
+{forward}`CategoryTheory.Functor.tautologicalSection`, a natural transformation
+$`\operatorname{const}(\mathrm{pt}) \Rightarrow X \circ \pi`, sends the unique point over
+$`(c, x) \in \operatorname{Elements}(X)` to $`x \in X(c)`.
 
 ## Main results
 
-* `CategoryTheory.Functor.tautologicalSection` and `tautologicalSection_app_apply`:
-  the tautological section on `X.Elements` and its evaluation formula.
-* `CategoryTheory.Functor.mem_preimage_tautologicalSection_iff`,
-  `CategoryTheory.Functor.preimageTautologicalIsoFiber`, and
-  `CategoryTheory.Functor.preimage_tautologicalSection_ι_comp`: for a subfunctor
-  `U : Subfunctor X`, characterization of its preimage along `tautologicalSection X`,
-  identification with `fiberFunctor X U.ι`, and the induced factorization of the preimage
-  inclusion composed with `tautologicalSection X`.
+* {forward}`CategoryTheory.Functor.tautologicalSection` and
+  {forward}`CategoryTheory.Functor.tautologicalSection_app_apply`: the tautological section on
+  the category of elements $`\operatorname{Elements}(X)` and its evaluation formula.
+* {forward}`CategoryTheory.Functor.mem_preimage_tautologicalSection_iff`,
+  {forward}`CategoryTheory.Functor.preimageTautologicalIsoFiber`, and
+  {forward}`CategoryTheory.Functor.preimage_tautologicalSection_ι_comp`: for a subfunctor $`U`
+  of $`X` (a {name}`CategoryTheory.Subfunctor`), characterization of its preimage along the
+  tautological section of $`X`, identification with the fiber functor
+  ({name}`CategoryTheory.Functor.fiberFunctor`) of the inclusion $`\iota_U \colon U \to X`, and
+  the induced factorization of the preimage inclusion composed with the tautological section of
+  $`X`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/TorsionTheories.lean` (declaration `New.Variety.tautologicalSection`);
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/TorsionTheories.lean (the source's tautological section);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted and generalized to arbitrary categories and
   universe levels.
 -/
@@ -47,31 +54,31 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] (X : C ⥤ Type w)
 
-/-- The tautological section `(c, x) ↦ x` of `Functor.Elements.π X ⋙ X` from the constant
-one-point functor on `X.Elements`. -/
+/-- The tautological section $`(c, x) \mapsto x` of {lean}`Functor.Elements.π X ⋙ X` from the
+constant one-point functor on {lean}`X.Elements`. -/
 def tautologicalSection : (Functor.const X.Elements).obj PUnit.{w + 1} ⟶ Elements.π X ⋙ X where
   app a := TypeCat.ofHom fun _ ↦ a.val
   naturality _ _ f := by
     ext
     exact f.map_val.symm
 
-/-- Evaluating `tautologicalSection X` at `(c, x)` returns `x`. -/
+/-- Evaluating {lean}`tautologicalSection X` at $`(c, x)` returns $`x`. -/
 -- `show` normalizes the functor-composition domain/codomain to `PUnit ⟶ X.obj a.obj` for `simpNF`.
 @[simp]
 lemma tautologicalSection_app_apply (a : X.Elements) (p : PUnit.{w + 1}) :
     (show PUnit.{w + 1} ⟶ X.obj a.obj from (tautologicalSection X).app a) p = a.val := by
   rfl
 
-/-- Membership in the preimage of `U : Subfunctor X` along `tautologicalSection X` at `a` holds
-exactly when `a.val ∈ U.obj a.obj`. -/
+/-- Membership in the preimage of {lean}`U : Subfunctor X` along {lean}`tautologicalSection X` at
+{lean}`a` holds exactly when {lean}`a.val ∈ U.obj a.obj`. -/
 lemma mem_preimage_tautologicalSection_iff (U : Subfunctor X) (a : X.Elements)
     (p : PUnit.{w + 1}) :
     p ∈ ((U.whiskerLeft (Elements.π X)).preimage (tautologicalSection X)).obj a ↔
       a.val ∈ U.obj a.obj := by
   simp
 
-/-- Identification of the preimage of `U : Subfunctor X` along `tautologicalSection X` with the
-fibre functor of `U.ι`. -/
+/-- Identification of the preimage of {lean}`U : Subfunctor X` along {lean}`tautologicalSection X`
+with the fibre functor of {lean}`U.ι`. -/
 noncomputable def preimageTautologicalIsoFiber (U : Subfunctor X) :
     ((U.whiskerLeft (Elements.π X)).preimage (tautologicalSection X)).toFunctor ≅
       fiberFunctor X U.ι :=
@@ -102,8 +109,8 @@ noncomputable def preimageTautologicalIsoFiber (U : Subfunctor X) :
       rw [fiberFunctor.objEquiv_map_apply, Equiv.apply_symm_apply]
       exact f.map_val.symm
 
-/-- Action of `(preimageTautologicalIsoFiber X U).hom.app a` read through
-`fiberFunctor.objEquiv`. -/
+/-- Action of {lean}`(preimageTautologicalIsoFiber X U).hom.app a` read through
+{name}`fiberFunctor.objEquiv`. -/
 -- `show`, `@Set.Elem`, and `@Subtype.val` normalize the functor-composition domain/codomain and
 -- subfunctor/fiber subtypes for `simpNF`.
 @[simp]
@@ -121,9 +128,9 @@ lemma objEquiv_preimageTautologicalIsoFiber_hom_app (U : Subfunctor X) (a : X.El
     TypeCat.Fun.coe_mk]
   exact congrArg Subtype.val ((fiberFunctor.objEquiv X U.ι a).apply_symm_apply _)
 
-/-- The inclusion of the preimage of `U` along `tautologicalSection X`, followed by
-`tautologicalSection X`, factors through `preimageTautologicalIsoFiber X U` and
-`fiberFunctor.proj X U.ι`. -/
+/-- The inclusion of the preimage of {lean}`U` along {lean}`tautologicalSection X`, followed by
+{lean}`tautologicalSection X`, factors through {lean}`preimageTautologicalIsoFiber X U` and
+{lean}`fiberFunctor.proj X U.ι`. -/
 lemma preimage_tautologicalSection_ι_comp (U : Subfunctor X) :
     ((U.whiskerLeft (Elements.π X)).preimage (tautologicalSection X)).ι ≫
         tautologicalSection X =

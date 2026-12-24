@@ -7,12 +7,14 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Opposite
 
+set_option doc.verso true
+
 /-!
 # Opposite enriched functors
 
-A functor between categories enriched in a braided monoidal category also acts on their
-opposites. Its map on the Hom object from `op X` to `op Y` is the original map from `Y` to
-`X`. Naturality of the braiding makes this map preserve opposite composition.
+A functor between categories enriched in a braided monoidal category also acts on their opposites.
+Its map on the Hom object from $`\operatorname{op} X` to $`\operatorname{op} Y` is the original map
+from $`Y` to $`X`. Naturality of the braiding makes this map preserve opposite composition.
 
 This applies in particular to differential graded functors: the braiding of cochain complexes
 supplies the Koszul sign in opposite composition, and the same chain maps define the opposite
@@ -21,7 +23,7 @@ opposite differential graded category.
 
 ## References
 
-* `Mathlib.CategoryTheory.Enriched.Opposite`, for the opposite enriched category.
+* {module}`Mathlib.CategoryTheory.Enriched.Opposite`, for the opposite enriched category.
 -/
 
 @[expose] public section

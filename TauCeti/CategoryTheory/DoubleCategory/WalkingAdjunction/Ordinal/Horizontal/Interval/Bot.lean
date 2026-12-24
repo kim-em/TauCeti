@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.In
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Interval.Left
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Gluing.Duality
 
+set_option doc.verso true
+
 /-!
 # Positive-to-negative horizontal composition with negative endomorphisms
 
@@ -16,7 +18,7 @@ Horizontal composition of a positive-to-negative cell and a negative endomorphis
 the walking adjunction corresponds to gluing the cut interval of the negative endopath
 onto the left of the bottom-preserving ordinal of the mixed path, with diagrammatic factor
 order reversed. Via finite-order Galois duality and cut duality, this also equals the
-dualized opposite left ordinal sum `TopPreserving.ordinalSum.op`.
+dualized opposite left ordinal sum {lean}`TauCeti.SimplexCategory.TopPreserving.ordinalSum.op`.
 
 The comparisons hold for arbitrary cells and empty negative endopaths, giving the full
 two-variable functor equalities in both the interval-gluing and dualized ordinal-sum
@@ -24,13 +26,16 @@ presentations.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-Reuse Robin Carlier's ordinal sum in Mathlib through `TopPreserving.ordinalSum`, together
-with `EndpointGluing.intervalBot` and finite-order Galois duality.
+Reuse Robin Carlier's ordinal sum in Mathlib through
+{name (full := TauCeti.SimplexCategory.TopPreserving.ordinalSum)}`TopPreserving.ordinalSum`,
+together with
+{name (full := TauCeti.SimplexCategory.EndpointGluing.intervalBot)}`EndpointGluing.intervalBot` and
+finite-order Galois duality.
 -/
 
 public noncomputable section
@@ -42,7 +47,7 @@ open TauCeti.SimplexCategory TauCeti.AugmentedSimplexCategory
 open scoped CategoryTheory.Prod
 
 /-- Horizontal pasting of a positive-to-negative cell and a negative endocell acts by
-`EndpointGluing.intervalBot` in reversed factor order. -/
+{name}`EndpointGluing.intervalBot` in reversed factor order. -/
 theorem botOrdinal_map_whiskerRight_comp_whiskerLeft_eq_intervalBot
     {p q : plus ⟶ minus} {r s : minus ⟶ minus} (α : p ⟶ q) (β : r ⟶ s) :
     botOrdinal.map (α ▷ r ≫ q ◁ β) =
@@ -55,8 +60,9 @@ theorem botOrdinal_map_whiskerRight_comp_whiskerLeft_eq_intervalBot
   simp
 
 /-- The full two-variable horizontal composition functor
-`hom(+,-) × hom(-,-) ⥤ hom(+,-)` agrees with `EndpointGluing.intervalBot` on the
-cut interval and bottom-preserving ordinal, in reversed factor order. -/
+$`\operatorname{hom}(+,-) \times \operatorname{hom}(-,-) \to \operatorname{hom}(+,-)` agrees with
+{name}`EndpointGluing.intervalBot` on the cut interval and bottom-preserving ordinal, in reversed
+factor order. -/
 theorem uncurry_precomposing_comp_botOrdinal_eq_intervalBot :
     Functor.uncurry.obj (precomposing plus minus minus) ⋙ botOrdinal =
       (botOrdinal.prod (minusOrdinal ⋙ cut)) ⋙
@@ -66,7 +72,8 @@ theorem uncurry_precomposing_comp_botOrdinal_eq_intervalBot :
   exact botOrdinal_map_whiskerRight_comp_whiskerLeft_eq_intervalBot α.1 α.2
 
 /-- The full two-variable horizontal composition functor
-`hom(+,-) × hom(-,-) ⥤ hom(+,-)` agrees with the dualized opposite left ordinal action. -/
+$`\operatorname{hom}(+,-) \times \operatorname{hom}(-,-) \to \operatorname{hom}(+,-)` agrees with
+the dualized opposite left ordinal action. -/
 theorem uncurry_precomposing_comp_botOrdinal_negative :
     Functor.uncurry.obj (precomposing plus minus minus) ⋙ botOrdinal =
       (botOrdinal.prod minusOrdinal) ⋙ CategoryTheory.Prod.swap _ _ ⋙

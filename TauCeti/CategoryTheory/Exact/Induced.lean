@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.AdmissibleBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact structure induced along an exact functor
 
-Let `F : C ⥤ D` be an additive functor which is conflation-exact for exact structures `E` on `C`
-and `E'` on `D`, and let `E''` be another exact structure on `D`. Following Heller, the
-conflations of `E` whose image under `F` is a conflation of `E''` form an exact structure
-`E.induced hF E''` on `C`.
+Let $`F : C \to D` be an additive functor which is conflation-exact for exact structures $`E` on
+$`C` and $`E'` on $`D`, and let $`E''` be another exact structure on $`D`. Following Heller, the
+conflations of $`E` whose image under $`F` is a conflation of $`E''` form an exact structure
+{forward}`TauCeti.ExactStructure.induced` applied to $`E`, $`hF` and $`E''` on $`C`.
 
 This is the standard way of producing relative exact structures. A forgetful functor which
 remembers less structure is exact for the ambient exact structures, and inducing from the split
@@ -21,35 +24,37 @@ exact structure along it selects the conflations which split after forgetting: t
 sequences of modules over a ring which split over a subring, or the short exact sequences of
 complexes which split in each degree.
 
-Exactness of `F` enters twice. A conflation of `E` whose first map has image an inflation of `E''`
-is induced, because its image is a kernel--cokernel pair, so the inflations of the induced
-structure are the inflations of `E` with image an inflation of `E''`. And `F` preserves pushouts
-of inflations of `E`, so cobase change keeps the image an inflation of `E''`; dually for
+Exactness of $`F` enters twice. A conflation of $`E` whose first map has image an inflation of
+$`E''` is induced, because its image is a kernel--cokernel pair, so the inflations of the induced
+structure are the inflations of $`E` with image an inflation of $`E''`. And $`F` preserves pushouts
+of inflations of $`E`, so cobase change keeps the image an inflation of $`E''`; dually for
 deflations.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.induced`: the exact structure `E.induced hF E''` on `C`.
+* {forward}`TauCeti.ExactStructure.induced`: the exact structure
+  {forward}`TauCeti.ExactStructure.induced` applied to $`E`, $`hF` and $`E''` on $`C`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.induced_conflation_iff`, `TauCeti.ExactStructure.induced_isInflation_iff`
-  and `TauCeti.ExactStructure.induced_isDeflation_iff`: conflations, inflations and deflations
-  of the induced structure are those of `E` whose image is one of `E''`.
-* `TauCeti.ExactStructure.isConflationExact_induced` and
-  `TauCeti.ExactStructure.isConflationExact_id_induced`: the functor `F` is exact from the
-  induced structure to `E''`, and the identity is exact from the induced structure to `E`.
-* `TauCeti.ExactStructure.isConflationExact_induced_iff`: a functor into `C` is exact for the
-  induced structure exactly when it is exact for `E` and its composite with `F` is exact for
-  `E''`.
-* `TauCeti.ExactStructure.induced_self`: inducing from `E'` itself gives back `E`.
+* {forward}`TauCeti.ExactStructure.induced_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.induced_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.induced_isDeflation_iff`: conflations, inflations and deflations
+  of the induced structure are those of $`E` whose image is one of $`E''`.
+* {forward}`TauCeti.ExactStructure.isConflationExact_induced` and
+  {forward}`TauCeti.ExactStructure.isConflationExact_id_induced`: the functor $`F` is exact from the
+  induced structure to $`E''`, and the identity is exact from the induced structure to $`E`.
+* {forward}`TauCeti.ExactStructure.isConflationExact_induced_iff`: a functor into $`C` is exact for
+  the induced structure exactly when it is exact for $`E` and its composite with $`F` is exact for
+  $`E''`.
+* {forward}`TauCeti.ExactStructure.induced_self`: inducing from $`E'` itself gives back $`E`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Exercise 5.3 and Remark 5.4, where the construction is
-  attributed to A. Heller, *Homological algebra in abelian categories*, Annals of Mathematics
-  **68** (1958), 484--525.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Exercise 5.3 and Remark 5.4, where the construction is
+  attributed to A. Heller, _Homological algebra in abelian categories_, Annals of Mathematics
+  *68* (1958), 484--525.
 -/
 
 public section
@@ -68,7 +73,7 @@ variable [Category.{v₂} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiprodu
 variable [Category.{v₃} K] [Preadditive K] [HasZeroObject K] [HasBinaryBiproducts K]
 variable (E : ExactStructure C) {E' : ExactStructure D} {F : C ⥤ D} [F.Additive]
 
-/-- The conflations of `E` whose image under `F` is a conflation of `E''`. -/
+/-- The conflations of {lean}`E` whose image under {lean}`F` is a conflation of {lean}`E''`. -/
 private def inducedConflationClass (F : C ⥤ D) [F.Additive] (E'' : ExactStructure D) :
     ConflationClass C where
   Conflation S := E.Conflation S ∧ E''.Conflation (S.map F)
@@ -78,9 +83,9 @@ private def inducedConflationClass (F : C ⥤ D) [F.Additive] (E'' : ExactStruct
         ⟨E.conflation_of_iso e hS.1, E''.conflation_of_iso (F.mapShortComplex.mapIso e) hS.2⟩ }
 
 variable {E} in
-/-- An inflation of `E` whose image is an inflation of `E''` is the first map of a conflation of
-`E` whose image is a conflation of `E''`: the image of any conflation of `E` completing it is a
-kernel--cokernel pair, because `F` is exact. -/
+/-- An inflation of {lean}`E` whose image is an inflation of {lean}`E''` is the first map of a
+conflation of {lean}`E` whose image is a conflation of {lean}`E''`: the image of any conflation of
+{lean}`E` completing it is a kernel--cokernel pair, because {lean}`F` is exact. -/
 private theorem inducedConflationClass_isInflation_iff (hF : E.IsConflationExact E' F)
     (E'' : ExactStructure D) {X Y : C} (i : X ⟶ Y) :
     (inducedConflationClass E F E'').IsInflation i ↔
@@ -95,8 +100,8 @@ private theorem inducedConflationClass_isInflation_iff (hF : E.IsConflationExact
       (hF.map_isKernelCokernelPair hS).gIsCokernel hi⟩
 
 variable {E} in
-/-- A deflation of `E` whose image is a deflation of `E''` is the second map of a conflation of
-`E` whose image is a conflation of `E''`. -/
+/-- A deflation of {lean}`E` whose image is a deflation of {lean}`E''` is the second map of a
+conflation of {lean}`E` whose image is a conflation of {lean}`E''`. -/
 private theorem inducedConflationClass_isDeflation_iff (hF : E.IsConflationExact E' F)
     (E'' : ExactStructure D) {Y Z : C} (p : Y ⟶ Z) :
     (inducedConflationClass E F E'').IsDeflation p ↔
@@ -110,14 +115,14 @@ private theorem inducedConflationClass_isDeflation_iff (hF : E.IsConflationExact
     exact ⟨X, i, zero, hS, E''.conflation_of_isLimit_of_isDeflation
       (hF.map_isKernelCokernelPair hS).fIsKernel hp⟩
 
-/-- The exact structure **induced** on `C` from an exact structure `E''` on `D`, along a functor
-`F : C ⥤ D` which is conflation-exact from `E` to some exact structure `E'` on `D`: its
-conflations are the conflations of `E` whose image under `F` is a conflation of `E''`
-(`TauCeti.ExactStructure.induced_conflation_iff`).
+/-- The exact structure *induced* on {lean}`C` from an exact structure {lean}`E''` on {lean}`D`,
+along a functor {lean}`F : C ⥤ D` which is conflation-exact from {lean}`E` to some exact structure
+{lean}`E'` on {lean}`D`: its conflations are the conflations of {lean}`E` whose image under
+{lean}`F` is a conflation of {lean}`E''` ({forward}`TauCeti.ExactStructure.induced_conflation_iff`).
 
-The structure `E'` only witnesses that `F` is exact, and `E''` need not be comparable to it. For
-`E''` the split exact structure and `F` a forgetful functor, the induced conflations are the
-conflations of `E` which split after forgetting. -/
+The structure {lean}`E'` only witnesses that {lean}`F` is exact, and {lean}`E''` need not be
+comparable to it. For {lean}`E''` the split exact structure and {lean}`F` a forgetful functor, the
+induced conflations are the conflations of {lean}`E` which split after forgetting. -/
 noncomputable def induced (hF : E.IsConflationExact E' F) (E'' : ExactStructure D) :
     ExactStructure C where
   toConflationClass := inducedConflationClass E F E''
@@ -159,38 +164,39 @@ noncomputable def induced (hF : E.IsConflationExact E' F) (E'' : ExactStructure 
 variable {E} (hF : E.IsConflationExact E' F) (E'' : ExactStructure D)
 
 /-- A short complex is a conflation of the induced structure exactly when it is a conflation of
-`E` whose image is a conflation of `E''`. -/
+{lean}`E` whose image is a conflation of {lean}`E''`. -/
 @[simp]
 theorem induced_conflation_iff (S : ShortComplex C) :
     (E.induced hF E'').Conflation S ↔ E.Conflation S ∧ E''.Conflation (S.map F) :=
   (Iff.rfl)
 
-/-- A morphism is an inflation of the induced structure exactly when it is an inflation of `E`
-whose image is an inflation of `E''`. -/
+/-- A morphism is an inflation of the induced structure exactly when it is an inflation of {lean}`E`
+whose image is an inflation of {lean}`E''`. -/
 @[simp]
 theorem induced_isInflation_iff {X Y : C} (i : X ⟶ Y) :
     (E.induced hF E'').IsInflation i ↔ E.IsInflation i ∧ E''.IsInflation (F.map i) :=
   inducedConflationClass_isInflation_iff hF E'' i
 
-/-- A morphism is a deflation of the induced structure exactly when it is a deflation of `E`
-whose image is a deflation of `E''`. -/
+/-- A morphism is a deflation of the induced structure exactly when it is a deflation of {lean}`E`
+whose image is a deflation of {lean}`E''`. -/
 @[simp]
 theorem induced_isDeflation_iff {Y Z : C} (p : Y ⟶ Z) :
     (E.induced hF E'').IsDeflation p ↔ E.IsDeflation p ∧ E''.IsDeflation (F.map p) :=
   inducedConflationClass_isDeflation_iff hF E'' p
 
-/-- The functor `F` is conflation-exact from the induced structure to `E''`. -/
+/-- The functor {lean}`F` is conflation-exact from the induced structure to {lean}`E''`. -/
 theorem isConflationExact_induced : (E.induced hF E'').IsConflationExact E'' F where
   map_conflation hS := ((induced_conflation_iff hF E'' _).mp hS).2
 
-/-- The identity functor is conflation-exact from the induced structure to `E`: every induced
-conflation is a conflation of `E`. -/
+/-- The identity functor is conflation-exact from the induced structure to {lean}`E`: every induced
+conflation is a conflation of {lean}`E`. -/
 theorem isConflationExact_id_induced : (E.induced hF E'').IsConflationExact E (𝟭 C) where
   map_conflation hS := by
     simpa only [ShortComplex.map_id] using ((induced_conflation_iff hF E'' _).mp hS).1
 
-/-- A functor into `C` is conflation-exact for the induced structure exactly when it is
-conflation-exact for `E` and its composite with `F` is conflation-exact for `E''`. -/
+/-- A functor into {lean}`C` is conflation-exact for the induced structure exactly when it is
+conflation-exact for {lean}`E` and its composite with {lean}`F` is conflation-exact for {lean}`E''`.
+-/
 theorem isConflationExact_induced_iff {E₀ : ExactStructure K} (G : K ⥤ C) [G.Additive] :
     E₀.IsConflationExact (E.induced hF E'') G ↔
       E₀.IsConflationExact E G ∧ E₀.IsConflationExact E'' (G ⋙ F) := by
@@ -199,7 +205,8 @@ theorem isConflationExact_induced_iff {E₀ : ExactStructure K} (G : K ⥤ C) [G
   exact (induced_conflation_iff hF E'' _).mpr
     ⟨hG.map_conflation hS, by simpa only [ShortComplex.map_comp] using hGF.map_conflation hS⟩
 
-/-- Inducing from the exact structure `E'` for which `F` is conflation-exact gives back `E`. -/
+/-- Inducing from the exact structure {lean}`E'` for which {lean}`F` is conflation-exact gives back
+{lean}`E`. -/
 @[simp]
 theorem induced_self : E.induced hF E' = E :=
   ExactStructure.ext _ _ fun _ ↦

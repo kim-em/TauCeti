@@ -8,41 +8,46 @@ module
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Basic
 public import TauCeti.Algebra.Homology.CochainComplex.Double
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distinguished triangle of a conflation
 
-Let `S : X ↣ Y ↠ Z` be a conflation of an exact structure `E`. Its terms, placed in degree zero,
-form a distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` of the bounded derived category `Dᵇ(E)`, and
-its third morphism is natural in morphisms of conflations.
+Let $`S : X \rightarrowtail Y \twoheadrightarrow Z` be a conflation of an exact structure $`E`. Its
+terms, placed in degree zero, form a distinguished triangle
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` of the bounded derived category
+$`D^b(E)`, and its third morphism is natural in morphisms of conflations.
 
-The two-term complex `D = (Y ⟶ Z)`, in degrees `0` and `1`, receives `X` in degree `0` with
-acyclic mapping cone, so `X ≅ D` in `Dᵇ(E)`. Splitting off its top term is a degreewise split short
-exact sequence `Z[-1] ⟶ D ⟶ Y`, hence a distinguished triangle of the homotopy category whose
-third morphism `Y ⟶ Z[-1]⟦1⟧ ≅ Z` is `g`. Its rotation, transported along `X ≅ D`, is the
+The two-term complex $`D = (Y \longrightarrow Z)`, in degrees $`0` and $`1`, receives $`X` in degree
+$`0` with acyclic mapping cone, so $`X \cong D` in $`D^b(E)`. Splitting off its top term is a
+degreewise split short exact sequence $`Z[-1] \longrightarrow D \longrightarrow Y`, hence a
+distinguished triangle of the homotopy category whose third morphism
+$`Y \longrightarrow Z[-1][1] \cong Z` is $`g`. Its rotation, transported along $`X \cong D`, is the
 triangle of the conflation.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ`: the third morphism
-  `Z ⟶ X⟦1⟧` of the triangle of a conflation.
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ`: the third morphism
+  $`Z \longrightarrow X[1]` of the triangle of a conflation.
 
 ## Main results
 
-* `TauCeti.ExactStructure.acyclic_mappingCone_doubleι`: the chain map `X[0] ⟶ (Y ⟶ Z)` of a
-  conflation has acyclic mapping cone.
-* `TauCeti.ExactStructure.BoundedDerivedCategory.conflationTriangle_distinguished`: the triangle
-  of a conflation is distinguished.
-* `TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ_naturality`: the third morphism is
-  natural in morphisms of conflations.
-* `TauCeti.ExactStructure.BoundedDerivedCategory.isIso_Q_map_mkMap_doubleι`: the resolution
-  `X ⟶ (Y ⟶ Z)` is inverted in `Dᵇ(E)`.
-* `TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ_comp_shift_map_doubleι`: the third
-  morphism followed by the shifted resolution, described in `Kᵇ(C)`; this determines it.
+* {forward}`TauCeti.ExactStructure.acyclic_mappingCone_doubleι`: the chain map
+  $`X[0] \longrightarrow (Y \longrightarrow Z)` of a conflation has acyclic mapping cone.
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.conflationTriangle_distinguished`: the
+  triangle of a conflation is distinguished.
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ_naturality`: the third
+  morphism is natural in morphisms of conflations.
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.isIso_Q_map_mkMap_doubleι`: the resolution
+  $`X \longrightarrow (Y \longrightarrow Z)` is inverted in $`D^b(E)`.
+* {forward}`TauCeti.ExactStructure.BoundedDerivedCategory.conflationδ_comp_shift_map_doubleι`: the
+  third morphism followed by the shifted resolution, described in $`K^b(C)`; this determines it.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
   arXiv:0811.1480, Section 10.
 -/
 
@@ -61,7 +66,8 @@ namespace ConflationTriangle
 
 variable (S : ShortComplex C)
 
-/-- The cycles of the mapping cone of `doubleι`: `X` in degree `0`, `Z` in degree `1`. -/
+/-- The cycles of the mapping cone of {name (full := CategoryTheory.ShortComplex.doubleι)}`doubleι`:
+$`X` in degree $`0`, $`Z` in degree $`1`. -/
 private noncomputable def coneB : ℤ → C
   | Int.ofNat 0 => S.X₁
   | Int.ofNat 1 => S.X₃
@@ -138,8 +144,10 @@ end ConflationTriangle
 variable [HasBinaryBiproducts C] {E : ExactStructure C}
 
 open ConflationTriangle in
-/-- **`X` is resolved by `Y ⟶ Z`**: for a conflation `X ↣ Y ↠ Z`, the chain map
-`X[0] ⟶ (Y ⟶ Z)` induced by `X ↣ Y` has acyclic mapping cone. -/
+/-- *$`X` is resolved by $`Y \longrightarrow Z`*: for a conflation
+$`X \rightarrowtail Y \twoheadrightarrow Z`, the chain map
+$`X[0] \longrightarrow (Y \longrightarrow Z)` induced by $`X \rightarrowtail Y` has acyclic mapping
+cone. -/
 theorem acyclic_mappingCone_doubleι {S : ShortComplex C} (hS : E.Conflation S) :
     E.acyclic (CochainComplex.mappingCone S.doubleι) := by
   refine E.acyclic_mappingCone_of_isPushout _ (coneB S) (coneJ S) (fun _ ↦ 0) (coneU S)
@@ -178,7 +186,8 @@ theorem acyclic_mappingCone_doubleι {S : ShortComplex C} (hS : E.Conflation S) 
       exact S.doubleι_f_zero.symm
     · exact (isZero_single_X S hm).eq_of_src _ _
 
-/-- **The resolution `X ⟶ (Y ⟶ Z)` of a conflation is inverted in `Dᵇ(E)`**. -/
+/-- *The resolution $`X \longrightarrow (Y \longrightarrow Z)` of a conflation is inverted in
+$`D^b(E)`*. -/
 theorem BoundedDerivedCategory.isIso_Q_map_mkMap_doubleι {S : ShortComplex C}
     (hS : E.Conflation S) :
     IsIso ((BoundedDerivedCategory.Q E).map
@@ -192,21 +201,22 @@ namespace ConflationTriangle
 
 /-! ### The triangle in the bounded derived category -/
 
-/-- The two-term complex `X₀ ⟶ X₁`, in degrees `0` and `1`, as an object of `Kᵇ(C)`. -/
+/-- The two-term complex $`X_0 \longrightarrow X_1`, in degrees $`0` and $`1`, as an object of
+$`K^b(C)`. -/
 private noncomputable abbrev bDouble {X₀ X₁ : C} (g : X₀ ⟶ X₁) : HomotopyCategory.Bounded C :=
   HomotopyCategory.Bounded.mk _ (CochainComplex.bounded_double g ComplexShape.up_rel_zero_one)
 
-/-- An object in degree `n`, as the class in `Kᵇ(C)` of a complex. -/
+/-- An object in degree {lean}`n`, as the class in $`K^b(C)` of a complex. -/
 private noncomputable abbrev bSingle (n : ℤ) (A : C) : HomotopyCategory.Bounded C :=
   HomotopyCategory.Bounded.mk _ (CochainComplex.bounded_single n A)
 
-/-- The inclusion `X₁[-1] ⟶ (X₀ ⟶ X₁)`, in `Kᵇ(C)`. -/
+/-- The inclusion $`X_1[-1] \longrightarrow (X_0 \longrightarrow X_1)`, in $`K^b(C)`. -/
 private noncomputable abbrev bDoubleι₁ {X₀ X₁ : C} (g : X₀ ⟶ X₁) : bSingle 1 X₁ ⟶ bDouble g :=
   mkMap (HomologicalComplex.doubleι₁ g ComplexShape.up_rel_zero_one zero_ne_one)
 
 variable {S : ShortComplex C}
 
-/-- The resolution `X ⟶ (Y ⟶ Z)`, as an isomorphism of `Dᵇ(E)`. -/
+/-- The resolution $`X \longrightarrow (Y \longrightarrow Z)`, as an isomorphism of $`D^b(E)`. -/
 private noncomputable def doubleιIso (hS : E.Conflation S) :
     (BoundedDerivedCategory.Q E).obj (bSingle 0 S.X₁) ≅
       (BoundedDerivedCategory.Q E).obj (bDouble S.g) :=
@@ -218,26 +228,27 @@ private theorem doubleιIso_hom (hS : E.Conflation S) :
     (doubleιIso hS).hom = (BoundedDerivedCategory.Q E).map (mkMap S.doubleι) :=
   rfl
 
-/-- The object `A` in degree `0` is the shift of `A` in degree `1`, in `Dᵇ(E)`. -/
+/-- The object {lean}`A` in degree $`0` is the shift of {lean}`A` in degree $`1`, in $`D^b(E)`. -/
 private noncomputable def shiftSingleIsoQ (A : C) :
     (BoundedDerivedCategory.Q E).obj (bSingle 0 A) ≅
       ((BoundedDerivedCategory.Q E).obj (bSingle 1 A))⟦(1 : ℤ)⟧ :=
   (BoundedDerivedCategory.Q E).mapIso (mkSingleIsoShift 1 0 1 (by simp) A) ≪≫
     ((BoundedDerivedCategory.Q E).commShiftIso (1 : ℤ)).app _
 
-/-- The third morphism `Z ⟶ X⟦1⟧` of the triangle of a conflation, between the classes of the
-complexes `Z[0]` and `X[0]`: minus the shifted inclusion `Z[-1] ⟶ (Y ⟶ Z)`, transported along
-`Z[0] ≅ Z[-1]⟦1⟧` and `X ≅ (Y ⟶ Z)`. -/
+/-- The third morphism $`Z \longrightarrow X[1]` of the triangle of a conflation, between the
+classes of the complexes $`Z[0]` and $`X[0]`: minus the shifted inclusion
+$`Z[-1] \longrightarrow (Y \longrightarrow Z)`, transported along $`Z[0] \cong Z[-1][1]` and
+$`X \cong (Y \longrightarrow Z)`. -/
 private noncomputable def δ' (hS : E.Conflation S) :
     (BoundedDerivedCategory.Q E).obj (bSingle 0 S.X₃) ⟶
       ((BoundedDerivedCategory.Q E).obj (bSingle 0 S.X₁))⟦(1 : ℤ)⟧ :=
   (shiftSingleIsoQ S.X₃).hom ≫ (-((BoundedDerivedCategory.Q E).map (bDoubleι₁ S.g))⟦(1 : ℤ)⟧') ≫
     (doubleιIso hS).inv⟦(1 : ℤ)⟧'
 
-/-- **The triangle of a conflation is distinguished**, for the classes of the complexes `X[0]`,
-`Y[0]`, `Z[0]`: it is the rotation of the triangle of
-`TauCeti.HomotopyCategory.Bounded.double_distinguished`, transported along
-`X ≅ (Y ⟶ Z)` and `Z[0] ≅ Z[-1]⟦1⟧`. -/
+/-- *The triangle of a conflation is distinguished*, for the classes of the complexes $`X[0]`,
+$`Y[0]`, $`Z[0]`: it is the rotation of the triangle of
+{name}`TauCeti.HomotopyCategory.Bounded.double_distinguished`, transported along
+$`X \cong (Y \longrightarrow Z)` and $`Z[0] \cong Z[-1][1]`. -/
 private theorem distinguished' (hS : E.Conflation S) :
     Triangle.mk ((BoundedDerivedCategory.Q E).map
         (mkMap ((HomologicalComplex.single C (.up ℤ) 0).map S.f) :
@@ -270,7 +281,8 @@ private theorem distinguished' (hS : E.Conflation S) :
 
 variable {S' : ShortComplex C} (φ : S ⟶ S')
 
-/-- The map `(Y ⟶ Z) ⟶ (Y' ⟶ Z')` induced by a morphism of short complexes, in `Kᵇ(C)`. -/
+/-- The map $`(Y \longrightarrow Z) \longrightarrow (Y' \longrightarrow Z')` induced by a morphism
+of short complexes, in $`K^b(C)`. -/
 private noncomputable abbrev bDoubleMap : bDouble S.g ⟶ bDouble S'.g :=
   mkMap (HomologicalComplex.doubleMap ComplexShape.up_rel_zero_one zero_ne_one φ.τ₂ φ.τ₃ φ.comm₂₃)
 
@@ -288,7 +300,7 @@ private theorem shiftSingleIsoQ_hom_naturality {A B : C} (a : A ⟶ B) :
   exact (Category.assoc _ _ _).symm
 
 variable {φ} in
-/-- **The third morphism of the triangle of a conflation is natural.** -/
+/-- *The third morphism of the triangle of a conflation is natural.* -/
 private theorem δ'_naturality (hS : E.Conflation S) (hS' : E.Conflation S') :
     δ' hS ≫ ((BoundedDerivedCategory.Q E).map
       (mkMap ((HomologicalComplex.single C (.up ℤ) 0).map φ.τ₁) :
@@ -324,7 +336,7 @@ open ConflationTriangle
 
 variable {S S' : ShortComplex C}
 
-/-- An object placed in degree `0` of `Kᵇ(C)` is the class of the complex `X[0]`. -/
+/-- An object placed in degree $`0` of $`K^b(C)` is the class of the complex $`X[0]`. -/
 private noncomputable abbrev singleIso (A : C) :
     (HomotopyCategory.Bounded.singleFunctor C 0).obj A ≅ bSingle 0 A :=
   singleFunctorObjIsoMk 0 A
@@ -337,15 +349,16 @@ private theorem Q_map_singleIso_hom_naturality {A B : C} (a : A ⟶ B) :
   rw [← Functor.map_comp, ← Functor.map_comp,
     HomotopyCategory.Bounded.singleFunctor_map_comp_singleFunctorObjIsoMk_hom]
 
-/-- **The connecting morphism of a conflation** `X ↣ Y ↠ Z` in `Dᵇ(E)`: the third morphism
-`Z ⟶ X⟦1⟧` of its distinguished triangle. -/
+/-- *The connecting morphism of a conflation* $`X \rightarrowtail Y \twoheadrightarrow Z` in
+$`D^b(E)`: the third morphism $`Z \longrightarrow X[1]` of its distinguished triangle. -/
 noncomputable def conflationδ (hS : E.Conflation S) :
     (Q E).obj ((HomotopyCategory.Bounded.singleFunctor C 0).obj S.X₃) ⟶
       ((Q E).obj ((HomotopyCategory.Bounded.singleFunctor C 0).obj S.X₁))⟦(1 : ℤ)⟧ :=
   (Q E).map (singleIso S.X₃).hom ≫ δ' hS ≫ ((Q E).map (singleIso S.X₁).inv)⟦(1 : ℤ)⟧'
 
-/-- **The triangle of a conflation is distinguished**: a conflation `X ↣ Y ↠ Z` gives a
-distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` in `Dᵇ(E)`. -/
+/-- *The triangle of a conflation is distinguished*: a conflation
+$`X \rightarrowtail Y \twoheadrightarrow Z` gives a distinguished triangle
+$`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` in $`D^b(E)`. -/
 theorem conflationTriangle_distinguished (hS : E.Conflation S) :
     Triangle.mk ((Q E).map ((HomotopyCategory.Bounded.singleFunctor C 0).map S.f))
       ((Q E).map ((HomotopyCategory.Bounded.singleFunctor C 0).map S.g))
@@ -355,7 +368,7 @@ theorem conflationTriangle_distinguished (hS : E.Conflation S) :
       (Q_map_singleIso_hom_naturality S.f) (Q_map_singleIso_hom_naturality S.g)
       (by simp [conflationδ, ← Functor.map_comp]))
 
-/-- **The connecting morphism of a conflation is natural** in morphisms of conflations. -/
+/-- *The connecting morphism of a conflation is natural* in morphisms of conflations. -/
 theorem conflationδ_naturality (φ : S ⟶ S') (hS : E.Conflation S) (hS' : E.Conflation S') :
     conflationδ hS ≫ ((Q E).map ((HomotopyCategory.Bounded.singleFunctor C 0).map φ.τ₁))⟦(1 : ℤ)⟧' =
       (Q E).map ((HomotopyCategory.Bounded.singleFunctor C 0).map φ.τ₃) ≫ conflationδ hS' := by
@@ -367,11 +380,13 @@ theorem conflationδ_naturality (φ : S ⟶ S') (hS : E.Conflation S) (hS' : E.C
   rw [Functor.map_comp, Functor.map_comp, reassoc_of% (δ'_naturality hS hS'),
     reassoc_of% (Q_map_singleIso_hom_naturality φ.τ₃)]
 
-/-- **The connecting morphism through the resolution of the first term**: for a conflation
-`X ↣ Y ↠ Z`, the connecting morphism `Z ⟶ X⟦1⟧` followed by the shifted resolution
-`X ⟶ (Y ⟶ Z)` is minus the shifted inclusion `Z[-1] ⟶ (Y ⟶ Z)`, after `Z[0] ≅ Z[-1]⟦1⟧`. Since the
-resolution is inverted in `Dᵇ(E)` (`isIso_Q_map_mkMap_doubleι`), this determines
-`conflationδ hS`. -/
+/-- *The connecting morphism through the resolution of the first term*: for a conflation
+$`X \rightarrowtail Y \twoheadrightarrow Z`, the connecting morphism $`Z \longrightarrow X[1]`
+followed by the shifted resolution $`X \longrightarrow (Y \longrightarrow Z)` is minus the shifted
+inclusion $`Z[-1] \longrightarrow (Y \longrightarrow Z)`, after $`Z[0] \cong Z[-1][1]`. Since the
+resolution is inverted in $`D^b(E)` ({name}`isIso_Q_map_mkMap_doubleι`), this determines
+{lean}`conflationδ hS`.
+-/
 theorem conflationδ_comp_shift_map_doubleι (hS : E.Conflation S) :
     conflationδ hS ≫ ((Q E).map ((singleFunctorObjIsoMk 0 S.X₁).hom ≫
       (mkMap S.doubleι : _ ⟶ HomotopyCategory.Bounded.mk _

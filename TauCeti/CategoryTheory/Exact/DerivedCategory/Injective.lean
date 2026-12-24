@@ -9,43 +9,50 @@ public import TauCeti.CategoryTheory.Exact.DerivedCategory.Plus
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Injective.Basic
 public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Injective.Resolution
 public import TauCeti.CategoryTheory.Triangulated.Orthogonal.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded below derived category via injectives
 
-Let `E` be an exact structure with enough injectives. The homotopy category `K⁺(Inj E)` of bounded
-below complexes of `E`-injective objects is equivalent to the bounded below derived category
-`D⁺(E)`, as a triangulated category (Bühler, Example 10.23; Keller).
+Let $`E` be an exact structure with enough injectives. The homotopy category
+$`K^+(\operatorname{Inj} E)` of bounded below complexes of $`E`-injective objects is equivalent to
+the bounded below derived category $`D^+(E)`, as a triangulated category (Bühler, Example 10.23;
+Keller).
 
 The proof combines two facts with the general description of a Verdier quotient by a right
-orthogonal class, `CategoryTheory.ObjectProperty.isEquivalence_ι_comp_of_le_rightOrthogonal`:
+orthogonal class, {name}`CategoryTheory.ObjectProperty.isEquivalence_ι_comp_of_le_rightOrthogonal`:
 
 * a map from an acyclic complex to a bounded below complex of injectives is null-homotopic
-  (`TauCeti.ExactStructure.AcyclicData.quotient_map_eq_zero`), so the bounded below complexes of
-  injectives are right orthogonal to the acyclic complexes;
+  ({name}`TauCeti.ExactStructure.AcyclicData.quotient_map_eq_zero`), so the bounded below complexes
+  of injectives are right orthogonal to the acyclic complexes;
 * every bounded below complex has an injective resolution
-  (`TauCeti.ExactStructure.EnoughInjectives.exists_injectiveResolution`).
+  ({name}`TauCeti.ExactStructure.EnoughInjectives.exists_injectiveResolution`).
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.plusInjective`: the objects of the homotopy category isomorphic to the
-  class of a bounded below complex of injectives, a triangulated subcategory.
-* `TauCeti.ExactStructure.injectivePlus`: the same objects in `K⁺(C)`.
+* {forward}`TauCeti.ExactStructure.plusInjective`: the objects of the homotopy category isomorphic
+  to the class of a bounded below complex of injectives, a triangulated subcategory.
+* {forward}`TauCeti.ExactStructure.injectivePlus`: the same objects in $`K^+(C)`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.plusInjective_le_rightOrthogonal`: bounded below complexes of injectives
-  are right orthogonal to the acyclic complexes in the homotopy category; restricted to `K⁺(C)`
-  this is `injectivePlus_le_rightOrthogonal`, and to bounded complexes in `Kᵇ(C)`
-  `acyclicBounded_rightOrthogonal_quotient_obj`.
-* `TauCeti.ExactStructure.EnoughInjectives.isEquivalence_injectivePlus_ι_comp_Q`: with enough
-  injectives, `K⁺(Inj E) ⥤ D⁺(E)` is an equivalence. It is a triangulated functor.
+* {forward}`TauCeti.ExactStructure.plusInjective_le_rightOrthogonal`: bounded below complexes of
+  injectives are right orthogonal to the acyclic complexes in the homotopy category; restricted to
+  $`K^+(C)` this is
+  {forward (full := TauCeti.ExactStructure.injectivePlus_le_rightOrthogonal)}`injectivePlus_le_rightOrthogonal`,
+  and to bounded complexes in $`K^b(C)`
+  {forward (full := TauCeti.ExactStructure.acyclicBounded_rightOrthogonal_quotient_obj)}`acyclicBounded_rightOrthogonal_quotient_obj`.
+* {forward}`TauCeti.ExactStructure.EnoughInjectives.isEquivalence_injectivePlus_ι_comp_Q`: with
+  enough injectives, $`K^+(\operatorname{Inj} E) \to D^+(E)` is an equivalence. It is a triangulated
+  functor.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Theorem 10.22 and Example 10.23.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Math. **67** (1990),
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Theorem 10.22 and Example 10.23.
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Math. *67* (1990),
   379--417, Section 4.1.
 -/
 
@@ -61,13 +68,13 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBin
   (E : ExactStructure C)
 
 /-- The objects of the homotopy category isomorphic to the class of a bounded below complex of
-`E`-injective objects. -/
+{lean}`E`-injective objects. -/
 def plusInjective : ObjectProperty (HomotopyCategory C (.up ℤ)) := fun X ↦
   ∃ I : CochainComplex C ℤ, CochainComplex.plus C I ∧ (∀ n, E.isInjective (I.X n)) ∧
     Nonempty (X ≅ (HomotopyCategory.quotient C (.up ℤ)).obj I)
 
-/-- An object of the homotopy category is in `E.plusInjective` exactly when it is isomorphic to the
-class of a bounded below complex of injectives. -/
+/-- An object of the homotopy category is in {lean}`E.plusInjective` exactly when it is isomorphic
+to the class of a bounded below complex of injectives. -/
 theorem plusInjective_iff (X : HomotopyCategory C (.up ℤ)) :
     E.plusInjective X ↔ ∃ I : CochainComplex C ℤ, CochainComplex.plus C I ∧
       (∀ n, E.isInjective (I.X n)) ∧ Nonempty (X ≅ (HomotopyCategory.quotient C (.up ℤ)).obj I) :=
@@ -106,13 +113,13 @@ instance : E.plusInjective.IsTriangulatedClosed₃ where
 instance : E.plusInjective.IsTriangulated where
   toIsTriangulatedClosed₂ := .of_isTriangulatedClosed₃
 
-/-- The bounded below complexes of injectives, as a triangulated subcategory `K⁺(Inj E)` of
-`K⁺(C)`. -/
+/-- The bounded below complexes of injectives, as a triangulated subcategory
+$`K^+(\operatorname{Inj} E)` of $`K^+(C)`. -/
 def injectivePlus : ObjectProperty (HomotopyCategory.Plus C) :=
   E.plusInjective.inverseImage (HomotopyCategory.Plus.ι C)
 
-/-- An object of `K⁺(C)` is in `E.injectivePlus` exactly when its image in the homotopy category is
-in `E.plusInjective`. -/
+/-- An object of $`K^+(C)` is in {lean}`E.injectivePlus` exactly when its image in the homotopy
+category is in {lean}`E.plusInjective`. -/
 @[simp]
 theorem injectivePlus_iff (X : HomotopyCategory.Plus C) :
     E.injectivePlus X ↔ E.plusInjective ((HomotopyCategory.Plus.ι C).obj X) :=
@@ -122,7 +129,7 @@ instance : E.injectivePlus.IsTriangulated := by
   dsimp only [injectivePlus]
   infer_instance
 
-/-- **Bounded below complexes of injectives are right orthogonal to acyclic complexes** in the
+/-- *Bounded below complexes of injectives are right orthogonal to acyclic complexes* in the
 homotopy category: every morphism from an acyclic complex to a bounded below complex of injectives
 is zero. -/
 theorem plusInjective_le_rightOrthogonal : E.plusInjective ≤ E.homotopyAcyclic.rightOrthogonal := by
@@ -134,15 +141,15 @@ theorem plusInjective_le_rightOrthogonal : E.plusInjective ≤ E.homotopyAcyclic
   have h : e₁.inv ≫ f ≫ e₂.hom = 0 := by rw [← hφ, hK.quotient_map_eq_zero φ hI n]
   simpa using h
 
-/-- **Bounded below complexes of injectives are right orthogonal to acyclic complexes** in
-`K⁺(C)`: every morphism from an acyclic complex to a bounded below complex of injectives is
+/-- *Bounded below complexes of injectives are right orthogonal to acyclic complexes* in
+$`K^+(C)`: every morphism from an acyclic complex to a bounded below complex of injectives is
 zero. -/
 theorem injectivePlus_le_rightOrthogonal : E.injectivePlus ≤ E.acyclicPlus.rightOrthogonal :=
   fun _ hY _ f hX ↦ ObjectProperty.hom_ext _
     (E.plusInjective_le_rightOrthogonal _ hY f.hom ((E.acyclicPlus_iff _).1 hX))
 
-/-- **The class of a bounded complex of injectives is right orthogonal to the acyclic complexes**
-in `Kᵇ(C)`. -/
+/-- *The class of a bounded complex of injectives is right orthogonal to the acyclic complexes*
+in $`K^b(C)`. -/
 theorem acyclicBounded_rightOrthogonal_quotient_obj (K : CochainComplex.Bounded C)
     (hK : ∀ n, E.isInjective (K.obj.X n)) :
     E.acyclicBounded.rightOrthogonal ((HomotopyCategory.Bounded.quotient C).obj K) := by
@@ -158,7 +165,7 @@ namespace EnoughInjectives
 variable {E} (hE : E.EnoughInjectives)
 
 include hE in
-/-- **Injective resolutions in `K⁺(C)`**: every object of `K⁺(C)` has a morphism with acyclic cone
+/-- *Injective resolutions in $`K^+(C)`*: every object of $`K^+(C)` has a morphism with acyclic cone
 to a bounded below complex of injectives. -/
 theorem exists_acyclicPlus_trW_injectivePlus (X : HomotopyCategory.Plus C) :
     ∃ (Y : HomotopyCategory.Plus C) (s : X ⟶ Y), E.injectivePlus Y ∧ E.acyclicPlus.trW s := by
@@ -171,9 +178,9 @@ theorem exists_acyclicPlus_trW_injectivePlus (X : HomotopyCategory.Plus C) :
     (E.acyclicPlus_trW_iff _).2 (E.homotopyAcyclic_trW_quotient_map α hα)⟩
 
 include hE in
-/-- **`K⁺(Inj E) ≃ D⁺(E)`** (Bühler, Example 10.23): for an exact structure with enough injectives,
-the Verdier quotient functor restricts to an equivalence from the bounded below complexes of
-injectives to the bounded below derived category. -/
+/-- *$`K^+(\operatorname{Inj} E) \simeq D^+(E)`* (Bühler, Example 10.23): for an exact structure
+with enough injectives, the Verdier quotient functor restricts to an equivalence from the bounded
+below complexes of injectives to the bounded below derived category. -/
 theorem isEquivalence_injectivePlus_ι_comp_Q :
     (E.injectivePlus.ι ⋙ PlusDerivedCategory.Q E).IsEquivalence :=
   ObjectProperty.isEquivalence_ι_comp_of_le_rightOrthogonal _ E.injectivePlus_le_rightOrthogonal

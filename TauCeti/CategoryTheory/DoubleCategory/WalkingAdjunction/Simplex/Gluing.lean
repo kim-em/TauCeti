@@ -7,15 +7,21 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Simplex.Top
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of endpoint gluing into positive walking-adjunction cells
 
-Realizing endpoint gluing `EndpointGluing.functor ⋙ AugmentedSimplexCategory.inclusion`
-via `plusSimplex` agrees with horizontal composition `hom(+,-) × hom(-,+) ⥤ hom(+,+)` in the
-Schanuel–Street walking adjunction, reversing the diagrammatic order of the two mixed factors.
-This gives the realization-direction counterpart of the finite-ordinal interpretation
-`uncurry_precomposing_comp_plusOrdinal_mixed`.
+Realizing endpoint gluing
+{lean}`CategoryTheory.Functor.comp TauCeti.SimplexCategory.EndpointGluing.functor
+AugmentedSimplexCategory.inclusion` via
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plusSimplex` agrees with horizontal composition
+$`\operatorname{hom}(+,-) \times \operatorname{hom}(-,+) \to \operatorname{hom}(+,+)` in the
+Schanuel–Street walking adjunction, reversing the diagrammatic order of the two mixed factors. This
+gives the realization-direction counterpart of the finite-ordinal interpretation
+{name (full := TauCeti.WalkingAdjunction.uncurry_precomposing_comp_plusOrdinal_mixed)}`uncurry_precomposing_comp_plusOrdinal_mixed`.
 
 The comparisons hold as an equality of the full two-variable functors, on objects, on arbitrary
 pairs of morphisms with explicit boundary transports, and in both one-variable whiskering,
@@ -23,13 +29,13 @@ postcomposition, and precomposition specializations.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-The hom-category comparisons use Fernando Chu's `IsoCat` API in Mathlib and Tau Ceti's
-mixed-to-positive ordinal interpretation.
+The hom-category comparisons use Fernando Chu's {name}`CategoryTheory.IsoCat` API in Mathlib and Tau
+Ceti's mixed-to-positive ordinal interpretation.
 -/
 
 public noncomputable section
@@ -41,7 +47,7 @@ open TauCeti.SimplexCategory
 open scoped CategoryTheory.Prod
 
 /-- Realization carries endpoint gluing to the full horizontal composition functor
-`hom(+,-) × hom(-,+) → hom(+,+)`, reversing its factors. -/
+$`\hom(+,-) \times \hom(-,+) \to \hom(+,+)`, reversing its factors. -/
 theorem endpointGluing_comp_plusSimplex :
     EndpointGluing.functor ⋙ _root_.AugmentedSimplexCategory.inclusion ⋙ plusSimplex =
       (topSimplex.prod botSimplex) ⋙

@@ -9,36 +9,48 @@ public import TauCeti.CategoryTheory.DoubleCategory.Globular.Path.Comparison
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Adjunction
 public import TauCeti.CategoryTheory.Bicategory.Path.Adjunction.Evaluation
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Strict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjunctions in represented globular path 2-categories
 
-For any bicategory `B`, the strict `2`-isomorphisms of `Globular.Path.Comparison` transfer
-specified adjunctions between `B` and the represented horizontal generator bicategory, and
-between `Paths B` and the horizontal globular path bicategory.
+For any bicategory $`B`, the strict $`2`-isomorphisms of
+{module}`TauCeti.CategoryTheory.DoubleCategory.Globular.Path.Comparison` transfer specified
+adjunctions between $`B` and the represented horizontal generator bicategory, and between
+{forward_lean (ns := TauCeti.Bicategory.Paths)}`Paths B` and the horizontal globular path
+bicategory.
 
 We also establish compatibility between the horizontal-representation singleton adjunction
-equivalence on `implicitDoubleCategory B` and `Paths.singletonAdjunctionEquiv`, including their
-identity and composite adjunction comparisons (`Pseudofunctor.mapAdjunctionIdIso` and
-`Pseudofunctor.mapAdjunctionCompIso`), together with represented-implicit-`2`-category checks for an
-arbitrary non-strict bicategory `B`.
+equivalence on $`\operatorname{implicitDoubleCategory}(B)` and
+{name (full := TauCeti.Bicategory.Paths.singletonAdjunctionEquiv)}`Paths.singletonAdjunctionEquiv`,
+including their identity and composite adjunction comparisons
+({name (full := CategoryTheory.Pseudofunctor.mapAdjunctionIdIso)}`Pseudofunctor.mapAdjunctionIdIso`
+and
+{name (full := CategoryTheory.Pseudofunctor.mapAdjunctionCompIso)}`Pseudofunctor.mapAdjunctionCompIso`),
+together with represented-implicit-$`2`-category checks for an arbitrary non-strict bicategory $`B`.
 
 The horizontal zigzags of any specified adjunction in the horizontal globular path bicategory
-evaluate to identities up to heterogeneous equality (`pathCellEquiv_leftZigzag_heq_id`,
-`pathCellEquiv_rightZigzag_heq_id`).
+evaluate to identities up to heterogeneous equality
+({forward (full := TauCeti.Bicategory.Paths.pathCellEquiv_leftZigzag_heq_id)}`pathCellEquiv_leftZigzag_heq_id`,
+{forward (full := TauCeti.Bicategory.Paths.pathCellEquiv_rightZigzag_heq_id)}`pathCellEquiv_rightZigzag_heq_id`).
 
-In `implicitDoubleCategory B`, the identity `1`-cell at `a` of the generator bicategory of
-`horizontalRepresentation B` is the chosen unit generator (`TauCeti.BicategoryInductionData.id_eq`),
-which is `𝟙 a` (`horizontalRepresentation_unit`), while the identity of the strict horizontal path
-bicategory is the empty path (`TauCeti.StrictDoubleCategory.HorizontalBicategory.id_edge`), which
-differs from the singleton path on that generator (`nil_ne_unit_toPath`).
+In $`\operatorname{implicitDoubleCategory}(B)`, the identity $`1`-cell at $`a` of the generator
+bicategory of $`\operatorname{horizontalRepresentation}(B)` is the chosen unit generator
+({name}`TauCeti.BicategoryInductionData.id_eq`), which is $`\mathbb{1}_a`
+({name (full := TauCeti.Bicategory.Paths.horizontalRepresentation_unit)}`horizontalRepresentation_unit`),
+while the identity of the strict horizontal path bicategory is the empty path
+({name}`TauCeti.StrictDoubleCategory.HorizontalBicategory.id_edge`), which differs from the
+singleton path on that generator
+({forward (full := TauCeti.Bicategory.Paths.nil_ne_unit_toPath)}`nil_ne_unit_toPath`).
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Propositions 2.5 and 2.7 and comparisons 2.9–2.10.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Propositions 2.5 and 2.7 and comparisons 2.9–2.10.
 * Y. Mizuno and F. Chu, specified bicategorical adjunctions
-  (`Mathlib.CategoryTheory.Bicategory.Adjunction.Basic`).
+  ({module}`Mathlib.CategoryTheory.Bicategory.Adjunction.Basic`).
 -/
 
 public section
@@ -55,7 +67,7 @@ variable {B : Type u} [bicB : Bicategory.{w, v} B]
 section GeneratorAdjunction
 
 /-- Strict evaluation and singleton generator inclusion identify specified adjunctions in
-`GeneratorBicategory` with specified adjunctions in `B`. -/
+{name}`GeneratorBicategory` with specified adjunctions in {lean}`B`. -/
 def generatorAdjunctionEquiv {x y : (horizontalRepresentation B).GeneratorBicategory}
     (f : x ⟶ y) (g : y ⟶ x) :
     (f ⊣ g) ≃ ((generatorEvaluation B).map f ⊣ (generatorEvaluation B).map g) :=
@@ -114,7 +126,7 @@ end GeneratorAdjunction
 section PathAdjunction
 
 /-- Strict evaluation and inclusion of paths identify specified adjunctions in the horizontal
-globular bicategory with specified adjunctions in `Paths B`. -/
+globular bicategory with specified adjunctions in {lean}`Paths B`. -/
 def pathAdjunctionEquiv {a b : (implicitDoubleCategory B).HorizontalBicategory}
     (p : a ⟶ b) (q : b ⟶ a) :
     (p ⊣ q) ≃ Adjunction (B := Paths B) (a := ⟨a.obj⟩) (b := ⟨b.obj⟩) p.edge q.edge :=
@@ -155,8 +167,8 @@ end PathAdjunction
 
 section SingletonCompatibility
 
-/-- Inserting an adjunction via `generatorInclusion`, transferring to singleton paths via the
-horizontal representation, and evaluating to `Paths B` recovers `adj.toPaths`. -/
+/-- Inserting an adjunction via {name}`generatorInclusion`, transferring to singleton paths via the
+horizontal representation, and evaluating to {lean}`Paths B` recovers {lean}`adj.toPaths`. -/
 theorem pathEvaluation_mapAdjunction_singletonAdjunctionEquiv_symm_generatorInclusion
     {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) :
     (pathEvaluation B).toPseudofunctor.mapAdjunction
@@ -172,7 +184,7 @@ theorem pathEvaluation_mapAdjunction_singletonAdjunctionEquiv_symm_generatorIncl
     (generatorInclusion_comp_singletonPseudofunctor_comp_pathEvaluation B))
 
 /-- Transferring an adjunction to singleton paths via the horizontal representation agrees with
-`pathInclusion` applied to `adj.toPaths`. -/
+{name}`pathInclusion` applied to {lean}`adj.toPaths`. -/
 theorem singletonAdjunctionEquiv_symm_generatorInclusion_eq_pathInclusion
     {a b : B} {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) :
     (horizontalRepresentation B).singletonAdjunctionEquiv.symm
@@ -185,8 +197,9 @@ theorem singletonAdjunctionEquiv_symm_generatorInclusion_eq_pathInclusion
   rw [pathAdjunctionEquiv_symm_apply, pathAdjunctionEquiv_apply] at h
   exact h.symm
 
-/-- Applying the horizontal representation's singleton adjunction equivalence and evaluating to `B`
-agrees with evaluating to `Paths B` and stripping singleton paths (`Adjunction.ofPaths`). -/
+/-- Applying the horizontal representation's singleton adjunction equivalence and evaluating to
+{lean}`B` agrees with evaluating to {lean}`Paths B` and stripping singleton paths
+({name}`Adjunction.ofPaths`). -/
 @[simp]
 theorem generatorEvaluation_mapAdjunction_singletonAdjunctionEquiv
     {a b : B} {f : a ⟶ b} {g : b ⟶ a}
@@ -217,7 +230,7 @@ end SingletonCompatibility
 section IdentityAndCompCompatibility
 
 /-- Evaluating the left 2-cell component of the horizontal representation's
-`singletonAdjunctionIdIso` recovers `Pseudofunctor.mapAdjunctionIdIso`. -/
+{name}`singletonAdjunctionIdIso` recovers {name}`Pseudofunctor.mapAdjunctionIdIso`. -/
 theorem pathEvaluation_map₂_singletonAdjunctionIdIso_hom_τl (a : B) :
     (pathEvaluation B).map₂
         ((horizontalRepresentation B).singletonAdjunctionIdIso ⟨a⟩).hom.τl =
@@ -228,7 +241,7 @@ theorem pathEvaluation_map₂_singletonAdjunctionIdIso_hom_τl (a : B) :
     (horizontalRepresentation_unitIso_inv a)
 
 /-- Evaluating the right 2-cell component of the horizontal representation's
-`singletonAdjunctionIdIso` recovers `Pseudofunctor.mapAdjunctionIdIso`. -/
+{name}`singletonAdjunctionIdIso` recovers {name}`Pseudofunctor.mapAdjunctionIdIso`. -/
 theorem pathEvaluation_map₂_singletonAdjunctionIdIso_hom_τr (a : B) :
     (pathEvaluation B).map₂
         ((horizontalRepresentation B).singletonAdjunctionIdIso ⟨a⟩).hom.τr =
@@ -239,7 +252,7 @@ theorem pathEvaluation_map₂_singletonAdjunctionIdIso_hom_τr (a : B) :
     (horizontalRepresentation_unitIso_hom a)
 
 /-- Evaluating the left 2-cell component of the horizontal representation's
-`singletonAdjunctionCompIso` recovers `Pseudofunctor.mapAdjunctionCompIso`. -/
+{name}`singletonAdjunctionCompIso` recovers {name}`Pseudofunctor.mapAdjunctionCompIso`. -/
 theorem pathEvaluation_map₂_singletonAdjunctionCompIso_hom_τl {a b c : B}
     {f₁ : a ⟶ b} {g₁ : b ⟶ a} {f₂ : b ⟶ c} {g₂ : c ⟶ b}
     (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂) :
@@ -260,7 +273,7 @@ theorem pathEvaluation_map₂_singletonAdjunctionCompIso_hom_τl {a b c : B}
   exact h.trans (horizontalRepresentation_mulIso_inv f₁ f₂)
 
 /-- Evaluating the right 2-cell component of the horizontal representation's
-`singletonAdjunctionCompIso` recovers `Pseudofunctor.mapAdjunctionCompIso`. -/
+{name}`singletonAdjunctionCompIso` recovers {name}`Pseudofunctor.mapAdjunctionCompIso`. -/
 theorem pathEvaluation_map₂_singletonAdjunctionCompIso_hom_τr {a b c : B}
     {f₁ : a ⟶ b} {g₁ : b ⟶ a} {f₂ : b ⟶ c} {g₂ : c ⟶ b}
     (adj₁ : f₁ ⊣ g₁) (adj₂ : f₂ ⊣ g₂) :
@@ -284,16 +297,17 @@ end IdentityAndCompCompatibility
 
 section RepresentedChecks
 
-/-- The empty horizontal path on `a` is distinct from the singleton path generated by
-`(horizontalRepresentation B).unit a`, witnessing that `unitIso` compares non-strictly equal
-1-cells in `implicitDoubleCategory B`. -/
+/-- The empty horizontal path on {lean}`a` is distinct from the singleton path generated by
+{lean}`(horizontalRepresentation B).unit a`, witnessing that {name}`unitIso` compares non-strictly
+equal 1-cells in {lean}`implicitDoubleCategory B`. -/
 theorem nil_ne_unit_toPath (a : B) :
     (Path.nil : Path a a) ≠ ((horizontalRepresentation B).unit a).toPath := by
   rw [horizontalRepresentation_unit]
   rintro ⟨⟩
 
 /-- Explicit left zigzag identity for the conjugated singleton adjunction in the represented
-implicit `2`-category `implicitDoubleCategory B`, for an arbitrary non-strict bicategory `B`. -/
+implicit $`2`-category {lean}`implicitDoubleCategory B`, for an arbitrary non-strict bicategory
+{lean}`B`. -/
 theorem leftZigzag_singletonAdjunctionEquiv_symm
     {a b : (horizontalRepresentation B).GeneratorBicategory} {f : a ⟶ b} {g : b ⟶ a}
     (adj : f ⊣ g) :
@@ -305,7 +319,8 @@ theorem leftZigzag_singletonAdjunctionEquiv_symm
   Adjunction.leftZigzag_eq_eqToHom _
 
 /-- Explicit right zigzag identity for the conjugated singleton adjunction in the represented
-implicit `2`-category `implicitDoubleCategory B`, for an arbitrary non-strict bicategory `B`. -/
+implicit $`2`-category {lean}`implicitDoubleCategory B`, for an arbitrary non-strict bicategory
+{lean}`B`. -/
 theorem rightZigzag_singletonAdjunctionEquiv_symm
     {a b : (horizontalRepresentation B).GeneratorBicategory} {f : a ⟶ b} {g : b ⟶ a}
     (adj : f ⊣ g) :
@@ -319,8 +334,8 @@ theorem rightZigzag_singletonAdjunctionEquiv_symm
 end RepresentedChecks
 
 /-- The horizontal left zigzag of any adjunction in
-`(implicitDoubleCategory B).HorizontalBicategory` is heterogeneously equal to `𝟙 p.edge.eval`
-after evaluation. -/
+{lean}`(implicitDoubleCategory B).HorizontalBicategory` is heterogeneously equal to
+{lean}`𝟙 p.edge.eval` after evaluation. -/
 theorem pathCellEquiv_leftZigzag_heq_id
     {a b : (implicitDoubleCategory B).HorizontalBicategory} {p : a ⟶ b} {q : b ⟶ a}
     (adj : p ⊣ q) :
@@ -332,8 +347,8 @@ theorem pathCellEquiv_leftZigzag_heq_id
   exact (eqToHom_heq_id_dom _ _ _).trans (congr_arg_heq (fun x ↦ 𝟙 x) h₁)
 
 /-- The horizontal right zigzag of any adjunction in
-`(implicitDoubleCategory B).HorizontalBicategory` is heterogeneously equal to `𝟙 q.edge.eval`
-after evaluation. -/
+{lean}`(implicitDoubleCategory B).HorizontalBicategory` is heterogeneously equal to
+{lean}`𝟙 q.edge.eval` after evaluation. -/
 theorem pathCellEquiv_rightZigzag_heq_id
     {a b : (implicitDoubleCategory B).HorizontalBicategory} {p : a ⟶ b} {q : b ⟶ a}
     (adj : p ⊣ q) :

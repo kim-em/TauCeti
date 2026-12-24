@@ -10,16 +10,19 @@ public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Terminal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Strict
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Instances
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An equivalence that does not preserve the equipment property
 
-`NonEquipment.TwoObjects` has two objects and exactly one tight arrow between each pair.
-Its only loose arrows are identities, and every admissible boundary has a unique cell.
-The double category is strict.
-Collapsing both objects to the terminal double category is an equivalence in `DblCat`.
-Nevertheless the tight isomorphism between the two distinct objects has no companion or
-conjoint, so `TwoObjects` is not an equipment.
+{forward (full := TauCeti.NonEquipment.TwoObjects)}`NonEquipment.TwoObjects` has two objects and
+exactly one tight arrow between each pair. Its only loose arrows are identities, and every
+admissible boundary has a unique cell. The double category is strict. Collapsing both objects to the
+terminal double category is an equivalence in {forward_lean (ns := TauCeti.NonEquipment)}`DblCat`.
+Nevertheless the tight isomorphism between the two distinct objects has no companion or conjoint, so
+{forward (full := TauCeti.NonEquipment.TwoObjects)}`TwoObjects` is not an equipment.
 
 This example explains the hypothesis about companions of tight isomorphisms in transport
 of the equipment property along an equivalence: an equivalence need not supply loose arrows
@@ -27,8 +30,8 @@ between distinct, isomorphic objects.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, §7, especially Theorem 7.8 and Corollary 7.9.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, §7, especially Theorem 7.8 and Corollary 7.9.
 -/
 
 public section
@@ -38,8 +41,8 @@ namespace TauCeti.NonEquipment
 open CategoryTheory PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-- Two objects with a unique tight arrow between every pair, carrying only identity loose
-arrows. The type alias separates this double category from other structures on `Codiscrete`. -/
+/-- Two objects with a unique tight arrow between every pair, carrying only identity loose arrows.
+The type alias separates this double category from other structures on {name}`Codiscrete`. -/
 -- Exposed to reuse the codiscrete category and its object constructors.
 @[expose]
 def TwoObjects := Codiscrete Bool

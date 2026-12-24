@@ -17,26 +17,32 @@ import TauCeti.CategoryTheory.Bicategory.Strict.Basic
 import TauCeti.CategoryTheory.EqToHom
 import TauCeti.CategoryTheory.Functor.Const
 
+set_option doc.verso true
+
 /-!
 # Interval gluing and negative left whiskering
 
-Left whiskering `hom(+,-) × hom(-,-) → hom(+,-)` in the walking adjunction corresponds
+Left whiskering $`\hom(+,-) \times \hom(-,-) \to \hom(+,-)` in the walking adjunction corresponds
 to gluing an interval-preserving cut map on the left of a bottom-preserving ordinal.
-When the mixed boundary is the single left adjoint `f`, whiskering reduces on generators
+When the mixed boundary is the single left adjoint $`f`, whiskering reduces on generators
 to cut duality of faces and degeneracies via the Gabriel–Zisman functor. An arbitrary
-mixed path splits as an alternating endopath followed by `f`, so mixed left whiskering
+mixed path splits as an alternating endopath followed by $`f`, so mixed left whiskering
 reduces to positive left whiskering, right ordinal sum with the endopath ordinal, and
 endpoint gluing.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-The proofs build on `BotPreserving.ordinalSum`, `EndpointGluing.intervalBot`, the cut duality
-`cut` and `II.toEndpointPreserving`, and `MorphismProperty.eq_top_of_walkingAdjunction_generators`.
+The proofs build on
+{name (full := TauCeti.SimplexCategory.BotPreserving.ordinalSum)}`BotPreserving.ordinalSum`,
+{name (full := TauCeti.SimplexCategory.EndpointGluing.intervalBot)}`EndpointGluing.intervalBot`, the
+cut duality {name (full := TauCeti.AugmentedSimplexCategory.cut)}`cut` and
+{name (full := TauCeti.SimplexCategory.II.toEndpointPreserving)}`II.toEndpointPreserving`, and
+{name (full := CategoryTheory.MorphismProperty.eq_top_of_walkingAdjunction_generators)}`MorphismProperty.eq_top_of_walkingAdjunction_generators`.
 -/
 
 public noncomputable section
@@ -400,8 +406,8 @@ private theorem precomp_f_comp_botOrdinal :
   refine (heq_comp_eqToHom_iff (C := SimplexCategory) _ _ _).mpr ?_
   exact (heq_comp_eqToHom_iff (C := SimplexCategory) _ _ _).mpr HEq.rfl
 
-/-- Precomposition by a mixed path intertwines `botOrdinal` with left endpoint gluing
-of the negative cut functor against `botOrdinal.obj r`. -/
+/-- Precomposition by a mixed path intertwines {name}`botOrdinal` with left endpoint gluing
+of the negative cut functor against {lean}`botOrdinal.obj r`. -/
 theorem precomp_comp_botOrdinal_minus (r : plus ⟶ minus) :
     precomp minus r ⋙ botOrdinal =
       (minusOrdinal ⋙ cut).prod' ((Functor.const (minus ⟶ minus)).obj (botOrdinal.obj r)) ⋙

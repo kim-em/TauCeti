@@ -13,29 +13,36 @@ import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
 import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Generation
 import TauCeti.CategoryTheory.Bicategory.Basic
 import TauCeti.CategoryTheory.Bicategory.Strict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top-preserving ordinal maps from mixed walking-adjunction cells
 
-`topOrdinal` interprets paths from `minus` to `plus` and their cells in the
-category of top-preserving simplex maps. The path `(gf)ⁿg` gives `[n]`,
-bijectively on objects. Reverse cells to use the bottom-preserving interpretation,
-then take right adjoints of its monotone maps. Both reversals are contravariant,
-so their composite is covariant.
+{forward (full := TauCeti.WalkingAdjunction.topOrdinal)}`topOrdinal` interprets paths from
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` and their cells in the category of
+top-preserving simplex maps. The path $`(gf)^ng` gives $`[n]`, bijectively on objects. Reverse cells
+to use the bottom-preserving interpretation, then take right adjoints of its monotone maps. Both
+reversals are contravariant, so their composite is covariant.
 
-The map formula identifies the underlying finite-order adjoint on every cell.
-The unit whiskered on the left by `g` sends the sole vertex to the greatest vertex, and the
-counit whiskered on the right by `g` collapses the two-vertex ordinal. These
-maps compose to the identity on the one-vertex ordinal. Moreover, prepending `f` to a
-path or cell from `minus` to `plus` forgets preservation of the greatest vertex
-(`precomp_f_comp_plusOrdinal` and `plusOrdinal_map_whiskerLeft_f`).
+The map formula identifies the underlying finite-order adjoint on every cell. The unit whiskered on
+the left by $`g` sends the sole vertex to the greatest vertex, and the counit whiskered on the right
+by $`g` collapses the two-vertex ordinal. These maps compose to the identity on the one-vertex
+ordinal. Moreover, prepending $`f` to a path or cell from
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` forgets preservation of the greatest vertex
+({forward (full := TauCeti.WalkingAdjunction.precomp_f_comp_plusOrdinal)}`precomp_f_comp_plusOrdinal`
+and
+{forward (full := TauCeti.WalkingAdjunction.plusOrdinal_map_whiskerLeft_f)}`plusOrdinal_map_whiskerLeft_f`).
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the cell-reversal isomorphism and the finite-order adjoint duality,
 rather than constructing a second finite-ordinal model of the generating adjunction.
@@ -130,7 +137,7 @@ theorem topOrdinal_comp_topPreservingOpToBotPreserving :
   intro p
   exact congrArg op (topPreservingOpToBotPreserving_obj_topOrdinal_obj p)
 
-/-- The path with `n` negative alternating pairs followed by `g` gives `[n]`. -/
+/-- The path with {lean}`n` negative alternating pairs followed by {name}`g` gives $`[n]`. -/
 @[simp]
 theorem topOrdinal_obj_loopPow_comp_g (n : ℕ) :
     topOrdinal.obj ((g ≫ f).loopPow n ≫ g) = TopPreserving.mk n := by
@@ -181,7 +188,7 @@ theorem loopPow_comp_g_topOrdinal_obj (p : minus ⟶ plus) :
   dsimp only
   omega
 
-/-- Every path from minus to plus starts with `g` followed by positive loops. -/
+/-- Every path from minus to plus starts with {name}`g` followed by positive loops. -/
 theorem eq_g_comp_fg_loopPow (p : minus ⟶ plus) :
     p = g ≫ (f ≫ g).loopPow (topOrdinal.obj p).obj.len := by
   rw [← gf_loopPow_comp_g, loopPow_comp_g_topOrdinal_obj]
@@ -192,7 +199,7 @@ theorem topOrdinal_obj_bijective : Function.Bijective topOrdinal.obj :=
     ⟨fun X ↦ (g ≫ f).loopPow X.obj.len ≫ g,
       loopPow_comp_g_topOrdinal_obj, topOrdinal_obj_loopPow_comp_g_obj⟩
 
-/-- Prepending `f` to a path from `minus` to `plus` evaluates to the underlying
+/-- Prepending {name}`f` to a path from {name}`minus` to {name}`plus` evaluates to the underlying
 augmented ordinal of its top-preserving interpretation. -/
 theorem plusOrdinal_obj_f_comp (p : minus ⟶ plus) :
     plusOrdinal.obj (f ≫ p) =
@@ -207,7 +214,7 @@ theorem plusOrdinal_obj_f_comp (p : minus ⟶ plus) :
   -- `inclusion.obj (TopPreserving.mk _).obj` is definitionally `.of ⦋_⦌`.
   rfl
 
-/-- The unit whiskered by `g` sends the sole vertex of `[0]` to the greatest vertex. -/
+/-- The unit whiskered by {name}`g` sends the sole vertex of $`[0]` to the greatest vertex. -/
 @[simp]
 theorem topOrdinal_map_whiskerLeft_unit :
     topOrdinal.map (g ◁ unit) = TopPreserving.δ (0 : Fin 1) := by
@@ -219,7 +226,7 @@ theorem topOrdinal_map_whiskerLeft_unit :
   exact (TopPreserving.hom_toOrderHom_last _).trans
     (TopPreserving.hom_toOrderHom_last _).symm
 
-/-- The counit whiskered by `g` collapses the two-vertex ordinal to `[0]`. -/
+/-- The counit whiskered by {name}`g` collapses the two-vertex ordinal to $`[0]`. -/
 @[simp]
 theorem topOrdinal_map_counit_whiskerRight :
     topOrdinal.map (counit ▷ g) = TopPreserving.σ (0 : Fin 1) := by
@@ -229,13 +236,15 @@ theorem topOrdinal_map_counit_whiskerRight :
   change (_ : Fin 1) = _
   exact Subsingleton.elim _ _
 
-/-- Under `topOrdinal`, `g ◁ unit` is the map `[0] ⟶ [1]` sending `0` to `1`. -/
+/-- Under {name}`topOrdinal`, {lean}`g ◁ unit` is the map $`[0] \longrightarrow [1]` sending $`0` to
+$`1`. -/
 theorem topOrdinal_map_whiskerLeft_unit_apply :
     (topOrdinal.map (g ◁ unit)).hom.toOrderHom (0 : Fin 1) = (1 : Fin 2) := by
   rw [topOrdinal_map_whiskerLeft_unit]
   exact TopPreserving.hom_toOrderHom_last _
 
-/-- Composing the interpreted `g ◁ unit` with `counit ▷ g` gives the identity on `[0]`. -/
+/-- Composing the interpreted {lean}`g ◁ unit` with {lean}`counit ▷ g` gives the identity on $`[0]`.
+-/
 theorem topOrdinal_map_whiskerLeft_unit_comp_counit_whiskerRight :
     topOrdinal.map (g ◁ unit) ≫ eqToHom (by rw [Strict.assoc]) ≫
         topOrdinal.map (counit ▷ g) =
@@ -287,7 +296,7 @@ theorem topOrdinal_obj_counit_whiskered_tgt (a b : ℕ) :
       TopPreserving.mk (a + b) := by
   simp only [Strict.comp_id, gf_loopPow_comp_gf_loopPow_comp_g, topOrdinal_obj_loopPow_comp_g]
 
-/-- Any doubly whiskered generating unit into `minus ⟶ plus` acts under `topOrdinal`
+/-- Any doubly whiskered generating unit into {lean}`minus ⟶ plus` acts under {name}`topOrdinal`
 as the corresponding top-preserving coface map. -/
 theorem topOrdinal_map_unit_whiskered (a b : ℕ) :
     topOrdinal.map ((((g ≫ f).loopPow a ≫ g) ◁ unit) ▷ (f ≫ g).loopPow b) ≍
@@ -310,7 +319,7 @@ theorem topOrdinal_map_unit_whiskered (a b : ℕ) :
     (congrArg Quiver.Hom.unop (botPreservingToTopPreservingOp_map_σ _)).trans
       (Quiver.Hom.unop_op _)
 
-/-- Any doubly whiskered generating counit into `minus ⟶ plus` acts under `topOrdinal`
+/-- Any doubly whiskered generating counit into {lean}`minus ⟶ plus` acts under {name}`topOrdinal`
 as the corresponding top-preserving codegeneracy map. -/
 theorem topOrdinal_map_counit_whiskered (a b : ℕ) :
     topOrdinal.map (((g ≫ f).loopPow a ◁ counit) ▷ ((g ≫ f).loopPow b ≫ g)) ≍
@@ -402,7 +411,7 @@ private theorem precomp_f_counit_mem (l : minus ⟶ minus) (r : minus ⟶ plus) 
         TopPreserving.σ_hom])
   exact hlhs.trans (hσ.trans hrhs.symm)
 
-/-- Prepending `f` to a mixed cell from `minus` to `plus` forgets preservation
+/-- Prepending {name}`f` to a mixed cell from {name}`minus` to {name}`plus` forgets preservation
 of the greatest vertex. -/
 theorem precomp_f_comp_plusOrdinal :
     precomp plus f ⋙ plusOrdinal =
@@ -433,8 +442,8 @@ theorem precomp_f_comp_plusOrdinal :
   exact (conj_eqToHom_iff_heq _ _ (plusOrdinal_obj_f_comp p)
     (plusOrdinal_obj_f_comp q)).mpr hα
 
-/-- Left whiskering a mixed cell from `minus` to `plus` by `f` forgets preservation
-of the greatest vertex, with explicit boundary transports. -/
+/-- Left whiskering a mixed cell from {name}`minus` to {name}`plus` by {name}`f` forgets
+preservation of the greatest vertex, with explicit boundary transports. -/
 theorem plusOrdinal_map_whiskerLeft_f {p q : minus ⟶ plus} (α : p ⟶ q) :
     plusOrdinal.map (f ◁ α) =
       eqToHom (plusOrdinal_obj_f_comp p) ≫

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion to path boundaries
@@ -16,15 +19,16 @@ uses the original pasting, transported along evaluation of concatenation. This g
 double category on the two free path categories, without identifying different paths having
 the same composite.
 
-Evaluation is Mathlib's `CategoryTheory.composePath`: its empty, singleton and concatenation
+Evaluation is Mathlib's {name}`CategoryTheory.composePath`: its empty, singleton and concatenation
 formulas apply separately with the explicitly supplied horizontal and vertical categories.
-`StrictDoubleCategory.expand` supplies the expanded implicit double category; the computation
-lemmas describe its cells, identities, pastings and boundary transport in the original category.
+{forward (full := TauCeti.StrictDoubleCategory.expand)}`StrictDoubleCategory.expand` supplies the
+expanded implicit double category; the computation lemmas describe its cells, identities, pastings
+and boundary transport in the original category.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; arXiv:2506.23651, Definition 3.12.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; arXiv:2506.23651, Definition 3.12.
 -/
 
 public section

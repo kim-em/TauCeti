@@ -16,42 +16,58 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Iso
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightBicat
 public import TauCeti.CategoryTheory.Profunctor.Center
 public import TauCeti.CategoryTheory.Profunctor.Framed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pseudo double category of profunctors
 
-This file constructs the pseudo double category `TauCeti.ProfDbl.{u}` of categories, functors,
-and profunctors:
+This file constructs the pseudo double category {forward_lean}`TauCeti.ProfDbl.{u}` of categories,
+functors, and profunctors:
 
-* **Tight objects and arrows**: `TauCeti.ProfDbl.{u}` is a one-field wrapper around `Cat.{u, u}`,
-  so its tight category is `Cat.{u, u}` (categories and functors).
-* **Loose arrows (proarrows)**: `Loose C D` is `Profunctor.{u} C D` (`C ⥤ Dᵒᵖ ⥤ Type u`), with
-  loose identity `Profunctor.id` and loose composition `P.comp Q` in diagrammatic order.
-  Under this orientation, `Functor.toProfunctor` is the companion of a functor and
-  `Functor.toProfunctorRev` is its conjoint.
-* **Cells**: a cell `Cell P Q F G` with frames `(F, G)` is a natural transformation
-  `P ⟶ Q.whiskerLeft₂ (toFunctor F) (toFunctor G)`, composed tightly via `Profunctor.framedVComp`
-  and loosely via `Profunctor.framedHComp`.
+* *Tight objects and arrows*: {forward_lean}`TauCeti.ProfDbl.{u}` is a one-field wrapper around
+  {name (full := CategoryTheory.Cat)}`Cat` (at universe levels $`u, u`), so its tight category is
+  {name (full := CategoryTheory.Cat)}`Cat` (at universe levels $`u, u`) (categories and functors).
+* *Loose arrows (proarrows)*: {name (full := TauCeti.PseudoDoubleCategoryStruct.Loose)}`Loose` $`C`
+  $`D` is {name (full := CategoryTheory.Profunctor)}`Profunctor` from $`C` to $`D` (at universe
+  level $`u`) ($`C \to D^{\mathrm{op}} \to \operatorname{Type} u`), with loose identity
+  {name (full := CategoryTheory.Profunctor.id)}`Profunctor.id` and loose composition
+  {name (full := CategoryTheory.Profunctor.comp)}`Profunctor.comp` of $`P` and $`Q` in diagrammatic
+  order. Under this orientation,
+  {name (full := CategoryTheory.Functor.toProfunctor)}`Functor.toProfunctor` is the companion of a
+  functor and {name (full := CategoryTheory.Functor.toProfunctorRev)}`Functor.toProfunctorRev` is
+  its conjoint.
+* *Cells*: a cell {name (full := TauCeti.PseudoDoubleCategoryStruct.Cell)}`Cell` $`P` $`Q` $`F` $`G`
+  with frames $`(F, G)` is a natural transformation a morphism from $`P` to
+  {name (full := CategoryTheory.Profunctor.whiskerLeft₂)}`Profunctor.whiskerLeft₂` of $`Q` along
+  {forward}`TauCeti.ProfDbl.toFunctor` of $`F` and of $`G`, composed tightly via
+  {name (full := CategoryTheory.Profunctor.framedVComp)}`Profunctor.framedVComp` and loosely via
+  {name (full := CategoryTheory.Profunctor.framedHComp)}`Profunctor.framedHComp`.
 
 ## Main declarations
 
-* `TauCeti.ProfDbl` and `TauCeti.ProfDbl.instPseudoDoubleCategory`: the pseudo double category of
-  categories, functors, and profunctors.
-* `TauCeti.ProfDbl.toProfCat` and `TauCeti.ProfDbl.ofProfCat`: mutually inverse strict
-  pseudofunctors identifying `LooseBicat ProfDbl.{u}` with Mathlib's `ProfCat.{u, u}`.
-* `TauCeti.ProfDbl.unitBoundaryCellEquiv`, `TauCeti.ProfDbl.tightBicatToCat`,
-  `TauCeti.ProfDbl.tightBicatOfCat`, and `TauCeti.ProfDbl.tightHomIsoCat`: bijection between
-  `Cell (looseId C) (looseId D) F G` and natural transformations `toFunctor G ⟶ toFunctor F`,
-  yielding mutually inverse strict pseudofunctors identifying `TightBicat ProfDbl.{u}` with
-  Mathlib's `Cat.{u, u}`.
-* `TauCeti.ProfDbl.not_subsingleton_globular_id_singleObj_multiplicative_nat` and
-  `TauCeti.ProfDbl.not_forall_subsingleton_cell`: non-flatness witnesses from the nontrivial
-  center of `Multiplicative ℕ`.
+* {forward}`TauCeti.ProfDbl` and {forward}`TauCeti.ProfDbl.instPseudoDoubleCategory`: the pseudo
+  double category of categories, functors, and profunctors.
+* {forward}`TauCeti.ProfDbl.toProfCat` and {forward}`TauCeti.ProfDbl.ofProfCat`: mutually inverse
+  strict pseudofunctors identifying {forward_lean (ns := TauCeti.ProfDbl)}`LooseBicat ProfDbl.{u}`
+  with Mathlib's {name (full := CategoryTheory.ProfCat)}`ProfCat` (at universe levels $`u, u`).
+* {forward}`TauCeti.ProfDbl.unitBoundaryCellEquiv`, {forward}`TauCeti.ProfDbl.tightBicatToCat`,
+  {forward}`TauCeti.ProfDbl.tightBicatOfCat`, and {forward}`TauCeti.ProfDbl.tightHomIsoCat`:
+  bijection between
+  $`\operatorname{Cell}(\operatorname{looseId}(C), \operatorname{looseId}(D), F, G)` and natural
+  transformations {forward_lean (ns := TauCeti.ProfDbl)}`toFunctor G ⟶ toFunctor F`, yielding
+  mutually inverse strict pseudofunctors identifying
+  {forward_lean (ns := TauCeti.ProfDbl)}`TightBicat ProfDbl.{u}` with Mathlib's
+  {name (full := CategoryTheory.Cat)}`Cat` (at universe levels $`u, u`).
+* {forward}`TauCeti.ProfDbl.not_subsingleton_globular_id_singleObj_multiplicative_nat` and
+  {forward}`TauCeti.ProfDbl.not_forall_subsingleton_cell`: non-flatness witnesses from the
+  nontrivial center of {lean}`Multiplicative ℕ`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Example 2.6 (Example 2.5 in the published version), defining the profunctor double category.
 -/
 
@@ -68,17 +84,17 @@ open scoped PseudoDoubleCategoryStruct
 
 /-! ### Objects and tight category -/
 
-/-- The objects of the pseudo double category of profunctors: categories in `Cat.{u, u}`. -/
+/-- The objects of the pseudo double category of profunctors: categories in {lean}`Cat.{u, u}`. -/
 @[ext]
 structure ProfDbl : Type (u + 1) where
-  /-- Constructor from a bundled category in `Cat.{u, u}`. -/
+  /-- Constructor from a bundled category in {lean}`Cat.{u, u}`. -/
   ofCat ::
   /-- The underlying bundled category. -/
   toCat : Cat.{u, u}
 
 namespace ProfDbl
 
-/-- Construct an object of `ProfDbl.{u}` from a category `C : Type u`. -/
+/-- Construct an object of {lean}`ProfDbl.{u}` from a category {lean}`C : Type u`. -/
 @[expose, implicit_reducible]
 def of (C : Type u) [Category.{u} C] : ProfDbl.{u} :=
   ⟨Cat.of C⟩
@@ -86,11 +102,11 @@ def of (C : Type u) [Category.{u} C] : ProfDbl.{u} :=
 instance : CoeSort ProfDbl.{u} (Type u) :=
   ⟨fun C => C.toCat⟩
 
-/-- The category structure on the underlying category of an object of `ProfDbl`. -/
+/-- The category structure on the underlying category of an object of {name}`ProfDbl`. -/
 instance str (C : ProfDbl.{u}) : Category.{u} C :=
   C.toCat.str
 
-/-- The underlying type of the category packaged by `of` is the original type. -/
+/-- The underlying type of the category packaged by {name}`of` is the original type. -/
 theorem coe_of (C : Type u) [Category.{u} C] : ((of C : ProfDbl.{u}) : Type u) = C := (rfl)
 
 @[simp]
@@ -99,23 +115,23 @@ theorem toCat_of (C : Type u) [Category.{u} C] : (of C).toCat = Cat.of C := (rfl
 @[simp]
 theorem of_coe (C : ProfDbl.{u}) : of C = C := (rfl)
 
-/-- The tight category of `ProfDbl.{u}`, induced from `Cat.{u, u}`. -/
+/-- The tight category of {lean}`ProfDbl.{u}`, induced from {lean}`Cat.{u, u}`. -/
 instance instCategory : Category.{u} ProfDbl.{u} :=
   inferInstanceAs (Category (InducedCategory Cat.{u, u} ProfDbl.toCat))
 
-/-- Extract the underlying functor of a tight morphism in `ProfDbl`. -/
+/-- Extract the underlying functor of a tight morphism in {name}`ProfDbl`. -/
 -- Exposed so the functor computes in cell signatures.
 @[expose]
 def toFunctor {C D : ProfDbl.{u}} (F : C ⟶ D) : C ⥤ D :=
   F.hom.toFunctor
 
-/-- Package a functor as a tight morphism in `ProfDbl`. -/
+/-- Package a functor as a tight morphism in {name}`ProfDbl`. -/
 -- Exposed so the tight morphism computes in cell signatures.
 @[expose]
 def homMk {C D : ProfDbl.{u}} (F : C ⥤ D) : C ⟶ D :=
   InducedCategory.homMk F.toCatHom
 
-/-- Tight morphisms in `ProfDbl` are equal when their underlying functors are equal. -/
+/-- Tight morphisms in {name}`ProfDbl` are equal when their underlying functors are equal. -/
 @[ext]
 theorem hom_ext {C D : ProfDbl.{u}} {F G : C ⟶ D} (h : toFunctor F = toFunctor G) : F = G :=
   InducedCategory.hom_ext (Cat.ext h)
@@ -144,13 +160,13 @@ theorem homMk_comp {C D E : ProfDbl.{u}} (F : C ⥤ D) (G : D ⥤ E) :
 theorem homMk_inj {C D : ProfDbl.{u}} {F G : C ⥤ D} : homMk F = homMk G ↔ F = G :=
   ⟨congrArg toFunctor, fun h => congrArg homMk h⟩
 
-/-- The underlying-category functor `ProfDbl.{u} ⥤ Cat.{u, u}` on tight categories. -/
+/-- The underlying-category functor {lean}`ProfDbl.{u} ⥤ Cat.{u, u}` on tight categories. -/
 -- Exposed so dependent map signatures compute their source and target categories.
 @[expose]
 def toCatFunctor : ProfDbl.{u} ⥤ Cat.{u, u} :=
   inducedFunctor ProfDbl.toCat
 
-/-- The inclusion functor `Cat.{u, u} ⥤ ProfDbl.{u}` on tight categories. -/
+/-- The inclusion functor {lean}`Cat.{u, u} ⥤ ProfDbl.{u}` on tight categories. -/
 -- Exposed so dependent map signatures compute their source and target categories.
 @[expose]
 def ofCatFunctor : Cat.{u, u} ⥤ ProfDbl.{u} where
@@ -170,15 +186,15 @@ theorem ofCatFunctor_obj (C : Cat.{u, u}) : ofCatFunctor.obj C = ofCat C := (rfl
 theorem ofCatFunctor_map {C D : Cat.{u, u}} (F : C ⟶ D) :
     ofCatFunctor.map F = InducedCategory.homMk F := (rfl)
 
-/-- Strict isomorphism of categories identifying the tight category of `ProfDbl.{u}` with
-`Cat.{u, u}`. -/
+/-- Strict isomorphism of categories identifying the tight category of {lean}`ProfDbl.{u}` with
+{lean}`Cat.{u, u}`. -/
 def isoCat : IsoCat ProfDbl.{u} Cat.{u, u} where
   functor := toCatFunctor
   inverse := ofCatFunctor
   unit_eq := Functor.hext (fun _ => rfl) (fun _ _ _ => HEq.rfl)
   counit_eq := Functor.hext (fun _ => rfl) (fun _ _ _ => HEq.rfl)
 
-/-- Equivalence between the tight category of `ProfDbl.{u}` and `Cat.{u, u}`. -/
+/-- Equivalence between the tight category of {lean}`ProfDbl.{u}` and {lean}`Cat.{u, u}`. -/
 def categoryEquivalence : ProfDbl.{u} ≌ Cat.{u, u} :=
   isoCat.toEquivalence
 
@@ -196,10 +212,12 @@ end ProfDbl
 
 section Struct
 
-/-- The operations of the pseudo double category of profunctors on `ProfDbl.{u}`:
-loose arrows are Mathlib profunctors `Profunctor.{u} C D` composed via `Profunctor.comp`, and
-cells with frames `(F, G)` are natural transformations
-`P ⟶ Q.whiskerLeft₂ (ProfDbl.toFunctor F) (ProfDbl.toFunctor G)`.
+/-- The operations of the pseudo double category of profunctors on {lean}`ProfDbl.{u}`: loose arrows
+are Mathlib profunctors {name (full := CategoryTheory.Profunctor)}`Profunctor` from $`C` to $`D` (at
+universe level $`u`) composed via {name}`Profunctor.comp`, and cells with frames $`(F, G)` are
+natural transformations a morphism from $`P` to
+{name (full := CategoryTheory.Profunctor.whiskerLeft₂)}`Profunctor.whiskerLeft₂` of $`Q` along
+{name}`ProfDbl.toFunctor` of $`F` and of $`G`.
 -/
 instance ProfDbl.instPseudoDoubleCategoryStruct :
     PseudoDoubleCategoryStruct.{u + 1, u, u + 1, u} ProfDbl.{u} where
@@ -254,7 +272,7 @@ theorem hcomp_eq {C₀ C₁ C₂ D₀ D₁ D₂ : ProfDbl.{u}}
     (α : Cell P Q F G) (β : Cell P' Q' G H) :
     hcomp α β = Profunctor.framedHComp α β := (rfl)
 
-/-- Cells in `ProfDbl` are determined by their components as natural transformations. -/
+/-- Cells in {name}`ProfDbl` are determined by their components as natural transformations. -/
 @[ext]
 theorem cell_ext {C D C' D' : ProfDbl.{u}} {P : Loose C D} {Q : Loose C' D'}
     {F : C ⟶ C'} {G : D ⟶ D'} {α β : Cell P Q F G}
@@ -272,7 +290,8 @@ end Operations
 
 section Globular
 
-/-- View a natural transformation `P ⟶ Q` of profunctors as a globular cell in `ProfDbl`. -/
+/-- View a natural transformation $`P \longrightarrow Q` of profunctors as a globular cell in
+{name}`ProfDbl`. -/
 def globularOfNatTrans {C D : ProfDbl.{u}} {P Q : Profunctor.{u} C D} (φ : P ⟶ Q) :
     Globular (D := ProfDbl.{u}) P Q :=
   φ ≫ Q.whiskerLeft₂IdIso.inv
@@ -313,7 +332,8 @@ theorem associatorInv_eq {A B C D : ProfDbl.{u}}
     (associatorInv P Q R : Globular (P ⊙ (Q ⊙ R)) ((P ⊙ Q) ⊙ R)) =
       globularOfNatTrans ((P : Profunctor.{u} A B).associator Q R).inv := (rfl)
 
-/-- Extract the underlying natural transformation `P ⟶ Q` from a globular cell in `ProfDbl`. -/
+/-- Extract the underlying natural transformation $`P \longrightarrow Q` from a globular cell in
+{name}`ProfDbl`. -/
 def natTransOfGlobular {C D : ProfDbl.{u}} {P Q : Profunctor.{u} C D}
     (α : Globular (D := ProfDbl.{u}) P Q) : P ⟶ Q :=
   (α : P ⟶ Q.whiskerLeft₂ (𝟭 C) (𝟭 D)) ≫ Q.whiskerLeft₂IdIso.hom
@@ -332,7 +352,8 @@ theorem natTransOfGlobular_app_app_apply {C D : ProfDbl.{u}} {P Q : Profunctor.{
   -- Unfold globular extraction at default transparency to evaluate its identity frame.
   erw [NatTrans.comp_app_app_apply, Profunctor.whiskerLeft₂IdIso_hom_app_app_apply]
 
-/-- Equivalence between globular cells in `ProfDbl` and natural transformations of profunctors. -/
+/-- Equivalence between globular cells in {name}`ProfDbl` and natural transformations of
+profunctors. -/
 def globularEquiv {C D : ProfDbl.{u}} (P Q : Profunctor.{u} C D) :
     Globular (D := ProfDbl.{u}) P Q ≃ (P ⟶ Q) where
   toFun := natTransOfGlobular
@@ -445,7 +466,7 @@ theorem natTransOfGlobular_hcomp_globularOfNatTrans_cellId {C D E : ProfDbl.{u}}
 
 end Globular
 
-/-! ### Lawful `PseudoDoubleCategory` instance -/
+/-! ### Lawful {name}`PseudoDoubleCategory` instance -/
 
 section Lawful
 
@@ -471,7 +492,7 @@ private theorem profDbl_triangle {A B C : ProfDbl.{u}} (P : Loose A B) (Q : Loos
     globularOfNatTrans_comp]
   exact congrArg globularOfNatTrans (Profunctor.triangle P Q)
 
-/-- `ProfDbl.{u}` is a lawful pseudo double category. -/
+/-- {lean}`ProfDbl.{u}` is a lawful pseudo double category. -/
 instance instPseudoDoubleCategory : PseudoDoubleCategory.{u + 1, u, u + 1, u} ProfDbl.{u} where
   id_vcomp α := Profunctor.framedId_framedVComp α
   vcomp_id α := Profunctor.framedVComp_framedId α
@@ -507,7 +528,7 @@ instance instPseudoDoubleCategory : PseudoDoubleCategory.{u + 1, u, u + 1, u} Pr
 
 end Lawful
 
-/-! ### Comparison with `ProfCat` -/
+/-! ### Comparison with {name}`ProfCat` -/
 
 section ProfCatComparison
 
@@ -518,9 +539,9 @@ open Profunctor
 -- `LooseHom` and the underlying profunctors; `erw` makes those identifications at default
 -- transparency before removing the transports and applying the globular coherence API.
 -- Their bodies are exposed so dependent map and map₂ signatures compute their endpoints.
-/-- The strict pseudofunctor from `LooseBicat ProfDbl.{u}` to Mathlib's `ProfCat.{u, u}`,
-identifying objects via `ProfDbl.toCat` and globular cells with natural transformations of
-profunctors. -/
+/-- The strict pseudofunctor from {lean}`LooseBicat ProfDbl.{u}` to Mathlib's
+{lean}`ProfCat.{u, u}`, identifying objects via {name}`ProfDbl.toCat` and globular cells with
+natural transformations of profunctors. -/
 @[expose]
 def toProfCat : StrictPseudofunctor (LooseBicat ProfDbl.{u}) ProfCat.{u, u} :=
   StrictPseudofunctor.mk'
@@ -573,7 +594,8 @@ def toProfCat : StrictPseudofunctor (LooseBicat ProfDbl.{u}) ProfCat.{u, u} :=
         exact natTransOfGlobular_globularOfNatTrans
           ((P : Profunctor.{u} a.obj b.obj).associator Q R).hom }
 
-/-- The strict pseudofunctor from Mathlib's `ProfCat.{u, u}` to `LooseBicat ProfDbl.{u}`. -/
+/-- The strict pseudofunctor from Mathlib's {lean}`ProfCat.{u, u}` to
+{lean}`LooseBicat ProfDbl.{u}`. -/
 @[expose]
 def ofProfCat : StrictPseudofunctor ProfCat.{u, u} (LooseBicat ProfDbl.{u}) :=
   StrictPseudofunctor.mk'
@@ -643,31 +665,31 @@ theorem ofProfCat_map₂ {C D : ProfCat.{u, u}} {P Q : C ⟶ D} (φ : P ⟶ Q) :
     (ofProfCat.{u}).map₂ φ = @globularOfNatTrans (of C) (of D) P Q φ :=
   (rfl)
 
-/-- `toProfCat` followed by `ofProfCat` is strictly the identity strict pseudofunctor on
-`LooseBicat ProfDbl.{u}`. -/
+/-- {name}`toProfCat` followed by {name}`ofProfCat` is strictly the identity strict pseudofunctor on
+{lean}`LooseBicat ProfDbl.{u}`. -/
 @[simp]
 theorem toProfCat_comp_ofProfCat :
     toProfCat.{u}.comp ofProfCat.{u} = StrictPseudofunctor.id (LooseBicat ProfDbl.{u}) := by
   refine StrictPseudofunctor.hext (fun _ => rfl) (fun _ => HEq.rfl) (fun {C D P Q} α => ?_)
   exact heq_of_eq (globularOfNatTrans_natTransOfGlobular α)
 
-/-- `ofProfCat` followed by `toProfCat` is strictly the identity strict pseudofunctor on
-`ProfCat.{u, u}`. -/
+/-- {name}`ofProfCat` followed by {name}`toProfCat` is strictly the identity strict pseudofunctor on
+{lean}`ProfCat.{u, u}`. -/
 @[simp]
 theorem ofProfCat_comp_toProfCat :
     ofProfCat.{u}.comp toProfCat.{u} = StrictPseudofunctor.id ProfCat.{u, u} := by
   refine StrictPseudofunctor.hext (fun _ => rfl) (fun _ => HEq.rfl) (fun {C D P Q} φ => ?_)
   exact heq_of_eq (natTransOfGlobular_globularOfNatTrans (C := of C) (D := of D) φ)
 
-/-- `toProfCat` is bijective on objects. -/
+/-- {name}`toProfCat` is bijective on objects. -/
 theorem toProfCat_obj_bijective : Function.Bijective (toProfCat.{u}).obj :=
   ⟨fun ⟨⟨⟨C, _⟩⟩⟩ ⟨⟨⟨D, _⟩⟩⟩ h => by
       cases h
       rfl,
     fun C => ⟨⟨of C⟩, rfl⟩⟩
 
-/-- The globular hom-category `LooseHom C D` in `ProfDbl.{u}` is strictly isomorphic to the
-hom-category `ProfCat.of C ⟶ ProfCat.of D` in Mathlib's `ProfCat.{u, u}`. -/
+/-- The globular hom-category {lean}`LooseHom C D` in {lean}`ProfDbl.{u}` is strictly isomorphic to
+the hom-category {lean}`ProfCat.of C ⟶ ProfCat.of D` in Mathlib's {lean}`ProfCat.{u, u}`. -/
 def looseHomIsoCat (C D : ProfDbl.{u}) :
     IsoCat (LooseHom C D) (ProfCat.of C ⟶ ProfCat.of D) where
   functor := toProfCat.mapFunctor ⟨C⟩ ⟨D⟩
@@ -698,8 +720,8 @@ end ProfCatComparison
 
 section UnitBoundary
 
-/-- Cells between loose identities in `ProfDbl` with frames `(F, G)` correspond bijectively to
-natural transformations `toFunctor G ⟶ toFunctor F`. -/
+/-- Cells between loose identities in {name}`ProfDbl` with frames $`(F, G)` correspond bijectively
+to natural transformations {lean}`toFunctor G ⟶ toFunctor F`. -/
 def unitBoundaryCellEquiv {C D : ProfDbl.{u}} (F G : C ⟶ D) :
     Cell (looseId C) (looseId D) F G ≃ (toFunctor G ⟶ toFunctor F) :=
   Functor.idHomWhiskerLeft₂Equiv (toFunctor F) (toFunctor G)
@@ -787,7 +809,7 @@ theorem unitBoundaryCellEquiv_whiskerRight {C D E : TightBicat ProfDbl.{u}}
     unitCell_eq, Functor.profunctorUnitMap_app_app_apply, Functor.whiskerRight_app,
     unitBoundaryCellEquiv_apply_app]
 
-/-- The strict comparison from `TightBicat ProfDbl.{u}` to `Cat.{u, u}`. -/
+/-- The strict comparison from {lean}`TightBicat ProfDbl.{u}` to {lean}`Cat.{u, u}`. -/
 -- Exposed so `obj`, `map`, and `map₂` reduce in round-trip and hom-isomorphism checks.
 @[expose]
 def tightBicatToCat : StrictPseudofunctor (TightBicat ProfDbl.{u}) Cat.{u, u} :=
@@ -858,7 +880,7 @@ private theorem tightBicatOfCat_map₂_whiskerRight {C D E : Cat.{u, u}} {F G : 
     Equiv.apply_symm_apply]
   exact Cat.whiskerRight_toNatTrans H η
 
-/-- The strict comparison from `Cat.{u, u}` to `TightBicat ProfDbl.{u}`. -/
+/-- The strict comparison from {lean}`Cat.{u, u}` to {lean}`TightBicat ProfDbl.{u}`. -/
 -- Exposed so `obj`, `map`, and `map₂` reduce in round-trip checks.
 @[expose]
 def tightBicatOfCat : StrictPseudofunctor Cat.{u, u} (TightBicat ProfDbl.{u}) :=
@@ -902,7 +924,7 @@ theorem tightBicatOfCat_map₂ {C D : Cat.{u, u}} {F G : C ⟶ D} (η : F ⟶ G)
       (unitBoundaryCellEquiv (InducedCategory.homMk (X := ofCat C) (Y := ofCat D) G)
         (InducedCategory.homMk (X := ofCat C) (Y := ofCat D) F)).symm η.toNatTrans := (rfl)
 
-/-- `tightBicatToCat` followed by `tightBicatOfCat` is strictly the identity. -/
+/-- {name}`tightBicatToCat` followed by {name}`tightBicatOfCat` is strictly the identity. -/
 theorem tightBicatToCat_comp_tightBicatOfCat :
     tightBicatToCat.{u}.comp tightBicatOfCat.{u} =
       StrictPseudofunctor.id (TightBicat ProfDbl.{u}) := by
@@ -911,7 +933,7 @@ theorem tightBicatToCat_comp_tightBicatOfCat :
   · cases F with | mk F => cases F; rfl
   · exact ((unitBoundaryCellEquiv G.hom F.hom).symm_apply_apply α).heq
 
-/-- `tightBicatOfCat` followed by `tightBicatToCat` is strictly the identity. -/
+/-- {name}`tightBicatOfCat` followed by {name}`tightBicatToCat` is strictly the identity. -/
 theorem tightBicatOfCat_comp_tightBicatToCat :
     tightBicatOfCat.{u}.comp tightBicatToCat.{u} = StrictPseudofunctor.id Cat.{u, u} :=
   StrictPseudofunctor.hext (fun _ => rfl) (fun _ => HEq.rfl) fun {C D F G} η => by
@@ -919,7 +941,8 @@ theorem tightBicatOfCat_comp_tightBicatToCat :
     exact (unitBoundaryCellEquiv (InducedCategory.homMk (X := ofCat C) (Y := ofCat D) G)
       (InducedCategory.homMk (X := ofCat C) (Y := ofCat D) F)).apply_symm_apply η.toNatTrans
 
-/-- Strict isomorphism of hom-categories between `TightBicat ProfDbl.{u}` and `Cat.{u, u}`. -/
+/-- Strict isomorphism of hom-categories between {lean}`TightBicat ProfDbl.{u}` and
+{lean}`Cat.{u, u}`. -/
 def tightHomIsoCat (C D : TightBicat ProfDbl.{u}) :
     IsoCat (C ⟶ D) (C.obj.toCat ⟶ D.obj.toCat) where
   functor := tightBicatToCat.mapFunctor C D
@@ -931,7 +954,7 @@ def tightHomIsoCat (C D : TightBicat ProfDbl.{u}) :
     apply Cat.Hom₂.ext
     exact (unitBoundaryCellEquiv _ _).apply_symm_apply η.toNatTrans
 
-/-- `tightBicatToCat` is bijective on objects. -/
+/-- {name}`tightBicatToCat` is bijective on objects. -/
 theorem tightBicatToCat_obj_bijective : Function.Bijective tightBicatToCat.{u}.obj :=
   ⟨fun ⟨⟨C⟩⟩ ⟨⟨D⟩⟩ h => by cases h; rfl, fun C => ⟨⟨ofCat C⟩, rfl⟩⟩
 
@@ -943,8 +966,8 @@ section NonFlat
 
 attribute [local instance] uliftCategory
 
-/-- For a monoid `M`, the globular endomorphism monoid of the identity profunctor on
-`ULift (SingleObj M)` in `ProfDbl.{u}` is isomorphic to `Submonoid.center M`. -/
+/-- For a monoid {lean}`M`, the globular endomorphism monoid of the identity profunctor on
+{lean}`ULift (SingleObj M)` in {lean}`ProfDbl.{u}` is isomorphic to {lean}`Submonoid.center M`. -/
 noncomputable def singleObjIdEndMulEquiv (M : Type u) [Monoid M] :
     End (C := LooseHom (of (ULift.{u} (SingleObj M))) (of (ULift.{u} (SingleObj M))))
         (looseId (of (ULift.{u} (SingleObj M)))) ≃* Submonoid.center M :=
@@ -999,8 +1022,8 @@ lemma singleObjIdEndMulEquiv_symm_apply_asHom_app_app_apply {M : Type u} [Monoid
     CatCenter.uliftMulEquiv_symm_apply_app, CatCenter.singleObjMulEquiv_symm_apply_app]
   rfl
 
-/-- Whenever `M` has nontrivial center, the globular endomorphisms of the identity profunctor
-on `ULift (SingleObj M)` in `ProfDbl.{u}` do not form a subsingleton. -/
+/-- Whenever {lean}`M` has nontrivial center, the globular endomorphisms of the identity profunctor
+on {lean}`ULift (SingleObj M)` in {lean}`ProfDbl.{u}` do not form a subsingleton. -/
 theorem not_subsingleton_globular_id_singleObj_of_nontrivial_center (M : Type u) [Monoid M]
     [Nontrivial (Submonoid.center M)] :
     ¬ Subsingleton (Globular (looseId (of (ULift.{u} (SingleObj M))))
@@ -1013,7 +1036,7 @@ theorem not_subsingleton_globular_id_singleObj_of_nontrivial_center (M : Type u)
     (singleObjIdEndMulEquiv M).symm.injective.subsingleton
 
 /-- The globular endomorphisms of the identity profunctor on the one-object category of
-`Multiplicative ℕ`, lifted to universe `u`, do not form a subsingleton. -/
+{lean}`Multiplicative ℕ`, lifted to universe $`u`, do not form a subsingleton. -/
 theorem not_subsingleton_globular_id_singleObj_multiplicative_nat :
     ¬ Subsingleton (Globular (looseId (of (ULift.{u} (SingleObj (ULift.{u} (Multiplicative ℕ))))))
       (looseId (of (ULift.{u} (SingleObj (ULift.{u} (Multiplicative ℕ))))))) := by
@@ -1022,7 +1045,7 @@ theorem not_subsingleton_globular_id_singleObj_multiplicative_nat :
     exact (Submonoid.topEquiv).toEquiv.nontrivial
   exact not_subsingleton_globular_id_singleObj_of_nontrivial_center _
 
-/-- `ProfDbl.{u}` is not flat in any universe `u`. -/
+/-- {lean}`ProfDbl.{u}` is not flat in any universe $`u`. -/
 theorem not_forall_subsingleton_cell :
     ¬ ∀ (C D C' D' : ProfDbl.{u}) (P : Loose C D) (Q : Loose C' D') (F : C ⟶ C') (G : D ⟶ D'),
       Subsingleton (Cell P Q F G) := by

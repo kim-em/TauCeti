@@ -9,12 +9,15 @@ public import TauCeti.CategoryTheory.Category.NonIdSubquiver
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Restrict
 public import TauCeti.CategoryTheory.DoubleCategory.Terminal.Basic
 
+set_option doc.verso true
+
 /-!
 # The terminal expansion and its nonidentity restriction
 
-The expansion of `StrictDoubleCategory.terminal` has a unique cell on every path boundary.
-Restricting its generating arrows to nonidentity arrows gives an implicit double category
-with no generators, while preserving uniqueness of cells.
+The expansion of
+{name (full := TauCeti.StrictDoubleCategory.terminal)}`StrictDoubleCategory.terminal` has a unique
+cell on every path boundary. Restricting its generating arrows to nonidentity arrows gives an
+implicit double category with no generators, while preserving uniqueness of cells.
 -/
 
 public section

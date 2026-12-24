@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Monad
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
 public import TauCeti.CategoryTheory.Monad.Kleisli.Map
 
+set_option doc.verso true
+
 /-!
 # Simplex realization on Kleisli categories
 
@@ -24,14 +26,14 @@ old vertices. The free and forgetful Kleisli functors commute with realization s
 
 Reuse Mathlib's Kleisli construction by Wojciech Nawrocki and Bhavik Mehta and
 Fernando Chu's strict category isomorphism API, together with the general
-monad-comparison lift `CategoryTheory.Functor.mapKleisli`.
+monad-comparison lift {name}`CategoryTheory.Functor.mapKleisli`.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 -/
 
 public noncomputable section

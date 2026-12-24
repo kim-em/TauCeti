@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Elements.CostructuredArrow
 public import TauCeti.CategoryTheory.Elements.WeightedColimit.Basic
 
+set_option doc.verso true
+
 /-!
 # The weighted computation of presheaf left Kan extension
 

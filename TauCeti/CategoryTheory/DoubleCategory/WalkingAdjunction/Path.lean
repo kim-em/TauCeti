@@ -7,21 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic
 public import TauCeti.Combinatorics.Quiver.LoopPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths of the walking adjunction
 
-The generating quiver has two objects, `plus` and `minus`, and two arrows
-`f : plus ⟶ minus` and `g : minus ⟶ plus`. Its free paths, rather than composites
-modulo associativity, are the 1-cells used to present the walking adjunction.
+The generating quiver has two objects,
+{forward (full := TauCeti.WalkingAdjunctionQuiver.Obj.plus)}`plus` and
+{forward (full := TauCeti.WalkingAdjunctionQuiver.Obj.minus)}`minus`, and two arrows
+{forward_lean (ns := TauCeti.WalkingAdjunctionQuiver.Obj)}`(f : plus ⟶ minus)` and
+{forward_lean (ns := TauCeti.WalkingAdjunctionQuiver.Obj)}`(g : minus ⟶ plus)`. Its free paths,
+rather than composites modulo associativity, are the 1-cells used to present the walking adjunction.
 This file concerns only these paths, not the generating unit and counit 2-cells.
 
-Each of the four path types is indexed by the natural numbers: the endopaths are
-`(fg)ⁿ` and `(gf)ⁿ`, and the other paths are `(fg)ⁿf` and `(gf)ⁿg`.
-`pathEquiv` gives these classifications, and `normalPath_comp` computes all eight
-possible concatenations. The index counts pairs of arrows; concatenating two odd
-paths adds one extra pair. These indices give the object parameters in the simplex
-models of the four hom-categories.
+Each of the four path types is indexed by the natural numbers: the endopaths are $`(fg)^n` and
+$`(gf)^n`, and the other paths are $`(fg)^nf` and $`(gf)^ng`.
+{forward (full := TauCeti.WalkingAdjunctionQuiver.pathEquiv)}`pathEquiv` gives these
+classifications, and
+{forward (full := TauCeti.WalkingAdjunctionQuiver.normalPath_comp)}`normalPath_comp` computes all
+eight possible concatenations. The index counts pairs of arrows; concatenating two odd paths adds
+one extra pair. These indices give the object parameters in the simplex models of the four
+hom-categories.
 
 There is no generating endomorphism at either object, even though both have empty
 paths. Consequently no horizontal representation can be put on a double category
@@ -29,10 +37,10 @@ with this horizontal generating quiver.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory of
-  monads*, Advances in Mathematics **286** (2016), Remark 3.3.8.
+  monads*, Advances in Mathematics *286* (2016), Remark 3.3.8.
 -/
 
 public section
@@ -54,7 +62,9 @@ inductive Arrow : Obj → Obj → Type
   | f : Arrow .plus .minus
   | g : Arrow .minus .plus
 
-/-- The generating quiver with exactly the arrows `f` and `g`. -/
+/-- The generating quiver with exactly the arrows
+{name (full := TauCeti.WalkingAdjunctionQuiver.Arrow.f)}`f` and
+{name (full := TauCeti.WalkingAdjunctionQuiver.Arrow.g)}`g`. -/
 instance : Quiver Obj := ⟨Arrow⟩
 
 /-- Neither object has a generating endomorphism. -/
@@ -68,11 +78,13 @@ theorem Arrow.exists_comp_eq {a b : Obj} (e : Arrow a b) (p : Path a b) :
   obtain ⟨_, e', q, hpq, _⟩ := p.length_ne_zero_iff_eq_comp.mp hp
   cases e <;> cases e' <;> exact ⟨q, hpq.symm⟩
 
-/-- Endopaths at `plus`: `n` successive copies of `f,g`. -/
+/-- Endopaths at {name (full := TauCeti.WalkingAdjunctionQuiver.Obj.plus)}`plus`: {lean}`n`
+successive copies of $`f,g`. -/
 def plusLoop (n : ℕ) : Path Obj.plus Obj.plus :=
   ((Path.nil.cons Arrow.f).cons Arrow.g).loopPow n
 
-/-- Endopaths at `minus`: `n` successive copies of `g,f`. -/
+/-- Endopaths at {name (full := TauCeti.WalkingAdjunctionQuiver.Obj.minus)}`minus`: {lean}`n`
+successive copies of $`g,f`. -/
 def minusLoop (n : ℕ) : Path Obj.minus Obj.minus :=
   ((Path.nil.cons Arrow.g).cons Arrow.f).loopPow n
 
@@ -94,7 +106,7 @@ theorem minusLoop_succ (n : ℕ) :
     minusLoop (n + 1) = ((minusLoop n).cons Arrow.g).cons Arrow.f := by
   simp [minusLoop]
 
-/-- The alternating path with `n` pairs of arrows and the indicated endpoints.
+/-- The alternating path with $`n` pairs of arrows and the indicated endpoints.
 For distinct endpoints there is one additional final arrow. -/
 def normalPath : (a b : Obj) → ℕ → Path a b
   | .plus, .plus, n => plusLoop n
@@ -163,7 +175,7 @@ theorem _root_.Quiver.Path.walkingAdjunction_normalPath_length_div_two
   rw [length_normalPath, ← p.walkingAdjunction_length_mod_two]
   omega
 
-/-- The four types of paths are each in bijection with `ℕ`. The index is half the
+/-- The four types of paths are each in bijection with $`\mathbb{N}`. The index is half the
 path length, and its inverse has the endpoint-dependent alternating form. -/
 def pathEquiv (a b : Obj) : Path a b ≃ ℕ where
   toFun p := p.length / 2
@@ -215,8 +227,9 @@ theorem pathEquiv_nil (a : Obj) : pathEquiv a a .nil = 0 := by
 theorem pathEquiv_toPath {a b : Obj} (e : a ⟶ b) : pathEquiv a b e.toPath = 0 := by
   simp [Path.walkingAdjunction_pathEquiv_apply]
 
-/-- There is no horizontal representation with this generating quiver: a chosen
-identity generator would have to be an endomorphism at `plus`. -/
+/-- There is no horizontal representation with this generating quiver: a chosen identity generator
+would have to be an endomorphism at {name (full := TauCeti.WalkingAdjunctionQuiver.Obj.plus)}`plus`.
+-/
 instance {V : Category.{v} Obj}
     (D : StrictDoubleCategory.{s} Obj (pathCategory Obj inferInstance) V) :
     IsEmpty D.HorizontalRepresentation :=

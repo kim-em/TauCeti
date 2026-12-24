@@ -7,19 +7,23 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Cospan.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.UnitPure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double category of cospans is unit-pure
 
-A cell of `TauCeti.CospanDbl C` from the identity cospan on `a` to the identity cospan on `b` with
-frames `f` and `g` is a morphism `a ⟶ b` of apexes whose composites with the identity legs are `f`
-and `g`. It is therefore equal to both `f` and `g`, so the frames agree and the cell is the unit
-cell of `f`. Hence `CospanDbl C` is unit-pure: its loose-unit functor is full
-(`TauCeti.CospanDbl.full_unit`).
+A cell of {forward_lean}`TauCeti.CospanDbl C` from the identity cospan on $`a` to the identity
+cospan on $`b` with frames $`f` and $`g` is a morphism $`a \longrightarrow b` of apexes whose
+composites with the identity legs are $`f` and $`g`. It is therefore equal to both $`f` and $`g`, so
+the frames agree and the cell is the unit cell of $`f`. Hence
+{forward_lean (ns := TauCeti.CospanDbl)}`CospanDbl C` is unit-pure: its loose-unit functor is full
+({forward}`TauCeti.CospanDbl.full_unit`).
 
 ## References
 
-* E. Aleiferi, *Cartesian double categories with an emphasis on characterizing spans*, PhD thesis,
+* E. Aleiferi, _Cartesian double categories with an emphasis on characterizing spans_, PhD thesis,
   Dalhousie University, 2018 ([arXiv:1809.06940](https://arxiv.org/abs/1809.06940)),
   Example 4.3.9.
 -/

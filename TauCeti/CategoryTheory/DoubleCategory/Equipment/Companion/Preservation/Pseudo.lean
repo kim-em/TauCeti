@@ -14,9 +14,16 @@ set_option doc.verso true
 /-!
 # Preservation of companions and conjoints by pseudo double functors
 
-For a pseudo double functor `F : PseudoDoubleFunctor D E`, `F.mapCompanion` and `F.mapConjoint` are
-abbreviations for `F.toLax.mapCompanion` and `F.toLax.mapConjoint`, which agree with the oplax
-preservation constructions `F.toOplax.mapCompanion` and `F.toOplax.mapConjoint`.
+For a pseudo double functor $`F \colon D \to E`,
+{forward}`CategoryTheory.PseudoDoubleFunctor.mapCompanion` of $`F` and
+{forward}`CategoryTheory.PseudoDoubleFunctor.mapConjoint` of $`F` are abbreviations for
+{name (full := TauCeti.LaxDoubleFunctor.mapCompanion)}`LaxDoubleFunctor.mapCompanion` and
+{name (full := TauCeti.LaxDoubleFunctor.mapConjoint)}`LaxDoubleFunctor.mapConjoint` of the
+underlying lax double functor {name (full := TauCeti.PseudoDoubleFunctor.toLax)}`toLax` of $`F`,
+which agree with the oplax preservation constructions
+{name (full := TauCeti.OplaxDoubleFunctor.mapCompanion)}`OplaxDoubleFunctor.mapCompanion` and
+{name (full := TauCeti.OplaxDoubleFunctor.mapConjoint)}`OplaxDoubleFunctor.mapConjoint` of the
+underlying oplax double functor {name (full := TauCeti.PseudoDoubleFunctor.toOplax)}`toOplax`.
 -/
 
 public section

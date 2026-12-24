@@ -8,18 +8,25 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Gluing.Negative
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Mixed.Left
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.DisjointSum.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-to-negative horizontal composition as disjoint ordinal sum
 
-Horizontal composition of a negative-to-positive cell and a positive-to-negative
-cell in the walking adjunction is identified with both opposite endpoint gluing
-and the disjoint ordinal sum `botTopOrdinalSum`, in reversed factor order. Under
-the cut duality `cut : Δ₊ᵒᵖ ⥤ Δ_∂`, the composite `minusOrdinal ⋙ cut` sends
-two-variable horizontal composition `hom(-,+) × hom(+,-) ⥤ hom(-,-)` to
-`botTopOrdinalSum` applied to the bottom-preserving ordinal of the second factor
-and the top-preserving ordinal of the first factor. Undoing cuts via `uncut`
-recovers the full two-variable formula for `minusOrdinal`.
+Horizontal composition of a negative-to-positive cell and a positive-to-negative cell in the walking
+adjunction is identified with both opposite endpoint gluing and the disjoint ordinal sum
+{name}`TauCeti.SimplexCategory.botTopOrdinalSum`, in reversed factor order. Under the cut duality
+{name (full := TauCeti.AugmentedSimplexCategory.cut)}`cut`
+$`\colon \Delta_+^{\mathrm{op}} \to \Delta_\partial`, the composite
+$`\operatorname{minusOrdinal} \ggg \operatorname{cut}` sends
+two-variable horizontal composition
+$`\operatorname{hom}(-,+) \times \operatorname{hom}(+,-) \to \operatorname{hom}(-,-)` to
+{name}`TauCeti.SimplexCategory.botTopOrdinalSum` applied to the bottom-preserving ordinal of the
+second factor and the top-preserving ordinal of the first factor. Undoing cuts via
+{name}`TauCeti.AugmentedSimplexCategory.uncut` recovers the full two-variable formula for
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minusOrdinal`.
 
 The comparisons are proved as equalities of full two-variable functors,
 together with their object formulas, arbitrary-cell pasting formulas with
@@ -28,10 +35,10 @@ and precomposition specializations.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the mixed left- and right-whiskering comparisons, the cut/gluing duality,
 and Robin Carlier's ordinal sum in Mathlib.
@@ -109,9 +116,10 @@ theorem minusOrdinal_map_whiskerRight_comp_whiskerLeft_mixed_eq_gluing
   rw [← op_comp_assoc, ← Functor.map_comp, ← Functor.map_comp]
   simp only [prod_comp, Category.id_comp, Category.comp_id]
 
-/-- The two-variable horizontal composition functor `hom(-,+) × hom(+,-) ⥤ hom(-,-)`
-agrees under `minusOrdinal` with opposite endpoint gluing after finite-order
-adjoint duality, in reversed factor order. -/
+/-- The two-variable horizontal composition functor
+$`\operatorname{hom}(-,+) \times \operatorname{hom}(+,-) \to \operatorname{hom}(-,-)` agrees under
+{name}`minusOrdinal` with opposite endpoint gluing after finite-order adjoint duality, in reversed
+factor order. -/
 theorem uncurry_precomposing_comp_minusOrdinal_mixed_eq_gluing :
     Functor.uncurry.obj (precomposing minus plus minus) ⋙ minusOrdinal =
       (topOrdinal.prod botOrdinal) ⋙ CategoryTheory.Prod.swap _ _ ⋙
@@ -122,9 +130,9 @@ theorem uncurry_precomposing_comp_minusOrdinal_mixed_eq_gluing :
   intro X Y α
   exact minusOrdinal_map_whiskerRight_comp_whiskerLeft_mixed_eq_gluing α.1 α.2
 
-/-- Under `minusOrdinal ⋙ cut`, two-variable horizontal composition
-`hom(-,+) × hom(+,-) ⥤ hom(-,-)` agrees with the disjoint ordinal sum
-`botTopOrdinalSum`, in reversed factor order. -/
+/-- Under {lean}`minusOrdinal ⋙ cut`, two-variable horizontal composition
+$`\operatorname{hom}(-,+) \times \operatorname{hom}(+,-) \to \operatorname{hom}(-,-)` agrees with
+the disjoint ordinal sum {name}`botTopOrdinalSum`, in reversed factor order. -/
 theorem uncurry_precomposing_comp_minusOrdinal_comp_cut :
     Functor.uncurry.obj (precomposing minus plus minus) ⋙ minusOrdinal ⋙ cut =
       (topOrdinal.prod botOrdinal) ⋙
@@ -150,7 +158,7 @@ theorem uncurry_precomposing_comp_minusOrdinal_comp_cut :
     exact botPreservingToTopPreservingOp_map_topPreservingOpToBotPreserving_map_unop
       (topOrdinal.map α)
 
-/-- Taking cuts of `minusOrdinal` on concatenated mixed paths gives the disjoint
+/-- Taking cuts of {name}`minusOrdinal` on concatenated mixed paths gives the disjoint
 ordinal sum of the bottom-preserving and top-preserving ordinals, in reversed order. -/
 -- Left non-`@[simp]` because `minusOrdinal_obj_mixed_comp` and `cut_obj` already rewrite the LHS.
 theorem cut_obj_minusOrdinal_obj_mixed_comp (p : minus ⟶ plus) (r : plus ⟶ minus) :
@@ -158,8 +166,8 @@ theorem cut_obj_minusOrdinal_obj_mixed_comp (p : minus ⟶ plus) (r : plus ⟶ m
       botTopOrdinalSum.obj (botOrdinal.obj r, topOrdinal.obj p) :=
   Functor.congr_obj uncurry_precomposing_comp_minusOrdinal_comp_cut (p, r)
 
-/-- Taking cuts of `minusOrdinal` on horizontal pasting of mixed cells gives
-`botTopOrdinalSum.map` in reversed factor order, with explicit boundary transports. -/
+/-- Taking cuts of {name}`minusOrdinal` on horizontal pasting of mixed cells gives
+{lean}`botTopOrdinalSum.map` in reversed factor order, with explicit boundary transports. -/
 theorem cut_map_minusOrdinal_map_whiskerRight_comp_whiskerLeft_mixed
     {p q : minus ⟶ plus} {r s : plus ⟶ minus} (α : p ⟶ q) (β : r ⟶ s) :
     cut.map (minusOrdinal.map (α ▷ r ≫ q ◁ β)) =
@@ -169,8 +177,8 @@ theorem cut_map_minusOrdinal_map_whiskerRight_comp_whiskerLeft_mixed
   Functor.congr_hom uncurry_precomposing_comp_minusOrdinal_comp_cut
     (X := (p, r)) (Y := (q, s)) (α, β)
 
-/-- Under `cut ∘ minusOrdinal`, right whiskering a negative-to-positive cell by a
-positive-to-negative path acts on the top-preserving factor of `botTopOrdinalSum`. -/
+/-- Under {lean}`minusOrdinal ⋙ cut`, right whiskering a negative-to-positive cell by a
+positive-to-negative path acts on the top-preserving factor of {name}`botTopOrdinalSum`. -/
 theorem cut_map_minusOrdinal_map_whiskerRight_mixed
     {p q : minus ⟶ plus} (α : p ⟶ q) (r : plus ⟶ minus) :
     cut.map (minusOrdinal.map (α ▷ r)) =
@@ -181,8 +189,8 @@ theorem cut_map_minusOrdinal_map_whiskerRight_mixed
   simp only [whiskerLeft_id, Category.comp_id, botOrdinal.map_id] at h
   exact h
 
-/-- Under `cut ∘ minusOrdinal`, left whiskering a positive-to-negative cell by a
-negative-to-positive path acts on the bottom-preserving factor of `botTopOrdinalSum`. -/
+/-- Under {lean}`minusOrdinal ⋙ cut`, left whiskering a positive-to-negative cell by a
+negative-to-positive path acts on the bottom-preserving factor of {name}`botTopOrdinalSum`. -/
 theorem cut_map_minusOrdinal_map_whiskerLeft_mixed (p : minus ⟶ plus)
     {r s : plus ⟶ minus} (β : r ⟶ s) :
     cut.map (minusOrdinal.map (p ◁ β)) =
@@ -193,8 +201,8 @@ theorem cut_map_minusOrdinal_map_whiskerLeft_mixed (p : minus ⟶ plus)
   simp only [id_whiskerRight, Category.id_comp, topOrdinal.map_id] at h
   exact h
 
-/-- Postcomposition by a positive-to-negative path agrees under `minusOrdinal ⋙ cut`
-with fixing the bottom-preserving factor in `botTopOrdinalSum`. -/
+/-- Postcomposition by a positive-to-negative path agrees under {lean}`minusOrdinal ⋙ cut`
+with fixing the bottom-preserving factor in {name}`botTopOrdinalSum`. -/
 theorem postcomp_comp_minusOrdinal_comp_cut_mixed (r : plus ⟶ minus) :
     postcomp minus r ⋙ minusOrdinal ⋙ cut =
       ((Functor.const (minus ⟶ plus)).obj (botOrdinal.obj r)).prod' topOrdinal ⋙
@@ -202,8 +210,8 @@ theorem postcomp_comp_minusOrdinal_comp_cut_mixed (r : plus ⟶ minus) :
   CategoryTheory.Functor.ext (fun p ↦ cut_obj_minusOrdinal_obj_mixed_comp p r)
     (fun _ _ α ↦ cut_map_minusOrdinal_map_whiskerRight_mixed α r)
 
-/-- Precomposition by a negative-to-positive path agrees under `minusOrdinal ⋙ cut`
-with fixing the top-preserving factor in `botTopOrdinalSum`. -/
+/-- Precomposition by a negative-to-positive path agrees under {lean}`minusOrdinal ⋙ cut`
+with fixing the top-preserving factor in {name}`botTopOrdinalSum`. -/
 theorem precomp_comp_minusOrdinal_comp_cut_mixed (p : minus ⟶ plus) :
     precomp minus p ⋙ minusOrdinal ⋙ cut =
       botOrdinal.prod' ((Functor.const (plus ⟶ minus)).obj (topOrdinal.obj p)) ⋙
@@ -212,7 +220,7 @@ theorem precomp_comp_minusOrdinal_comp_cut_mixed (p : minus ⟶ plus) :
     (fun _ _ β ↦ cut_map_minusOrdinal_map_whiskerLeft_mixed p β)
 
 /-- Undoing cuts identifies two-variable mixed-to-negative horizontal composition
-under `minusOrdinal` with `botTopOrdinalSum ⋙ uncut`, in reversed factor order. -/
+under {name}`minusOrdinal` with {lean}`botTopOrdinalSum ⋙ uncut`, in reversed factor order. -/
 theorem uncurry_precomposing_comp_minusOrdinal_mixed_eq_uncut :
     Functor.uncurry.obj (precomposing minus plus minus) ⋙ minusOrdinal =
       (topOrdinal.prod botOrdinal) ⋙
@@ -220,7 +228,7 @@ theorem uncurry_precomposing_comp_minusOrdinal_mixed_eq_uncut :
   have h := congrArg (· ⋙ uncut) uncurry_precomposing_comp_minusOrdinal_comp_cut
   simpa only [Functor.assoc, cut_comp_uncut, Functor.comp_id] using h
 
-/-- Interpreting concatenated mixed paths via `minusOrdinal` equals undoing cuts on
+/-- Interpreting concatenated mixed paths via {name}`minusOrdinal` equals undoing cuts on
 the disjoint ordinal sum of their bottom-preserving and top-preserving ordinals. -/
 -- Left non-`@[simp]` because `minusOrdinal_obj_mixed_comp` already rewrites the LHS.
 theorem minusOrdinal_obj_mixed_comp_eq_uncut (p : minus ⟶ plus) (r : plus ⟶ minus) :
@@ -228,8 +236,8 @@ theorem minusOrdinal_obj_mixed_comp_eq_uncut (p : minus ⟶ plus) (r : plus ⟶ 
       uncut.obj (botTopOrdinalSum.obj (botOrdinal.obj r, topOrdinal.obj p)) :=
   Functor.congr_obj uncurry_precomposing_comp_minusOrdinal_mixed_eq_uncut (p, r)
 
-/-- Interpreting horizontal pasting of mixed cells via `minusOrdinal` equals undoing
-cuts on `botTopOrdinalSum.map`, with explicit boundary transports. -/
+/-- Interpreting horizontal pasting of mixed cells via {name}`minusOrdinal` equals undoing
+cuts on {lean}`botTopOrdinalSum.map`, with explicit boundary transports. -/
 theorem minusOrdinal_map_whiskerRight_comp_whiskerLeft_mixed_eq_uncut
     {p q : minus ⟶ plus} {r s : plus ⟶ minus} (α : p ⟶ q) (β : r ⟶ s) :
     minusOrdinal.map (α ▷ r ≫ q ◁ β) =

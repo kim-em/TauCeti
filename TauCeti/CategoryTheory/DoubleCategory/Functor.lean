@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.Functor.Basic
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import TauCeti.CategoryTheory.DoubleCategory.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict double functors and double isomorphisms
 
-A strict double functor `F : D → D'` between strict double categories consists of one map on
+A strict double functor $`F : D \to D'` between strict double categories consists of one map on
 objects, functorial maps on horizontal and on vertical edges over that object map, and a map on
-cells sending a cell with boundary `(p, q, l, r)` to a cell with boundary
-`(F p, F q, F l, F r)`. It preserves both identity cells and both pastings, after transporting
+cells sending a cell with boundary $`(p, q, l, r)` to a cell with boundary
+$`(F(p), F(q), F(l), F(r))`. It preserves both identity cells and both pastings, after transporting
 along the functoriality of the edge maps on the boundaries.
 
 Strict double functors have identities and composites satisfying the category laws as equalities
@@ -25,19 +28,19 @@ not equivalences of categories of cells. Applied to an object, an edge or a cell
 laws say that a double isomorphism followed by its inverse returns it, up to the equalities of
 boundary objects provided by the same laws.
 
-`TauCeti.StrictDoubleIso.ofCellEquiv` constructs a double isomorphism between two strict double
-categories on the same edge categories, which is the identity on objects and on edges, from a
+{forward}`TauCeti.StrictDoubleIso.ofCellEquiv` constructs a double isomorphism between two strict
+double categories on the same edge categories, which is the identity on objects and on edges, from a
 family of equivalences of cell types preserving identity cells and pastings.
 
 ## Main declarations
 
-* `TauCeti.StrictDoubleFunctor`, with `TauCeti.StrictDoubleFunctor.id`,
-  `TauCeti.StrictDoubleFunctor.comp` and `TauCeti.StrictDoubleFunctor.hext`;
-* `TauCeti.StrictDoubleFunctor.hFunctor` and `TauCeti.StrictDoubleFunctor.vFunctor`: the edge
-  functors in each direction;
-* `TauCeti.StrictDoubleIso`, with `TauCeti.StrictDoubleIso.refl`,
-  `TauCeti.StrictDoubleIso.symm`, `TauCeti.StrictDoubleIso.trans` and
-  `TauCeti.StrictDoubleIso.ofCellEquiv`.
+* {forward}`TauCeti.StrictDoubleFunctor`, with {forward}`TauCeti.StrictDoubleFunctor.id`,
+  {forward}`TauCeti.StrictDoubleFunctor.comp` and {forward}`TauCeti.StrictDoubleFunctor.hext`;
+* {forward}`TauCeti.StrictDoubleFunctor.hFunctor` and
+  {forward}`TauCeti.StrictDoubleFunctor.vFunctor`: the edge functors in each direction;
+* {forward}`TauCeti.StrictDoubleIso`, with {forward}`TauCeti.StrictDoubleIso.refl`,
+  {forward}`TauCeti.StrictDoubleIso.symm`, {forward}`TauCeti.StrictDoubleIso.trans` and
+  {forward}`TauCeti.StrictDoubleIso.ofCellEquiv`.
 -/
 
 @[expose] public section
@@ -499,19 +502,20 @@ theorem hom_obj_inv_obj (e : StrictDoubleIso D₁ D₂) (a : O₂) : e.hom.obj (
   StrictDoubleFunctor.congr_obj e.inv_hom_id a
 
 /-- A double isomorphism followed by its inverse fixes every horizontal edge, up to the
-identification of its endpoints given by `inv_obj_hom_obj`. -/
+identification of its endpoints given by {name}`inv_obj_hom_obj`. -/
 theorem inv_hMap_hom_hMap_heq (e : StrictDoubleIso D₁ D₂) {a b : O₁} (f : Edge H₁ a b) :
     e.inv.hMap (e.hom.hMap f) ≍ f :=
   StrictDoubleFunctor.hcongr_hMap e.hom_inv_id f
 
 /-- A double isomorphism followed by its inverse fixes every vertical edge, up to the
-identification of its endpoints given by `inv_obj_hom_obj`. -/
+identification of its endpoints given by {name}`inv_obj_hom_obj`. -/
 theorem inv_vMap_hom_vMap_heq (e : StrictDoubleIso D₁ D₂) {a b : O₁} (f : Edge V₁ a b) :
     e.inv.vMap (e.hom.vMap f) ≍ f :=
   StrictDoubleFunctor.hcongr_vMap e.hom_inv_id f
 
-/-- A double isomorphism followed by its inverse fixes every cell, up to the identification of
-its boundary given by `inv_obj_hom_obj`, `inv_hMap_hom_hMap_heq` and `inv_vMap_hom_vMap_heq`. -/
+/-- A double isomorphism followed by its inverse fixes every cell, up to the identification of its
+boundary given by {name}`inv_obj_hom_obj`, {name}`inv_hMap_hom_hMap_heq` and
+{name}`inv_vMap_hom_vMap_heq`. -/
 theorem inv_map_hom_map_heq (e : StrictDoubleIso D₁ D₂) {a b c d : O₁} {p : Edge H₁ a b}
     {q : Edge H₁ c d} {l : Edge V₁ a c} {r : Edge V₁ b d} (α : D₁.Cell p q l r) :
     e.inv.map (e.hom.map α) ≍ α :=
@@ -546,20 +550,20 @@ theorem inv_vMap_heq {O : Type*} {H₁ H₂ : Category O} {V₁ : Category O}
     (hobj a).symm (hobj b).symm (hvMap f).symm).trans (e.inv_vMap_hom_vMap_heq f)
 
 /-- The inverse of a double isomorphism followed by the isomorphism fixes every horizontal edge,
-up to the identification of its endpoints given by `hom_obj_inv_obj`. -/
+up to the identification of its endpoints given by {name}`hom_obj_inv_obj`. -/
 theorem hom_hMap_inv_hMap_heq (e : StrictDoubleIso D₁ D₂) {a b : O₂} (f : Edge H₂ a b) :
     e.hom.hMap (e.inv.hMap f) ≍ f :=
   StrictDoubleFunctor.hcongr_hMap e.inv_hom_id f
 
 /-- The inverse of a double isomorphism followed by the isomorphism fixes every vertical edge,
-up to the identification of its endpoints given by `hom_obj_inv_obj`. -/
+up to the identification of its endpoints given by {name}`hom_obj_inv_obj`. -/
 theorem hom_vMap_inv_vMap_heq (e : StrictDoubleIso D₁ D₂) {a b : O₂} (f : Edge V₂ a b) :
     e.hom.vMap (e.inv.vMap f) ≍ f :=
   StrictDoubleFunctor.hcongr_vMap e.inv_hom_id f
 
 /-- The inverse of a double isomorphism followed by the isomorphism fixes every cell, up to the
-identification of its boundary given by `hom_obj_inv_obj`, `hom_hMap_inv_hMap_heq` and
-`hom_vMap_inv_vMap_heq`. -/
+identification of its boundary given by {name}`hom_obj_inv_obj`, {name}`hom_hMap_inv_hMap_heq` and
+{name}`hom_vMap_inv_vMap_heq`. -/
 theorem hom_map_inv_map_heq (e : StrictDoubleIso D₁ D₂) {a b c d : O₂} {p : Edge H₂ a b}
     {q : Edge H₂ c d} {l : Edge V₂ a c} {r : Edge V₂ b d} (α : D₂.Cell p q l r) :
     e.hom.map (e.inv.map α) ≍ α :=
@@ -630,9 +634,9 @@ variable (φ : ∀ {a b c d : O₁} {p : Edge H₁ a b} {q : Edge H₁ c d} {l :
     {l : Edge V₁ a c} {m : Edge V₁ b d} {n : Edge V₁ c e} {t : Edge V₁ d f}
     (α : D.Cell p q l m) (β : D.Cell q r n t), φ (D.vComp α β) = D'.vComp (φ α) (φ β))
 
-/-- The double isomorphism `ofCellEquiv` followed by its inverse fixes every cell. Unlike
-`inv_map_hom_map_heq`, this is an equality, since `ofCellEquiv` is the identity on objects and
-edges. -/
+/-- The double isomorphism {name}`ofCellEquiv` followed by its inverse fixes every cell. Unlike
+{name}`inv_map_hom_map_heq`, this is an equality, since {name}`ofCellEquiv` is the identity on
+objects and edges. -/
 @[simp]
 theorem ofCellEquiv_inv_map_hom_map {a b c d : O₁} {p : Edge H₁ a b} {q : Edge H₁ c d}
     {l : Edge V₁ a c} {r : Edge V₁ b d} (α : D.Cell p q l r) :
@@ -640,8 +644,8 @@ theorem ofCellEquiv_inv_map_hom_map {a b c d : O₁} {p : Edge H₁ a b} {q : Ed
       ((ofCellEquiv φ map_hId map_vId map_hComp map_vComp).hom.map α) = α :=
   φ.symm_apply_apply α
 
-/-- The inverse of the double isomorphism `ofCellEquiv` followed by the isomorphism fixes every
-cell. -/
+/-- The inverse of the double isomorphism {name}`ofCellEquiv` followed by the isomorphism fixes
+every cell. -/
 @[simp]
 theorem ofCellEquiv_hom_map_inv_map {a b c d : O₁} {p : Edge H₁ a b} {q : Edge H₁ c d}
     {l : Edge V₁ a c} {r : Edge V₁ b d} (α : D'.Cell p q l r) :
@@ -649,21 +653,22 @@ theorem ofCellEquiv_hom_map_inv_map {a b c d : O₁} {p : Edge H₁ a b} {q : Ed
       ((ofCellEquiv φ map_hId map_vId map_hComp map_vComp).inv.map α) = α :=
   φ.apply_symm_apply α
 
-/-- The double isomorphism `ofCellEquiv` preserves horizontal identity cells without boundary
+/-- The double isomorphism {name}`ofCellEquiv` preserves horizontal identity cells without boundary
 casts. -/
 @[simp↓]
 theorem ofCellEquiv_hom_map_hId {a b : O₁} (f : Edge V₁ a b) :
     (ofCellEquiv φ map_hId map_vId map_hComp map_vComp).hom.map (D.hId f) = D'.hId f :=
   map_hId f
 
-/-- The double isomorphism `ofCellEquiv` preserves vertical identity cells without boundary
+/-- The double isomorphism {name}`ofCellEquiv` preserves vertical identity cells without boundary
 casts. -/
 @[simp↓]
 theorem ofCellEquiv_hom_map_vId {a b : O₁} (f : Edge H₁ a b) :
     (ofCellEquiv φ map_hId map_vId map_hComp map_vComp).hom.map (D.vId f) = D'.vId f :=
   map_vId f
 
-/-- The double isomorphism `ofCellEquiv` preserves horizontal pasting without boundary casts. -/
+/-- The double isomorphism {name}`ofCellEquiv` preserves horizontal pasting without boundary casts.
+-/
 @[simp↓]
 theorem ofCellEquiv_hom_map_hComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : Edge H₁ b c}
     {r : Edge H₁ d e} {t : Edge H₁ e f} {l : Edge V₁ a d} {m : Edge V₁ b e} {n : Edge V₁ c f}
@@ -673,7 +678,7 @@ theorem ofCellEquiv_hom_map_hComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : 
         ((ofCellEquiv φ map_hId map_vId map_hComp map_vComp).hom.map β) :=
   map_hComp α β
 
-/-- The double isomorphism `ofCellEquiv` preserves vertical pasting without boundary casts. -/
+/-- The double isomorphism {name}`ofCellEquiv` preserves vertical pasting without boundary casts. -/
 @[simp↓]
 theorem ofCellEquiv_hom_map_vComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : Edge H₁ c d}
     {r : Edge H₁ e f} {l : Edge V₁ a c} {m : Edge V₁ b d} {n : Edge V₁ c e} {t : Edge V₁ d f}
@@ -683,19 +688,20 @@ theorem ofCellEquiv_hom_map_vComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : 
         ((ofCellEquiv φ map_hId map_vId map_hComp map_vComp).hom.map β) :=
   map_vComp α β
 
-/-- The inverse of `ofCellEquiv` preserves horizontal identity cells without boundary casts. -/
+/-- The inverse of {name}`ofCellEquiv` preserves horizontal identity cells without boundary casts.
+-/
 @[simp↓]
 theorem ofCellEquiv_inv_map_hId {a b : O₁} (f : Edge V₁ a b) :
     (ofCellEquiv φ map_hId map_vId map_hComp map_vComp).inv.map (D'.hId f) = D.hId f :=
   φ.symm_apply_eq.2 (map_hId f).symm
 
-/-- The inverse of `ofCellEquiv` preserves vertical identity cells without boundary casts. -/
+/-- The inverse of {name}`ofCellEquiv` preserves vertical identity cells without boundary casts. -/
 @[simp↓]
 theorem ofCellEquiv_inv_map_vId {a b : O₁} (f : Edge H₁ a b) :
     (ofCellEquiv φ map_hId map_vId map_hComp map_vComp).inv.map (D'.vId f) = D.vId f :=
   φ.symm_apply_eq.2 (map_vId f).symm
 
-/-- The inverse of `ofCellEquiv` preserves horizontal pasting without boundary casts. -/
+/-- The inverse of {name}`ofCellEquiv` preserves horizontal pasting without boundary casts. -/
 @[simp↓]
 theorem ofCellEquiv_inv_map_hComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : Edge H₁ b c}
     {r : Edge H₁ d e} {t : Edge H₁ e f} {l : Edge V₁ a d} {m : Edge V₁ b e} {n : Edge V₁ c f}
@@ -706,7 +712,7 @@ theorem ofCellEquiv_inv_map_hComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : 
   φ.symm_apply_eq.2 ((map_hComp (φ.symm α) (φ.symm β)).trans
     (congrArg₂ D'.hComp (φ.apply_symm_apply α) (φ.apply_symm_apply β))).symm
 
-/-- The inverse of `ofCellEquiv` preserves vertical pasting without boundary casts. -/
+/-- The inverse of {name}`ofCellEquiv` preserves vertical pasting without boundary casts. -/
 @[simp↓]
 theorem ofCellEquiv_inv_map_vComp {a b c d e f : O₁} {p : Edge H₁ a b} {q : Edge H₁ c d}
     {r : Edge H₁ e f} {l : Edge V₁ a c} {m : Edge V₁ b d} {n : Edge V₁ c e} {t : Edge V₁ d f}

@@ -8,14 +8,17 @@ module
 public import TauCeti.CategoryTheory.Exact.Projective
 public import Mathlib.Algebra.Homology.Single
 public import Mathlib.Algebra.Homology.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded projective resolutions in exact categories
 
 A projective resolution relative to an exact structure is a sequence of conflations
-`Z (n + 1) ↪ X n ↠ Z n` with relatively projective middle terms. Its augmentation resolves
-`Z 0`. Splicing the conflations gives an augmented chain complex, without requiring the
-ambient category to have arbitrary kernels or cokernels.
+$`Z (n + 1) \hookrightarrow X n \twoheadrightarrow Z n` with relatively projective middle terms. Its
+augmentation resolves $`Z(0)`. Splicing the conflations gives an augmented chain complex, without
+requiring the ambient category to have arbitrary kernels or cokernels.
 
 Enough relative projectives supply such a resolution of every object. Conflation-exact
 functors preserving relative projectives transport the entire resolution, including its
@@ -28,11 +31,12 @@ construction to be iterated without making ambient kernel choices.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Sections 11--12, for relative projective resolutions.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 2.2.
+* Theo Bühler, _Exact categories_, Sections 11--12, for relative projective resolutions.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 2.2.
 
 The presentation and splicing follow the conventions of
-`TauCeti.ExactStructure.CompleteResolution`; no injectivity or Frobenius hypothesis is needed.
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.Complete.Basic")}`TauCeti.ExactStructure.CompleteResolution`;
+no injectivity or Frobenius hypothesis is needed.
 -/
 
 public section
@@ -48,8 +52,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
 namespace ExactStructure
 
-/-- An unbounded projective resolution relative to `E`, resolving `Z 0`: its differentials
-factor through the conflations `Z (n + 1) ↪ X n ↠ Z n`. -/
+/-- An unbounded projective resolution relative to {lean}`E`, resolving $`Z(0)`: its differentials
+factor through the conflations $`Z (n + 1) \hookrightarrow X n \twoheadrightarrow Z n`. -/
 structure ProjectiveResolution (E : ExactStructure C) where
   /-- The successive syzygies, starting with the resolved object. -/
   Z : ℕ → C
@@ -156,7 +160,7 @@ noncomputable def mapComplexIso : (r.map hF hP).complex ≅
 @[simp] theorem mapComplexIso_inv_f (n : ℕ) :
     (r.mapComplexIso hF hP).inv.f n = (r.mapXIso hF hP n).inv := (rfl)
 
-/-- Transport respects every deflation, including the augmentation at `n = 0`. -/
+/-- Transport respects every deflation, including the augmentation at $`n = 0`. -/
 @[reassoc (attr := simp)]
 theorem mapXIso_hom_comp_π (n : ℕ) :
     (r.mapXIso hF hP n).hom ≫ F.map (r.π n) =
@@ -197,7 +201,7 @@ private noncomputable def resolutionSyzygy : ℕ → C
   | n + 1 => (h.projectivePresentation (resolutionSyzygy n)).K
 
 /-- Enough relative projectives give an unbounded projective resolution of every object.
-Its resolved object is the original object, as stated by `projectiveResolution_Z_zero`. -/
+Its resolved object is the original object, as stated by {forward}`projectiveResolution_Z_zero`. -/
 noncomputable def projectiveResolution : E.ProjectiveResolution where
   Z := h.resolutionSyzygy M
   X n := (h.projectivePresentation (h.resolutionSyzygy M n)).P

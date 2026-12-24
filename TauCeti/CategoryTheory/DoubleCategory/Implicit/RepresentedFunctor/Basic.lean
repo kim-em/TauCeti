@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Functor
 public import TauCeti.CategoryTheory.DoubleCategory.Globular.Functor
 
+set_option doc.verso true
+
 /-!
 # Double functors preserving representations
 
@@ -24,7 +26,7 @@ hom of each comparison to be preserved also determines its inverse, since the co
 are isomorphisms in the globular categories.
 
 The represented implicit presentation follows A. D. Fairbanks and M. Shulman,
-*Doubly weak double categories*, Applied Categorical Structures **34** (2026), article 26,
+_Doubly weak double categories_, Applied Categorical Structures *34* (2026), article 26,
 Definitions 3.1–3.3.
 -/
 

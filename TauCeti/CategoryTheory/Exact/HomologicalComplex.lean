@@ -8,56 +8,64 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import TauCeti.CategoryTheory.Exact.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degreewise exact structure on homological complexes
 
-Let `E` be a Quillen exact structure on an additive category `C` and let `c` be a complex shape.
-The category `HomologicalComplex C c` carries the **degreewise exact structure**
-`E.homologicalComplex c`: a short complex of complexes is a conflation when it is a conflation
-of `E` in every degree. No limits or colimits are assumed in `C`: the kernels, cokernels,
-pushouts and pullbacks that the axioms require are those supplied degreewise by `E`, assembled
-into complexes by Mathlib's degreewise (co)limits in `HomologicalComplex C c`.
+Let $`E` be a Quillen exact structure on an additive category $`C` and let $`c` be a complex shape.
+The category {name}`HomologicalComplex` $`C` $`c` carries the *degreewise exact structure*
+{forward}`TauCeti.ExactStructure.homologicalComplex` of $`E` and $`c`: a short complex of complexes
+is a conflation when it is a conflation of $`E` in every degree. No limits or colimits are assumed
+in $`C`: the kernels, cokernels, pushouts and pullbacks that the axioms require are those supplied
+degreewise by $`E`, assembled into complexes by Mathlib's degreewise (co)limits in
+{name}`HomologicalComplex` $`C` $`c`.
 
-Specializing `E` to the split exact structure `ExactStructure.split C` gives the
-**componentwise split** exact structure `(ExactStructure.split C).homologicalComplex c`, whose
-conflations are the short complexes of complexes that split in every degree, though not
-necessarily compatibly with the differentials (by `homologicalComplex_conflation_iff` and
-`ExactStructure.split_conflation`). These are the short exact sequences studied in Mathlib's
-`Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit`. For cochain complexes, and for
-the `n`-periodic complexes indexed by `ComplexShape.up (ZMod n)`, it is the exact structure for
-which Keller shows the category of complexes to be Frobenius, with the homotopy category as its
-stable category; that comparison is not part of this file.
+Specializing $`E` to the split exact structure {name}`TauCeti.ExactStructure.split` $`C` gives the
+*componentwise split* exact structure {forward}`TauCeti.ExactStructure.homologicalComplex` of
+{name}`TauCeti.ExactStructure.split` $`C` and $`c`, whose conflations are the short complexes of
+complexes that split in every degree, though not necessarily compatibly with the differentials (by
+{forward (full := TauCeti.ExactStructure.homologicalComplex_conflation_iff)}`homologicalComplex_conflation_iff`
+and {name (full := TauCeti.ExactStructure.split_conflation)}`ExactStructure.split_conflation`).
+These are the short exact sequences studied in Mathlib's
+{module -checked}`Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit`. For cochain complexes,
+and for the $`n`-periodic complexes indexed by {name}`ComplexShape.up` on $`\mathbb{Z}/n\mathbb{Z}`,
+it is the exact structure for which Keller shows the category of complexes to be Frobenius, with the
+homotopy category as its stable category; that comparison is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.homologicalComplex`: the degreewise exact structure on
-  `HomologicalComplex C c`.
+* {forward}`TauCeti.ExactStructure.homologicalComplex`: the degreewise exact structure on
+  {name}`HomologicalComplex` $`C` $`c`.
 
 ## Main results
 
-* `TauCeti.IsKernelCokernelPair.of_eval`: a short complex of complexes which is a
+* {forward}`TauCeti.IsKernelCokernelPair.of_eval`: a short complex of complexes which is a
   kernel–cokernel pair in every degree is a kernel–cokernel pair.
-* `TauCeti.hasColimit_span_comp_eval` and `TauCeti.hasLimit_cospan_comp_eval`: if a span
-  (resp. cospan) of complexes has a pushout (resp. pullback) in every degree, then each
-  evaluated diagram `span f g ⋙ eval C c i` (resp. `cospan f g ⋙ eval C c i`) has a colimit
-  (resp. limit). Mathlib's degreewise instances then provide the pushout (resp. pullback) in
-  complexes, preserved by the evaluation functors.
-* `TauCeti.ExactStructure.homologicalComplex_conflation_iff`,
-  `TauCeti.ExactStructure.homologicalComplex_isInflation_iff` and
-  `TauCeti.ExactStructure.homologicalComplex_isDeflation_iff`: conflations, inflations and
+* {forward}`TauCeti.hasColimit_span_comp_eval` and {forward}`TauCeti.hasLimit_cospan_comp_eval`: if
+  a span (resp. cospan) of complexes has a pushout (resp. pullback) in every degree, then each
+  evaluated diagram {name}`CategoryTheory.Limits.span` $`f` $`g` composed with
+  {name}`HomologicalComplex.eval` $`C` $`c` $`i` (resp. {name}`CategoryTheory.Limits.cospan` $`f`
+  $`g` composed with {name}`HomologicalComplex.eval` $`C` $`c` $`i`) has a colimit (resp. limit).
+  Mathlib's degreewise instances then provide the pushout (resp. pullback) in complexes, preserved
+  by the evaluation functors.
+* {forward}`TauCeti.ExactStructure.homologicalComplex_conflation_iff`,
+  {forward}`TauCeti.ExactStructure.homologicalComplex_isInflation_iff` and
+  {forward}`TauCeti.ExactStructure.homologicalComplex_isDeflation_iff`: conflations, inflations and
   deflations are detected degreewise.
-* `TauCeti.ExactStructure.isConflationExact_eval_homologicalComplex`: the evaluation functors
-  preserve conflations.
-* `TauCeti.ExactStructure.IsConflationExact.mapHomologicalComplex`: a conflation-exact functor
-  induces a conflation-exact functor on complexes.
+* {forward}`TauCeti.ExactStructure.isConflationExact_eval_homologicalComplex`: the evaluation
+  functors preserve conflations.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.mapHomologicalComplex`: a conflation-exact
+  functor induces a conflation-exact functor on complexes.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 9 (the exact structure on chain complexes given
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 9 (the exact structure on chain complexes given
   by the degreewise conflations).
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379--417, Section 1.
 -/
 
@@ -77,7 +85,7 @@ instance [Preadditive C] [HasBinaryBiproducts C] : HasBinaryBiproducts (Homologi
   ⟨fun _ _ => inferInstance⟩
 
 /-- A short complex of homological complexes which is a kernel–cokernel pair in every degree is
-a kernel–cokernel pair: kernels and cokernels in `HomologicalComplex C c` may be computed
+a kernel–cokernel pair: kernels and cokernels in {lean}`HomologicalComplex C c` may be computed
 degreewise. -/
 theorem IsKernelCokernelPair.of_eval [HasZeroMorphisms C]
     {S : ShortComplex (HomologicalComplex C c)}
@@ -124,7 +132,7 @@ private def homologicalComplexConflationClass : ConflationClass (HomologicalComp
 variable {E c}
 
 /-- A morphism of complexes which is an inflation in every degree is the first map of a
-degreewise conflation, whose second map is its cokernel in `HomologicalComplex C c`. -/
+degreewise conflation, whose second map is its cokernel in {lean}`HomologicalComplex C c`. -/
 private theorem homologicalComplexConflationClass_isInflation_iff
     {K L : HomologicalComplex C c} (f : K ⟶ L) :
     (homologicalComplexConflationClass E c).IsInflation f ↔ ∀ i, E.IsInflation (f.f i) := by
@@ -152,7 +160,7 @@ private theorem homologicalComplexConflationClass_isInflation_iff
       ((ConflationClass.isInflation_iff _ _).2 (hf i))
 
 /-- A morphism of complexes which is a deflation in every degree is the second map of a
-degreewise conflation, whose first map is its kernel in `HomologicalComplex C c`. -/
+degreewise conflation, whose first map is its kernel in {lean}`HomologicalComplex C c`. -/
 private theorem homologicalComplexConflationClass_isDeflation_iff
     {K L : HomologicalComplex C c} (f : K ⟶ L) :
     (homologicalComplexConflationClass E c).IsDeflation f ↔ ∀ i, E.IsDeflation (f.f i) := by
@@ -181,8 +189,8 @@ private theorem homologicalComplexConflationClass_isDeflation_iff
 
 variable (E c)
 
-/-- **The degreewise exact structure on homological complexes.** A short complex of complexes
-is a conflation when it is a conflation of `E` in every degree. -/
+/-- *The degreewise exact structure on homological complexes.* A short complex of complexes
+is a conflation when it is a conflation of {lean}`E` in every degree. -/
 noncomputable def homologicalComplex : ExactStructure (HomologicalComplex C c) where
   toConflationClass := homologicalComplexConflationClass E c
   isInflation_id K := (homologicalComplexConflationClass_isInflation_iff _).2 fun i => by

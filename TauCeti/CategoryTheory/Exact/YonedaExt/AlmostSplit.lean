@@ -9,28 +9,32 @@ public import TauCeti.CategoryTheory.AlmostSplit.Uniqueness
 public import TauCeti.CategoryTheory.Exact.Opposite
 public import TauCeti.CategoryTheory.Exact.YonedaExt.Basic
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-split conflations
 
-A conflation of an exact category is *almost split* when, as a short complex, it satisfies
-`CategoryTheory.ShortComplex.IsAlmostSplit`: its inflation is left almost split and its deflation
-is right almost split. Its end terms are then automatically indecomposable, with local
-endomorphism rings (`TauCeti.IsLeftAlmostSplit.isLocalRing_end`,
-`TauCeti.IsRightAlmostSplit.isLocalRing_end`).
+A conflation of an exact category is _almost split_ when, as a short complex, it satisfies
+{name}`CategoryTheory.ShortComplex.IsAlmostSplit`: its inflation is left almost split and its
+deflation is right almost split. Its end terms are then automatically indecomposable, with local
+endomorphism rings ({name}`TauCeti.IsLeftAlmostSplit.isLocalRing_end`,
+{name}`TauCeti.IsRightAlmostSplit.isLocalRing_end`).
 
-This file recognizes such conflations through one lifting property or through `Ext¹`, with no
-ambient abelian category and without enough projectives or injectives, which is the generality
-needed for Auslander–Reiten duality in an exact category:
+This file recognizes such conflations through one lifting property or through
+$`\operatorname{Ext}^1`, with no ambient abelian category and without enough projectives or
+injectives, which is the generality needed for Auslander–Reiten duality in an exact category:
 
 * one lifting property implies the other, as soon as the opposite end has a local endomorphism
   ring;
-* **the extension-class criterion**: a conflation `e : X ⟶ Y ⟶ Z` with `End Z` local is almost
-  split exactly when its class `[e] ∈ Ext¹_E(Z, X)` is nonzero and is killed by cobase change along
-  every morphism out of `X` that is not a split monomorphism. Dually, when `End X` is local, it is
-  almost split exactly when `[e]` is nonzero and killed by base change along every morphism into
-  `Z` that is not a split epimorphism. In a Krull-Schmidt category the locality hypotheses are
-  indecomposability of the end terms;
+* *the extension-class criterion*: a conflation $`e : X \longrightarrow Y \longrightarrow Z` with
+  $`\operatorname{End} Z` local is almost split exactly when its class
+  $`[e] \in \operatorname{Ext}^1_E(Z, X)` is nonzero and is killed by cobase change along every
+  morphism out of $`X` that is not a split monomorphism. Dually, when $`\operatorname{End} X` is
+  local, it is almost split exactly when $`[e]` is nonzero and killed by base change along every
+  morphism into $`Z` that is not a split epimorphism. In a Krull-Schmidt category the locality
+  hypotheses are indecomposability of the end terms;
 * every nonzero class with a common endpoint can reach the almost-split class by pushout or
   pullback at the other endpoint. At either endpoint, the classes killed by its radical
   endomorphisms are exactly the pushouts or pullbacks of the almost-split class by endomorphisms
@@ -39,42 +43,46 @@ needed for Auslander–Reiten duality in an exact category:
 * an almost-split conflation is determined up to isomorphism of conflations by either of its end
   terms.
 
-`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_isLeftAlmostSplit_f` and
-`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_isRightAlmostSplit_g` are the canonical locality
-criteria for a conflation. For a short exact sequence of an abelian category, use
-`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_isLeftAlmostSplit` and
-`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_isRightAlmostSplit`, which need no
-conflation, and `CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_extClass` for the
-corresponding criterion through Mathlib's `CategoryTheory.ShortComplex.ShortExact.extClass`.
+{forward}`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_isLeftAlmostSplit_f` and
+{forward}`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_isRightAlmostSplit_g` are the canonical
+locality criteria for a conflation. For a short exact sequence of an abelian category, use
+{name (scope := "TauCeti.CategoryTheory.AlmostSplit.Minimal")}`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_isLeftAlmostSplit`
+and
+{name (scope := "TauCeti.CategoryTheory.AlmostSplit.Minimal")}`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_isRightAlmostSplit`,
+which need no conflation, and
+{name (scope := "TauCeti.CategoryTheory.AlmostSplit.Ext")}`CategoryTheory.ShortComplex.ShortExact.isAlmostSplit_iff_extClass`
+for the corresponding criterion through Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass")}`CategoryTheory.ShortComplex.ShortExact.extClass`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.Extension.isRightAlmostSplit_g_of_isLeftAlmostSplit_f` and
-  `TauCeti.ExactStructure.Extension.isLeftAlmostSplit_f_of_isRightAlmostSplit_g`: one lifting
-  property implies the other.
-* `TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pushout`,
-  `TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pullback`, and, in a Krull-Schmidt
-  category, `TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pushout_of_indecomposable` and
-  `TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pullback_of_indecomposable`: the
+* {forward}`TauCeti.ExactStructure.Extension.isRightAlmostSplit_g_of_isLeftAlmostSplit_f` and
+  {forward}`TauCeti.ExactStructure.Extension.isLeftAlmostSplit_f_of_isRightAlmostSplit_g`: one
+  lifting property implies the other.
+* {forward}`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pushout`,
+  {forward}`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pullback`, and, in a
+  Krull-Schmidt category,
+  {forward}`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pushout_of_indecomposable` and
+  {forward}`TauCeti.ExactStructure.Extension.isAlmostSplit_iff_ext1_pullback_of_indecomposable`: the
   extension-class criterion.
-* `TauCeti.ExactStructure.Extension.not_isAlmostSplit_of_mk_eq_zero`: a split conflation is never
-  almost split.
-* `TauCeti.ExactStructure.Extension.exists_pushout_eq_mk_of_isRightAlmostSplit` and
-  `TauCeti.ExactStructure.Extension.exists_pullback_eq_mk_of_isLeftAlmostSplit`: a nonzero class
-  with a common endpoint reaches the almost-split class.
-* `TauCeti.ExactStructure.Extension.forall_radical_pushout_eq_zero_iff` and
-  `TauCeti.ExactStructure.Extension.forall_radical_pullback_eq_zero_iff`: the endpoint radical
-  annihilators are generated by the almost-split class.
-* `TauCeti.ExactStructure.isIso_of_isAlmostSplit_of_isIso_τ₃`,
-  `TauCeti.ExactStructure.isIso_of_isAlmostSplit_of_isIso_τ₁`,
-  `TauCeti.ExactStructure.exists_iso_τ₃_eq_of_isAlmostSplit`, and
-  `TauCeti.ExactStructure.exists_iso_τ₁_eq_of_isAlmostSplit`: uniqueness at each end.
+* {forward}`TauCeti.ExactStructure.Extension.not_isAlmostSplit_of_mk_eq_zero`: a split conflation is
+  never almost split.
+* {forward}`TauCeti.ExactStructure.Extension.exists_pushout_eq_mk_of_isRightAlmostSplit` and
+  {forward}`TauCeti.ExactStructure.Extension.exists_pullback_eq_mk_of_isLeftAlmostSplit`: a nonzero
+  class with a common endpoint reaches the almost-split class.
+* {forward}`TauCeti.ExactStructure.Extension.forall_radical_pushout_eq_zero_iff` and
+  {forward}`TauCeti.ExactStructure.Extension.forall_radical_pullback_eq_zero_iff`: the endpoint
+  radical annihilators are generated by the almost-split class.
+* {forward}`TauCeti.ExactStructure.isIso_of_isAlmostSplit_of_isIso_τ₃`,
+  {forward}`TauCeti.ExactStructure.isIso_of_isAlmostSplit_of_isIso_τ₁`,
+  {forward}`TauCeti.ExactStructure.exists_iso_τ₃_eq_of_isAlmostSplit`, and
+  {forward}`TauCeti.ExactStructure.exists_iso_τ₁_eq_of_isAlmostSplit`: uniqueness at each end.
 
 ## References
 
-* O. Iyama, H. Nakaoka, Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka, Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   arXiv:1805.03776v3, Theorem 2.9 and Propositions 2.10 and 2.14(2).
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995), V.1.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995), V.1.
 -/
 
 public section
@@ -97,8 +105,8 @@ open Preadditive
 
 variable {X Z : C}
 
-/-- **A conflation with left almost split inflation and local right-hand endomorphism ring has
-right almost split deflation.** -/
+/-- *A conflation with left almost split inflation and local right-hand endomorphism ring has
+right almost split deflation.* -/
 theorem isRightAlmostSplit_g_of_isLeftAlmostSplit_f [IsLocalRing (End Z)] (e : E.Extension Z X)
     (hf : IsLeftAlmostSplit e.f) : IsRightAlmostSplit e.g := by
   have hg : ¬ IsSplitEpi e.g := fun hg ↦ hf.not_isSplitMono <|
@@ -123,8 +131,8 @@ theorem isRightAlmostSplit_g_of_isLeftAlmostSplit_f [IsLocalRing (End Z)] (e : E
     simp [comp_add, reassoc_of% h₃, reassoc_of% h₄, sub_comp, Extension.pullbackFst_g]
   exact (isSplitEpi_or_isSplitEpi_of_add_eq_id hid).elim hg hu
 
-/-- **A conflation with right almost split deflation and local left-hand endomorphism ring has left
-almost split inflation.** -/
+/-- *A conflation with right almost split deflation and local left-hand endomorphism ring has left
+almost split inflation.* -/
 theorem isLeftAlmostSplit_f_of_isRightAlmostSplit_g [IsLocalRing (End X)] (e : E.Extension Z X)
     (hg : IsRightAlmostSplit e.g) : IsLeftAlmostSplit e.f := by
   have hf : ¬ IsSplitMono e.f := fun hf ↦ hg.not_isSplitEpi <|
@@ -180,7 +188,7 @@ theorem isRightAlmostSplit_g_iff_ext1 (e : E.Extension Z X) :
   simp only [isRightAlmostSplit_iff, ne_eq, Ext1.mk_eq_zero_iff_isSplitEpi,
     Ext1.mk_pullback_eq_zero_iff]
 
-/-- **The extension-class criterion.** A conflation with local right-hand endomorphism ring is
+/-- *The extension-class criterion.* A conflation with local right-hand endomorphism ring is
 almost split exactly when its class is nonzero and is killed by cobase change along every morphism
 out of the first term that is not a split monomorphism. -/
 theorem isAlmostSplit_iff_ext1_pushout [IsLocalRing (End Z)] (e : E.Extension Z X) :
@@ -188,7 +196,7 @@ theorem isAlmostSplit_iff_ext1_pushout [IsLocalRing (End Z)] (e : E.Extension Z 
       ∀ (W : C) (v : X ⟶ W), ¬ IsSplitMono v → (Ext1.mk e).pushout v = 0 :=
   e.isAlmostSplit_iff_isLeftAlmostSplit_f.trans e.isLeftAlmostSplit_f_iff_ext1
 
-/-- **The extension-class criterion, from the right-hand end.** A conflation with local left-hand
+/-- *The extension-class criterion, from the right-hand end.* A conflation with local left-hand
 endomorphism ring is almost split exactly when its class is nonzero and is killed by base change
 along every morphism into the last term that is not a split epimorphism. -/
 theorem isAlmostSplit_iff_ext1_pullback [IsLocalRing (End X)] (e : E.Extension Z X) :
@@ -196,7 +204,7 @@ theorem isAlmostSplit_iff_ext1_pullback [IsLocalRing (End X)] (e : E.Extension Z
       ∀ (W : C) (u : W ⟶ Z), ¬ IsSplitEpi u → (Ext1.mk e).pullback u = 0 :=
   e.isAlmostSplit_iff_isRightAlmostSplit_g.trans e.isRightAlmostSplit_g_iff_ext1
 
-/-- **The extension-class criterion in a Krull-Schmidt exact category.** A conflation with
+/-- *The extension-class criterion in a Krull-Schmidt exact category.* A conflation with
 indecomposable right-hand end is almost split exactly when its class is nonzero and is killed by
 cobase change along every morphism out of the first term that is not a split monomorphism. The
 left-hand end of an almost-split conflation is automatically indecomposable. -/
@@ -207,7 +215,7 @@ theorem isAlmostSplit_iff_ext1_pushout_of_indecomposable [HasFiniteBiproducts C]
   have := (IsKrullSchmidt.indecomposable_iff_isLocalRing_end Z).mp hZ
   e.isAlmostSplit_iff_ext1_pushout
 
-/-- **The extension-class criterion in a Krull-Schmidt exact category, from the right-hand end.** A
+/-- *The extension-class criterion in a Krull-Schmidt exact category, from the right-hand end.* A
 conflation with indecomposable left-hand end is almost split exactly when its class is nonzero and
 is killed by base change along every morphism into the last term that is not a split epimorphism.
 The right-hand end of an almost-split conflation is automatically indecomposable. -/
@@ -218,7 +226,7 @@ theorem isAlmostSplit_iff_ext1_pullback_of_indecomposable [HasFiniteBiproducts C
   have := (IsKrullSchmidt.indecomposable_iff_isLocalRing_end X).mp hX
   e.isAlmostSplit_iff_ext1_pullback
 
-/-- **A split conflation is never almost split**, since its class vanishes. -/
+/-- *A split conflation is never almost split*, since its class vanishes. -/
 theorem not_isAlmostSplit_of_mk_eq_zero (e : E.Extension Z X) (he : Ext1.mk e = 0) :
     ¬ e.shortComplex.IsAlmostSplit := fun h ↦
   (e.isLeftAlmostSplit_f_iff_ext1.mp h.isLeftAlmostSplit_f).1 he
@@ -229,8 +237,9 @@ section Factorization
 
 variable {A T : C}
 
-/-- If the deflation of `e : T ⟶ Y ⟶ A` is right almost split, every nonzero class
-`ξ ∈ Ext¹_E(A, X)` is carried onto `[e]` by cobase change along some `a : X ⟶ T`. -/
+/-- If the deflation of $`e : T \longrightarrow Y \longrightarrow A` is right almost split, every
+nonzero class $`\xi \in \operatorname{Ext}^1_E(A, X)` is carried onto $`[e]` by cobase change along
+some $`a : X \longrightarrow T`. -/
 theorem exists_pushout_eq_mk_of_isRightAlmostSplit (e : E.Extension A T)
     (he : IsRightAlmostSplit e.g) {X : C} {ξ : E.Ext1 A X} (hξ : ξ ≠ 0) :
     ∃ a : X ⟶ T, ξ.pushout a = Ext1.mk e := by
@@ -242,8 +251,9 @@ theorem exists_pushout_eq_mk_of_isRightAlmostSplit (e : E.Extension A T)
     rw [Ext1.pushout_mk_eq_pullback_mk (c := 𝟙 A) t (e.isKernelCokernelPair.lift_f _ _).symm
       (by rw [ht, Category.comp_id]), Ext1.pullback_id]
 
-/-- If the inflation of `e : T ⟶ Y ⟶ A` is left almost split, every nonzero class
-`η ∈ Ext¹_E(B, T)` is carried onto `[e]` by base change along some `c : A ⟶ B`. -/
+/-- If the inflation of $`e : T \longrightarrow Y \longrightarrow A` is left almost split, every
+nonzero class $`\eta \in \operatorname{Ext}^1_E(B, T)` is carried onto $`[e]` by base change along
+some $`c : A \longrightarrow B`. -/
 theorem exists_pullback_eq_mk_of_isLeftAlmostSplit (e : E.Extension A T)
     (he : IsLeftAlmostSplit e.f) {B : C} {η : E.Ext1 B T} (hη : η ≠ 0) :
     ∃ c : A ⟶ B, η.pullback c = Ext1.mk e := by
@@ -305,8 +315,8 @@ end Extension
 
 variable {S S' : ShortComplex C}
 
-/-- **A morphism of almost-split conflations that is invertible at the right-hand end is
-invertible.** -/
+/-- *A morphism of almost-split conflations that is invertible at the right-hand end is
+invertible.* -/
 theorem isIso_of_isAlmostSplit_of_isIso_τ₃ (E : ExactStructure C) (hS : E.Conflation S)
     (hS' : E.Conflation S') (ha : S.IsAlmostSplit) (ha' : S'.IsAlmostSplit) (φ : S ⟶ S')
     [IsIso φ.τ₃] : IsIso φ := by
@@ -314,7 +324,7 @@ theorem isIso_of_isAlmostSplit_of_isIso_τ₃ (E : ExactStructure C) (hS : E.Con
   have : IsIso φ.τ₂ := E.isIso₂_of_conflation_of_isIso₁₃ φ hS hS'
   exact ShortComplex.isIso_of_isIso φ
 
-/-- **Uniqueness of the almost-split conflation at a given right-hand end**: an isomorphism between
+/-- *Uniqueness of the almost-split conflation at a given right-hand end*: an isomorphism between
 the right-hand ends of two almost-split conflations is realized by an isomorphism of
 conflations. -/
 theorem exists_iso_τ₃_eq_of_isAlmostSplit (E : ExactStructure C) (hS : E.Conflation S)
@@ -327,8 +337,8 @@ theorem exists_iso_τ₃_eq_of_isAlmostSplit (E : ExactStructure C) (hS : E.Conf
   have := E.isIso_of_isAlmostSplit_of_isIso_τ₃ hS hS' ha ha' φ
   exact ⟨asIso φ, hφ⟩
 
-/-- **A morphism of almost-split conflations that is invertible at the left-hand end is
-invertible**, by passage to the opposite exact structure. -/
+/-- *A morphism of almost-split conflations that is invertible at the left-hand end is
+invertible*, by passage to the opposite exact structure. -/
 theorem isIso_of_isAlmostSplit_of_isIso_τ₁ (E : ExactStructure C) (hS : E.Conflation S)
     (hS' : E.Conflation S') (ha : S.IsAlmostSplit) (ha' : S'.IsAlmostSplit) (φ : S ⟶ S')
     [IsIso φ.τ₁] : IsIso φ := by
@@ -342,7 +352,7 @@ theorem isIso_of_isAlmostSplit_of_isIso_τ₁ (E : ExactStructure C) (hS : E.Con
     (inferInstanceAs (IsIso ((ShortComplex.π₁ : _ ⥤ _).map (ShortComplex.opMap φ))))
   exact ShortComplex.isIso_of_isIso φ
 
-/-- **Uniqueness of the almost-split conflation at a given left-hand end**: an isomorphism between
+/-- *Uniqueness of the almost-split conflation at a given left-hand end*: an isomorphism between
 the left-hand ends of two almost-split conflations is realized by an isomorphism of conflations. -/
 theorem exists_iso_τ₁_eq_of_isAlmostSplit (E : ExactStructure C) (hS : E.Conflation S)
     (hS' : E.Conflation S') (ha : S.IsAlmostSplit) (ha' : S'.IsAlmostSplit) (e : S.X₁ ≅ S'.X₁) :

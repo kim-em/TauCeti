@@ -10,15 +10,17 @@ public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.MinusSimpl
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.TopPositive
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Interval.Top
 
+set_option doc.verso true
+
 /-!
 # Realization of horizontal composition into top-preserving walking-adjunction cells
 
-Realizing horizontal composition into the negative-to-positive hom-category `hom(-,+)` of the
+Realizing horizontal composition into the negative-to-positive hom-category $`\hom(-,+)` of the
 Schanuel–Street walking adjunction intertwines top-preserving ordinal sum (for positive
 endomorphisms on the right) and both interval gluing and opposite bottom-preserving ordinal action
 (for negative endomorphisms on the left) with horizontal composition in reversed factor order.
 All three comparisons hold on the full two-variable composition functors, covering empty
-positive and negative endopaths as well as the one-vertex ordinal `[0]`. For top-preserving
+positive and negative endopaths as well as the one-vertex ordinal $`[0]`. For top-preserving
 ordinal sum and interval gluing, object formulas, arbitrary pairs of morphisms, and both
 one-variable whiskering specializations are also given. For the opposite bottom-preserving
 action, the existing endpoint-gluing duality lemmas reduce object and morphism calculations
@@ -26,13 +28,14 @@ to the interval-gluing formulas.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse Robin Carlier's ordinal sum in Mathlib and Tau Ceti's strict inverse identity
-`topOrdinal_comp_topSimplex`, endpoint gluing, cut duality, and finite-order top/bottom duality.
+{name (full := TauCeti.WalkingAdjunction.topOrdinal_comp_topSimplex)}`topOrdinal_comp_topSimplex`,
+endpoint gluing, cut duality, and finite-order top/bottom duality.
 -/
 
 public noncomputable section
@@ -52,7 +55,7 @@ private theorem comp_topSimplex_eq_of_eq_comp_topOrdinal
 /-! ### Positive-on-right composition via top-preserving ordinal sum -/
 
 /-- Realization carries top-preserving ordinal sum to the full horizontal composition functor
-`hom(-,+) × hom(+,+) → hom(-,+)`, reversing its factors. Empty augmented ordinals are
+$`\hom(-,+) \times \hom(+,+) \to \hom(-,+)`, reversing its factors. Empty augmented ordinals are
 included. -/
 theorem ordinalSum_comp_topSimplex :
     TopPreserving.ordinalSum ⋙ topSimplex =
@@ -129,7 +132,8 @@ theorem ordinalSum_const_right_comp_topSimplex (X : TopPreserving) :
 /-! ### Negative-on-left composition via interval gluing -/
 
 /-- Realization carries top-interval gluing to the full horizontal composition functor
-`hom(-,-) × hom(-,+) → hom(-,+)`, reversing its factors and converting intervals via `uncut`. -/
+$`\hom(-,-) \times \hom(-,+) \to \hom(-,+)`, reversing its factors and converting intervals via
+{name}`uncut`. -/
 theorem topInterval_comp_topSimplex :
     EndpointGluing.topInterval ⋙ topSimplex =
       (topSimplex.prod (uncut ⋙ minusSimplex)) ⋙
@@ -207,7 +211,8 @@ theorem topInterval_const_right_comp_topSimplex (I : EndpointPreserving) :
 /-! ### Negative-on-left composition via opposite bottom-preserving ordinal action -/
 
 /-- Realization carries the dualized opposite bottom-preserving ordinal action to the full
-horizontal composition functor `hom(-,-) × hom(-,+) → hom(-,+)`, reversing its factors. -/
+horizontal composition functor $`\hom(-,-) \times \hom(-,+) \to \hom(-,+)`, reversing its factors.
+-/
 theorem botPreservingOrdinalSum_op_comp_topSimplex :
     (topPreservingOpToBotPreserving.rightOp.prod (𝟭 AugmentedSimplexCategoryᵒᵖ) ⋙
       (prodOpEquiv BotPreserving AugmentedSimplexCategory).inverse ⋙

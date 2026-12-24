@@ -6,42 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.FiberedCategory.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isofibrations
 
-A functor `p : 𝒳 ⥤ 𝒮` is an **isofibration** (`CategoryTheory.Functor.IsIsofibration`) if every
-isomorphism `e : R ≅ p.obj a` in the base admits an isomorphic lift `φ : b ≅ a` in `𝒳`.
+A functor $`p : \mathcal{X} \to \mathcal{S}` is an *isofibration*
+({forward}`CategoryTheory.Functor.IsIsofibration`) if every isomorphism $`e : R \cong p(a)` in the
+base admits an isomorphic lift $`\varphi : b \cong a` in $`\mathcal{X}`.
 
-Isofibrations are self-dual (`p.op.IsIsofibration ↔ p.IsIsofibration`), include all fibrations
-and opfibrations (`IsFibered` and `p.op.IsFibered`), and are closed under identity, composition,
-and products. In the theory of fibered categories and equipments, isofibrations are the natural
-hypothesis under which fibrations and fiberwise equivalences transfer across equivalences over a
-base equivalence (see `TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Basic`).
+Isofibrations are self-dual
+($`p^{\mathrm{op}} \text{ is an isofibration} \iff p \text{ is an isofibration}`), include all
+fibrations and opfibrations ({name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` and
+{name (full := CategoryTheory.Functor.IsFibered)}`IsFibered` for $`p^{\mathrm{op}}` (p.op)), and are
+closed under identity, composition, and products. In the theory of fibered categories and
+equipments, isofibrations are the natural hypothesis under which fibrations and fiberwise
+equivalences transfer across equivalences over a base equivalence (see
+{module -checked}`TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Basic`).
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.IsIsofibration`: class asserting that base isomorphisms lift to
+* {forward}`CategoryTheory.Functor.IsIsofibration`: class asserting that base isomorphisms lift to
   isomorphisms in the total category.
-* `CategoryTheory.Functor.IsIsofibration.iff_exists_iso_lift` and
-  `CategoryTheory.Functor.IsIsofibration.iff_exists_iso_lift_dom`: equivalent characterizations
-  lifting isomorphisms into and out of `p.obj a`.
-* `CategoryTheory.Functor.IsIsofibration.iff_exists_isStronglyCartesian_iso` and
-  `CategoryTheory.Functor.IsIsofibration.iff_exists_isStronglyCocartesian_iso`: characterizations
-  via strongly cartesian and strongly cocartesian lifts of isomorphisms.
-* `CategoryTheory.Functor.IsIsofibration.of_isFibered` and
-  `CategoryTheory.Functor.IsIsofibration.of_isFibered_op`: fibrations and opfibrations are
+* {forward}`CategoryTheory.Functor.IsIsofibration.iff_exists_iso_lift` and
+  {forward}`CategoryTheory.Functor.IsIsofibration.iff_exists_iso_lift_dom`: equivalent
+  characterizations lifting isomorphisms into and out of $`p(a)`.
+* {forward}`CategoryTheory.Functor.IsIsofibration.iff_exists_isStronglyCartesian_iso` and
+  {forward}`CategoryTheory.Functor.IsIsofibration.iff_exists_isStronglyCocartesian_iso`:
+  characterizations via strongly cartesian and strongly cocartesian lifts of isomorphisms.
+* {forward}`CategoryTheory.Functor.IsIsofibration.of_isFibered` and
+  {forward}`CategoryTheory.Functor.IsIsofibration.of_isFibered_op`: fibrations and opfibrations are
   isofibrations.
-* `CategoryTheory.Functor.IsIsofibration.op_iff`: duality for opposite functors.
-* `CategoryTheory.Functor.IsIsofibration.id`, `comp`, `prod`, `prod_fst`, `prod_snd`: closure
-  and basic product projection witnesses.
+* {forward}`CategoryTheory.Functor.IsIsofibration.op_iff`: duality for opposite functors.
+* {forward}`CategoryTheory.Functor.IsIsofibration.id`,
+  {forward (full := CategoryTheory.Functor.IsIsofibration.comp)}`comp`,
+  {forward (full := CategoryTheory.Functor.IsIsofibration.prod)}`prod`,
+  {forward (full := CategoryTheory.Functor.IsIsofibration.prod_fst)}`prod_fst`,
+  {forward (full := CategoryTheory.Functor.IsIsofibration.prod_snd)}`prod_snd`: closure and basic
+  product projection witnesses.
 
 ## References
 
-* A. Joyal and R. Street, *Pullbacks equivalent to pseudopullbacks*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **34** (1993), no. 2, 153–156.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
+* A. Joyal and R. Street, _Pullbacks equivalent to pseudopullbacks_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *34* (1993), no. 2, 153–156.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
 -/
 
 public section
@@ -52,34 +63,36 @@ namespace CategoryTheory.Functor
 
 variable {𝒮 : Type*} {𝒳 : Type*} [Category* 𝒮] [Category* 𝒳]
 
-/-- A functor `p : 𝒳 ⥤ 𝒮` is an *isofibration* if every isomorphism `e : R ≅ p.obj a` in `𝒮`
-lifts to an isomorphism `φ : b ≅ a` in `𝒳`. -/
+/-- A functor {lean}`p : 𝒳 ⥤ 𝒮` is an _isofibration_ if every isomorphism $`e : R \cong p(a)` in
+{lean}`𝒮` lifts to an isomorphism $`\varphi : b \cong a` in {lean}`𝒳`. -/
 class IsIsofibration (p : 𝒳 ⥤ 𝒮) : Prop where
   exists_iso_lift' {a : 𝒳} {R : 𝒮} (e : R ≅ p.obj a) :
     ∃ (b : 𝒳) (φ : b ≅ a), p.IsHomLift e.hom φ.hom
 
 namespace IsIsofibration
 
-/-- Lift an isomorphism `e : R ≅ S` along `ha : p.obj a = S` to an isomorphism `φ : b ≅ a`. -/
+/-- Lift an isomorphism $`e : R \cong S` along {lean}`ha : p.obj a = S` to an isomorphism
+$`\varphi : b \cong a`. -/
 lemma exists_iso_lift (p : 𝒳 ⥤ 𝒮) [p.IsIsofibration] {a : 𝒳} {R S : 𝒮} (ha : p.obj a = S)
     (e : R ≅ S) : ∃ (b : 𝒳) (φ : b ≅ a), p.IsHomLift e.hom φ.hom := by
   subst ha
   exact exists_iso_lift' e
 
-/-- A functor `p : 𝒳 ⥤ 𝒮` is an isofibration iff every isomorphism into `p.obj a` lifts to an
-isomorphism into `a`. -/
+/-- A functor {lean}`p : 𝒳 ⥤ 𝒮` is an isofibration iff every isomorphism into $`p(a)` lifts to an
+isomorphism into $`a`. -/
 lemma iff_exists_iso_lift (p : 𝒳 ⥤ 𝒮) :
     p.IsIsofibration ↔
       ∀ (a : 𝒳) (R : 𝒮) (e : R ≅ p.obj a), ∃ (b : 𝒳) (φ : b ≅ a), p.IsHomLift e.hom φ.hom :=
   ⟨fun _ _ _ e => exists_iso_lift' e, fun h => ⟨fun e => h _ _ e⟩⟩
 
-/-- Lift an isomorphism `e : R ≅ S` along `ha : p.obj a = R` to an isomorphism `φ : a ≅ b`. -/
+/-- Lift an isomorphism $`e : R \cong S` along {lean}`ha : p.obj a = R` to an isomorphism
+$`\varphi : a \cong b`. -/
 lemma exists_iso_lift_dom (p : 𝒳 ⥤ 𝒮) [p.IsIsofibration] {a : 𝒳} {R S : 𝒮} (ha : p.obj a = R)
     (e : R ≅ S) : ∃ (b : 𝒳) (φ : a ≅ b), p.IsHomLift e.hom φ.hom := by
   obtain ⟨b, ψ, hψ⟩ := exists_iso_lift p ha e.symm
   exact ⟨b, ψ.symm, IsHomLift.inv_lift_inv p e.symm ψ⟩
 
-/-- Construct an `IsIsofibration` instance from lifts of isomorphisms out of `p.obj a`. -/
+/-- Construct an {name}`IsIsofibration` instance from lifts of isomorphisms out of $`p(a)`. -/
 lemma of_exists_iso_lift_dom {p : 𝒳 ⥤ 𝒮}
     (h : ∀ (a : 𝒳) (S : 𝒮) (e : p.obj a ≅ S), ∃ (b : 𝒳) (φ : a ≅ b), p.IsHomLift e.hom φ.hom) :
     p.IsIsofibration where
@@ -87,14 +100,14 @@ lemma of_exists_iso_lift_dom {p : 𝒳 ⥤ 𝒮}
     obtain ⟨b, φ, hφ⟩ := h a R e.symm
     exact ⟨b, φ.symm, IsHomLift.inv_lift_inv p e.symm φ⟩
 
-/-- A functor `p : 𝒳 ⥤ 𝒮` is an isofibration iff every isomorphism out of `p.obj a` lifts to an
-isomorphism out of `a`. -/
+/-- A functor {lean}`p : 𝒳 ⥤ 𝒮` is an isofibration iff every isomorphism out of $`p(a)` lifts to
+an isomorphism out of $`a`. -/
 lemma iff_exists_iso_lift_dom (p : 𝒳 ⥤ 𝒮) :
     p.IsIsofibration ↔
       ∀ (a : 𝒳) (S : 𝒮) (e : p.obj a ≅ S), ∃ (b : 𝒳) (φ : a ≅ b), p.IsHomLift e.hom φ.hom :=
   ⟨fun _ _ _ e => exists_iso_lift_dom p rfl e, of_exists_iso_lift_dom⟩
 
-/-- A functor is an isofibration iff every isomorphism into `p.obj a` admits a strongly cartesian
+/-- A functor is an isofibration iff every isomorphism into $`p(a)` admits a strongly cartesian
 lift. -/
 lemma iff_exists_isStronglyCartesian_iso (p : 𝒳 ⥤ 𝒮) :
     p.IsIsofibration ↔
@@ -118,7 +131,7 @@ instance op (p : 𝒳 ⥤ 𝒮) [p.IsIsofibration] : p.op.IsIsofibration where
     have : p.IsHomLift e.hom.unop φ.hom := hφ
     exact ⟨Opposite.op b, φ.op, IsHomLift.op (p := p) e.hom.unop φ.hom⟩
 
-/-- If `p.op` is an isofibration, then so is `p`. -/
+/-- If {lean}`p.op` is an isofibration, then so is {lean}`p`. -/
 lemma of_op (p : 𝒳 ⥤ 𝒮) [p.op.IsIsofibration] : p.IsIsofibration where
   exists_iso_lift' {a R} e := by
     obtain ⟨b, φ, hφ⟩ := exists_iso_lift_dom p.op (R := Opposite.op (p.obj a)) rfl e.op
@@ -130,7 +143,7 @@ lemma of_op (p : 𝒳 ⥤ 𝒮) [p.op.IsIsofibration] : p.IsIsofibration where
 lemma op_iff (p : 𝒳 ⥤ 𝒮) : p.op.IsIsofibration ↔ p.IsIsofibration :=
   ⟨fun _ => of_op p, fun _ => inferInstance⟩
 
-/-- A functor is an isofibration iff every isomorphism out of `p.obj a` admits a strongly
+/-- A functor is an isofibration iff every isomorphism out of $`p(a)` admits a strongly
 cocartesian lift. -/
 lemma iff_exists_isStronglyCocartesian_iso (p : 𝒳 ⥤ 𝒮) :
     p.IsIsofibration ↔
@@ -155,7 +168,7 @@ instance of_isFibered (p : 𝒳 ⥤ 𝒮) [p.IsFibered] : p.IsIsofibration :=
   (iff_exists_isStronglyCartesian_iso p).mpr fun a R e =>
     (IsFibered.iff_exists_isStronglyCartesian p).mp inferInstance a R e.hom
 
-/-- Every opfibered functor (`p.op.IsFibered`) is an isofibration. -/
+/-- Every opfibered functor ({lean}`p.op.IsFibered`) is an isofibration. -/
 instance of_isFibered_op (p : 𝒳 ⥤ 𝒮) [p.op.IsFibered] : p.IsIsofibration :=
   of_op p
 

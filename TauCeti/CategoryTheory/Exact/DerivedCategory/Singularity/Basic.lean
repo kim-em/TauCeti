@@ -12,46 +12,50 @@ public import TauCeti.CategoryTheory.Exact.HomologicalComplex.Projective.Basic
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.MappingCone
 public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Mk
 public import Mathlib.CategoryTheory.Triangulated.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singularity category of an exact category
 
-Let `E` be an exact structure on an additive category `C`. The bounded complexes of `E`-projective
-objects define a triangulated subcategory `Kᵇ(proj E)` of the bounded derived category `Dᵇ(E)`
-(`TauCeti.ExactStructure.boundedProjective`): morphisms out of such a complex are computed in the
-homotopy category, since it is left orthogonal to the acyclic complexes (Bühler, Corollary 12.5),
-and the mapping cone of a map of such complexes is again one. The **singularity category** of
-`E` is the Verdier quotient
+Let $`E` be an exact structure on an additive category $`C`. The bounded complexes of
+$`E`-projective objects define a triangulated subcategory $`K^b(\operatorname{proj}(E))` of the
+bounded derived category $`D^b(E)` ({forward}`TauCeti.ExactStructure.boundedProjective`): morphisms
+out of such a complex are computed in the homotopy category, since it is left orthogonal to the
+acyclic complexes (Bühler, Corollary 12.5), and the mapping cone of a map of such complexes is again
+one. The *singularity category* of $`E` is the Verdier quotient
 
-`D_sg(E) = Dᵇ(E) / Kᵇ(proj E)`,
+$`D_{\mathrm{sg}}(E) = D^b(E) / K^b(\operatorname{proj} E)`,
 
 with its localized triangulated structure (Buchweitz). For a Frobenius exact structure, the
-projective objects are the projective-injective ones, and Keller–Vossieck identify `D_sg(E)` with
-the stable category of `E`.
+projective objects are the projective-injective ones, and Keller–Vossieck identify
+$`D_{\mathrm{sg}}(E)` with the stable category of $`E`.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.boundedProjective`: the classes of bounded complexes of projectives in
-  `Dᵇ(E)`, a triangulated subcategory.
-* `TauCeti.ExactStructure.SingularityCategory`: the Verdier quotient `Dᵇ(E) / Kᵇ(proj E)`, with
-  its quotient functor `TauCeti.ExactStructure.SingularityCategory.Q`.
+* {forward}`TauCeti.ExactStructure.boundedProjective`: the classes of bounded complexes of
+  projectives in $`D^b(E)`, a triangulated subcategory.
+* {forward}`TauCeti.ExactStructure.SingularityCategory`: the Verdier quotient
+  $`D^b(E) / K^b(\operatorname{proj}(E))`, with its quotient functor
+  {forward}`TauCeti.ExactStructure.SingularityCategory.Q`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.acyclicBounded_leftOrthogonal_quotient_obj`: a bounded complex of
-  projectives is left orthogonal to the acyclic complexes in `Kᵇ(C)`.
-* `TauCeti.ExactStructure.boundedProjective_Q_obj_singleFunctor_obj`: a projective object in
-  any degree lies in `Kᵇ(proj E)`.
-* `TauCeti.ExactStructure.boundedProjective_trW_Q_map_ιTop`: splitting off the top term of a
-  bounded complex whose lower terms are projective is inverted in the singularity category.
+* {forward}`TauCeti.ExactStructure.acyclicBounded_leftOrthogonal_quotient_obj`: a bounded complex of
+  projectives is left orthogonal to the acyclic complexes in $`K^b(C)`.
+* {forward}`TauCeti.ExactStructure.boundedProjective_Q_obj_singleFunctor_obj`: a projective object
+  in any degree lies in $`K^b(\operatorname{proj}(E))`.
+* {forward}`TauCeti.ExactStructure.boundedProjective_trW_Q_map_ιTop`: splitting off the top term of
+  a bounded complex whose lower terms are projective is inverted in the singularity category.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 1.2.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Corollary 12.5.
-* Bernhard Keller, Dieter Vossieck, *Sous les catégories dérivées*, C. R. Acad. Sci. Paris
-  **305** (1987), 225--228, Example 2.3.
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 1.2.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Corollary 12.5.
+* Bernhard Keller, Dieter Vossieck, _Sous les catégories dérivées_, C. R. Acad. Sci. Paris
+  *305* (1987), 225--228, Example 2.3.
 -/
 
 public section
@@ -65,21 +69,21 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   (E : ExactStructure C)
 
-/-- The objects of `Dᵇ(E)` isomorphic to the class of a bounded complex of `E`-projective objects,
-the image of `Kᵇ(proj E)`. -/
+/-- The objects of $`D^b(E)` isomorphic to the class of a bounded complex of {lean}`E`-projective
+objects, the image of $`K^b(\operatorname{proj}(E))`. -/
 def boundedProjective : ObjectProperty E.BoundedDerivedCategory := fun X ↦
   ∃ K : CochainComplex.Bounded C, (∀ n, E.isProjective (K.obj.X n)) ∧
     Nonempty (X ≅ (BoundedDerivedCategory.Q E).obj ((HomotopyCategory.Bounded.quotient C).obj K))
 
-/-- The objects of `E.boundedProjective` are the classes of bounded complexes of projectives, up
-to isomorphism. -/
+/-- The objects of {lean}`E.boundedProjective` are the classes of bounded complexes of projectives,
+up to isomorphism. -/
 lemma boundedProjective_iff (X : E.BoundedDerivedCategory) :
     E.boundedProjective X ↔ ∃ K : CochainComplex.Bounded C, (∀ n, E.isProjective (K.obj.X n)) ∧
       Nonempty (X ≅ (BoundedDerivedCategory.Q E).obj
         ((HomotopyCategory.Bounded.quotient C).obj K)) :=
   Iff.rfl
 
-/-- The class of a bounded complex of projectives is in `E.boundedProjective`. -/
+/-- The class of a bounded complex of projectives is in {lean}`E.boundedProjective`. -/
 lemma boundedProjective_Q_obj_quotient_obj (K : CochainComplex.Bounded C)
     (hK : ∀ n, E.isProjective (K.obj.X n)) :
     E.boundedProjective ((BoundedDerivedCategory.Q E).obj
@@ -89,8 +93,8 @@ lemma boundedProjective_Q_obj_quotient_obj (K : CochainComplex.Bounded C)
 instance : E.boundedProjective.IsClosedUnderIsomorphisms where
   of_iso e := fun ⟨K, hK, ⟨e'⟩⟩ ↦ ⟨K, hK, ⟨e.symm ≪≫ e'⟩⟩
 
-/-- **The class of a bounded complex of projectives is left orthogonal to the acyclic complexes**
-in `Kᵇ(C)` (Bühler, Corollary 12.5). -/
+/-- *The class of a bounded complex of projectives is left orthogonal to the acyclic complexes*
+in $`K^b(C)` (Bühler, Corollary 12.5). -/
 theorem acyclicBounded_leftOrthogonal_quotient_obj (K : CochainComplex.Bounded C)
     (hK : ∀ n, E.isProjective (K.obj.X n)) :
     E.acyclicBounded.leftOrthogonal ((HomotopyCategory.Bounded.quotient C).obj K) := by
@@ -106,7 +110,7 @@ theorem acyclicBounded_leftOrthogonal_quotient_obj (K : CochainComplex.Bounded C
     ← cancel_mono e.hom]
   simpa [hg] using h0
 
-/-- A projective object placed in any degree is in `E.boundedProjective`. -/
+/-- A projective object placed in any degree is in {lean}`E.boundedProjective`. -/
 theorem boundedProjective_Q_obj_singleFunctor_obj (n : ℤ) {P : C} (hP : E.isProjective P) :
     E.boundedProjective ((BoundedDerivedCategory.Q E).obj
       ((HomotopyCategory.Bounded.singleFunctor C n).obj P)) := by
@@ -161,9 +165,10 @@ instance : E.boundedProjective.IsTriangulated where
   toIsTriangulatedClosed₂ := .of_isTriangulatedClosed₃
 
 variable {E} in
-/-- **Splitting off the top term is inverted in the singularity category**: for a bounded complex
-`K` vanishing above degree `n` whose terms below `n` are projective, the class of the inclusion
-`Kⁿ[-n] ⟶ K` of the top term lies in `E.boundedProjective.trW`. -/
+/-- *Splitting off the top term is inverted in the singularity category*: for a bounded complex
+{lean}`K` vanishing above degree {lean}`n` whose terms below {lean}`n` are projective, the class of
+the inclusion $`K^n[-n] \longrightarrow K` of the top term lies in {lean}`E.boundedProjective.trW`.
+-/
 theorem boundedProjective_trW_Q_map_ιTop (K : CochainComplex C ℤ) (n : ℤ) [K.IsStrictlyLE n]
     (hK : CochainComplex.bounded C K) (hP : ∀ k < n, E.isProjective (K.X k)) :
     E.boundedProjective.trW ((BoundedDerivedCategory.Q E).map
@@ -198,14 +203,14 @@ theorem boundedProjective_trW_Q_map_ιTop (K : CochainComplex C ℤ) (n : ℤ) [
   · exact E.isProjective.prop_of_isZero
       (K.isZero_stupidTrunc_embeddingUpIntLE_X b (by lia))
 
-/-- The **singularity category** `Dᵇ(E) / Kᵇ(proj E)` of an exact category: the Verdier quotient of
-the bounded derived category by the bounded complexes of projectives. -/
+/-- The *singularity category* $`D^b(E) / K^b(\operatorname{proj}(E))` of an exact category: the
+Verdier quotient of the bounded derived category by the bounded complexes of projectives. -/
 abbrev SingularityCategory :=
   E.boundedProjective.trW.Localization
 
 namespace SingularityCategory
 
-/-- The Verdier quotient functor `Dᵇ(E) ⥤ D_sg(E)`. -/
+/-- The Verdier quotient functor $`D^b(E) \to D_{\mathrm{sg}}(E)`. -/
 noncomputable def Q : E.BoundedDerivedCategory ⥤ E.SingularityCategory :=
   E.boundedProjective.trW.Q
 

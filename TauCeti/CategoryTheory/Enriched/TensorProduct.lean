@@ -7,38 +7,46 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Basic
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and tensor products of enriched categories
 
-If `C` is enriched in `V` and `D` is enriched in `W`, then `C × D` is enriched in the product
-monoidal category `V × W`: Hom objects, identities and composition are taken componentwise.
+If $`C` is enriched in $`V` and $`D` is enriched in $`W`, then $`C \times D` is enriched in the
+product monoidal category $`V \times W`: Hom objects, identities and composition are taken
+componentwise.
 
-When `C` and `D` are both enriched in a braided monoidal category `V`, the tensor product functor
-`MonoidalCategory.tensor V : V × V ⥤ V` is monoidal, and transporting the `V × V`-enrichment of
-`C × D` along it gives the tensor product of the two `V`-categories. Its Hom object from `(X, Y)`
-to `(X', Y')` is `(X ⟶[V] X') ⊗ (Y ⟶[V] Y')`, its identities are tensor products of identities,
-and its composition first applies the middle-four interchange `MonoidalCategory.tensorμ`, which
-uses the braiding, and then composes in each factor. For categories enriched in cochain complexes
-the braiding carries the Koszul sign, and this is the tensor product of differential graded
-categories.
+When $`C` and $`D` are both enriched in a braided monoidal category $`V`, the tensor product functor
+{name (full := CategoryTheory.MonoidalCategory.tensor)}`MonoidalCategory.tensor`
+$`V : V \times V \rightsquigarrow V` is monoidal, and transporting the $`V \times V`-enrichment of
+$`C \times D` along it gives the tensor product of the two $`V`-categories. Its Hom object from
+$`(X, Y)` to $`(X', Y')` is $`(X \longrightarrow[V] X') \otimes (Y \longrightarrow[V] Y')`, its
+identities are tensor products of identities, and its composition first applies the middle-four
+interchange {name (full := CategoryTheory.MonoidalCategory.tensorμ)}`MonoidalCategory.tensorμ`,
+which uses the braiding, and then composes in each factor. For categories enriched in cochain
+complexes the braiding carries the Koszul sign, and this is the tensor product of differential
+graded categories.
 
 ## Main definitions
 
-* `TauCeti.prodEnrichedCategory`: the `V × W`-enrichment of `C × D`.
-* `TauCeti.tensorEnrichedCategory`: the `V`-enrichment of `C × D` when `V` is braided.
+* {forward}`TauCeti.prodEnrichedCategory`: the $`V \times W`-enrichment of $`C \times D`.
+* {forward}`TauCeti.tensorEnrichedCategory`: the $`V`-enrichment of $`C \times D` when $`V` is
+  braided.
 
 ## Main results
 
-* `TauCeti.eHom_tensor_eq`, `TauCeti.eId_tensor_eq` and `TauCeti.eComp_tensor_eq`: Hom objects,
-  identities and composition of the tensor product, in terms of those of the two factors.
+* {forward}`TauCeti.eHom_tensor_eq`, {forward}`TauCeti.eId_tensor_eq` and
+  {forward}`TauCeti.eComp_tensor_eq`: Hom objects, identities and composition of the tensor product,
+  in terms of those of the two factors.
 
 ## References
 
-* G. M. Kelly, *Basic concepts of enriched category theory*, Section 1.4.
-* `Mathlib.CategoryTheory.Enriched.Basic`, for `CategoryTheory.TransportEnrichment`, and
-  `Mathlib.CategoryTheory.Monoidal.Braided.Basic`, for the monoidal structure on the tensor
-  product functor.
+* G. M. Kelly, _Basic concepts of enriched category theory_, Section 1.4.
+* {module}`Mathlib.CategoryTheory.Enriched.Basic`, for {name}`CategoryTheory.TransportEnrichment`,
+  and {module}`Mathlib.CategoryTheory.Monoidal.Braided.Basic`, for the monoidal structure on the
+  tensor product functor.
 -/
 
 @[expose] public section
@@ -55,8 +63,9 @@ variable (V : Type u₁) [Category.{v₁} V] [MonoidalCategory V]
   (W : Type u₂) [Category.{v₂} W] [MonoidalCategory W]
   (C : Type u₃) [EnrichedCategory V C] (D : Type u₄) [EnrichedCategory W D]
 
-/-- The product of a `V`-category and a `W`-category is a category enriched in the product
-monoidal category `V × W`, with Hom objects, identities and composition taken componentwise. -/
+/-- The product of a {lean}`V`-category and a {lean}`W`-category is a category enriched in the
+product monoidal category $`V \times W`, with Hom objects, identities and composition taken
+componentwise. -/
 instance prodEnrichedCategory : EnrichedCategory (V × W) (C × D) where
   Hom X Y := (X.1 ⟶[V] Y.1, X.2 ⟶[W] Y.2)
   id X := (eId V X.1, eId W X.2)
@@ -89,11 +98,12 @@ section Tensor
 variable (V : Type u₁) [Category.{v₁} V] [MonoidalCategory V] [BraidedCategory V]
   (C : Type u₃) [EnrichedCategory V C] (D : Type u₄) [EnrichedCategory V D]
 
-/-- The **tensor product** of two categories enriched in a braided monoidal category `V`. The Hom
-object from `(X, Y)` to `(X', Y')` is `(X ⟶[V] X') ⊗ (Y ⟶[V] Y')`; identities and composition are
-described by `TauCeti.eId_tensor_eq` and `TauCeti.eComp_tensor_eq`. It is the `V × V`-enrichment
-`TauCeti.prodEnrichedCategory` transported along the monoidal functor
-`MonoidalCategory.tensor V`. -/
+/-- The *tensor product* of two categories enriched in a braided monoidal category {lean}`V`. The
+Hom object from $`(X, Y)` to $`(X', Y')` is
+$`(X \longrightarrow[V] X') \otimes (Y \longrightarrow[V] Y')`; identities and composition are
+described by {forward}`TauCeti.eId_tensor_eq` and {forward}`TauCeti.eComp_tensor_eq`. It is the
+$`V \times V`-enrichment {name}`TauCeti.prodEnrichedCategory` transported along the monoidal functor
+{lean}`MonoidalCategory.tensor V`. -/
 instance tensorEnrichedCategory : EnrichedCategory V (C × D) :=
   inferInstanceAs (EnrichedCategory V (TransportEnrichment (tensor V) (C × D)))
 
@@ -113,7 +123,7 @@ lemma eId_tensor_eq (X : C × D) :
   rfl
 
 /-- Composition in the tensor product of two enriched categories: interchange the two middle
-factors with `MonoidalCategory.tensorμ`, then compose in each factor. -/
+factors with {name}`MonoidalCategory.tensorμ`, then compose in each factor. -/
 @[reassoc]
 lemma eComp_tensor_eq (X Y Z : C × D) :
     eComp V X Y Z =

@@ -6,76 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Exact.Resolution.OfConflations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite resolutions as bounded complexes spliced from conflations
 
-A finite `P`-resolution of `X` in an exact category is recorded recursively, as a chain of
-conflations, and `TauCeti.ExactStructure.FiniteResolution.toChainComplex` splices it into a bounded
-augmented chain complex. This file shows that every bounded augmented complex spliced from
-conflations with terms in `P` arises this way, up to an isomorphism of complexes compatible with
-the augmentations, and that the complex of every finite resolution has such a splicing. This
-holds for an arbitrary exact structure `E`, with no ambient kernels or cokernels.
+A finite $`P`-resolution of $`X` in an exact category is recorded recursively, as a chain of
+conflations, and {name}`TauCeti.ExactStructure.FiniteResolution.toChainComplex` splices it into a
+bounded augmented chain complex. This file shows that every bounded augmented complex spliced from
+conflations with terms in $`P` arises this way, up to an isomorphism of complexes compatible with
+the augmentations, and that the complex of every finite resolution has such a splicing. This holds
+for an arbitrary exact structure $`E`, with no ambient kernels or cokernels.
 
-An augmented chain complex `⋯ ⟶ K₁ ⟶ K₀ ⟶ X` is *spliced from conflations* of `E` when there are
-objects `Z₀ = X, Z₁, Z₂, …` and conflations
+An augmented chain complex $`\cdots \longrightarrow K_1 \longrightarrow K_0 \longrightarrow X` is
+_spliced from conflations_ of $`E` when there are objects $`Z_0 = X, Z_1, Z_2, \ldots` and
+conflations
 
-```text
+```
 Zᵢ₊₁ ↪ Kᵢ ↠ Zᵢ
 ```
 
-whose composites `Kᵢ₊₁ ↠ Zᵢ₊₁ ↪ Kᵢ` are the differentials and whose first deflation `K₀ ↠ X` is the
-augmentation; `TauCeti.ExactStructure.AugmentedAcyclicData` records such a factorization. This is
-the augmented form of acyclicity in an exact category (Bühler, Definition 10.1). If moreover
-`Zₙ₊₁ = 0` and `K₀, …, Kₙ` satisfy a replete property `P`, the conflations `Zᵢ₊₁ ↪ Kᵢ ↠ Zᵢ` for
-`i < n` together with `Zₙ ≅ Kₙ` form a finite `P`-resolution of `X` of length `n`. Conversely, the
-complex of every finite resolution is spliced from conflations, vanishing above the length, and
-the complex of the resolution of a spliced complex vanishing above `n` is that complex, compatibly
-with the augmentations. So for every exact structure an object admits a finite `P`-resolution
-exactly when it is the target of such a bounded spliced complex with terms in `P`.
+whose composites $`K_{i+1} \twoheadrightarrow Z_{i+1} \hookrightarrow K_i` are the differentials and
+whose first deflation $`K_0 \twoheadrightarrow X` is the augmentation;
+{forward}`TauCeti.ExactStructure.AugmentedAcyclicData` records such a factorization. This is the
+augmented form of acyclicity in an exact category (Bühler, Definition 10.1). If moreover
+$`Z_{n+1} = 0` and $`K_0, \ldots, K_n` satisfy a replete property $`P`, the conflations
+$`Z_{i+1} \hookrightarrow K_i \twoheadrightarrow Z_i` for $`i < n` together with $`Z_n \cong K_n`
+form a finite $`P`-resolution of $`X` of length $`n`. Conversely, the complex of every finite
+resolution is spliced from conflations, vanishing above the length, and the complex of the
+resolution of a spliced complex vanishing above $`n` is that complex, compatibly with the
+augmentations. So for every exact structure an object admits a finite $`P`-resolution exactly when
+it is the target of such a bounded spliced complex with terms in $`P`.
 
-For the canonical exact structure of an abelian category, exact augmented complexes are spliced
-from their kernels, and `TauCeti.ExactStructure.FiniteResolution.ofChainComplex` builds the
-resolution from exactness alone.
+For the canonical exact structure of an abelian category, exact augmented complexes are spliced from
+their kernels, and
+{name (scope := "TauCeti.CategoryTheory.Exact.Resolution.OfChainComplex")}`TauCeti.ExactStructure.FiniteResolution.ofChainComplex`
+builds the resolution from exactness alone.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.AugmentedAcyclicData E K ε`: a splicing of the augmented complex
-  `ε : K₀ ⟶ X` from conflations of `E`.
-* `TauCeti.ExactStructure.AugmentedAcyclicData.toFiniteResolution`: the finite `P`-resolution of
-  `X` of length `n` given by a splicing with `Zₙ₊₁ = 0` and terms `K₀, …, Kₙ` in `P`.
-* `TauCeti.ExactStructure.AugmentedAcyclicData.toChainComplexIso`: the complex of that resolution
-  is `K`, when `K` vanishes above `n`.
-* `TauCeti.ExactStructure.FiniteResolution.augmentedAcyclicData`: the complex of a finite
+* {forward_lean}`TauCeti.ExactStructure.AugmentedAcyclicData E K ε`: a splicing of the augmented
+  complex $`\varepsilon : K_0 \longrightarrow X` from conflations of $`E`.
+* {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.toFiniteResolution`: the finite
+  $`P`-resolution of $`X` of length $`n` given by a splicing with $`Z_{n+1} = 0` and terms
+  $`K_0, \ldots, K_n` in $`P`.
+* {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.toChainComplexIso`: the complex of that
+  resolution is $`K`, when $`K` vanishes above $`n`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.augmentedAcyclicData`: the complex of a finite
   resolution is spliced from conflations.
 
 ## Main results
 
-* `TauCeti.ExactStructure.AugmentedAcyclicData.length_toFiniteResolution`: the resolution has
-  length `n`.
-* `TauCeti.ExactStructure.AugmentedAcyclicData.foldAlternating_toFiniteResolution`: alternating
-  folds along the resolution are alternating sums over the terms `K₀, …, Kₙ`.
-* `TauCeti.ExactStructure.AugmentedAcyclicData.toChainComplexIso_hom_f_zero_comp`: the
-  identification of complexes carries the augmentation of the resolution to `ε`.
-* `TauCeti.ExactStructure.FiniteResolution.isZero_augmentedAcyclicData_Z_length`: the splicing of
-  the complex of a resolution ends at its length.
-* `TauCeti.ExactStructure.admitsFiniteResolution_iff_exists_augmentedAcyclicData`: an object
-  admits a finite `P`-resolution exactly when it is the target of a bounded augmented complex with
-  terms in `P` spliced from conflations.
+* {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.length_toFiniteResolution`: the resolution
+  has length $`n`.
+* {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.foldAlternating_toFiniteResolution`:
+  alternating folds along the resolution are alternating sums over the terms $`K_0, \ldots, K_n`.
+* {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.toChainComplexIso_hom_f_zero_comp`: the
+  identification of complexes carries the augmentation of the resolution to $`\varepsilon`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.isZero_augmentedAcyclicData_Z_length`: the
+  splicing of the complex of a resolution ends at its length.
+* {forward}`TauCeti.ExactStructure.admitsFiniteResolution_iff_exists_augmentedAcyclicData`: an
+  object admits a finite $`P`-resolution exactly when it is the target of a bounded augmented
+  complex with terms in $`P` spliced from conflations.
 
 ## Implementation notes
 
-The field `Z n` of `TauCeti.ExactStructure.AugmentedAcyclicData` is the syzygy `Zₙ₊₁`; the syzygy
-`Z₀` is the target `X` itself, so that the resolution built from a splicing is literally a
-resolution of `X` and no isomorphism `Z₀ ≅ X` has to be carried along. Accordingly the first
-conflation `Z₁ ↪ K₀ ↠ X` and the later ones `Zᵢ₊₂ ↪ Kᵢ₊₁ ↠ Zᵢ₊₁` are separate fields. Internally
-the two are merged into one family indexed by `ℕ`, through a reducible recursion whose value at
-`0` is `X`. The resolution is then built by
-`TauCeti.ExactStructure.FiniteResolution.ofConflations`, also used by the abelian construction.
+The field {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.Z` at $`n` of
+{forward}`TauCeti.ExactStructure.AugmentedAcyclicData` is the syzygy $`Z_{n+1}`; the syzygy $`Z_0`
+is the target $`X` itself, so that the resolution built from a splicing is literally a resolution of
+$`X` and no isomorphism $`Z_0 \cong X` has to be carried along. Accordingly the first conflation
+$`Z_1 \hookrightarrow K_0 \twoheadrightarrow X` and the later ones
+$`Z_{i+2} \hookrightarrow K_{i+1} \twoheadrightarrow Z_{i+1}` are separate fields. Internally the
+two are merged into one family indexed by $`\mathbb{N}`, through a reducible recursion whose value
+at $`0` is $`X`. The resolution is then built by
+{name}`TauCeti.ExactStructure.FiniteResolution.ofConflations`, also used by the abelian
+construction.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Definition 10.1
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Definition 10.1
   for acyclic complexes as complexes spliced from conflations, and Section 12 for resolutions.
 -/
 
@@ -93,22 +104,28 @@ namespace ExactStructure
 
 variable (E : ExactStructure C)
 
-/-- A splicing of an augmented chain complex `⋯ ⟶ K₁ ⟶ K₀ ⟶ X` from conflations of `E`: objects
-`Z₁, Z₂, …` (the field `Z n` is `Zₙ₊₁`) with conflations `Z₁ ↪ K₀ ↠ X`, whose deflation is the
-augmentation `ε`, and `Zᵢ₊₂ ↪ Kᵢ₊₁ ↠ Zᵢ₊₁`, such that each differential `Kᵢ₊₁ ⟶ Kᵢ` is the
-composite `Kᵢ₊₁ ↠ Zᵢ₊₁ ↪ Kᵢ`. -/
+/-- A splicing of an augmented chain complex
+$`\cdots \longrightarrow K_1 \longrightarrow K_0 \longrightarrow X` from conflations of {lean}`E`:
+objects $`Z_1, Z_2, \ldots` (the field {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.Z` at
+$`n` is $`Z_{n+1}`) with conflations $`Z_1 \hookrightarrow K_0 \twoheadrightarrow X`, whose
+deflation is the augmentation {lean}`ε`, and
+$`Z_{i+2} \hookrightarrow K_{i+1} \twoheadrightarrow Z_{i+1}`, such that each differential
+$`K_{i+1} \longrightarrow K_i` is the composite
+$`K_{i+1} \twoheadrightarrow Z_{i+1} \hookrightarrow K_i`. -/
 structure AugmentedAcyclicData (K : ChainComplex C ℕ) {X : C} (ε : K.X 0 ⟶ X) where
-  /-- The syzygies: `Z n` is the `(n + 1)`-st syzygy `Zₙ₊₁`, the zeroth syzygy being `X`. -/
+  /-- The syzygies: {forward}`TauCeti.ExactStructure.AugmentedAcyclicData.Z` at $`n` is the
+  $`(n + 1)`-st syzygy $`Z_{n+1}`, the zeroth syzygy being {lean}`X`.
+-/
   Z : ℕ → C
-  /-- The inflation `Zₙ₊₁ ↪ Kₙ`. -/
+  /-- The inflation $`Z_{n+1} \hookrightarrow K_n`. -/
   ι (n : ℕ) : Z n ⟶ K.X n
-  /-- The deflation `Kₙ₊₁ ↠ Zₙ₊₁`. -/
+  /-- The deflation $`K_{n+1} \twoheadrightarrow Z_{n+1}`. -/
   π (n : ℕ) : K.X (n + 1) ⟶ Z n
   ι_comp_ε : ι 0 ≫ ε = 0
-  /-- The first conflation `Z₁ ↪ K₀ ↠ X`. -/
+  /-- The first conflation $`Z_1 \hookrightarrow K_0 \twoheadrightarrow X`. -/
   conflation_zero : E.Conflation (ShortComplex.mk (ι 0) ε ι_comp_ε)
   ι_comp_π (n : ℕ) : ι (n + 1) ≫ π n = 0
-  /-- The conflation `Zₙ₊₂ ↪ Kₙ₊₁ ↠ Zₙ₊₁`. -/
+  /-- The conflation $`Z_{n+2} \hookrightarrow K_{n+1} \twoheadrightarrow Z_{n+1}`. -/
   conflation_succ (n : ℕ) : E.Conflation (ShortComplex.mk (ι (n + 1)) (π n) (ι_comp_π n))
   π_comp_ι (n : ℕ) : π n ≫ ι n = K.d (n + 1) n
 
@@ -119,12 +136,12 @@ namespace AugmentedAcyclicData
 
 variable {E} {K : ChainComplex C ℕ} {X : C} {ε : K.X 0 ⟶ X} (h : E.AugmentedAcyclicData K ε)
 
-/-- The syzygies of a splicing, including the zeroth one `X`. -/
+/-- The syzygies of a splicing, including the zeroth one {lean}`X`. -/
 @[reducible] private def syz : ℕ → C
   | 0 => X
   | n + 1 => h.Z n
 
-/-- The deflations `Kₙ ↠ Zₙ` of a splicing, starting with the augmentation. -/
+/-- The deflations $`K_n \twoheadrightarrow Z_n` of a splicing, starting with the augmentation. -/
 private def p : (n : ℕ) → K.X n ⟶ h.syz n
   | 0 => ε
   | n + 1 => h.π n
@@ -142,13 +159,14 @@ private theorem conflation (n : ℕ) :
   | zero => exact h.conflation_zero
   | succ n => exact h.conflation_succ n
 
-/-- If the syzygy `Zₙ₊₁` vanishes, the deflation `Kₙ ↠ Zₙ` is an isomorphism. -/
+/-- If the syzygy $`Z_{n+1}` vanishes, the deflation $`K_n \twoheadrightarrow Z_n` is an
+isomorphism. -/
 private theorem isIso_p {n : ℕ} (hn : IsZero (h.Z n)) : IsIso (h.p n) :=
   CokernelCofork.IsColimit.isIso_π _
     (E.isKernelCokernelPair _ (h.conflation n)).gIsCokernel (hn.eq_of_src _ _)
 
-/-- The syzygy `Zₙ₊₁` vanishes as soon as the term `Kₙ₊₁` does, since `Kₙ₊₁ ↠ Zₙ₊₁` is a
-deflation. -/
+/-- The syzygy $`Z_{n+1}` vanishes as soon as the term $`K_{n+1}` does, since
+$`K_{n+1} \twoheadrightarrow Z_{n+1}` is a deflation. -/
 theorem isZero_Z {n : ℕ} (hn : IsZero (K.X (n + 1))) : IsZero (h.Z n) := by
   have : Epi (h.π n) := (E.isDeflation_g (h.conflation_succ n)).epi
   exact hn.of_epi (h.π n)
@@ -156,24 +174,26 @@ theorem isZero_Z {n : ℕ} (hn : IsZero (K.X (n + 1))) : IsZero (h.Z n) := by
 variable {P : ObjectProperty C} [P.IsClosedUnderIsomorphisms] {n : ℕ} (hn : IsZero (h.Z n))
   (hP : ∀ i ≤ n, P (K.X i))
 
-/-- **The finite resolution of a bounded spliced complex.** If `⋯ ⟶ K₁ ⟶ K₀ ⟶ X` is spliced from
-conflations `Zᵢ₊₁ ↪ Kᵢ ↠ Zᵢ` of `E`, with `Zₙ₊₁ = 0` and `K₀, …, Kₙ` satisfying `P`, then the
-conflations `Zᵢ₊₁ ↪ Kᵢ ↠ Zᵢ` for `i < n`, ending at `Zₙ ≅ Kₙ`, form a finite `P`-resolution of `X`
-of length `n`. -/
+/-- *The finite resolution of a bounded spliced complex.* If
+$`\cdots \longrightarrow K_1 \longrightarrow K_0 \longrightarrow X` is spliced from conflations
+$`Z_{i+1} \hookrightarrow K_i \twoheadrightarrow Z_i` of {lean}`E`, with $`Z_{n+1} = 0` and
+$`K_0, \ldots, K_n` satisfying {lean}`P`, then the conflations
+$`Z_{i+1} \hookrightarrow K_i \twoheadrightarrow Z_i` for $`i < n`, ending at $`Z_n \cong K_n`, form
+a finite {lean}`P`-resolution of {lean}`X` of length {lean}`n`. -/
 noncomputable def toFiniteResolution : FiniteResolution E P X :=
   haveI := h.isIso_p hn
   FiniteResolution.ofConflations (Z := h.syz) h.ι h.p (fun i _ ↦ h.ι_comp_p i)
     (fun i _ ↦ h.conflation i) hP
 
-/-- The resolution of a spliced complex with `Zₙ₊₁ = 0` has length `n`. -/
+/-- The resolution of a spliced complex with $`Z_{n+1} = 0` has length {lean}`n`. -/
 @[simp]
 theorem length_toFiniteResolution : (h.toFiniteResolution hn hP).length = n := by
   have := h.isIso_p hn
   exact FiniteResolution.length_ofConflations ..
 
-/-- **Alternating sums along the resolution of a bounded spliced complex** are the alternating sums
-`f K₀ - f K₁ + ⋯ + (-1)ⁿ f Kₙ` over the terms of the complex, for any `f` invariant under
-isomorphism. -/
+/-- *Alternating sums along the resolution of a bounded spliced complex* are the alternating sums
+$`f K_0 - f K_1 + \cdots + (-1)^n f K_n` over the terms of the complex, for any {lean}`f` invariant
+under isomorphism. -/
 theorem foldAlternating_toFiniteResolution {A : Type*} [AddCommGroup A] (f : ∀ Z : C, P Z → A)
     (hf : ∀ {Y Z : C} (_ : Y ≅ Z) (hY : P Y) (hZ : P Z), f Y hY = f Z hZ) :
     (h.toFiniteResolution hn hP).foldAlternating f =
@@ -194,7 +214,7 @@ noncomputable def toChainComplexIso :
     (fun i _ ↦ h.conflation i) hP hzero (fun i _ ↦ h.π_comp_ι i)
 
 /-- The identification of complexes carries the augmentation of the resolution to the
-augmentation `ε` of the complex. -/
+augmentation {lean}`ε` of the complex. -/
 @[reassoc (attr := simp)]
 theorem toChainComplexIso_hom_f_zero_comp :
     (h.toChainComplexIso hP hzero).hom.f 0 ≫ ε =
@@ -213,8 +233,9 @@ namespace FiniteResolution
 
 variable {E} {P : ObjectProperty C}
 
-/-- **The complex of a finite resolution is spliced from conflations**: the conflations of the
-resolution, followed by the trivial conflations `0 ↪ 0 ↠ 0` beyond its length. -/
+/-- *The complex of a finite resolution is spliced from conflations*: the conflations of the
+resolution, followed by the trivial conflations $`0 \hookrightarrow 0 \twoheadrightarrow 0` beyond
+its length. -/
 noncomputable def augmentedAcyclicData :
     ∀ {X : C} (r : FiniteResolution E P X), E.AugmentedAcyclicData r.toChainComplex r.aug
   | X, .base _ =>
@@ -328,9 +349,10 @@ end FiniteResolution
 
 variable {E} {P : ObjectProperty C} [P.IsClosedUnderIsomorphisms]
 
-/-- **The complex presentation of finite resolutions.** An object `X` admits a finite
-`P`-resolution exactly when it is the target of an augmented chain complex spliced from
-conflations, vanishing above some degree `n`, whose terms in degrees at most `n` satisfy `P`. -/
+/-- *The complex presentation of finite resolutions.* An object {lean}`X` admits a finite
+{lean}`P`-resolution exactly when it is the target of an augmented chain complex spliced from
+conflations, vanishing above some degree $`n`, whose terms in degrees at most $`n` satisfy
+{lean}`P`. -/
 theorem admitsFiniteResolution_iff_exists_augmentedAcyclicData {X : C} :
     E.admitsFiniteResolution P X ↔
       ∃ (K : ChainComplex C ℕ) (ε : K.X 0 ⟶ X) (n : ℕ),

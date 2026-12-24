@@ -13,13 +13,17 @@ set_option doc.verso true
 /-!
 # Preservation of companions and conjoints by normal lax double functors
 
-A normal lax double functor $`F` : {name}`TauCeti.LaxDoubleFunctor` $`D` $`E` ({name}`TauCeti.LaxDoubleFunctor.IsNormal` for $`F`) carries a companion
-$`C` : {name}`TauCeti.Companion` $`f` of a tight arrow $`f : a \longrightarrow b` to a companion $`\operatorname{mapCompanion}(F, C)` of
-$`F(f)`, whose unit and counit are obtained by composing {name}`TauCeti.LaxDoubleFunctor.mapCell` of $`F` applied to {name}`TauCeti.Companion.unit` of $`C` and
-{name}`TauCeti.LaxDoubleFunctor.mapCell` of $`F` applied to {name}`TauCeti.Companion.counit` of $`C` with {name}`TauCeti.LaxDoubleFunctor.mapUnit` of $`F` at $`a` and {name}`CategoryTheory.Iso.inv` of {name}`TauCeti.LaxDoubleFunctor.mapUnitIso` of $`F` at $`b`. Dually, $`F` carries a conjoint
-$`C` : {name}`TauCeti.Conjoint` $`f` to a conjoint $`\operatorname{mapConjoint}(F, C)` of $`F(f)`. Moreover, {name}`TauCeti.LaxDoubleFunctor.mapComp` of $`F` on a pair of
-companions (or conjoints) coincides with the canonical {name}`TauCeti.Companion.uniqueUpToIso` (resp. {name}`TauCeti.Conjoint.uniqueUpToIso`) comparison and is therefore
-invertible.
+A normal lax double functor $`F` : {name}`TauCeti.LaxDoubleFunctor` $`D` $`E`
+({name}`TauCeti.LaxDoubleFunctor.IsNormal` for $`F`) carries a companion $`C` :
+{name}`TauCeti.Companion` $`f` of a tight arrow $`f : a \longrightarrow b` to a companion
+$`\operatorname{mapCompanion}(F, C)` of $`F(f)`, whose unit and counit are obtained by composing the
+image under $`F` of the unit of $`C` and the image under $`F` of the counit of $`C` with
+{name}`TauCeti.LaxDoubleFunctor.mapUnit` of $`F` at $`a` and {name}`CategoryTheory.Iso.inv` of
+{name}`TauCeti.LaxDoubleFunctor.mapUnitIso` of $`F` at $`b`. Dually, $`F` carries a conjoint $`C` :
+{name}`TauCeti.Conjoint` $`f` to a conjoint $`\operatorname{mapConjoint}(F, C)` of $`F(f)`.
+Moreover, {name}`TauCeti.LaxDoubleFunctor.mapComp` of $`F` on a pair of companions (or conjoints)
+coincides with the canonical {name}`TauCeti.Companion.uniqueUpToIso` (resp.
+{name}`TauCeti.Conjoint.uniqueUpToIso`) comparison and is therefore invertible.
 
 ## References
 

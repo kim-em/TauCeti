@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Composition
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Oplax
 public import TauCeti.CategoryTheory.Limits.PullbackCat
 
+set_option doc.verso true
+
 /-!
 # The span construction as a strict 2-functor
 
@@ -20,8 +22,8 @@ the strict composition law.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738, Examples 6.4 and 6.20.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738, Examples 6.4 and 6.20.
 -/
 
 public section

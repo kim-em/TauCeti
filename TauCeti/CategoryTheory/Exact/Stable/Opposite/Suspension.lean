@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Exact.Stable.Opposite.Basic
 public import TauCeti.CategoryTheory.Exact.Stable.Loop
 public import TauCeti.CategoryTheory.Exact.Stable.Suspension
 
+set_option doc.verso true
+
 /-!
 # Suspension in the opposite stable category
 
@@ -26,7 +28,7 @@ Compatibility with distinguished triangles is a separate assertion.
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* `TauCeti.CategoryTheory.Exact.Stable.Presentation`: the canonical stable comparison of
+* {module}`TauCeti.CategoryTheory.Exact.Stable.Presentation`: the canonical stable comparison of
   injective presentations used here.
 -/
 

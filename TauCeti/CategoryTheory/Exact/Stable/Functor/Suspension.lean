@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Stable.Autoequivalence
 public import TauCeti.CategoryTheory.Exact.Stable.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable functors commute with suspension
@@ -15,22 +18,23 @@ An exact functor between Frobenius exact categories which preserves projective-i
 descends to their stable categories. This file constructs the canonical comparison between that
 stable functor and suspension, and proves compatibility with the connecting maps of conflations.
 
-Apply the original functor to a chosen injective presentation `X ⟶ I(X) ⟶ ΣX`. Its image
-is an injective presentation of `F(X)`, because the functor preserves conflations and
-projective-injective objects. Independence of injective presentations then identifies `F(ΣX)`
-with `Σ(F(X))` in the target stable category. These identifications are natural and descend to
+Apply the original functor to a chosen injective presentation $`X \to I(X) \to \Sigma X`. Its image
+is an injective presentation of $`F(X)`, because the functor preserves conflations and
+projective-injective objects. Independence of injective presentations then identifies $`F(\Sigma X)`
+with $`\Sigma(F(X))` in the target stable category. These identifications are natural and descend to
 the source stable category.
 
 ## Main definitions
 
-* `TauCeti.StableConflationExact.mapSuspensionPresentation`: the image of the chosen suspension
-  presentation under a stable conflation-exact functor.
-* `TauCeti.StableConflationExact.stableSuspensionCompStableFunctorIso`: the natural isomorphism
-  comparing suspension composed with the induced stable functor to the opposite composite.
+* {forward}`TauCeti.StableConflationExact.mapSuspensionPresentation`: the image of the chosen
+  suspension presentation under a stable conflation-exact functor.
+* {forward}`TauCeti.StableConflationExact.stableSuspensionCompStableFunctorIso`: the natural
+  isomorphism comparing suspension composed with the induced stable functor to the opposite
+  composite.
 
 ## Main results
 
-* `TauCeti.StableConflationExact.stableSuspensionCompStableFunctorIso_hom_app_eq_connectingMap`:
+* {forward}`TauCeti.StableConflationExact.stableSuspensionCompStableFunctorIso_hom_app_eq_connectingMap`:
   on the class of an object, the comparison is the connecting map of the image of its suspension
   presentation.
 
@@ -56,8 +60,8 @@ variable [Category.{v₂} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiprodu
 variable {E : ExactStructure C} {E' : ExactStructure D}
 variable {F : Functor C D} [F.Additive]
 
-/-- Applying a stable conflation-exact functor to the chosen suspension presentation of `X`
-gives an injective presentation of `F.obj X` in the target exact category. -/
+/-- Applying a stable conflation-exact functor to the chosen suspension presentation of {lean}`X`
+gives an injective presentation of {lean}`F.obj X` in the target exact category. -/
 noncomputable def mapSuspensionPresentation (hF : StableConflationExact E E' F)
     (hE : E.IsFrobenius) (X : C) :
     E'.InjectivePresentation (F.obj X) where
@@ -213,9 +217,9 @@ private theorem projectiveStableFunctor_map_mapSuspensionPresentation_cokernelMa
   exact (comp_eqToHom_heq _ _).trans <|
     (heq_of_eq h.symm).trans (eqToHom_comp_heq _ _).symm
 
-/-- Naturality of the comparison with the suspension, at the mapped suspension presentations:
-the image under `F` of the map induced by `f` between the chosen suspension presentations is
-carried to the map induced by `F.map f` between the chosen suspension presentations of the
+/-- Naturality of the comparison with the suspension, at the mapped suspension presentations: the
+image under {lean}`F` of the map induced by {lean}`f` between the chosen suspension presentations is
+carried to the map induced by {lean}`F.map f` between the chosen suspension presentations of the
 images. -/
 @[reassoc]
 private theorem projectiveStableIsoSuspensionObj_hom_naturality_mapSuspensionPresentation
@@ -239,8 +243,8 @@ private theorem projectiveStableIsoSuspensionObj_hom_naturality_mapSuspensionPre
   rw [Category.assoc, h]
 
 /-- The stable functor induced by a stable conflation-exact functor commutes with suspension.
-Its component at `X` is the canonical comparison from the image of the chosen suspension
-presentation of `X` to the chosen suspension presentation of `F.obj X`. -/
+Its component at $`X` is the canonical comparison from the image of the chosen suspension
+presentation of $`X` to the chosen suspension presentation of $`F(X)`. -/
 noncomputable def stableSuspensionCompStableFunctorIso (hF : StableConflationExact E E' F)
     (hE : E.IsFrobenius) (hE' : E'.IsFrobenius) :
     hE.stableSuspension ⋙ hF.stableFunctor hE ≅
@@ -270,8 +274,8 @@ noncomputable def stableSuspensionCompStableFunctorIso (hF : StableConflationExa
             (hF := hF) (hE := hE) (hE' := hE') f]
           simp only [eqToHom_trans, eqToHom_trans_assoc])
 
-/-- On an object represented by `X`, the suspension comparison is the canonical comparison
-between the mapped suspension presentation and the chosen presentation of `F.obj X`. -/
+/-- On an object represented by {lean}`X`, the suspension comparison is the canonical comparison
+between the mapped suspension presentation and the chosen presentation of {lean}`F.obj X`. -/
 @[simp]
 theorem stableSuspensionCompStableFunctorIso_hom_app
     (hF : StableConflationExact E E' F) (hE : E.IsFrobenius) (hE' : E'.IsFrobenius) (X : C) :
@@ -288,8 +292,8 @@ theorem stableSuspensionCompStableFunctorIso_hom_app
         (hF.stableFunctor_obj_projectiveStableFunctor_obj hE X)).symm := by
   simp [stableSuspensionCompStableFunctorIso]
 
-/-- On an object represented by `X`, the inverse suspension comparison is the inverse canonical
-comparison, with the object-identification maps reversed. -/
+/-- On an object represented by {lean}`X`, the inverse suspension comparison is the inverse
+canonical comparison, with the object-identification maps reversed. -/
 @[simp]
 theorem stableSuspensionCompStableFunctorIso_inv_app
     (hF : StableConflationExact E E' F) (hE : E.IsFrobenius) (hE' : E'.IsFrobenius) (X : C) :
@@ -306,8 +310,8 @@ theorem stableSuspensionCompStableFunctorIso_inv_app
         (hE.stableSuspension_obj_projectiveStableFunctor_obj X)).symm := by
   simp [stableSuspensionCompStableFunctorIso]
 
-/-- On the class of an object `A`, the suspension comparison of the stable functor is the
-connecting map of the image of the suspension presentation of `A`. -/
+/-- On the class of an object {lean}`A`, the suspension comparison of the stable functor is the
+connecting map of the image of the suspension presentation of {lean}`A`. -/
 theorem stableSuspensionCompStableFunctorIso_hom_app_eq_connectingMap
     (hF : StableConflationExact E E' F) (hE : E.IsFrobenius) (hE' : E'.IsFrobenius) (A : C) :
     (hF.stableSuspensionCompStableFunctorIso hE hE').hom.app (E.projectiveStableFunctor.obj A) =

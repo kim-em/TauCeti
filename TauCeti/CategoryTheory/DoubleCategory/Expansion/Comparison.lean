@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Expansion.Strict
 public import TauCeti.CategoryTheory.DoubleCategory.Extraction.Basic
 
+set_option doc.verso true
+
 /-!
 # Extraction after expansion
 
@@ -19,8 +21,8 @@ pastings, rather than just identifying their carriers.
 
 ## References
 
-* A. D. Fairbanks and M. Shulman, *Doubly weak double categories*, Applied Categorical
-  Structures **34** (2026), article 26; Definition 3.12 and Corollary 3.14.
+* A. D. Fairbanks and M. Shulman, _Doubly weak double categories_, Applied Categorical
+  Structures *34* (2026), article 26; Definition 3.12 and Corollary 3.14.
 -/
 
 public section

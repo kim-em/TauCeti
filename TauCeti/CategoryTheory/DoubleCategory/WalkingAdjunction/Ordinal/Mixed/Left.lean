@@ -7,26 +7,31 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Ordinal.Horizontal.Negative
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.TopOrdinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed left whiskering into negative ordinals
 
-Prepending a path from `minus` to `plus` to a cell from `plus` to `minus`
-takes the right adjoint of its bottom-preserving ordinal map, forgets endpoint
-preservation, and appends a fixed ordinal block. The block has one fewer vertex
-than the top-preserving ordinal of the prepended path. This describes the left
-factor of mixed-to-negative horizontal composition on arbitrary cells.
+Prepending a path from {forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` to a cell from
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plus` to
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus` takes the right adjoint of its
+bottom-preserving ordinal map, forgets endpoint preservation, and appends a fixed ordinal block. The
+block has one fewer vertex than the top-preserving ordinal of the prepended path. This describes the
+left factor of mixed-to-negative horizontal composition on arbitrary cells.
 
 The comparison is an equality of functors. In particular it includes the path
-`g`, for which the fixed block is empty, and the boundary transports for every
+$`g`, for which the fixed block is empty, and the boundary transports for every
 mixed source and target path.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse cell reversal, finite-order adjoint duality, and Robin Carlier's ordinal
 sum in Mathlib.
@@ -71,7 +76,7 @@ theorem precomp_g_comp_minusOrdinal :
 
 /-- Left whiskering by any negative-to-positive path takes right adjoints of
 bottom-preserving maps and appends a fixed block in the opposite augmented
-simplex category. The block is empty precisely for the generating path `g`. -/
+simplex category. The block is empty precisely for the generating path {name}`g`. -/
 theorem precomp_comp_minusOrdinal_mixed (r : minus ⟶ plus) :
     precomp minus r ⋙ minusOrdinal =
       botOrdinal ⋙ botPreservingToTopPreservingOp ⋙

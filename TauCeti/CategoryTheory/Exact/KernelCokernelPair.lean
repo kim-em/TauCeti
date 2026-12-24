@@ -9,87 +9,97 @@ public import TauCeti.Algebra.Homology.ShortComplex.Biproduct
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Kernels
 public import TauCeti.CategoryTheory.Limits.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel–cokernel pairs
 
-A *kernel–cokernel pair* in a category with zero morphisms is a pair of composable morphisms
-`X ⟶ Y ⟶ Z` with zero composite in which the first morphism is a kernel of the second **and**
-the second is a cokernel of the first. Following Bühler, the first morphism of such a pair is
-called its *inflation* and the second its *deflation*. Quillen exact structures are, by
-definition, isomorphism-closed classes of such pairs, so this file supplies the objects an
-`ExactStructure` will range over, together with the calculus those axioms are stated in.
+A _kernel–cokernel pair_ in a category with zero morphisms is a pair of composable morphisms
+$`X \longrightarrow Y \longrightarrow Z` with zero composite in which the first morphism is a kernel
+of the second *and* the second is a cokernel of the first. Following Bühler, the first morphism of
+such a pair is called its _inflation_ and the second its _deflation_. Quillen exact structures are,
+by definition, isomorphism-closed classes of such pairs, so this file supplies the objects an
+exact structure will range over, together with the calculus those axioms are stated in.
 
 The point of the notion is that it makes sense in an arbitrary additive category: neither
 kernels nor cokernels are assumed to exist, so the two universal properties are asserted
 explicitly rather than read off from ambient (co)completeness. In a balanced preadditive
 category with homology the notion coincides with Mathlib's
-`CategoryTheory.ShortComplex.ShortExact`; that comparison is
-`TauCeti.isKernelCokernelPair_iff_shortExact`.
+{name}`CategoryTheory.ShortComplex.ShortExact`; that comparison is
+{forward}`TauCeti.isKernelCokernelPair_iff_shortExact`.
 
 ## Main definitions
 
-* `TauCeti.IsKernelCokernelPair`: the predicate on a `CategoryTheory.ShortComplex` saying that
-  its two morphisms form a kernel–cokernel pair. Its noncomputable accessors
-  `TauCeti.IsKernelCokernelPair.fIsKernel` and `TauCeti.IsKernelCokernelPair.gIsCokernel`
-  produce the two universal properties.
-* `TauCeti.IsKernelCokernelPair.lift` and `TauCeti.IsKernelCokernelPair.desc`: the two
-  factorizations, with their defining equations and their uniqueness.
-* `TauCeti.IsKernelCokernelPair.splittingOfSection`: the splitting of a kernel–cokernel pair
-  determined by a section of its deflation.
+* {forward}`TauCeti.IsKernelCokernelPair`: the predicate on a {name}`CategoryTheory.ShortComplex`
+  saying that its two morphisms form a kernel–cokernel pair. Its noncomputable accessors
+  {forward}`TauCeti.IsKernelCokernelPair.fIsKernel` and
+  {forward}`TauCeti.IsKernelCokernelPair.gIsCokernel` produce the two universal properties.
+* {forward}`TauCeti.IsKernelCokernelPair.lift` and {forward}`TauCeti.IsKernelCokernelPair.desc`: the
+  two factorizations, with their defining equations and their uniqueness.
+* {forward}`TauCeti.IsKernelCokernelPair.splittingOfSection`: the splitting of a kernel–cokernel
+  pair determined by a section of its deflation.
 
 ## Main results
 
-* `TauCeti.IsKernelCokernelPair.of_iso` and `TauCeti.isKernelCokernelPair_iff_of_iso`: the
-  class of kernel–cokernel pairs is closed under isomorphism of short complexes, as an exact
-  structure requires.
-* `TauCeti.IsKernelCokernelPair.map`: a functor preserving the two relevant (co)limits carries
-  kernel–cokernel pairs to kernel–cokernel pairs, and
-  `TauCeti.IsKernelCokernelPair.of_map`: a fully faithful functor reflects them.
-* `TauCeti.IsKernelCokernelPair.op`, `TauCeti.isKernelCokernelPair_op_iff` and
-  `TauCeti.isKernelCokernelPair_unop_iff`: the notion is self-dual, which is what makes the
+* {forward}`TauCeti.IsKernelCokernelPair.of_iso` and
+  {forward}`TauCeti.isKernelCokernelPair_iff_of_iso`: the class of kernel–cokernel pairs is closed
+  under isomorphism of short complexes, as an exact structure requires.
+* {forward}`TauCeti.IsKernelCokernelPair.map`: a functor preserving the two relevant (co)limits
+  carries kernel–cokernel pairs to kernel–cokernel pairs, and
+  {forward}`TauCeti.IsKernelCokernelPair.of_map`: a fully faithful functor reflects them.
+* {forward}`TauCeti.IsKernelCokernelPair.op`, {forward}`TauCeti.isKernelCokernelPair_op_iff` and
+  {forward}`TauCeti.isKernelCokernelPair_unop_iff`: the notion is self-dual, which is what makes the
   Bühler axioms transport to the opposite category.
-* `TauCeti.IsKernelCokernelPair.isPushout_of_isZero`: the square of the deflation of a
+* {forward}`TauCeti.IsKernelCokernelPair.isPushout_of_isZero`: the square of the deflation of a
   kernel–cokernel pair against a zero object is a pushout, by
-  `CategoryTheory.IsPushout.of_isColimit_cokernelCofork`.
-* `TauCeti.IsKernelCokernelPair.of_isIso_f_of_isZero` and
-  `TauCeti.IsKernelCokernelPair.of_isIso_g_of_isZero`: an isomorphism is both an inflation and
-  a deflation.
-* `TauCeti.IsKernelCokernelPair.of_splitting` and
-  `TauCeti.IsKernelCokernelPair.of_hasBinaryBiproduct`: split short complexes, in particular
-  `X₁ ⟶ X₁ ⊞ X₂ ⟶ X₂`, are kernel–cokernel pairs. These are the conflations of the split
-  exact structure.
-* `TauCeti.IsKernelCokernelPair.biprod`: a direct sum of kernel–cokernel pairs is a
+  {name}`CategoryTheory.IsPushout.of_isColimit_cokernelCofork`.
+* {forward}`TauCeti.IsKernelCokernelPair.of_isIso_f_of_isZero` and
+  {forward}`TauCeti.IsKernelCokernelPair.of_isIso_g_of_isZero`: an isomorphism is both an inflation
+  and a deflation.
+* {forward}`TauCeti.IsKernelCokernelPair.of_splitting` and
+  {forward}`TauCeti.IsKernelCokernelPair.of_hasBinaryBiproduct`: split short complexes, in
+  particular $`X_1 \longrightarrow X_1 \oplus X_2 \longrightarrow X_2`, are kernel–cokernel pairs.
+  These are the conflations of the split exact structure.
+* {forward}`TauCeti.IsKernelCokernelPair.biprod`: a direct sum of kernel–cokernel pairs is a
   kernel–cokernel pair.
-* `TauCeti.IsKernelCokernelPair.hasHomology`: with a zero object, a kernel–cokernel pair has
-  homology, with no balancedness or (co)completeness assumption. A kernel–cokernel pair with
+* {forward}`TauCeti.IsKernelCokernelPair.hasHomology`: with a zero object, a kernel–cokernel pair
+  has homology, with no balancedness or (co)completeness assumption. A kernel–cokernel pair with
   homology is short exact in any category with zero morphisms
-  (`TauCeti.IsKernelCokernelPair.shortExact`), so every conflation of an exact category is.
-* `TauCeti.isKernelCokernelPair_iff_shortExact`: in a balanced preadditive category the
+  ({forward}`TauCeti.IsKernelCokernelPair.shortExact`), so every conflation of an exact category is.
+* {forward}`TauCeti.isKernelCokernelPair_iff_shortExact`: in a balanced preadditive category the
   kernel–cokernel pairs among the short complexes with homology are exactly the short exact
   ones. These are the conflations of the canonical exact structure on an abelian category.
 ## Implementation notes
 
-`IsKernelCokernelPair` is a `Prop` whose fields are `Nonempty` universal properties, following
-`CategoryTheory.IsPushout`. A class of conflations must be a class in the set-theoretic sense,
-so membership has to be a proposition; the universal properties are recovered by choice, which
-is harmless because `CategoryTheory.Limits.IsLimit` is a subsingleton.
+{forward (full := TauCeti.IsKernelCokernelPair)}`IsKernelCokernelPair` is a {lean}`Prop` whose
+fields are {name}`Nonempty` universal properties, following {name}`CategoryTheory.IsPushout`. A
+class of conflations must be a class in the set-theoretic sense, so membership has to be a
+proposition; the universal properties are recovered by choice, which is harmless because
+{name}`CategoryTheory.Limits.IsLimit` is a subsingleton.
 
-`of_isIso_f_of_isZero` and `of_isIso_g_of_isZero` are proved directly rather than deduced from
-`CategoryTheory.ShortComplex.Splitting.ofIsIsoOfIsZero` and its sibling together with
-`of_splitting`, which would need a preadditive category with a zero object. The direct proofs
-are no longer, and they keep these two statements — Bühler's axiom E0, that an isomorphism is
-both an inflation and a deflation — in the same bare `CategoryTheory.Limits.HasZeroMorphisms`
-generality as the rest of the core API. For the same reason `of_hasBinaryBiproduct` and
-`biprod` are stated for a bare `CategoryTheory.Limits.HasZeroMorphisms` category with the
-biproducts they mention: Mathlib's `CategoryTheory.Limits.biprod.isKernelSndKernelFork` and
-its siblings already provide the witnesses there, so routing through `of_splitting` would
-gratuitously assume a preadditive category with a zero object.
+{forward (full := TauCeti.IsKernelCokernelPair.of_isIso_f_of_isZero)}`of_isIso_f_of_isZero` and
+{forward (full := TauCeti.IsKernelCokernelPair.of_isIso_g_of_isZero)}`of_isIso_g_of_isZero` are
+proved directly rather than deduced from
+{name}`CategoryTheory.ShortComplex.Splitting.ofIsIsoOfIsZero` and its sibling together with
+{forward (full := TauCeti.IsKernelCokernelPair.of_splitting)}`of_splitting`, which would need a
+preadditive category with a zero object. The direct proofs are no longer, and they keep these two
+statements — Bühler's axiom E0, that an isomorphism is both an inflation and a deflation — in the
+same bare {name}`CategoryTheory.Limits.HasZeroMorphisms` generality as the rest of the core API. For
+the same reason
+{forward (full := TauCeti.IsKernelCokernelPair.of_hasBinaryBiproduct)}`of_hasBinaryBiproduct` and
+{forward (full := TauCeti.IsKernelCokernelPair.biprod)}`biprod` are stated for a bare
+{name}`CategoryTheory.Limits.HasZeroMorphisms` category with the biproducts they mention: Mathlib's
+{name}`CategoryTheory.Limits.biprod.isKernelSndKernelFork` and its siblings already provide the
+witnesses there, so routing through
+{forward (full := TauCeti.IsKernelCokernelPair.of_splitting)}`of_splitting` would gratuitously
+assume a preadditive category with a zero object.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
-  <https://arxiv.org/abs/0811.1480>. Definition 2.1 and Remarks 2.2–2.8 fix the notion of a
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
+  {url}`https://arxiv.org/abs/0811.1480`. Definition 2.1 and Remarks 2.2–2.8 fix the notion of a
   kernel–cokernel pair and the axioms an exact structure imposes on a class of them.
 -/
 
@@ -107,23 +117,24 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C] {S S₁ S₂ : ShortComplex C}
 
-/-- A short complex `S : X₁ ⟶ X₂ ⟶ X₃` is a **kernel–cokernel pair** when `S.f` is a kernel of
-`S.g` and `S.g` is a cokernel of `S.f`. This is Bühler's notion of a kernel–cokernel pair; the
-conflations of a Quillen exact structure are an isomorphism-closed class of these. -/
+/-- A short complex $`S : X_1 \longrightarrow X_2 \longrightarrow X_3` is a *kernel–cokernel pair*
+when {lean}`S.f` is a kernel of {lean}`S.g` and {lean}`S.g` is a cokernel of {lean}`S.f`. This is
+Bühler's notion of a kernel–cokernel pair; the conflations of a Quillen exact structure are an
+isomorphism-closed class of these. -/
 structure IsKernelCokernelPair (S : ShortComplex C) : Prop where
-  /-- `S.f` is a kernel of `S.g`. -/
+  /-- {lean}`S.f` is a kernel of {lean}`S.g`. -/
   nonempty_fIsKernel : Nonempty (IsLimit (KernelFork.ofι S.f S.zero))
-  /-- `S.g` is a cokernel of `S.f`. -/
+  /-- {lean}`S.g` is a cokernel of {lean}`S.f`. -/
   nonempty_gIsCokernel : Nonempty (IsColimit (CokernelCofork.ofπ S.g S.zero))
 
 namespace IsKernelCokernelPair
 
-/-- The universal property exhibiting `S.f` as a kernel of `S.g`. -/
+/-- The universal property exhibiting {lean}`S.f` as a kernel of {lean}`S.g`. -/
 noncomputable def fIsKernel (h : IsKernelCokernelPair S) :
     IsLimit (KernelFork.ofι S.f S.zero) :=
   h.nonempty_fIsKernel.some
 
-/-- The universal property exhibiting `S.g` as a cokernel of `S.f`. -/
+/-- The universal property exhibiting {lean}`S.g` as a cokernel of {lean}`S.f`. -/
 noncomputable def gIsCokernel (h : IsKernelCokernelPair S) :
     IsColimit (CokernelCofork.ofπ S.g S.zero) :=
   h.nonempty_gIsCokernel.some
@@ -140,35 +151,37 @@ section Factorizations
 
 variable {A : C}
 
-/-- The factorization through the kernel `S.f` of a morphism into `S.X₂` killed by `S.g`. -/
+/-- The factorization through the kernel {lean}`S.f` of a morphism into {lean}`S.X₂` killed by
+{lean}`S.g`. -/
 noncomputable def lift (h : IsKernelCokernelPair S) (k : A ⟶ S.X₂) (hk : k ≫ S.g = 0) :
     A ⟶ S.X₁ :=
   (KernelFork.IsLimit.lift' h.fIsKernel k hk).val
 
-/-- The kernel factorization `lift` satisfies `lift ≫ S.f = k`. -/
+/-- The kernel factorization {name}`lift` satisfies {lean}`h.lift k hk ≫ S.f = k`. -/
 @[reassoc (attr := simp)]
 theorem lift_f (h : IsKernelCokernelPair S) (k : A ⟶ S.X₂) (hk : k ≫ S.g = 0) :
     h.lift k hk ≫ S.f = k :=
   (KernelFork.IsLimit.lift' h.fIsKernel k hk).property
 
-/-- `IsKernelCokernelPair.lift` is the unique factorization through `S.f`. -/
+/-- {name}`IsKernelCokernelPair.lift` is the unique factorization through {lean}`S.f`. -/
 theorem eq_lift (h : IsKernelCokernelPair S) (k : A ⟶ S.X₂) (hk : k ≫ S.g = 0) (l : A ⟶ S.X₁)
     (hl : l ≫ S.f = k) : l = h.lift k hk := by
   have := h.mono_f
   rw [← cancel_mono S.f, hl, h.lift_f]
 
-/-- The factorization through the cokernel `S.g` of a morphism out of `S.X₂` killed by `S.f`. -/
+/-- The factorization through the cokernel {lean}`S.g` of a morphism out of {lean}`S.X₂` killed by
+{lean}`S.f`. -/
 noncomputable def desc (h : IsKernelCokernelPair S) (k : S.X₂ ⟶ A) (hk : S.f ≫ k = 0) :
     S.X₃ ⟶ A :=
   (CokernelCofork.IsColimit.desc' h.gIsCokernel k hk).val
 
-/-- The cokernel factorization `desc` satisfies `S.g ≫ desc = k`. -/
+/-- The cokernel factorization {name}`desc` satisfies {lean}`S.g ≫ h.desc k hk = k`. -/
 @[reassoc (attr := simp)]
 theorem g_desc (h : IsKernelCokernelPair S) (k : S.X₂ ⟶ A) (hk : S.f ≫ k = 0) :
     S.g ≫ h.desc k hk = k :=
   (CokernelCofork.IsColimit.desc' h.gIsCokernel k hk).property
 
-/-- `IsKernelCokernelPair.desc` is the unique factorization through `S.g`. -/
+/-- {name}`IsKernelCokernelPair.desc` is the unique factorization through {lean}`S.g`. -/
 theorem eq_desc (h : IsKernelCokernelPair S) (k : S.X₂ ⟶ A) (hk : S.f ≫ k = 0) (l : S.X₃ ⟶ A)
     (hl : S.g ≫ l = k) : l = h.desc k hk := by
   have := h.epi_g
@@ -176,15 +189,16 @@ theorem eq_desc (h : IsKernelCokernelPair S) (k : S.X₂ ⟶ A) (hk : S.f ≫ k 
 
 end Factorizations
 
-/-- **The cokernel square of a kernel–cokernel pair against a zero object is a pushout**: for a
-kernel–cokernel pair `X₁ ⟶ X₂ ⟶ X₃` and a zero object `Y`, the square with `X₁ ⟶ Y ⟶ X₃` is a
-pushout square, as `X₂ ⟶ X₃` is a cokernel of `X₁ ⟶ X₂`. -/
+/-- *The cokernel square of a kernel–cokernel pair against a zero object is a pushout*: for a
+kernel–cokernel pair $`X_1 \longrightarrow X_2 \longrightarrow X_3` and a zero object {lean}`Y`, the
+square with $`X_1 \longrightarrow Y \longrightarrow X_3` is a pushout square, as
+$`X_2 \longrightarrow X_3` is a cokernel of $`X_1 \longrightarrow X_2`. -/
 theorem isPushout_of_isZero (h : IsKernelCokernelPair S) {Y : C} (hY : IsZero Y) :
     IsPushout S.f (0 : S.X₁ ⟶ Y) S.g (0 : Y ⟶ S.X₃) :=
   IsPushout.of_isColimit_cokernelCofork h.gIsCokernel hY
 
 open ZeroObject in
-/-- **A kernel–cokernel pair has homology** in a category with a zero object: the cycles are the
+/-- *A kernel–cokernel pair has homology* in a category with a zero object: the cycles are the
 first term, the opcycles are the last term, and the homology is zero. -/
 theorem hasHomology [HasZeroObject C] (h : IsKernelCokernelPair S) : S.HasHomology := by
   have := h.mono_f
@@ -278,7 +292,7 @@ theorem map {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D] (h : IsKernelCo
     [PreservesColimit (parallelPair S.f 0) F] : IsKernelCokernelPair (S.map F) :=
   ⟨⟨KernelFork.mapIsLimit _ h.fIsKernel F⟩, ⟨CokernelCofork.mapIsColimit _ h.gIsCokernel F⟩⟩
 
-/-- A fully faithful functor preserving zero morphisms *reflects* kernel–cokernel pairs. This
+/-- A fully faithful functor preserving zero morphisms _reflects_ kernel–cokernel pairs. This
 is what makes a full subcategory inherit the kernel–cokernel pairs of its ambient category: the
 universal properties only have to be tested against objects of the subcategory. -/
 theorem of_map {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D] (F : C ⥤ D)
@@ -312,7 +326,8 @@ theorem unop {S : ShortComplex Cᵒᵖ} (h : IsKernelCokernelPair S) :
   ⟨⟨CokernelCofork.IsColimit.ofπUnop S.g S.zero h.gIsCokernel⟩,
     ⟨KernelFork.IsLimit.ofιUnop S.f S.zero h.fIsKernel⟩⟩
 
-/-- The biproduct short complex `X₁ ⟶ X₁ ⊞ X₂ ⟶ X₂` is a kernel–cokernel pair. -/
+/-- The biproduct short complex $`X_1 \longrightarrow X_1 \oplus X_2 \longrightarrow X_2` is a
+kernel–cokernel pair. -/
 theorem of_hasBinaryBiproduct (X₁ X₂ : C) [HasBinaryBiproduct X₁ X₂] :
     IsKernelCokernelPair (ShortComplex.mk (biprod.inl : X₁ ⟶ _) (biprod.snd : _ ⟶ X₂) (by simp)) :=
   ⟨⟨biprod.isKernelSndKernelFork X₁ X₂⟩, ⟨biprod.isCokernelInlCokernelFork X₁ X₂⟩⟩
@@ -364,8 +379,8 @@ self-dual. -/
 theorem isKernelCokernelPair_op_iff : IsKernelCokernelPair S.op ↔ IsKernelCokernelPair S :=
   ⟨fun h => h.unop.of_iso S.opUnop, fun h => h.op⟩
 
-/-- A short complex in `Cᵒᵖ` is a kernel–cokernel pair if and only if its un-opposite is; the
-notion is self-dual. -/
+/-- A short complex in $`C^{\mathrm{op}}` is a kernel–cokernel pair if and only if its un-opposite
+is; the notion is self-dual. -/
 @[simp]
 theorem isKernelCokernelPair_unop_iff {S : ShortComplex Cᵒᵖ} :
     IsKernelCokernelPair S.unop ↔ IsKernelCokernelPair S :=
@@ -393,12 +408,12 @@ theorem of_splitting (s : S.Splitting) : IsKernelCokernelPair S where
       Category.assoc, hk, comp_zero])
     (fun k _ l hl => by simp only [← hl, s.s_g_assoc])⟩
 
-/-- **A kernel–cokernel pair whose deflation admits a section is split.** The retraction is the
-factorization of `𝟙 - S.g ≫ s` through the kernel `S.f`.
+/-- *A kernel–cokernel pair whose deflation admits a section is split.* The retraction is the
+factorization of {lean}`𝟙 S.X₂ - S.g ≫ s` through the kernel {lean}`S.f`.
 
-Mathlib's `CategoryTheory.ShortComplex.Splitting.ofExactOfSection` proves this for an exact short
-complex in a *balanced* category; here the kernel–cokernel hypothesis replaces balancedness, so
-the statement applies inside an arbitrary additive category carrying an exact structure. -/
+Mathlib's {name}`CategoryTheory.ShortComplex.Splitting.ofExactOfSection` proves this for an exact
+short complex in a _balanced_ category; here the kernel–cokernel hypothesis replaces balancedness,
+so the statement applies inside an arbitrary additive category carrying an exact structure. -/
 noncomputable def splittingOfSection (h : IsKernelCokernelPair S) (s : S.X₃ ⟶ S.X₂)
     (hs : s ≫ S.g = 𝟙 S.X₃) : S.Splitting where
   r := h.lift (𝟙 S.X₂ - S.g ≫ s)
@@ -425,10 +440,10 @@ theorem of_shortExact [Balanced C] (h : S.ShortExact) : IsKernelCokernelPair S :
 
 end IsKernelCokernelPair
 
-/-- **In a balanced preadditive category the kernel–cokernel pairs among the short complexes
-with homology are exactly the short exact ones.** This identifies the conflations of the
+/-- *In a balanced preadditive category the kernel–cokernel pairs among the short complexes
+with homology are exactly the short exact ones.* This identifies the conflations of the
 canonical exact structure of an abelian category with Mathlib's
-`CategoryTheory.ShortComplex.ShortExact`. -/
+{name}`CategoryTheory.ShortComplex.ShortExact`. -/
 theorem isKernelCokernelPair_iff_shortExact [Balanced C] (S : ShortComplex C) [S.HasHomology] :
     IsKernelCokernelPair S ↔ S.ShortExact :=
   ⟨fun h => h.shortExact, fun h => .of_shortExact h⟩

@@ -7,39 +7,44 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Faithful
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite simplex maps at the negative object of the walking adjunction
 
-`minusSimplex` realizes the opposite augmented simplex category in the
-endomorphism category at `minus`. The ordinal with `n` elements goes to `(gf)ⁿ`.
-It is obtained from `plusSimplex` by exchanging the objects and reversing cells,
-so every opposite augmentation has the empty path as target; the one-pair
-case is the generating counit up to boundary transports. Cofaces remove a
-`g,f` pair, and codegeneracies insert the generating unit between the `g` and
-`f` of a selected pair, turning `gf` into `gfgf`.
+{forward (full := TauCeti.WalkingAdjunction.minusSimplex)}`minusSimplex` realizes the opposite
+augmented simplex category in the endomorphism category at
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`minus`. The ordinal with $`n` elements goes to
+$`(gf)^n`. It is obtained from {forward_lean (ns := TauCeti.WalkingAdjunction)}`plusSimplex` by
+exchanging the objects and reversing cells, so every opposite augmentation has the empty path as
+target; the one-pair case is the generating counit up to boundary transports. Cofaces remove a
+$`g,f` pair, and codegeneracies insert the generating unit between the $`g` and $`f` of a selected
+pair, turning $`gf` into $`gfgf`.
 
-The object map is bijective, including the empty ordinal and empty path.
-The map formulas give the duals of every resolution operator and identify the
-images of all opposite simplex generators. Fullness and faithfulness transfer from
-the positive realization through cell reversal, so every negative cell is realized
-by a unique opposite augmented simplex map, including empty ordinal boundaries.
-Hence `minusSimplexIso` is an isomorphism of categories with a strict inverse on
-objects and cells. Its inverse sends `(gf)ⁿ` to the opposite ordinal with `n`
-elements, including the empty path and empty ordinal.
+The object map is bijective, including the empty ordinal and empty path. The map formulas give the
+duals of every resolution operator and identify the images of all opposite simplex generators.
+Fullness and faithfulness transfer from the positive realization through cell reversal, so every
+negative cell is realized by a unique opposite augmented simplex map, including empty ordinal
+boundaries. Hence {forward (full := TauCeti.WalkingAdjunction.minusSimplexIso)}`minusSimplexIso` is
+an isomorphism of categories with a strict inverse on objects and cells. Its inverse sends $`(gf)^n`
+to the opposite ordinal with $`n` elements, including the empty path and empty ordinal.
 
-Use Mathlib's `Functor.asIsomorphism` and `Functor.strictInv`, by Fernando Chu,
-to package the inverse from full faithfulness and the object bijection.
+Use Mathlib's {name (full := CategoryTheory.Functor.asIsomorphism)}`Functor.asIsomorphism` and
+{name (full := CategoryTheory.Functor.strictInv)}`Functor.strictInv`, by Fernando Chu, to package
+the inverse from full faithfulness and the object bijection.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
 Reuse the positive simplex realization and the cell-reversal isomorphism
-`homDuality`, rather than a second construction of the simplicial identities.
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`homDuality`, rather than a second construction of
+the simplicial identities.
 -/
 
 public noncomputable section
@@ -48,14 +53,15 @@ namespace TauCeti.WalkingAdjunction
 
 open CategoryTheory CategoryTheory.Bicategory Opposite Simplicial
 
-/-- Realize opposite augmented simplex maps as cells between powers of `g,f`.
+/-- Realize opposite augmented simplex maps as cells between powers of $`g,f`.
 The object equations supply the boundary transports for realized cells. -/
 def minusSimplex : AugmentedSimplexCategoryᵒᵖ ⥤ (minus ⟶ minus) :=
   (plusSimplex.op ⋙ (dualHom plus plus).leftOp).copyObj
     (fun X ↦ swapPath (plusSimplex.obj X.unop))
     (fun X ↦ eqToIso (by simp [Functor.comp_obj]))
 
-/-- The object-copy comparison between the reversed positive realization and `minusSimplex`. -/
+/-- The object-copy comparison between the reversed positive realization and {name}`minusSimplex`.
+-/
 def minusSimplexCopyIso : plusSimplex.op ⋙ (dualHom plus plus).leftOp ≅ minusSimplex :=
   Functor.isoCopyObj _ _ _
 
@@ -97,7 +103,7 @@ theorem minusSimplex_map {X Y : AugmentedSimplexCategoryᵒᵖ} (α : X ⟶ Y) :
   erw [eqToHom_refl, eqToHom_refl]
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- Cell reversal intertwines `minusSimplex` with the opposite of `plusSimplex`. -/
+/-- Cell reversal intertwines {name}`minusSimplex` with the opposite of {name}`plusSimplex`. -/
 theorem minusSimplex_comp_dualHom :
     minusSimplex ⋙ dualHom minus minus = plusSimplex.op := by
   have hcopy : minusSimplex = plusSimplex.op ⋙ (dualHom plus plus).leftOp := by
@@ -116,7 +122,7 @@ theorem minusSimplex_obj_star : minusSimplex.obj (op .star) = 𝟙 minus := by
   rw [minusSimplex_obj, plusSimplex_obj_star]
   exact swapPath_id plus
 
-/-- The ordinal with `n` elements gives `n` negative alternating pairs. -/
+/-- The ordinal with {lean}`n` elements gives {lean}`n` negative alternating pairs. -/
 @[simp]
 theorem minusSimplex_obj_ofCard (n : ℕ) :
     minusSimplex.obj (op (TauCeti.AugmentedSimplexCategory.ofCard n)) =
@@ -126,7 +132,7 @@ theorem minusSimplex_obj_ofCard (n : ℕ) :
   -- swap_plus identifies the exchanged endpoint with minus.
   rfl
 
-/-- The nonempty ordinal `[n]` realizes to `n+1` negative pairs. -/
+/-- The nonempty ordinal $`[n]` realizes to $`n+1` negative pairs. -/
 @[simp]
 theorem minusSimplex_obj_of (n : ℕ) :
     minusSimplex.obj (op (.of ⦋n⦌)) = (g ≫ f).loopPow (n + 1) := by
@@ -176,8 +182,8 @@ theorem minusSimplexIso_inverse_obj (p : minus ⟶ minus) :
     _root_.AugmentedSimplexCategory.ofCard_card, op_unop]
   exact minusSimplexIso.objEquiv.left_inv X
 
-/-- The inverse of negative realization sends `n` alternating pairs to an
-opposite ordinal with exactly `n` elements. -/
+/-- The inverse of negative realization sends {lean}`n` alternating pairs to an
+opposite ordinal with exactly {lean}`n` elements. -/
 @[simp]
 theorem minusSimplexIso_inverse_obj_loopPow (n : ℕ) :
     minusSimplexIso.inverse.obj ((g ≫ f).loopPow n) =

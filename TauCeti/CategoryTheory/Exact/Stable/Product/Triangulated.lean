@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Exact.Stable.Triangulated
 public import TauCeti.CategoryTheory.Triangulated.Prod
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Triangulated stable categories of products
 
@@ -23,7 +25,7 @@ are distinguished.
 The source has Happel's triangulation for the product exact structure; the target has the
 componentwise shift and distinguished triangles. The Frobenius hypotheses are explicit
 propositions, so the shift compatibility and triangle-functor structure are installed with
-`letI`, as for the stable categories themselves.
+{tactic}`letI`, as for the stable categories themselves.
 
 ## References
 

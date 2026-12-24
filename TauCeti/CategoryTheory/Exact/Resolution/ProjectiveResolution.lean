@@ -11,49 +11,53 @@ public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Resolution.ChainComplex
 public import TauCeti.CategoryTheory.Exact.Resolution.OfChainComplex
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite resolutions in abelian categories are projective resolutions
 
 For the canonical exact structure of an abelian category, the conflations of a finite resolution
 
-```text
+```
 K₁ ↪ Q₀ ↠ X,   K₂ ↪ Q₁ ↠ K₁,   …,   Kₙ ↪ Qₙ₋₁ ↠ Kₙ₋₁
 ```
 
-are short exact sequences, so the spliced complex `0 ⟶ Kₙ ⟶ Qₙ₋₁ ⟶ ⋯ ⟶ Q₀` is exact in positive
-degrees and its augmentation `Q₀ ⟶ X` is an epimorphism with kernel the image of `Q₁ ⟶ Q₀`.
-When the resolving terms are projective, this is a projective resolution of `X` in Mathlib's
-sense, bounded by the length of the resolution. This makes the recursive data produced by
-dimension shifting usable with Mathlib's comparison theory of projective resolutions, which only
-sees chain complexes.
+are short exact sequences, so the spliced complex
+$`0 \longrightarrow K_n \longrightarrow Q_{n-1} \longrightarrow \cdots \longrightarrow Q_0` is exact
+in positive degrees and its augmentation $`Q_0 \longrightarrow X` is an epimorphism with kernel the
+image of $`Q_1 \longrightarrow Q_0`. When the resolving terms are projective, this is a projective
+resolution of $`X` in Mathlib's sense, bounded by the length of the resolution. This makes the
+recursive data produced by dimension shifting usable with Mathlib's comparison theory of projective
+resolutions, which only sees chain complexes.
 
-Conversely, a projective resolution in Mathlib's sense whose term in degree `n + 1` vanishes is,
-by `TauCeti.ExactStructure.FiniteResolution.ofChainComplex`, a finite resolution by projective
-objects of length `n`, so the Euler-class and resolution-theorem API of finite resolutions applies
+Conversely, a projective resolution in Mathlib's sense whose term in degree $`n + 1` vanishes is,
+by {name}`TauCeti.ExactStructure.FiniteResolution.ofChainComplex`, a finite resolution by projective
+objects of length $`n`, so the Euler-class and resolution-theorem API of finite resolutions applies
 to it.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution`: a finite resolution by
-  projective objects in an abelian category, as a `CategoryTheory.ProjectiveResolution`.
-* `CategoryTheory.ProjectiveResolution.toFiniteResolution`: a projective resolution whose term in
-  degree `n + 1` vanishes, as a finite resolution by projectives of length `n`.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution`: a finite resolution by
+  projective objects in an abelian category, as a {name}`CategoryTheory.ProjectiveResolution`.
+* {forward}`CategoryTheory.ProjectiveResolution.toFiniteResolution`: a projective resolution whose
+  term in degree $`n + 1` vanishes, as a finite resolution by projectives of length $`n`.
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.exact_d_zero_aug` and
-  `TauCeti.ExactStructure.FiniteResolution.exact_d_succ_d`: the augmented complex of a finite
-  resolution in an abelian category is exact.
-* `TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution_complex_d` and
-  `TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution_π_f_zero`: the projective
+* {forward}`TauCeti.ExactStructure.FiniteResolution.exact_d_zero_aug` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.exact_d_succ_d`: the augmented complex of a
+  finite resolution in an abelian category is exact.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution_complex_d` and
+  {forward}`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution_π_f_zero`: the projective
   resolution has the differentials and augmentation of the finite resolution, through the
-  identifications `TauCeti.ExactStructure.FiniteResolution.toProjectiveResolutionXIso` of its
-  terms with those of the finite resolution.
-* `CategoryTheory.ProjectiveResolution.length_toFiniteResolution` and
-  `CategoryTheory.ProjectiveResolution.foldAlternating_toFiniteResolution`: that finite resolution
-  has length `n`, and alternating folds along it are alternating sums over the terms of degree at
-  most `n`.
+  identifications {forward}`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolutionXIso` of
+  its terms with those of the finite resolution.
+* {forward}`CategoryTheory.ProjectiveResolution.length_toFiniteResolution` and
+  {forward}`CategoryTheory.ProjectiveResolution.foldAlternating_toFiniteResolution`: that finite
+  resolution has length $`n`, and alternating folds along it are alternating sums over the terms of
+  degree at most $`n`.
 -/
 
 public section
@@ -121,11 +125,12 @@ variable (hP : P ≤ isProjective C)
 
 /-- A finite resolution by projective objects in an abelian category is a projective resolution
 in Mathlib's sense: its complex is the spliced complex of the resolution, which vanishes beyond
-the length, and the quasi-isomorphism to `X` is the augmentation.
+the length, and the quasi-isomorphism to {lean}`X` is the augmentation.
 
 The proof that the augmentation is a quasi-isomorphism follows that of Mathlib's
-`CategoryTheory.ProjectiveResolution.of` in `Mathlib/CategoryTheory/Abelian/Projective/Resolution`
-(by Markus Himmel, Kim Morrison, Jakob von Raumer and Joël Riou). -/
+{name}`CategoryTheory.ProjectiveResolution.of` in
+{module}`Mathlib.CategoryTheory.Abelian.Projective.Resolution` (by Markus Himmel, Kim Morrison,
+Jakob von Raumer and Joël Riou). -/
 noncomputable def toProjectiveResolution {X : C}
     (r : (ExactStructure.abelian C).FiniteResolution P X) : ProjectiveResolution X :=
   r.toChainComplex.toProjectiveResolution r.aug r.toChainComplex_d_one_zero_comp_aug
@@ -181,29 +186,29 @@ open TauCeti TauCeti.ExactStructure
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C}
 
-/-- The augmentation of a projective resolution, as a morphism to `X`, is an epimorphism. -/
+/-- The augmentation of a projective resolution, as a morphism to {lean}`X`, is an epimorphism. -/
 private instance epi_toSingle₀Equiv (R : ProjectiveResolution X) :
     Epi (ChainComplex.toSingle₀Equiv _ X R.π).val :=
   inferInstanceAs (Epi (R.π.f 0))
 
-/-- A projective resolution whose term in degree `n + 1` vanishes, as a finite resolution of
-length `n` by projective objects for the canonical exact structure. Only that single term needs
-to vanish: the terms above `n + 1` are not constrained. -/
+/-- A projective resolution whose term in degree $`n + 1` vanishes, as a finite resolution of length
+{lean}`n` by projective objects for the canonical exact structure. Only that single term needs to
+vanish: the terms above $`n + 1` are not constrained. -/
 noncomputable def toFiniteResolution (R : ProjectiveResolution X) {n : ℕ}
     (hn : IsZero (R.complex.X (n + 1))) :
     (ExactStructure.abelian C).FiniteResolution (isProjective C) X :=
   FiniteResolution.ofChainComplex (hε := (ChainComplex.toSingle₀Equiv _ X R.π).property) R.exact₀
     (fun i _ => R.exact_succ i) hn (fun i _ => R.projective i)
 
-/-- The finite resolution of a projective resolution with vanishing term in degree `n + 1` has
-length `n`. -/
+/-- The finite resolution of a projective resolution with vanishing term in degree $`n + 1` has
+length {lean}`n`. -/
 @[simp]
 theorem length_toFiniteResolution (R : ProjectiveResolution X) {n : ℕ}
     (hn : IsZero (R.complex.X (n + 1))) : (R.toFiniteResolution hn).length = n :=
   FiniteResolution.length_ofChainComplex _ _ _ _
 
 /-- Alternating sums along the finite resolution of a projective resolution with vanishing term in
-degree `n + 1` are the alternating sums over its terms of degree at most `n`. -/
+degree $`n + 1` are the alternating sums over its terms of degree at most {lean}`n`. -/
 theorem foldAlternating_toFiniteResolution (R : ProjectiveResolution X) {n : ℕ}
     (hn : IsZero (R.complex.X (n + 1))) {A : Type*} [AddCommGroup A]
     (f : ∀ Z : C, isProjective C Z → A)

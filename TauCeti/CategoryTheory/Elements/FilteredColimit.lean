@@ -14,6 +14,8 @@ public import TauCeti.CategoryTheory.Grothendieck.Basic
 import Mathlib.CategoryTheory.Limits.Types.Filtered
 import TauCeti.CategoryTheory.Elements.CostructuredArrow
 
+set_option doc.verso true
+
 /-!
 # Opposite categories of elements of a filtered colimit
 

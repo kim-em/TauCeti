@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Exact.Graded.Resolution
 public import TauCeti.CategoryTheory.Exact.Resolution.Comparison
 public import TauCeti.CategoryTheory.Exact.Resolution.Horseshoe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectives and projective resolutions in a graded exact category
@@ -22,35 +25,35 @@ term. In particular, the objects of finite projective dimension form a shift-sta
 These facts are the projective input to graded comparison and horseshoe constructions and to the
 graded resolution theorem.
 
-The comparison maps between finite projective resolutions are compatible with the shift: the
-complex of a shifted resolution is the shifted complex, and under this identification the lift of
-`f{1}` is homotopic to the shift of the lift of `f`. This is the graded comparison theorem; as in
-the ungraded case it holds only up to homotopy, since the lift itself is a choice.
+The comparison maps between finite projective resolutions are compatible with the shift: the complex
+of a shifted resolution is the shifted complex, and under this identification the lift of $`f\{1\}`
+is homotopic to the shift of the lift of $`f`. This is the graded comparison theorem; as in the
+ungraded case it holds only up to homotopy, since the lift itself is a choice.
 
 ## Main results
 
-* `TauCeti.GradedExactStructure.isProjective_shift_iff`: projectivity is invariant under the
-  grading shift.
-* `TauCeti.ExactStructure.ProjectivePresentation.shift`: shift a relative projective
+* {forward}`TauCeti.GradedExactStructure.isProjective_shift_iff`: projectivity is invariant under
+  the grading shift.
+* {forward}`TauCeti.ExactStructure.ProjectivePresentation.shift`: shift a relative projective
   presentation.
-* `TauCeti.ExactStructure.FiniteResolution.shiftProjective`: shift a finite projective
+* {forward}`TauCeti.ExactStructure.FiniteResolution.shiftProjective`: shift a finite projective
   resolution term by term.
-* `TauCeti.GradedExactStructure.admitsFiniteProjectiveResolution_inverseImage_shift`: finite
-  projective dimension is invariant under the grading shift.
-* `TauCeti.ExactStructure.FiniteResolution.toChainComplexShiftProjectiveIso`: the complex of a
-  shifted finite projective resolution is the shift of its complex.
-* `TauCeti.ExactStructure.FiniteResolution.liftShiftHomotopy`: **the graded comparison
-  theorem**, the comparison map commutes with the grading shift up to homotopy.
-* `TauCeti.ExactStructure.FiniteResolution.Horseshoe.shift`: shift a finite projective
+* {forward}`TauCeti.GradedExactStructure.admitsFiniteProjectiveResolution_inverseImage_shift`:
+  finite projective dimension is invariant under the grading shift.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.toChainComplexShiftProjectiveIso`: the complex
+  of a shifted finite projective resolution is the shift of its complex.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.liftShiftHomotopy`: *the graded comparison
+  theorem*, the comparison map commutes with the grading shift up to homotopy.
+* {forward}`TauCeti.ExactStructure.FiniteResolution.Horseshoe.shift`: shift a finite projective
   horseshoe, including its augmentation-compatible chain maps.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Sections 11--12, for projectives and projective resolutions
-  in exact categories.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Sections 11--12, for projectives and projective
+  resolutions in exact categories.
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for grading shifts on projective
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for grading shifts on projective
   resolutions.
 -/
 
@@ -285,9 +288,9 @@ theorem toChainComplexInverseShiftProjectiveIso_hom_f_zero_comp_map_aug
   -- `inverseShiftProjective` is by definition the image of the resolution under the inverse shift
   exact (aug_map _ _ r).symm
 
-/-- **The graded comparison theorem.** The comparison map between two finite projective
-resolutions commutes with the grading shift up to homotopy: the lift of `f{1}` between the
-shifted resolutions is homotopic to the shift of the lift of `f`. -/
+/-- *The graded comparison theorem.* The comparison map between two finite projective
+resolutions commutes with the grading shift up to homotopy: the lift of $`f\{1\}` between the
+shifted resolutions is homotopic to the shift of the lift of {lean}`f`. -/
 noncomputable def liftShiftHomotopy {Y : C} (f : X ⟶ Y)
     (r : E.toExactStructure.FiniteResolution E.isProjective X)
     (r' : E.toExactStructure.FiniteResolution E.isProjective Y) :

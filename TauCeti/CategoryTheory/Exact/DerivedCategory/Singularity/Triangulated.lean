@@ -8,48 +8,55 @@ module
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Singularity.KellerVossieck
 public import TauCeti.CategoryTheory.Exact.DerivedCategory.Conflation
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Keller–Vossieck equivalence is a triangle equivalence
 
-Let `E` be a Frobenius exact structure. The functor `F : stable(E) ⥤ D_sg(E)` placing an object in
-degree zero commutes with the shifts and sends Happel's standard triangles to distinguished
-triangles, so the Keller–Vossieck equivalence is an equivalence of triangulated categories.
+Let $`E` be a Frobenius exact structure. The functor
+$`F : \operatorname{stable}(E) \to D_{\mathrm{sg}}(E)` placing an object in degree zero commutes
+with the shifts and sends Happel's standard triangles to distinguished triangles, so the
+Keller–Vossieck equivalence is an equivalence of triangulated categories.
 
-For an object `A` with suspension presentation `A ↣ I(A) ↠ ΣA`, the connecting morphism
-`ΣA ⟶ A⟦1⟧` of the triangle of this conflation in `Dᵇ(E)` becomes invertible in `D_sg(E)`, since
-`I(A)` is projective. These isomorphisms `F(ΣA) ≅ F(A)⟦1⟧` are natural by naturality of connecting
-morphisms, and they make `F` commute with the shifts. The image of the standard triangle of a
-conflation `S` is then the image in `D_sg(E)` of the triangle of `S` in `Dᵇ(E)`: the connecting
-map `Z ⟶ ΣX` of `S` is a morphism from `S` to the suspension presentation of `X`.
+For an object $`A` with suspension presentation
+$`A \rightarrowtail I(A) \twoheadrightarrow \Sigma A`, the connecting morphism
+$`\Sigma A \to A[\![1]\!]` of the triangle of this conflation in $`D^b(E)` becomes invertible in
+$`D_{\mathrm{sg}}(E)`, since $`I(A)` is projective. These isomorphisms
+$`F(\Sigma A) \cong F(A)[\![1]\!]` are natural by naturality of connecting morphisms, and they make
+$`F` commute with the shifts. The image of the standard triangle of a conflation $`S` is then the
+image in $`D_{\mathrm{sg}}(E)` of the triangle of $`S` in $`D^b(E)`: the connecting map
+$`Z \to \Sigma X` of $`S` is a morphism from $`S` to the suspension presentation of $`X`.
 
 The construction and the proofs adapt the abelian case of Gorenstein-projective objects, Chen's
-functor in `TauCeti/Algebra/Homology/TotallyAcyclic/Abelian/Triangulated.lean`
-(`CategoryTheory.GorensteinProjective.stableSuspensionCompToSingularityCategoryIso`,
-`CategoryTheory.GorensteinProjective.toSingularityCategoryCommShift` and
-`CategoryTheory.GorensteinProjective.toSingularityCategory_isTriangulated`), to a Frobenius exact
-structure.
+functor in {module -checked}`TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Triangulated`
+({name (scope := "TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Triangulated")}`CategoryTheory.GorensteinProjective.stableSuspensionCompToSingularityCategoryIso`,
+{name (scope := "TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Triangulated")}`CategoryTheory.GorensteinProjective.toSingularityCategoryCommShift`
+and
+{name (scope := "TauCeti.Algebra.Homology.TotallyAcyclic.Abelian.Triangulated")}`CategoryTheory.GorensteinProjective.toSingularityCategory_isTriangulated`),
+to a Frobenius exact structure.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.IsFrobenius.stableToSingularitySuspensionMap`: the comparison
-  `F(ΣA) ⟶ F(A)⟦1⟧`, an isomorphism natural in `A`.
-* `TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompStableToSingularityIso`: the comparison
-  `F ∘ Σ ≅ ⟦1⟧ ∘ F`.
-* `TauCeti.ExactStructure.IsFrobenius.stableToSingularityCommShift`: the induced commutation of
-  `F` with the shifts.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToSingularitySuspensionMap`: the comparison
+  $`F(\Sigma A) \to F(A)[\![1]\!]`, an isomorphism natural in $`A`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableSuspensionCompStableToSingularityIso`: the
+  comparison $`F \circ \Sigma \cong [\![1]\!] \circ F`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToSingularityCommShift`: the induced
+  commutation of $`F` with the shifts.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsFrobenius.stableToSingularity_commShiftIso_one_hom_app`: the
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToSingularity_commShiftIso_one_hom_app`: the
   commutation with the shift in degree one.
-* `TauCeti.ExactStructure.IsFrobenius.stableToSingularity_isTriangulated`: `F` is a triangle
-  functor.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToSingularity_isTriangulated`: $`F` is a
+  triangle functor.
 
 ## References
 
-* Bernhard Keller, Dieter Vossieck, *Sous les catégories dérivées*, C. R. Acad. Sci. Paris
-  **305** (1987), 225--228, Example 2.3.
+* Bernhard Keller, Dieter Vossieck, _Sous les catégories dérivées_, C. R. Acad. Sci. Paris
+  *305* (1987), 225--228, Example 2.3.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
 -/
@@ -65,7 +72,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   {E : ExactStructure C} (hF : E.IsFrobenius)
 
-/-- The suspension presentation `A ↣ I(A) ↠ ΣA`, as a short complex. -/
+/-- The suspension presentation $`A \rightarrowtail I(A) \twoheadrightarrow \Sigma A`, as a short
+complex. -/
 private noncomputable abbrev suspensionShortComplex (A : C) : ShortComplex C :=
   ShortComplex.mk (hF.suspensionInflation A) (hF.suspensionDeflation A)
     (hF.suspensionPresentation A).zero
@@ -74,7 +82,7 @@ private theorem conflation_suspensionShortComplex (A : C) :
     E.Conflation (hF.suspensionShortComplex A) :=
   (hF.suspensionPresentation A).conflation
 
-/-- `F` on the image of a morphism of `C`, through `stableToSingularityObjIso`. -/
+/-- $`F` on the image of a morphism of {lean}`C`, through {name}`stableToSingularityObjIso`. -/
 private theorem stableToSingularity_map_eq {X Y : C} (f : X ⟶ Y) :
     E.stableToSingularity.map (E.projectiveStableFunctor.map f) =
       (E.stableToSingularityObjIso X).hom ≫ (SingularityCategory.Q E).map
@@ -83,8 +91,10 @@ private theorem stableToSingularity_map_eq {X Y : C} (f : X ⟶ Y) :
   rw [← E.stableToSingularity_map_comp_stableToSingularityObjIso_hom_assoc, Iso.hom_inv_id,
     Category.comp_id]
 
-/-- The comparison `F(ΣA) ⟶ F(A)⟦1⟧` for `F : stable(E) ⥤ D_sg(E)`: the connecting morphism of
-the suspension presentation `A ↣ I(A) ↠ ΣA` in `Dᵇ(E)`, mapped to the singularity category. -/
+/-- The comparison $`F(\Sigma A) \to F(A)[\![1]\!]` for
+$`F : \operatorname{stable}(E) \to D_{\mathrm{sg}}(E)`: the connecting morphism of the suspension
+presentation $`A \rightarrowtail I(A) \twoheadrightarrow \Sigma A` in $`D^b(E)`, mapped to the
+singularity category. -/
 noncomputable def stableToSingularitySuspensionMap (A : C) :
     E.stableToSingularity.obj (E.projectiveStableFunctor.obj (hF.suspensionObj A)) ⟶
       (E.stableToSingularity.obj (E.projectiveStableFunctor.obj A))⟦(1 : ℤ)⟧ :=
@@ -93,8 +103,8 @@ noncomputable def stableToSingularitySuspensionMap (A : C) :
       ((SingularityCategory.Q E).commShiftIso (1 : ℤ)).hom.app _) ≫
         (E.stableToSingularityObjIso A).inv⟦(1 : ℤ)⟧'
 
-/-- The comparison `F(ΣA) ⟶ F(A)⟦1⟧` is the connecting morphism of the suspension presentation
-of `A` in `Dᵇ(E)`, mapped to the singularity category. -/
+/-- The comparison $`F(\Sigma A) \to F(A)[\![1]\!]` is the connecting morphism of the suspension
+presentation of {lean}`A` in $`D^b(E)`, mapped to the singularity category. -/
 theorem stableToSingularitySuspensionMap_eq (A : C) :
     hF.stableToSingularitySuspensionMap A =
       (E.stableToSingularityObjIso _).hom ≫ ((SingularityCategory.Q E).map
@@ -118,7 +128,7 @@ instance isIso_stableToSingularitySuspensionMap (A : C) :
   dsimp only [stableToSingularitySuspensionMap]
   infer_instance
 
-/-- The comparison `F(ΣA) ⟶ F(A)⟦1⟧` is natural in `A`. -/
+/-- The comparison $`F(\Sigma A) \to F(A)[\![1]\!]` is natural in {lean}`A`. -/
 theorem stableToSingularitySuspensionMap_naturality {A B : C} (f : A ⟶ B) :
     E.stableToSingularity.map (E.projectiveStableFunctor.map
         ((hF.suspensionPresentation A).cokernelMap (hF.suspensionPresentation B) f)) ≫
@@ -142,7 +152,8 @@ theorem stableToSingularitySuspensionMap_naturality {A B : C} (f : A ⟶ B) :
   simp only [Functor.map_comp, Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id_map_assoc]
   rw [← reassoc_of% key, Functor.commShiftIso_hom_naturality_assoc]
 
-/-- **`F` intertwines stable suspension with the shift**: `F(ΣX) ≅ F(X)⟦1⟧`, naturally. -/
+/-- *$`F` intertwines stable suspension with the shift*: $`F(\Sigma X) \cong F(X)[\![1]\!]`,
+naturally. -/
 noncomputable def stableSuspensionCompStableToSingularityIso :
     hF.stableSuspension ⋙ E.stableToSingularity ≅
       E.stableToSingularity ⋙ shiftFunctor E.SingularityCategory (1 : ℤ) :=
@@ -156,8 +167,8 @@ noncomputable def stableSuspensionCompStableToSingularityIso :
         eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
         stableToSingularitySuspensionMap_naturality]))
 
-/-- On the class of an object `A`, the comparison is the connecting morphism `F(ΣA) ⟶ F(A)⟦1⟧` of
-its suspension presentation. -/
+/-- On the class of an object {lean}`A`, the comparison is the connecting morphism
+$`F(\Sigma A) \to F(A)[\![1]\!]` of its suspension presentation. -/
 @[simp]
 theorem stableSuspensionCompStableToSingularityIso_hom_app (A : C) :
     hF.stableSuspensionCompStableToSingularityIso.hom.app (E.projectiveStableFunctor.obj A) =
@@ -166,15 +177,16 @@ theorem stableSuspensionCompStableToSingularityIso_hom_app (A : C) :
         hF.stableToSingularitySuspensionMap A :=
   (rfl)
 
-/-- The commutation of `F : stable(E) ⥤ D_sg(E)` with the shifts. -/
+/-- The commutation of $`F : \operatorname{stable}(E) \to D_{\mathrm{sg}}(E)` with the shifts. -/
 @[instance_reducible]
 noncomputable def stableToSingularityCommShift :
     letI := hF.stableHasShift
     E.stableToSingularity.CommShift ℤ :=
   hF.commShiftOfIntertwiningStableSuspensionShift _ hF.stableSuspensionCompStableToSingularityIso
 
-/-- In degree one, the commutation of `F` with the shifts is the identification `Σ ≅ ⟦1⟧` of the
-stable category followed by the comparison `F ∘ Σ ≅ ⟦1⟧ ∘ F`. -/
+/-- In degree one, the commutation of $`F` with the shifts is the identification
+$`\Sigma \cong [\![1]\!]` of the stable category followed by the comparison
+$`F \circ \Sigma \cong [\![1]\!] \circ F`. -/
 theorem stableToSingularity_commShiftIso_one_hom_app (X : E.ProjectiveStableCategory) :
     letI := hF.stableHasShift
     letI := hF.stableToSingularityCommShift
@@ -187,8 +199,10 @@ theorem stableToSingularity_commShiftIso_one_hom_app (X : E.ProjectiveStableCate
     hF.stableSuspensionCompStableToSingularityIso]
   rfl
 
-/-- The image of the connecting map `Z ⟶ ΣX` of a conflation `X ↣ Y ↠ Z`, followed by the
-comparison `F(ΣX) ⟶ F(X)⟦1⟧`, is the connecting morphism of the conflation in `D_sg(E)`. -/
+/-- The image of the connecting map $`Z \to \Sigma X` of a conflation
+$`X \rightarrowtail Y \twoheadrightarrow Z`, followed by the comparison
+$`F(\Sigma X) \to F(X)[\![1]\!]`, is the connecting morphism of the conflation in
+$`D_{\mathrm{sg}}(E)`. -/
 theorem stableToSingularity_map_connectingMap_comp {S : ShortComplex C} (hS : E.Conflation S) :
     E.stableToSingularity.map (E.projectiveStableFunctor.map (hF.connectingMap hS)) ≫
         hF.stableToSingularitySuspensionMap S.X₁ =
@@ -208,8 +222,9 @@ theorem stableToSingularity_map_connectingMap_comp {S : ShortComplex C} (hS : E.
   simp only [stableToSingularity_map_eq,
     stableToSingularitySuspensionMap, Category.assoc, Iso.inv_hom_id_assoc, h, Functor.map_comp]
 
-/-- **The Keller–Vossieck functor is a triangle functor**: `F : stable(E) ⥤ D_sg(E)` sends Happel's
-distinguished triangles to distinguished triangles. -/
+/-- *The Keller–Vossieck functor is a triangle functor*:
+$`F : \operatorname{stable}(E) \to D_{\mathrm{sg}}(E)` sends Happel's distinguished triangles to
+distinguished triangles. -/
 theorem stableToSingularity_isTriangulated :
     let := hF.stableHasShift
     let : ∀ n : ℤ, (shiftFunctor E.ProjectiveStableCategory n).Additive :=

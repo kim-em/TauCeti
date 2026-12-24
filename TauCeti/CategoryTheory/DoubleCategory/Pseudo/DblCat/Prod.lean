@@ -8,29 +8,42 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Equivalence
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.DblCat.Terminal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary products and the diagonal in DblCat
 
-`DblCat.prod` bundles the Cartesian product `D × E` as an object of the strict 2-category `DblCat`
-of pseudo double categories, pseudo double functors, and tight transformations. It comes equipped
-with strict projection morphisms `DblCat.fst` and `DblCat.snd`, the strict diagonal `DblCat.diag`,
-and the hom-category isomorphism `DblCat.prodHomIso : IsoCat (K ⟶ prod D E) ((K ⟶ D) × (K ⟶ E))`.
+{forward (full := TauCeti.DblCat.prod)}`DblCat.prod` bundles the Cartesian product $`D \times E` as
+an object of the strict 2-category {forward_lean (ns := TauCeti.DblCat)}`DblCat` of pseudo double
+categories, pseudo double functors, and tight transformations. It comes equipped with strict
+projection morphisms {forward (full := TauCeti.DblCat.fst)}`DblCat.fst` and
+{forward (full := TauCeti.DblCat.snd)}`DblCat.snd`, the strict diagonal
+{forward (full := TauCeti.DblCat.diag)}`DblCat.diag`, and the hom-category isomorphism
+{forward (full := TauCeti.DblCat.prodHomIso)}`DblCat.prodHomIso`, of type
+{forward_lean (ns := TauCeti.DblCat)}`CategoryTheory.IsoCat (K ⟶ prod D E) ((K ⟶ D) × (K ⟶ E))`.
 
-For the terminal double category `DblCat.terminal`, the diagonal `diag terminal` is a strict
-isomorphism of pseudo double categories (`DblCat.diagTerminalIso`) with inverse
-`fst terminal terminal` (which equals `toTerminal`). The induced adjoint equivalence
-`DblCat.diagTerminalEquivalence` shows that `fst terminal terminal` is both a right adjoint
-(`DblCat.diagTerminalRightAdj`) and a left adjoint (`DblCat.diagTerminalLeftAdj`) to
-`diag terminal` in `DblCat`.
+For the terminal double category {name (full := TauCeti.DblCat.terminal)}`DblCat.terminal`, the
+diagonal {forward_lean (ns := TauCeti.DblCat)}`diag terminal` is a strict isomorphism of pseudo
+double categories ({forward (full := TauCeti.DblCat.diagTerminalIso)}`DblCat.diagTerminalIso`) with
+inverse {forward_lean (ns := TauCeti.DblCat)}`fst terminal terminal` (which equals
+{name (full := TauCeti.StrictPseudoDoubleFunctor.toTerminal)}`toTerminal`). The induced adjoint
+equivalence
+{forward (full := TauCeti.DblCat.diagTerminalEquivalence)}`DblCat.diagTerminalEquivalence` shows
+that {forward_lean (ns := TauCeti.DblCat)}`fst terminal terminal` is both a right adjoint
+({forward (full := TauCeti.DblCat.diagTerminalRightAdj)}`DblCat.diagTerminalRightAdj`) and a left
+adjoint ({forward (full := TauCeti.DblCat.diagTerminalLeftAdj)}`DblCat.diagTerminalLeftAdj`) to
+{forward_lean (ns := TauCeti.DblCat)}`diag terminal` in
+{forward_lean (ns := TauCeti.DblCat)}`DblCat`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738, §2 and Proposition 6.8
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738, §2 and Proposition 6.8
   ([arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Proposition 6.17).
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
 -/
 
 public section
@@ -43,7 +56,7 @@ open CategoryTheory Bicategory
 
 namespace DblCat
 
-/-- The binary product of two pseudo double categories, bundled as an object of `DblCat`. -/
+/-- The binary product of two pseudo double categories, bundled as an object of {name}`DblCat`. -/
 -- Exposed to recover the tight and pseudo double category instances from the bundled object.
 @[expose, implicit_reducible]
 def prod (D E : DblCat.{u, v, w, x}) : DblCat.{u, v, w, x} := of (D × E)
@@ -51,7 +64,7 @@ def prod (D E : DblCat.{u, v, w, x}) : DblCat.{u, v, w, x} := of (D × E)
 @[simp]
 theorem coe_prod (D E : DblCat.{u, v, w, x}) : (prod D E : Type u) = (D × E) := (rfl)
 
-/-- First projection from a product double category in `DblCat`. -/
+/-- First projection from a product double category in {name}`DblCat`. -/
 -- Exposed so the projected hom-category objects in `prodHomIso_functor_map` identify
 -- the endpoints of the whiskered transformations in its statement.
 @[expose] def fst (D E : DblCat.{u, v, w, x}) : prod D E ⟶ D :=
@@ -61,7 +74,7 @@ theorem coe_prod (D E : DblCat.{u, v, w, x}) : (prod D E : Type u) = (D × E) :=
 theorem fst_def (D E : DblCat.{u, v, w, x}) :
     fst D E = (StrictPseudoDoubleFunctor.fst D E).toPseudoDoubleFunctor := (rfl)
 
-/-- Second projection from a product double category in `DblCat`. -/
+/-- Second projection from a product double category in {name}`DblCat`. -/
 -- Exposed so the projected hom-category objects in `prodHomIso_functor_map` identify
 -- the endpoints of the whiskered transformations in its statement.
 @[expose] def snd (D E : DblCat.{u, v, w, x}) : prod D E ⟶ E :=
@@ -71,7 +84,7 @@ theorem fst_def (D E : DblCat.{u, v, w, x}) :
 theorem snd_def (D E : DblCat.{u, v, w, x}) :
     snd D E = (StrictPseudoDoubleFunctor.snd D E).toPseudoDoubleFunctor := (rfl)
 
-/-- The diagonal double functor `D ⟶ prod D D` in `DblCat`. -/
+/-- The diagonal double functor {lean}`D ⟶ prod D D` in {name}`DblCat`. -/
 def diag (D : DblCat.{u, v, w, x}) : D ⟶ prod D D :=
   (StrictPseudoDoubleFunctor.diag D).toPseudoDoubleFunctor
 
@@ -80,7 +93,7 @@ theorem diag_def (D : DblCat.{u, v, w, x}) :
     diag D = (StrictPseudoDoubleFunctor.diag D).toPseudoDoubleFunctor := (rfl)
 
 /-- The binary product universal property, including tight transformations, as an isomorphism of
-hom-categories in `DblCat`. -/
+hom-categories in {name}`DblCat`. -/
 -- Exposed so `functor` and `inverse` compute via `PseudoDoubleFunctor.prodHomIso`.
 @[expose] def prodHomIso (K D E : DblCat.{u, v, w, x}) :
     IsoCat (K ⟶ prod D E) ((K ⟶ D) × (K ⟶ E)) :=
@@ -139,8 +152,8 @@ theorem comp_diag {K D : DblCat.{u, v, w, x}} (F : K ⟶ D) :
 
 /-! ### The diagonal of the terminal double category -/
 
-/-- The diagonal of the terminal double category `terminal` is a strict isomorphism of pseudo
-double categories with inverse `fst terminal terminal`. -/
+/-- The diagonal of the terminal double category {name}`terminal` is a strict isomorphism of pseudo
+double categories with inverse {lean}`fst terminal terminal`. -/
 -- Exposed so `hom` and `inv` reduce to `diag` and `fst` in equivalence and adjunction types.
 @[expose] def diagTerminalIso :
     PseudoDoubleIso terminal.{u, w, x} (prod terminal.{u, w, x} terminal.{u, w, x}) :=
@@ -160,7 +173,7 @@ theorem diagTerminalIso_inv :
       StrictPseudoDoubleFunctor.fst terminal.{u, w, x} terminal.{u, w, x} :=
   (rfl)
 
-/-- The adjoint equivalence in `DblCat` induced by `diagTerminalIso`. -/
+/-- The adjoint equivalence in {name}`DblCat` induced by {name}`diagTerminalIso`. -/
 -- Exposed so `hom` and `inv` reduce to `diag` and `fst` in the induced adjunctions.
 @[expose] def diagTerminalEquivalence :
     Bicategory.Equivalence terminal.{u, w, x} (prod terminal.{u, w, x} terminal.{u, w, x}) :=
@@ -174,15 +187,15 @@ theorem diagTerminalEquivalence_hom :
 theorem diagTerminalEquivalence_inv :
     diagTerminalEquivalence.{u, w, x}.inv = fst terminal.{u, w, x} terminal.{u, w, x} := (rfl)
 
-/-- Composing `fst terminal terminal` with `diag terminal` is the identity on
-`prod terminal terminal`. -/
+/-- Composing {lean}`fst terminal terminal` with {lean}`diag terminal` is the identity on
+{lean}`prod terminal terminal`. -/
 theorem fst_comp_diag_terminal :
     fst terminal.{u, w, x} terminal.{u, w, x} ≫ diag terminal.{u, w, x} =
       𝟙 (prod terminal.{u, w, x} terminal.{u, w, x}) :=
   StrictPseudoDoubleFunctor.toPseudoDoubleFunctor_comp_eq_id
     diagTerminalIso.{u, w, x}.inv_hom_id
 
-/-- `fst terminal terminal` is right adjoint to `diag terminal` in `DblCat`. -/
+/-- {lean}`fst terminal terminal` is right adjoint to {lean}`diag terminal` in {name}`DblCat`. -/
 def diagTerminalRightAdj :
     diag terminal.{u, w, x} ⊣ fst terminal.{u, w, x} terminal.{u, w, x} :=
   diagTerminalEquivalence.adj
@@ -205,7 +218,7 @@ theorem diagTerminalRightAdj_counit :
   -- Both sides are `eqToHom` between definitionally equal composites.
   rfl
 
-/-- `fst terminal terminal` is left adjoint to `diag terminal` in `DblCat`. -/
+/-- {lean}`fst terminal terminal` is left adjoint to {lean}`diag terminal` in {name}`DblCat`. -/
 def diagTerminalLeftAdj :
     fst terminal.{u, w, x} terminal.{u, w, x} ⊣ diag terminal.{u, w, x} :=
   diagTerminalEquivalence.symm.adj

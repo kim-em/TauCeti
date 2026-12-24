@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.RepresentedFunctor.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Representation.Square
 
+set_option doc.verso true
+
 /-!
 # Implicit double functors on singleton squares
 
@@ -17,7 +19,7 @@ identifying the chosen generator units and composites. These laws supply the squ
 for extraction to ordinary strict double categories.
 
 The representation comparisons and square operations follow A. D. Fairbanks and M. Shulman,
-*Doubly weak double categories*, Applied Categorical Structures **34** (2026), article 26,
+_Doubly weak double categories_, Applied Categorical Structures *34* (2026), article 26,
 Definitions 3.1–3.3 and Proposition 3.13.
 -/
 

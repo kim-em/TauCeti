@@ -9,21 +9,29 @@ public import Mathlib.CategoryTheory.CodiscreteCategory
 import Mathlib.CategoryTheory.FiberedCategory.HasFibers
 public import TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Basic
 
+set_option doc.verso true
+
 /-!
 # Sharpness examples for isofibrations and fibered equivalences
 
-Counterexamples showing that the `IsIsofibration` hypothesis cannot be dropped from the transfer
-and fiberwise equivalence criteria in
-`TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Basic`:
+Counterexamples showing that the
+{name (full := CategoryTheory.Functor.IsIsofibration)}`IsIsofibration` hypothesis cannot be dropped
+from the transfer and fiberwise equivalence criteria in
+{module}`TauCeti.CategoryTheory.FiberedCategory.Fibered.Equivalence.Basic`:
 
-1. The diagonal `Codiscrete Bool ⥤ Codiscrete Bool × Codiscrete Bool` is compatibly equivalent to
-   the fibration `Codiscrete Unit ⥤ Codiscrete Unit × Codiscrete Unit`, yet is neither an
-   isofibration nor fibered, and the compatible equivalence induces a functor from the empty fiber
-   over `(false, true)` to a nonempty target fiber.
-2. The inclusion `Discrete Unit ⥤ Discrete Bool` at `false` over `Discrete Unit ⥤ Codiscrete Bool`
-   has fibered domain, base equivalence, cartesian preservation, and equivalences on all fibers,
-   yet `Discrete Bool ⥤ Codiscrete Bool` is not an isofibration and the inclusion is not
-   essentially surjective.
+1. The diagonal
+   {lean}`CategoryTheory.Functor (CategoryTheory.Codiscrete Bool) (CategoryTheory.Codiscrete Bool × CategoryTheory.Codiscrete Bool)`
+   is compatibly equivalent to the fibration
+   {lean}`CategoryTheory.Functor (CategoryTheory.Codiscrete Unit) (CategoryTheory.Codiscrete Unit × CategoryTheory.Codiscrete Unit)`,
+   yet is neither an isofibration nor fibered, and the compatible equivalence induces a functor from
+   the empty fiber over {lean}`(false, true)` to a nonempty target fiber.
+2. The inclusion
+   {lean}`CategoryTheory.Functor (CategoryTheory.Discrete Unit) (CategoryTheory.Discrete Bool)` at
+   {name}`false` over
+   {lean}`CategoryTheory.Functor (CategoryTheory.Discrete Unit) (CategoryTheory.Codiscrete Bool)`
+   has fibered domain, base equivalence, cartesian preservation, and equivalences on all fibers, yet
+   {lean}`CategoryTheory.Functor (CategoryTheory.Discrete Bool) (CategoryTheory.Codiscrete Bool)`
+   is not an isofibration and the inclusion is not essentially surjective.
 -/
 
 public section
@@ -38,11 +46,12 @@ private def codiscBoolEquiv : Codiscrete Bool ≌ Codiscrete Unit where
   unitIso := Codiscrete.natIso
   counitIso := Codiscrete.natIso
 
-/-- Sharpness of `CompatibleEquivalence.isFibered_of_isIsofibration` and
-`CompatibleEquivalence.isEquivalence_mapSquare`: the diagonal
-`Codiscrete Bool ⥤ Codiscrete Bool × Codiscrete Bool` is compatibly equivalent to the diagonal on
-`Codiscrete Unit`, which is fibered, yet the diagonal is neither an isofibration nor fibered,
-and its fiber over `(⟨false⟩, ⟨true⟩)` is empty while the target fiber is nonempty. -/
+/-- Sharpness of {name}`CompatibleEquivalence.isFibered_of_isIsofibration` and
+{name}`CompatibleEquivalence.isEquivalence_mapSquare`: the diagonal
+{lean}`Codiscrete Bool ⥤ Codiscrete Bool × Codiscrete Bool` is compatibly equivalent to the diagonal
+on {lean}`Codiscrete Unit`, which is fibered, yet the diagonal is neither an isofibration nor
+fibered, and its fiber over {lean}`((⟨false⟩, ⟨true⟩) : Codiscrete Bool × Codiscrete Bool)` is empty
+while the target fiber is nonempty. -/
 lemma exists_compatibleEquivalence_diag_codiscreteBool :
     let p : Codiscrete Bool ⥤ Codiscrete Bool × Codiscrete Bool := Functor.diag (Codiscrete Bool)
     let q : Codiscrete Unit ⥤ Codiscrete Unit × Codiscrete Unit :=
@@ -143,9 +152,10 @@ private lemma sharpExample_fiber_isEquivalence (S : Discrete Unit) :
         (fun _ => Fiber.hom_ext (Subsingleton.elim _ _)) }
   exact eS.isEquivalence_functor
 
-/-- Sharpness of `essSurj_of_mapSquare`: `Discrete Bool ⥤ Codiscrete Bool` is not an isofibration,
-and including `Discrete Unit` at `false` preserves cartesian morphisms and induces an equivalence
-on every fiber over `Discrete Unit`, yet is not essentially surjective. -/
+/-- Sharpness of {name}`essSurj_of_mapSquare`: {lean}`Discrete Bool ⥤ Codiscrete Bool` is not an
+isofibration, and including {lean}`Discrete Unit` at {name}`false` preserves cartesian morphisms and
+induces an equivalence on every fiber over {lean}`Discrete Unit`, yet is not essentially surjective.
+-/
 lemma exists_mapSquare_isEquivalence_not_essSurj :
     ∃ (p : Discrete Unit ⥤ Discrete Unit) (q : Discrete Bool ⥤ Codiscrete Bool)
       (F : Discrete Unit ⥤ Discrete Bool) (f : Discrete Unit ⥤ Codiscrete Bool)

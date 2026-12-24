@@ -7,31 +7,37 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Internal.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo double categories from internal data
 
-Given an internal pseudo double category `I : InternalPseudoDoubleCategory D₀ D₁` (Shulman,
-Definition 2.1), `TauCeti.PseudoDoubleCategory.ofInternal I` constructs a `PseudoDoubleCategory D₀`
-whose loose arrows from `a` to `b` are objects of `D₁` over `(a, b)` and whose cells over `(f, g)`
-are morphisms of `D₁` projecting to `(f, g)` up to the endpoint identifications.
+Given an internal pseudo double category $`I` of type {name}`TauCeti.InternalPseudoDoubleCategory`
+over $`D_0` and $`D_1` (Shulman, Definition 2.1), {forward}`TauCeti.PseudoDoubleCategory.ofInternal`
+applied to $`I` constructs a pseudo double category structure on $`D_0` whose loose arrows from $`a`
+to $`b` are objects of $`D_1` over $`(a, b)` and whose cells over $`(f, g)` are morphisms of $`D_1`
+projecting to $`(f, g)` up to the endpoint identifications.
 
 ## Main declarations
 
-* `TauCeti.PseudoDoubleCategoryStruct.ofInternal`: the pseudo double category structure on `D₀`
-  determined by `I : InternalPseudoDoubleCategory D₀ D₁`.
-* `TauCeti.PseudoDoubleCategory.ofInternal`: the full `PseudoDoubleCategory D₀` instance
-  determined by `I`.
-* `TauCeti.InternalPseudoDoubleCategory.looseVal` and
-  `TauCeti.InternalPseudoDoubleCategory.cellVal`: accessor projections recovering the underlying
-  objects and morphisms of `D₁`.
-* `TauCeti.InternalPseudoDoubleCategory.looseMk` and
-  `TauCeti.InternalPseudoDoubleCategory.cellMk`: constructors with endpoint and frame equations.
+* {forward}`TauCeti.PseudoDoubleCategoryStruct.ofInternal`: the pseudo double category structure on
+  $`D_0` determined by $`I` of type {name}`TauCeti.InternalPseudoDoubleCategory` over $`D_0` and
+  $`D_1`.
+* {forward}`TauCeti.PseudoDoubleCategory.ofInternal`: the full pseudo double category structure on
+  $`D_0` instance determined by $`I`.
+* {forward}`TauCeti.InternalPseudoDoubleCategory.looseVal` and
+  {forward}`TauCeti.InternalPseudoDoubleCategory.cellVal`: accessor projections recovering the
+  underlying objects and morphisms of $`D_1`.
+* {forward}`TauCeti.InternalPseudoDoubleCategory.looseMk` and
+  {forward}`TauCeti.InternalPseudoDoubleCategory.cellMk`: constructors with endpoint and frame
+  equations.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 2.1.
 -/
 
@@ -44,7 +50,7 @@ namespace TauCeti
 open CategoryTheory PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-! ### Constructing a `PseudoDoubleCategory` from internal data -/
+/-! ### Constructing a {name}`PseudoDoubleCategory` from internal data -/
 
 section OfInternalStruct
 
@@ -52,8 +58,8 @@ open InternalPseudoDoubleCategory
 
 variable {D₀ : Type u} [Category.{v} D₀] {D₁ : Type w} [Category.{x} D₁]
 
-/-- Identification of `(I.leftUnitorPair ⋙ I.comp).obj m` with `I.comp.obj (unit a, m)` along
-`ha : I.src.obj m = a`. -/
+/-- Identification of {lean}`(I.leftUnitorPair ⋙ I.comp).obj m` with {lean}`I.comp.obj` applied to
+the pair $`(\operatorname{unit}(a), m)` along {lean}`ha : I.src.obj m = a`. -/
 theorem ofInternal_leftUnitor_obj_eq
     (I : InternalPseudoDoubleCategory.{u, v, w, x} D₀ D₁) {a : D₀}
     (m : D₁) (ha : I.src.obj m = a) :
@@ -61,8 +67,8 @@ theorem ofInternal_leftUnitor_obj_eq
       I.comp.obj ⟨I.unit.obj a, m, (I.tgt_unit_obj a).trans ha.symm⟩ :=
   congrArg I.comp.obj (ComposablePair.ext (congrArg I.unit.obj ha) rfl)
 
-/-- Identification of `(I.rightUnitorPair ⋙ I.comp).obj m` with `I.comp.obj (m, unit b)` along
-`hb : I.tgt.obj m = b`. -/
+/-- Identification of {lean}`(I.rightUnitorPair ⋙ I.comp).obj m` with {lean}`I.comp.obj` applied to
+the pair $`(m, \operatorname{unit}(b))` along {lean}`hb : I.tgt.obj m = b`. -/
 theorem ofInternal_rightUnitor_obj_eq
     (I : InternalPseudoDoubleCategory.{u, v, w, x} D₀ D₁) {b : D₀}
     (m : D₁) (hb : I.tgt.obj m = b) :
@@ -70,8 +76,8 @@ theorem ofInternal_rightUnitor_obj_eq
       I.comp.obj ⟨m, I.unit.obj b, hb.trans (I.src_unit_obj b).symm⟩ :=
   congrArg I.comp.obj (ComposablePair.ext rfl (congrArg I.unit.obj hb))
 
-/-- Construct `PseudoDoubleCategoryStruct D₀` from an internal pseudo double category
-`I : InternalPseudoDoubleCategory D₀ D₁`. -/
+/-- Construct {lean}`PseudoDoubleCategoryStruct D₀` from an internal pseudo double category
+{lean}`I : InternalPseudoDoubleCategory D₀ D₁`. -/
 @[expose, reducible]
 def _root_.TauCeti.PseudoDoubleCategoryStruct.ofInternal
     (I : InternalPseudoDoubleCategory.{u, v, w, x} D₀ D₁) :
@@ -127,19 +133,20 @@ section OfInternalAccessors
 variable {D₀ : Type u} [Category.{v} D₀] {D₁ : Type w} [Category.{x} D₁]
 variable (I : _root_.TauCeti.InternalPseudoDoubleCategory.{u, v, w, x} D₀ D₁)
 
-/-- Underlying object in `D₁` of a loose arrow in `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- Underlying object in {lean}`D₁` of a loose arrow in
+{lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 @[expose, reducible]
 def looseVal {a b : D₀} (m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b) : D₁ :=
   m.val
 
-/-- Endpoint projections for `looseVal I m`. -/
+/-- Endpoint projections for {lean}`looseVal I m`. -/
 theorem looseVal_prop {a b : D₀}
     (m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b) :
     I.src.obj (I.looseVal m) = a ∧ I.tgt.obj (I.looseVal m) = b :=
   m.property
 
 /-- Construct a loose arrow from an internal object with specified endpoints.
-Its underlying object computes definitionally so it can be used in the type of `cellMk`. -/
+Its underlying object computes definitionally so it can be used in the type of {forward}`cellMk`. -/
 @[expose, reducible]
 def looseMk {a b : D₀} (m : D₁) (ha : I.src.obj m = a) (hb : I.tgt.obj m = b) :
     (PseudoDoubleCategoryStruct.ofInternal I).Loose a b :=
@@ -159,7 +166,8 @@ theorem looseMk_looseVal {a b : D₀} (m : (PseudoDoubleCategoryStruct.ofInterna
     I.looseMk (I.looseVal m) (I.looseVal_prop m).1 (I.looseVal_prop m).2 = m :=
   I.loose_ext rfl
 
-/-- Underlying morphism in `D₁` of a cell in `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- Underlying morphism in {lean}`D₁` of a cell in {lean}`PseudoDoubleCategoryStruct.ofInternal I`.
+-/
 @[expose, reducible]
 def cellVal {a b c d : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
@@ -169,7 +177,7 @@ def cellVal {a b c d : D₀}
     I.looseVal m ⟶ I.looseVal n :=
   α.val
 
-/-- Frame projections for `cellVal I α`. -/
+/-- Frame projections for {lean}`cellVal I α`. -/
 theorem cellVal_prop {a b c d : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {n : (PseudoDoubleCategoryStruct.ofInternal I).Loose c d}
@@ -181,8 +189,8 @@ theorem cellVal_prop {a b c d : D₀}
         eqToHom (I.looseVal_prop m).2 ≫ g ≫ eqToHom (I.looseVal_prop n).2.symm :=
   α.property
 
-/-- Two cells of `PseudoDoubleCategoryStruct.ofInternal I` are equal when their underlying
-morphisms in `D₁` agree. -/
+/-- Two cells of {lean}`PseudoDoubleCategoryStruct.ofInternal I` are equal when their underlying
+morphisms in {lean}`D₁` agree. -/
 theorem cell_ext {a b c d : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {n : (PseudoDoubleCategoryStruct.ofInternal I).Loose c d}
@@ -191,8 +199,8 @@ theorem cell_ext {a b c d : D₀}
     (h : I.cellVal α = I.cellVal β) : α = β :=
   Subtype.ext h
 
-/-- Two cells in `PseudoDoubleCategoryStruct.ofInternal I` are heterogeneously equal when their
-frames are equal and their underlying morphisms in `D₁` agree. -/
+/-- Two cells in {lean}`PseudoDoubleCategoryStruct.ofInternal I` are heterogeneously equal when
+their frames are equal and their underlying morphisms in {lean}`D₁` agree. -/
 theorem cell_heq_of_val_eq {a b c d : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {n : (PseudoDoubleCategoryStruct.ofInternal I).Loose c d}
@@ -335,7 +343,7 @@ section OfInternalLaws
 variable {D₀ : Type u} [Category.{v} D₀] {D₁ : Type w} [Category.{x} D₁]
 variable (I : _root_.TauCeti.InternalPseudoDoubleCategory.{u, v, w, x} D₀ D₁)
 
-/-- Naturality of `leftUnitor` in `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- Naturality of {name}`leftUnitor` in {lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 theorem ofInternal_leftUnitor_naturality {a b c d : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {n : (PseudoDoubleCategoryStruct.ofInternal I).Loose c d}
@@ -360,7 +368,7 @@ theorem ofInternal_leftUnitor_naturality {a b c d : D₀}
   simp only [eqToHom_refl, Category.id_comp]
   exact I.leftUnitor.hom.naturality α
 
-/-- Naturality of `rightUnitor` in `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- Naturality of {name}`rightUnitor` in {lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 theorem ofInternal_rightUnitor_naturality {a b c d : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {n : (PseudoDoubleCategoryStruct.ofInternal I).Loose c d}
@@ -385,7 +393,7 @@ theorem ofInternal_rightUnitor_naturality {a b c d : D₀}
   simp only [eqToHom_refl, Category.id_comp]
   exact I.rightUnitor.hom.naturality α
 
-/-- The triangle identity for `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- The triangle identity for {lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 theorem ofInternal_triangle {a b c : D₀}
     (m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b)
     (n : (PseudoDoubleCategoryStruct.ofInternal I).Loose b c) :
@@ -425,7 +433,7 @@ theorem ofInternal_triangle {a b c : D₀}
   rw [hL]
   exact I.triangle X
 
-/-- The interchange law for `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- The interchange law for {lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 theorem ofInternal_interchange {a b c a' b' c' a'' b'' c'' : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {m' : (PseudoDoubleCategoryStruct.ofInternal I).Loose b c}
@@ -454,7 +462,7 @@ theorem ofInternal_interchange {a b c a' b' c' a'' b'' c'' : D₀}
     (⟨α.val, β.val, by rw [α.property.2, β.property.1]; simp⟩ : ComposablePair.Hom P Q)
     (⟨α'.val, β'.val, by rw [α'.property.2, β'.property.1]; simp⟩ : ComposablePair.Hom Q R)
 
-/-- Naturality of `associator` in `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- Naturality of {name}`associator` in {lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 theorem ofInternal_associator_naturality {a b c d a' b' c' d' : D₀}
     {m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b}
     {m' : (PseudoDoubleCategoryStruct.ofInternal I).Loose b c}
@@ -487,7 +495,7 @@ theorem ofInternal_associator_naturality {a b c d a' b' c' d' : D₀}
     (⟨α.val, β.val, γ.val, by rw [α.property.2, β.property.1]; simp,
       by rw [β.property.2, γ.property.1]; simp⟩ : ComposableTriple.Hom X Y)
 
-/-- The pentagon identity for `PseudoDoubleCategoryStruct.ofInternal I`. -/
+/-- The pentagon identity for {lean}`PseudoDoubleCategoryStruct.ofInternal I`. -/
 theorem ofInternal_pentagon {a b c d e : D₀}
     (m : (PseudoDoubleCategoryStruct.ofInternal I).Loose a b)
     (n : (PseudoDoubleCategoryStruct.ofInternal I).Loose b c)
@@ -517,8 +525,8 @@ end OfInternalLaws
 
 end InternalPseudoDoubleCategory
 
-/-- Construct a `PseudoDoubleCategory D₀` from an internal pseudo double category
-`I : InternalPseudoDoubleCategory D₀ D₁` (Shulman, Definition 2.1). -/
+/-- Construct a {lean}`PseudoDoubleCategory D₀` from an internal pseudo double category
+{lean}`I : InternalPseudoDoubleCategory D₀ D₁` (Shulman, Definition 2.1). -/
 @[expose, reducible]
 def PseudoDoubleCategory.ofInternal {D₀ : Type u} [Category.{v} D₀]
     {D₁ : Type w} [Category.{x} D₁]

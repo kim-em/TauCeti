@@ -11,13 +11,16 @@ public import TauCeti.CategoryTheory.Exact.Opposite
 public import TauCeti.CategoryTheory.Exact.Split
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Abelian.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors between exact categories
 
-An additive functor between categories with chosen exact structures is *conflation-exact* when it
+An additive functor between categories with chosen exact structures is _conflation-exact_ when it
 maps every distinguished kernel--cokernel pair to a distinguished kernel--cokernel pair. The name
-distinguishes this relative notion from Mathlib's `CategoryTheory.exactFunctor`, which means
+distinguishes this relative notion from Mathlib's {name}`CategoryTheory.exactFunctor`, which means
 preservation of finite limits and finite colimits.
 
 This file develops the functorial interface needed by exact Grothendieck groups. Conflation-exact
@@ -28,36 +31,38 @@ finite-colimit exactness.
 
 ## Main definitions and results
 
-* `TauCeti.ExactStructure.IsConflationExact`: an additive functor preserves the distinguished
-  conflations.
-* `TauCeti.ExactStructure.IsConflationExact.map_isInflation` and
-  `TauCeti.ExactStructure.IsConflationExact.map_isDeflation`: the induced preservation results for
-  admissible morphisms.
-* `TauCeti.ExactStructure.IsConflationExact.id`, `.comp`, and `.of_iso`: identity, composition,
-  and natural-isomorphism invariance.
-* `TauCeti.ExactStructure.IsConflationExact.op`: opposite-category duality.
-* `TauCeti.ExactStructure.ReflectsConflations`: a functor detects the distinguished
+* {forward}`TauCeti.ExactStructure.IsConflationExact`: an additive functor preserves the
+  distinguished conflations.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.map_isInflation` and
+  {forward}`TauCeti.ExactStructure.IsConflationExact.map_isDeflation`: the induced preservation
+  results for admissible morphisms.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.id`,
+  {forward}`TauCeti.ExactStructure.IsConflationExact.comp`, and
+  {forward}`TauCeti.ExactStructure.IsConflationExact.of_iso`: identity, composition, and
+  natural-isomorphism invariance.
+* {forward}`TauCeti.ExactStructure.IsConflationExact.op`: opposite-category duality.
+* {forward}`TauCeti.ExactStructure.ReflectsConflations`: a functor detects the distinguished
   conflations, with the corresponding composition, natural-isomorphism and duality API
-  (`TauCeti.ExactStructure.ReflectsConflations.op`).
-* `TauCeti.ExactStructure.isConflationExact_op_iff` and
-  `TauCeti.ExactStructure.reflectsConflations_op_iff`: both properties hold for a functor exactly
-  when they hold for its opposite between the opposite exact structures.
-* `TauCeti.ExactStructure.essSurj_of_lift_conflation`: a functor along which every conflation
-  lifts, up to isomorphism of the middle term, is essentially surjective.
-* `TauCeti.ExactStructure.isConflationExact_split`: every additive functor preserves split
+  ({forward}`TauCeti.ExactStructure.ReflectsConflations.op`).
+* {forward}`TauCeti.ExactStructure.isConflationExact_op_iff` and
+  {forward}`TauCeti.ExactStructure.reflectsConflations_op_iff`: both properties hold for a functor
+  exactly when they hold for its opposite between the opposite exact structures.
+* {forward}`TauCeti.ExactStructure.essSurj_of_lift_conflation`: a functor along which every
+  conflation lifts, up to isomorphism of the middle term, is essentially surjective.
+* {forward}`TauCeti.ExactStructure.isConflationExact_split`: every additive functor preserves split
   conflations.
-* `TauCeti.ExactStructure.isConflationExact_id_split` and
-  `TauCeti.ExactStructure.reflectsConflations_id_split_iff`: the identity functor from the split
-  structure to an exact structure `E` is conflation-exact, and reflects conflations exactly when
-  `E` is the split structure.
-* `TauCeti.ExactStructure.isConflationExact_abelian_iff`: for canonical abelian exact structures,
-  conflation-exactness agrees with Mathlib's exact-functor predicate.
+* {forward}`TauCeti.ExactStructure.isConflationExact_id_split` and
+  {forward}`TauCeti.ExactStructure.reflectsConflations_id_split_iff`: the identity functor from the
+  split structure to an exact structure $`E` is conflation-exact, and reflects conflations exactly
+  when $`E` is the split structure.
+* {forward}`TauCeti.ExactStructure.isConflationExact_abelian_iff`: for canonical abelian exact
+  structures, conflation-exactness agrees with Mathlib's exact-functor predicate.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Section 5.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 7.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Section 5.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 7.
 -/
 
 public section
@@ -75,14 +80,15 @@ variable [Category.{v₁} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiprodu
 variable [Category.{v₂} D] [Preadditive D] [HasZeroObject D] [HasBinaryBiproducts D]
 variable [Category.{v₃} K] [Preadditive K] [HasZeroObject K] [HasBinaryBiproducts K]
 
-/-- An additive functor is **conflation-exact** when it maps every conflation of the source exact
+/-- An additive functor is *conflation-exact* when it maps every conflation of the source exact
 structure to a conflation of the target exact structure.
 
-This is exactness relative to two chosen Quillen exact structures. It is deliberately distinct
-from `CategoryTheory.exactFunctor`, the property of preserving finite limits and finite colimits. -/
+This is exactness relative to two chosen Quillen exact structures. It is deliberately distinct from
+{name}`CategoryTheory.exactFunctor`, the property of preserving finite limits and finite colimits.
+-/
 structure IsConflationExact (E : ExactStructure C) (E' : ExactStructure D) (F : C ⥤ D)
     [F.Additive] : Prop where
-  /-- The image under `F` of a distinguished conflation is distinguished. -/
+  /-- The image under {lean}`F` of a distinguished conflation is distinguished. -/
   map_conflation : ∀ {S : ShortComplex C}, E.Conflation S → E'.Conflation (S.map F)
 
 namespace IsConflationExact
@@ -142,9 +148,9 @@ theorem op [F.Additive] (hF : E.IsConflationExact E' F) :
 
 end IsConflationExact
 
-/-- An additive functor **reflects conflations** when a short complex is a source conflation
-whenever its image is a target conflation. Together with `IsConflationExact`, this says that the
-chosen exact structures agree along the functor. -/
+/-- An additive functor *reflects conflations* when a short complex is a source conflation whenever
+its image is a target conflation. Together with {name}`IsConflationExact`, this says that the chosen
+exact structures agree along the functor. -/
 structure ReflectsConflations (E : ExactStructure C) (E' : ExactStructure D) (F : C ⥤ D)
     [F.Additive] : Prop where
   /-- A short complex whose image is a conflation was already a conflation. -/
@@ -189,7 +195,7 @@ theorem op [F.Additive] (hF : E.ReflectsConflations E' F) :
 
 end ReflectsConflations
 
-/-- **Conflation-exactness is self-dual**: the opposite functor is conflation-exact for the
+/-- *Conflation-exactness is self-dual*: the opposite functor is conflation-exact for the
 opposite exact structures exactly when the functor is conflation-exact. -/
 @[simp]
 theorem isConflationExact_op_iff {E : ExactStructure C} {E' : ExactStructure D} {F : C ⥤ D}
@@ -198,7 +204,7 @@ theorem isConflationExact_op_iff {E : ExactStructure C} {E' : ExactStructure D} 
   have h := hF.map_conflation ((E.op_conflation_op_iff S).mpr hS)
   rwa [op_conflation, ShortComplex.unop_map_op] at h
 
-/-- **Reflection of conflations is self-dual**: the opposite functor reflects the conflations of
+/-- *Reflection of conflations is self-dual*: the opposite functor reflects the conflations of
 the opposite exact structures exactly when the functor reflects conflations. -/
 @[simp]
 theorem reflectsConflations_op_iff {E : ExactStructure C} {E' : ExactStructure D} {F : C ⥤ D}
@@ -222,15 +228,15 @@ theorem isConflationExact_split (F : C ⥤ D) [F.Additive] :
     obtain ⟨s⟩ := (split_conflation S).mp hS
     exact (split_conflation (S.map F)).mpr ⟨s.map F⟩
 
-/-- **The identity functor from the split exact structure to any exact structure `E` is
-conflation-exact**: a split short complex is a conflation of every exact structure. -/
+/-- *The identity functor from the split exact structure to any exact structure {lean}`E` is
+conflation-exact*: a split short complex is a conflation of every exact structure. -/
 theorem isConflationExact_id_split (E : ExactStructure C) :
     (split C).IsConflationExact E (𝟭 C) where
   map_conflation {S} hS := by
     simpa only [ShortComplex.map_id] using E.conflation_of_split_conflation hS
 
-/-- **The identity functor from the split exact structure to `E` reflects conflations exactly
-when `E` is the split structure.** -/
+/-- *The identity functor from the split exact structure to {lean}`E` reflects conflations exactly
+when {lean}`E` is the split structure.* -/
 theorem reflectsConflations_id_split_iff (E : ExactStructure C) :
     (split C).ReflectsConflations E (𝟭 C) ↔ E = split C := by
   refine ⟨fun h ↦ E.eq_split_iff.mpr fun {S} hS ↦ (split_conflation S).mp ?_, ?_⟩

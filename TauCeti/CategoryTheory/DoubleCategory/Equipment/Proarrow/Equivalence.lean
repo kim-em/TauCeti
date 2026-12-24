@@ -9,28 +9,34 @@ public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Proarrow.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Proarrow.FromEquipment
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Sliding.Pasting
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Round-trip isomorphism from equipments through proarrow equipments
 
-Sliding cells along chosen companions in a pseudo double category `D` with companions gives a
-strict isomorphism of pseudo double categories `TauCeti.ProarrowDouble.ofEquipmentIso D` between
-`D` and `ProarrowDouble (TightBicat.toLooseBicat D)`. It is the identity on objects, tight arrows,
-and loose arrows up to wrapper constructors.
-The construction of an equipment from a proarrow equipment is in
-`TauCeti.CategoryTheory.DoubleCategory.Equipment.Proarrow.Basic`; this file proves the round trip
-starting from `D`.
+Sliding cells along chosen companions in a pseudo double category $`D` with companions gives a
+strict isomorphism of pseudo double categories {forward}`TauCeti.ProarrowDouble.ofEquipmentIso`
+applied to $`D` between $`D` and
+$`\mathrm{ProarrowDouble}(\mathrm{TightBicat.toLooseBicat}(D))`. It is the identity on objects,
+tight arrows, and loose arrows up to wrapper constructors. The construction of an equipment from a
+proarrow equipment is in
+{module}`TauCeti.CategoryTheory.DoubleCategory.Equipment.Proarrow.Basic`; this file proves the round
+trip starting from $`D`.
 
 ## Main declarations
 
-* `TauCeti.ProarrowDouble.ofEquipmentFunctorOf`, `TauCeti.ProarrowDouble.toEquipmentFunctorOf`,
-  `TauCeti.ProarrowDouble.ofEquipmentIsoOf`, and `TauCeti.ProarrowDouble.ofEquipmentIso`: the
-  strict pseudo double isomorphism `D ≅ ProarrowDouble (TightBicat.toLooseBicat D)`.
+* {forward}`TauCeti.ProarrowDouble.ofEquipmentFunctorOf`,
+  {forward}`TauCeti.ProarrowDouble.toEquipmentFunctorOf`,
+  {forward}`TauCeti.ProarrowDouble.ofEquipmentIsoOf`, and
+  {forward}`TauCeti.ProarrowDouble.ofEquipmentIso`: the strict pseudo double isomorphism
+  $`D \cong \mathrm{ProarrowDouble}(\mathrm{TightBicat.toLooseBicat}(D))`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition C.1 and Proposition C.3.
 -/
 
@@ -43,7 +49,8 @@ namespace TauCeti
 open CategoryTheory PseudoDoubleCategoryStruct PseudoDoubleCategory
 open scoped PseudoDoubleCategoryStruct _root_.CategoryTheory.Bicategory
 
-/-! ### Compatibility of `slideCompanionEquiv` with framed cells and the round-trip isomorphism -/
+/-! ### Compatibility of {name}`slideCompanionEquiv` with framed cells and the round-trip
+isomorphism -/
 
 section RoundTrip
 
@@ -66,7 +73,8 @@ local macro "normalize_strict_coherence" : tactic =>
     repeat erw [PseudoDoubleCategory.vcomp_id]
     repeat erw [PseudoDoubleCategory.id_vcomp]))
 
-/-- The forward strict pseudo double functor `D ⥤ ProarrowDouble (TightBicat.toLooseBicatOf C)`. -/
+/-- The forward strict pseudo double functor
+{lean}`D ⥤ ProarrowDouble (TightBicat.toLooseBicatOf C)`. -/
 -- Exposed because the types of the dependent `map`, `mapLoose`, and `mapCell` lemmas below
 -- must reduce the object map even while their statements are elaborated.
 @[expose]
@@ -189,7 +197,8 @@ private theorem ofEquipmentFunctorOf_mapCell_symm
       ((slideCompanionEquiv (C f.hom.hom) (C g.hom.hom)).symm γ.hom) : Cell m n f g) = γ :=
   Pseudofunctor.ProarrowCell.ext (by erw [ofEquipmentFunctorOf_mapCell, Equiv.apply_symm_apply])
 
-/-- The inverse strict pseudo double functor `ProarrowDouble (TightBicat.toLooseBicatOf C) ⥤ D`. -/
+/-- The inverse strict pseudo double functor
+{lean}`ProarrowDouble (TightBicat.toLooseBicatOf C) ⥤ D`. -/
 -- Exposed so the dependent projection lemmas can state their source and target types.
 @[expose]
 def toEquipmentFunctorOf (C : ∀ {a b : D} (f : a ⟶ b), Companion f) :
@@ -282,9 +291,9 @@ theorem toEquipmentFunctorOf_mapCell (C : ∀ {a b : D} (f : a ⟶ b), Companion
     (toEquipmentFunctorOf C).mapCell β =
       (slideCompanionEquiv (C f.hom.hom) (C g.hom.hom)).symm β.hom := (rfl)
 
-/-- The round-trip strict isomorphism of pseudo double categories between `D` and
-`ProarrowDouble (TightBicat.toLooseBicatOf C)`, which is the identity on objects, tight arrows,
-and loose arrows up to wrapper constructors. -/
+/-- The round-trip strict isomorphism of pseudo double categories between {lean}`D` and
+{lean}`ProarrowDouble (TightBicat.toLooseBicatOf C)`, which is the identity on objects, tight
+arrows, and loose arrows up to wrapper constructors. -/
 def ofEquipmentIsoOf (C : ∀ {a b : D} (f : a ⟶ b), Companion f) :
     PseudoDoubleIso D (ProarrowDouble (TightBicat.toLooseBicatOf C)) where
   hom := ofEquipmentFunctorOf C
@@ -321,8 +330,8 @@ theorem ofEquipmentIsoOf_hom (C : ∀ {a b : D} (f : a ⟶ b), Companion f) :
 theorem ofEquipmentIsoOf_inv (C : ∀ {a b : D} (f : a ⟶ b), Companion f) :
     (ofEquipmentIsoOf C).inv = toEquipmentFunctorOf C := (rfl)
 
-/-- The canonical round-trip strict isomorphism of pseudo double categories between `D` and
-`ProarrowDouble (TightBicat.toLooseBicat D)`. -/
+/-- The canonical round-trip strict isomorphism of pseudo double categories between {lean}`D` and
+{lean}`ProarrowDouble (TightBicat.toLooseBicat D)`. -/
 noncomputable def ofEquipmentIso (D : Type u) [Category.{v} D]
     [PseudoDoubleCategory.{u, v, w, x} D] [HasCompanions D] :
     PseudoDoubleIso D (ProarrowDouble (TightBicat.toLooseBicat D)) :=

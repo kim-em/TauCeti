@@ -11,45 +11,59 @@ public import Mathlib.CategoryTheory.Bicategory.Opposites
 public import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.IsoCat
 public import TauCeti.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight and loose opposites of pseudo double categories
 
-A pseudo double category `D` admits two fundamental duals:
+A pseudo double category $`D` admits two fundamental duals:
 
-* The **tight opposite** on `Dᵒᵖ` reverses the tight arrows and tight composition of cells while
-  keeping loose arrows and loose composition in the same direction. Because tight composition of
-  cells reverses, the coherence globular cells are replaced by their inverses and the globular
-  hom-category `LooseHom a b` on `Dᵒᵖ` is equivalent to `(LooseHom a.unop b.unop)ᵒᵖ`.
-* The **loose opposite** `TauCeti.LooseOp D` (with scoped notation `Dˡᵒᵖ`) keeps the tight category
-  and tight composition of cells intact while reversing loose arrows and loose composition of cells.
-  Its left and right unitors swap roles and its associator is inverted, so its loose bicategory
-  `LooseBicat (LooseOp D)` is strictly isomorphic to the 1-cell opposite bicategory
-  `(LooseBicat D)ᵒᵖ`.
+* The *tight opposite* on $`D^{\mathrm{op}}` reverses the tight arrows and tight composition of
+  cells while keeping loose arrows and loose composition in the same direction. Because tight
+  composition of cells reverses, the coherence globular cells are replaced by their inverses and the
+  globular hom-category $`\operatorname{LooseHom}(a, b)` on $`D^{\mathrm{op}}` is equivalent to
+  $`\operatorname{LooseHom}(\operatorname{unop}(a), \operatorname{unop}(b))^{\mathrm{op}}`.
+* The *loose opposite* {forward_lean}`TauCeti.LooseOp D` (with scoped notation $`D^{lop}`) keeps the
+  tight category and tight composition of cells intact while reversing loose arrows and loose
+  composition of cells. Its left and right unitors swap roles and its associator is inverted, so its
+  loose bicategory {forward_lean (ns := TauCeti.TightOp.Cell)}`LooseBicat (LooseOp D)` is strictly
+  isomorphic to the 1-cell opposite bicategory
+  {forward_lean (ns := TauCeti.TightOp.Cell)}`(LooseBicat D)ᵒᵖ`.
 
 ## Main declarations
 
-* `TauCeti.TightOp.instPseudoDoubleCategory`: the tight-opposite pseudo double category on `Dᵒᵖ`.
-* `TauCeti.TightOp.looseHomEquivOp`: the equivalence `LooseHom a b ≌ (LooseHom a.unop b.unop)ᵒᵖ`
-  for `a b : Dᵒᵖ`.
-* `TauCeti.TightOp.looseBicatToCo` and `TauCeti.TightOp.looseBicatOfCo`: mutually inverse strict
-  pseudofunctors identifying `LooseBicat Dᵒᵖ` with the 2-cell dual `Bicategory.Co (LooseBicat D)`.
-  Their local functors are `looseHomToOp` and `looseHomOfOp`, so bicategorical constructions
+* {forward}`TauCeti.TightOp.instPseudoDoubleCategory`: the tight-opposite pseudo double category on
+  $`D^{\mathrm{op}}`.
+* {forward}`TauCeti.TightOp.looseHomEquivOp`: the equivalence between
+  $`\operatorname{LooseHom}(a, b)` and
+  $`\operatorname{LooseHom}(\operatorname{unop}(a), \operatorname{unop}(b))^{\mathrm{op}}` for
+  $`a b : D^{\mathrm{op}}`.
+* {forward}`TauCeti.TightOp.looseBicatToCo` and {forward}`TauCeti.TightOp.looseBicatOfCo`: mutually
+  inverse strict pseudofunctors identifying $`\operatorname{LooseBicat}(D^{\mathrm{op}})` with the
+  2-cell dual {forward_lean (ns := TauCeti.TightOp.Cell)}`Bicategory.Co (LooseBicat D)`. Their local
+  functors are {forward (full := TauCeti.TightOp.looseHomToOp)}`looseHomToOp` and
+  {forward (full := TauCeti.TightOp.looseHomOfOp)}`looseHomOfOp`, so bicategorical constructions
   involving globular cells can be transported through tight duality.
-* `TauCeti.LooseOp`: the object wrapper for the loose opposite `Dˡᵒᵖ`, with its category structure
-  and equivalence `TauCeti.LooseOp.categoryEquivalence : Dˡᵒᵖ ≌ D`.
-* `TauCeti.LooseOp.instPseudoDoubleCategory`: the loose-opposite pseudo double category on `Dˡᵒᵖ`.
-* `TauCeti.LooseOp.looseBicatToOp` and `TauCeti.LooseOp.looseBicatOfOp`: mutually inverse strict
-  pseudofunctors identifying `LooseBicat (LooseOp D)` with `(LooseBicat D)ᵒᵖ`.
+* {forward}`TauCeti.LooseOp`: the object wrapper for the loose opposite $`D^{lop}`, with its
+  category structure and equivalence
+  {forward}`TauCeti.LooseOp.categoryEquivalence` $`: D^{lop} \simeq D`.
+* {forward}`TauCeti.LooseOp.instPseudoDoubleCategory`: the loose-opposite pseudo double category on
+  $`D^{lop}`.
+* {forward}`TauCeti.LooseOp.looseBicatToOp` and {forward}`TauCeti.LooseOp.looseBicatOfOp`: mutually
+  inverse strict pseudofunctors identifying
+  {forward_lean (ns := TauCeti.TightOp.Cell)}`LooseBicat (LooseOp D)` with
+  {forward_lean (ns := TauCeti.TightOp.Cell)}`(LooseBicat D)ᵒᵖ`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
-* M. Grandis and R. Paré, *Limits in double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **40** (1999), no. 3, 162–220, §1.
-* G. M. Kelly and R. Street, *Review of the elements of 2-categories*, Category Seminar,
-  Lecture Notes in Mathematics **420** (1974), 75–103: 2-cell duality.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §2.
+* M. Grandis and R. Paré, _Limits in double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *40* (1999), no. 3, 162–220, §1.
+* G. M. Kelly and R. Street, _Review of the elements of 2-categories_, Category Seminar,
+  Lecture Notes in Mathematics *420* (1974), 75–103: 2-cell duality.
 -/
 
 public section
@@ -69,25 +83,26 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- Loose arrows in the tight opposite `Dᵒᵖ` are loose arrows of `D` between the unopped
-objects. -/
+/-- Loose arrows in the tight opposite $`D^{\mathrm{op}}` are loose arrows of {lean}`D` between the
+unopped objects. -/
 @[ext]
 structure Loose (a b : Dᵒᵖ) : Type w where
-  /-- Constructor from a loose arrow in `D`. -/
+  /-- Constructor from a loose arrow in {lean}`D`. -/
   op ::
-  /-- The underlying loose arrow in `D`. -/
+  /-- The underlying loose arrow in {lean}`D`. -/
   unop : PseudoDoubleCategoryStruct.Loose a.unop b.unop
 
-/-- Cells in the tight opposite `Dᵒᵖ` reverse their top/bottom loose arrows and tight frames. -/
+/-- Cells in the tight opposite $`D^{\mathrm{op}}` reverse their top/bottom loose arrows and tight
+frames. -/
 @[ext]
 structure Cell {a b c d : Dᵒᵖ} (m : Loose a b) (n : Loose c d) (f : a ⟶ c) (g : b ⟶ d) :
     Type x where
-  /-- Constructor from a cell in `D` with reversed top/bottom and unopped frames. -/
+  /-- Constructor from a cell in {lean}`D` with reversed top/bottom and unopped frames. -/
   op ::
-  /-- The underlying cell in `D`. -/
+  /-- The underlying cell in {lean}`D`. -/
   unop : PseudoDoubleCategoryStruct.Cell n.unop m.unop f.unop g.unop
 
-/-- The tight-opposite pseudo double category operations on `Dᵒᵖ`. -/
+/-- The tight-opposite pseudo double category operations on $`D^{\mathrm{op}}`. -/
 instance instPseudoDoubleCategoryStruct : PseudoDoubleCategoryStruct.{u, v, w, x} Dᵒᵖ where
   Loose := TightOp.Loose
   Cell := TightOp.Cell
@@ -113,22 +128,23 @@ theorem cell_ext {a b c d : Dᵒᵖ}
     (h : α.unop = β.unop) : α = β :=
   Cell.ext h
 
-/-- View a loose arrow `m : Loose a b` of `D` as a loose arrow in `Loose (op a) (op b)` of `Dᵒᵖ`.
-The body is exposed so `opLoose` computes in cell boundaries. -/
+/-- View a loose arrow {lean}`(m : PseudoDoubleCategoryStruct.Loose a b)` of {lean}`D` as a loose
+arrow in {lean}`Loose (op a) (op b)` of $`D^{\mathrm{op}}`. The body is exposed so {name}`opLoose`
+computes in cell boundaries. -/
 @[expose]
 def opLoose {a b : D} (m : PseudoDoubleCategoryStruct.Loose a b) :
     PseudoDoubleCategoryStruct.Loose (op a) (op b) :=
   Loose.op m
 
-/-- View a cell `Cell m n f g` of `D` as a cell `Cell (opLoose n) (opLoose m) f.op g.op` in
-`Dᵒᵖ`. -/
+/-- View a cell {lean}`PseudoDoubleCategoryStruct.Cell m n f g` of {lean}`D` as a cell
+{lean}`Cell (opLoose n) (opLoose m) f.op g.op` in $`D^{\mathrm{op}}`. -/
 def opCell {a b c d : D}
     {m : PseudoDoubleCategoryStruct.Loose a b} {n : PseudoDoubleCategoryStruct.Loose c d}
     {f : a ⟶ c} {g : b ⟶ d} (α : PseudoDoubleCategoryStruct.Cell m n f g) :
     PseudoDoubleCategoryStruct.Cell (opLoose n) (opLoose m) f.op g.op :=
   Cell.op α
 
-/-- Equivalence between loose arrows in `Dᵒᵖ` and loose arrows in `D`. -/
+/-- Equivalence between loose arrows in $`D^{\mathrm{op}}` and loose arrows in {lean}`D`. -/
 def looseEquiv (a b : Dᵒᵖ) :
     PseudoDoubleCategoryStruct.Loose a b ≃ PseudoDoubleCategoryStruct.Loose a.unop b.unop where
   toFun m := Loose.unop m
@@ -144,7 +160,8 @@ theorem looseEquiv_apply (a b : Dᵒᵖ) (m : PseudoDoubleCategoryStruct.Loose a
 theorem looseEquiv_symm_apply (a b : Dᵒᵖ) (m : PseudoDoubleCategoryStruct.Loose a.unop b.unop) :
     (looseEquiv a b).symm m = Loose.op m := (rfl)
 
-/-- Equivalence between cells in `Dᵒᵖ` and cells in `D` with reversed top/bottom loose arrows. -/
+/-- Equivalence between cells in $`D^{\mathrm{op}}` and cells in {lean}`D` with reversed top/bottom
+loose arrows. -/
 def cellEquiv {a b c d : Dᵒᵖ}
     (m : PseudoDoubleCategoryStruct.Loose a b) (n : PseudoDoubleCategoryStruct.Loose c d)
     (f : a ⟶ c) (g : b ⟶ d) :
@@ -167,8 +184,8 @@ theorem cellEquiv_symm_apply {a b c d : Dᵒᵖ}
     {f : a ⟶ c} {g : b ⟶ d} (α : PseudoDoubleCategoryStruct.Cell n.unop m.unop f.unop g.unop) :
     (cellEquiv m n f g).symm α = Cell.op α := (rfl)
 
-/-- A cell `Cell m n f g` of `D` is equivalently a cell with boundary `(n, m, f.op, g.op)` in
-`Dᵒᵖ`. -/
+/-- A cell {lean}`PseudoDoubleCategoryStruct.Cell m n f g` of {lean}`D` is equivalently a cell with
+boundary {lean}`(n, m, f.op, g.op)` in $`D^{\mathrm{op}}`. -/
 def cellEquivOp {a b c d : D}
     (m : PseudoDoubleCategoryStruct.Loose a b) (n : PseudoDoubleCategoryStruct.Loose c d)
     (f : a ⟶ c) (g : b ⟶ d) :
@@ -357,8 +374,8 @@ theorem unop_globular_whiskerRight {a b c : Dᵒᵖ}
     (Globular.whiskerRight α n).unop = Globular.whiskerRight α.unop n.unop := by
   simp [Globular.whiskerRight_def]
 
-/-- Invertible cells in `Dᵒᵖ` correspond to invertible cells in `D` with reversed top and bottom
-loose arrows. -/
+/-- Invertible cells in $`D^{\mathrm{op}}` correspond to invertible cells in {lean}`D` with reversed
+top and bottom loose arrows. -/
 def cellIsoEquiv {a b c d : Dᵒᵖ}
     {m : PseudoDoubleCategoryStruct.Loose a b} {n : PseudoDoubleCategoryStruct.Loose c d}
     {e₁ : a ≅ c} {e₂ : b ≅ d} :
@@ -423,7 +440,8 @@ section Lawful
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- The tight opposite `Dᵒᵖ` of a pseudo double category is a pseudo double category. -/
+/-- The tight opposite $`D^{\mathrm{op}}` of a pseudo double category is a pseudo double category.
+-/
 instance instPseudoDoubleCategory : PseudoDoubleCategory.{u, v, w, x} Dᵒᵖ where
   id_vcomp α := Cell.ext (PseudoDoubleCategory.vcomp_id α.unop)
   vcomp_id α := Cell.ext (PseudoDoubleCategory.id_vcomp α.unop)
@@ -453,8 +471,10 @@ instance instPseudoDoubleCategory : PseudoDoubleCategory.{u, v, w, x} Dᵒᵖ wh
   triangle m n :=
     Cell.ext (PseudoDoubleCategory.triangle_assoc_comp_left_inv m.unop n.unop)
 
-/-- Under tight duality, canceling a globular isomorphism `e` on the left of `vcomp e.hom α = β`
-yields `vcomp β.unop e.inv.unop = α.unop` in `D`. -/
+/-- Under tight duality, canceling a globular isomorphism {lean}`e` on the left of
+{lean}`vcomp e.hom α = β` yields
+$`\operatorname{vcomp}(\operatorname{unop}(\beta), \operatorname{unop}(e^{-1})) = \operatorname{unop}(\alpha)`
+in {lean}`D`. -/
 theorem unop_vcomp_unop_inv_of_hom_vcomp_eq {a b c d : Dᵒᵖ} {f : a ⟶ c} {g : b ⟶ d}
     {m' n' : PseudoDoubleCategoryStruct.Loose a b}
     {p' : PseudoDoubleCategoryStruct.Loose c d}
@@ -478,8 +498,8 @@ theorem unop_vcomp_unop_inv_of_hom_vcomp_eq {a b c d : Dᵒᵖ} {f : a ⟶ c} {g
 
 -- The concrete object maps must remain visible for the dependent morphism equations below.
 -- Parenthesizing rfl hides a proof's defeq use, but does not make those equations well-typed.
-/-- The functor from the globular hom-category `LooseHom a b` in `Dᵒᵖ` to the opposite of
-`LooseHom a.unop b.unop` in `D`. -/
+/-- The functor from the globular hom-category {lean}`LooseHom a b` in $`D^{\mathrm{op}}` to the
+opposite of {lean}`LooseHom a.unop b.unop` in {lean}`D`. -/
 @[expose]
 def looseHomToOp (a b : Dᵒᵖ) : LooseHom a b ⥤ (LooseHom a.unop b.unop)ᵒᵖ where
   obj m := op (Loose.unop (m : TightOp.Loose a b))
@@ -487,7 +507,8 @@ def looseHomToOp (a b : Dᵒᵖ) : LooseHom a b ⥤ (LooseHom a.unop b.unop)ᵒ�
   map_id _ := Quiver.Hom.unop_inj (by simp)
   map_comp _ _ := Quiver.Hom.unop_inj (by simp)
 
-/-- The functor from `(LooseHom a.unop b.unop)ᵒᵖ` in `D` to `LooseHom a b` in `Dᵒᵖ`. -/
+/-- The functor from {lean}`(LooseHom a.unop b.unop)ᵒᵖ` in {lean}`D` to {lean}`LooseHom a b` in
+$`D^{\mathrm{op}}`. -/
 @[expose]
 def looseHomOfOp (a b : Dᵒᵖ) : (LooseHom a.unop b.unop)ᵒᵖ ⥤ LooseHom a b where
   obj m := Loose.op m.unop
@@ -513,8 +534,8 @@ theorem looseHomOfOp_obj (a b : Dᵒᵖ) (m : (LooseHom a.unop b.unop)ᵒᵖ) :
 theorem looseHomOfOp_map {a b : Dᵒᵖ} {m n : (LooseHom a.unop b.unop)ᵒᵖ} (α : m ⟶ n) :
     (looseHomOfOp a b).map α = Cell.op α.unop := (rfl)
 
-/-- The globular hom-category `LooseHom a b` in `Dᵒᵖ` is isomorphic to
-`(LooseHom a.unop b.unop)ᵒᵖ`. -/
+/-- The globular hom-category {lean}`LooseHom a b` in $`D^{\mathrm{op}}` is isomorphic to
+{lean}`(LooseHom a.unop b.unop)ᵒᵖ`. -/
 def looseHomEquivOp (a b : Dᵒᵖ) : LooseHom a b ≌ (LooseHom a.unop b.unop)ᵒᵖ :=
   IsoCat.toEquivalence
     { functor := looseHomToOp a b
@@ -663,14 +684,14 @@ end TightOp
 
 /-! ### Loose opposite -/
 
-/-- Type synonym for the objects of the loose opposite `Dˡᵒᵖ` of a pseudo double category `D`,
-reversing the direction of loose arrows and loose composition while keeping the tight category
-and tight composition unchanged. -/
+/-- Type synonym for the objects of the loose opposite $`D^{lop}` of a pseudo double category
+{lean}`D`, reversing the direction of loose arrows and loose composition while keeping the tight
+category and tight composition unchanged. -/
 @[ext]
 structure LooseOp (D : Type u) : Type u where
-  /-- Constructor from an object of `D`. -/
+  /-- Constructor from an object of {lean}`D`. -/
   lop ::
-  /-- The underlying object of `D`. -/
+  /-- The underlying object of {lean}`D`. -/
   unlop : D
 
 namespace LooseOp
@@ -681,7 +702,7 @@ section Category
 
 variable {D : Type u} [Category.{v} D]
 
-/-- The tight category of `LooseOp D`, induced from `D` by the underlying-object map. -/
+/-- The tight category of {lean}`LooseOp D`, induced from {lean}`D` by the underlying-object map. -/
 instance instCategory : Category.{v} (LooseOp D) :=
   inferInstanceAs (Category (InducedCategory D LooseOp.unlop))
 
@@ -690,8 +711,9 @@ instance instCategory : Category.{v} (LooseOp D) :=
 theorem hom_ext {a b : LooseOp D} {f g : a ⟶ b} (h : f.hom = g.hom) : f = g :=
   InducedCategory.hom_ext h
 
-/-- View a morphism `f : a ⟶ b` of `D` as a tight morphism `lop a ⟶ lop b` in `LooseOp D`. The
-body is exposed so `lopHom` computes in cell frame signatures. -/
+/-- View a morphism $`f : a \longrightarrow b` of {lean}`D` as a tight morphism
+{lean}`lop a ⟶ lop b` in {lean}`LooseOp D`. The body is exposed so {name}`lopHom` computes in cell
+frame signatures. -/
 @[expose]
 def lopHom {a b : D} (f : a ⟶ b) : lop a ⟶ lop b :=
   InducedCategory.homMk f
@@ -720,14 +742,14 @@ theorem lopHom_id (a : D) : lopHom (𝟙 a) = 𝟙 (lop a) := (rfl)
 theorem lopHom_comp {a b c : D} (f : a ⟶ b) (g : b ⟶ c) :
     lopHom (f ≫ g) = lopHom f ≫ lopHom g := (rfl)
 
-/-- The underlying-object functor `LooseOp D ⥤ D` on tight categories. The body is exposed so
+/-- The underlying-object functor {lean}`LooseOp D ⥤ D` on tight categories. The body is exposed so
 its object and morphism maps compute in isomorphism types. -/
 @[expose]
 def unlopFunctor : LooseOp D ⥤ D :=
   inducedFunctor LooseOp.unlop
 
-/-- The inclusion functor `D ⥤ LooseOp D` on tight categories. The body is exposed because
-its object map determines the types in `lopFunctor_map`. -/
+/-- The inclusion functor {lean}`D ⥤ LooseOp D` on tight categories. The body is exposed because
+its object map determines the types in {forward}`lopFunctor_map`. -/
 @[expose]
 def lopFunctor : D ⥤ LooseOp D where
   obj a := lop a
@@ -747,7 +769,7 @@ theorem lopFunctor_obj (a : D) : (lopFunctor (D := D)).obj a = lop a := (rfl)
 theorem lopFunctor_map {a b : D} (f : a ⟶ b) :
     (lopFunctor (D := D)).map f = lopHom f := (rfl)
 
-/-- The tight category of `LooseOp D` is equivalent (indeed isomorphic) to `D`. -/
+/-- The tight category of {lean}`LooseOp D` is equivalent (indeed isomorphic) to {lean}`D`. -/
 def categoryEquivalence : LooseOp D ≌ D :=
   IsoCat.toEquivalence
     { functor := unlopFunctor
@@ -791,25 +813,26 @@ section Struct
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategoryStruct.{u, v, w, x} D]
 
-/-- Loose arrows from `a` to `b` in `LooseOp D` are loose arrows `Loose b.unlop a.unlop` in `D`.
+/-- Loose arrows from {lean}`a` to {lean}`b` in {lean}`LooseOp D` are loose arrows
+{lean}`PseudoDoubleCategoryStruct.Loose b.unlop a.unlop` in {lean}`D`.
 -/
 @[ext]
 structure Loose (a b : LooseOp D) : Type w where
-  /-- Constructor from a loose arrow in `D`. -/
+  /-- Constructor from a loose arrow in {lean}`D`. -/
   lop ::
-  /-- The underlying loose arrow in `D`. -/
+  /-- The underlying loose arrow in {lean}`D`. -/
   unlop : PseudoDoubleCategoryStruct.Loose b.unlop a.unlop
 
-/-- Cells in `LooseOp D` swap the left and right tight frames. -/
+/-- Cells in {lean}`LooseOp D` swap the left and right tight frames. -/
 @[ext]
 structure Cell {a b c d : LooseOp D} (m : Loose a b) (n : Loose c d) (f : a ⟶ c) (g : b ⟶ d) :
     Type x where
-  /-- Constructor from a cell in `D` with left and right frames swapped. -/
+  /-- Constructor from a cell in {lean}`D` with left and right frames swapped. -/
   lop ::
-  /-- The underlying cell in `D`. -/
+  /-- The underlying cell in {lean}`D`. -/
   unlop : PseudoDoubleCategoryStruct.Cell m.unlop n.unlop g.hom f.hom
 
-/-- The loose-opposite pseudo double category operations on `LooseOp D`. -/
+/-- The loose-opposite pseudo double category operations on {lean}`LooseOp D`. -/
 instance instPseudoDoubleCategoryStruct : PseudoDoubleCategoryStruct.{u, v, w, x} (LooseOp D) where
   Loose := LooseOp.Loose
   Cell := LooseOp.Cell
@@ -835,22 +858,23 @@ theorem cell_ext {a b c d : LooseOp D}
     (h : α.unlop = β.unlop) : α = β :=
   Cell.ext h
 
-/-- View a loose arrow `m : Loose b a` of `D` as a loose arrow from `lop a` to `lop b` in
-`LooseOp D`. The body is exposed so `lopLoose` computes in cell boundaries. -/
+/-- View a loose arrow {lean}`(m : PseudoDoubleCategoryStruct.Loose b a)` of {lean}`D` as a loose
+arrow from {lean}`lop a` to {lean}`lop b` in {lean}`LooseOp D`. The body is exposed so
+{name}`lopLoose` computes in cell boundaries. -/
 @[expose]
 def lopLoose {a b : D} (m : PseudoDoubleCategoryStruct.Loose b a) :
     PseudoDoubleCategoryStruct.Loose (lop a) (lop b) :=
   Loose.lop m
 
-/-- View a cell `Cell m n g f` of `D` as a cell
-`Cell (lopLoose m) (lopLoose n) (lopHom f) (lopHom g)` in `LooseOp D`. -/
+/-- View a cell {lean}`PseudoDoubleCategoryStruct.Cell m n g f` of {lean}`D` as a cell
+{lean}`Cell (lopLoose m) (lopLoose n) (lopHom f) (lopHom g)` in {lean}`LooseOp D`. -/
 def lopCell {a b c d : D}
     {m : PseudoDoubleCategoryStruct.Loose b a} {n : PseudoDoubleCategoryStruct.Loose d c}
     {f : a ⟶ c} {g : b ⟶ d} (α : PseudoDoubleCategoryStruct.Cell m n g f) :
     PseudoDoubleCategoryStruct.Cell (lopLoose m) (lopLoose n) (lopHom f) (lopHom g) :=
   Cell.lop α
 
-/-- Equivalence between loose arrows in `LooseOp D` and reversed loose arrows in `D`. -/
+/-- Equivalence between loose arrows in {lean}`LooseOp D` and reversed loose arrows in {lean}`D`. -/
 def looseEquiv (a b : LooseOp D) :
     PseudoDoubleCategoryStruct.Loose a b ≃
       PseudoDoubleCategoryStruct.Loose b.unlop a.unlop where
@@ -868,7 +892,7 @@ theorem looseEquiv_symm_apply (a b : LooseOp D)
     (m : PseudoDoubleCategoryStruct.Loose b.unlop a.unlop) :
     (looseEquiv a b).symm m = Loose.lop m := (rfl)
 
-/-- Equivalence between cells in `LooseOp D` and cells in `D` with left and right frames
+/-- Equivalence between cells in {lean}`LooseOp D` and cells in {lean}`D` with left and right frames
 swapped. -/
 def cellEquiv {a b c d : LooseOp D}
     (m : PseudoDoubleCategoryStruct.Loose a b) (n : PseudoDoubleCategoryStruct.Loose c d)
@@ -893,8 +917,8 @@ theorem cellEquiv_symm_apply {a b c d : LooseOp D}
     (α : PseudoDoubleCategoryStruct.Cell m.unlop n.unlop g.hom f.hom) :
     (cellEquiv m n f g).symm α = Cell.lop α := (rfl)
 
-/-- A cell `Cell m n f g` of `D` is equivalently a cell with boundary
-`(m, n, lopHom g, lopHom f)` in `LooseOp D`. -/
+/-- A cell {lean}`PseudoDoubleCategoryStruct.Cell m n f g` of {lean}`D` is equivalently a cell with
+boundary {lean}`(m, n, lopHom g, lopHom f)` in {lean}`LooseOp D`. -/
 def cellEquivLop {a b c d : D}
     (m : PseudoDoubleCategoryStruct.Loose a b) (n : PseudoDoubleCategoryStruct.Loose c d)
     (f : a ⟶ c) (g : b ⟶ d) :
@@ -1085,8 +1109,8 @@ theorem unlop_globular_whiskerRight {a b c : LooseOp D}
     (Globular.whiskerRight α n).unlop = Globular.whiskerLeft n.unlop α.unlop := by
   simp [Globular.whiskerLeft_def, Globular.whiskerRight_def]
 
-/-- Invertible cells in `LooseOp D` correspond to invertible cells in `D` with left and right
-frames swapped. -/
+/-- Invertible cells in {lean}`LooseOp D` correspond to invertible cells in {lean}`D` with left and
+right frames swapped. -/
 def cellIsoEquiv {a b c d : LooseOp D}
     {m : PseudoDoubleCategoryStruct.Loose a b} {n : PseudoDoubleCategoryStruct.Loose c d}
     {e₁ : a ≅ c} {e₂ : b ≅ d} :
@@ -1153,7 +1177,7 @@ section Lawful
 
 variable {D : Type u} [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- The loose opposite `LooseOp D` of a pseudo double category is a pseudo double category. -/
+/-- The loose opposite {lean}`LooseOp D` of a pseudo double category is a pseudo double category. -/
 instance instPseudoDoubleCategory : PseudoDoubleCategory.{u, v, w, x} (LooseOp D) where
   id_vcomp α := Cell.ext (PseudoDoubleCategory.id_vcomp α.unlop)
   vcomp_id α := Cell.ext (PseudoDoubleCategory.vcomp_id α.unlop)
@@ -1187,8 +1211,8 @@ instance instPseudoDoubleCategory : PseudoDoubleCategory.{u, v, w, x} (LooseOp D
     Cell.ext (PseudoDoubleCategory.triangle_assoc_comp_right n.unlop m.unlop)
 
 -- These object and 1-cell maps determine the types of the map and map₂ equations below.
-/-- Strict pseudofunctor from `LooseBicat (LooseOp D)` to Mathlib's 1-cell opposite bicategory
-`(LooseBicat D)ᵒᵖ`. -/
+/-- Strict pseudofunctor from {lean}`LooseBicat (LooseOp D)` to Mathlib's 1-cell opposite bicategory
+{lean}`(LooseBicat D)ᵒᵖ`. -/
 @[expose]
 def looseBicatToOp : StrictPseudofunctor (LooseBicat (LooseOp D)) (LooseBicat D)ᵒᵖ :=
   StrictPseudofunctor.mk'
@@ -1220,8 +1244,8 @@ def looseBicatToOp : StrictPseudofunctor (LooseBicat (LooseOp D)) (LooseBicat D)
         simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
         exact congrArg Bicategory.Opposite.op2 (by simp) }
 
-/-- Strict pseudofunctor from Mathlib's 1-cell opposite bicategory `(LooseBicat D)ᵒᵖ` to
-`LooseBicat (LooseOp D)`. -/
+/-- Strict pseudofunctor from Mathlib's 1-cell opposite bicategory {lean}`(LooseBicat D)ᵒᵖ` to
+{lean}`LooseBicat (LooseOp D)`. -/
 @[expose]
 def looseBicatOfOp : StrictPseudofunctor (LooseBicat D)ᵒᵖ (LooseBicat (LooseOp D)) :=
   StrictPseudofunctor.mk'
@@ -1294,7 +1318,7 @@ theorem looseBicatOfOp_comp_looseBicatToOp :
 theorem looseBicatToOp_obj_bijective : Function.Bijective (looseBicatToOp (D := D)).obj :=
   ⟨fun ⟨⟨a⟩⟩ ⟨⟨b⟩⟩ h => by cases h; rfl, fun ⟨⟨a⟩⟩ => ⟨⟨lop a⟩, rfl⟩⟩
 
-/-- On each hom-category, `looseBicatToOp` induces an isomorphism (strict equivalence) of
+/-- On each hom-category, {name}`looseBicatToOp` induces an isomorphism (strict equivalence) of
 categories. -/
 def looseBicatMapFunctorEquiv (a b : LooseBicat (LooseOp D)) :
     (a ⟶ b) ≌ (looseBicatToOp.obj a ⟶ looseBicatToOp.obj b) := by

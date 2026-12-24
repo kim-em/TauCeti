@@ -8,27 +8,36 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Internal.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.LooseArrow.Basic
 public import Mathlib.CategoryTheory.IsoCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forward internal packaging of a pseudo double category
 
-Given any `PseudoDoubleCategory D`, `TauCeti.PseudoDoubleCategory.toInternal D` packages
-`(D, LooseArrow D)` as an `InternalPseudoDoubleCategory D (LooseArrow D)` (Shulman, Definition 2.1).
+Given any {name}`TauCeti.PseudoDoubleCategory` on $`D`,
+{forward}`TauCeti.PseudoDoubleCategory.toInternal` applied to $`D` packages
+$`(D, \operatorname{LooseArrow}(D))` as an
+$`\operatorname{InternalPseudoDoubleCategory}(D, \operatorname{LooseArrow}(D))` (Shulman, Definition
+2.1).
 
 ## Main declarations
 
-* `TauCeti.PseudoDoubleCategory.composablePairIsoCat`: strict isomorphism of categories
-  between `LooseArrow.ComposablePair D` and
-  `InternalPseudoDoubleCategory.ComposablePair (src D) (tgt D)`.
-* `TauCeti.PseudoDoubleCategory.toInternalData`: the underlying `InternalPseudoDoubleCategoryData`
-  on `(D, LooseArrow D)`.
-* `TauCeti.PseudoDoubleCategory.toInternal`: the bundled `InternalPseudoDoubleCategory`
-  on `D` and `LooseArrow D`.
+* {forward}`TauCeti.PseudoDoubleCategory.composablePairIsoCat`: strict isomorphism of categories
+  between {name}`TauCeti.LooseArrow.ComposablePair` of $`D` and
+  {name}`TauCeti.InternalPseudoDoubleCategory.ComposablePair` of
+  {name}`TauCeti.PseudoDoubleCategory.src` and {name}`TauCeti.PseudoDoubleCategory.tgt` of $`D`.
+* {forward}`TauCeti.PseudoDoubleCategory.toInternalData`: the underlying
+  {forward_lean (ns := TauCeti.InternalPseudoDoubleCategory.ComposableTriple)}`InternalPseudoDoubleCategoryData`
+  on $`(D, \operatorname{LooseArrow}(D))`.
+* {forward}`TauCeti.PseudoDoubleCategory.toInternal`: the bundled
+  {forward_lean (ns := TauCeti.InternalPseudoDoubleCategory.ComposableTriple)}`InternalPseudoDoubleCategory`
+  on $`D` and $`\operatorname{LooseArrow}(D)`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)),
   Definition 2.1.
 -/
 
@@ -41,7 +50,7 @@ namespace TauCeti
 open CategoryTheory PseudoDoubleCategoryStruct
 open scoped PseudoDoubleCategoryStruct
 
-/-! ### Forward packaging of a `PseudoDoubleCategory` as an internal one -/
+/-! ### Forward packaging of a {name}`PseudoDoubleCategory` as an internal one -/
 
 namespace PseudoDoubleCategory
 
@@ -101,8 +110,8 @@ theorem fst_right_heq_snd_left {X Y : ComposablePair (src D) (tgt D)} (φ : X �
   rcases ComposablePair.exists_loose_mk D Y with ⟨a', b', c', m', n', rfl⟩
   exact heq_of_eq (eqToHom_tgt_src_elim D rfl rfl φ.fst φ.snd φ.eq)
 
-/-- Strict isomorphism of categories between `LooseArrow.ComposablePair D` and the strict fiber
-product `InternalPseudoDoubleCategory.ComposablePair (src D) (tgt D)`. -/
+/-- Strict isomorphism of categories between {lean}`LooseArrow.ComposablePair D` and the strict
+fiber product {lean}`InternalPseudoDoubleCategory.ComposablePair (src D) (tgt D)`. -/
 @[expose]
 def composablePairIsoCat :
     IsoCat (LooseArrow.ComposablePair.{u, v, w, x} D)
@@ -178,9 +187,10 @@ theorem composablePairIsoCat_inverse_map {X Y : ComposablePair (src D) (tgt D)} 
           (fst_right_heq_snd_left D φ).symm HEq.rfl⟩ := by
   rfl
 
-/-- The underlying `InternalPseudoDoubleCategoryData` for `PseudoDoubleCategory.toInternal D`.
-The boundary functors compute definitionally, so strict composable pairs and triples can be
-passed to the composition and coherence operations without transport. -/
+/-- The underlying {name}`InternalPseudoDoubleCategoryData` for
+{lean}`PseudoDoubleCategory.toInternal D`. The boundary functors compute definitionally, so strict
+composable pairs and triples can be passed to the composition and coherence operations without
+transport. -/
 @[expose, reducible]
 def toInternalData :
     InternalPseudoDoubleCategoryData.{u, v, max u w, max v x} D (LooseArrow.{u, v, w, x} D) where
@@ -203,8 +213,8 @@ theorem toInternalData_tgt : (toInternalData D).tgt = tgt D := (rfl)
 theorem toInternalData_comp :
     (toInternalData D).comp = (composablePairIsoCat D).inverse ⋙ hcompFunctor D := (rfl)
 
-/-- View a composable triple in `ComposableTriple (src D) (tgt D)` as a
-`LooseArrow.ComposableTriple D` by casting its middle and third loose arrows. -/
+/-- View a composable triple in {lean}`ComposableTriple (src D) (tgt D)` as a
+{lean}`LooseArrow.ComposableTriple D` by casting its middle and third loose arrows. -/
 @[expose, reducible]
 def toLooseComposableTriple (X : ComposableTriple (src D) (tgt D)) :
     LooseArrow.ComposableTriple.{u, v, w, x} D :=
@@ -225,7 +235,7 @@ theorem toInternalData_pairRight_comp_obj (X : ComposableTriple (src D) (tgt D))
   rcases ComposableTriple.exists_loose_mk D X with ⟨a, b, c, d, m, n, p, rfl⟩
   rfl
 
-/-- Component at `X` of the associator isomorphism for `toInternal D`. -/
+/-- Component at {lean}`X` of the associator isomorphism for {lean}`toInternal D`. -/
 def toInternalAssociatorComponent (X : ComposableTriple (src D) (tgt D)) :
     ((toInternalData D).pairLeft ⋙ (toInternalData D).comp).obj X ≅
       ((toInternalData D).pairRight ⋙ (toInternalData D).comp).obj X :=
@@ -274,7 +284,7 @@ theorem toInternalAssociatorComponent_hom_right_eq_id
   rcases ComposableTriple.exists_loose_mk D X with ⟨a, b, c, d, m, n, p, rfl⟩
   rw [toInternalAssociatorComponent_hom_of_mk]
 
-/-- The internal associator component is globular under `src`. -/
+/-- The internal associator component is globular under {name}`src`. -/
 theorem src_map_toInternalAssociatorComponent (X : ComposableTriple (src D) (tgt D)) :
     (toInternalData D).src.map (toInternalAssociatorComponent D X).hom =
       eqToHom ((toInternalData D).src_pairLeft_comp_eq_pairRight_comp_obj X) := by
@@ -282,7 +292,7 @@ theorem src_map_toInternalAssociatorComponent (X : ComposableTriple (src D) (tgt
   rw [toInternalAssociatorComponent_hom_of_mk]
   exact (eqToHom_refl _ _).symm
 
-/-- The internal associator component is globular under `tgt`. -/
+/-- The internal associator component is globular under {name}`tgt`. -/
 theorem tgt_map_toInternalAssociatorComponent (X : ComposableTriple (src D) (tgt D)) :
     (toInternalData D).tgt.map (toInternalAssociatorComponent D X).hom =
       eqToHom ((toInternalData D).tgt_pairLeft_comp_eq_pairRight_comp_obj X) := by
@@ -308,7 +318,7 @@ theorem toInternalData_comp_map_cell_heq
         (fst_right_heq_snd_left D φ).symm HEq.rfl) :=
   HEq.rfl
 
-/-- Naturality of the associator in `PseudoDoubleCategory.toInternal D`. -/
+/-- Naturality of the associator in {lean}`PseudoDoubleCategory.toInternal D`. -/
 theorem toInternal_associator_naturality
     {X Y : ComposableTriple (src D) (tgt D)} (φ : X ⟶ Y) :
     ((toInternalData D).pairLeft ⋙ (toInternalData D).comp).map φ ≫
@@ -428,7 +438,7 @@ private theorem toInternal_pentagon_lhs_cell_heq {m n p q : LooseArrow D}
           ((toInternalAssociatorComponent_hom_cell_heq D _).trans
             (associator_heq_of_eq rfl rfl rfl))))
 
-/-- The pentagon identity for `PseudoDoubleCategory.toInternal D`. -/
+/-- The pentagon identity for {lean}`PseudoDoubleCategory.toInternal D`. -/
 theorem toInternal_pentagon {m n p q : LooseArrow D}
     (h₁ : (tgt D).obj m = (src D).obj n) (h₂ : (tgt D).obj n = (src D).obj p)
     (h₃ : (tgt D).obj p = (src D).obj q) :
@@ -508,7 +518,7 @@ private theorem toInternalData_rightUnitorPair_comp_map
   rw [Cell.castEndpoints_rfl, Cell.cast_rfl]
   rfl
 
-/-- The triangle identity for `PseudoDoubleCategory.toInternal D`. -/
+/-- The triangle identity for {lean}`PseudoDoubleCategory.toInternal D`. -/
 theorem toInternal_triangle (X : ComposablePair (src D) (tgt D)) :
     (toInternalAssociatorComponent D ((toInternalData D).leftUnitTriple X)).hom ≫
         eqToHom (congrArg ((toInternalData D).pairRight ⋙ (toInternalData D).comp).obj
@@ -585,8 +595,9 @@ theorem toInternal_triangle (X : ComposablePair (src D) (tgt D)) :
       rw [rightUnitorNatIso_hom_app]
       rfl
 
-/-- Package any `PseudoDoubleCategory D` as an `InternalPseudoDoubleCategory D (LooseArrow D)`.
-The boundary functors compute definitionally, as in `toInternalData`. -/
+/-- Package any {lean}`PseudoDoubleCategory D` as an
+{lean}`InternalPseudoDoubleCategory D (LooseArrow D)`. The boundary functors compute definitionally,
+as in {name}`toInternalData`. -/
 @[expose, reducible]
 def toInternal :
     InternalPseudoDoubleCategory.{u, v, max u w, max v x} D (LooseArrow.{u, v, w, x} D) where

@@ -8,29 +8,33 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.WalkingAdjunction.Simplex
 public import TauCeti.AlgebraicTopology.SimplexCategory.EndpointPreserving.Adjunction
 public import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a vertex and whiskering realized simplex maps
 
 Adjoining a bottom vertex to a finite ordinal corresponds to appending the pair
-`f,g` to its realized path in the walking adjunction. This holds for arbitrary
+$`f,g` to its realized path in the walking adjunction. This holds for arbitrary
 augmented simplex maps, including maps from the empty ordinal. The comparison
 is an equality of functors, so it respects composition as well as individual
 cofaces and codegeneracies. Its cell formula retains the equality transports
 between the two descriptions of each boundary path.
 
-Thus whiskering a realized simplex map by `f` and then `g` agrees with realizing
+Thus whiskering a realized simplex map by $`f` and then $`g` agrees with realizing
 its bottom-vertex extension.
 
 ## References
 
-* S. Schanuel and R. Street, *The free adjunction*, Cahiers de Topologie et
-  Géométrie Différentielle Catégoriques **27** (1986), 81–83.
+* S. Schanuel and R. Street, _The free adjunction_, Cahiers de Topologie et
+  Géométrie Différentielle Catégoriques *27* (1986), 81–83.
 * E. Riehl and D. Verity, *Homotopy coherent adjunctions and the formal theory
-  of monads*, Advances in Mathematics **286** (2016), §3.3.
+  of monads*, Advances in Mathematics *286* (2016), §3.3.
 
-The proof uses the comonad resolution of `plusComonad` and simplex morphism
-induction due to Joël Riou.
+The proof uses the comonad resolution of
+{forward_lean (ns := TauCeti.WalkingAdjunction)}`plusComonad` and simplex morphism induction due to
+Joël Riou.
 -/
 
 public noncomputable section
@@ -102,7 +106,7 @@ private theorem whiskeringProperty_initial :
     (CategoryTheory.Comonad.resolutionFace_zero_app plusComonad 0 (op (𝟙 plus)))
   exact heq_of_eq (congrArg (fun α ↦ (α ▷ f) ▷ g) (hzero.trans h))
 
-/-- Realization intertwines adjoining a bottom vertex with postcomposition by `f,g`.
+/-- Realization intertwines adjoining a bottom vertex with postcomposition by $`f,g`.
 This is equality of functors on the entire augmented simplex category. -/
 theorem adjoinBot_forgetBot_comp_plusSimplex :
     (adjoinBot ⋙ forgetBot) ⋙ plusSimplex =

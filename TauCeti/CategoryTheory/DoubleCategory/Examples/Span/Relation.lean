@@ -9,19 +9,23 @@ public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Examples.Rel.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Pseudo
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From spans of types to relations
 
-A span of types represents the relation consisting of pairs in the image of its two legs.
-A framed map of spans preserves these relations. The resulting double functor
-`TauCeti.SpanDbl.toRel` is pseudo: the image of a pullback composite is precisely relational
-composition. This uses the universal property of the pullback, independently of its choice.
+A span of types represents the relation consisting of pairs in the image of its two legs. A framed
+map of spans preserves these relations. The resulting double functor
+{forward}`TauCeti.SpanDbl.toRel` is pseudo: the image of a pullback composite is precisely
+relational composition. This uses the universal property of the pullback, independently of its
+choice.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
-  Categories **20** (2008), no. 18, 650–738,
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
+  Categories *20* (2008), no. 18, 650–738,
   [arXiv:0706.1286v2](https://arxiv.org/abs/0706.1286v2), Examples 2.4 and 6.4.
 -/
 

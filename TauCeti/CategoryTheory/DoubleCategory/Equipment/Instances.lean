@@ -11,6 +11,9 @@ public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.CommutativeSquares
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Monoidal
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Terminal
 import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equipment instances for commutative squares, monoidal categories, and the terminal double category
@@ -18,21 +21,27 @@ import TauCeti.CategoryTheory.DoubleCategory.Equipment.Companion.Comp
 This file establishes the basic equipment characterizations and instances for the elementary
 pseudo double categories:
 
-* `TauCeti.CommSqDouble C`: every tight arrow `f` is its own companion (`CommSqDouble.companion`),
-  a tight arrow admits a conjoint iff it is an isomorphism
-  (`CommSqDouble.nonempty_conjoint_iff_isIso`), and `CommSqDouble C` is an equipment iff `C` is
-  a groupoid (`CommSqDouble.isEquipment_iff_isGroupoid`).
-* `TauCeti.MonoidalDouble C`: the one-object discrete pseudo double category of a monoidal
-  category is always an equipment (`MonoidalDouble.isEquipment`), and any companion or conjoint of
-  `𝟙 (MonoidalDouble.star C)` has loose arrow isomorphic to `𝟙_ C`
-  (`Companion.nonempty_loose_iso_tensorUnit`, `Conjoint.nonempty_loose_iso_tensorUnit`).
-* `Discrete PUnit`: the terminal pseudo double category is an equipment
-  (`isEquipment_discretePUnit`).
+* {forward_lean}`TauCeti.CommSqDouble C`: every tight arrow $`f` is its own companion
+  ({forward (full := TauCeti.CommSqDouble.companion)}`CommSqDouble.companion`), a tight arrow admits
+  a conjoint iff it is an isomorphism
+  ({forward (full := TauCeti.CommSqDouble.nonempty_conjoint_iff_isIso)}`CommSqDouble.nonempty_conjoint_iff_isIso`),
+  and {forward_lean (ns := TauCeti)}`CommSqDouble C` is an equipment iff $`C` is a groupoid
+  ({forward (full := TauCeti.CommSqDouble.isEquipment_iff_isGroupoid)}`CommSqDouble.isEquipment_iff_isGroupoid`).
+* {forward_lean}`TauCeti.MonoidalDouble C`: the one-object discrete pseudo double category of a
+  monoidal category is always an equipment
+  ({forward (full := TauCeti.MonoidalDouble.isEquipment)}`MonoidalDouble.isEquipment`), and any
+  companion or conjoint of
+  {forward_lean (ns := TauCeti)}`CategoryTheory.CategoryStruct.id (MonoidalDouble.star C)` has loose
+  arrow isomorphic to $`𝟙_C`
+  ({forward (full := TauCeti.Companion.nonempty_loose_iso_tensorUnit)}`Companion.nonempty_loose_iso_tensorUnit`,
+  {forward (full := TauCeti.Conjoint.nonempty_loose_iso_tensorUnit)}`Conjoint.nonempty_loose_iso_tensorUnit`).
+* {lean}`CategoryTheory.Discrete PUnit`: the terminal pseudo double category is an equipment
+  ({forward (full := TauCeti.isEquipment_discretePUnit)}`isEquipment_discretePUnit`).
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
 -/
 
 public section
@@ -50,8 +59,8 @@ namespace CommSqDouble
 
 variable {C : Type u} [Category.{v} C]
 
-/-- In `CommSqDouble C`, every tight arrow is its own companion. Exposed so `loose` computes to
-`f`. -/
+/-- In {lean}`CommSqDouble C`, every tight arrow is its own companion. Exposed so
+{name (full := TauCeti.Companion.loose)}`loose` computes to {lean}`f`. -/
 @[expose]
 noncomputable def companion {a b : CommSqDouble C} (f : a ⟶ b) : Companion f where
   loose := f
@@ -69,7 +78,7 @@ theorem companion_loose {a b : CommSqDouble C} (f : a ⟶ b) :
 instance hasCompanions (C : Type u) [Category.{v} C] : HasCompanions (CommSqDouble C) where
   nonempty_companion f := ⟨companion f⟩
 
-/-- In `CommSqDouble C`, a tight arrow has a conjoint iff it is an isomorphism. -/
+/-- In {lean}`CommSqDouble C`, a tight arrow has a conjoint iff it is an isomorphism. -/
 theorem nonempty_conjoint_iff_isIso {a b : CommSqDouble C} (f : a ⟶ b) :
     Nonempty (Conjoint f) ↔ IsIso f := by
   constructor
@@ -82,8 +91,8 @@ theorem nonempty_conjoint_iff_isIso {a b : CommSqDouble C} (f : a ⟶ b) :
   · intro _
     exact ⟨(companion (inv f)).toConjointInv (asIso f).symm⟩
 
-/-- The pseudo double category of commutative squares in `C` is an equipment iff `C` is a
-groupoid. -/
+/-- The pseudo double category of commutative squares in {lean}`C` is an equipment iff {lean}`C` is
+a groupoid. -/
 theorem isEquipment_iff_isGroupoid (C : Type u) [Category.{v} C] :
     IsEquipment (CommSqDouble C) ↔ IsGroupoid C := by
   rw [isEquipment_iff]
@@ -117,15 +126,15 @@ open MonoidalCategory
 
 variable {C : Type w} [Category.{x} C] [MonoidalCategory C]
 
-/-- Any companion of `𝟙 (MonoidalDouble.star C)` in `MonoidalDouble C` has underlying object
-isomorphic to `𝟙_ C`. -/
+/-- Any companion of {lean}`𝟙 (MonoidalDouble.star C)` in {lean}`MonoidalDouble C` has underlying
+object isomorphic to $`𝟙_C`. -/
 theorem Companion.nonempty_loose_iso_tensorUnit
     (F : Companion (𝟙 (MonoidalDouble.star.{u} C))) :
     Nonempty (F.loose ≅ 𝟙_ C) :=
   ⟨MonoidalDouble.cellIsoToIso (F.uniqueUpToIso (Companion.id (MonoidalDouble.star.{u} C)))⟩
 
-/-- Any conjoint of `𝟙 (MonoidalDouble.star C)` in `MonoidalDouble C` has underlying object
-isomorphic to `𝟙_ C`. -/
+/-- Any conjoint of {lean}`𝟙 (MonoidalDouble.star C)` in {lean}`MonoidalDouble C` has underlying
+object isomorphic to $`𝟙_C`. -/
 theorem Conjoint.nonempty_loose_iso_tensorUnit
     (F : Conjoint (𝟙 (MonoidalDouble.star.{u} C))) :
     Nonempty (F.loose ≅ 𝟙_ C) :=

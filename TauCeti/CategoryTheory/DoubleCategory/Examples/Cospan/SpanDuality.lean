@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.DoubleCategory.Examples.Span.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Functor.Prelax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
 
+set_option doc.verso true
+
 /-!
 # Cospans and the tight opposite of spans
 
@@ -24,7 +26,7 @@ addressed here.
 
 ## References
 
-* S. Niefield, *Span, cospan, and other double categories*, Theory and Applications of
+* S. Niefield, _Span, cospan, and other double categories_, Theory and Applications of
   Categories 26 (2012), no. 26, 729–742, Example 2.7 and §3.
 -/
 
@@ -39,8 +41,8 @@ universe u v
 variable {C : Type u} [Category.{v} C] [Limits.HasPushouts C]
 
 /-- The prelax double functor from cospans to the tight opposite of spans over the opposite
-category. It sends each underlying object to its opposite, applies `op` to tight arrows
-and cell apex maps, and sends loose arrows by `Cospan.toSpanOp`. -/
+category. It sends each underlying object to its opposite, applies {name}`op` to tight arrows
+and cell apex maps, and sends loose arrows by {name}`Cospan.toSpanOp`. -/
 -- The body computes because the object and loose-arrow maps determine dependent cell boundaries.
 @[expose]
 def toSpanOpPrelax : PrelaxDoubleFunctor (CospanDbl C) (SpanDbl Cᵒᵖ)ᵒᵖ where
@@ -62,9 +64,9 @@ def toSpanOpPrelax : PrelaxDoubleFunctor (CospanDbl C) (SpanDbl Cᵒᵖ)ᵒᵖ w
     apply Span.FramedHom.ext
     rfl
 
-/-- The inverse prelax double functor from the tight opposite of spans over the opposite
-category to cospans. It recovers each underlying object with `unop`, applies `unop` to tight
-arrows and cell apex maps, and sends loose arrows by `Cospan.ofSpanOp`. -/
+/-- The inverse prelax double functor from the tight opposite of spans over the opposite category to
+cospans. It recovers each underlying object with {name}`unop`, applies {name}`unop` to tight arrows
+and cell apex maps, and sends loose arrows by {name}`Cospan.ofSpanOp`. -/
 -- The body computes because the object and loose-arrow maps determine dependent cell boundaries.
 @[expose]
 def ofSpanOpPrelax : PrelaxDoubleFunctor (SpanDbl Cᵒᵖ)ᵒᵖ (CospanDbl C) where

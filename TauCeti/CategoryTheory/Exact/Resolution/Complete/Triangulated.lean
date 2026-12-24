@@ -10,39 +10,42 @@ public import Mathlib.CategoryTheory.Triangulated.Subcategory
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Horseshoe
 public import TauCeti.CategoryTheory.Exact.Resolution.Complete.Stable
 public import TauCeti.CategoryTheory.Exact.Stable.Pretriangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stable category and `K_ac(P)` as triangulated categories
+# The stable category and $`K_{\mathrm{ac}}(P)` as triangulated categories
 
-Let `E` be a Frobenius exact structure on `C`. The complete-resolution functor from the stable
-category to the homotopy category `K(C)` is a triangle functor, for Happel's triangulation of the
-stable category. Consequently `K_ac(P)`, the complexes homotopy equivalent to spliced complexes
-of complete resolutions, is a triangulated subcategory of `K(C)`, and the equivalence between
-the stable category and `K_ac(P)` is a triangle equivalence.
+Let $`E` be a Frobenius exact structure on $`C`. The complete-resolution functor from the stable
+category to the homotopy category $`K(C)` is a triangle functor, for Happel's triangulation of the
+stable category. Consequently $`K_{\mathrm{ac}}(P)`, the complexes homotopy equivalent to spliced
+complexes of complete resolutions, is a triangulated subcategory of $`K(C)`, and the equivalence
+between the stable category and $`K_{\mathrm{ac}}(P)` is a triangle equivalence.
 
-The functor commutes with shifts: the shift by one of a complete resolution of `X` is a complete
-resolution of the cokernel of `X ↪ X⁰`, which represents the suspension of `X`. It sends the
-standard triangle of a conflation `X ↪ Y ↠ Z` to a triangle isomorphic to the triangle of the
-degreewise split sequence of complete resolutions given by the horseshoe lemma, which is
-distinguished in `K(C)`. The two connecting
-maps are compared on cycles in degree zero, where two maps of complete resolutions agree in `K(C)`
-exactly when they agree in the stable category.
+The functor commutes with shifts: the shift by one of a complete resolution of $`X` is a complete
+resolution of the cokernel of $`X \hookrightarrow X^0`, which represents the suspension of $`X`. It
+sends the standard triangle of a conflation $`X \hookrightarrow Y \twoheadrightarrow Z` to a
+triangle isomorphic to the triangle of the degreewise split sequence of complete resolutions given
+by the horseshoe lemma, which is distinguished in $`K(C)`. The two connecting maps are compared on
+cycles in degree zero, where two maps of complete resolutions agree in $`K(C)` exactly when they
+agree in the stable category.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsFrobenius.stableToHomotopyCategoryCommShift`: the functor from the
-  stable category to `K(C)` commutes with the shifts.
-* `TauCeti.ExactStructure.IsFrobenius.stableToHomotopyCategory_isTriangulated`: it is a triangle
-  functor.
-* `TauCeti.ExactStructure.IsFrobenius.completeResolutionComplex_isTriangulated`: `K_ac(P)` is a
-  triangulated subcategory of `K(C)`.
-* `TauCeti.ExactStructure.IsFrobenius.stableToCompleteResolutionHomotopyCategory_isTriangulated`:
-  the equivalence between the stable category and `K_ac(P)` is a triangle functor.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToHomotopyCategoryCommShift`: the functor from
+  the stable category to $`K(C)` commutes with the shifts.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToHomotopyCategory_isTriangulated`: it is a
+  triangle functor.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.completeResolutionComplex_isTriangulated`:
+  $`K_{\mathrm{ac}}(P)` is a triangulated subcategory of $`K(C)`.
+* {forward}`TauCeti.ExactStructure.IsFrobenius.stableToCompleteResolutionHomotopyCategory_isTriangulated`:
+  the equivalence between the stable category and $`K_{\mathrm{ac}}(P)` is a triangle functor.
 
 ## References
 
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* Bernhard Keller, *Chain complexes and stable categories*, Manuscripta Mathematica **67**
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* Bernhard Keller, _Chain complexes and stable categories_, Manuscripta Mathematica *67*
   (1990), 379--417.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I.
@@ -66,8 +69,9 @@ namespace CompleteResolution
 
 variable (r : E.CompleteResolution)
 
-/-- The complete resolution shifted by one: its conflations are `Zⁿ⁺¹ ↪ Xⁿ⁺¹ ↠ Zⁿ⁺²`, with the
-inflations negated so that its spliced complex is the shift of the spliced complex of `r`. -/
+/-- The complete resolution shifted by one: its conflations are
+$`Z^{n+1} \hookrightarrow X^{n+1} \twoheadrightarrow Z^{n+2}`, with the inflations negated so that
+its spliced complex is the shift of the spliced complex of {lean}`r`. -/
 abbrev shift : E.CompleteResolution where
   Z n := r.Z (n + 1)
   X n := r.X (n + 1)
@@ -113,7 +117,7 @@ theorem shiftMap_comp_shiftComplexIso_hom (φ : r.complex ⟶ r'.complex) :
   simp [shiftMap]
 
 /-- The morphism induced on the cycles in degree zero by the shift of a map is the morphism it
-induces on the cokernels of `Z⁰ ↪ X⁰`. -/
+induces on the cokernels of $`Z^0 \hookrightarrow X^0`. -/
 @[reassoc]
 theorem π_cyclesMap_shiftMap (φ : r.complex ⟶ r'.complex) :
     r.π 0 ≫ cyclesMap (shiftMap φ) = φ.f 0 ≫ r'.π 0 := by
@@ -127,8 +131,8 @@ namespace IsFrobenius
 
 variable (hE : E.IsFrobenius)
 
-/-- The first conflation `X ↪ X⁰ ↠ Z¹` of the chosen complete resolution of `X`, as a relative
-injective presentation of `X`. -/
+/-- The first conflation $`X \hookrightarrow X^0 \twoheadrightarrow Z^1` of the chosen complete
+resolution of {lean}`X`, as a relative injective presentation of {lean}`X`. -/
 noncomputable abbrev completeResolutionPresentation (X : C) : E.InjectivePresentation X where
   I := (hE.completeResolution X).X 0
   K := (hE.completeResolution X).Z (0 + 1)
@@ -140,7 +144,7 @@ noncomputable abbrev completeResolutionPresentation (X : C) : E.InjectivePresent
       (by simp)) ((hE.completeResolution X).conflation 0)
   isInjective := (hE.completeResolution X).isInjective_X 0
 
-/-- Suspension computed from the complete resolutions: `X` goes to the cycles `Z¹` of its chosen
+/-- Suspension computed from the complete resolutions: $`X` goes to the cycles $`Z^1` of its chosen
 complete resolution. -/
 noncomputable abbrev completeResolutionSuspension : C ⥤ E.ProjectiveStableCategory :=
   E.suspensionToStableOfPresentations hE.completeResolutionPresentation
@@ -166,15 +170,15 @@ noncomputable def stableSuspensionIsoCompleteResolutionSuspension :
       simp [stableSuspension_map_projectiveStableFunctor_map,
         suspensionToStableOfPresentations_map, ← reassoc_of% h₁, ← reassoc_of% h₂])
 
-/-- The complete resolution of the cycles `Z¹` of the complete resolution of `X` is homotopy
-equivalent to the shifted complete resolution of `X`. -/
+/-- The complete resolution of the cycles $`Z^1` of the complete resolution of {lean}`X` is homotopy
+equivalent to the shifted complete resolution of {lean}`X`. -/
 noncomputable abbrev shiftHomotopyEquiv (X : C) :
     HomotopyEquiv (hE.completeResolution ((hE.completeResolution X).Z (0 + 1))).complex
       (hE.completeResolution X).shift.complex :=
   CompleteResolution.homotopyEquiv _ _ (hE.completeResolutionIso _)
 
-/-- The suspension comparison on maps: the lift of the morphism induced by `f` on cycles `Z¹`
-agrees, in the homotopy category, with the shift of the lift of `f`. -/
+/-- The suspension comparison on maps: the lift of the morphism induced by {lean}`f` on cycles
+$`Z^1` agrees, in the homotopy category, with the shift of the lift of {lean}`f`. -/
 @[reassoc]
 theorem quotient_map_liftMap_cokernelMap {X Y : C} (f : X ⟶ Y) :
     (HomotopyCategory.quotient C _).map
@@ -240,7 +244,7 @@ noncomputable def stableToHomotopyCategoryCommShift :
   hE.commShiftOfIntertwiningStableSuspensionShift _
     hE.stableSuspensionCompStableToHomotopyCategoryIso
 
-/-- On an object of `C`, the shift comparison of the functor to the homotopy category is the
+/-- On an object of {lean}`C`, the shift comparison of the functor to the homotopy category is the
 image of the stable shift identification, followed by the suspension comparisons. -/
 theorem stableToHomotopyCategory_commShiftIso_one_hom_app (X : C) :
     letI := hE.stableHasShift
@@ -255,9 +259,9 @@ theorem stableToHomotopyCategory_commShiftIso_one_hom_app (X : C) :
   rw [stableToHomotopyCategoryCommShift, commShiftOfIntertwiningStableSuspensionShift_iso_one]
   simp [stableSuspensionCompStableToHomotopyCategoryIso]
 
-/-- For any morphism `ψ` from the complete resolution of `X₃` to the shifted complete resolution
-of `X₁`, the lift of its cycles map followed by the shift comparison equals `ψ` in the homotopy
-category. -/
+/-- For any morphism {lean}`ψ` from the complete resolution of {lean}`X₃` to the shifted complete
+resolution of {lean}`X₁`, the lift of its cycles map followed by the shift comparison equals
+{lean}`ψ` in the homotopy category. -/
 theorem quotient_map_liftMap_cyclesMap_comp_shiftHomotopyEquiv_hom (X₁ X₃ : C)
     (ψ : (hE.completeResolution X₃).complex ⟶ (hE.completeResolution X₁).shift.complex) :
     (HomotopyCategory.quotient C _).map
@@ -318,8 +322,8 @@ private theorem completeResolutionFunctor_map_g_comp_eqToIso_hom {S : ShortCompl
     Category.comp_id, key, e₂]
 
 /-- The cocycle of a horseshoe of complete resolutions, read in the shifted complete resolution of
-the first term, is induced by a map `a` extending the inflation `S.f` to the first conflation
-of the complete resolution of `S.X₁`. -/
+the first term, is induced by a map $`a` extending the inflation {lean}`S.f` to the first conflation
+of the complete resolution of {lean}`S.X₁`. -/
 private theorem exists_comp_eq_presentation_of_horseshoe {S : ShortComplex C}
     (h : CompleteResolution.Horseshoe ((hE.completeResolutionIso S.X₁).hom ≫ S.f)
       (S.g ≫ (hE.completeResolutionIso S.X₃).inv))
@@ -452,8 +456,8 @@ theorem stableToHomotopyCategory_map_stableConflationTriangle_mem_distTriang
   · exact hE.completeResolutionFunctor_map_g_comp_eqToIso_hom h
   · exact hE.stableToHomotopyCategory_map_connectingMap_comp_eq hS h σ
 
-/-- **The complete-resolution functor from the stable category to the homotopy category is a
-triangle functor.** -/
+/-- *The complete-resolution functor from the stable category to the homotopy category is a
+triangle functor.* -/
 theorem stableToHomotopyCategory_isTriangulated :
     letI := hE.stableHasShift
     letI := hE.stableShiftFunctor_additive
@@ -473,8 +477,8 @@ theorem stableToHomotopyCategory_isTriangulated :
     (hE.stableToHomotopyCategory.mapTriangle.mapIso e)
 
 include hE in
-/-- **`K_ac(P)` is a triangulated subcategory of the homotopy category.** It is closed under
-shifts and cones, being the essential image of a full triangle functor. -/
+/-- *$`K_{\mathrm{ac}}(P)` is a triangulated subcategory of the homotopy category.* It is closed
+under shifts and cones, being the essential image of a full triangle functor. -/
 theorem completeResolutionComplex_isTriangulated :
     ObjectProperty.IsTriangulated E.completeResolutionComplex := by
   let := hE.stableHasShift
@@ -485,8 +489,8 @@ theorem completeResolutionComplex_isTriangulated :
   rw [hE.completeResolutionComplex_eq_essImage]
   infer_instance
 
-/-- The functor from the stable category to `K_ac(P)` commutes with the shifts, compatibly with
-the inclusion of `K_ac(P)` into the homotopy category. -/
+/-- The functor from the stable category to $`K_{\mathrm{ac}}(P)` commutes with the shifts,
+compatibly with the inclusion of $`K_{\mathrm{ac}}(P)` into the homotopy category. -/
 @[instance_reducible]
 noncomputable def stableToCompleteResolutionHomotopyCategoryCommShift :
     letI := hE.stableHasShift
@@ -498,9 +502,9 @@ noncomputable def stableToCompleteResolutionHomotopyCategoryCommShift :
   have := hE.completeResolutionComplex_isTriangulated
   exact Functor.CommShift.ofComp hE.stableToCompleteResolutionHomotopyCategoryCompιIso ℤ
 
-/-- **The equivalence between the stable category and `K_ac(P)` is a triangle functor**, for
-Happel's triangulation of the stable category and the triangulation of `K_ac(P)` as a
-triangulated subcategory of the homotopy category. -/
+/-- *The equivalence between the stable category and $`K_{\mathrm{ac}}(P)` is a triangle functor*,
+for Happel's triangulation of the stable category and the triangulation of $`K_{\mathrm{ac}}(P)` as
+a triangulated subcategory of the homotopy category. -/
 theorem stableToCompleteResolutionHomotopyCategory_isTriangulated :
     letI := hE.stableHasShift
     letI := hE.stableShiftFunctor_additive

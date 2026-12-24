@@ -7,37 +7,52 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Equipment.Restriction.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions, extensions, and cartesian cells under tight and loose opposites
 
-In a pseudo double category `D`, passing to the tight opposite `Dᵒᵖ` or to the loose opposite
-`LooseOp D` (`Dˡᵒᵖ`) transforms cartesian and opcartesian cells, restrictions and extensions,
-and the fibration property of `PseudoDoubleCategory.srcTgt`:
+In a pseudo double category $`D`, passing to the tight opposite $`D^{\mathrm{op}}` or to the loose
+opposite {forward_lean (ns := TauCeti.Restriction)}`LooseOp D` ($`D^{lop}`) transforms cartesian and
+opcartesian cells, restrictions and extensions, and the fibration property of
+{name (full := TauCeti.PseudoDoubleCategory.srcTgt)}`PseudoDoubleCategory.srcTgt`:
 
-* Under `Dᵒᵖ`, cartesian and opcartesian cells interchange (`isCartesianCell_tightOp_iff`,
-  `isOpcartesianCell_tightOp_iff`), so restrictions in `Dᵒᵖ` are extensions in `D` and vice versa
-  (`Restriction.tightOpEquivExtension`, `Extension.tightOpEquivRestriction`), and
-  `srcTgt Dᵒᵖ` is a fibration iff `(srcTgt D).op` is a fibration
-  (`isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op`).
-* Under `LooseOp D`, cartesian and opcartesian cells are preserved (`isCartesianCell_looseOp_iff`,
-  `isOpcartesianCell_looseOp_iff`), restrictions and extensions correspond across swapped frames
-  (`Restriction.looseOpEquiv`, `Extension.looseOpEquiv`), and `srcTgt (LooseOp D)` is a fibration
-  iff `srcTgt D` is a fibration (`isFibered_srcTgt_looseOp_iff`).
+* Under $`D^{\mathrm{op}}`, cartesian and opcartesian cells interchange
+  ({forward (full := TauCeti.isCartesianCell_tightOp_iff)}`isCartesianCell_tightOp_iff`,
+  {forward (full := TauCeti.isOpcartesianCell_tightOp_iff)}`isOpcartesianCell_tightOp_iff`), so
+  restrictions in $`D^{\mathrm{op}}` are extensions in $`D` and vice versa
+  ({forward (full := TauCeti.Restriction.tightOpEquivExtension)}`Restriction.tightOpEquivExtension`,
+  {forward (full := TauCeti.Extension.tightOpEquivRestriction)}`Extension.tightOpEquivRestriction`),
+  and $`\operatorname{srcTgt}(D^{\mathrm{op}})` is a fibration iff
+  $`\operatorname{srcTgt}(D)^{\mathrm{op}}` is a fibration
+  ({forward (full := TauCeti.isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op)}`isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op`).
+* Under {forward_lean (ns := TauCeti.Restriction)}`LooseOp D`, cartesian and opcartesian cells are
+  preserved ({forward (full := TauCeti.isCartesianCell_looseOp_iff)}`isCartesianCell_looseOp_iff`,
+  {forward (full := TauCeti.isOpcartesianCell_looseOp_iff)}`isOpcartesianCell_looseOp_iff`),
+  restrictions and extensions correspond across swapped frames
+  ({forward (full := TauCeti.Restriction.looseOpEquiv)}`Restriction.looseOpEquiv`,
+  {forward (full := TauCeti.Extension.looseOpEquiv)}`Extension.looseOpEquiv`), and
+  $`\operatorname{srcTgt}(\operatorname{LooseOp}(D))` is a fibration iff $`\operatorname{srcTgt}(D)`
+  is a fibration
+  ({forward (full := TauCeti.isFibered_srcTgt_looseOp_iff)}`isFibered_srcTgt_looseOp_iff`).
 
 ## Main declarations
 
-* `TauCeti.isCartesianCell_tightOp_iff`, `TauCeti.isOpcartesianCell_tightOp_iff`,
-  `TauCeti.isCartesianCell_looseOp_iff`, and `TauCeti.isOpcartesianCell_looseOp_iff`.
-* `TauCeti.Restriction.tightOpEquivExtension`, `TauCeti.Extension.tightOpEquivRestriction`,
-  `TauCeti.Restriction.looseOpEquiv`, and `TauCeti.Extension.looseOpEquiv`.
-* `TauCeti.isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op` and
-  `TauCeti.isFibered_srcTgt_looseOp_iff`.
+* {forward}`TauCeti.isCartesianCell_tightOp_iff`, {forward}`TauCeti.isOpcartesianCell_tightOp_iff`,
+  {forward}`TauCeti.isCartesianCell_looseOp_iff`, and
+  {forward}`TauCeti.isOpcartesianCell_looseOp_iff`.
+* {forward}`TauCeti.Restriction.tightOpEquivExtension`,
+  {forward}`TauCeti.Extension.tightOpEquivRestriction`, {forward}`TauCeti.Restriction.looseOpEquiv`,
+  and {forward}`TauCeti.Extension.looseOpEquiv`.
+* {forward}`TauCeti.isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op` and
+  {forward}`TauCeti.isFibered_srcTgt_looseOp_iff`.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §4.
 -/
 
 public section
@@ -95,8 +110,10 @@ theorem isOpcartesianCell_tightOp_iff {a b c d : Dᵒᵖ} {m : Loose a b} {n : L
     refine ⟨TightOp.Cell.op φ, TightOp.cell_ext hφ, fun ψ hψ => ?_⟩
     exact TightOp.cell_ext (huniq ψ.unop (congrArg TightOp.Cell.unop hψ))
 
-/-- A restriction in `Dᵒᵖ` along `(f.op, g.op)` is equivalently an extension in `D` along
-`(f, g)`. Exposed so consumers can compute `loose`, `cell`, and factorizations. -/
+/-- A restriction in $`D^{\mathrm{op}}` along {lean}`(f.op, g.op)` is equivalently an extension in
+{lean}`D` along $`(f, g)`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name (full := TauCeti.Restriction.cell)}`cell`,
+and factorizations. -/
 @[expose]
 def Restriction.tightOpEquivExtension {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     Restriction f.op (TightOp.opLoose m) g.op ≃ Extension f m g where
@@ -161,8 +178,10 @@ theorem Restriction.tightOpEquivExtension_symm_lift {a b c d : D} {a' b' : Dᵒ�
       TightOp.Cell.op (E.desc θ.unop (congrArg Quiver.Hom.unop hf)
         (congrArg Quiver.Hom.unop hg)) := (rfl)
 
-/-- An extension in `Dᵒᵖ` along `(f.op, g.op)` is equivalently a restriction in `D` along
-`(f, g)`. Exposed so consumers can compute `loose`, `cell`, and factorizations. -/
+/-- An extension in $`D^{\mathrm{op}}` along {lean}`(f.op, g.op)` is equivalently a restriction in
+{lean}`D` along $`(f, g)`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name (full := TauCeti.Restriction.cell)}`cell`,
+and factorizations. -/
 @[expose]
 def Extension.tightOpEquivRestriction {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     Extension f.op (TightOp.opLoose n) g.op ≃ Restriction f n g where
@@ -269,8 +288,10 @@ theorem isOpcartesianCell_looseOp_iff {a b c d : LooseOp D} {m : Loose a b} {n :
     refine ⟨LooseOp.Cell.lop φ, LooseOp.cell_ext hφ, fun ψ hψ => ?_⟩
     exact LooseOp.cell_ext (huniq ψ.unlop (congrArg LooseOp.Cell.unlop hψ))
 
-/-- A restriction in `LooseOp D` along `(lopHom g, lopHom f)` is equivalently a restriction in
-`D` along `(f, g)`. Exposed so consumers can compute `loose`, `cell`, and factorizations. -/
+/-- A restriction in {lean}`LooseOp D` along $`(\operatorname{lopHom}(g), \operatorname{lopHom}(f))`
+is equivalently a restriction in {lean}`D` along $`(f, g)`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name (full := TauCeti.Restriction.cell)}`cell`,
+and factorizations. -/
 @[expose]
 def Restriction.looseOpEquiv {a b c d : D} (f : a ⟶ c) (n : Loose c d) (g : b ⟶ d) :
     Restriction (LooseOp.lopHom g) (LooseOp.lopLoose n) (LooseOp.lopHom f) ≃
@@ -340,8 +361,10 @@ theorem Restriction.looseOpEquiv_symm_lift {a b c d : D} {a' b' : LooseOp D}
       LooseOp.Cell.lop (R.lift θ.unlop (congrArg InducedCategory.Hom.hom hg)
         (congrArg InducedCategory.Hom.hom hf)) := (rfl)
 
-/-- An extension in `LooseOp D` along `(lopHom g, lopHom f)` is equivalently an extension in `D`
-along `(f, g)`. Exposed so consumers can compute `loose`, `cell`, and factorizations. -/
+/-- An extension in {lean}`LooseOp D` along $`(\operatorname{lopHom}(g), \operatorname{lopHom}(f))`
+is equivalently an extension in {lean}`D` along $`(f, g)`. Exposed so consumers can compute
+{name (full := TauCeti.Restriction.loose)}`loose`, {name (full := TauCeti.Restriction.cell)}`cell`,
+and factorizations. -/
 @[expose]
 def Extension.looseOpEquiv {a b c d : D} (f : a ⟶ c) (m : Loose a b) (g : b ⟶ d) :
     Extension (LooseOp.lopHom g) (LooseOp.lopLoose m) (LooseOp.lopHom f) ≃
@@ -417,7 +440,7 @@ section OppositesLawful
 
 variable (D : Type u) [Category.{v} D] [PseudoDoubleCategory.{u, v, w, x} D]
 
-/-- `srcTgt Dᵒᵖ` is a fibration iff `(srcTgt D).op` is a fibration. -/
+/-- {lean}`srcTgt Dᵒᵖ` is a fibration iff {lean}`(srcTgt D).op` is a fibration. -/
 theorem isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} Dᵒᵖ).IsFibered ↔
       (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).op.IsFibered := by
@@ -429,7 +452,7 @@ theorem isFibered_srcTgt_tightOp_iff_isFibered_srcTgt_op :
     exact ⟨(Restriction.tightOpEquivExtension f.unop n.unop g.unop).symm
       (h f.unop n.unop g.unop).some⟩
 
-/-- `srcTgt (LooseOp D)` is a fibration iff `srcTgt D` is a fibration. -/
+/-- {lean}`srcTgt (LooseOp D)` is a fibration iff {lean}`srcTgt D` is a fibration. -/
 theorem isFibered_srcTgt_looseOp_iff :
     (PseudoDoubleCategory.srcTgt.{u, v, w, x} (LooseOp D)).IsFibered ↔
       (PseudoDoubleCategory.srcTgt.{u, v, w, x} D).IsFibered := by

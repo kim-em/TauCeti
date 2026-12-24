@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.DoubleCategory.Implicit.Basic
 public import TauCeti.CategoryTheory.DoubleCategory.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generator-preserving implicit double functors
@@ -14,18 +17,21 @@ public import TauCeti.CategoryTheory.DoubleCategory.Functor
 An implicit double functor is a strict double functor between implicit double categories
 together with horizontal and vertical generator maps over its common object map. Its edge
 maps send singleton paths to the specified singleton paths. Functoriality then forces the
-action on every path to be Mathlib's `Prefunctor.mapPath` of the generator map.
+action on every path to be Mathlib's {name}`Prefunctor.mapPath` of the generator map.
 
-`ImplicitDoubleFunctor` reuses the cell map and preservation laws of `StrictDoubleFunctor`.
-Its generator maps are determined by the underlying strict double functor, as expressed by
-`ImplicitDoubleFunctor.ext`. Identity and composition preserve generators and satisfy the
-category laws as equalities of implicit double functors. No representation choices are needed.
+{forward (full := TauCeti.ImplicitDoubleFunctor)}`ImplicitDoubleFunctor` reuses the cell map and
+preservation laws of {forward_lean (ns := TauCeti.ImplicitDoubleFunctor)}`StrictDoubleFunctor`. Its
+generator maps are determined by the underlying strict double functor, as expressed by
+{forward (full := TauCeti.ImplicitDoubleFunctor.ext)}`ImplicitDoubleFunctor.ext`. Identity and
+composition preserve generators and satisfy the category laws as equalities of implicit double
+functors. No representation choices are needed.
 
-`ImplicitDoubleFunctor.ofCellEquiv` constructs a generator-preserving functor from cell
-equivalences preserving identities and pasting, fixing every object and generator.
+{forward (full := TauCeti.ImplicitDoubleFunctor.ofCellEquiv)}`ImplicitDoubleFunctor.ofCellEquiv`
+constructs a generator-preserving functor from cell equivalences preserving identities and pasting,
+fixing every object and generator.
 
 The implicit presentation follows A. D. Fairbanks and M. Shulman, *Doubly weak double
-categories*, Applied Categorical Structures **34** (2026), article 26, Definitions 3.1–3.3.
+categories*, Applied Categorical Structures *34* (2026), article 26, Definitions 3.1–3.3.
 -/
 
 public section

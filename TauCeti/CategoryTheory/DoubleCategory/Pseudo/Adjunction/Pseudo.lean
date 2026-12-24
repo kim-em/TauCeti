@@ -8,38 +8,46 @@ module
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.Adjunction.OplaxLax
 public import TauCeti.CategoryTheory.DoubleCategory.Pseudo.TightTrans.Pseudo
 import TauCeti.CategoryTheory.Adjunction.Mates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oplax–lax adjunctions between pseudo double functors
 
-When `F : PseudoDoubleFunctor D E` and `G : PseudoDoubleFunctor E D` are pseudo double functors,
-the mate conditions defining an oplax–lax adjunction `OplaxLaxAdjunction F.toOplax G.toLax` are
+When $`F : \operatorname{PseudoDoubleFunctor}(D, E)` and
+$`G : \operatorname{PseudoDoubleFunctor}(E, D)` are pseudo double functors, the mate conditions
+defining an oplax–lax adjunction
+$`\operatorname{OplaxLaxAdjunction}(\operatorname{toOplax}(F), \operatorname{toLax}(G))` are
 equivalent to asking that the underlying prelax unit lifts to a tight transformation
-`PseudoDoubleFunctor.id D ⟶ F.comp G` (`OplaxLaxAdjunction.pseudoUnit`,
-`OplaxLaxAdjunction.ofPseudoUnit`), and equivalently that the underlying prelax counit lifts to a
-tight transformation `G.comp F ⟶ PseudoDoubleFunctor.id E` (`OplaxLaxAdjunction.pseudoCounit`,
-`OplaxLaxAdjunction.ofPseudoCounit`).
+$`\operatorname{PseudoDoubleFunctor.id}(D) \longrightarrow \operatorname{comp}(F, G)`
+({forward (full := TauCeti.OplaxLaxAdjunction.pseudoUnit)}`OplaxLaxAdjunction.pseudoUnit`,
+{forward (full := TauCeti.OplaxLaxAdjunction.ofPseudoUnit)}`OplaxLaxAdjunction.ofPseudoUnit`), and
+equivalently that the underlying prelax counit lifts to a tight transformation
+$`\operatorname{comp}(G, F) \longrightarrow \operatorname{PseudoDoubleFunctor.id}(E)`
+({forward (full := TauCeti.OplaxLaxAdjunction.pseudoCounit)}`OplaxLaxAdjunction.pseudoCounit`,
+{forward (full := TauCeti.OplaxLaxAdjunction.ofPseudoCounit)}`OplaxLaxAdjunction.ofPseudoCounit`).
 
 ## Main declarations
 
-* `TauCeti.OplaxLaxAdjunction.pseudoUnit` and `TauCeti.OplaxLaxAdjunction.pseudoCounit`: the unit
-  and counit tight transformations induced by an oplax–lax adjunction between pseudo double
-  functors.
-* `TauCeti.OplaxLaxAdjunction.ofPseudoUnit` and `TauCeti.OplaxLaxAdjunction.ofPseudoCounit`:
-  reconstruction of an oplax–lax adjunction from a prelax adjunction whose unit or counit is a
-  tight transformation of pseudo double functors.
-* `TauCeti.PrelaxAdjunction.exists_pseudoUnit_iff_oplaxLax`,
-  `TauCeti.PrelaxAdjunction.exists_pseudoCounit_iff_oplaxLax`, and
-  `TauCeti.PrelaxAdjunction.exists_pseudoUnit_iff_exists_pseudoCounit`: equivalence between
+* {forward}`TauCeti.OplaxLaxAdjunction.pseudoUnit` and
+  {forward}`TauCeti.OplaxLaxAdjunction.pseudoCounit`: the unit and counit tight transformations
+  induced by an oplax–lax adjunction between pseudo double functors.
+* {forward}`TauCeti.OplaxLaxAdjunction.ofPseudoUnit` and
+  {forward}`TauCeti.OplaxLaxAdjunction.ofPseudoCounit`: reconstruction of an oplax–lax adjunction
+  from a prelax adjunction whose unit or counit is a tight transformation of pseudo double functors.
+* {forward}`TauCeti.PrelaxAdjunction.exists_pseudoUnit_iff_oplaxLax`,
+  {forward}`TauCeti.PrelaxAdjunction.exists_pseudoCounit_iff_oplaxLax`, and
+  {forward}`TauCeti.PrelaxAdjunction.exists_pseudoUnit_iff_exists_pseudoCounit`: equivalence between
   oplax–lax compatibility and unit/counit compatibility for a prelax adjunction of pseudo double
   functors.
 
 ## References
 
-* M. Grandis and R. Paré, *Adjoint for double categories*, Cahiers de Topologie et Géométrie
-  Différentielle Catégoriques **45** (2004), no. 3, 193–240, §4.1.
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of Categories
-  **20** (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
+* M. Grandis and R. Paré, _Adjoint for double categories_, Cahiers de Topologie et Géométrie
+  Différentielle Catégoriques *45* (2004), no. 3, 193–240, §4.1.
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of Categories
+  *20* (2008), no. 18, 650–738 ([arXiv:0706.1286](https://arxiv.org/abs/0706.1286)), §7.
 -/
 
 public section
@@ -210,7 +218,7 @@ private theorem mateEquiv_mapCompNatTrans_iff_counit_mapComp_compat
         (hu m n)⟩
 
 /-- The unit of an oplax–lax adjunction between pseudo double functors lifts to a tight
-transformation `PseudoDoubleFunctor.id D ⟶ F.comp G`. -/
+transformation {lean}`PseudoDoubleFunctor.id D ⟶ F.comp G`. -/
 def pseudoUnit {F : PseudoDoubleFunctor D E} {G : PseudoDoubleFunctor E D}
     (adj : OplaxLaxAdjunction F.toOplax G.toLax) : PseudoDoubleFunctor.id D ⟶ F.comp G where
   __ := adj.unit
@@ -238,7 +246,7 @@ theorem pseudoUnit_toLooseArrowNatTrans {F : PseudoDoubleFunctor D E} {G : Pseud
   adj.unit_toLooseArrowNatTrans
 
 /-- The counit of an oplax–lax adjunction between pseudo double functors lifts to a tight
-transformation `G.comp F ⟶ PseudoDoubleFunctor.id E`. -/
+transformation {lean}`G.comp F ⟶ PseudoDoubleFunctor.id E`. -/
 def pseudoCounit {F : PseudoDoubleFunctor D E} {G : PseudoDoubleFunctor E D}
     (adj : OplaxLaxAdjunction F.toOplax G.toLax) : G.comp F ⟶ PseudoDoubleFunctor.id E where
   __ := adj.counit
@@ -266,7 +274,7 @@ theorem pseudoCounit_toLooseArrowNatTrans {F : PseudoDoubleFunctor D E}
   adj.counit_toLooseArrowNatTrans
 
 /-- A prelax adjunction between pseudo double functors whose unit lifts to a tight
-transformation `PseudoDoubleFunctor.id D ⟶ F.comp G` is an oplax–lax adjunction. -/
+transformation {lean}`PseudoDoubleFunctor.id D ⟶ F.comp G` is an oplax–lax adjunction. -/
 def ofPseudoUnit {F : PseudoDoubleFunctor D E} {G : PseudoDoubleFunctor E D}
     (adj : PrelaxAdjunction F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor)
     (η : PseudoDoubleFunctor.id D ⟶ F.comp G) (hη : η.toPrelaxTightTrans = adj.unit) :
@@ -290,7 +298,7 @@ theorem ofPseudoUnit_toPrelaxAdjunction {F : PseudoDoubleFunctor D E}
   (rfl)
 
 /-- A prelax adjunction between pseudo double functors whose counit lifts to a tight
-transformation `G.comp F ⟶ PseudoDoubleFunctor.id E` is an oplax–lax adjunction. -/
+transformation {lean}`G.comp F ⟶ PseudoDoubleFunctor.id E` is an oplax–lax adjunction. -/
 def ofPseudoCounit {F : PseudoDoubleFunctor D E} {G : PseudoDoubleFunctor E D}
     (adj : PrelaxAdjunction F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor)
     (ε : G.comp F ⟶ PseudoDoubleFunctor.id E) (hε : ε.toPrelaxTightTrans = adj.counit) :
@@ -318,7 +326,7 @@ end OplaxLaxAdjunction
 namespace PrelaxAdjunction
 
 /-- A prelax adjunction between pseudo double functors extends to an oplax–lax adjunction iff
-its unit lifts to a tight transformation `PseudoDoubleFunctor.id D ⟶ F.comp G`. -/
+its unit lifts to a tight transformation {lean}`PseudoDoubleFunctor.id D ⟶ F.comp G`. -/
 theorem exists_pseudoUnit_iff_oplaxLax {F : PseudoDoubleFunctor D E}
     {G : PseudoDoubleFunctor E D}
     (adj : PrelaxAdjunction F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor) :
@@ -328,7 +336,7 @@ theorem exists_pseudoUnit_iff_oplaxLax {F : PseudoDoubleFunctor D E}
     fun ⟨adj', h⟩ => ⟨adj'.pseudoUnit, by subst h; rfl⟩⟩
 
 /-- A prelax adjunction between pseudo double functors extends to an oplax–lax adjunction iff
-its counit lifts to a tight transformation `G.comp F ⟶ PseudoDoubleFunctor.id E`. -/
+its counit lifts to a tight transformation {lean}`G.comp F ⟶ PseudoDoubleFunctor.id E`. -/
 theorem exists_pseudoCounit_iff_oplaxLax {F : PseudoDoubleFunctor D E}
     {G : PseudoDoubleFunctor E D}
     (adj : PrelaxAdjunction F.toPrelaxDoubleFunctor G.toPrelaxDoubleFunctor) :

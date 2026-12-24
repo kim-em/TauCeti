@@ -8,54 +8,74 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.FiberedCategory.Cartesian.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pseudofunctor of a cleavage
 
-Let `p : 𝒳 ⥤ 𝒮` be a fibred functor with a cleavage `L`. The pullback functors
-`L.pullback f : Fiber p S ⥤ Fiber p R`, together with the identity isomorphisms `L.pullbackId` and
-the composition isomorphisms `L.pullbackComp`, form a pseudofunctor
-`LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat` sending `S` to the fibre `Fiber p S`
-([Stacks, Tag 02XJ](https://stacks.math.columbia.edu/tag/02XJ)). The comparison isomorphisms
-`Cleavage.pullbackIso` between two cleavages assemble into a strong transformation between the
-corresponding pseudofunctors. More generally, a cartesian functor between fibred categories
-induces a strong transformation between the pseudofunctors of their cleavages, and a natural
-transformation over the identity of `𝒮` induces a modification between these. The comparison
-strong transformations between two cleavages compose up to invertible modifications, and the one
-from `L` to itself is isomorphic to the identity, so they form an equivalence between the
-pseudofunctors of any two cleavages.
-The two invertible modifications follow the pattern of
-`TauCeti.EquivariantGroupoidLift.Hom.idTransportHomIso` and
-`TauCeti.EquivariantGroupoidLift.Hom.compTransportHomIso` in
-`TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Transport`.
+Let $`p : \mathcal{X} \to \mathcal{S}` be a fibred functor with a cleavage $`L`. The pullback
+functors
+{name (full := CategoryTheory.Functor.Cleavage.pullback)}`Cleavage.pullback` of $`L`, from
+$`\operatorname{Fiber}(p, S)` to $`\operatorname{Fiber}(p, R)` for $`f : R \to S`, together with
+the identity isomorphisms
+{name (scope := "TauCeti.CategoryTheory.FiberedCategory.Cleavage")}`CategoryTheory.Functor.Cleavage.pullbackId`
+of $`L` and the composition isomorphisms
+{name (scope := "TauCeti.CategoryTheory.FiberedCategory.Cleavage")}`CategoryTheory.Functor.Cleavage.pullbackComp`
+of $`L`, form a pseudofunctor
+$`\operatorname{LocallyDiscrete}(\mathcal{S}^{\mathrm{op}}) \to \operatorname{Cat}` sending $`S` to
+the fibre $`\operatorname{Fiber}(p, S)` ([Stacks, Tag
+02XJ](https://stacks.math.columbia.edu/tag/02XJ)). The comparison isomorphisms
+{name (full := CategoryTheory.Functor.Cleavage.pullbackIso)}`Cleavage.pullbackIso` between two
+cleavages assemble into a strong transformation between the corresponding pseudofunctors. More
+generally, a cartesian functor between fibred categories induces a strong transformation between the
+pseudofunctors of their cleavages, and a natural transformation over the identity of $`\mathcal{S}`
+induces a modification between these. The comparison strong transformations between two cleavages
+compose up to invertible modifications, and the one from $`L` to itself is isomorphic to the
+identity, so they form an equivalence between the pseudofunctors of any two cleavages. The two
+invertible modifications follow the pattern of
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Transport")}`TauCeti.EquivariantGroupoidLift.Hom.idTransportHomIso`
+and
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Transport")}`TauCeti.EquivariantGroupoidLift.Hom.compTransportHomIso`
+in {module -checked}`TauCeti.CategoryTheory.Bicategory.Functor.EquivariantGroupoidLift.Transport`.
 
-The converse direction is in Mathlib: for a pseudofunctor `F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat`, the
-projection `Pseudofunctor.CoGrothendieck.forget F : ∫ᶜ F ⥤ 𝒮` is fibred, and its fibre over `S`
-is equivalent to `F.obj ⟨op S⟩` through `Fiber.inducedFunctor (CoGrothendieck.comp_const F S)`
-(see `Mathlib.CategoryTheory.FiberedCategory.Grothendieck`).
+The converse direction is in Mathlib: for a pseudofunctor
+$`F : \operatorname{LocallyDiscrete}(\mathcal{S}^{\mathrm{op}}) \to \operatorname{Cat}`, the
+projection
+{name (scope := "Mathlib.CategoryTheory.Bicategory.Grothendieck")}`CategoryTheory.Pseudofunctor.CoGrothendieck.forget`
+from $`\textstyle\int^{c} F` to $`\mathcal{S}` at $`F` is fibred, and its fibre over $`S` is
+equivalent to $`F(\operatorname{op}(S))` through
+{name (scope := "Mathlib.CategoryTheory.FiberedCategory.Grothendieck")}`CategoryTheory.Functor.Fiber.inducedFunctor`
+applied to
+{name (scope := "Mathlib.CategoryTheory.FiberedCategory.Grothendieck")}`CategoryTheory.Pseudofunctor.CoGrothendieck.comp_const`
+at $`F` and $`S` (see {module -checked}`Mathlib.CategoryTheory.FiberedCategory.Grothendieck`).
 
 ## Main declarations
 
-* `CategoryTheory.Functor.Cleavage.pseudofunctor`: the pseudofunctor `𝒮ᵒᵖ ⥤ Cat` of fibres and
-  pullback functors determined by a cleavage of a fibred functor.
-* `CategoryTheory.Functor.Cleavage.pullbackCommSqIso`: the comparison of composite pullbacks
-  attached to a commutative square, obtained from the pseudofunctor.
-* `CategoryTheory.Functor.Cleavage.pseudofunctorStrongTrans`: the strong transformation between
-  the pseudofunctors of two cleavages, with identity components and naturality isomorphisms given
-  by `Cleavage.pullbackIso`.
-* `CategoryTheory.Functor.Cleavage.isFiberedInGroupoids_iff_isGroupoid_pseudofunctor_obj`: a
-  fibered category is fibred in groupoids iff the pseudofunctor of a cleavage takes groupoid
+* {forward}`CategoryTheory.Functor.Cleavage.pseudofunctor`: the pseudofunctor
+  $`\mathcal{S}^{\mathrm{op}} \to \operatorname{Cat}` of fibres and pullback functors determined by
+  a cleavage of a fibred functor.
+* {forward}`CategoryTheory.Functor.Cleavage.pullbackCommSqIso`: the comparison of composite
+  pullbacks attached to a commutative square, obtained from the pseudofunctor.
+* {forward}`CategoryTheory.Functor.Cleavage.pseudofunctorStrongTrans`: the strong transformation
+  between the pseudofunctors of two cleavages, with identity components and naturality isomorphisms
+  given by {name (full := CategoryTheory.Functor.Cleavage.pullbackIso)}`Cleavage.pullbackIso`.
+* {forward}`CategoryTheory.Functor.Cleavage.isFiberedInGroupoids_iff_isGroupoid_pseudofunctor_obj`:
+  a fibered category is fibred in groupoids iff the pseudofunctor of a cleavage takes groupoid
   values (Stacks, Section 003S).
-* `CategoryTheory.BasedFunctor.pseudofunctorStrongTrans`: for fibred `𝒳` and `𝒴` with cleavages
-  `L` and `L'`, the strong transformation `L.pseudofunctor ⟶ L'.pseudofunctor` induced by a
-  cartesian functor, with components `BasedFunctor.fiberFunctor` and naturality isomorphisms
-  given by `BasedFunctor.fiberFunctorPullbackIso`.
-* `CategoryTheory.BasedNatTrans.pseudofunctorModification`: the modification between such strong
-  transformations induced by a natural transformation over the identity of `𝒮`.
-* `CategoryTheory.Functor.Cleavage.pseudofunctorStrongTransSelfIso` and
-  `CategoryTheory.Functor.Cleavage.pseudofunctorStrongTransCompIso`: the transformation from a
-  cleavage to itself is isomorphic to the identity, and the transformations compose.
-* `CategoryTheory.Functor.Cleavage.pseudofunctorEquivalence`: the equivalence between the
+* {forward}`CategoryTheory.BasedFunctor.pseudofunctorStrongTrans`: for fibred $`\mathcal{X}` and
+  $`\mathcal{Y}` with cleavages $`L` and $`L'`, the strong transformation from the pseudofunctor of
+  $`L` to that of $`L'` induced by a cartesian functor, with components
+  {name (full := CategoryTheory.BasedFunctor.fiberFunctor)}`BasedFunctor.fiberFunctor` and
+  naturality isomorphisms given by
+  {name (full := CategoryTheory.BasedFunctor.fiberFunctorPullbackIso)}`BasedFunctor.fiberFunctorPullbackIso`.
+* {forward}`CategoryTheory.BasedNatTrans.pseudofunctorModification`: the modification between such
+  strong transformations induced by a natural transformation over the identity of $`\mathcal{S}`.
+* {forward}`CategoryTheory.Functor.Cleavage.pseudofunctorStrongTransSelfIso` and
+  {forward}`CategoryTheory.Functor.Cleavage.pseudofunctorStrongTransCompIso`: the transformation
+  from a cleavage to itself is isomorphic to the identity, and the transformations compose.
+* {forward}`CategoryTheory.Functor.Cleavage.pseudofunctorEquivalence`: the equivalence between the
   pseudofunctors of two cleavages.
 -/
 
@@ -70,9 +90,10 @@ open Category Opposite Bicategory Fiber Pseudofunctor.StrongTrans
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒮}
   [p.IsFibered] (L : p.Cleavage)
 
-/-- The pseudofunctor `𝒮ᵒᵖ ⥤ Cat` determined by a cleavage of a fibred functor `p`: it sends `S`
-to the fibre `Fiber p S`, a morphism `f` to the pullback functor `L.pullback f`, and its identity
-and composition isomorphisms are `L.pullbackId` and `L.pullbackComp'`. -/
+/-- The pseudofunctor {lean}`𝒮ᵒᵖ ⥤ Cat` determined by a cleavage of a fibred functor {lean}`p`: it
+sends $`S` to the fibre $`\operatorname{Fiber}(p, S)`, a morphism $`f` to the pullback functor
+{lean}`L.pullback` at $`f`, and its identity and composition isomorphisms are {lean}`L.pullbackId`
+and {lean}`L.pullbackComp'`. -/
 -- The body is exposed so that the fibres and pullback functors are definitionally `Fiber p S`
 -- and `L.pullback f`, as needed to state the formulas for `pseudofunctorStrongTrans`.
 @[expose, simps! obj map mapId mapComp]
@@ -115,14 +136,14 @@ section CommSqIso
 variable {R' R S' S : 𝒮} {h : R' ⟶ R} {f : R' ⟶ S'} {q : R ⟶ S} {u : S' ⟶ S}
   (sq : CommSq h f q u)
 
-/-- For a commutative square `h ≫ q = f ≫ u`, the canonical isomorphism
-`L.pullback q ⋙ L.pullback h ≅ L.pullback u ⋙ L.pullback f`. -/
+/-- For a commutative square $`h \gg q = f \gg u`, the canonical isomorphism
+{lean}`L.pullback q ⋙ L.pullback h ≅ L.pullback u ⋙ L.pullback f`. -/
 noncomputable def pullbackCommSqIso :
     L.pullback q ⋙ L.pullback h ≅ L.pullback u ⋙ L.pullback f :=
   Cat.Hom.toNatIso (L.pseudofunctor.isoMapOfCommSq sq.op.flip.toLoc)
 
 /-- The square comparison component factors through the chosen comparison for the common
-composite `f ≫ u`. -/
+composite $`f \gg u`. -/
 lemma pullbackCommSqIso_hom_app (a : Fiber p S) :
     (L.pullbackCommSqIso sq).hom.app a =
       (L.pullbackComp' h q (f ≫ u) sq.w).inv.app a ≫
@@ -154,9 +175,9 @@ end CommSqIso
 
 variable (L' : p.Cleavage)
 
-/-- The strong transformation between the pseudofunctors of two cleavages `L` and `L'`. Its
-components are identity functors and its naturality isomorphisms are given by
-`L.pullbackIso L'`. -/
+/-- The strong transformation between the pseudofunctors of two cleavages {lean}`L` and {lean}`L'`.
+Its components are identity functors and its naturality isomorphisms are given by
+{lean}`L.pullbackIso L'`. -/
 -- The body is exposed so that the naturality isomorphisms can be stated with the identity
 -- components as endpoints.
 @[expose, simps app naturality]
@@ -195,9 +216,9 @@ noncomputable def pseudofunctorStrongTransSelfIso :
     exact Cat.rightUnitor_trans_leftUnitor_symm_id_modification
       (Cat.Hom.isoMk (L.pullbackIso L f.as.unop)) fun a ↦ by simp
 
-/-- The strong transformations between the pseudofunctors of cleavages compose: the
-transformation from `L` to `L''` is isomorphic to the composite of the transformations from `L` to
-`L'` and from `L'` to `L''`. -/
+/-- The strong transformations between the pseudofunctors of cleavages compose: the transformation
+from {lean}`L` to {lean}`L''` is isomorphic to the composite of the transformations from {lean}`L`
+to {lean}`L'` and from {lean}`L'` to {lean}`L''`. -/
 noncomputable def pseudofunctorStrongTransCompIso :
     L.pseudofunctorStrongTrans L'' ≅
       L.pseudofunctorStrongTrans L' ≫ L'.pseudofunctorStrongTrans L'' :=
@@ -231,9 +252,9 @@ lemma pseudofunctorStrongTransCompIso_inv_as_app (S : LocallyDiscrete 𝒮ᵒᵖ
       (λ_ (𝟙 (L.pseudofunctor.obj S))).hom :=
   (rfl)
 
-/-- The pseudofunctors of two cleavages of a fibred functor are equivalent. The equivalence has
-the strong transformation `pseudofunctorStrongTrans` from `L` to `L'` as its forward component and
-the one from `L'` to `L` as its inverse. -/
+/-- The pseudofunctors of two cleavages of a fibred functor are equivalent. The equivalence has the
+strong transformation {name}`pseudofunctorStrongTrans` from {lean}`L` to {lean}`L'` as its forward
+component and the one from {lean}`L'` to {lean}`L` as its inverse. -/
 -- The body is exposed so that its unit and counit can be stated: their types mention the
 -- forward and inverse transformations, which are those of the body only by definition.
 @[expose]
@@ -306,9 +327,10 @@ namespace BasedFunctor
 
 variable (F : 𝒳 ⥤ᵇ 𝒴) [F.IsCartesian]
 
-/-- The strong transformation between the pseudofunctors of cleavages of `𝒳` and `𝒴` induced by
-a cartesian functor `F`. Its component at `S` is the functor `F.fiberFunctor S` between the fibres,
-and its naturality isomorphisms are the inverses of `F.fiberFunctorPullbackIso`. -/
+/-- The strong transformation between the pseudofunctors of cleavages of {lean}`𝒳` and {lean}`𝒴`
+induced by a cartesian functor {lean}`F`. Its component at $`S` is the functor
+{lean}`F.fiberFunctor` at $`S` between the fibres, and its naturality isomorphisms are the inverses of
+{lean}`F.fiberFunctorPullbackIso`. -/
 -- The body is exposed so that the components and naturality isomorphisms can be stated.
 @[expose]
 noncomputable def pseudofunctorStrongTrans : L.pseudofunctor ⟶ L'.pseudofunctor where
@@ -369,9 +391,9 @@ open BasedFunctor
 
 variable {F G : 𝒳 ⥤ᵇ 𝒴} [F.IsCartesian] [G.IsCartesian] (α : F ⟶ G)
 
-/-- The modification between the strong transformations induced by cartesian functors `F` and `G`
-given by a natural transformation `α` over the identity of `𝒮`. Its component at `S` is
-`fiberNatTrans α S`. -/
+/-- The modification between the strong transformations induced by cartesian functors {lean}`F` and
+{lean}`G` given by a natural transformation {lean}`α` over the identity of {lean}`𝒮`. Its component
+at $`S` is $`\operatorname{fiberNatTrans}(\alpha, S)`. -/
 noncomputable def pseudofunctorModification :
     Modification (F.pseudofunctorStrongTrans L L') (G.pseudofunctorStrongTrans L L') where
   app S := (fiberNatTrans α S.as.unop).toCatHom₂
